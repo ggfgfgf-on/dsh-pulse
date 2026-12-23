@@ -5,7 +5,7 @@ import {boundedAge,compareItems} from "./alignment.js"
 
 const token=z.string().regex(/^[A-Za-z0-9_.:-]{1,80}$/)
 const revision=z.number().int().nonnegative().safe()
-async function bounded(signal,work){
+export async function bounded(signal,work){
   signal.throwIfAborted()
   const stop=Promise.withResolvers(),abort=()=>stop.reject(Error("读取已取消或超时。"))
   signal.addEventListener("abort",abort,{once:true})
@@ -16,15 +16,15 @@ const identity=z.strictObject({instance:token,version:token,context:token})
 const element=z.strictObject({key:token,instance:token.optional(),role:token,state:token,label:z.string().max(100).optional(),
   box:z.array(z.number().int().min(0).max(1000)).length(4).optional()})
 const remoteClock=z.strictObject({sentMs:z.number(),receivedMs:z.number(),remoteMs:z.number(),sampleMs:z.number()})
-const snapshot=z.strictObject({binding:identity,revision,clock:remoteClock.optional(),items:z.array(element).max(32),truncated:z.boolean().optional()})
+export const snapshot=z.strictObject({binding:identity,revision,clock:remoteClock.optional(),items:z.array(element).max(32),truncated:z.boolean().optional()})
 const digest=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex")
 const key=s=>[s.instance,s.version,s.context]
-const bound=(a,b)=>!!a && !!b && key(a).every((v,i)=>v===key(b)[i])
+export const bound=(a,b)=>!!a && !!b && key(a).every((v,i)=>v===key(b)[i])
 const invalid="来源、文档版本或目标已改变，请重新授权。"
 
 // The route token is only a navigation check, not an identity credential.
 // document identity are passed, never selectors or model-provided scripts.
-function pageProjection(expected,text,onlyBinding){
+function pageProjection(expected,text,onlyBinding,verify){
   const root=document.documentElement
   if(!root || document.readyState==="loading" || document.visibilityState==="hidden")return null
   if(!["https:","http:"].includes(location.protocol)&&location.href!=="about:blank")return null
@@ -34,10 +34,11 @@ function pageProjection(expected,text,onlyBinding){
   let a=2166136261,b=31
   for(const ch of url.href){a=Math.imul(a^ch.codePointAt(0),16777619);b=Math.imul(33,b)+ch.codePointAt(0)|0}
   const identity={document:performance.timeOrigin,route:`${a}:${b}`,version:root.dataset.pulseVersion||"unversioned",
-    context:root.dataset.pulseContext||"page"}
+    context:root.dataset.pulseContext||"page",...(verify?{origin:location.origin,source:root.dataset.pulseSource||""}:{})}
   if(onlyBinding)return identity
   if(!expected || identity.document!==expected.document || identity.route!==expected.route ||
-     identity.version!==expected.version || identity.context!==expected.context)return null
+     identity.version!==expected.version || identity.context!==expected.context ||
+     (verify&&(identity.origin!==expected.origin||identity.source!==expected.source)))return null
   const width=innerWidth,height=innerHeight
   if(width<1 || height<1)return null
   const entries=[],clip=n=>Math.max(0,Math.min(1000,Math.round(n*1000)))
@@ -49,10 +50,16 @@ function pageProjection(expected,text,onlyBinding){
     const r=el.getBoundingClientRect(),style=getComputedStyle(el)
     if(r.width<=0 || r.height<=0 || r.bottom<=0 || r.top>=height || r.right<=0 || r.left>=width ||
        style.visibility!=="visible" || style.display==="none" || Number(style.opacity)===0)continue
+    if(verify){
+      const x=(Math.max(0,r.left)+Math.min(width,r.right))/2,y=(Math.max(0,r.top)+Math.min(height,r.bottom))/2
+      const top=document.elementFromPoint(x,y)
+      if(!top||!el.contains(top))continue
+    }
     const key=el.getAttribute("data-pulse-id")||`local:${index}`
     const role=el.getAttribute("role")||el.localName
     const state=el.matches(":disabled,[aria-disabled=true]")?"disabled":el.getAttribute("data-pulse-state")||
        (el.getAttribute("aria-busy")==="true"?"busy":"visible")
+    if(verify&&el.hasAttribute("data-pulse-id")&&!el.hasAttribute("data-pulse-state"))continue
     const item={key,role,state,box:[clip(r.left/width),clip(r.top/height),clip(r.right/width),clip(r.bottom/height)]}
     if(el.dataset.pulseInstance)item.instance=el.dataset.pulseInstance
     if(text){
@@ -61,12 +68,13 @@ function pageProjection(expected,text,onlyBinding){
     }
     entries.push(item)
   }
+  if(verify&&root.dataset.pulseSource&&!/^(0|[1-9][0-9]*)$/.test(root.dataset.pulseRevision||""))return null
   return {revision:Number(root.dataset.pulseRevision||0),items:entries,truncated}
 }
 
-async function pageRead(ctx,agent,signal,expected,text=false,onlyBinding=false){
+async function pageRead(ctx,agent,signal,expected,text=false,onlyBinding=false,verify=false){
   if(!ctx?.tools?.get("browser_evaluate",agent))throw Error("当前宿主没有受控浏览器接口。")
-  const params=JSON.stringify([expected,text,onlyBinding])
+  const params=JSON.stringify([expected,text,onlyBinding,verify])
   const script="("+pageProjection.toString()+")(..."+params+")"
   const calls=[{type:"tool-call",id:randomUUID(),name:"browser_evaluate",arguments:JSON.stringify({script})}]
   const op=await bounded(signal,()=>ctx.tools.execute({agent,signal,calls}));signal.throwIfAborted()
@@ -75,36 +83,41 @@ async function pageRead(ctx,agent,signal,expected,text=false,onlyBinding=false){
   return result.value.result
 }
 
-const inspectPage=z.strictObject({document:z.number().positive(),route:token,version:token,context:token})
-async function domSource(ctx,agent,signal){
-  const current=inspectPage.parse(await pageRead(ctx,agent,signal,null,false,true))
+const inspectPage=z.strictObject({document:z.number().positive(),route:token,version:token,context:token,origin:z.string().max(300).optional(),source:token.or(z.literal("")).optional()})
+export async function domSource(ctx,agent,signal,verify=false){
+  const current=inspectPage.parse(await pageRead(ctx,agent,signal,null,false,true,verify))
   const binding={instance:digest([current.document,current.route]),version:current.version,context:current.context}
-  return {binding,route:current.route,async read({text,signal}){
-    const item=await pageRead(ctx,agent,signal,current,text,false)
+  return {binding,route:current.route,origin:current.origin,source:current.source,async read({text,signal}){
+    const item=await pageRead(ctx,agent,signal,current,text,false,verify)
     return {...item,binding}
   }}
 }
 
 export class ReaderRegistry {
   #readers=new Map()
-  register({name,open,association=false}){
+  register({name,open,association=false,verification=false}){
     if(typeof association!=="boolean")throw Error("Invalid reader capabilities")
     if(!/^[a-z][a-z0-9-]{0,31}$/.test(name)||typeof open!=="function"||this.#readers.has(name))throw Error("Invalid or duplicate reader")
-    const slot={open,association,life:new AbortController()};this.#readers.set(name,slot)
+    if(typeof verification!=="boolean")throw Error("Invalid verification capability")
+    const slot={open,association,verification,life:new AbortController()};this.#readers.set(name,slot)
     return ()=>{if(this.#readers.get(name)===slot){slot.life.abort();this.#readers.delete(name)}}
   }
   names(){return [...this.#readers.keys()].sort()}
   close(){for(const slot of this.#readers.values())slot.life.abort();this.#readers.clear()}
   associationNames(){return this.names().filter(name=>this.#readers.get(name).association)}
-  async bind(name,agent,workspace,signal,observation){
+  verificationNames(){return this.names().filter(name=>this.#readers.get(name).verification)}
+  async bind(name,agent,workspace,signal,observation,verify=false){
     const slot=this.#readers.get(name)
     if(!slot)throw Error("该应用没有注册只读适配器。请在聊天框输入 /pulse listen sources 查看可用名称。")
+    if(verify&&!slot.verification)throw Error("该来源不支持结果核验。")
     const stop=AbortSignal.any([signal,slot.life.signal])
     if(observation&&!slot.association)throw Error("该来源未声明实例核对能力。")
     const session=observation?AbortSignal.any([observation,slot.life.signal]):stop
-    const app=await bounded(stop,()=>slot.open({agent,workspace,signal:session}));stop.throwIfAborted();session.throwIfAborted()
+    const app=await bounded(stop,()=>slot.open({agent,workspace,signal:session,...(verify?{purpose:"verify"}:{})}));stop.throwIfAborted();session.throwIfAborted()
     if(!app||typeof app.read!=="function")throw Error("Reader unavailable")
+    if(verify&&(!app.verification||typeof app.resolveOperation!=="function"))throw Error("该来源未提供独立回执接口。")
     return {binding:identity.parse(app.binding),lifetime:slot.life.signal,read:args=>app.read(args),
+      ...(verify?{verification:app.verification,resolveOperation:args=>app.resolveOperation(args)}:{}),
       ...(typeof app.motionJournal==="function"?{motionOwner:app.motionOwner,motionJournal:args=>app.motionJournal(args)}:{}),
       ...(observation&&typeof app.associationAt==="function"?{motionOwner:app.motionOwner,associationAt:args=>app.associationAt(args)}:{}),
       ...(typeof app.attest==="function"?{attest:args=>app.attest(args)}:{}),

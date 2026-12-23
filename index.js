@@ -166,11 +166,11 @@ export function installPulse(ctx,openPanel) {
     if (owner) { control(owner.agent,"close"); return owner.finished }
   })
   ctx.effect(()=>ctx.commands.register({
-    name:"pulse", description:"打开 Pulse 个人版面板（Windows）", input:{hint:"open | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [pace=even] [seconds=4..12] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [fps=30|60] [seconds=4..12] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow visual [左,上,右,下] [seconds=N] | follow [uia] 左,上,右,下 | observe | story [track] [detail] [app] | story inspect | story motion [api 名称] | listen sources | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | voice | speak | stats | status | stop | close | bench"},
+    name:"pulse", description:"打开 Pulse 个人版面板（Windows）", input:{hint:"open | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [pace=even] [seconds=4..12] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [fps=30|60] [seconds=4..12] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow visual [左,上,右,下] [seconds=N] | follow [uia] 左,上,右,下 | observe | story [track] [detail] [app] | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom]] | listen sources | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | voice | speak | stats | status | stop | close | bench"},
     async handler({agent,rawInput,signal}) {
       try {
         const op = rawInput.trim() || "open"
-        if(op==="voice" || op==="listen" || op.startsWith("listen ") || op.startsWith("speak ")) {
+        if(op==="verify" || op.startsWith("verify ") || op==="voice" || op==="listen" || op.startsWith("listen ") || op.startsWith("speak ")) {
           return {kind:"success",text:await cancelSkill.command(op,find(agent),agent,signal)}
         }
         if(op==="prepare scene"){
@@ -253,7 +253,7 @@ export function installPulse(ctx,openPanel) {
         if (["open","net","rule","serial"].includes(op)) return {kind:"success",text:await open(agent,signal,op==="net"?"net":op==="serial"?"off":"rule")}
         if (op === "bench") return {kind:"success",text:"离线合成场景，非游戏成绩："+JSON.stringify(await bench())}
         if (["stats","stop","close","status"].includes(op)) return {kind:"success",text:await control(agent,op)}
-        return {kind:"error",text:"用法：/pulse [recommend [speed|balanced|quiet] [context]|patterns|learn 名称 [detail|view]|forget 样本编号|rules|react 规则版本 [api 来源名] [seconds=N]|flash 色形 [source=event|direct|rapid|60|auto]|open|vision|net|rule|serial|servo|liquid|uniform|discover [precise]|uniform precise|auto [cell=1..16] [precise]|follow visual [选区] [seconds=N]|follow [uia] 左,上,右,下|observe|story [track] [detail] [app]|story inspect|story motion [api 名称]|listen|voice|speak|stats|status|stop|close|bench]"}
+        return {kind:"error",text:"用法：/pulse [recommend [speed|balanced|quiet] [context]|patterns|learn 名称 [detail|view]|forget 样本编号|rules|react 规则版本 [api 来源名] [seconds=N]|flash 色形 [source=event|direct|rapid|60|auto]|open|vision|net|rule|serial|servo|liquid|uniform|discover [precise]|uniform precise|auto [cell=1..16] [precise]|follow visual [选区] [seconds=N]|follow [uia] 左,上,右,下|observe|story [track] [detail] [app]|story inspect|story motion [api 名称]|verify|listen|voice|speak|stats|status|stop|close|bench]"}
       } catch (err) {return {kind:"error",text:String(err.message).slice(0,850)}}
     }
   }))
