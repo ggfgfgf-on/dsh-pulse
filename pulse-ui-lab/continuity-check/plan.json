@@ -1,0 +1,211 @@
+{
+ "version": 51,
+ "build": "0.3.0-preview.4",
+ "source": "a7def492be1f3a21d7f0c37c108f902a91967571",
+ "scenes": {
+  "normal": [
+   "常规回执",
+   "applied",
+   "applied"
+  ],
+  "shift": [
+   "固定大偏移",
+   "applied",
+   "applied"
+  ],
+  "jitter": [
+   "不同方向的短延迟",
+   "applied",
+   "applied"
+  ],
+  "gap": [
+   "合法跳号",
+   "applied",
+   "applied"
+  ],
+  "late": [
+   "往返超过 80 ms",
+   "clock",
+   "clock"
+  ],
+  "jump": [
+   "时钟向前跳变",
+   "jump",
+   "jump"
+  ],
+  "back": [
+   "时钟倒退",
+   "back",
+   "back"
+  ],
+  "reboot": [
+   "首读后重启服务",
+   "applied",
+   "restart"
+  ],
+  "contended": [
+   "回执后持有者改变",
+   "owner",
+   "owner"
+  ],
+  "duplicate": [
+   "同值重复序号",
+   "applied",
+   "order"
+  ],
+  "outOfOrder": [
+   "回执序号倒退",
+   "applied",
+   "order"
+  ],
+  "cached": [
+   "接管后末读误返首次快照",
+   "applied",
+   "readId"
+  ],
+  "mask": [
+   "接管后返回旧序号",
+   "applied",
+   "order"
+  ],
+  "oldProof": [
+   "复用另一笔查询的回执",
+   "journalId",
+   "journalId"
+  ],
+  "staleSample": [
+   "本轮调用前采集的快照",
+   "applied",
+   "early"
+  ],
+  "clockMissing": [
+   "缺少远端时钟",
+   "timeDomain",
+   "timeDomain"
+  ],
+  "missing": [
+   "顺序凭据遗漏",
+   "applied",
+   "readId"
+  ],
+  "revision": [
+   "改写又恢复相同内容",
+   "revision",
+   "revision"
+  ],
+  "pending": [
+   "仍在处理",
+   "pending",
+   "pending"
+  ],
+  "unknown": [
+   "无结算信息",
+   "unknown",
+   "unknown"
+  ],
+  "refused": [
+   "独立流水明确未写入",
+   "refused",
+   "refused"
+  ],
+  "lost": [
+   "独立查询中途断开",
+   "unavailable",
+   "unavailable"
+  ],
+  "halt": [
+   "查询期间主动停止",
+   "stopped",
+   "stopped"
+  ],
+  "detach": [
+   "查询期间移除来源",
+   "stopped",
+   "stopped"
+  ],
+  "adopt": [
+   "重新核对、采用后只读比较",
+   "baseline",
+   "baseline"
+  ],
+  "selectRestart": [
+   "选择前服务重启",
+   "adopted",
+   "expired"
+  ],
+  "reused": [
+   "采纳前仅序号重置",
+   "adopted",
+   "order"
+  ],
+  "overdue": [
+   "应用读取后排队导致过期",
+   "stale",
+   "stale"
+  ]
+ },
+ "order": [
+  "legacy",
+  "ordered"
+ ],
+ "labels": {
+  "legacy": "兼容路径",
+  "ordered": "顺序核验"
+ },
+ "reasons": {
+  "applied": "已确认生效",
+  "clock": "往返误差过大",
+  "jump": "偏移不相容",
+  "back": "时钟倒退",
+  "restart": "来源重启",
+  "owner": "持有者已变",
+  "order": "序号无效",
+  "readId": "读回标识不符",
+  "journalId": "回执查询不符",
+  "early": "快照过早",
+  "timeDomain": "缺少时钟",
+  "revision": "版本冲突",
+  "pending": "仍在处理",
+  "unknown": "未决",
+  "refused": "明确未写入",
+  "unavailable": "来源断开",
+  "stopped": "已取消",
+  "baseline": "基准比对",
+  "adopted": "采用现状",
+  "expired": "旧选择失效",
+  "stale": "证据过期"
+ },
+ "pilot": [
+  52100
+ ],
+ "formal": [
+  52111,
+  52112,
+  52113,
+  52114
+ ],
+ "files": [
+  "authoring/sense/verification.js",
+  "authoring/sense/structured.js",
+  "authoring/sense/alignment.js",
+  "authoring/sense/hub.js",
+  "authoring/tool.js",
+  "index.js"
+ ],
+ "limits": {
+  "uncertainty": 80,
+  "oldest": 350,
+  "round": 2500
+ },
+ "faults": [
+  "reboot",
+  "duplicate",
+  "outOfOrder",
+  "cached",
+  "mask",
+  "staleSample",
+  "missing",
+  "selectRestart",
+  "reused"
+ ]
+}
