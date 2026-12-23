@@ -1,0 +1,64 @@
+{
+ "version": 35,
+ "source": "070a1f14d29a75a1f285ab4b065b3be16a061b006e3ad9947354664c7ae01668",
+ "windows": 15,
+ "targets": 240,
+ "controls": 120,
+ "candidates": 255,
+ "profiles": {
+  "speed": {
+   "name": "优先少漏",
+   "miss": 5,
+   "false": 1,
+   "latency": 0.6,
+   "adaptive": {
+    "budgetMs": 16,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "train": 28.323824,
+   "crossValidation": 36.763747,
+   "foldBudgets": [
+    16,
+    14,
+    40
+   ]
+  },
+  "balanced": {
+   "name": "均衡",
+   "miss": 2,
+   "false": 2,
+   "latency": 0.5,
+   "adaptive": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "train": 27.146049,
+   "crossValidation": 27.23841,
+   "foldBudgets": [
+    22,
+    22,
+    40
+   ]
+  },
+  "quiet": {
+   "name": "优先少扰",
+   "miss": 1,
+   "false": 5,
+   "latency": 0.25,
+   "adaptive": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "train": 30.239691,
+   "crossValidation": 30.285872,
+   "foldBudgets": [
+    22,
+    22,
+    40
+   ]
+  }
+ }
+}

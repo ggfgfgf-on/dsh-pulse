@@ -1,0 +1,70 @@
+{
+ "name": "dsh-pulse",
+ "version": "0.3.0-personal.1",
+ "private": true,
+ "description": "Pulse for DSH on Windows — free for personal non-commercial use; separate commercial license required.",
+ "type": "module",
+ "engines": {
+  "dsh": "^0.3.0-rc.2",
+  "node": ">=22"
+ },
+ "exports": {
+  ".": "./index.js",
+  "./chat-audio": "./authoring/sense/chat-audio.js",
+  "./icon": "./icon.svg",
+  "./locale/*.json": "./locale/*.json",
+  "./package.json": "./package.json"
+ },
+ "files": [
+  "index.js",
+  "planner.js",
+  "authoring",
+  "bridge.js",
+  "native",
+  "visual",
+  "locale",
+  "cordis.patch.yml",
+  "icon.svg",
+  "README.md",
+  "test",
+  "sensor.js",
+  "sensor-model.json",
+  "results/canvas-v3/events.json",
+  "servo.js",
+  "servo-model.json",
+  "GUIDE.zh.md",
+  "SECURITY.md",
+  "THIRD_PARTY_NOTICES.md",
+  "LICENSE",
+  "COMMERCIAL.md",
+  "PROGRESS.zh.md"
+ ],
+ "dependencies": {
+  "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+  "quickjs-emscripten-core": "0.32.0",
+  "zod": "4.6.7"
+ },
+ "scripts": {
+  "test": "node --test --test-concurrency=1 test/*.test.js",
+  "start": "node bridge.js",
+  "bench": "node bridge.js --bench",
+  "compare": "node test/train-sensor.js",
+  "reaction": "node bridge.js --reaction",
+  "servo": "node test/run-servo.js"
+ },
+ "dsh": {
+  "bundle": {
+   "patch": "./cordis.patch.yml"
+  }
+ },
+ "license": "SEE LICENSE IN LICENSE",
+ "author": "ggfgfgf-on",
+ "repository": {
+  "type": "git",
+  "url": "git+https://github.com/ggfgfgf-on/dsh-pulse.git"
+ },
+ "homepage": "https://github.com/ggfgfgf-on/dsh-pulse#readme",
+ "bugs": {
+  "url": "https://github.com/ggfgfgf-on/dsh-pulse/issues"
+ }
+}

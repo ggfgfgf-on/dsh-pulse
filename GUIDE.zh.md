@@ -1,0 +1,30 @@
+# Pulse 个人版使用说明
+
+## 从本地练习开始
+
+输入 `/pulse`，先使用面板内置的练习对象。内置练习不需要视觉跟踪的 Python 环境。切换到其他软件前选择窗口并预览；检查目标窗口和字段，再确认当前这一步。外部窗口状态变化时需重新预览。`/pulse stats` 查看本次统计，`/pulse stop` 停止，`/pulse close` 关闭面板。
+
+## 看图、跟随、读数
+
+- `/pulse vision`：从预览画面选择区域，只读定位。
+- `/pulse uniform precise`：先预览，再用 `/pulse follow find 蓝色方块` 或拖框后用 `/pulse follow visual`。重叠、遮挡、替身会影响结果，不能把画面位置当作身份证明。
+- `/pulse servo`：打开自适应采样面板。预览后可以用 `/pulse observe` 开放一次短时的变化读数，或 `/pulse story` 录制短时分镜。
+- `/pulse auto` 和 `/pulse discover`：仅在画面周期与局部变化符合条件时调整采样间隔。没有可靠候选时退回固定间隔。
+- `/pulse listen view`：向当前会话临时开放窗口预览的亮度变化。`/pulse listen app`、`/pulse listen mic`、`/pulse listen mix` 分别用于明确选择应用声音、麦克风和系统混音。音频证据不等于发令者身份。
+
+个人版不提供研究模式 `duplex`、`periodic`、`event`、`ct01`、`loop02` 或基于额外模型的声音 `tags`、`voiceHint`。这不影响显示器预览、系统语音命令和免模型的声音特征。无需从其他版本复制模型。
+
+## 让主模型核对结果
+
+让主模型先调用 `pulse_rule` 的 `list` 确认当前工具。`outcomeProbe`、`receiptProbe`、`takeoverProbe` 和 `networkProbe` 只解释明确传入的合成样例，不读取实际文档，也不自动重发。
+
+示例：你可以说“用合成例子解释：目标是 Ready，应用和文件都显示 Ready，但没有收到修改回复。能确认是谁写的吗？”正确结论是现值相符、原操作归属未证明。
+
+## 常见问题
+
+- 看不到命令：核对插件已启用、当前宿主版本兼容、解压目录没有移动，且选择的是包含插件清单的目录。
+- 从源码包加载时找不到依赖：在该目录执行 `npm ci --ignore-scripts --no-audit --no-fund`，或改用附带运行依赖的个人版 ZIP。
+- 视觉组件不可用：核实当前 DSH 可访问的 Python 环境能执行 `python -I -c "import numpy, cv2"`。
+- 切换模式：先执行 `/pulse close`，再打开新面板。不要把预览结果用于未经核实的提交。
+
+[返回首页](README.md) · [个人许可](LICENSE) · [商业授权](COMMERCIAL.md)
