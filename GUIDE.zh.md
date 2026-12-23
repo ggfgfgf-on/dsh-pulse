@@ -14,6 +14,10 @@
 
 安装包不包含研究模式 `duplex`、`periodic`、`event`、`ct01`、`loop02` 或基于额外模型的声音 `tags`、`voiceHint`。这不影响显示器预览、系统语音命令和免模型的声音特征。无需从其他版本复制模型。
 
+## 同窗记录与双麦方向
+
+输入 `/pulse listen sources` 查可用应用。`follow scene` 可追加 `records=名称`，仅在当前外观与同窗应用记录相符时返回位置；同名换实例要重新开始。标定双麦的 `front` 可让不确定片段停止进入可选声音解释，不识别说话人，也不阻止紧急停止。[步骤与结果](SOURCES.zh.md)。
+
 ## 让主模型核对结果
 
 在聊天框输入 `/pulse verify` 查看当前支持的读回方式，输入 `/pulse verify api 名称` 核对应用提供的当前操作。可在末尾加 `dom` 检查受控网页。核验本身不写入、也不重发。只有本人可用提示中的一次性命令选择是否采用当前值。[完整用法与限制](VERIFY.zh.md)。
@@ -25,7 +29,7 @@
 ## 常见问题
 
 - 看不到命令：核对插件已启用、当前宿主版本兼容、解压目录没有移动，且选择的是包含插件清单的目录。
-- 从源码包加载时找不到依赖：在该目录执行 `npm ci --ignore-scripts --no-audit --no-fund`，或改用附带运行依赖的Windows ZIP。
+- 从源码包加载时找不到依赖：在该目录执行 `npm ci --ignore-scripts --no-audit --no-fund`，或改用附带运行依赖的 Windows ZIP。
 - 视觉组件不可用：核实当前 DSH 可访问的 Python 环境能执行 `python -I -c "import numpy, cv2"`。
 - 切换模式：先执行 `/pulse close`，再打开新面板。不要把预览结果用于未经核实的提交。
 

@@ -160,9 +160,9 @@ export function mountAuthoring(ctx) {
     if (!grant) throw Error("Pulse observation service is not available")
     return grant(agent,description,subscribe)
   }
-  cancel.motionReader=(name,agent,workspace,signal,observation)=>{
+  cancel.motionReader=(name,agent,workspace,signal,observation,aliases)=>{
     if(!motionReaders)throw Error("只读应用接口不可用。")
-    return motionReaders.bind(name,agent,workspace,signal,observation)
+    return motionReaders.bind(name,agent,workspace,signal,observation,false,aliases)
   }
   cancel.describe=agent=>status?.(agent)??""
   cancel.command = (raw,session,agent,signal) => {

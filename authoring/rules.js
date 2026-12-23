@@ -118,7 +118,7 @@ const guide=[
   "Read-only recommend: pass profile speed (misses cost more), balanced or quiet (unwanted alerts cost more). Default is Pulse 34 history. Add context:true to check guarded Pulse 34/35 advice. Neither activates a rule. Compare errors and latency; do not assume transfer to a new application.",
   "Local history notices only. No capture, app calls, code or grants in a rule. Use synthetic frames only.",
   "views contains opaque references to user-saved appearance views. User: /pulse learn badge view after a selection; /pulse follow views name@version[,other@version] [seconds=4–12] after preview. Views are not trigger samples. No identity or action authority.",
-  "For simultaneous appearance candidates the user can type /pulse follow scene A=key,alternate B=key [pace=even] [seconds=4..12]. Use 2 to 4 named groups of 1 to 3 view keys, 6 total. pulse_follow returns only current relations and separate history. Never infer identity or a business event.",
+  "For simultaneous appearance candidates the user can type /pulse follow scene A=key,alternate B=key [records=NAME] [pace=even] [seconds=4..12]. records requires an explicitly registered same-window adapter; never restore a replaced instance. Use 2 to 4 named groups of 1 to 3 view keys, 6 total. pulse_follow returns only current relations and separate history. Never infer identity or a business event.",
   "eventProbe: names:[星,叶], condition:星与叶持续靠近后，星进入区域(460,250,630,750)并停留300毫秒. Optional synthetic frames:[{ms,points:[[x,y],[x,y]],gap?}] in client thousandths, null for loss, partial for local evidence, conflict for ambiguity. Optional stress:dropOne tests 2–48 synthetic frames for missing evidence. Returns one-based indices where dropping a frame changes the count (fewer/more) or time (moved). No observation starts. User appends when=condition after seconds=N in follow scene. pulse_follow.scene.time has live pairs and bounded history, never a grant.",
   "receiptProbe: sample:{binding:{operation,instance,epoch,step,attempt,token},expected,events:[{ms,kind,binding?,value?}]}. Only synthetic labels (letters, digits, _, -). Use arrival order. queued, accepted and denied require binding; committed, receipt, observed require binding and value. stop, changed, timeout and exit have neither. Read-only consistency diagnostic, never authorization or re-dispatch.",
   "takeoverProbe: read-only synthetic restart reconciliation. sample:{workspace,job,instance,revision,owner,fence,signal:run|stop|change,initial,plan:[{key,after}],intents:[{key,attempt,verified}],remote:null|{workspace,instance,revision,owner,fence,values,entries:[{key,job,instance,revision,step,attempt,state:accepted|applied|skipped|denied|no_proof,before,after}]}}. Labels: ASCII aliases; states: 1–8 integer values; steps 1–8, attempts 1–2. after is the requested target even for denied; values is the actual observation. Prefix and next are diagnostics, never permission to retry.",
@@ -258,7 +258,7 @@ export class RuleBook {
       const id=pre+"view:"+k,set=this.#open.get(id)??new Set()
       set.add(controller);this.#open.set(id,set);return [id,set]
     })
-    return {views:structuredClone(views),root,...(scene?{objects:scene.objects,condition:scene.condition,even:!!scene.even}:{}),seconds:scene?.seconds??Number(m?.[2]??6),signal:controller.signal,release:()=>{
+    return {views:structuredClone(views),root,...(scene?{objects:scene.objects,condition:scene.condition,even:!!scene.even,...(scene.readerName?{readerName:scene.readerName}:{})}:{}),seconds:scene?.seconds??Number(m?.[2]??6),signal:controller.signal,release:()=>{
       for(const [id,set] of entries){set.delete(controller);if(!set.size&&this.#open.get(id)===set)this.#open.delete(id)}
     }}
   }
@@ -369,7 +369,7 @@ export function mountRules(ctx){
       })
       if(views.length>=2)lines.push(`多对象：空格分组，英文逗号连接同一对象的外观。若下列两个视图分别代表不同对象，可用：\n/pulse follow scene 甲=${views[0]} 乙=${views[1]}`)
       if(views.length>=2)lines.push(`事件：/pulse follow scene 甲=${views[0]} 乙=${views[1]} seconds=6 when=甲与乙持续靠近后，甲进入区域(460,250,630,750)并停留300毫秒`)
-      if(views.length>=2)lines.push(`需要均匀节拍时可先 /pulse prepare scene，再用 /pulse follow scene 甲=${views[0]} 乙=${views[1]} pace=even seconds=6。可继续追加 when=条件。`)
+      if(views.length>=2)lines.push(`需要均匀节拍时可先 /pulse prepare scene，再用 /pulse follow scene 甲=${views[0]} 乙=${views[1]} pace=even seconds=6。可继续追加 when=条件。如需同窗记录，在 pace 前加 records=来源名，用 /pulse listen sources 查支持。`)
       for(const k of views)lines.push(`${k} · 外观视图\n/pulse follow views ${k}\n/pulse forget ${k}`)
       return ["请用 /pulse uniform precise 选窗预览。拖框后 20 秒内输入 /pulse learn badge 保存明暗轮廓与相对位置；另需色差和边缘时用 /pulse learn badge detail。复杂图案可分别用 /pulse learn icon_off view、/pulse learn icon_on view 和 /pulse learn cursor view 保存。示范名须以小写英文字母开头，对象称呼可以用中文。可把同一对象的 1–3 个视图编号用英文逗号连接，作为 /pulse follow views 的参数。分组示例：/pulse follow scene 图标=普通编号,选中编号 指针=指针编号。请用下方完整编号替换占位词。已保存的示范可跨会话复用。下面的删除命令会停止引用该样本的观察。",...lines].join("\n\n")
     }

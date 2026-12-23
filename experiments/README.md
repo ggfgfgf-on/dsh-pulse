@@ -31,3 +31,7 @@ node experiments/ordered.mjs
 ```
 
 `current` 三次响应齐全；`old` 返回首次读数时的标识；`restart` 中途换服务代次；`unsupported` 未提供顺序检查能力。最后一项必须在读取前拒绝。每行 `OK` 表示断言符合预期，不代表执行过真实业务。真实跨进程试验见[研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/causal-reads)。
+
+## 同一外观和两个录音方向
+
+在插件目录执行 `node experiments/sources.mjs`。无需真实窗口或录音。第一次记录匹配，第二次外观未变但实例代次增加，观察应终止。双声道模拟分别给出前向、侧向和复制单声道，均不确认说话人或触发动作。参见[适用范围](../SOURCES.zh.md)。

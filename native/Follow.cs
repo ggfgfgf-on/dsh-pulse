@@ -303,7 +303,17 @@ sealed partial class Studio {
             follow=new FollowLease{even=even,colors=fast,pace=adaptive?new PreviewPace():null,find=packet.ContainsKey("find")&&(bool)packet["find"],initial=initial,region=region,duration=seconds*1000,limit=(hz==0?12:hz)*seconds,expiry=visual?120:190,visual=visual,epoch=id,target=win,source=source,pin=pin,origin=ClockMs()};
             if(even||hz!=0){FastClock(even?12:hz,seconds);if(follow==null)return;}
             info.Text=paired?"实时观察 · 正在核对 UIA 记录。Esc 停止。":"实时观察 · 仅核对外观。Esc 停止。";
-            FollowBegin(follow.origin);Send(new{kind="follow-started",id,source,origin=follow.origin});return;
+            bool records=packet.ContainsKey("records")&&true.Equals(packet["records"]);
+            object owner=null;
+            if(records){
+                try{owner=win.MotionWindow();}
+                catch{ClearFollow();Send(new{kind="follow-error",id,source,reason="association"});return;}
+                info.Text="实时观察 · 等待外观与同窗记录。Esc 停止。";
+            }
+            FollowBegin(follow.origin);
+            if(records)Send(new{kind="follow-started",id,source,origin=follow.origin,owner});
+            else Send(new{kind="follow-started",id,source,origin=follow.origin});
+            return;
         }
         if(kind=="follow-stop"&&follow==null&&closedFollow==source&&closedEpoch==epoch){
             FollowNotice(packet);closedFollow=null;return;

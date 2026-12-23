@@ -1,7 +1,7 @@
 import {z} from "zod"
 import {compileEvent,TemporalEvents} from "./time-events.js"
 
-const usage="用法：/pulse follow scene 对象甲=完整视图编号,备选编号 对象乙=完整视图编号 [pace=even] [seconds=4–12] [when=条件]。用 /pulse patterns 查编号。"
+const usage="用法：/pulse follow scene 对象甲=完整视图编号,备选编号 对象乙=完整视图编号 [records=来源名] [pace=even] [seconds=4–12] [when=条件]。用 /pulse patterns 查编号。"
 export function sceneRequest(raw){
   if(!/^follow scene(?: |$)/.test(raw))return null
   if(raw.length>580||/[\n\r]/.test(raw))throw Error(usage)
@@ -10,7 +10,10 @@ export function sceneRequest(raw){
   const parts=input[0].split(/ +/).slice(2),timing=/^seconds=([4-9]|1[012])$/.exec(parts.at(-1))
   if(timing)parts.pop()
   const even=parts.at(-1)==="pace=even";if(even)parts.pop()
+  const recordOption=/^records=([a-z][a-z0-9-]{0,31})$/.exec(parts.at(-1))
+  if(recordOption)parts.pop()
   if(parts.length<2||parts.length>4)throw Error(usage)
+  if(parts.some(part=>part.startsWith("records=")))throw Error(usage)
   const groups=parts.map(part=>{
     const match=/^([a-zA-Z\u4e00-\u9fff][a-zA-Z0-9_\u4e00-\u9fff-]{0,15})=([a-z0-9_@,-]+)$/.exec(part)
     if(!match||match[1]==="seconds")throw Error(usage)
@@ -25,7 +28,7 @@ export function sceneRequest(raw){
   const condition=input[1]?compileEvent(input[1],objects.map(o=>o.name)):null
   const seconds=timing?Number(timing[1]):6
   if(condition?.holdMs>=seconds*1000)throw Error("停留时间必须短于本轮观察。")
-  return {keys,objects,seconds,condition,...(even?{even:true}:{})}
+  return {keys,objects,seconds,condition,...(recordOption?{readerName:recordOption[1]}:{}),...(even?{even:true}:{})}
 }
 
 const unit=z.number().int().min(0).max(1000)
@@ -69,14 +72,15 @@ export class SceneMemory {
       visible.some((a,i)=>visible.slice(i+1).some(b=>collision(a.region,b.region))))throw Error("protocol")
     return result
   }
-  observe(targets,gap,ms){
+  observe(targets,gap,ms,appearance=targets){
     const changes=[]
     for(const [i,t]of targets.entries()){
-      const q=this.stats[i],prev=gap?null:this.history[i],def=this.objects[i]
-      if(t.state==="partial")q.partial++
-      if(t.state==="crowded")q.crowded++
-      if(t.state==="missing")q.missing++
-      if(t.state==="ambiguous"||t.state==="contested")q.conflicts++
+      // A record veto hides geometry, but does not mean the visual sample was missing.
+      const state=appearance[i].state,q=this.stats[i],prev=gap?null:this.history[i],def=this.objects[i]
+      if(state==="partial")q.partial++
+      if(state==="crowded")q.crowded++
+      if(state==="missing")q.missing++
+      if(state==="ambiguous"||state==="contested")q.conflicts++
       if(t.view&&prev?.pending&&t.switchFrom===prev.view&&prev.view!==t.view){
         q.changes++;changes.push({slot:t.slot,from:def.views[prev.view-1],to:def.views[t.view-1]})
       }

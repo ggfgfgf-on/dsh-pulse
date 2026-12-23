@@ -87,3 +87,6 @@ export class Association {
   fired(){if(this.mode==="record")this.counts.corroborated++;else this.counts.visualOnly++}
   report(){return {mode:this.mode,...this.counts,last:this.last}}
 }
+
+// The scene gate validates the same owner, binding and business record as stage rules.
+export {row as instanceRow,sample as instanceSample,sameBinding,sameOwner,sameItem,overlaps}

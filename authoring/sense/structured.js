@@ -95,25 +95,28 @@ export async function domSource(ctx,agent,signal,verify=false){
 
 export class ReaderRegistry {
   #readers=new Map()
-  register({name,open,association=false,verification=false}){
+  register({name,open,association=false,verification=false,scene=false}){
     if(typeof association!=="boolean")throw Error("Invalid reader capabilities")
     if(!/^[a-z][a-z0-9-]{0,31}$/.test(name)||typeof open!=="function"||this.#readers.has(name))throw Error("Invalid or duplicate reader")
     if(typeof verification!=="boolean")throw Error("Invalid verification capability")
-    const slot={open,association,verification,life:new AbortController()};this.#readers.set(name,slot)
+    if(typeof scene!=="boolean")throw Error("Invalid scene capability")
+    const slot={open,scene,association,verification,life:new AbortController()};this.#readers.set(name,slot)
     return ()=>{if(this.#readers.get(name)===slot){slot.life.abort();this.#readers.delete(name)}}
   }
   names(){return [...this.#readers.keys()].sort()}
   close(){for(const slot of this.#readers.values())slot.life.abort();this.#readers.clear()}
   associationNames(){return this.names().filter(name=>this.#readers.get(name).association)}
+  sceneNames(){return this.names().filter(name=>this.#readers.get(name).scene)}
   verificationNames(){return this.names().filter(name=>this.#readers.get(name).verification)}
-  async bind(name,agent,workspace,signal,observation,verify=false){
+  async bind(name,agent,workspace,signal,observation,verify=false,aliases=null){
     const slot=this.#readers.get(name)
     if(!slot)throw Error("该应用没有注册只读适配器。请在聊天框输入 /pulse listen sources 查看可用名称。")
     if(verify&&!slot.verification)throw Error("该来源不支持结果核验。")
     const stop=AbortSignal.any([signal,slot.life.signal])
-    if(observation&&!slot.association)throw Error("该来源未声明实例核对能力。")
+    if(aliases&&(!observation||!slot.scene))throw Error("该来源不支持场景记录核对。")
+    if(observation&&!aliases&&!slot.association)throw Error("该来源未声明实例核对能力。")
     const session=observation?AbortSignal.any([observation,slot.life.signal]):stop
-    const app=await bounded(stop,()=>slot.open({agent,workspace,signal:session,...(verify?{purpose:"verify"}:{})}));stop.throwIfAborted();session.throwIfAborted()
+    const app=await bounded(stop,()=>slot.open({agent,workspace,signal:session,...(verify?{purpose:"verify"}:aliases?{purpose:"scene",names:[...aliases]}:{})}));stop.throwIfAborted();session.throwIfAborted()
     if(!app||typeof app.read!=="function")throw Error("Reader unavailable")
     if(verify&&(!app.verification||typeof app.resolveOperation!=="function"))throw Error("该来源未提供独立回执接口。")
     return {binding:identity.parse(app.binding),lifetime:slot.life.signal,read:args=>app.read(args),
@@ -121,6 +124,7 @@ export class ReaderRegistry {
         ...(typeof app.openReadWindow==="function"?{openReadWindow:args=>app.openReadWindow(args)}:{})}:{}),
       ...(typeof app.motionJournal==="function"?{motionOwner:app.motionOwner,motionJournal:args=>app.motionJournal(args)}:{}),
       ...(observation&&typeof app.associationAt==="function"?{motionOwner:app.motionOwner,associationAt:args=>app.associationAt(args)}:{}),
+      ...(aliases&&typeof app.sceneAt==="function"?{motionOwner:app.motionOwner,sceneTargets:app.sceneTargets,sceneAt:args=>app.sceneAt(args)}:{}),
       ...(typeof app.attest==="function"?{attest:args=>app.attest(args)}:{}),
       ...(typeof app.audit==="function"?{audit:args=>app.audit(args),generation:app.generation,operation:app.operation}:{})}
   }

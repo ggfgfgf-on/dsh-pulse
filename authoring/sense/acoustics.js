@@ -1,3 +1,5 @@
+import {FrontEvidence} from "./front-evidence.js"
+
 // One causal 16 ms bin at 16 kHz. Duplex uses 7 log spectral means and RMS.
 const N=256, rate=16000, edges=[70,250,500,900,1600,2600,4100,8000]
 const hann=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)))
@@ -53,7 +55,7 @@ export function bearing(left,right,spacingMm,hz=rate){
   points.sort((a,b)=>b.score-a.score)
   const best=points[0]
   if(best.score<.65 || best.score-points[1].score<.08)return null
-  return {degrees:round(-Math.asin(best.shift/max)*180/Math.PI),correlation:round(best.score)}
+  return {degrees:best.shift===0?0:round(-Math.asin(best.shift/max)*180/Math.PI),correlation:round(best.score)}
 }
 
 function pitchHz(history){
@@ -107,8 +109,9 @@ export class AudioClock {
 }
 
 export class AudioTrack {
-  constructor({spacingMm=null,thresholdDb=-62}={}){
+  constructor({spacingMm=null,thresholdDb=-62,frontDegrees=null}={}){
     this.clock=new AudioClock()
+    this.front=frontDegrees==null?null:new FrontEvidence(spacingMm,frontDegrees)
     this.spacingMm=spacingMm;this.threshold=10**(thresholdDb/20)
     this.history=new Float32Array(768);this.raw=new Int16Array(48000)
     this.left=new Float32Array(N);this.right=new Float32Array(N);this.mono=new Float32Array(N)
@@ -166,7 +169,7 @@ export class AudioTrack {
     this.latest={at,db,active:this.active,peakHz:voiced?f.peakHz:null,
       samples:valid,spectrum:f.vector,pitchHz:valid===N?pitch:null,
       direction:valid===N?bearing(this.left,this.right,this.spacingMm):null}
-    if(valid===N)this.fullBlocks++
+    if(valid===N){this.fullBlocks++;this.front?.observe(this.left,this.right)}
     if(this.latest.direction){this.validPairs++;this.bearings.push(this.latest.direction.degrees)}
     return emit?.(this.latest)
   }
@@ -189,6 +192,7 @@ export class AudioTrack {
     return {...(this.clock.packets?{clock:this.clock.summary()}:{}),
       quality:{signal:quality,levelDb:round(meanDb),clippedSamples:this.clipped,retainedSamples:Math.min(this.count,this.raw.length),
         overwrittenSamples:Math.max(0,this.count-this.raw.length)},direction,
+      ...(this.front?{front:this.front.report(quality)}:{}),
       blocks:this.blocks,events:events.slice(-24),eventCount:events.length,
       prosody:{voicedBins:pitch.length,pitchMedianHz:pitch.length?pitch.slice().sort((a,b)=>a-b)[Math.floor(pitch.length/2)]:null,
         pitchRangeHz:pitch.length?[Math.min(...pitch),Math.max(...pitch)]:null,
@@ -203,6 +207,7 @@ export class AudioTrack {
   }
   close(){
     for(const buf of [this.raw,this.mono,this.left,this.right,this.firL,this.firR,this.history])buf.fill(0)
+    this.front?.reset()
     this.events.length=this.pitch.length=this.bearings.length=this.count=this.clipped=this.validPairs=this.fullBlocks=0
     this.latest=null;this.energy=0;this.smoothed.fill(0)
   }

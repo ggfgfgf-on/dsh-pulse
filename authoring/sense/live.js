@@ -1,3 +1,4 @@
+import {restrictClip} from "./front-evidence.js"
 import {randomUUID} from "node:crypto"
 import {capture,now} from "./native.js"
 import {Timeline} from "./timeline.js"
@@ -48,31 +49,35 @@ export class PanelBus {
 export function parseListen(raw){
   const tokens=raw.trim().split(/\s+/)
   const origin=tokens.shift()
-  if(!["app","mic","mix","view","text"].includes(origin))throw Error("用法：/pulse listen app|mix|mic|view|text [view] [text] [state] [native] [pair=间距毫米]")
+  if(!["app","mic","mix","view","text"].includes(origin))throw Error("用法：/pulse listen app|mix|mic|view|text [view] [text] [state] [native] [pair=间距毫米] [front=前向时差半角]")
   const options=new Set(tokens),channels=[]
   if(!["view","text"].includes(origin))channels.push("audio")
   if(origin==="text"||options.has("text"))channels.push("text")
   if(origin==="view"||options.has("view"))channels.push("vision")
   if(options.has("state"))channels.push("structure")
-  let spacingMm=null
+  let spacingMm=null,frontDegrees=null
   for(const token of tokens){
     if(["text","view","state","tags","native"].includes(token))continue
-    if(origin==="mic" && /^pair=[0-9]{2,3}$/.test(token)){
+    if(origin==="mic"&&/^front=[0-9]{2}$/.test(token)&&frontDegrees===null){
+      frontDegrees=Number(token.slice(6));if(frontDegrees>=10&&frontDegrees<=45)continue
+    }
+    if(spacingMm===null&&origin==="mic" && /^pair=[0-9]{2,3}$/.test(token)){
       spacingMm=Number(token.slice(5));if(spacingMm>=35 && spacingMm<=300)continue
     }
-    throw Error("无效的来源选项，标定麦克风间距须为 35–300 mm。")
+    throw Error("无效的来源选项，标定麦克风间距须为 35–300 mm。front 仅支持 80–300 mm 双麦、10–45 度整数半角。")
   }
   if(!channels.includes("audio") && (options.has("tags")||options.has("native")))throw Error("声音模型需要音源。")
-  return {origin,channels,spacingMm,tags:options.has("tags"),native:options.has("native")}
+  if(frontDegrees!==null&&(!spacingMm||spacingMm<80))throw Error("front 需要标定的 80–300 mm 双麦。例：/pulse listen mic pair=100 front=20。")
+  return {origin,channels,spacingMm,frontDegrees,tags:options.has("tags"),native:options.has("native")}
 }
 
 export function liveFeed({options,session,native,exe,route,endpoint}){
-  const {origin,channels,spacingMm}=options
+  const {origin,channels,spacingMm,frontDegrees}=options
   const bus=session?.bus,epoch=bus?.epoch??0,binding=bus?.binding
   const requiresWindow=origin==="app"||channels.includes("vision")||channels.includes("structure")||channels.includes("text")
   if(requiresWindow && !binding)throw Error("请先在任一采样面板（含 auto、discover）选择并预览目标窗口。")
   const valid=()=>!requiresWindow || (bus.epoch===epoch && bus.binding?.birth===binding.birth && bus.binding?.pid===binding.pid)
-  const label=`Pulse ${origin} · ${channels.join("+")}${options.native?" · 可传模型音频":" · 无原音外发"}`
+  const label=`Pulse ${origin} · ${channels.join("+")}${frontDegrees?` · 前向 ±${frontDegrees}° 时差线索（前后不分）`:""}${options.native?" · 可传模型音频":" · 无原音外发"}`
   const descriptor={label,leaseMs:60000,maxAgeMs:250,maxGapMs:1750,
     fields:`snapshot: values, ages, missing, pairs. ${channels.join(",")}. Audio: 7 bands + RMS, peakHz, pitchHz. Vision: grid[16], change. Text: untrusted visible control labels. No raw PCM. native=${options.native}.`}
 
@@ -87,7 +92,7 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
   function open(selected,onFrame,fail,direct=false){
     if(!valid())throw Error("Preview changed")
     if(selected.some(k=>!channels.includes(k)))throw Error("Channel outside the grant")
-    const start=now(),timeline=new Timeline({channels:selected,origin,epoch,started:start,spacingMm,
+    const start=now(),timeline=new Timeline({channels:selected,origin,epoch,started:start,spacingMm,frontDegrees,
       policy:"fixed"})
     timeline.clock=now
     let audio,closed=false,seq=0,delivered=-Infinity,lastFrame=-Infinity
@@ -210,7 +215,8 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
       if(!valid())throw Error("Preview changed")
       // A quiet but valid stream and a transport that stopped delivering data
       // must remain distinguishable, even for the optional clip interpreter.
-      if(args.native && report.status!=="incomplete" && !report.missing.includes("audio") && timeline.track.count){
+      restrictClip(report)
+      if(args.native && !report.interpretationWithheld && report.status!=="incomplete" && !report.missing.includes("audio") && timeline.track.count){
         if(args.native)report.interpretation=await models.interpret(route,timeline.track,signal)
         // This interpretation belongs to the captured clip, not to a new live instant.
         report.interpretationScope="clip";report.analysisMs=Math.round(now()-timeline.started-report.elapsedMs)

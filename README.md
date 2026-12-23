@@ -6,13 +6,13 @@
 
 所有用户下载同一份程序。个人非商业使用无需登记或激活。取得书面商业许可后，按双方约定的范围使用。
 
-[下载 Windows 安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-preview.4/dsh-pulse-0.3.0-preview.4-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 Windows 安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-preview.5/dsh-pulse-0.3.0-preview.5-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 ## 安装与首次使用
 
 需要 Windows x64、交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或以上以及兼容 DSH。验证环境为 DSH 0.3.0-rc.2、Node 24。中文语音另需系统 zh-CN 桌面语音引擎；跟踪外部窗口里的复杂图案需要能通过 `python -I` 导入 NumPy 和 OpenCV。
 
-1. 在 [Pulse 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.4) 下载以 `windows-x64.zip` 结尾的附件并完整解压。附件带 JavaScript 运行依赖和 QuickJS 组件，不含 DSH、Node.js、Python 或系统语音引擎，GitHub 自动生成的 Source code 包需要自行安装依赖。
+1. 在 [Pulse 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.5) 下载以 `windows-x64.zip` 结尾的附件并完整解压。附件带 JavaScript 运行依赖和 QuickJS 组件，不含 DSH、Node.js、Python 或系统语音引擎，GitHub 自动生成的 Source code 包需要自行安装依赖。
 2. 在 DSH 的“插件 → 添加插件”中选择包含 `package.json` 的解压目录。使用本地链接期间保留该目录。
 3. 输入 `/pulse`。先选一个自己的测试窗口，点“仅预览所选窗口”。预览不需要 Python。安装视觉依赖后再尝试复杂图案跟踪。
 
@@ -23,11 +23,16 @@
 | 快速预览，配合框选和跟随 | `/pulse uniform precise` |
 | 核对可见记录或已有操作回执 | `/pulse verify` |
 | 要求远端响应有顺序证明 | `/pulse verify api 来源名 ordered` |
+| 查同窗记录与音源 | `/pulse listen sources` |
 | 查看状态 | `/pulse status` |
 | 停止观察或未完成的操作 | `/pulse stop` |
 | 关闭面板后再换模式 | `/pulse close` |
 
 停止不能撤销已经提交给其他程序的操作。默认不开启麦克风或模型传图。启用模型后，任务文字和所选内容可能发送给所配置的模型服务，第三方可能单独收费。
+
+## 同名、同貌和旁声
+
+需要区分外观相同的对象时，先用 `/pulse listen sources` 查看支持同窗场景的应用。在 `follow scene` 的对象列表后加 `records=来源名`。实例变化时停止跟随；缺少证明时不显示位置。标定双麦克风还可用 `pair=100 front=20` 获取前向声学线索。方向不等于说话人身份，不影响紧急停止。[使用方式与接入要求](SOURCES.zh.md)。
 
 ## 核对上次操作
 

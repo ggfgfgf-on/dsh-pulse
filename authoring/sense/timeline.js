@@ -1,4 +1,5 @@
 import {z} from "zod"
+import {restrictClip} from "./front-evidence.js"
 import {AudioTrack} from "./acoustics.js"
 import {EchoReducer} from "./echo.js"
 import {optionalClock} from "./advisors.js"
@@ -18,7 +19,7 @@ export const request=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("sample"),source:z.string().uuid(),mode:modes.default("window"),
     channels:select,durationMs:z.number().int().min(100).max(3000).default(1200),tags:z.boolean().optional(),native:z.boolean().optional()}),
   z.strictObject({action:z.literal("replay"),input:z.strictObject({cell:z.number().int().min(1).max(16).optional(),frames:z.array(tick).min(1).max(128),
-    spacingMm:z.number().min(35).max(300).optional()}),channels:select,policy:z.enum(["fixed","auto","discover"]).default("fixed"),tags:z.boolean().optional()}),
+    frontDegrees:z.number().int().min(10).max(45).optional(),spacingMm:z.number().min(35).max(300).optional()}),channels:select,policy:z.enum(["fixed","auto","discover"]).default("fixed"),tags:z.boolean().optional()}),
   z.strictObject({action:z.literal("speak"),text:z.string().trim().min(1).max(300)})
 ])
 
@@ -35,9 +36,9 @@ function motion(now,old,dt){
 }
 
 export class Timeline {
-  constructor({origin,channels:enabled,spacingMm,policy="fixed",epoch,started,cell}){
+  constructor({origin,channels:enabled,spacingMm,frontDegrees,policy="fixed",epoch,started,cell}){
     this.enabled=new Set(enabled);this.origin=origin;this.epoch=epoch;this.started=started
-    this.track=new AudioTrack({spacingMm:origin==="mic"?spacingMm:null})
+    this.track=new AudioTrack({spacingMm:origin==="mic"?spacingMm:null,frontDegrees})
     this.cadence=null;this.unavailable=false;this.policy=policy
     if(policy==="auto"||policy==="discover"){
       try{this.cadence=optionalClock(policy,cell)}catch{this.unavailable=true}
@@ -137,7 +138,7 @@ export class Timeline {
 }
 
 export async function replay(args,signal){
-  const {frames,spacingMm}=args.input
+  const {frames,spacingMm,frontDegrees}=args.input
   if(args.tags||args.input.voiceHint||args.input.enhance||args.input.vad||args.input.steady)throw Error("voiceHint and local classifier models are not included in this build")
   if(args.input.cell!==undefined&&args.policy!=="auto")throw Error("cell requires policy:auto")
   const enabled=args.channels??channels.filter(k=>frames.some(f=>f[k==="audio"?"pcm16":k]!==undefined))
@@ -147,11 +148,13 @@ export async function replay(args,signal){
     throw Error("Auto cell timing needs a vision frame: provide 16 normalized luminances and enable vision, or omit cell")
   if(!enabled.length)throw Error("No observations in replay")
   const origin=frames.find(f=>f.pcm16)?.origin??"mix"
+  if(frontDegrees!==undefined&&(!enabled.includes("audio")||origin!=="mic"||!spacingMm||!frames.some(f=>f.pcm16)||frames.some(f=>f.pcm16&&!f.stereo)))
+    throw Error("frontDegrees requires calibrated stereo mic replay")
   const reference=frames.some(f=>f.reference16!==undefined)
   if(reference && (origin!=="mic"||!enabled.includes("audio")||frames.some(f=>!!f.pcm16!==!!f.reference16||f.stereo)))
     throw Error("A reference requires aligned mono microphone replay on every audio frame")
   const echo=reference?new EchoReducer():null
-  const timeline=new Timeline({origin,channels:enabled,spacingMm,policy:args.policy,cell:args.input.cell,epoch:1,started:0})
+  const timeline=new Timeline({origin,channels:enabled,spacingMm,frontDegrees,policy:args.policy,cell:args.input.cell,epoch:1,started:0})
   let last=-1,end=0,audioEnd=0,latency=0
   const sequence=[]
   let stereo
@@ -199,6 +202,7 @@ export async function replay(args,signal){
     }
     const result=timeline.report(end)
     if(echo)result.echo=echo.summary()
+    restrictClip(result)
     signal.throwIfAborted()
     return {source:"replay",...result}
   } finally {echo?.close();timeline.close()}

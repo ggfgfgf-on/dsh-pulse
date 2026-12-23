@@ -2,6 +2,8 @@
 
 [浏览研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research) · [第 50 版数据卷](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.54) · [安装 Pulse](README.md) · [商业授权](COMMERCIAL.md)
 
+[第 52 版白皮书](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/pulse-hybrid/WHITEPAPER-v0.56.zh.md) · [同窗与方向实测](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/source-continuity) · [第 52 版附件](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.56)
+
 [第 51 版白皮书](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/pulse-hybrid/WHITEPAPER-v0.55.zh.md) · [响应顺序实测与失败记录](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/causal-reads) · [当期报告与复盘](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.55)
 
 **个人用户和获得书面商业许可的用户使用同一份程序。** 研究分支是实验记录，不会因为获得商业许可自动启用，也无需复制到插件目录。项目权利人保留著作权；使用 Pulse 原创研究代码、模型及资料从事商业活动，也须事先明确取得覆盖相应范围的书面授权。第三方材料遵从各自许可。

@@ -15,7 +15,8 @@ const guide=[
   "The user can run /pulse verify to see read-only checks for visible DOM items and supported application receipts. Only the user can start, accept or decline a check. A matching value is not an operation receipt or permission.",
   "event: sound activity, visual motion or a label/state change. unpaired-event means sound evidence without a matching trigger; incomplete means a missing or interrupted stream. audioHistory.current describes the last block only; see coverage for window gaps.",
   "Each grant is consumed once: sample, pulse_skill watch/review or for a structure source pulse_chain review/practice. Unknown target? Sample to obtain key/instance/role, then renew; stop if no stable instance.",
-  "replay: input:{frames:[{atMs,text?,vision?:16 normalized luminances,structure?:{stage,pending?,count?},pcm16?:base64 16 kHz LE,stereo?,origin?:mic|app|mix,receivedMs?}],spacingMm?}. At most 3 s. Use fixed, auto or discover. Optional input.cell (1..16) is for auto only. Only use timing advice for sampling, never as a target or identity. Replay is never live. This edition has no classifier or voiceHint models.",
+  "replay: input:{frames:[{atMs,text?,vision?:16 normalized luminances,structure?:{stage,pending?,count?},pcm16?:base64 16 kHz LE,stereo?,origin?:mic|app|mix,receivedMs?}],spacingMm?,frontDegrees?}. At most 3 s. Use fixed, auto or discover. Optional input.cell (1..16) is for auto only. Only use timing advice for sampling, never as a target or identity. Replay is never live. This edition has no classifier or voiceHint models.",
+  "Optional mic pair=100 front=20 (replay: stereo mic, spacingMm:100, frontDegrees:20): 80–300 mm, half-angle 10–45 degrees. Use mode window. audioHistory.front cannot distinguish front from rear. Uncertain or off-axis clips withhold optional native interpretation. Never infer a speaker or trigger an action.",
   "For mono mic replay only, optional reference16 in every audio frame is aligned PCM16 of the same length. echo.overlapCandidate is not speech recognition. ambiguous means nearby events cannot be uniquely paired.",
   "For speech output the user enables one message with /pulse voice, then speak with plain text. It does not authorize audio capture."
 ].join("\n")
@@ -67,12 +68,15 @@ export class Senses {
       const web=this.ctx?.tools?.get("browser_evaluate",agent)?"网页：/pulse listen dom（先打开受控浏览器目标页）。":"当前宿主没有可用的浏览器工具。"
       const api=names.length?`应用：${names.join("、")}。示例：/pulse listen api ${names[0]}。`:"当前没有注册应用接口。"
       const supported=this.readers.associationNames()
+      const scenes=this.readers.sceneNames()
       const association=supported.length?`可核对记录实例：${supported.join("、")}。在 /pulse react 记录规则版本 后加 api ${supported[0]}。`:"没有声明实例核对能力的来源；record 规则不能启动。"
-      return [web,api,association,"默认只读结构；加 text 可读可见标签。已支持对账的应用可加 history，按工作区保留核验统计。",
+      const scene=scenes.length?`可核对同窗场景：${scenes.join("、")}。在对象列表后加 records=${scenes[0]}。`:"当前没有支持 records 的同窗场景来源；省略时只看外观。"
+      return [web,api,association,scene,"默认只读结构；加 text 可读可见标签。已支持对账的应用可加 history，按工作区保留核验统计。",
         "核对当前值或独立回执：/pulse verify。只读，不改变业务状态。",
         "应用名表示有只读接口，不保证支持同窗分镜日志。支持时可用 /pulse story motion api 名称。",
         "如需按步骤确认同一对象，可让主模型用 pulse_chain 复查。只有独立应用核验的练习才会累计。",
         "窗口：/pulse listen view 或 /pulse listen text。声音：/pulse listen app、mic 或 mix。",
+        "已标定双麦：/pulse listen mic pair=100 front=20（间距 100 mm、半角 20°）。只核对时差，不能区分前后或识别说话人。",
         "每次授权限用一次，60 秒有效。/pulse stop 可撤销。"].join("\n")
     }
     this.verification.revoke(agent)
@@ -113,7 +117,8 @@ export class Senses {
     return `已开放一次${names[options.origin]}观察，60 秒内可用，最多 3 秒。`+
       (options.channels.includes("text")?"可读取最多 8 个控件名称。":"")+
       (options.channels.includes("vision")?"附 4×4 亮度格。":"")+(options.channels.includes("structure")?"附面板状态。":"")+
-      (route?"允许将短音频交给当前模型适配器。":"不发送录音。")+" /pulse stop 取消。"
+      (options.frontDegrees?`核对时差是否与前向 ±${options.frontDegrees}° 相容，不能区分前后或识别说话人。`:"")+
+      (route?(options.frontDegrees?"只有整段时差相容且音频完整才允许交给当前模型适配器。":"允许将短音频交给当前模型适配器。 "):"不发送录音。")+" /pulse stop 取消。"
   }
   async invoke(raw,agent,workspace,signal){
     if(!agent?.id||!workspace)throw Error("Missing Pulse session")
@@ -128,7 +133,7 @@ export class Senses {
     if(args.action==="list")return {guide,canSpeak,localLabels:false,nativeAudio:!!this.routes.current(agent),
       clocks:[],
       liveAdvisors:samplingCatalog(),
-      structured:{browser:!!this.ctx?.tools?.get("browser_evaluate",agent),adapters:this.readers.names(),verification:this.readers.verificationNames()},
+      structured:{browser:!!this.ctx?.tools?.get("browser_evaluate",agent),adapters:this.readers.names(),scene:this.readers.sceneNames(),verification:this.readers.verificationNames()},
       sources:this.feeds.list(agent,workspace).filter(f=>f.direct)}
     if(args.action==="speak"){
       if(!canSpeak)throw Error("用户可在普通面板输入 /pulse voice 开放一次播报。")
