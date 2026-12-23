@@ -138,7 +138,7 @@ export class Timeline {
 
 export async function replay(args,signal){
   const {frames,spacingMm}=args.input
-  if(args.tags||args.input.voiceHint||args.input.enhance||args.input.vad||args.input.steady)throw Error("voiceHint and local classifier models are not included in the personal edition")
+  if(args.tags||args.input.voiceHint||args.input.enhance||args.input.vad||args.input.steady)throw Error("voiceHint and local classifier models are not included in this build")
   if(args.input.cell!==undefined&&args.policy!=="auto")throw Error("cell requires policy:auto")
   const enabled=args.channels??channels.filter(k=>frames.some(f=>f[k==="audio"?"pcm16":k]!==undefined))
   if(args.policy==="discover"&&(!enabled.includes("vision")||!frames.some(f=>f.vision)))

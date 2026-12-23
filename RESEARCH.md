@@ -1,8 +1,10 @@
 # Pulse 研究资料和模型
 
-[浏览研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research) · [固定版数据卷](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.54) · [个人版安装](README.md) · [商业授权](COMMERCIAL.md)
+[浏览研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research) · [第 50 版数据卷](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.54) · [安装 Pulse](README.md) · [商业授权](COMMERCIAL.md)
 
-**个人用户和获得书面商业许可的用户使用同一份程序。** 当前没有额外的企业功能包。研究分支是实验记录，不会因为获得商业许可自动启用，也无需复制到插件目录。项目权利人保留著作权；使用 Pulse 原创研究代码、模型及资料从事商业活动，也须事先明确取得覆盖相应范围的书面授权。第三方材料遵从各自许可。
+[第 51 版白皮书](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/pulse-hybrid/WHITEPAPER-v0.55.zh.md) · [响应顺序实测与失败记录](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/causal-reads) · [当期报告与复盘](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.55)
+
+**个人用户和获得书面商业许可的用户使用同一份程序。** 研究分支是实验记录，不会因为获得商业许可自动启用，也无需复制到插件目录。项目权利人保留著作权；使用 Pulse 原创研究代码、模型及资料从事商业活动，也须事先明确取得覆盖相应范围的书面授权。第三方材料遵从各自许可。
 
 | 位置 | 能找到什么 |
 |---|---|
@@ -13,7 +15,7 @@
 
 ## 研究参数
 
-[685 条模型条目](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/MODELS.json)包括 628 种不同的文件摘要，含不同种子、轮次、失败候选和副本。四份曾与个人版分开的研究运行权重可直接查看或下载：
+[685 条模型条目](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/MODELS.json)包括 628 种不同的文件摘要，含不同种子、轮次、失败候选和副本。四份独立的研究运行权重可直接查看或下载：
 
 - [dual1.f32](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/dsh-pulse/authoring/sense/dual1.f32)
 - [dual2.f32](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/dsh-pulse/authoring/sense/dual2.f32)

@@ -1,4 +1,4 @@
-# Pulse 个人版使用说明
+# Pulse 使用说明
 
 ## 从本地练习开始
 
@@ -12,7 +12,7 @@
 - `/pulse auto` 和 `/pulse discover`：仅在画面周期与局部变化符合条件时调整采样间隔。没有可靠候选时退回固定间隔。
 - `/pulse listen view`：向当前会话临时开放窗口预览的亮度变化。`/pulse listen app`、`/pulse listen mic`、`/pulse listen mix` 分别用于明确选择应用声音、麦克风和系统混音。音频证据不等于发令者身份。
 
-个人版不提供研究模式 `duplex`、`periodic`、`event`、`ct01`、`loop02` 或基于额外模型的声音 `tags`、`voiceHint`。这不影响显示器预览、系统语音命令和免模型的声音特征。无需从其他版本复制模型。
+安装包不包含研究模式 `duplex`、`periodic`、`event`、`ct01`、`loop02` 或基于额外模型的声音 `tags`、`voiceHint`。这不影响显示器预览、系统语音命令和免模型的声音特征。无需从其他版本复制模型。
 
 ## 让主模型核对结果
 
@@ -25,8 +25,8 @@
 ## 常见问题
 
 - 看不到命令：核对插件已启用、当前宿主版本兼容、解压目录没有移动，且选择的是包含插件清单的目录。
-- 从源码包加载时找不到依赖：在该目录执行 `npm ci --ignore-scripts --no-audit --no-fund`，或改用附带运行依赖的个人版 ZIP。
+- 从源码包加载时找不到依赖：在该目录执行 `npm ci --ignore-scripts --no-audit --no-fund`，或改用附带运行依赖的Windows ZIP。
 - 视觉组件不可用：核实当前 DSH 可访问的 Python 环境能执行 `python -I -c "import numpy, cv2"`。
 - 切换模式：先执行 `/pulse close`，再打开新面板。不要把预览结果用于未经核实的提交。
 
-[返回首页](README.md) · [个人许可](LICENSE) · [商业授权](COMMERCIAL.md)
+[返回首页](README.md) · [使用许可](LICENSE) · [商业授权](COMMERCIAL.md)

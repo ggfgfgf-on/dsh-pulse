@@ -99,7 +99,7 @@ export class Senses {
     this.granting.delete(agent)
     const route=options.native?this.routes.current(agent):null
     if(options.native && !route)throw Error("当前主模型没有注册原生音频接口。可选只读声学特征。")
-    if(options.tags)throw Error("个人版不带声音分类模型。请省略 tags，使用只读声音特征。")
+    if(options.tags)throw Error("安装包不含声音分类模型。请省略 tags，使用只读声音特征。")
     const stamp=Symbol(),bus=session?.bus,epoch=bus?.epoch
     this.granting.set(agent,stamp)
     const exe=!options.channels.includes("audio")?null:await this.native.build()
@@ -122,7 +122,7 @@ export class Senses {
     if(!parsed.success)throw Error(`Invalid ${parsed.error.issues[0].path.join(".")||"input"}. Start with list.`)
     const args=parsed.data
     const voice=this.voice.get(agent)
-    if(args.tags)throw Error("Local labels are not included in the personal edition")
+    if(args.tags)throw Error("Local labels are not included in this build")
     const canSpeak=!!(voice && voice.workspace===workspace && voice.until>performance.now() &&
       voice.epoch===voice.session.bus.epoch && !voice.session.life.signal.aborted)
     if(args.action==="list")return {guide,canSpeak,localLabels:false,nativeAudio:!!this.routes.current(agent),

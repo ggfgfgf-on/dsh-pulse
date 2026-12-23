@@ -14,7 +14,7 @@ const reason={scene:"场景变化，重新寻找",searching:"未找到稳定反�
 export function optionalClock(policy,cell){
   if(policy==="discover")return new DiscoveryClock()
   if(policy==="auto")return new AutoClock(cell)
-  throw Error("Unsupported personal edition clock")
+  throw Error("Unsupported sampling clock")
 }
 
 export function samplingCatalog(){

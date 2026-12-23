@@ -17,7 +17,7 @@ test("unavailable research modes never start a panel or accept a pending action"
   }
 })
 
-test("the personal edition lists runnable clocks and rejects unsupported model requests",async t=>{
+test("the plugin lists runnable clocks and rejects unsupported model requests",async t=>{
   const feed=new Observations(),svc=new Senses(feed),agent={id:"local"}
   t.after(async()=>{await svc.close();feed.close()})
   const call=args=>svc.invoke(args,agent,"test",AbortSignal.timeout(4000))

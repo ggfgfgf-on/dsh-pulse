@@ -17,7 +17,8 @@
 支持该能力的宿主适配器会在 `/pulse verify` 中列出。假设名称为 `orders`：
 
 - `/pulse verify api orders`：读取这次操作的当前记录，按操作号查独立业务回执，再复读。
-- `/pulse verify api orders dom`：同时核对受控网页和应用记录。需要已打开目标网页，并由适配器指定网页来源。
+- `/pulse verify api orders dom`：同时核对受控网页和应用记录。需要已打开目标网页，并由适配器指定网页来源。没有配置网页来源时，可去掉 `dom` 只核对应用。
+- `/pulse verify api orders ordered`：要求远端顺序证据。若来源不支持，停止核验，不读取记录或查询回执。与网页交叉核对时写 `api orders dom ordered`。
 - `/pulse stop`：撤销当前核验和待处理选择。不能撤销已经交给其他程序的写入。
 
 只有操作、持有代次、对象、前后状态、变动次数及版本相符才报告已生效。明确拒绝、处理中、没有结果分别报告。会话和来源一旦失效，重新核对。时效按最早证据计算，达到 350 ms 不再采用；全程最多 2.5 秒。
@@ -26,7 +27,7 @@
 
 ## 给应用适配器开发者
 
-仅由受信的宿主代码使用 `ctx.get("pulseObservations").registerReader({name, verification:true, open})`。模型、页面和用户输入不能自行提供回执。以下为接口约定，个人版没有与特定商业软件绑定。
+仅由受信的宿主代码使用 `ctx.get("pulseObservations").registerReader({name, verification:true, open})`。模型、页面和用户输入不能自行提供回执。以下为接口约定，Pulse 没有与特定商业软件绑定。
 
 - `open({agent,workspace,purpose,signal})` 在 `purpose === "verify"` 时，从应用本身选取当前会话内的待核操作，返回 `{binding, verification, read, resolveOperation}`。每次核验重新绑定；不得把历史缓存当作当前读数。
 - `binding` 是 `{instance,version,context}`。`verification` 包括下例中的 `intent` 字段和时钟类型。记录键、角色、实例、状态与操作号只用 1–80 位字母、数字、下划线、点、冒号或短横线，记录键不能以 `local:` 开头。不要让这些标识包含私人数据。
@@ -48,6 +49,16 @@ const receipt = {...intent, binding, challenge, owner:2, revision:7,
 远端使用 `clock:"remote"`，应用读数和独立回执都须带 `clock:{sentMs,receivedMs,remoteMs,sampleMs}`。前两项是宿主在**本次**请求内用 `performance.now()` 取得的单调毫秒时刻；后两项是同一远端时钟内的应答和采样时刻。往返不确定性上限 80 ms；同轮三次应答须存在共同的时钟偏移区间。此检查限制可用年龄，不验证适配器本身的真实性。
 
 启用 `dom` 交叉核对时，`origin` 必须是预先配置的完整 HTTP(S) 来源。网页根元素 `data-pulse-source`、`data-pulse-version`、`data-pulse-context` 分别对应 `binding.instance`、`version`、`context`，`data-pulse-revision` 与当前记录修订号一致。需显式提供记录键、实例及状态。应用和页面即使相符也不能代替业务流水。
+
+## 可选：核对远端响应顺序
+
+当适配器能从同一可信服务取得连续的回答时，在 `verification` 中同时声明 `clock:"remote"` 和 `streamId`。这个短标识由服务在进程启动或时间域重建时更新，不能填固定的主机地址。普通命令会自动采用此检查；需要禁止降级时，在命令最后加 `ordered`。
+
+1. 应用的两次 `read` 和中间的 `resolveOperation` 各收到不同的 `challenge`。服务必须在这次请求期间重新读取，并在三次响应的顶层分别返回 `evidence:{streamId,sequence,challenge}`。回执原有顶层 `challenge` 也必须保留。
+2. `sequence` 是服务为本时间域产生的严格递增、安全非负整数。三次响应不得复用，序号允许跳跃。采样必须发生在本次请求发出后，且不得早于上一份应答；三次时钟仍须共同满足原有校准区间、80 ms 往返上限和 350 ms 证据时效。
+3. 选择采用当前值、或之后一次比对基准时，也必须在同一来源代次内使用更新的序号。服务重启、换持有者或工作区变化时请从头核对。超时或断连不表示原操作失败，核验不会补发。
+
+旧适配器未声明 `streamId` 时沿用原检查，不提供这层顺序保证。不能只在客户端给旧记录重新编号。该约定不验证服务真实性，也不授予写入权。
 
 ## 可选：本地只读窗口
 

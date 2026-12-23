@@ -21,3 +21,13 @@ node experiments/reproduce.mjs
 本目录和普通程序不含历史研究档案，也不内置 `dual1.f32`、`dual2.f32`、`clock.f32`、`voice-head.npz`。公开测试针对本仓库版本；研究版能力不能据此推断。
 
 个人非商业使用和商业授权使用共用同一公开安装包。另有[研究分支及数据卷](../RESEARCH.md)供独立查阅与复现。许可范围见[商业授权](../COMMERCIAL.md)和[协议](../LICENSE)。
+
+## 核对远端顺序
+
+从项目根目录运行下面的示范。需要包内运行依赖，用源码时先按[安装说明](../README.md)还原依赖。演练只在内存构造数据，不联网、不打开窗口或操作应用。
+
+```sh
+node experiments/ordered.mjs
+```
+
+`current` 三次响应齐全；`old` 返回首次读数时的标识；`restart` 中途换服务代次；`unsupported` 未提供顺序检查能力。最后一项必须在读取前拒绝。每行 `OK` 表示断言符合预期，不代表执行过真实业务。真实跨进程试验见[研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/causal-reads)。

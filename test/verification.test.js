@@ -15,7 +15,7 @@ function rig(t){
   x.register=()=>senses.readers.register({name:"jobs",verification:true,open:async({purpose})=>{
     assert.equal(purpose,"verify")
     return {binding,openReadWindow:x.openWindow,verification:{...intent,clock:x.mode},read:async opt=>{assert.equal(opt.text,false);return x.read(++x.reads,opt)},
-      resolveOperation:async({challenge,signal})=>({challenge,...await x.resolve(++x.queries,signal)})}
+      resolveOperation:async({challenge,signal})=>({challenge,...await x.resolve(++x.queries,signal,challenge)})}
   }})
   x.drop=x.register();x.call=(raw="verify api jobs",agent=owner,workspace="site")=>senses.command(raw,null,agent,workspace,AbortSignal.timeout(3500))
   x.offer=async()=>{proof.state="settled";proof.changes=null;const reply=await x.call();assert.match(reply,/由谁写入/);return reply.match(/verify adopt [a-f0-9]{12}/)[0]}
@@ -165,4 +165,96 @@ test("remote clocks never use a local protected window",async t=>{
   const time=()=>{const n=performance.now();return {remoteMs:n,sampleMs:n,sentMs:n,receivedMs:n}}
   x.read=()=>({...x.row,clock:time()});x.resolve=()=>({...x.proof,clock:time()})
   assert.match(await x.call(),/已生效/);assert.equal(opens,0);assert.equal(x.reads,2)
+})
+
+function ordered(t,patch=()=>{}){
+  const x=rig(t),requests=[];x.mode="remote";x.intent.streamId="source-A"
+  x.counter=0;x.sent=requests
+  function observe(obj,challenge){
+    const sentMs=performance.now()+x.time,sampleMs=sentMs+17000
+    const evidence={streamId:x.intent.streamId,sequence:++x.counter,challenge}
+    const clock={sentMs,receivedMs:performance.now()+x.time,remoteMs:sampleMs,sampleMs}
+    requests.push(challenge)
+    const value={...obj,evidence,clock};patch(requests.length,value,requests);return value
+  }
+  x.read=(_,opt)=>observe(x.row,opt.challenge);x.resolve=(_,signal,challenge)=>observe(x.proof,challenge)
+  return x
+}
+
+test("a verified sequence allows gaps and one independent challenge per response",async t=>{
+  const x=ordered(t,(n,v)=>{v.evidence.sequence=n*7})
+  assert.match(await x.call(),/已生效.*三次响应顺序已核对/);assert.equal(new Set(x.sent).size,3)
+  assert.ok(x.sent.every(q=>typeof q==="string"&&q.length===36))
+})
+
+test("replaying either read or the journal cannot substitute for a fresh reply",async t=>{
+  for(const n of [1,2,3]){
+    const x=ordered(t,(i,v)=>{if(i===n)v.evidence.challenge="12345678-1234-4abc-8def-123456789abc"})
+    await assert.rejects(x.call(),/不属于本次查询/);assert.equal(x.sent.length,n)
+  }
+})
+
+test("the next response must advance in one clock generation",async t=>{
+  for(const [delta,reason] of [[{streamId:"source-B"},/服务已重启/],[{sequence:1},/序号重复/],[{sequence:0},/序号重复/]]){
+    const x=ordered(t,(i,v)=>{if(i===2)Object.assign(v.evidence,delta)})
+    await assert.rejects(x.call(),reason);assert.equal(x.reads,1)
+  }
+})
+
+test("omitted evidence, a pre-query sample and a cross-source time jump never confirm",async t=>{
+  for(const [change,rejection]of [[v=>delete v.evidence,/本次查询/],[v=>v.clock.sampleMs-=20,/较早的快照|区间不一致/],
+    [v=>{v.clock.remoteMs+=50;v.clock.sampleMs+=50},/区间不一致/]]){
+    const x=ordered(t,(i,v)=>{if(i===2)change(v)});await assert.rejects(x.call(),rejection)
+  }
+})
+
+test("a local adapter cannot silently claim remote ordering",async t=>{
+  const x=ordered(t,(_,v)=>{v.evidence.streamId="undeclared";v.evidence.challenge="12345678-1234-4abc-8def-123456789abc"});x.mode="local";await assert.rejects(x.call(),/只适用于远端/);assert.equal(x.reads,0)
+  x.mode="remote";delete x.intent.streamId;await assert.rejects(x.call(),/未声明远端/)
+})
+
+test("one-use adoption and subsequent comparison require newer observations",async t=>{
+  const x=ordered(t);const first=await x.offer();x.counter=0;await assert.rejects(x.call(first),/序号重复/);await assert.rejects(x.call(first),/已用过/)
+  const next=await x.offer();assert.match(await x.call(next),/已采用/);x.counter-=1;await assert.rejects(x.call(),/序号重复/)
+  const fresh=await x.offer();assert.match(await x.call(fresh),/已采用/);assert.match(await x.call(),/基准一致/)
+})
+
+test("restarting the source invalidates adoption even when the row has not changed",async t=>{
+  const x=ordered(t);const code=await x.offer();x.intent.streamId="source-B"
+  await assert.rejects(x.call(code),/现场已变/);assert.equal(x.sent.length,3);assert.equal(x.senses.describe(x.owner),"")
+})
+
+test("fresh remote evidence never overrides receipt ownership or an in-flight state",async t=>{
+  const x=ordered(t);x.proof.owner++;await assert.rejects(x.call(),/持有代次/)
+  x.proof.owner--;x.proof.state="pending";x.proof.changes=null;assert.match(await x.call(),/仍在处理/)
+  assert.equal(x.senses.describe(x.owner),"")
+})
+
+test("an invalid verify command leaves the valid selection and its baseline intact",async t=>{
+  const x=rig(t),code=await x.offer()
+  for(const raw of ["verify api","verify api jobs extra","verify dom local:1 x row x","verify dom k x row ???"])
+    await assert.rejects(x.call(raw),/核验参数不正确.*有效选择/)
+  assert.match(await x.call(code),/已采用/);await assert.rejects(x.call("verify dom"),/核验参数/)
+  assert.match(await x.call(),/基准一致/)
+})
+
+test("a missing DOM binding is explained before requesting a browser read",async t=>{
+  const x=rig(t);x.senses.verification.ctx.tools={get:()=>true,execute:()=>assert.fail("unexpected page request")}
+  assert.match(await x.call("verify"),/已配置网页地址/)
+  await assert.rejects(x.call("verify api jobs dom"),/没有配置网页来源.*去掉 dom/)
+  assert.equal(x.reads+x.queries,0)
+})
+
+test("requiring ordered responses never falls back to plain or local reads",async t=>{
+  for(const mode of ["local","remote"]){
+    const x=rig(t);x.mode=mode;assert.match(await x.call("verify"),/追加 ordered/)
+    await assert.rejects(x.call("verify api jobs ordered"),/不支持远端顺序核验/);assert.equal(x.reads+x.queries,0)
+  }
+  const x=ordered(t);assert.match(await x.call("verify api jobs ordered"),/已生效.*三次响应顺序已核对/)
+})
+
+test("a strict selection must recheck the same capability on adoption",async t=>{
+  const x=ordered(t);x.proof.state="settled";x.proof.changes=null
+  const code=(await x.call("verify api jobs ordered")).match(/verify adopt [a-f0-9]{12}/)[0]
+  delete x.intent.streamId;await assert.rejects(x.call(code),/不支持远端顺序核验/);assert.equal(x.sent.length,3)
 })
