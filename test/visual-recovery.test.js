@@ -46,8 +46,8 @@ test("summary checks workspace both while observing and after a successful run",
     const ctl=new AbortController();const t=f.current={root,id:5,pid:3,birth:"11",flash:"direct",sent:true,started:{reject(){}},
       processed:4,rule:{id:"internal-example",rev:1,rule:full,signal:ctl.signal,release(){}},onChange:()=>{},gate:new LocalReaction(full)}
     if(after)f.finish(t,"end");assert.match(await f.checkedSummary(),/internal-example/);sent.length=0
-    root="B";assert.equal(await f.checkedSummary(),"");assert.equal(f.current,null);assert.doesNotMatch(JSON.stringify(sent),/internal-example/)
-    root="A";assert.equal(await f.checkedSummary(),"");await f.close()
+    root="B";assert.match(await f.checkedSummary(),/上次观察已结束/);assert.equal(f.current,null);assert.doesNotMatch(JSON.stringify(sent),/internal-example/);assert.doesNotMatch(await f.checkedSummary(),/internal-example/)
+    root="A";assert.match(await f.checkedSummary(),/上次观察已结束/);await f.close()
   }
 })
 

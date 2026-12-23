@@ -39,6 +39,16 @@ test("fast statistics distinguish visible observations, feedback and the end of 
   assert.match(out.at(-1).text,/恢复常规预览/)
 })
 
+test("source revocation keeps only a redacted final statistics receipt",async t=>{
+  const {live,seed,call}=lab(t),entry=seed()
+  entry.processed=4;entry.skipped=2;entry.records={counts:{matched:3,missing:1,ambiguous:0,stale:0,changed:0},close(){}}
+  live.finish(entry,"association");live.current=null
+  const text=await live.checkedSummary()
+  assert.match(text,/上次观察已结束/);assert.match(text,/同窗记录相符 3 帧/);assert.match(text,/证据不足 1/)
+  assert.doesNotMatch(text,/item|card|binding|generation|source|internal-example/)
+  assert.equal((await call()).status,"inactive")
+})
+
 test("a high-rate request on an ordinary preview never starts a native capture",async t=>{
   const {live,signal,out}=lab(t)
   for(const [cadence,precise] of [["fixed80",false],["adaptive",true],["periodic",true]]){

@@ -77,7 +77,7 @@ function freshness(t,clock=now()){
 }
 
 export class LiveFollow {
-  constructor(ctx,session,resolveReader){this.resolveReader=resolveReader;this.ctx=ctx;this.session=session;this.children=new Set()}
+  constructor(ctx,session,resolveReader){this.resolveReader=resolveReader;this.ctx=ctx;this.session=session;this.children=new Set();this.lastSummary=null}
   clearWarm(){
     const warm=this.warm;if(!warm)return
     this.warm=null;clearTimeout(warm.expire);warm.child.kill();warm.ready.reject(Error("预热已取消。"))
@@ -399,6 +399,10 @@ export class LiveFollow {
     if(t.viewPin){t.viewPin.signal.removeEventListener("abort",t.onChange);t.viewPin.release();t.viewPin=null}
     if(t.rule){t.rule.signal.removeEventListener("abort",t.onChange);t.rule.release()}
     const label=t.reason==="end"?(limit==="budget"?"帧预算用完":"时间到"):endReason(t)
+    const records=t.records?.counts
+    this.lastSummary={expires:now()+60000,text:
+      `上次观察已结束 · ${label} · ${t.elapsedMs} ms，${t.processed??0} 帧，跳过 ${t.skipped??0} 次。`+
+      (records?`同窗记录相符 ${records.matched} 帧，证据不足 ${records.missing}，歧义 ${records.ambiguous}，过期 ${records.stale}，变更 ${records.changed}。`:"")}
     t.seed=null;t.ocrLife?.abort()
     const canRecall=t.reason==="end"&&t.latest?.acquired===t.newest&&t.memo&&t.visible===t.terms?.length&&!t.again
     if(!canRecall)t.memo=null
@@ -453,7 +457,7 @@ export class LiveFollow {
     if(!app||!bus.binding||life.signal.aborted)throw Error("请先在采样面板选窗并点「仅预览所选窗口」。")
     if(this.current&&!this.current.done)throw Error("正在观察。请待本段结束，或先 /pulse stop。")
     const even=!!(pin?.objects&&pin.even)
-    this.drop(even);signal.throwIfAborted()
+    this.drop(even);this.lastSummary=null;signal.throwIfAborted()
     const t=this.current={...bus.binding,id:bus.epoch,source:randomUUID(),requestAt:now(),hz:find?.hz,flash:find?.flash,area:find?.area,appearances:0,conflicts:0,adaptive:!!find?.adaptive,region:area.data,terms,again:!!memory,phrase:terms?.find(q=>q.text)?.text,pickId:!find&&visual&&!match[2]?picked.pickId:null,uia:match?.[1]==="uia",visual,seconds,duration:1000*seconds,limit:(find?.flash?(["event","direct","rapid"].includes(find.flash)?120:60):find?.hz??12)*seconds,last:-1,newest:-1,
       tracker:find?.count?new VisualTracks(find.count):null,switchCount:0,limited:0,counts:{15:0,30:0,60:0},
       started:Promise.withResolvers(),received:0,skipped:0,processed:0,segments:0,paused:0}
@@ -536,9 +540,16 @@ export class LiveFollow {
     if(this.valid(t)&&t.root===root)return true
     this.finish(t,"scope");this.drop();return false
   }
+  finalSummary(){
+    const value=this.lastSummary
+    if(!value)return ""
+    if(value.expires<=now()){this.lastSummary=null;return ""}
+    return value.text
+  }
   async checkedSummary(){
     const t=this.current
-    if(!await this.checkScope(t)||!this.valid(t))return ""
+    if(!t)return this.finalSummary()
+    if(!await this.checkScope(t)||!this.valid(t))return this.finalSummary()
     return this.summary()
   }
   async read(signal){
@@ -570,7 +581,7 @@ export class LiveFollow {
     return elapsed>=250?Math.round(Math.min(t.hz,t.processed*1000/elapsed)*10)/10:null
   }
   summary(){
-    const t=this.current;if(!this.valid(t))return ""
+    const t=this.current;if(!this.valid(t))return this.finalSummary()
     if(t.flash)return flashText(t,t.done&&t.reason==="end"?(t.endedBy==="budget"?"帧预算用完":"时间到"):endReason(t))
     const why=freshness(t)
     if(t.hz){
