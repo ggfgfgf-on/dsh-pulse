@@ -1,0 +1,96 @@
+{
+ "version": 52,
+ "build": "0.3.0-preview.5",
+ "previous": "bea5294ca27451a2218cb5eccf0198e8b3e8c938",
+ "vision": {
+  "slotNames": [
+   "star",
+   "leaf"
+  ],
+  "threshold": 0.45,
+  "deadline": 120,
+  "holdMs": 300,
+  "arms": [
+   "visual",
+   "linked"
+  ],
+  "pilot": [
+   52000
+  ],
+  "formal": [
+   52011,
+   52012,
+   52013,
+   52014
+  ],
+  "trials": {
+   "steady": "两项保持原实例",
+   "swap": "第一项同貌替换",
+   "second": "第二项同貌替换",
+   "aba": "改回原实例但代次变化",
+   "hidden": "部分遮挡再出现",
+   "migrate": "容器改变",
+   "crowd": "同一位置出现竞争记录",
+   "aged": "快照不覆盖采集时刻",
+   "reset": "来源撤销后重新注册",
+   "rollback": "来源版本回退",
+   "cross": "相同数据跨窗口",
+   "blank": "证据暂缺后恢复"
+  }
+ },
+ "sound": {
+  "words": [
+   "停止",
+   "暂停",
+   "开始",
+   "绿色",
+   "慢一点",
+   "连续下翻",
+   null
+  ],
+  "levels": [
+   0.45,
+   0.85
+  ],
+  "pilot": [
+   {
+    "rates": [
+     -2,
+     2
+    ],
+    "seed": 52007
+   }
+  ],
+  "formal": [
+   {
+    "rates": [
+     -3,
+     -1,
+     1,
+     3
+    ],
+    "seed": 52101
+   },
+   {
+    "rates": [
+     -5,
+     0,
+     2,
+     4
+    ],
+    "seed": 52210
+   }
+  ],
+  "span": 20,
+  "spacing": 100,
+  "conditions": {
+   "front": "正前方目标语音",
+   "side": "仅侧方停止词",
+   "overlap": "正前方与侧方同说",
+   "reflection": "侧方停止词带反射",
+   "same": "同方向的停止干扰",
+   "dualMono": "单路复制成双声道"
+  },
+  "prior": "competing"
+ }
+}

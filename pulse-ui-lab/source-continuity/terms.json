@@ -1,0 +1,64 @@
+{
+ "envelope": [
+  "主程序",
+  "研究窗口",
+  "原始声场",
+  "追加声场"
+ ],
+ "status": {
+  "matched": "记录与外观相符",
+  "missing": "证据不足",
+  "stale": "过期或倒退",
+  "ambiguous": "记录竞争",
+  "changed": "实例变化",
+  "unavailable": "来源不同或失效",
+  "visual": "只看外观",
+  "ended": "本轮已结束"
+ },
+ "exits": {
+  "end": "观察结束",
+  "replaced": "实例变化后结束",
+  "association": "来源不符或已移除"
+ },
+ "fields": {
+  "front": "与前方时差相符",
+  "off-axis": "偏离前向",
+  "mixed": "方向冲突",
+  "duplicated": "双路相同",
+  "insufficient": "有效信息不足",
+  "uncertain": "方向不确定",
+  "plain": "保留原混音",
+  "residual": "旁路相减",
+  "abstain": "不报词",
+  "unsupported": "数据不适用"
+ },
+ "audio": {
+  "front": "正前方目标语音",
+  "side": "仅侧方停止词",
+  "overlap": "正前方与侧方同说",
+  "reflection": "侧方停止词带反射",
+  "same": "同方向的停止干扰",
+  "dualMono": "单路复制成双声道",
+  "direct": "直达声叠加",
+  "room": "叠声加反射",
+  "aligned": "近似同方向",
+  "move": "侧方中途换位",
+  "all": "所有条件"
+ },
+ "app": {
+  "A": "前向输入",
+  "B": "侧向输入",
+  "C": "方向冲突",
+  "D": "双声道复制",
+  "E": "静音",
+  "F": "包序中断"
+ },
+ "batches": {
+  "both": "两批合并",
+  "first": "初测",
+  "repeat": "复验",
+  "extra": "追加输入"
+ },
+ "legacy": "旧窗记录模拟",
+ "plain": "纯外观完整对照"
+}

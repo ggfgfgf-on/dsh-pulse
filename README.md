@@ -2,6 +2,16 @@
 
 **同一个项目、同一个仓库。** 本分支保留研究原件和失败案例；[主分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/main)提供安装和开发。普通用户无需下载本档案。
 
+## 第 52 版 · 同窗记录与双麦方向
+
+[白皮书 v0.56](pulse-hybrid/WHITEPAPER-v0.56.zh.md) · [实施总计划与 866 份证据](pulse-hybrid/Pulse_实施总计划_52.zh.md) · [127 张工作表](pulse-hybrid/Pulse_实施进度总表_52.xlsx) · [实测报告](pulse-ui-lab/source-continuity/REPORT-v0.56.zh.md) · [多模态检查](pulse-hybrid/MULTIMODAL_CHECKPOINTS_52.zh.md) · [完整报告与交互复盘 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.56/Pulse-52-Reports.zip)
+
+[Windows 预览 5](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.5) 为共用程序。个人非商业使用免费，商业用途须事先获得权利人书面许可；上游材料遵守各自条款。
+
+48 个受控窗口中，16 次替换、换代或换容器都在首次替换帧停止。应用需提供可信同窗记录，外观不能确认身份。两批合成语音共 672 条，前向限制漏掉全部 32 条叠声目标停止词，同向干扰仍误停 112 次。另 224 条声道相减对照仅供研究。
+
+下载 ZIP 后单独解压，在 `Pulse-52/pulse-ui-lab/source-continuity` 执行 `python -I -B verify.py`，需要 Node.js、Python、NumPy 和 OpenCV。要重算图像位置可加 `--pixels`。[原始数据与说明](pulse-ui-lab/source-continuity/README.md)。整包 368 份文件，SHA-256：`a861b3474a6925baa538776227ff25170989b2556f2fe4e38fdb7277b7254732`。
+
 ## 第 51 版 · 远端核验
 
 [白皮书 v0.55](pulse-hybrid/WHITEPAPER-v0.55.zh.md) · [实施总计划与证据](pulse-hybrid/Pulse_实施总计划_51.zh.md) · [124 张工作表](pulse-hybrid/Pulse_实施进度总表_51.xlsx) · [实测报告](pulse-ui-lab/causal-reads/REPORT-v0.55.zh.md) · [当期报告、源码与离线复盘 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.55/Pulse-51-Reports.zip)
