@@ -1,0 +1,62 @@
+{
+  "paths": 15552,
+  "trainingBranches": 32561,
+  "models": 18,
+  "tests": {
+    "uniform": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": false,
+      "missOK": false
+    },
+    "ewma": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": false,
+      "missOK": false
+    },
+    "dual": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": true,
+      "missOK": true
+    },
+    "vision": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": false,
+      "missOK": false
+    },
+    "oldgate": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": false,
+      "missOK": true
+    },
+    "residual": {
+      "better": true,
+      "independent": false,
+      "linkedGuardrail": true,
+      "missOK": true
+    },
+    "critic": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": true,
+      "missOK": true
+    },
+    "uncertain": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": true,
+      "missOK": true
+    },
+    "uncertain0": {
+      "better": false,
+      "independent": false,
+      "linkedGuardrail": true,
+      "missOK": true
+    }
+  },
+  "passPrimary": false
+}

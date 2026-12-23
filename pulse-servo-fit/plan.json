@@ -1,0 +1,45 @@
+{
+  "id": "pulse-ct-01",
+  "scenarios": [
+    "standard",
+    "shifted",
+    "unannounced"
+  ],
+  "splits": {
+    "train": [
+      1100001,
+      512
+    ],
+    "val": [
+      2200001,
+      128
+    ],
+    "test": [
+      3300001,
+      256
+    ]
+  },
+  "byScenarioStride": 10000,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "models": [
+    "constant",
+    "liquid"
+  ],
+  "epochs": 40,
+  "checkpointEvery": 5,
+  "batch": 128,
+  "hidden": 8,
+  "lr": 0.006,
+  "lrMin": 0.0003,
+  "clip": 1,
+  "wd": 0.0001,
+  "loss": "masked MSE on normalized +7-tick frame difference; full sequence BPTT",
+  "score": "equal scenario mean of average detection time (ms), 300ms per missed or late signal, 16ms simulator clock and original token budget",
+  "selection": "min val score per seed and model among epochs 5,10,...,40, earliest tie; choose deployment candidate seed by val only, main result mean of all three seeds. Gate/time constants learned, constant control has learned but time-invariant tau.",
+  "test": "new test seeds generated only after locked selection. Paired bootstrap within scenario, 2000 resamples of traces, average seeds. No tuning on test.",
+  "bootstrap": 2000
+}

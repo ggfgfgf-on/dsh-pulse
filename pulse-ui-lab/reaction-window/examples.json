@@ -1,0 +1,1104 @@
+[
+ {
+  "title": "连续出现与冷却",
+  "rule": {
+   "target": "红色方块"
+  },
+  "frames": [
+   {
+    "state": "absent",
+    "ms": 0
+   },
+   {
+    "state": "present",
+    "ms": 20
+   },
+   {
+    "state": "present",
+    "ms": 40
+   },
+   {
+    "state": "absent",
+    "ms": 60
+   },
+   {
+    "state": "present",
+    "ms": 80
+   },
+   {
+    "state": "present",
+    "ms": 100
+   },
+   {
+    "state": "absent",
+    "ms": 120
+   },
+   {
+    "state": "present",
+    "ms": 140
+   },
+   {
+    "state": "present",
+    "ms": 160
+   }
+  ],
+  "runs": [
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 1,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     2,
+     5,
+     8
+    ],
+    "triggers": 3,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 140
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 1,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     2,
+     8
+    ],
+    "triggers": 2,
+    "cooldownSkips": 1,
+    "oldFrames": 0,
+    "lastTriggerMs": 140
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 2,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     3,
+     6,
+     9
+    ],
+    "triggers": 3,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 160
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 2,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     3,
+     9
+    ],
+    "triggers": 2,
+    "cooldownSkips": 1,
+    "oldFrames": 0,
+    "lastTriggerMs": 160
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 3,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 3,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 4,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "appear",
+     "confirmFrames": 4,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 1,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     4,
+     7
+    ],
+    "triggers": 2,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 120
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 1,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 1,
+    "oldFrames": 0,
+    "lastTriggerMs": 60
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 2,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 2,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 3,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 3,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 4,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "红色方块",
+     "when": "clear",
+     "confirmFrames": 4,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   }
+  ]
+ },
+ {
+  "title": "画面变化与过期",
+  "rule": {
+   "target": "画面变化",
+   "area": [
+    0,
+    0,
+    500,
+    500
+   ],
+   "changePct": 3
+  },
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent"
+   },
+   {
+    "ms": 10,
+    "state": "present"
+   },
+   {
+    "ms": 30,
+    "state": "absent",
+    "ageMs": 40
+   },
+   {
+    "ms": 70,
+    "state": "absent"
+   },
+   {
+    "ms": 110,
+    "state": "present"
+   },
+   {
+    "ms": 116,
+    "state": "absent"
+   }
+  ],
+  "runs": [
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 1,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [
+     2,
+     5
+    ],
+    "triggers": 2,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": 110
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 1,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [
+     2,
+     5
+    ],
+    "triggers": 2,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": 110
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 2,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 2,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 3,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 3,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 4,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "appear",
+     "confirmFrames": 4,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 1,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [
+     6
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": 116
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 1,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [
+     6
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": 116
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 2,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 2,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 3,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 3,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 4,
+     "cooldownMs": 0,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "画面变化",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "changePct": 3,
+     "when": "clear",
+     "confirmFrames": 4,
+     "cooldownMs": 100,
+     "maxAgeMs": 40
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": null
+   }
+  ]
+ },
+ {
+  "title": "冲突与触边",
+  "rule": {
+   "target": "蓝色圆形",
+   "area": [
+    0,
+    0,
+    500,
+    500
+   ]
+  },
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent"
+   },
+   {
+    "ms": 20,
+    "state": "present"
+   },
+   {
+    "ms": 40,
+    "state": "boundary"
+   },
+   {
+    "ms": 60,
+    "state": "present"
+   },
+   {
+    "ms": 80,
+    "state": "absent"
+   },
+   {
+    "ms": 100,
+    "state": "ambiguous"
+   },
+   {
+    "ms": 120,
+    "state": "present"
+   },
+   {
+    "ms": 140,
+    "state": "present"
+   },
+   {
+    "ms": 160,
+    "state": "absent"
+   },
+   {
+    "ms": 180,
+    "state": "present"
+   },
+   {
+    "ms": 200,
+    "state": "present"
+   },
+   {
+    "ms": 220,
+    "state": "present"
+   },
+   {
+    "ms": 240,
+    "state": "present"
+   },
+   {
+    "ms": 260,
+    "state": "absent"
+   },
+   {
+    "ms": 280,
+    "state": "absent"
+   }
+  ],
+  "runs": [
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 1,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     2,
+     10
+    ],
+    "triggers": 2,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 180
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 1,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     2,
+     10
+    ],
+    "triggers": 2,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 180
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 2,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     11
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 200
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 2,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     11
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 200
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 3,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     12
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 220
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 3,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     12
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 220
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 4,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     13
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 240
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "appear",
+     "confirmFrames": 4,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     13
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 240
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 1,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     5,
+     9,
+     14
+    ],
+    "triggers": 3,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 260
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 1,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     5,
+     14
+    ],
+    "triggers": 2,
+    "cooldownSkips": 1,
+    "oldFrames": 0,
+    "lastTriggerMs": 260
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 2,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     15
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 280
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 2,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [
+     15
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 280
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 3,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 3,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 4,
+     "cooldownMs": 0,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   },
+   {
+    "spec": {
+     "target": "蓝色圆形",
+     "area": [
+      0,
+      0,
+      500,
+      500
+     ],
+     "when": "clear",
+     "confirmFrames": 4,
+     "cooldownMs": 100,
+     "maxAgeMs": 60
+    },
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null
+   }
+  ]
+ }
+]

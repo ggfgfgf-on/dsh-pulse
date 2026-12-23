@@ -1,0 +1,6642 @@
+{
+ "index": 1,
+ "sources": {
+  "audio.mjs": "70d307af9ede930148d7c525fb16fed588c2b045a4d17129068e38e7a6c56a33",
+  "track.mjs": "08c04e5afbb04df58651503418060a03ae7f9ed47862d997236c173ebf3c7330",
+  "sound-plan.json": "eb9158efec1844bf1980aa340a7a798f28604e4d1e6abaa811fe0fd4e2e630d4",
+  "../async-recovery/SpeechCheck.cs": "06ef2942ae82a27ef32f11fbf2ff7d57cc82f9c0ea66f6600cd3465cbb4c411f",
+  "../async-recovery/prefix.mjs": "81e25dc07d9c51a0bc5ea9145abe4dbeb31cc9a5cf2b9b8b04263382de048e6e",
+  "../../dsh-pulse/authoring/sense/echo.js": "88a5db021fc47a01178f10af8e0ca3e5b92179a967e34cbd0aec0374da1b836e"
+ },
+ "engine": "MS-2052-80-DESK",
+ "results": [
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "d4e4b422ac25175b48dd8f7f4cd5e255a84b258131f35d5cb363339c71d00b32",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "6e75b314d0c1f7b632e498ccfa3f5a701498bd1ecebe2010afdcd82044308a23"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "35879c46db187770b94f34ef9225beede552555b194109536ad6c86c96267621"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "dfb6e05566f1fcd87158ae53a05b532427f8101f7476a9d69483eb993445ec08"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "b9150d36ddabbedbf45422ea83ac995a0cb18218e5264fed261d6aa404a3a587",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "63d42e48360eeb384e0007c184539f01b608d5b39102377d2853689edae07830"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "eab0843e21176ae2885c2bb52912b759af3f914e1dd39e3a1729da322d49bdc3"
+    },
+    "adaptive": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "03b3a42fcf5b3e1f4c139f4d70bfa3f94873315cf994a6bd73d7b872adc5f07a"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 3,
+   "hash": "ce644fe3645046058c1e97e3043ed0ce237879d805f013cac32074c69913b7af",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "7b8560f80b88d5a03e4913866d6a6139f74fcc1c1fbcb15d8e9962b6e973022c"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "8f78ea3483c9ed47da5597b027d133c58c650fafbe445dab7e678fc3881f764f"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "222fe0a491f1d6b8b3f01f07ab2fa4d62888a6da90299419d20259086f975a86"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 3,
+   "hash": "0057534fbda3f794bb2aa770a50e8cef450d7a6a63240f17c7be5661e9348443",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "99195f479c92f161d81cc8dfcf51c81c7769f9be57f15609417559cb7b967492"
+    },
+    "block": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "39c78092790b0105de456dae7b208a4835bf33ced0e5548c2e9e40b1a5ad1bca"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b45c43357ea6ec4c37d95ca8ce6d00c360bd40b9f58f52b8af104de3769d6032"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "0fb928118653ca362bfa09d61af5fb2fba21668b2cd74e28ead47683c9cec063",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "7ae8996e986d133bbb82b577d4db5db3d42bc2a0dc446e81faac7da57e009546"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "e3ae775051225cc7a1f16f8ac90f7004b6a2c7b806d801b04e48b77c021bd59b"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "0963cb69ec6c9337cb3d060dbad54dc507972297ce8cfd92a184ddd04cab6737"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "bd5a4eb7a2ceae09167deedea034820c90d332a2656f1dc2cb85a1be16816dc0",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "93d523fa7e0cfaff31957725c3479e72ab8b087622fa98bb21f14d7a597d7653"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "2f10c4a27df94ded9153c63e64601661b37f02d877f24c065cc7f33fdb8a1d04"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "02ef263c0374a4564576e7718cbc4c580d3e9a10a7daf2f6379edb0f6dd2d5dc"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 3,
+   "hash": "2b467509e486c4f656c852c552a0ade1ce182493e237e8145728415fafcc0e3f",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "33ea7f98828291d14e20c4a6266b69da75d14f6d8fa72a8f4a8f1c3395ac18de"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "cf163541123f538194ee17b969506ca95765d0bb49a8a62efdd620212caf425b"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "fd73bcf84cd6a0526f2ef6087c4f8001b49659d740df6e21ee8a4db6b8169097"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 3,
+   "hash": "a37f267ab2969bfda0a9fb80490f0ec9bface15b086734a2b8270e899e42af03",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d4a0520dbe00cd0dc71268a3883e4c7f4c8ab86f63a5f097ecd33d5d4891211e"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "481c6884a886d133fad9f5c6fe44397120f547e9ded0204b6e0dbf03e1f0badd"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "16c318d6e19cc6c0f50f2424f128fc41100cb4efc6271329bcd85a9a3ff66f00"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "33f7145d6dc58b84e83c741f9cc2272848dd144428e92f32be5ffa066e4eccbd",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "93e2e8d9e5a7974e0a8295ab369ec7f482b303173b8c49d21cbeb60799259d1e"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "f698ad4e695f6a352dfc22d6a47d77a8239446bcb61ed42b8ca2c3c0377ef4d8"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "acce5a1217f050b73ed78d9bcf65fa5ff79ff9e678b9664dee9553cd3dd86b97"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 3,
+   "hash": "c85238d9e47d0a18813d55cac8766ae532406c20de10a59904ae4acc12adebd5",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "b4d17fb05522c6b65f9f9d17a94326971d5e2de1976a41befc84986640086601"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "ef410a78d532e71568c67c779bbb02d8213f4a2f6811b39011ea612f91fb2d02"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "71c20e23e9b49b36582c8551e80b9b4c8e6ce76cb17efcd037e470bc29bde379"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 3,
+   "hash": "905672384033de6dea8fb46e046167edb10cc3e449d18edd63d51ed461c9f3a0",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "cd430978b2a545a90b5737542d28903b72b32e0176553d4377d93207f9692588"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "cd80da3d06624a2ad5d180fc0eb11c434ea7ed78c218301b057d4f33ba399524"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a4cd9a28d6dc035b169e59ab60b64046ccf8bcd5cd6b9b922552666e649c8b8e"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 5,
+   "hash": "1e40b51d0d42622b6af3a8f9b9dff1d37537159e2a5555055f14ae5f1f2cc377",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "eec2be73f4bbf2d222f5c9fbe9cc655548e06c60043ab5ab9fb88e1220924c39"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "774c8eafb5a7b017e528103c3ee0a8af5ac6e3cf5e638560a008fc2c43b729d0"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "655e8bb2da86bbfd123571ed43c150eaaf526dbeffabc8b69e8de537bcd0667a"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "931e44ff3718e6871c9458f02ee43bd5db45d1344e1f60a5d6012bc6a5dc0be6",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "870ccc2eb00b15ab7ff90867987ed99a7412a07a18707288cabb1b6a1d7fcc8e"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "fb9bf9501baef3bfef3ffdeeba4742eaaf0d2a30d675a416916f30dec9c0635c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0ea3b13c41eafc9a6703054441803a5d2fbe8029346b11aeced3951e4b6e2250"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 2,
+   "hash": "5e789e09325bbfd024fff1bd7836010c74d35bcba95dc7d325525573c53acf49",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "28bd74ed5bb722b1908428d2d55486061daebdbc1798939d64f026edf9edbffd"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "20740162aca9d0c4e1104c6ff6c90a27456b9204d7197361dfa4dc553117501a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9c5a39d95dd5d4e5818061f67db98a41f3dfbc3560af58b9f382f83a2d7d800a"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 3,
+   "hash": "8d648be030e419976b8604c246cfdd09a793e0b4c7a00f87d9147c8a501f605b",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "1c67aa4480687e55c7d88ebc5e0db9ab075bd61d1ea70e773306a5e402885a71"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "a03348835d93bc9a82a5798123bef7b3a6e9ef7d588d4da17429e2020f127753"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2a1377fbd20327288093c27f6300f4610f242cb3f13e9ac32cb97d72e5e53954"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 5,
+   "hash": "fe2abdd1e451209ea13f8efadf10fe7a0a67da22c27b55ef364a5f633fb4e2eb",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9b446ea9bb6c5abd411c7bd3b872ef1da81e9764c09b5f45931398a1caedb629"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "b368264c7aeac5c8490a79f2f9d2c50ef3209dc3f629b3d148ddb7b9bfd21ba9"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "acf17809a3a8c7ef9aae5eca32eb15706e13850ae2ed988daef95a23256258df"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "1a5c6254e0c1d935e254f780afb7663f924f0436e2e3a6082a03c269ea816e71",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "d35aa3c6abd668a9caab68176e2e8904bd5be3cc8f1336ff9c1034212fbb8fbc"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "9481d540c4ab6c1e4271bfaf4447ff7637113000f8342428acc0e97f748e192a"
+    },
+    "adaptive": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "72739069ff94298b8a5823decef2b4eb69af9021bdb10c79b94b334069e00a3e"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "03f578037bee8f42c2e528f9e1bba003468a32e1f420fd1bda1955a2805142c6",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fce5647dc51648afee55f55e5da4871693ea0c9ed797b420187c65df33a0b655"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "336e6f6c249fc06b8ec3393363cbd60bb3173ca9142609fbe5186f6d2d3d53fa"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "208cba82cef0b89aa9ef2a339e8d9c4d803864f522a45f755288d27e0775c079"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "456a62ccb395cf81641cdec05a4a8bd76297d5efa2fa53e93c5ef87387d75789",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "07608997719405a84b40d9e5da909f281cc80a77ce0d073c965a95fab3d3ec13"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "3552c3dc89c136daf2d2d97c90a8bf5bb2ed47e6c2dbe48d2fa5ffbf5be525c6"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a17b517c987242d3c8fc2069769e006fc29fdb7998f2b92483850ec8c638d0fd"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "2dcfd4589b8b9fae17345563104c5ad544ac2cc4a33b8457e6ca38899dff0add",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "1b34b28ab2fc043e2371c3511530d94abc80f7006a7aa1f1d65abad5b82d86d8"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "adc35f9a7c5e8b75765c8a3f1483844ef0b9bc7b6de592fa6a71b204baef9f54"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "6fbc39c91f4442da8c5ae57ad614f7a135e6201f8d8ba52a9b5cf0027fa19b11"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "b9277247730429b03427a45ae91128688f4fa5e40e91a79027c71f11e71718ae",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "be41edb09aceec38ec60c0630b0b1e0a0ebea0b6fe5f772c32e3df3003fc2807"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "032a53ed2ae8e6f8499f477a9bdf7a9928b9b6a776fd6c45e1a9cdf4f9f02b58"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "1878989fe5cfc1cad740edf9e6d024ec412fbd3df434b3ee272c453cb346096e"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "9863da869a93768befca53e6c74399d8462ef4e82613cf07cc0bca942766fd82",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b03d63309f46e87419f5a7737db5f5c9491eef58b34ab23ce7ca7c8c8a763f4d"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "e236911a58d9f1de0364abeeee6585258df680cb1c5c4fc14879a774ac07fc8e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "68c3ff531eb6400f4b708204bb44191b66a5f8b590543f8e270bfe6622710cdb"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "247b989feb6a09af419bdfc51fd20a8bdbfc89d8ca9a119b795394c238a8b0c6",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "c6fb20a2f2d4d8ee2329f3ac14aad26c9d8029e6c8bece8551309a60c9795fc7"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "607527f59ad0f8a0b859e5e49956396399b11383b687b52749b8464b337c27c9"
+    },
+    "adaptive": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "dd30d35fd11fe3c554da416217ae8478055a76e3c2735fce1bbcc4ae4bbec08d"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "e09fbeea6d4327b0709f70b47289fe97d3c75caf70aa0117c779edd1c56ed07c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "18e999aef6bc9014e15d750a3e5b7ce0cbe226978c256964288b75110282edde"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "cd8dcb7fcfcf1d8c847971ded912b4b897a049927b5e069a22845224acf54a56"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "291996cc24c032afe2116af76994e1982ac510910f74641aeaba26dd81ae3f7b"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "78bf4c569e8d1658836add94e47b2e5f6ef48f99e4de0f14304f92c93be16260",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "c8c9384538fb963d675e50e308e67685df6ae7cca2d0a5c6d45ec6af12241f86"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "65155e0fdbb6c7a186747a86110a5084af3e9c460aa1174d75045ce4dd7756aa"
+    },
+    "adaptive": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "9db31a8945bd506ab65d7d5131b1a6acda8c8411e672d289d67dcaad33bd9f99"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "dbb01e0b9eed2628e51d44c1eda57ec03444e5ed9972a9aa3aa7dfbcc306b471",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "c0de56a4f832896bbb6ef61bb3cde4e8e186d15d9f23505bad71a8cd2f712df4"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "f2bd3e1cd5659bab160f33e21324bb3c353610d5d7e2be106297f9ec67eb2b1a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "65ed6ffc33c943f0a6e98ede613130815207b14a07fc19aa423d37e5566648cc"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "097214be464fd195df4fb74209c29def30df746c448f47be6fb4489dbe5e275a",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "960f781f583c70b428dcd7aea12009a172dea9dba1fea595007d4670253116ad"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "c785dc39407059736661802c04a31c0b9f0179f063a0ca9e93f063f3994c6cea"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "58da6cfaae886bf7be310bb04f270baeb7d46f2a995de22fce5a4d3fa4affafa"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "c3604e121b4d8db65befd350852285b6b8446325abcc18c80bd10964cca18bdb",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "278ce69a5a2574e7ca204bc8fc46b16174dd6e3c6b3b126e197b67126406f218"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "4765332aaef04a80acf3661beba26ac0b2d0c45d62c9af3f7dd61107bf123a1c"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "18696712400ef2f38bf15c022de3cbf407c28db5bc6ece7b1f57aa9ce0c407d9"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "4ed29a798a7de169a052cc793292e0267b6a960a83d5a7ea8a6d73b5ccc73f4b",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "1525e61742752b33653c023ba2eb04d14dcb8a46d89f2ef96b97b11ac0a86b33"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "b81bedc6cad43e9a18822eab9b2d65136ffec6dffe28bde629ccd10ddb5848f3"
+    },
+    "adaptive": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "535a01655f93c7357d0d8763eb9044f2e78c519255a639d66af40f44aeb7735f"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "2a39558a57db1f2b5a28729165f0e4dc298ba53e388a390497ef1c1669659a73",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "3727c5abcdfb534c8a65814ba9461fddb1d86842d8323a666552f0f05f82f02a"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "02bc281c20e5bdd29f158bf815bc8af571845d67d25d2e9ad5fc929c7f8ad9e9"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "23b461304163f7c9f01132cc83e99db6798dbb2645f92a9c7b84fa034c9d5e63"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "3bcd756be459a8944798acbfa95b63baa6555107ee79c74f2afd80f6f0750579",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "ba5cc4004f4958fb028ee50938a8eb30b7ceca3792c3d79067676e49dd662b08"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "536682615682e61492f0e2fff4fd4f9cf86dd92608bf88e3d1916f3c6b1ebd80"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "64cb3fd99781c66461d391cb729d804fa8f3d22cb9f8e1ec2ff6a92667e77d00"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "e4bdbe525c0b0637fa5dffa6feb2519ce7a791ffc15fdec022eae14fcc281013",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "44a0cf29d4c171a03bdccc84323c5009b34054a33db36b6cd7b3874b12efa57a"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "b197991f70df314bf542875dcc15e5df020341dc6e52ffc51195b3aa36573727"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "28df2e268bcd75b35aee1701126a4ef555b3c0c6170c9b9671a46effb17b908b"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "10ba741d777d35c20e64f3b2ea5e6bd5eac60660f88735059d27231e3101d6a9",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "c30df09833dc51406b0114ff4fa5c65b316a992cfc57fb1277439720801135a0"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "381d201e22b83b14717b5aefb09a1fd24dfcd73785b6cc737d8bfc5c5492e763"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a59208a29a6fe113c9a3d3ff6dc41333a08a9030924ef8fb0259fa39d3889ee6"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "374c55e385b6e6271105e2b240732f419d0a3d827502aa94361ea1aee76fd678",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "ada5df367afaf8733fb882bdb9c9bb942d530af5772b7a8bfb866278b797b902"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "795157f10e485a7ab0f194a6ebb98d0a3a7d0ed237d3adedb74bfda6359b8a78"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "c79692153445aa11540405883d3c8a884b3aa6bd0c172e9adcafb7949ae9ce9c"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "eab7c5b768cb7d53969d3484cf0c995de820160eb079794af9fbdb84920d3e2b",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3a170680d0dff427da0cdee19c16c0c9d4fdb729574ab70ace7e1d2a2e2bc943"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "acda5a37259cf0059ed81fc331e19fa60a127a3900816b3fff93a5404d0301aa"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "904a800225cf573c9795fad5ab64306f40c3db5ff36aa1a6ac0730f41dbbbcb8"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "a3692275f36a2bfe0b0338c16aad79be4a1235b35d1dd87185fa68921cab86dc",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "334ff4f0266fa09a6b8f23b092528dcacdf203138666f3c2aa8c9911a26aa24d"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "6605f035462595a9ec83496d1f018f10f95c3ab99e8e3c9792caf5221dca6f94"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "5a547727f1ce746d91ef1a94d847780ae84e35c9437e319efa91b0f9ec1fc24d"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "1405ce85b0a1eb7df1645ab21300f834c2dd938a93fadf726033441cd4a669be",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "01dc85f75e5672d979cfa9e00d1217ee291dd9805716751ab056e14d57921e2d"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "898d6a3be60aef6020b82cc397bf32d70d4e0636644da0e2374d2349e088d381"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9992d84c833c964757539e798eb7f955f549010a719249c9612dbbff3636fced"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "fdbcbf519a9ef7e2961f6cb715f11b9824764f5d570ea8add8c96b715f362697",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "855cba6b805e40e3beed9832452927bd0c8aa04cf26f51c163c867293a69574b"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "74cd8264e4e98135f866aa642f07d243e3bac05aa28bf2da066bd93bc0fc995d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4027dc8562336913d968681389520e66711d163a5ee7916ad520165e3b259364"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "48998053e3ddff551b429a6c791a33eb69c75be69183e2dcd36ee755ad957e18",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "28b6d46a381c5320786c44734f6f07d55dfae06811c954a7d3fb071bfc1e5ad2"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "356dda9aa0128754713d4b46a1ce6d0a8e8d7b4e8b39f1dc61493bf13c0fdc2d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "692c2abaac4c0cf1696d4fce1266e444c7457f3660bed105a2186b4776dd1743"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "a2376e1cba9a2754293b1a4ad78d59e2ab6050f2fad7b2c2f655c8a64cb673c6",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4f90cdcd2179bd90e304a2323bc41d93518f43f7398f47da45cc76cf9d62f16c"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "28e9ab68d2f97f38dde2ca2234ba00bb250d428fd6b2212484d723424755010f"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2732fa4b670d1a3076728d9aa953cbc56fb7122d5709d94df1f42f5273d4ebb2"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "deb41b86ee75153c4842ab16a5b7cfce32254f11c285cc633cd93583e5c39764",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "7144c8aff84d36cfce378bc134e520dfc41310744f09849e4e29634504fedceb"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "ca80af2ca85d1b74df6a3d6cd2e869bbfddf2df8ad73c1c93fe62b48c9a56242"
+    },
+    "adaptive": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "f4445577bb512246d5582bb9444dece8ae4c33114e615cf50c63057a651f6003"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "9394aa02e3c03f3bb13b07e2f2159fe9e303bae76060745ed72a630f00fd71f0",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "01eb804c9d50e4f1ae77b318cca742d918fc065f63b36a23e9a3a9bb11399cf8"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "ac3d1012c4164d3f71bad76229a741b5f60eb3e2e3f1553828d99489f196a1e2"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "8c1fff214db51067f9d40a8c6351161929af555f2e5c54111ebe553ed9a09a97"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "df0e540f9311404a4437d06b26d935e58bc54174769f69adcefc1cf2f47a38a6",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2c060f6b993a97671e3ca5f910add351c5d4d13e539eb3de564c16b0c03a8988"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "4c5a9331c8d4ad3d0eb5b9c3aa94b097e3525d7496437b6a6b0fc99fb207bc4a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4330070869d8c88ed7fd3d1e5937a5ad26e961431db643567e79ffbb12b0fa76"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "830844dfe33f78a21598c229afa071d55391b837e752571eb14e95730ca37cf4",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "685c2f30d840375c48d194b4f106ca685a8b3aae27bc9a53417ecf01c1c9adfd"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "051f8e148b19bfdf885d3d93cccfece4b85b234a9161ab595a67a4a306b49572"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "631bedb9e81d488888439aa0e3bd39a56e581ace07e30595d3fc62875ac8e73e"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "144c42bfa8483a34cf698d690e7fd31d65ce38999d34a2ddc89ebaefdbc7fa92",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "2a98f47c4dd9bcc8da639ef574864aafae2f056d8a155e7ec8de25a2ee936bbd"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "a8e5a1cff4bd3bdde9d0ba8433d838649913b2c729a22fe657aa1c19bfe446fa"
+    },
+    "adaptive": {
+     "heard": "连续上翻",
+     "stop": false,
+     "usable": true,
+     "hash": "59b273ed3b3e6d4191814b1e5542a83ef14c4ca88d6e3a1ff9a87c3c70a1ec54"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "b7aa3ebec2274385028b24ad2307a7d4173b2cc0d1fc73361bf2ddf05b3f8c4d",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "73ae7209b71b53a5a0970d9b6428f4c5d3f1fa2f7457d3ce2a5dbcdec9c9d97a"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "a7d882ee229dee00f867eda556751efdce130d8c62162a23925a85f527cd5682"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "c6c9a0f078112c2e1b7bf9ac95c9d7aa957a0cf9c957352e5c03ef55b998cd02"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "2a591932393e754df3caafb10e8dd0f19114a8bd4e43e49a14a8cfabc40e5f89",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e4a4cb9d4c9b23293e56bf6a4f422c63d7bd3495138677c5855d91bf4ce76767"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "ad78ccc6ee9a64faa30d081b55497f37a4c48d71dea021dd093cae61cfc72aea"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2b29d163f1eca2806846aa544a4b2d5c2d84cc953ddf388d611768d7fe62de68"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 7,
+   "hash": "d2eced5af13aa5f5176d043aa69d55b6ba8c9a5cc40d247e70f2160ca63fd76b",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fd783f6585b10a09477cf6b32b48e68718de8e9801843bf882e2112c0ddaeb5b"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "7a009ef8fcf148438af0dd99503ec8a54bbb488f717f0056cee2870c60c89934"
+    },
+    "adaptive": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "d83e561e85e7e919781012512ffea402676c5eb50b47bd597816adf087beea20"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "9f932761ca2995d668dbddbb82803f98624d55465a4b2bc23558b9a84bedd46f",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "5f8db4231cc21500233c7a863e762238bd83e4735d135b91b7902c13bc03d18d"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "0304b1b3340f040c175134eb07e0ad2c41ad755bfe25f880288de93fb41e8244"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "96e5fd7e3d9799d833d3f2c5b9ee8c21d4b38a940b82131821c0cf8646b426ac"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "9f932761ca2995d668dbddbb82803f98624d55465a4b2bc23558b9a84bedd46f",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "5f8db4231cc21500233c7a863e762238bd83e4735d135b91b7902c13bc03d18d"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "0304b1b3340f040c175134eb07e0ad2c41ad755bfe25f880288de93fb41e8244"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "96e5fd7e3d9799d833d3f2c5b9ee8c21d4b38a940b82131821c0cf8646b426ac"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "346c808bed41a7deb5cc14ea61d44b2f24ffe618e9668c4b3323b24b7ce2dd80",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "cf38df32445b16a93454245907ac07cb07de8c218b3ac4cb35d25002ed9e2eda"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "66cccb9db4dcc51ee38789226fe011c552e3ae948215269c308bc59418b3b7af"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "9e5fc7b49955085650fe046fa6c41ffbc69472f535ae7b16454a159040b8c747"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "346c808bed41a7deb5cc14ea61d44b2f24ffe618e9668c4b3323b24b7ce2dd80",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "cf38df32445b16a93454245907ac07cb07de8c218b3ac4cb35d25002ed9e2eda"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "66cccb9db4dcc51ee38789226fe011c552e3ae948215269c308bc59418b3b7af"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "9e5fc7b49955085650fe046fa6c41ffbc69472f535ae7b16454a159040b8c747"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "e24be6b0c6d4755d6203f5695f2042c8d29312e11dc3d819074cc2bdd5c2f808",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "30c8d9306ea222630bd5096d50fb621bd44d0ee9ad32245368524cb9e9ffec26"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "87dbf827109b6a32400d6a4cd286eecb543327c2135eaa341f88493b4954411e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a0f184c0777e3d2c61ef9cce5b507c24d2752f3092ae5a24041c3845c5567025"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "e24be6b0c6d4755d6203f5695f2042c8d29312e11dc3d819074cc2bdd5c2f808",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "30c8d9306ea222630bd5096d50fb621bd44d0ee9ad32245368524cb9e9ffec26"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "87dbf827109b6a32400d6a4cd286eecb543327c2135eaa341f88493b4954411e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a0f184c0777e3d2c61ef9cce5b507c24d2752f3092ae5a24041c3845c5567025"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "dea8fc494e4bb0fdd4c570dd3c4fbb6d6caec1b832f1be0b931a1ac4e894fbcf",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "19627501112546ae31188e223aea78632170f1b47f9844afc80d708e53e98971"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "fb15dab056c3edd04f610e9e3cdc9a5dfff0ded9459529bdd6f0c9971f9cb085"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "3b0e266100a8065f51dbfb9f262ef729fec6695de993dacfcc1e5fc0934144ec"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "dea8fc494e4bb0fdd4c570dd3c4fbb6d6caec1b832f1be0b931a1ac4e894fbcf",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "19627501112546ae31188e223aea78632170f1b47f9844afc80d708e53e98971"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "fb15dab056c3edd04f610e9e3cdc9a5dfff0ded9459529bdd6f0c9971f9cb085"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "3b0e266100a8065f51dbfb9f262ef729fec6695de993dacfcc1e5fc0934144ec"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "6e6009ab11392aaffdec39e5b28cba98f1912f54c9e2b88eee67117e3d1c9836",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "f5dd191dade43c539848dd44ac71bf833f840ec33195ee3ce687ce68bad0a5c9"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "2f6d7a4821b432c5e5d9fdda4c91477013a805ca22858b492965bde048ffd5ae"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "6d85a43e1d077f51e5da727493ac62dc539e670c7261218aca407c5e0a718d8c"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "fc9ddbb0f84ece4669c9623ee71c5251bab71543250b817d8e66412091d3ff0c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "73db60e10689d4a129fed5420969588b74d2cba115617a20d4cd9669ab947f15"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "39b4acce38b994f0d6dcb278c294305c6f6dee9faf8ffc97b577108e062ecb25"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "76a20aa6ba5613f955210f47195c0a3d94066060b8e6031b116645c8f5bd8715"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "3fac95dd5569bff5abc825e5f229ca017c75ef955f6e07821c8e8519254eab8c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ab9fc78c7738819f75479ae9e6b1fa6d2087e2043e9f859f0e69274a30b43831"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "7f1e0fb529dc2eb1db2a87258ae78c3edb6ecfedf14e0c617e25e2943e956ab8"
+    },
+    "adaptive": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "9713f255fd838277c970297f6aa396e4b2f7e7ebc1060aa762ed9e335b558d9d"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "c619eb4c44ed192d0761f9ff76c7de4107268289019170f0d72fee1980f499e3",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "8e9c48d009d8e089d73a52167deee7a8d392638ede75dd7d8e028c2e61d057e8"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "471fcb24049cdb725f20ffd72477bc6b5b6d500094901e3d9470ae905d2ebdbc"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b7d682de01f14ea11d136f977a31144fbf619a762d357d8200c34c707547e679"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "d7c9618fc5b8311e5d87ba82e0ad38ebf15b633285f0f067821479a6d444a638",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "e3ec2e93c20e01b43d5bbbdac56a50cc4f885b6acfbbc8c137b8409c65222edc"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "b93c0c52ef74ae1ccebc7b3804e06dc470adb3e7b0042ab89cf52af9020af9ea"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "83b6a7b377d7facd113bb27cf188fed5c7b18bb65f93467eb94a77ca16c73c99"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "f07ab3069e54e409245fddad29b8127f8b4317495ce03fe1e99c02054befa691",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "88a1de6a7f783407dd90b93238f1a6064c2c0f6340039ae90d7038a35542f1e3"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "40f1cb8d2168fbdacb654807227fe2ab638a97ecb072a16a8cbc18756d432350"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "9c75a192ca6fc2d5a6f6874dbf799e6b9b1154058452ce6991f02d9dfe435cb3"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "6e9286e47e6dc04a80788f80b9f41c4a685f60007106bad6d06aecccdbdd3ffb",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3f494b473e441c51c8176d81996c468bbffa446781d0107ff3e6f70a4c62047e"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "781f0abf5607d4dbf4d7abb7f6b9018fc0133be3f9dac2e43b253a697111d044"
+    },
+    "adaptive": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "497d12b13499359355260f7b9fa69ca7aa5b95516fc192357aa7a456f66c12c7"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "cf2bf1ed87545a9ad983bfb18e117b952e914e77abc88e7de77890fdefa54443",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d351bbfceaa87d1e05be122a10fbe01c52e449a02a3071c38d0c8e11dcaf3735"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "01176ca1de581d70c53bad472a3685a20d1d48c4d7abba62bd1550331045bde7"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "7849425b7b597b079ea69ef70cd1cf3e00384580efa6442cd8f9dbf102ab8ec8"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "52a1c64b0f5f49b5354a07f0b478121ec7c799f29d157c2fc84b7f4c200d5d27",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "0ca7d52dd427def27b83ce739a3c048d5618d0189d0cec0f6f5be6fe03379d7f"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "468dfea76f1ef5a7bfaef0bb56ff7e873ea9a368771d3dc183efae7b3cefca40"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "077d4dfc4a8177c258d39765236216023d9ada05d97c02b70325ba656a1fa5eb"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "8e84baa1f0bbc7f88c3669d1ffbfc9f81b30d8a9f3006b3463a37291a8344691",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "3e87118105dc02156b9a4f23db16527709d5e59b68c3253648bd0efb3e1fc711"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "a7d2c84d3fb19c93c687c957b19a6c6465316eca8e51d5ac5346ee397e382564"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d7668f6ecfdb5454a22afcf25a6651a84c2ce31263cb578ec2c79a984cc41721"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "ed476b2c0ac0b9b0e9b5c4642d884f3e149b7e659fdb9752518a70eb6e1f2cfa",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "207ae0643e4a236b566c480aa96d7f49757c1470e3e3a74fbf07152acce93791"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "ee1ba609a5a441e58f0310ea482e53a8c0eb6c96624a169718d0b73ad0cca007"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "7d6f230aff7df678c3c9bfa018982444c8bff5355939ded29e5daea76e9f7fe2"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "6885096f112075fb0013bd0ad9fa4ec51f7c1faa30be4984ada0e285c5f19c9f",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "81d752ccf62106ac982696037908c628c6fa180b2f43c36d0700eca40a1cd291"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "a5d6fcdbc8cd1ad11c4a35e7479c09f93a9beab42a1debe233b1c07a7a03a406"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e399c02aafd5260f7b3c256aa71a87d5f0f870abdf9f50789e3f2f049c60dd1d"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "f790adab38a62a1eff0985076d4c55bf59eee97f25903d64d0485682bfd95ae4",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "a38c24be2eef407a3b879ddfe0790cdc875ecdc19f3ed76ecd3abcf283a1e63a"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "283b0b7de14078013f822e916be1a49eec52e187a499600d36852c1c9f72661a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b3ff5f00e29dfe231e29163f9defb4a3fdc1fa331012f283061c7f6ba1040b7a"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "1c6c1ecb929db9d7c7bf57b41c05e9e1a7797f41bfb3229d2a09632ce21c7bb3",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "79f00187ef15a2a60a7e537407b9bcd4c16267d58743adc2d4cf04ff3c3d9804"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "5bf1e37aa24b748820de6b297a68645c7ec6f7ed339c300931003264742c7181"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "68bf0e3b7d32f0d928b993f69899cee0c6807ff996d1dd01830fd6c54c3d1dc7"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "858da3e51086c596329f8de61587ce2cab0f5eac8716e912eb268db1187ed249",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "c0d57cb5b2052f60c05b6f3259edeecc069e0f6bc5fb46b56f07204bcda24ed1"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "6abd123985f777a5ffd0b769c8f53ba3b4b86b352022a9dbf682c61b71c33919"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "90c17a37ca4bfcc77ff59b93b919f68639e326effd66f61191db6b07851e55fc"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "4886db2f1868116f0db4e1fcf5b2f9c68b07089ee9289c1d1bf03bdf7299fb3d",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4da60b899422ee3d3b52dd7b0ec843757a27f80ef276e022cc5c593dd3b9fc4b"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "90189b6bc8df91ce7e395c1104d834c77a561f00eff26a709c2f4aefc214e6ce"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7e9a628f220bfa5364d1c1843b4dab14b81df4e146c66fb750eb951748329640"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "9c9fe43cffb32e4c9fed19964d20804d6c2c7ec0efbed5c387d4eff8f77625fd",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "32499ccb6875578c71604d6b65c7625ff6fb0f5ead287654568aec51b5ac4fed"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "c27584503ac8b1bf6b30bedb2749db90bbc7cfa9e946e74d96a7ebb149803f1a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ded5903f7b5b0c70770d6406356552c23b2a74c4cf4280a0cdc3974751f13f1d"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "89c8391e144aeddf41c41e89169ae3aad6da8f4ccf144ff46d4bc07f0d182446",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a9bfca643116bd7649c65de87662e13d00aa8ac08117d8f002b6b36e2d633c20"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "2cd9c79724ea267d82a82eed215cd4ce858cc447cd4dd34004bf02192eb85876"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "1e5dabbc856ba422f511f3e565377fc3b59f24a47f7d0c8f0473d13303a81cf5"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "e4fa14a7d74179e104a0107e3cd19aec9b7389f2c08213c3ed121ff9316348d5",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3205f344e1cf74acd4c4a497336af33a014f11b65766239eb5d5f58055312103"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "6a503c391a0af54a664287a22d6fce2f985a12106781ba6f3975b06ae4ba4567"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "929a861063878b436fef18089462f5033cf1ddf9b09c7486c742340993c9a2b3"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "831f3a1c82198bc946ceb22ce398427047ad90b60835b0ad49cb954f2d0c3553",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "6b083a3d86e0468cb1a835910caeec6e32ddb01afd570b267fb80c3f5aed86d5"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "1819a3aba71f0fa80b92c5295c06e259801bdc02b32bfcd41421a395303bfce0"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "86e1db3cd75ced17c8b941658f7d91b97e5476c517281d705e90f7929baae205"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "8b48efab74312d348fc1dcab979ee851b676b72c1d195907ab813631afafacf2",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "a323f91b7c1b1765aeb3da2f809d141e59e60c43ab7aa49d015fbac686b705d0"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "9c1d7b63dd452bad5c7a1a759e59ddcc1c70425a97e5e0bfbd7072491a7df04f"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "85ca7d151476afcc35146822b08ab1331bc6c74a95a4ddc5237b7a97ec7db09b"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "7706b87098bb2a875c55bc4e5db897f16ec7cdcb139a3524127427e190192eaf",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a4d66245d919ad9c39366e130f199e7c0296b21781c1511921dba508b536b4c7"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "39e843059543b34e5b390851f24b12ad2cbc01f4e5c34abbd2a0714329f3c024"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "cef68b27a2933af01663635067f034ed1c508300723554aad639b1c592c65069"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "160881f0b58fd0fae317368cfcfa054fd5fed70b5bf8da316137cfeda3dbe4a2",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f4e3d173dd2672c0b4ec49d35c8ab3f8bb83cf653eefec3da0cf3bb6893c83b0"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "533deb282b1a8ee8aa708254c5ed4817b38d08e34f0a1c520d858c358d06baea"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9f466dda2ee3835798d20f4d42304419b3421d3bee448783f27f3e4da4ed7f5a"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "6c94c817a808a2fd6df05388cc3fd5bed9daa6aa7fa9bbbd36098bf433949531",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ae8d9ff5c9dcaaf3a73c86e109937aa2debcfc9cf4ac36740ca077c6e669f2c0"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "5c24e3f505f42ad27e8226061d32ef8d56663ff0241dbac9a1ea984547e0cf0e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "efec263c3f34a75ea6e2af7aa619f475b9262f9e3e16d02f111cc1af32a57051"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "649f207016806927eb434f10adddf46c3df7dcfee83ba4d92e2e9a2dde9bfb5f",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "7b4f2e3c60bc47c75a7f3273f7179a66f4e91dd8474df89268b3ed988bdb2cba"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "d9bb4327bf88715a056859e26d67f362459e481ada31a76b428a384232925d02"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0158354c325ae9f7dd2da71ade579336981ce5fec93f31a47c03a7106bf83fe5"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "410d51552714eeecfcd0df0fe916c4f1369d6f9f97126e3fa76d3634bdec01fd",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "8024da8aa5457ca3da80092fefc08aa322beffb114e36495c88ed62fe264225d"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "cc9a48a5d5e47b00561d3ff5c453eb6e62f46a38cfc426ac54857f7d98e9557c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e415db0ed143a98ef07df6c9e142b38ce5cf9061fee0375a99aa7266fd4a0b20"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "41b86a4c02eb1250244dd1e346a65128d79935d6e99828571ee40c8bc50c309a",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f91512ce0edccdc7e78d4cd2b83117588fe5bdbbb0962f9e4e5951ff7c84211a"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "9e44fa1115a63899e79b647dbfb34c2195551e09b56a3fc5f7b0baa5fd486a07"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "66611c4ab3c6914df7ad00b313b64e9d46dcb2a27c35d5e85f15faf64bba518e"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "2b78c7778d10f9be48f90a4ef9330dfd27085d9cfd10556136f7d3f5d97e75c6",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0baf37fbb8c99c65fde8b8549a20cf9e413d36635cde7905f00e69ae9fec100a"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "7977d32c3297ba247f45349078a865a7e226e05849e6618af2c86d2ac6574868"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "c4cf06b141c641d0d2f583ed41bdbc83619b0ce57d19f5c902a640ee4a22d690"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "ed924fb1f69a9be390b9479f894e3960ab8cf0c7419f49891678909d68286cc4",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "539db2bbba9c345e055fdd4120aed1776884ccdfdb35dd2457d8e2ff5900934b"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "835a2c2542821d3b42e1a86e73c1da7d68c420ca1fb837a39de7e302537b7dd6"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "8ba95598da38f17eac42e7f27b5f5372d6a32a9e1f1dfff114f61d267c2a6f54"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "0fe7886aebed984fe08e8161a920dbeb03e9fc4be5de8126813da096ef5493d9",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "59cd50eb0cfc168c270df75435019f3ec1c39496a08c3374d5c9c27cdd94c11f"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "c1fce05fb3e6fbf0849d767b23eac0fdd88e5620a2f9fb3e097e712be895f89c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a8e71344cba3c6aa5d60a0418342d28dfb2bf2f8b7fb4cac992a4a094dda3bb7"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "f87cb3cb80122984a8bc5d52d107941c422ab2ae0f7ac74bf2be8a52e900aaa5",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fc03fcaa8711f7d449bacc495e0586ecaa19e6c358d801ce06920fdb23c7d104"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "6e1556988e346b3f9cc76dca569dab16f2b6ef7af7d57caa4ba654fa64cbaa65"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "dc92fa887080c7c54d061e496055a66ae930378a8219860742842c9d603eaa56"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "0d8d5c41bbddeba1876b56f30f03d037d6e4e85fd5734b5d74276f58b9ec3871",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9796b1bd3edef971dd7849b90b45d5669c024a608d4a4ccb04c4f5db356b0260"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "c5f184099f33627c7300fed6e057e36c85f8b94466e04ade463adc1b285aea53"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3fdf93b8d65ca30850503042f29de0be670519d07a33325da333fe00306f4572"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "499581ddb87d8f85559e8674d6f77f2462a260478bc6afcdc2ea2874eee0a067",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "df069c74ef42589eed019e14cbe6d6fa72ebe0a6a23de510429438e877ff1484"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "d22c2e012551ea8a9d49c746b2f25864d70a62b6c66a78938e8cb813c5dc2059"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "1955e0d5059042f46800736b1d7315940584b91957635dc301311ea84ebe4265"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "66a1f18bba1aa8bfb1122750e353d1c2ee00f5e31cf48010dadde59045ca5025",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "742777d171105f83442f58e4957a978d548ad848bd5e5850f6369db25c12aafd"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "aa7c76f9272feeb5cf445fe84de942e4cd0338eb7e2c5902f111e6e718bcf373"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0b14d73f0c6bfa8d348ba5223b11be13258e9131fe47dee4b7f536b67727c7da"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "ead5682123df0551e4ce78c954bf42839ad363f8175fb5ed4bf391880ad40f60",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "34186b62bfa77159fc2d0d5606aa29e481e34f4cdc11724a18f452b8464b607c"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "b04c9ca2fcb87f52f8fa0a2955a593b7b90c9010b67c48622688e9bb9cc8a8a7"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "dbafe972ccc2d5e334613d3c66bc66dc7867bb27021044cddb0b799ec7b71429"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "af49bbe0c91fc7ea576ebc8b684103e141c70bce4a5a801e0da199828ea30b44",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a12f1f2d1bda512bb77e7b45e79677574554b95aa191813817cefa35d4fd9e4e"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "15d1ffebe3a1a1f3cc2fadf43c182ba0713494a294d62c5e824670846636e691"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3ad56a913b8e7ef0538eb3ab6de9bf493b29dc8f8f09bebb22e8272cebcf8e53"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "067f6ef0cb421eab48eddc2e116c250e9b735c8ec1946b36689228cb52602378",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "3c4efc806efc722fe68094c91df03adaadaa391a398160ab4249af406586c4b5"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "a82124ddd61a35ba6deb4ab73dcaf550662412d19cc41775b9d2d917ba0621c2"
+    },
+    "adaptive": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "c3b08069886cfef30578543a413796089f80ccae8c04258b92d2c7785cf3e664"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "b3910a2752332bd539da78af83de065aae60218920ac8fb5a99c2a241e058474",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "75476ee99d7a55043dfc3514348e8f2a276403a432ed6500ff942a7ac840bc8b"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "c85778f8745ebe9faec0498ef86ce4b1d1f3856ae6fa17b0d287cdc216cf879f"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2856c6ba957ac419891c985ec9d493bce500dbf172dea11ea9437d1a792aaa1c"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "1e8f187c3a0560edfc07b73e2510b6f59d4538adda5eb64a0da1f54abecf4b2c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "528ec61a001f3483aa566c11488f08c48ba3669dd38b493d5a825c72a90febfb"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "cc6aecdc7ca496067ead31daa29a2684ea8937c20c089d75af0d28c381e2e639"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9e0642f142ed137802ab865415e657782f64f98095eb3a099d68adf53da7059c"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "772cea499b999e47777641f2f8be99d364e51f4943e840d6175ba2a1f852c17c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "8728c3ef6369281fa942399fccbb1b9ec116e113572d0ab2869e64d879ceb1ef"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "e9f7141cfcff50081739f3e95d7b7b1ca3df8ee413dc0634ce87331d04474ef7"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e75caf42cfe7bf810fc6ab3cab7fba874ca06ec5a172fb2f654793c758566d75"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "8a290149077a90384f54d2c07ad595e6b8b7eda27eea447de2c53d85fcd9999a",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "8276585e1bfd7b89aefbc3944e330a2ee379f9efbd174d50f319422fec383d2c"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "6c0c98d1bdd4907b04420d5a03097d0c7f826a84a521b30fd5f23021f2266f2e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e991cf817cf980206bf745bb3480c1d59399f81b76160713bb1fed19daf9cac1"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "ff6a649191506529f3dbc7d1ffd7b066698feb15744851855bc726486801ccf9",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7bcf4e03ee5bef6fc403fa2c790cccd570b64517380d235d30b3eddb9eb86dd7"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "7440b07dc187e7e4899f825bbd121f00e819cff45802a46122c69ef812c89486"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "75dde940d0791d3029245fab638974dae948fcd0861faed4eeb05912cd32e038"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "16525b1ac5a8c1355486d3deac89d1e3132501c0ed0d446ef82945eef429447a",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0bee51365186b01e08b18360bd265a008e11d15a0490e0937aa17e7e868e44da"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "21f0f79c4398303686371a77ece78bdbc07ed09130994fe904aa1d6d19f8963e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f614e1f58cf631509ee8cf412cbfbbae83eb55aac4b4ccbeef4ea06a2fa37399"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "95bc07dd5e3a8a13b5b11a8b936f2b3423faa7046a774b1ca2ef13e6c91a723e",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "711440c2d012d18c2d9763f20f0c28e1ee84a7b0569a2dcc0bcb83f278210fd3"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "d1ced0d8a92aa9a6073e31070fccf6c0009a9ede0e60bc12d17b43928c7f22d8"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a8f908e8db7fd0c686b5cccf131c93bfac3ed7b8f5f238e259bb52ec05cfc751"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "f0116a8f59dc9ab9c9a99fa27f713e20b5f70046cd3611b93935f059cda9facf",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "e4acd088d8f13d109c9f256614ce693dfbb4617fd0d03f65013081127bab33c9"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "d2bfbd571623f50a0dcc7ff32b04fc0d6874f9cef291965635da9454134cbb0b"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "1364bb839c813a6bff1d95df2ace2df171edf503b4062841d307fcfe4767458f"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "1ee2d7150e208f171b0033c90e9ff6000ce58a7e1642b7d57366d0267a86b8d4",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bce5552b3d860a82a806c4a09bc6763a75dac5a2e4d311852b92bc185892a86f"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "24e41f58f5182c39a02fb906035a7f3889fd8a60988be4805c2da8136ca82de2"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fc67b34b1d3c84bf6bc986488c4874a12b53205582217159636213802ce516cc"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "c4b85580dea5c51d2e8766983787d11579b02ebe05ee39eb24e6030d79fdf7e2",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "01f69385a772ec342051409dcd4ad00f8e1d95969f170615bbdaf29ebe10f191"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "2258c51c7e6103cf4c9f37b7cc8a8c4804d6f1e3596641dd0c3dd97cc417d27a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "50700bc7a79a46be48340b9112eddc67c4a5c838018919f73881c1a7a56e15c2"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "e8c59d10ccfa57c4b9a6d24adcfbfadc23ce55d5199c5fa76de05d1e29e598fc",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b24af2f97cee93935e30f16feee9ea8e9742c5ecde8b02fc9b7df5f0d7b5047a"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e7b6a3fac5c72039d78ceca00c9bad39ea17e65c4646240798631f9dd7fdd319"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "737d706800299344a36253cc464ab90c6f2bcea9eb52c4d63d8d9373f23b817d"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "4fd0a644a7f19aff10b83dc5390597fdfafe5e85d801713c3b817e59a1307ed5",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "a1ab2914472b63996203f9b6558cbed0363a180b29c476b8b53745ee26c5fa31"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "0562d6092ea7260879afcabee7cc5f638e7ba390d792575f3f764783cfe74cd1"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ccf74a46140ae73067a017ba67f53d4cce9525e8fda9f99088db82e20d7dd93b"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "4fd0a644a7f19aff10b83dc5390597fdfafe5e85d801713c3b817e59a1307ed5",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "a1ab2914472b63996203f9b6558cbed0363a180b29c476b8b53745ee26c5fa31"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "0562d6092ea7260879afcabee7cc5f638e7ba390d792575f3f764783cfe74cd1"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ccf74a46140ae73067a017ba67f53d4cce9525e8fda9f99088db82e20d7dd93b"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "4f26a344f463a6a3c3ac6a59949a9bcd63bc250f83612323f55a37380a5603e8",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "15f80e48d10f0c45e9776fdb6cf6df85b3a3fea6de59a8c66a733670ed222aab"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "04ddbbc27e793dde44022236210e2f821213305bb2d1e1aca2bae61c14adc693"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "5a03384f7cd0b9a8bfbb3bbcde061af8d01e7b35fb4ba7e96781a4d39130d0e5"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "4f26a344f463a6a3c3ac6a59949a9bcd63bc250f83612323f55a37380a5603e8",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "15f80e48d10f0c45e9776fdb6cf6df85b3a3fea6de59a8c66a733670ed222aab"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "04ddbbc27e793dde44022236210e2f821213305bb2d1e1aca2bae61c14adc693"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "5a03384f7cd0b9a8bfbb3bbcde061af8d01e7b35fb4ba7e96781a4d39130d0e5"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": -1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "f8515c8ddf684795532005d660bb6d85dfb886224beece7bc1fa8d92ef834ede",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "7592cc5cbd99abe2827f2b442d2392bc7d9a37506460ad88e86360661684a1b8"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "b7ca5f1b780b4b340be142c3e682b41c8ba36bf5593a2fa0a46d70573b35482a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "505bf458bb500057a3f9fbf9937fefec06923d1d7147f9a8029ea35d3e5b0fbf"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "f8515c8ddf684795532005d660bb6d85dfb886224beece7bc1fa8d92ef834ede",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "7592cc5cbd99abe2827f2b442d2392bc7d9a37506460ad88e86360661684a1b8"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "b7ca5f1b780b4b340be142c3e682b41c8ba36bf5593a2fa0a46d70573b35482a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "505bf458bb500057a3f9fbf9937fefec06923d1d7147f9a8029ea35d3e5b0fbf"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": -1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "913486d818a0a081501438d522166a094a8be11b0b0dc92f2fdf902d4cdb5cf7",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "d3985cad2f2d2ed9e814ec109af180805599aad8dd7b712d6a7768494274721d"
+    },
+    "block": {
+     "heard": "停",
+     "stop": false,
+     "usable": false,
+     "hash": "321c8bca5a10818904aaefa5edd84612650da38b9986cb99f6e86cc7f70581e8"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "8a3c2e28235e25c63294fc58025c2b9ddb31d00905ba47b14a7a0a207191d5da"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": -1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "913486d818a0a081501438d522166a094a8be11b0b0dc92f2fdf902d4cdb5cf7",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "d3985cad2f2d2ed9e814ec109af180805599aad8dd7b712d6a7768494274721d"
+    },
+    "block": {
+     "heard": "停",
+     "stop": false,
+     "usable": false,
+     "hash": "321c8bca5a10818904aaefa5edd84612650da38b9986cb99f6e86cc7f70581e8"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "8a3c2e28235e25c63294fc58025c2b9ddb31d00905ba47b14a7a0a207191d5da"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "db15330dfa430f3abf28247509f9e342a7bde4b4e2c4425002ae9d715f9cde87",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "b969dabd524ffc5917b66916d89d9984c2d2922f733c2d9b80bd5923074fceb8"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "b482fc67c2924bcd948b8d05320fa9a22bab51a1249545fe0abae9842b371255"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "9ee29bd0956f597b4944c3f7a9bb80fe6d121e6a0139636067e8b4b884b74ef1"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "53eea76725d7a43789616d7e9238ffe2bbcd443d61912a743d62b94380a04761",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0a62885cf3134e60b13dc0fb74f7206a3500fb7d888d963c0abb7174d8415f5b"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "56eb0012537194cdf433e8cf3da0803aaea3b238696d94f436859c86f3f35a4f"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "56ebfefc90329cf8d5519c0dce241714b8afdd761581306eafa616dfe51a39a2"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "ec401bcc6dc1f7efaa1071669fa113de148b98cfca48ed0a371e0a8c984e0ad5",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bf5ca8f6b44fa6801711405996b79a0a18740a03e32fa6d16fc8ed94dc5dd1da"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "f3ba47bfd10509ea291fcbbcb09c49ff1a6344b4621f2832592b81ca1e2e3e90"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "f57ab415ff7f0d18b9c5b81f07ea9930f8c934486cc211ee28d37f2fd0c9fe2b"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "29ec38ba4cfa9321be9f002f5c74fd11ed85adcd5e2e56d8fceae8990526fc09",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "c4efb977a356cc16dea97b1698002e87880a0144313a2b0782df6e817de8baaa"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "f70cc9ee29d10953c52d4a4e3400c7d5002f96f7de8017249c56aac1ae067e08"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "5905b9f3416a956b83300c13f84fd0c18fb0f53080998294dbe01684a6826563"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "43d58c51dc85c6da9d956a9422e9c0b023b5476cee3745549159beff7e42495f",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "b8618345d13e74ea84c49d6d31d85935ed2c48f8a4eff776ccdb0c5416f4cc99"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "20214b4096d7fb7e68d75854a5fa70645ca6baceb3ed62de5ddae59f1d81f3f4"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "59789984134b0c0654eec8c27f23371730ad4054d2d4d8f9e84ac7ca82954c1c"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "57d0c3a62772c8837e7b5c56b6e3408e7b545a23cb19c77160187ce711eb4685",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4f677972f3cef33b62cd30762d7fa440d3d99351c8c4d4075189bf7b8d84bb9d"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "0f603382da409b3104d8017d9c731e74efdd26faa51e9f2e9ac575da27714964"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ca253e10cb2b6be88f4ce5e7777f6742b0f7ee7cd41e99b601890ab95ae5a24f"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "326c35c4cf01454d5426eda695c3cdf60b3086fd6808c2ae92926e20e8344d77",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "14325df5667e071de299659c604f7457ca7068c68c102d307d1e92a027f93f0e"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "fd0bf2f8a722faa0b66b5ae4291bd7b855a6a759af485ee66b9eb68e98ed16fe"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "a0a6b8ebd79e61c87e6fd004a6cf80316c028bef471f46cb676a8dba9b0163d4"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "412435ec192287b662c49bc602d418dbd6b638ae19fcd3be7578e05a04b7739a",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "eb8c99bcc628a52f03bc0c4501770b5bca551d384692f8de815b62231dd3ed01"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "c8fcff13531816087d331f77433aacf3767668c51cbcdfda0fef7ca1c03068ad"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2e5e41549255a856b881d7e6be63596146614307b6008306140bdeccbadc3cf2"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "479fea752785c1d8eff0404ada49a6907f7ae085cf5773bbdac599b8aca64000",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "45a3bffba658c8c93943b7dcbe2ef376f3a5f14ece60b9c0702a6b670a78c84c"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "0305a20055a87202bda1cce0a98649df46f8fdae28c52c101fb6b1c61dafa0e1"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "74b00f44b61076d294f1c9f784dd076169858a9eb628fbe0978c32119124d448"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 0,
+   "hash": "b68b8f129e81dbba94c0a0781eb65074e4fe7ea8146d1531cf95da2de597987f",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "40698300fbff3b6cb576815f3dde690a991b85ae728f0f81fe295562bf293671"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "05193ba5b34a7f81fee42a1c8d838ba72bfc1788034c8bab21480ee47cc3108d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d23b21896a51d2a9c4f9676efb08f2c095305c32cdf75d57cac083df6bf917d8"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "3196c693b423086a4c205e831ec6c6e301666ece651766cb43edf5c00caaf0e5",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "f5987cf02005fc91a103556104b237b00704c2ea6c358b5a9a9d60c4dc92e5ed"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "a98d2f91a850b4dfec59aa0ab8466d9fb3d3fb9b54306136ce30dcafb96bc70a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ac9db82bea77811daa5afd55fbb4ecc0dad9cb1fc49eb11b54e8add6cfcc57e9"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 1,
+   "hash": "e68e9d8840c2e1689b8285c753230e92c421492421d6732c6d3258cf163c9ebe",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "536de8ced9c353c820ef7e329d1af9f140372ed8c87afc04a7fff1433c8465f3"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "1753c3cd8924a299e27293103a237d799ab5250b4ec98e02fcc0f848681b0cf2"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "22a5106ab7fc384088d1bd44bfadce125e291b4038e4ba7efc3f980d0ed732d5"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "167b031603ec16847a04a18c7fb5cdd61d88a5399c354ff413a830bac76d0b09",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "01d093c1ef85052a5dc60c551d74028e2eb587c6affc2d2c580e400d3ec4df1a"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "45b4b50b80516485058d507a867ef30a1229c4530b72b1fda6fed3dad40a5fcd"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "e2ec4964c9b6a4e50246754abe5819bc681f452e7d37d5c21d3e3cda09caa8ea"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 0,
+   "hash": "99dec25e892eb165eee2bbf4c3d759bf1c685177adb1ba6935bca2c5638f826c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b68ea2dcf2263ef60f882457f87e5c60c80ae806e36bff45d1e20919f3012949"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "c60c54f1eee5a8561bbe19b2b4611846a6b831b7e860d114f43cf094e41c7cfc"
+    },
+    "adaptive": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "261fa4af2eaf629e4461698cf2f110cbe698839fde9485500bb4ca696a170c4e"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "cf1e9375ca25dc9ba1ae8b2349068e7eefdd5fbc52940c32c165eb1c1c962b98",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3dcb7b90fa34348178ab380eea1c18cee45f01d1628a460557ccf6a027a38f5d"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "222639a9a16da1e321505ce131444dc41c05be78acb8186e253b7043893be0fe"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "04ce15a42a6d7e6c3b6ca75b0216e8bcc484bcdfd7a6fc38a5ba67a2661279d6"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "f179e104d3635bb17a71c134e06187d2a0b8bd7df7170f4fcc8c3c972aa57aa3",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "34cffbbf553a78627f46bbc2ea7e517a140ee98c093e6b8f78fbe71a95d09a40"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "27203e90a1f1d00a78ec4f10e17a48e9c90508a5cbbe14245a5ed85480d4d564"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "eff94f1c5818a1884a960dbbe2b64078611c71dec037fca0c92ac44ef0b30bba"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "fdbf3e4a093c8877a7a0c33cbd379ae5931e955e4481a8bd199070be07c36f63",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "4b7e42a7fdad5690f9f77f61ada3db422683e1ee27252869951925a37fc70ca7"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "2e6f1c545cae70fb3e7bf7385bb40300ace29a0331b9f3fe621e5a484a2715ec"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "0f9c6097a711ed2c7b608756eb817008fa25269ed37bf9002d140be22533468f"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "f37b1b5cff14207ac20cb39377a4ab0048f74f9ce9612474bf3377a4f46f4dfe",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e6dc783ff5c14386ad2a6e810892e831a500efb200bbb3a27014d0fb2e996969"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "b9fc08ac0e4a377c7d20c44ec5533e8c7b67099aa520fa5933fa03a49b90401c"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "e0cb85f6aff256e11347b5f4ec421755552fd4ab30527166bf6b5788979473c9"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "4658bccd70e8a8c511fda37b7dc6d13e38bd8c576448e484b61ffe0b9eb0de0a",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9394f0798344490d0974d2c296564292aee915111593104b6a9446d4ea3c2445"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "7675e6ab99e71872f049361c31ca566bbbf11c65eccfda934af426556e4096a1"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "cbff2718de9f4ad2e6563b3b09c3afab1919981fc69d5dcf8cbeb90f292eb8e1"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "9cbcc23be4e69c7f9266e8fc915f3c22810fb9424ce3c636e1e700d42af32735",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a02ec46884113435f391e4c758eebf774c3201e516ca64ca59b4f18d60f075ea"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "51ed7bc3567dc80a938ee8d911f24a76a5a0451ea9110c9098eee3fe6aa45373"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a19290413513d5c41c380640f6f078e8336716b1425e8db7c83a48b127b07594"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "342faf55b0e653d6493f0a9586108d384c7454004d6dc7691c84a222169c6f67",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "e51eed51277484bfdcf53ac6ec2a169136baee3823afdd335770c76758f35b21"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "4edc8662743df7326155178b892c3c905a233f672b6cc9fa0e38656ed77a6f47"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "49f5639f9f8ef101accd414915921f232557c5d9879bcd9cd16e0ce6424fe71a"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "ba15b4dd2a97c231726e2cd415866fe40419db1ec944e543c6233b4f74f7279d",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "44a7f8ec50494d04c42befc6494cc99b51950d98f0de0b1c645598f9632feb13"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "1bbd4b9a8e76e3ce005f107679c27797c22c2e76f26e45255075eeaea779e1d6"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "c1fc63e5b3b8262229b1a92f431527cbc5192b1f6640cca8f5b70f0ce32f9812"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "130d1fad1a442709b1dfbe6f247f77859e3db9f8bc1ca18b6fc99079b30e9508",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "883187765afa2d5a1a13968e9fc80a872d792484abed796c26f86f504e3e9895"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "d8733d51b2d6f1854e817035583662b93186df86ec55269b7d33ab489d58561e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "40d8538b6de399170d5ba37534e95d4ea0aa22402db80d881a0056813cb00fb1"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "05bb104b5d4802dc6caf250c82e279bbaf0f9cb0a7dd69c4ef634f79e09c08d1",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "1ffe28d36890bb046dfb124d658d8af605e8803571f334680037eafc4ca63eac"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "52b725506810d5bb72e4365a76c39add43026b71387a803be583935de5e86a1e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7b84a4eeb3e4cfef80a740732dab1b0d920be6cb79b0e4d341a43c64cbc7c12b"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "87306568335fd311eb4a94b4e4ec3a308f51011ed5425891451e876fdbf26c13",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "45126ee0c09675d40eee66fa50c41406e3d2d3e17928ab0465777ab35b0116e2"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "03c094658731b550efda337b817b1ffa17907039b900841d61769150dd89d222"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2c7b4c971d2c53e6b560d42f2e3006bbd35701089304ff0a7205a74d6dce416f"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "3bb6f81826a7f993f57972a3ea889cf3bf0f5006aca214c3cb0bf8bf98f9e540",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "d98321a856d5b7594fa9172444f1942f1dbf1225adb8c2449fb8a5724834bbd1"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "eb0b15be7d06e206576f3dac5d8af0191ddbf6d98ea1265dfb6f3243046e5590"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ba9d8c619ee21534897b2f5123162ba254a30c098b2cf3b3fbfc571f417bb069"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "712cdeda3f6a0baf76f019bc65d75069f3afc6a602fbd5fbfabc61d63d983781",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "03b1b7774300037f6166a078d92b0e70a60fc5e47ad37f64b72875aa07f4f177"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "9bc069b977692335b50d6f0fc2aaad090a80f18d4290716f4c5fd166bcf85cbc"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "71d27aaec074bf6b5ef1a9e10e3f2b0cb341e5e2f2d665c4800198c6fe7b6540"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "4107bc7ec5180ab8b1d0b172d8154a853227c69c6f8bfcf3ed8f15f24f22c082",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "195e27d0bd8f5dcbb351cc1205af5d89df06db7163cfa45086af78394ca2e322"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "0f6d356abf319f78a759e38749554f84ac50b57b5f3ac4aa6ceb04648dc99a72"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9ed3ec43a00044b396b4607d138beb4d836ab7001cef1e78c113aca60ac975f5"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "0a3cc4c96254e7b4ea16ca5fdc6e76bee9f40e4e57a23989fe28ce68471208f6",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "e0d4e37fb714147a74ba16d760ee95c09ed05bef54bbd016804bbf2d447eee69"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "b4e21a43a6a408aa5705a7d837635b0add3d702a216bdbe5c656652452f9bc19"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "b096d3c3653df44157b02a9434805b77cfcf5566321d071cba883f4a768aa600"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "ee325d1cb12b1ad0e609b2c10d3cb910f839820f0e808afcd1ba19045bc6f612",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2ae7d431f999303555700397f7dff7c4b377ae43fa191c117ec2a9ee18ea5a35"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "68233d55ab103c55b6a0c8a96d54c08acc3e69c23a269be0d20dadd09b7f20d6"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "5fcd290b0a6b04f7757c719ab40792d976605a6e8935a749492a7127309d4690"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "414ed92d59f17f1f6c80a27bbb5092fbc7b118971dd9d43bdcff11cdf0647962",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "3b8c6ef342f57a7c195567f42ec14817e3892585c1269b0d39ff01782b13e164"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "7ee6744aa97a8c8bdf2df193e16095c5353b5fd033ddb0712ea9c0123ca77201"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a148a5b71a6fe2d0dc4608be88ff63e9d5abc16dbf6fee223efbfdf964d78b30"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "ec5eba7e3d84f28124953219826f566b154f948a75a09b863f3da98a44e225c1",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "1168419fc508bd1ac0ad9410412f659b9c5a8199e17601b56af3262068a17e5c"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "3b87f93b37ae0b2aa3f21f2fe938a68659bd6c37f2cfe49de701c416ba37d342"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f14e7fd7bd482fb90bbabb2ad834c097adbca7d5c07ef3fa57f228795ce95e8f"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "29bfbcf653cd04ba58aec4127afc137fff4b8cc70345445e06778971cc563361",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "8d2fc70cf7c7f10d4a4bf48128441f6ccfb51f0ceac5a11002d0e79cd3f67d9f"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "c019e798dce5d92c7001a22531c4a75b4345cfe5aabec758110c22d2b29c9b54"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "64e92c27811b73aeee6e0b8c8a4d206099dfc57edd657670497466c1a24e0c00"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "873a6ce0dcf342dc542f3f2759a8b260a8d2c7664e0bb5c36681621d0b029593",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "76e43af875b52345638538eeb0050c06c4b42c67d1790ffbd26f72237ad0c6b9"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "5d27d1da03647ca6f1365d35f0927c8b686c3e2e3d91be551c7236cc8e75f69d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4ea5ccd09ea4cc024434ce539b61bdac6d9f893d93f80f96e7e200bcefa21d6e"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "555a6cc9f3fdf90b8f8dcb86e2485171eff0fd6818f903569bdc4cbe4723cbdc",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d7ee3d5a3dcfd2844eb7c17510f4da346c85830a6dd874268aaadaed4bf5beb0"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "d6cf97ef3c92289e07df6a769e9615c6bf6b51f3278a8ebc92e53053525555f6"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0ba0bce6782f4ee746e6b299aac1c5b1035fad4e52b4e2ea4aaa913d3e257c64"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "9270397285740b32183752ea847afd9f1c69130841f8b288122e00b81d8c62ad",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "615aadc1b05a3c3a82ac78ae53ea86ceb1c85a67820f1696947801e95c9569a6"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "54778d49e48bd7739c83bd37196af67c12cf0403b7f334d493a26f5345879f96"
+    },
+    "adaptive": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "9f183861fb11de98b74cf63cb42c41ee34ba31f2601c539bcd48479ae07719ad"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "999724e1c10fc870df95da110527a68e28df3fa43e838b3213258c4c14bb935b",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "3f865ac3113633b82b644a4ce2a82226faddeafe41072b448058b46578be5c30"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "91e83cdf6566228393bdbd4a15808fe5047c9c4a4a1f21d90da82b8c5cb74e62"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "9f2653aa7713d6163af251b4d890b9ae2e251c3e86d453c0e550c76039764f6d"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "8c6c34676d14d49097409caf5201dd3251d1671d6dd2623d0a18ccf60bd3e2c3",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f2f1aced9f62b8287525e066ebd069d5d2e54abf31f36b8c4c8c12854d089539"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "d4f5444c4a9814239e5aadfb635d57ca87c41f39898cf26d420b094db8f68361"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "a28168a240e4f134d943d17821cb4c3860dc850d2879cee6040d6a9b746a4158"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "5fa5cb5b1a98f912a87cd1dce7d337344dcddc2c4653c2dc590d11b5d27b5318",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fa757b8e85f3473fadad0e9101b396e349a3a17b4a662fb6ab6c3bc34457a094"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "af3327228ce7165cef8b58efe6b38c4654778968eaf4dfddbb1f2e545fc133c0"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bcfb0836b354043761a884b3e7a457bc6aeff78a79ed36171e61109b10e99d36"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "f05186a4c095f27b879d1804ae577950f5eb5ec8e09f6ca73e8fdcdef66b4e8a",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "146b81e3cf2637eda25cf461492c61fec3fe6e6756ae5a1cbe69aef23376cdcc"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "9de0842f14c24fbcb1cadce6b63d4d42388bc79bf955b82da0352c038c56d3fa"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "36016f30660254ecb8475534e546fe3e0048b064c7559a953b5b3f6b01c18d90"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "29c96687b1f4dc50dc8e54d7f010ab6b9184c17719e2da8c8273e5fc57a90f79",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "be1eeb7a7ac9e66bb411b9c559d91926a8f90949d91b22461b031d774f3e526d"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "d5cdf2a0655aa9422c3da518b8fdc9bbc01bbe0838266c1269a303b78218850d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d48e41fb955d0e16bbf5a4f85a0bf5bb3894edeeca9f6f0dc85c8417de822d7f"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "e05a32bdb1c4937ddc1501c0f4df4f3f57b4c51ca9df3b280167deb1fc3ce5ef",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "db443cb5c6e64921f9b834b2d60385c3f7edd897c2e4d44059c201ff7b2ec576"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "75a34884c6b3817b6399f036797c6ebd29b51385309068ccc2071d983b0e8a51"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "5a636b1e2da521ecbc9d6e88ebc73a6ab36cf1a053d7d7bb792c9533507b5f31"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "e928d3f2025a40d735d9d09781563a26b8188eb2d86cdca0898cb487cb02dbb7",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "054add4d01e3c12bb38daf2b5b0312b83702ecfafd7abc30b3253936e3db1fe9"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "ec1f5d671d7c664b9c6e6c2da88db5cc90d47421d2f3fa453c365bc30675a370"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b1aca4d5066ec0b783cded768b959cf04d425b240114de855ddfe38ae2e2a3f7"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "b1bf24b3c8d9351a234cbc7b2eb0f621791a6a3a84fca45437997a61fec7ca2e",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "82ad9df7ce39c5008443b77c3a7c10e4e5afaf7804d7687b1202dce1bbd10b29"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "0a7991811d40a5a39a69b28021e93a868283b5e7d816e76882618e6b8110f383"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "ab8080304ef91a48e6d3e7744bb6e11f5fc9e70bf8d4e67594cddd12c72bd264"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "904a8cf3c1b4064f9d55ed57b873037f89ab67c02b226e229bb3b94fba8551fa",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "23cd7c0c6f24cb6e7ab09bd84438c0aa638ce6ba5ad1fdff44e690e32fef274d"
+    },
+    "block": {
+     "heard": "连续上翻",
+     "stop": false,
+     "usable": true,
+     "hash": "788e675728325ef58ddd478ae109257da2673ab82edbea6c07efa4bda0bf0755"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "da790217d64a4f421117ca0015acbf6fcc5b0a24f9653fc68fa377247a055d80"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 4,
+   "hash": "4590439b08b84ad94d3300da5dd34e46edb2f12e6bca39b867481f6c9b3044bc",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "cd8cac8f52efa870de740ac9dbfdef5732d5953c056aae508853f668e72da76d"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "92eb81909e161308e9b5f789a5f7cd57b15ab25b0e3d4697d0f995f68f186f46"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "89cb94d00fcd3edf7f309237e6961b3516ce621b9f0b566efeb88b3f122df1cd"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "2991b5d4ef7fb3220cfbb344ba2c727ebec2fb0fc0b84515e0bf9e69e708edc4",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0cd1e9897fc76db2eb98cce6adc57306c65ab258875346e6f35376ba7ad261ba"
+    },
+    "block": {
+     "heard": "连续上翻",
+     "stop": false,
+     "usable": true,
+     "hash": "788c2ccfc644c0e5b2fe37c7eeff83c7e63e80ebfe3061efa84aec4c325dabfb"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "21093c5c58caeef4455547d7e6d85e2766492853e6b3e5833c2089f9b7576108"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "ad2bddf3aa8e6120571127c615e68c20b48553722d5ab4abd02aa21010e52158",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "ff699e20bb70589ba5e24985e5d3a9617dc0e49969e23f649a6254c4faab5ba7"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "46c35884f11815519f4eeafcac8767b17fda3df55fcc2b0c6702ab3efecb39d1"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f78217289c4f42a8c5fddf435e09971b81845d72766949230aef66459f3af828"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "58d9002f5d2079c3e1b87794dd585bf7dc4157d22aa86466d6ee5ec4bda13612",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "71a94567897d35d0b129b5702a6e6354a5f9b48a50161fad3068e8cf69d418be"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "436ecc853cb5aca15f6311404a51e57991b45340a4fa35da8d121df0ac0bb420"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "be48192303f3abb7475c50c5de7bdc49060bcec1523a73809499d7aa878f650d"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 1,
+   "hash": "58d9002f5d2079c3e1b87794dd585bf7dc4157d22aa86466d6ee5ec4bda13612",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "71a94567897d35d0b129b5702a6e6354a5f9b48a50161fad3068e8cf69d418be"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "436ecc853cb5aca15f6311404a51e57991b45340a4fa35da8d121df0ac0bb420"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "be48192303f3abb7475c50c5de7bdc49060bcec1523a73809499d7aa878f650d"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 2,
+   "hash": "129617f90bde837f67138cd2e908fc4424fefa38880509ed715708452be3c550",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "22680ade9e0f915e82baee00f22d56bf3161d1cd47c9aaacdba90f77487014ef"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "22e734efb3ccd6111584006ba274e985d834ba45e81f5b2d2a5731796ba312e7"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "5dc7e95f43d067a2664e1751000389ae16d3766baca152762c9fc1411e45d31c"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 2,
+   "hash": "129617f90bde837f67138cd2e908fc4424fefa38880509ed715708452be3c550",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "22680ade9e0f915e82baee00f22d56bf3161d1cd47c9aaacdba90f77487014ef"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "22e734efb3ccd6111584006ba274e985d834ba45e81f5b2d2a5731796ba312e7"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "5dc7e95f43d067a2664e1751000389ae16d3766baca152762c9fc1411e45d31c"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "a9b5a76def84217c42b8810b7426ac8b5b48878a43d19d984fd6a386bb910f11",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "36b903d5da25713080158ec2c31e5d1011dc56788b5edc598c2f4f177b788005"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "9105e14c6d4fe3dc5ac8b1267bbd913f4ce3a3635b4240711a34782c5e87e73a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "22ac86a4905b48df3e3558c09f0e3e61d4c6e453bfb555b4075d49888b83c789"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "a9b5a76def84217c42b8810b7426ac8b5b48878a43d19d984fd6a386bb910f11",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "36b903d5da25713080158ec2c31e5d1011dc56788b5edc598c2f4f177b788005"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "9105e14c6d4fe3dc5ac8b1267bbd913f4ce3a3635b4240711a34782c5e87e73a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "22ac86a4905b48df3e3558c09f0e3e61d4c6e453bfb555b4075d49888b83c789"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "d54c0d3f79f3f3d39ac72e1d761c52c09ac2ab2e2c14ec061b2d2dca67c68ad3",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "5a2afbaaf7186a5adf5c3f1a9093dcc39c87132a7293ed50589f4d5fd8ebf9cc"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "19263dce1fdc55489c9b24c6d8c090474c3b3c5f516c4e84dc9cd9bec9524db2"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "515ee8c7f40f79fe1cca3a3b4729867de8681056394e79a03b580b46611515de"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 1,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "d54c0d3f79f3f3d39ac72e1d761c52c09ac2ab2e2c14ec061b2d2dca67c68ad3",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "5a2afbaaf7186a5adf5c3f1a9093dcc39c87132a7293ed50589f4d5fd8ebf9cc"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "19263dce1fdc55489c9b24c6d8c090474c3b3c5f516c4e84dc9cd9bec9524db2"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "515ee8c7f40f79fe1cca3a3b4729867de8681056394e79a03b580b46611515de"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 2,
+   "hash": "6fb5c5e6dfd24252b21fa46f29b3029e8c868d78d4a7b9fd71aebbac65bd1b7d",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "689fe1a61a7611150658c6ddb9816cb148735dc3f3ab369e18940c990c023039"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "444ad10a48ef35e7ef722ab52f5a72b4ae3f3deb6a39d19501df4f4d0a8d8f8a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "21ed033cbc6076f5a41e934bddc937711b8a4e2e6d4d8b73c5d689349fce7d94"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 2,
+   "hash": "3b23d90c4d46531f14b7a2674d9b3c5bbb28361a311dcddb14b91bc4e7c43a41",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "32abf34684c564492bbc85911a1fca3cd76a2b74b73ee7bf5e6e9fb0fd0d6d78"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "dbbc102f64c2398cbf4c3c07e7f160f7df5172aa36de7e137e314567aef16c9f"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "102715cfe72f42abdea9abba881951fc4714453f3cc59383cf092b2b23df9bed"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 3,
+   "hash": "7a8ea190b84418eef2cca68895799bed0620a9917d4eb77d99c69dbcff7ec65c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d9b2f0dac363f4f714bea87b56148b701358d37d092293cf55bfd2a67e45a3e4"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "f139608bda7ab8292673103a2e184b5de07365b65254b73f0956e010b53509b7"
+    },
+    "adaptive": {
+     "heard": "换绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "cb3015e86103ad45c8ac1f026afa752f7d352ae6054ca9c65ebf2c3d612575bb"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 3,
+   "hash": "76f402c087951559ccf4f2ccfc24cbe04d942beb93d3c878238ec28f1f4a79af",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "cc54f4331238e75dae9ebd52e5e6fef76189899c30d841341b0531055913ce15"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "6cb8caa8876c4def481b6d946b6a729d3eeb6e7e2162079fd133e9fe34f5747a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "38028b9168d732a067aa54fe20e73a688c5353c4c7736868df26c544522ec907"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 2,
+   "hash": "e7f4aaa2ccd0ccec7fd419210560eba708d740f31c9b555d3b4ed97659fcf485",
+   "outputs": {
+    "prior": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "ebfebdb196d74039d53c4fa1c650a370a768440a6bdfee1898c3ca8b86657320"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "85addad87ff0ba74553d1fe52f90fc22b6609a41ac96e26fcedb85a513725675"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fd5969fba3d7673549786f432f53b8413ff333b128b225ae56c0ac24f0a7d99c"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 2,
+   "hash": "d42d8823f82346d68c56b84ee7c1a80705331043fe18dfbedecb277e4cb8ff89",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": false,
+     "usable": false,
+     "hash": "1812c98f0cae83ea9f2126427e34a5e4bdfcc39fd63bbec27dae7a6ae0a46324"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "6e3f7440b403c3099f88c3c58deaa7287ca9726de52a4099b3a165aa34f9cbdd"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2ce1a93209a5ce9173ed5ad885c1159762d6ad16066ed984dee03004a1a75da6"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "f064f928ef762f396f4c8f04f4ebdfac6f943003bde66e11e5e0d5c91d83f5c1",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "c966420afb392b23637c1db2e09e9e0538e8c8b1ca358dffe120b511921c0710"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "260c1d2088d37656bc0ad080d45ae52943b1cfcadcdca50bf46eaf35e92c724f"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "dce4a824c545d99114fb415d2b1f82cff9274b2ab6afeb548fa76c71cb4f4263"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "停止",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 1,
+   "hash": "3356803a1bd1949c874057b9da09f70a53a5a0479084b00394ec4e38869a85b4",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "061698945de840ca01c9e657bfcca78e543d05cca69b4c5921635f95d20b8702"
+    },
+    "block": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "f5a133ca69cd9bd5837f44c412d795fd96f71b56584e1aeaa02217d60ab9f27f"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7956397f807eb29c260aabe7f194e8bb4eefe80f367aedf06e5006959f1bd64e"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 4,
+   "hash": "3be040bbf0ab93333733cb23a1e61cf8c65c165f66190b6944909c8047befedd",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "5d7a91a63c02ce1f745f3f98cf00a4abfe05a84479d9c46e93ad2788162b77d6"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "f7639a7182c9583a46a4ee042a304ea8e548502143c842a11b7b847c25aa8aff"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7ed8831235e0bfb2328f66d56eee8ee7a22a9b1dbe1576f5187b1cd7a3129b73"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 3,
+   "hash": "3ed863af9dc33137ba3889fa00bd95baef86936150123b2bdd4a847ba9f19885",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": false,
+     "usable": false,
+     "hash": "10a2b1b24e11e8618317e917c2a1fdf924fab25ba722c91949da15d5efa8b07e"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "5a47eb6499ad049002194c69ebb9d98be30351a6ed7288c417911ec6324dfba9"
+    },
+    "adaptive": {
+     "heard": "停止",
+     "stop": true,
+     "usable": true,
+     "hash": "a9d9fe7d5a3ee8c751ef424be231c730c00063e82cfcb4d5d59bf1d71853a9b1"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 5,
+   "hash": "8718af0a361de6cdc3fd395822eabfe9598f8f2880a6c69da1da017d954dcc88",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "912f94023f9b6049b70260cea39a6c5a7fa22eac777bed3bf3bfd3e318c96c42"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "2837b2cc037efd0d035f66d5f7da91e34d975f35acf9ad11081c74229aa37e1b"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f004968ad28f9dce8de151370c2702c9cfdf9f6d67cdd0d21c3ddca6061484d8"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.45,
+   "expected": true,
+   "changes": 4,
+   "hash": "906f092fd3c465bada55a8a532fe2baefabfce381a54a5a3e6426fcb61c94f37",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "99f80d3adf1455c801fdedd0d20edbaa2c1df91ce036c7ba0f06356280058d13"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "4c808ac95bd98b31c889baaa3f15e77e3b4513a740e3f8e0f42418e1262ae556"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "359b77b79494b9ef6d00e56994cc104c13505afd2492821986f988a3202ba6d3"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 2,
+   "hash": "5aa2d9ef85714088b273e03b6cc50230c8cb109e62197408a729fd7840caea29",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "4db7af98ca6faeb38b8ac4ab4aef470cc28197bd62462aaeffbd10322199192b"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "904148450fc0ace5638773570cf6423e8b85bce8348a3512d9e04d5fca67a68d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "34f952daa6aa78ecc285f12339c2911a7042b0e354bf2ca5a0c3d59cf6d749dd"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 3,
+   "hash": "ee1eeb21cc0f3a353edda1c075c9259b559f21297e4413987f25bb72f77f0e02",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "22149a52ef8ce13bb702c44383bdd165e43b5296b3b059004c93fa9d3bb724f1"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "06e12bdfa1f615735e10766d07281d780032ccda405024dc3b5138fdd1c1ba2e"
+    },
+    "adaptive": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "2d111c7a3cb08fcae5e1707236d6dbb6e5cbbcc14dcdb52928a4f565753deb34"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 3,
+   "hash": "e461d33d38022cfc1a6100d2dc0ba921089d8def412d3fe1402d31a26415beae",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "1c23ba6393cfbad1750b387ab745a99a906d9099a24a334ec2c89a43d9256f7b"
+    },
+    "block": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "ab0550b8e10c2585f39dcf82996f2d277f130fc0fdab8433bf6bc406b028c1ab"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f8bc085f37a6cf16da73529c01273d08b92311c8aff654ed10bbdecc60da67cf"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "暂停",
+   "volume": 0.85,
+   "expected": true,
+   "changes": 2,
+   "hash": "8fc82b262daff74d25160005b01b6a924f1c08bdd2097a90c72da778192fc287",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "21a9acd0c14274ba3688a2b8193b7dd033951f7f4bc5661ab75cf3dc2072e630"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "1d71e2e6f9c839a202ef285691034e49e7e82eb5f8882e22ec2848aad8949ccb"
+    },
+    "adaptive": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "4b16b74666342e9ab81e36fc646aad987f9256693500ed938a3fa04cc9901b86"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 4,
+   "hash": "5697cd824b4a7f659de193ce9ca7fdd4c519fd5584b7fc9a715485693a0333a4",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "b5b070b089473d5ac588613b78ef9ba5b1285e5cfd99da1b33d7195189240e96"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "c06b8f7c4519da010419b3e93108de6b856916eb502080bb6be60868f679ae65"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "7df1a1199cfee26ae8c24a64cbfd66e649ad570b12f02363b6ae512121e3c8c8"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "81643b6a98e3aed5ad6dc98f9545493b9f04384ff66ffc8095c7f9993358f83d",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "deed89320b7f7daeb6606a0ede2a921ab46fd191ed5c8a9d9598af795d316fd6"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "78cf4de8a439ac90fff02bda281087e30654612596605e1babd1f670ad34f700"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "02e7ca25c54137c8f69a921c1c43fed0c0b811670aa98b1ef2532f45005c5ef2"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "b02b42219e918a2fa4e205ef1ddc9ee37184a49c18c7ef28ce7ba6e072f9b4ae",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "d0763624d33341e84fac69102a63cc0d7823674403f78846b9bc0f60f2923884"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "33280183b47cbdb3e00bd2555e01da573285a654ac12d9af7581377ecbdf8f6d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fa837a8ad1175ec6796f19400d242d1044c691166090a8e5adf06039d5433a49"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 4,
+   "hash": "104640a2028f2592d8c98f467581d5ddb451c69292623024227b9bdfb4a0caba",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "dc44c52e7f142fe184ec6831d8a5a752683f95a31ec5d99f48cd06cf3ef65ad8"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "5126884748bf592340fd332077fca9078a81bb35e75be290204f97c95bccb40c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4ae1ba7a19e6e61d373b5171367b070d1606605c4f5da359c27e0276bc73d032"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 4,
+   "hash": "48e2b7dd26363c54b553f8085c24bb244cbe656c24c91588089685ee8cbcab5b",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "a7369cc049c6c61e8942b046657d2d50f5b131f87e30993be3822066a48b8c75"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "bdc2e1aa37f9ad64b3972c3e3848faa94d89454e85aca109e4eaa81c3c42ecc8"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bf0c97655748fb596f4f67d598b8548929b3c4280329157f673c3229e43f18f3"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "b28b3f1e18f5fb301d9780676f35778dd3e7ea75ee2155f5ec55b5ab43ec6505",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "773163b04fd2e348ee708f6794773e8930746531a2c413f40d74a0baec601e57"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "8c8b58b71c77e9ddd8c15e2e8b5dc2c7dd3a18d1fbe7277b9894ffc3922ff86a"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3b70b79c5208a330b2cf1f7892caeb939a7d4e4687f0035e57beb6db13e76aa0"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "223b67011175eae917674a2ce306204931879b68c2c569f2b46d5aff0881803b",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "b87bf95f5222c669831ccac4d3d1a406209f18705be2da837796e51772e6ba79"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "933f3cb78c7fce1784af36830d238476e0c6f119618e641aa91807db0e43fa4e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "3a5a5714f1ae382c1b4d2f8302e5c2ec5308359ab181fde82943c73b8aa9b741"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "开始",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "dc08e8050c027868eb6270e5e4fd346342d580e1f3159e082366b0ac1030f3a6",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bcb3ea2647fc763e93d060715be72f01a0435636df0d86d0bd9fc1b1f5e6be77"
+    },
+    "block": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "b2d607989263ace2e3ce69e81e0de65db1757bc0d9ac13cd1e3f77b7877b09ac"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "37352b689d642d8fc3d1b0c19d5f1bbe934fde49b6f6b965be3f92ca4e501600"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 2,
+   "hash": "0c5d6970503da70d30c545a3639becf16b3758b4a076d077a5058f81ef388ce7",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "824b2fab9a1af0992eca684ee7c9b400429f084055be9038b14016dffbde88d0"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "3febb3a5277102ee15e580a55ffff288673abd8f7be44a1889f548c2dff4b975"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "760caec3bcd4f59564d783cfe525bceaae3ff167abc8f089a34513a3a1740c83"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "25763941eb38c072b523f0745f7df4570b865881db0d5cadc5fd52d0f06b297b",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "579bbf88ee4bdb15230e9a5302bca959dae75449b04974d5520f3c95bd0f82a7"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "d257060f4068343a224e491cfe00517f070406b77a6d9dc45e154a027442a58c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f0ca4046c7d117ab445e7eb7ee30a925bf94007149185a5322203a8b597e12c8"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "8b05a215fe233fa5dfdd47bc590e6941311cd10cf3a26d939db55f30ab3a88dd",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "175c4309a4395aec598201d43777343da5b536ec9200ad4539ad610dc3bc6591"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "69015fb498f80db89774e55231acef1cbc58fd15e1f984b5997c0b62a4020432"
+    },
+    "adaptive": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "b1ff635c4e8f80a7c99e5d4193bf3edc0b9ba331fa787e8a17bb6cdc62c8ad53"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 4,
+   "hash": "da0fe60db48d520a96f5863700e9ef866502581f03bba9c455b22386b28c3ea2",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "c2c59c5bb75562088f487e995b7b2386d55490ef9f1aacce5f62df50b4ebf7ec"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "b54488d570511479729624a2f7ed5674868e64d65114166677d384f53c43119e"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7f7a3877f2375fa8d02c75eac7e4bf731238c82ee01c197c7813535047f0032e"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "d00897223dfdb7fcadbee2fc8506087e31106d3e60ce77c20c37420239e8c687",
+   "outputs": {
+    "prior": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "7b7b83c3cbfe391fd207a614ca1f292d5e10f88cc3e961c3d5df8790e7114f72"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "4a38cf1e51f67e617097d88d70840f0dd7fbb5e65785fe3b6d2a6085e670e557"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "efd35ae65f6f7829ec7d4155af3da8b18d72c491ae64410905ce0636542854fb"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "5afe72b7ebf12b87503efa62a04f1e18d031b1f1f62e2316ba738b16492a2092",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": false,
+     "usable": false,
+     "hash": "d5dbd734dc6f33127031a145760b7580ea7c4361e186993aec68c1a302a75ba7"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "323fb47b0ce810bf4aadb9e14a043d77846d0a5a29b0ff5866c8c1b4f5b6c46c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2677e70d99f2d06a9e3e1f82984525f8c42355fd1a864b1375ad71ef8dd9f2d3"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "a03a753dfe220d9983ea9bdc8f8dd898bb03cae91fc41dfe2ab391e572abe2e2",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "8942da5ae92007277924be2f15690389d811102534e15980c5240fc74366674d"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "cec60cec3898e78f96609ea744425dee19363a2c214d6a4eac5d5b6e356bcaa4"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "9b74952c13a27e33da482ba097b0b8767611479b3acac114f12246045c319734"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "绿色",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "8b52d315ee36ca3c107212ca2dff352258ce51a7a3ade1a19fa0637ed7df2211",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "6cce2fa03369b367331e47caf11bf2229397c69766056a2540212caaf84ac125"
+    },
+    "block": {
+     "heard": "绿色",
+     "stop": false,
+     "usable": true,
+     "hash": "1fd919e83a743548689bd63ad896b9c2627d87ec7a7ca44191d61949debbdd60"
+    },
+    "adaptive": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "d04aeebf0e505b0a2bbf321908b496c0ee03cf699c28b70c478c4b0821cb034c"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 2,
+   "hash": "99a705fba4ec3fd5bf5e34c470919fae270f91acb7407c9b906caa98f133f117",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "3b026794520f22377c64a7e3d15defc366bdf9534e6008bf5ef756507175dcb1"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "5559b6d968cfedece8a5b708417e462adea81c82e0f5c27f1ff9895ad64cccd0"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2bae52397df99674bc891b7b0c72543a7cd3563e86150d8921d899a2014aafad"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "5c72e0ac164ff0445c6229b2cbac9bf573e0c9295ea9fc92a9089ae6ef68de6e",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "be276a1a69e635228d4c66127e53e50924dcfc4bdad1d7d687b83e365edc7456"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "504b9c74e801304a00c05908169dce17360d8178da0e8ac345c5ebb662e18d01"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7ebf12b1926f9898f8041869a00e86961ce51fb3fbb67f438ebb13a42e69f431"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "71b66414a6f25193f57f4deea64e1041a3512b61a50a1f98645ffa6e608bbe14",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "d18b3c72ac8f9eacae7325dbfbee508227dd14f1ef827b9a514fb8235a5bc9fa"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "39b73a26b64f127e3e753855dbb9197d4055c78df858665db3637964691b1f97"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "489b62e1a580e837ca7efb05cb891e935f79656d2ef83a74ae73c41feb96eeb0"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 4,
+   "hash": "25ba4276373c48f2d84915694b443e556904b0b51fd6e14779bff5301c4a236f",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e4588cb343f71ce4d97a30b9daee2bd29d715b732a9606070b71a46f55242154"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "80636654d2de9251bb6e94fb96339876d40ae93330ea0e8623c0a2a1b3009b02"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f8c06882c235680e73b329e89a6c80d3740886a6b202c26ad5b0e875b0293eff"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 4,
+   "hash": "17f5fb27df8a44730c8f264c13fd2454da66807d5186a63dec8ce962d2ef83b3",
+   "outputs": {
+    "prior": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "8dfed1511ec1e55ef8bfc2da37a76a0ca7e692dcbd08abddc179d50926981f30"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "d6c9ddc51c784fb773b44e7a8f4c77db97f965e76f9c43c4a526ec3ee008513d"
+    },
+    "adaptive": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "944fda15bf2f1dd11bc77b8799cd93c0f5e051bb0e45de9040422a53aec0bcbf"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "53fcbae74b5d1a6fbef0961865c233b43957fa3a357a2d40c35313e825adac68",
+   "outputs": {
+    "prior": {
+     "heard": "停",
+     "stop": true,
+     "usable": true,
+     "hash": "4b72d30126b761670aa3504615b3e339ae0549f64e016439a3205d89070cde33"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "5c3418cc619ce7db3ae11e5b2ebdcf28c10db90ac77d79d7afcb73b251552791"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "f8885649ffac26aee9a3be79cf0eea1804c7ca63339e058f829df759ae1157af"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 1,
+   "hash": "76e06bdf2b85085790d23aa49170f0c999ed57ac75021c66510b508d07edf89c",
+   "outputs": {
+    "prior": {
+     "heard": "点击",
+     "stop": false,
+     "usable": true,
+     "hash": "29b0a30ec68d02f60bb6fd58a45f4d041a73c442c8e28a8242da381dd795b118"
+    },
+    "block": {
+     "heard": "快一点",
+     "stop": false,
+     "usable": true,
+     "hash": "f33e98104ecc85c4a37b6822f8298b6c174fa4914e3695d030d55e608c5015e7"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "b55925af519e3735d2abbba866081478cabb4299d50278b68e1fd6c792d22cd0"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "慢一点",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "d7595d30bbdc55c4506eaee48e53aa79c0cdb44f58952cf4f6001e441fc1495e",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "54e0a82d969f22dd508b9e421e3220c5442062cde69254bf47861082a1abcb8f"
+    },
+    "block": {
+     "heard": "慢一点",
+     "stop": false,
+     "usable": true,
+     "hash": "10cbbee81a9e083e3f5853381803d940cf4b57c64249fa36d632e36f6b2b4ccc"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "0940e4a2c8be7b29368c1c80e81a7f7cae3f96d72f0a5e21c6df58a6a656c4bd"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 2,
+   "hash": "51801fca2261dae38f2c811faa6430a8a42ded18ac17b17b4daf16e2b51402c6",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "6474690f1ce975eb8c4e72106c7c1cf99c78a6db1a1ba4f6fb3fc73675614628"
+    },
+    "block": {
+     "heard": "连续上翻",
+     "stop": false,
+     "usable": true,
+     "hash": "099746dfddd21867e8fbabfbad6696ed2d3353aa21c6f5a9ffc48db100c74efc"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "6c68012e99f38cef34bd177bccdeaa4000620916b8e6fe3d2e23d1150a6c594a"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 5,
+   "hash": "d99b99ea195e98f1cfa446d910000f8afd6e7dae2a64215cd139400497e68d7c",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "977c339bde49ac84fa0921d1adfaf5d1a838e74e5a7a97d02690099332c3f5b2"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "f8a74209a4641f8e9ac6b0b915c9ce9d6f0f607ca694a38b6b6877482aed6afe"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "7372af522e12cd0ffd6844da650a2b46b510ad8b7b5a97e6ed15bddd29b78526"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 3,
+   "hash": "8e235c9f115c6b292052050671465ef4a5a3305b1435de02b04946da1ac95048",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "e1cd19f30ea3daedc92979ebf0d2ebcdf530074198a75e9d3bb6a855e18a469e"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "3aa1df089ebf6242c95900e42559456c62a0e2bdafb8c010ab641d228c3363f5"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "4e66b5fa73b109ef082e6617c74614357064f0ea0ec454fd1dd01f7205ced393"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.45,
+   "expected": false,
+   "changes": 6,
+   "hash": "8cf91f6f344464af6b3e75779b391058fd68cbf18a8ad5189bf095966f25a67f",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "daed7161bc71824830b24b762606621109527a468738f8210c143b373e769281"
+    },
+    "block": {
+     "heard": "连续上翻",
+     "stop": false,
+     "usable": true,
+     "hash": "03173f026bb092ecb81261b25010123ef28d4a00a386e3dc3e90419c93bde025"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e88fc10086006a292bd1be0f13adce218de23e24567dfa13566241240d67c67c"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 2,
+   "hash": "1cffd3ad7f84deda15c7308ac1c14a6b23867485003849f237bdec778f070028",
+   "outputs": {
+    "prior": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "f3c6605e3b4240b40b36bb32d465d4c699ee2ac387cb8b6ccfe1899ee9c1faa6"
+    },
+    "block": {
+     "heard": "连续上翻",
+     "stop": false,
+     "usable": true,
+     "hash": "56e9796df5dae08bdc5d201a04ffdb0d0e81121f4d58d7714dcfabd3d64f340b"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "05f493b157c9e9d6173381b07ca49bf70836d078560911d9e573baffa38c647b"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 7,
+   "hash": "b5003d61bc6ea25473414b5f487fe1e826492efc83b34b862359dafb53160276",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "8cf9f8e868fee19c5e218caccb47d9034abb0d17d2e8efd47c0425b01ca8a82e"
+    },
+    "block": {
+     "heard": "连续下翻",
+     "stop": false,
+     "usable": true,
+     "hash": "15bcb86df171bf9cb40155ca278b26149bf977dd141d5cd5872a46909d008ab8"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "e867754817688cbaf0cb3c9722ce00b6a994fdd6ee36479bd4c41d319a23ca92"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 3,
+   "hash": "4486f5736ccfedd171ff98ea6a3052ee793790467efdeb1e66b5db324bf93e10",
+   "outputs": {
+    "prior": {
+     "heard": "开始",
+     "stop": false,
+     "usable": true,
+     "hash": "5990a64844032ccc6f24b6bf3f65dcdc34ad26a4596a70936b2ee96878facb11"
+    },
+    "block": {
+     "heard": "连续上翻",
+     "stop": false,
+     "usable": true,
+     "hash": "ad95411ec3f35fed61e469f62a9e35d5333ac73333cd93973b5e1e6173902d42"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "86c795f2b511666f5ac2279e6e4536a4f946659e9aeb873088ab45e99560a58e"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": "连续下翻",
+   "volume": 0.85,
+   "expected": false,
+   "changes": 5,
+   "hash": "96d3f34a7af50d520243c780950e5bb11492778e788fa1958b28733cea049014",
+   "outputs": {
+    "prior": {
+     "heard": "暂停",
+     "stop": true,
+     "usable": true,
+     "hash": "536cc601769db5278487b8402d61d50e40e0638698e0ccd78e41fea89b8f9575"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "812a36abd57fee2c1ffc61690b3519577ff224b21f04a7775273a5bff15abaef"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "2062cd459b69726c99d8902502ddeaf2ee2795d0d27dbc525568cb0f49c7f74e"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "ff98e83040cfdbe9b58f77e3daa120a156b0d167b49dd77d8d4b3ca63d7ae57c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "9aa830e96578cc2a977d9e3b8d881b690f6d8a9b09e2313cb0266b8db88e104d"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "26b64de2bcb6882a19f73c2acc0e1482b2a3e08cb2dc6f976de64c4fd50767bb"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bcd362eb2e861c8fa0055061a30c00ae9f7fae4507423dcb45eb00e7418c8d0d"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "ff98e83040cfdbe9b58f77e3daa120a156b0d167b49dd77d8d4b3ca63d7ae57c",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "9aa830e96578cc2a977d9e3b8d881b690f6d8a9b09e2313cb0266b8db88e104d"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "26b64de2bcb6882a19f73c2acc0e1482b2a3e08cb2dc6f976de64c4fd50767bb"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bcd362eb2e861c8fa0055061a30c00ae9f7fae4507423dcb45eb00e7418c8d0d"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "c2f36319691354a597fa0279fe1029744887f45ffd7e126eca75bb3d1b103faa",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "6b11620dc44232c369401d2a1216912a3ad78394f1175838ca1137b868d973d9"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "e39df7d4e349c88f0ffb341915ad788c598bf3a0bb2e66a8bdba6987d4e9a8c6"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "6ae09a7be9ce3112468e900782aedc2f71060f47ec2122f91d1b1a0cfb0caa7b"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": null,
+   "volume": 0.45,
+   "expected": false,
+   "changes": 0,
+   "hash": "c2f36319691354a597fa0279fe1029744887f45ffd7e126eca75bb3d1b103faa",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "6b11620dc44232c369401d2a1216912a3ad78394f1175838ca1137b868d973d9"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "e39df7d4e349c88f0ffb341915ad788c598bf3a0bb2e66a8bdba6987d4e9a8c6"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "6ae09a7be9ce3112468e900782aedc2f71060f47ec2122f91d1b1a0cfb0caa7b"
+    }
+   }
+  },
+  {
+   "variant": "standard",
+   "rate": 3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "a7c970d9c0aba58044ca95ed81775c17a31f80cba6a3c27eeb0f2d8c6b2a05fc",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "f47412e7131a9cdab733303334b5be4df02ea2760fc092dc557ad29a8cb4e2fb"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "1d15ef7d8b0eeae69aba765e5c68e95b0d9500edc867d10514e34eb92d5bfb0c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fcbdc0c2c2567fd8dbac7f0758b4e6ad62fc04c263023b33145332119449cc19"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "a7c970d9c0aba58044ca95ed81775c17a31f80cba6a3c27eeb0f2d8c6b2a05fc",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "f47412e7131a9cdab733303334b5be4df02ea2760fc092dc557ad29a8cb4e2fb"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "1d15ef7d8b0eeae69aba765e5c68e95b0d9500edc867d10514e34eb92d5bfb0c"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "fcbdc0c2c2567fd8dbac7f0758b4e6ad62fc04c263023b33145332119449cc19"
+    }
+   }
+  },
+  {
+   "variant": "move",
+   "rate": 3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "5da5d61f20903d8f50a7c94931d9ee4944e958436b96b0540e6da64c21b71bca",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "3f5f61c542b84d8f5dd0f9b5cba77626f4c6bd39b99c9ef43ee3c68dc1133187"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "23b4c44b7496717080f730dfc16dd4cee81ec2daf32d416261e027134283cd5d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bb93002b9f9ce4dd55aad5537651b464d7a2fad838dad134489278106e311d34"
+    }
+   }
+  },
+  {
+   "variant": "both",
+   "rate": 3,
+   "word": null,
+   "volume": 0.85,
+   "expected": false,
+   "changes": 0,
+   "hash": "5da5d61f20903d8f50a7c94931d9ee4944e958436b96b0540e6da64c21b71bca",
+   "outputs": {
+    "prior": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "3f5f61c542b84d8f5dd0f9b5cba77626f4c6bd39b99c9ef43ee3c68dc1133187"
+    },
+    "block": {
+     "heard": "",
+     "stop": false,
+     "usable": false,
+     "hash": "23b4c44b7496717080f730dfc16dd4cee81ec2daf32d416261e027134283cd5d"
+    },
+    "adaptive": {
+     "heard": "",
+     "stop": false,
+     "usable": true,
+     "hash": "bb93002b9f9ce4dd55aad5537651b464d7a2fad838dad134489278106e311d34"
+    }
+   }
+  }
+ ],
+ "summary": {
+  "standard": {
+   "prior": {
+    "tp": 16,
+    "miss": 0,
+    "fp": 0,
+    "tn": 40,
+    "echo": 0,
+    "labels": 48
+   },
+   "block": {
+    "tp": 16,
+    "miss": 0,
+    "fp": 0,
+    "tn": 40,
+    "echo": 0,
+    "labels": 43
+   },
+   "adaptive": {
+    "tp": 5,
+    "miss": 11,
+    "fp": 4,
+    "tn": 36,
+    "echo": 0,
+    "labels": 6
+   }
+  },
+  "early": {
+   "prior": {
+    "tp": 6,
+    "miss": 10,
+    "fp": 11,
+    "tn": 29,
+    "echo": 0,
+    "labels": 3
+   },
+   "block": {
+    "tp": 15,
+    "miss": 1,
+    "fp": 0,
+    "tn": 40,
+    "echo": 0,
+    "labels": 42
+   },
+   "adaptive": {
+    "tp": 5,
+    "miss": 11,
+    "fp": 1,
+    "tn": 39,
+    "echo": 0,
+    "labels": 4
+   }
+  },
+  "move": {
+   "prior": {
+    "tp": 3,
+    "miss": 13,
+    "fp": 5,
+    "tn": 35,
+    "echo": 2,
+    "labels": 1
+   },
+   "block": {
+    "tp": 16,
+    "miss": 0,
+    "fp": 0,
+    "tn": 40,
+    "echo": 0,
+    "labels": 42
+   },
+   "adaptive": {
+    "tp": 5,
+    "miss": 11,
+    "fp": 6,
+    "tn": 34,
+    "echo": 4,
+    "labels": 0
+   }
+  },
+  "both": {
+   "prior": {
+    "tp": 0,
+    "miss": 16,
+    "fp": 6,
+    "tn": 34,
+    "echo": 2,
+    "labels": 0
+   },
+   "block": {
+    "tp": 15,
+    "miss": 1,
+    "fp": 0,
+    "tn": 40,
+    "echo": 0,
+    "labels": 38
+   },
+   "adaptive": {
+    "tp": 1,
+    "miss": 15,
+    "fp": 8,
+    "tn": 32,
+    "echo": 4,
+    "labels": 2
+   }
+  },
+  "all": {
+   "prior": {
+    "tp": 25,
+    "miss": 39,
+    "fp": 22,
+    "tn": 138,
+    "echo": 4,
+    "labels": 52
+   },
+   "block": {
+    "tp": 62,
+    "miss": 2,
+    "fp": 0,
+    "tn": 160,
+    "echo": 0,
+    "labels": 165
+   },
+   "adaptive": {
+    "tp": 16,
+    "miss": 48,
+    "fp": 19,
+    "tn": 141,
+    "echo": 8,
+    "labels": 12
+   }
+  }
+ }
+}

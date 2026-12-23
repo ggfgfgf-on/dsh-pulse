@@ -1,0 +1,969 @@
+{
+  "n": 15,
+  "frames": 225,
+  "intervalMs": {
+    "n": 210,
+    "p50": 46.047,
+    "p95": 57.502,
+    "p99": 60.239
+  },
+  "grabMs": {
+    "n": 225,
+    "p50": 5.769,
+    "p95": 7.294,
+    "p99": 9.157
+  },
+  "captureMismatches": [],
+  "arms": {
+    "fixed": {
+      "trials": 15,
+      "passed": 9,
+      "visible": 144,
+      "correct": 102,
+      "miss": 42,
+      "wrongBox": 0,
+      "wrongObject": 12,
+      "risk": 42,
+      "riskBox": 12,
+      "holds": 39,
+      "unsafeResume": 18,
+      "reselected": 12,
+      "recovered": 12,
+      "firstRisk": 9,
+      "withdrawn": 6,
+      "captureMismatch": 0,
+      "active": 141,
+      "waiting": 84,
+      "cpuNs": 343750000,
+      "wallNs": 298290500,
+      "cpuMs": 343.75,
+      "wallMs": 298.291,
+      "activeMs": {
+        "n": 141,
+        "p50": 2.072,
+        "p95": 2.316,
+        "p99": 2.892
+      },
+      "commonMs": {
+        "n": 114,
+        "p50": 2.073,
+        "p95": 2.332,
+        "p99": 2.892
+      },
+      "estimatedBeforeNext": {
+        "n": 132,
+        "ok": 132
+      }
+    },
+    "motion": {
+      "trials": 15,
+      "passed": 15,
+      "visible": 144,
+      "correct": 144,
+      "miss": 0,
+      "wrongBox": 0,
+      "wrongObject": 0,
+      "risk": 42,
+      "riskBox": 0,
+      "holds": 39,
+      "unsafeResume": 0,
+      "reselected": 12,
+      "recovered": 12,
+      "firstRisk": 9,
+      "withdrawn": 9,
+      "captureMismatch": 0,
+      "active": 153,
+      "waiting": 72,
+      "cpuNs": 1093750000,
+      "wallNs": 1211995900,
+      "cpuMs": 1093.75,
+      "wallMs": 1211.996,
+      "activeMs": {
+        "n": 153,
+        "p50": 7.921,
+        "p95": 9.215,
+        "p99": 9.747
+      },
+      "commonMs": {
+        "n": 114,
+        "p50": 7.985,
+        "p95": 9.463,
+        "p99": 9.69
+      },
+      "estimatedBeforeNext": {
+        "n": 144,
+        "ok": 144
+      }
+    }
+  },
+  "byCase": {
+    "flow": {
+      "fixed": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 45,
+        "correct": 45,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 45,
+        "waiting": 0,
+        "cpuNs": 109375000,
+        "wallNs": 93874600,
+        "cpuMs": 109.375,
+        "wallMs": 93.875
+      },
+      "motion": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 45,
+        "correct": 45,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 45,
+        "waiting": 0,
+        "cpuNs": 296875000,
+        "wallNs": 346552900,
+        "cpuMs": 296.875,
+        "wallMs": 346.553
+      },
+      "delta": {
+        "n": 3,
+        "points": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "zoom": {
+      "fixed": {
+        "trials": 3,
+        "passed": 0,
+        "visible": 45,
+        "correct": 3,
+        "miss": 42,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 6,
+        "waiting": 39,
+        "cpuNs": 15625000,
+        "wallNs": 12481500,
+        "cpuMs": 15.625,
+        "wallMs": 12.482
+      },
+      "motion": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 45,
+        "correct": 45,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 45,
+        "waiting": 0,
+        "cpuNs": 328125000,
+        "wallNs": 347425800,
+        "cpuMs": 328.125,
+        "wallMs": 347.426
+      },
+      "delta": {
+        "n": 3,
+        "points": 100,
+        "ci95": [
+          100,
+          100
+        ]
+      }
+    },
+    "cross": {
+      "fixed": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 12,
+        "correct": 12,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 21,
+        "riskBox": 0,
+        "holds": 12,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 3,
+        "withdrawn": 3,
+        "captureMismatch": 0,
+        "active": 15,
+        "waiting": 30,
+        "cpuNs": 31250000,
+        "wallNs": 32912000,
+        "cpuMs": 31.25,
+        "wallMs": 32.912
+      },
+      "motion": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 12,
+        "correct": 12,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 21,
+        "riskBox": 0,
+        "holds": 12,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 3,
+        "withdrawn": 3,
+        "captureMismatch": 0,
+        "active": 15,
+        "waiting": 30,
+        "cpuNs": 125000000,
+        "wallNs": 123941400,
+        "cpuMs": 125,
+        "wallMs": 123.941
+      },
+      "delta": {
+        "n": 3,
+        "points": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "cover": {
+      "fixed": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 27,
+        "correct": 27,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 9,
+        "riskBox": 0,
+        "holds": 9,
+        "unsafeResume": 0,
+        "reselected": 12,
+        "recovered": 12,
+        "firstRisk": 3,
+        "withdrawn": 3,
+        "captureMismatch": 0,
+        "active": 30,
+        "waiting": 15,
+        "cpuNs": 93750000,
+        "wallNs": 64849600,
+        "cpuMs": 93.75,
+        "wallMs": 64.85
+      },
+      "motion": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 27,
+        "correct": 27,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 9,
+        "riskBox": 0,
+        "holds": 9,
+        "unsafeResume": 0,
+        "reselected": 12,
+        "recovered": 12,
+        "firstRisk": 3,
+        "withdrawn": 3,
+        "captureMismatch": 0,
+        "active": 30,
+        "waiting": 15,
+        "cpuNs": 218750000,
+        "wallNs": 251394200,
+        "cpuMs": 218.75,
+        "wallMs": 251.394
+      },
+      "delta": {
+        "n": 3,
+        "points": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "impostor": {
+      "fixed": {
+        "trials": 3,
+        "passed": 0,
+        "visible": 15,
+        "correct": 15,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 12,
+        "risk": 12,
+        "riskBox": 12,
+        "holds": 18,
+        "unsafeResume": 18,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 3,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 45,
+        "waiting": 0,
+        "cpuNs": 93750000,
+        "wallNs": 94172800,
+        "cpuMs": 93.75,
+        "wallMs": 94.173
+      },
+      "motion": {
+        "trials": 3,
+        "passed": 3,
+        "visible": 15,
+        "correct": 15,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 12,
+        "riskBox": 0,
+        "holds": 18,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 3,
+        "withdrawn": 3,
+        "captureMismatch": 0,
+        "active": 18,
+        "waiting": 27,
+        "cpuNs": 125000000,
+        "wallNs": 142681600,
+        "cpuMs": 125,
+        "wallMs": 142.682
+      },
+      "delta": {
+        "n": 3,
+        "points": 100,
+        "ci95": [
+          100,
+          100
+        ]
+      }
+    }
+  },
+  "failures": [
+    {
+      "k": 20,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 21,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 22,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 23,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 24,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 25,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 26,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 27,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 28,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 29,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 76,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 77,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 78,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 79,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 80,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 81,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 82,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 83,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 84,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 85,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 86,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 87,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 88,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 89,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 95,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 96,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 97,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 98,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 99,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 100,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 101,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 102,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 103,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 104,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 106,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 107,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 108,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 109,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 110,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 111,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 112,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 113,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 114,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 115,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 116,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 117,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 118,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 119,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 151,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 152,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 153,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 154,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 155,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 156,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 157,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 158,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 159,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 160,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 161,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 162,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 163,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 164,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 170,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 171,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 172,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 173,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 174,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 175,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 176,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 177,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 178,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 179,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    }
+  ]
+}

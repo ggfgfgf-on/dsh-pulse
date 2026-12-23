@@ -1,0 +1,3500 @@
+{
+  "score": "c05ab9bba18be610dc13100c07241bed6f58dff371d68e83b2b853728c5e1be2",
+  "raw": "63ec6cf5aea56ad54ab447271e4af4749edb7c2e5a9bb2707900a614fa078667",
+  "mode": "run",
+  "pairs": 12,
+  "stopMs": 1.007200002670288,
+  "still": 1,
+  "negative": {
+    "n": 24,
+    "wrong": 0
+  },
+  "total": {
+    "timely": 83,
+    "late": 2,
+    "cached": 136,
+    "sheet": 114,
+    "zoom": 114,
+    "wrong": 0,
+    "extra": 46,
+    "missedCapture": 8,
+    "notSelected": 7,
+    "n": 144,
+    "union": 129
+  },
+  "short": {
+    "timely": 35,
+    "late": 2,
+    "cached": 88,
+    "sheet": 71,
+    "zoom": 71,
+    "wrong": 0,
+    "extra": 46,
+    "missedCapture": 8,
+    "notSelected": 7,
+    "n": 96,
+    "union": 81
+  },
+  "baseline": {
+    "n": 144,
+    "timely": 82,
+    "short": 34
+  },
+  "bySpan": {
+    "16": {
+      "timely": 2,
+      "late": 0,
+      "cached": 16,
+      "sheet": 13,
+      "zoom": 13,
+      "wrong": 0,
+      "extra": 12,
+      "missedCapture": 8,
+      "notSelected": 2,
+      "n": 24,
+      "union": 14
+    },
+    "32": {
+      "timely": 7,
+      "late": 1,
+      "cached": 24,
+      "sheet": 19,
+      "zoom": 19,
+      "wrong": 0,
+      "extra": 14,
+      "missedCapture": 0,
+      "notSelected": 3,
+      "n": 24,
+      "union": 21
+    },
+    "48": {
+      "timely": 9,
+      "late": 0,
+      "cached": 24,
+      "sheet": 18,
+      "zoom": 18,
+      "wrong": 0,
+      "extra": 13,
+      "missedCapture": 0,
+      "notSelected": 2,
+      "n": 24,
+      "union": 22
+    },
+    "64": {
+      "timely": 17,
+      "late": 1,
+      "cached": 24,
+      "sheet": 21,
+      "zoom": 21,
+      "wrong": 0,
+      "extra": 7,
+      "missedCapture": 0,
+      "notSelected": 0,
+      "n": 24,
+      "union": 24
+    },
+    "96": {
+      "timely": 24,
+      "late": 0,
+      "cached": 24,
+      "sheet": 21,
+      "zoom": 21,
+      "wrong": 0,
+      "extra": 0,
+      "missedCapture": 0,
+      "notSelected": 0,
+      "n": 24,
+      "union": 24
+    },
+    "128": {
+      "timely": 24,
+      "late": 0,
+      "cached": 24,
+      "sheet": 22,
+      "zoom": 22,
+      "wrong": 0,
+      "extra": 0,
+      "missedCapture": 0,
+      "notSelected": 0,
+      "n": 24,
+      "union": 24
+    }
+  },
+  "timeAfterEndMs": {
+    "n": 46,
+    "p50": 798.73,
+    "p95": 1575.85,
+    "maximum": 1604.68
+  },
+  "metrics": {
+    "base_previewFrames": {
+      "n": 12,
+      "p50": 25.0,
+      "p95": 25.0,
+      "maximum": 25.0
+    },
+    "base_previewCpuMs": {
+      "n": 12,
+      "p50": 148.44,
+      "p95": 171.88,
+      "maximum": 171.88
+    },
+    "base_peakMiB": {
+      "n": 12,
+      "p50": 70.89,
+      "p95": 70.89,
+      "maximum": 70.89
+    },
+    "base_previewGapMs": {
+      "n": 288,
+      "p50": 80.01,
+      "p95": 80.58,
+      "maximum": 90.63
+    },
+    "story_previewFrames": {
+      "n": 12,
+      "p50": 25.0,
+      "p95": 25.0,
+      "maximum": 25.0
+    },
+    "story_previewCpuMs": {
+      "n": 12,
+      "p50": 656.25,
+      "p95": 795.31,
+      "maximum": 812.5
+    },
+    "story_peakMiB": {
+      "n": 12,
+      "p50": 70.89,
+      "p95": 70.89,
+      "maximum": 70.89
+    },
+    "story_previewGapMs": {
+      "n": 288,
+      "p50": 80.02,
+      "p95": 80.92,
+      "maximum": 87.3
+    },
+    "story_frames": {
+      "n": 12,
+      "p50": 125.0,
+      "p95": 125.0,
+      "maximum": 125.0
+    },
+    "story_sheetKiB": {
+      "n": 12,
+      "p50": 148.09,
+      "p95": 176.27,
+      "maximum": 208.68
+    },
+    "story_cacheKiB": {
+      "n": 12,
+      "p50": 2035.53,
+      "p95": 2036.57,
+      "maximum": 2036.74
+    },
+    "story_readyMs": {
+      "n": 12,
+      "p50": 2032.06,
+      "p95": 2056.54,
+      "maximum": 2077.37
+    },
+    "story_fetchMs": {
+      "n": 12,
+      "p50": 13.35,
+      "p95": 27.48,
+      "maximum": 42.75
+    },
+    "story_tiles": {
+      "n": 12,
+      "p50": 5.0,
+      "p95": 6.0,
+      "maximum": 6.0
+    },
+    "story_zoomMs": {
+      "n": 64,
+      "p50": 6.55,
+      "p95": 8.23,
+      "maximum": 12.1
+    },
+    "story_historyGapMs": {
+      "n": 1488,
+      "p50": 16.0,
+      "p95": 21.86,
+      "maximum": 28.73
+    }
+  },
+  "rows": [
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 0,
+      "code": 2,
+      "window": [
+        609.98,
+        629.47
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        604.79,
+        636.57
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 4,
+      "window": [
+        596.89,
+        639.59
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 3,
+      "window": [
+        615.5,
+        679.82
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 1,
+      "window": [
+        602.7,
+        699.05
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 3,
+      "window": [
+        608.92,
+        747.05
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 4,
+      "window": [
+        1247.2,
+        1276.3
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 1,
+      "window": [
+        1233.47,
+        1280.98
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 2,
+      "window": [
+        1275.84,
+        1289.85
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 4,
+      "window": [
+        1254.74,
+        1315.73
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 1,
+      "window": [
+        1261.01,
+        1356.83
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793417,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 4,
+      "window": [
+        1232.92,
+        1359.86
+      ],
+      "cells": [
+        4,
+        5
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        421.31,
+        436.91
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 2,
+      "window": [
+        404.49,
+        450.88
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 1,
+      "window": [
+        422.63,
+        455.37
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 4,
+      "window": [
+        439.33,
+        502.68
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 4,
+      "window": [
+        423.58,
+        519.54
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 3,
+      "window": [
+        422.2,
+        550.34
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 2,
+      "window": [
+        1445.26,
+        1497.93
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 3,
+      "window": [
+        1486.8,
+        1500.39
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 2,
+      "window": [
+        1481.3,
+        1511.88
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 4,
+      "window": [
+        1480.42,
+        1539.62
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 3,
+      "window": [
+        1446.89,
+        1575.67
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793454,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 1,
+      "window": [
+        1481.74,
+        1577.73
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 3,
+      "code": 2,
+      "window": [
+        498.68,
+        514.96
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 64,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 3,
+      "window": [
+        480.8,
+        545.3
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        523.5,
+        556.22
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 4,
+      "window": [
+        521.0,
+        569.01
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 3,
+      "window": [
+        483.94,
+        580.37
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 4,
+      "window": [
+        497.68,
+        626.19
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 1,
+      "window": [
+        1406.84,
+        1422.56
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 2,
+      "window": [
+        1405.84,
+        1470.33
+      ],
+      "cells": [
+        3,
+        4
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": true,
+      "slot": 4,
+      "code": 2,
+      "window": [
+        1440.68,
+        1473.06
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": true,
+      "slot": 5,
+      "code": 1,
+      "window": [
+        1441.72,
+        1490.7
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 2,
+      "window": [
+        1438.78,
+        1534.81
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793491,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 3,
+      "window": [
+        1423.55,
+        1551.9
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        591.61,
+        611.86
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 4,
+      "window": [
+        602.94,
+        633.85
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 4,
+      "window": [
+        590.1,
+        638.88
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 3,
+      "window": [
+        574.69,
+        639.69
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 1,
+      "window": [
+        576.69,
+        673.1
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 1,
+      "window": [
+        593.58,
+        721.77
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        1370.73,
+        1419.05
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        1388.08,
+        1419.83
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 1,
+      "window": [
+        1414.59,
+        1430.81
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 64,
+      "timely": false,
+      "late": true,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 2,
+      "window": [
+        1393.17,
+        1457.24
+      ],
+      "cells": [
+        3,
+        4
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 4,
+      "window": [
+        1382.11,
+        1482.66
+      ],
+      "cells": [
+        3,
+        4
+      ]
+    },
+    {
+      "seed": 793528,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 1,
+      "window": [
+        1401.26,
+        1529.18
+      ],
+      "cells": [
+        3,
+        4
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 2,
+      "code": 1,
+      "window": [
+        434.09,
+        449.55
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 4,
+      "window": [
+        437.72,
+        470.23
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 3,
+      "window": [
+        407.66,
+        471.76
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 1,
+      "window": [
+        439.65,
+        489.57
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 4,
+      "window": [
+        403.89,
+        502.24
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 4,
+      "window": [
+        401.6,
+        530.23
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": true,
+      "slot": 0,
+      "code": 1,
+      "window": [
+        1350.28,
+        1364.58
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 2,
+      "window": [
+        1334.6,
+        1366.62
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 1,
+      "window": [
+        1361.53,
+        1409.91
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 4,
+      "window": [
+        1358.78,
+        1422.55
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        1368.58,
+        1465.26
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793565,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 4,
+      "window": [
+        1372.81,
+        1510.92
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 4,
+      "window": [
+        482.86,
+        530.67
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        518.28,
+        533.73
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 32,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 1,
+      "window": [
+        511.43,
+        543.26
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 64,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 1,
+      "window": [
+        517.85,
+        582.13
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 1,
+      "window": [
+        485.83,
+        582.71
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 1,
+      "window": [
+        479.8,
+        607.84
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 32,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 1,
+      "window": [
+        1319.61,
+        1350.54
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 4,
+      "window": [
+        1333.09,
+        1351.0
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 4,
+      "window": [
+        1303.89,
+        1375.83
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 1,
+      "window": [
+        1323.04,
+        1376.5
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 3,
+      "window": [
+        1331.83,
+        1428.0
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793602,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 4,
+      "window": [
+        1334.65,
+        1463.16
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 1,
+      "window": [
+        569.04,
+        584.56
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": true,
+      "slot": 0,
+      "code": 3,
+      "window": [
+        578.57,
+        609.56
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 4,
+      "window": [
+        588.57,
+        636.79
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 2,
+      "window": [
+        607.27,
+        674.74
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        577.56,
+        675.68
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        598.96,
+        726.92
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        1279.73,
+        1295.53
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 32,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 4,
+      "window": [
+        1264.77,
+        1296.6
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 64,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 1,
+      "window": [
+        1283.88,
+        1347.95
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        1310.98,
+        1359.06
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 2,
+      "window": [
+        1292.4,
+        1386.95
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793639,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 3,
+      "window": [
+        1310.53,
+        1437.95
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 4,
+      "code": 2,
+      "window": [
+        437.45,
+        449.71
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 1,
+      "window": [
+        426.9,
+        459.01
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": true,
+      "slot": 3,
+      "code": 3,
+      "window": [
+        438.78,
+        485.72
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 2,
+      "window": [
+        442.8,
+        506.83
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 4,
+      "window": [
+        396.78,
+        524.61
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        438.35,
+        530.66
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 3,
+      "code": 1,
+      "window": [
+        1250.02,
+        1266.06
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": true,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 3,
+      "window": [
+        1263.57,
+        1294.82
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 4,
+      "window": [
+        1245.41,
+        1308.57
+      ],
+      "cells": [
+        3,
+        4
+      ]
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 2,
+      "window": [
+        1265.66,
+        1316.25
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        1236.16,
+        1332.8
+      ],
+      "cells": [
+        3,
+        4
+      ]
+    },
+    {
+      "seed": 793676,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 1,
+      "window": [
+        1277.67,
+        1406.27
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 4,
+      "window": [
+        521.31,
+        535.61
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 4,
+      "window": [
+        519.21,
+        545.15
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 4,
+      "window": [
+        503.73,
+        549.73
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 64,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        520.36,
+        578.9
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 2,
+      "window": [
+        491.24,
+        587.28
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 3,
+      "window": [
+        498.59,
+        626.61
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 16,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        1458.18,
+        1474.57
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 32,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 4,
+      "window": [
+        1456.84,
+        1485.85
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 1,
+      "window": [
+        1465.84,
+        1513.99
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 4,
+      "window": [
+        1456.16,
+        1514.45
+      ],
+      "cells": [
+        3,
+        4
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        1457.73,
+        1561.81
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793713,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        1470.07,
+        1600.76
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 2,
+      "window": [
+        565.7,
+        594.73
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": true,
+      "slot": 3,
+      "code": 1,
+      "window": [
+        588.78,
+        604.96
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 2,
+      "window": [
+        564.75,
+        624.78
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 2,
+      "window": [
+        595.69,
+        644.46
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 2,
+      "window": [
+        599.9,
+        695.89
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 3,
+      "window": [
+        601.94,
+        730.86
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 16,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        1402.74,
+        1419.87
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 3,
+      "window": [
+        1411.83,
+        1464.22
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        1434.14,
+        1465.73
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 64,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 1,
+      "window": [
+        1422.36,
+        1485.89
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 2,
+      "window": [
+        1417.23,
+        1513.04
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793750,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 4,
+      "window": [
+        1410.84,
+        1538.77
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        409.38,
+        424.87
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 32,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 4,
+      "window": [
+        425.89,
+        462.45
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 3,
+      "window": [
+        412.85,
+        479.22
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 48,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 2,
+      "window": [
+        431.98,
+        479.67
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 1,
+      "window": [
+        411.9,
+        511.03
+      ],
+      "cells": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 2,
+      "window": [
+        420.89,
+        554.43
+      ],
+      "cells": [
+        3
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 32,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 4,
+      "window": [
+        1375.53,
+        1407.79
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 1,
+      "window": [
+        1400.67,
+        1419.57
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 2,
+      "window": [
+        1370.01,
+        1433.53
+      ],
+      "cells": [
+        4,
+        5
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 2,
+      "window": [
+        1408.72,
+        1457.03
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 3,
+      "window": [
+        1370.47,
+        1499.28
+      ],
+      "cells": [
+        4,
+        5
+      ]
+    },
+    {
+      "seed": 793787,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 4,
+      "window": [
+        1414.05,
+        1510.16
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 3,
+      "window": [
+        507.18,
+        526.9
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 3,
+      "window": [
+        486.72,
+        534.08
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 32,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": true,
+      "slot": 5,
+      "code": 2,
+      "window": [
+        516.74,
+        545.22
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 64,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 4,
+      "code": 3,
+      "window": [
+        527.36,
+        586.72
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 2,
+      "window": [
+        515.78,
+        608.18
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 3,
+      "window": [
+        494.95,
+        627.21
+      ],
+      "cells": [
+        2
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 16,
+      "timely": false,
+      "late": false,
+      "cached": false,
+      "sheet": false,
+      "zoom": false,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": true,
+      "notSelected": false,
+      "slot": 4,
+      "code": 3,
+      "window": [
+        1331.99,
+        1347.81
+      ],
+      "cells": []
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 32,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 1,
+      "code": 2,
+      "window": [
+        1334.48,
+        1365.82
+      ],
+      "cells": [
+        4
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 64,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 5,
+      "code": 3,
+      "window": [
+        1362.16,
+        1426.52
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 48,
+      "timely": false,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": true,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 0,
+      "code": 3,
+      "window": [
+        1382.06,
+        1429.94
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 96,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 3,
+      "code": 1,
+      "window": [
+        1380.09,
+        1475.94
+      ],
+      "cells": [
+        5
+      ]
+    },
+    {
+      "seed": 793824,
+      "active": true,
+      "span": 128,
+      "timely": true,
+      "late": false,
+      "cached": true,
+      "sheet": true,
+      "zoom": true,
+      "wrong": false,
+      "extra": false,
+      "missedCapture": false,
+      "notSelected": false,
+      "slot": 2,
+      "code": 4,
+      "window": [
+        1348.93,
+        1477.06
+      ],
+      "cells": [
+        5
+      ]
+    }
+  ]
+}

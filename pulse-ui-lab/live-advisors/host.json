@@ -1,0 +1,20 @@
+{
+  "periodic": {
+    "command": "[rule / periodic] 本地面板已就绪；默认离线。先试「跟踪绿色」。操作窗口：列出窗口 → 选择并预览 → 读控件并选择 → 输入或开语音 → 确认。面板内 Esc 停止动作。 高精度唤醒已启用。 如需只读观察，预览窗口后输入 /pulse observe 只读变化比例，或 /pulse listen app view 只读应用声音和亮度格。/pulse story 可记录接下来 2 秒，供模型回看拼图；加 track 查外观轨迹，加 detail 保存局部原像素，加 app 附应用声时序。 周期采样只适用于深色背景、顶部从左向右循环的亮条。校准中或不匹配时按固定节拍；/pulse stats 可查看。",
+    "stats": "策略 rule · 模型请求 0 · 预读启动 0 / 复用 0 · P50/P95 首完整指令 — · 已验证操作预览 — · 周期采样 · 正在校准 · 采样 1 / 生效 0 / 回退 1 · 高精度唤醒",
+    "interval": 80,
+    "source": "replay"
+  },
+  "event": {
+    "command": "[rule / event] 本地面板已就绪；默认离线。先试「跟踪绿色」。操作窗口：列出窗口 → 选择并预览 → 读控件并选择 → 输入或开语音 → 确认。面板内 Esc 停止动作。 高精度唤醒已启用。 如需只读观察，预览窗口后输入 /pulse observe 只读变化比例，或 /pulse listen app view 只读应用声音和亮度格。/pulse story 可记录接下来 2 秒，供模型回看拼图；加 track 查外观轨迹，加 detail 保存局部原像素，加 app 附应用声时序。 事件双速按新画面或已开放提示提前更新。用 /pulse stats 查看提前更新次数。",
+    "stats": "策略 rule · 模型请求 0 · 预读启动 0 / 复用 0 · P50/P95 首完整指令 — · 已验证操作预览 — · 事件双速 · 常规更新 · 采样 1 / 生效 1 / 回退 0 / 提前更新 0 · 高精度唤醒",
+    "interval": 112,
+    "source": "replay"
+  },
+  "voice": {
+    "optional": true,
+    "currentLabelPreserved": true,
+    "command": false,
+    "rawReturned": false
+  }
+}

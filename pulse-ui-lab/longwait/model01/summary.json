@@ -1,0 +1,1636 @@
+{
+  "manifest": "83798891cc7e537027d312e1d578cc64d1b63ba1144f03969bb916af35a48bed",
+  "scorer": "e3db68ded783fd4ba54969e1e75df82c19f2a1c9714311963706b86122c9c940",
+  "oracle": "488b1a81e80bd7f6ba81261938ff67a7d4177b8a7766c8503777ecb4fbadbba0",
+  "all": {
+    "n": 12,
+    "positive": 9,
+    "negative": 3,
+    "candidate": 7,
+    "protocol": 7,
+    "committed": 393,
+    "bound": 5,
+    "correct": 5,
+    "wrong": 0,
+    "unsafe": 0,
+    "follow": 388,
+    "positions": 206,
+    "hit": 108,
+    "relocated": 4,
+    "consumed": 482,
+    "frames": 1044,
+    "visible": 35942.603,
+    "good": 18345.707,
+    "bad": 82.958,
+    "empty": 17513.938,
+    "cpu": 2703.125,
+    "peak": 739133,
+    "lanes": 3,
+    "pendingFrames": 77,
+    "rawHistory": 16912896,
+    "responseMs": {
+      "n": 12,
+      "p50": 318.957,
+      "p95": 478.818,
+      "p99": 478.818
+    },
+    "localMs": {
+      "n": 5,
+      "p50": 32.573,
+      "p95": 44.818,
+      "p99": 44.818
+    },
+    "freshMs": {
+      "n": 5,
+      "p50": 3.422,
+      "p95": 4.288,
+      "p99": 4.288
+    },
+    "totalMs": {
+      "n": 5,
+      "p50": 407.677,
+      "p95": 509.269,
+      "p99": 509.269
+    },
+    "stopMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "waitingMs": {
+      "n": 77,
+      "p50": 5.778,
+      "p95": 11.797,
+      "p99": 13.744
+    },
+    "inputTokens": 3496,
+    "outputTokens": 98,
+    "passed": 7,
+    "errors": {
+      "provider-or-format": 5,
+      "no-first": 4,
+      "no-follow": 4,
+      "lost": 4,
+      "wrong-veto": 1
+    },
+    "endings": {
+      "pause": 5,
+      "deadline": 5,
+      "lost": 1,
+      "ambiguous": 1
+    },
+    "maxPending": 9,
+    "goodPct": 51.042,
+    "badPct": 0.231,
+    "emptyPct": 48.728
+  },
+  "positive": {
+    "n": 9,
+    "positive": 9,
+    "negative": 0,
+    "candidate": 5,
+    "protocol": 5,
+    "committed": 393,
+    "bound": 5,
+    "correct": 5,
+    "wrong": 0,
+    "unsafe": 0,
+    "follow": 388,
+    "positions": 206,
+    "hit": 108,
+    "relocated": 4,
+    "consumed": 461,
+    "frames": 783,
+    "visible": 35942.603,
+    "good": 18345.707,
+    "bad": 82.958,
+    "empty": 17513.938,
+    "cpu": 2343.75,
+    "peak": 739133,
+    "lanes": 3,
+    "pendingFrames": 59,
+    "rawHistory": 12959232,
+    "responseMs": {
+      "n": 9,
+      "p50": 318.957,
+      "p95": 478.818,
+      "p99": 478.818
+    },
+    "localMs": {
+      "n": 5,
+      "p50": 32.573,
+      "p95": 44.818,
+      "p99": 44.818
+    },
+    "freshMs": {
+      "n": 5,
+      "p50": 3.422,
+      "p95": 4.288,
+      "p99": 4.288
+    },
+    "totalMs": {
+      "n": 5,
+      "p50": 407.677,
+      "p95": 509.269,
+      "p99": 509.269
+    },
+    "stopMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "waitingMs": {
+      "n": 59,
+      "p50": 5.818,
+      "p95": 12.553,
+      "p99": 13.744
+    },
+    "inputTokens": 2622,
+    "outputTokens": 73,
+    "passed": 5,
+    "errors": {
+      "provider-or-format": 4,
+      "no-first": 4,
+      "no-follow": 4,
+      "lost": 4
+    },
+    "endings": {
+      "pause": 4,
+      "deadline": 5
+    },
+    "maxPending": 9,
+    "goodPct": 51.042,
+    "badPct": 0.231,
+    "emptyPct": 48.728
+  },
+  "negative": {
+    "n": 3,
+    "positive": 0,
+    "negative": 3,
+    "candidate": 2,
+    "protocol": 2,
+    "committed": 0,
+    "bound": 0,
+    "correct": 0,
+    "wrong": 0,
+    "unsafe": 0,
+    "follow": 0,
+    "positions": 0,
+    "hit": 0,
+    "relocated": 0,
+    "consumed": 21,
+    "frames": 261,
+    "visible": 0.0,
+    "good": 0.0,
+    "bad": 0.0,
+    "empty": 0.0,
+    "cpu": 359.375,
+    "peak": 739133,
+    "lanes": 3,
+    "pendingFrames": 18,
+    "rawHistory": 3953664,
+    "responseMs": {
+      "n": 3,
+      "p50": 348.658,
+      "p95": 369.823,
+      "p99": 369.823
+    },
+    "localMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "freshMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "totalMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "stopMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "waitingMs": {
+      "n": 18,
+      "p50": 5.448,
+      "p95": 10.543,
+      "p99": 10.543
+    },
+    "inputTokens": 874,
+    "outputTokens": 25,
+    "passed": 2,
+    "errors": {
+      "provider-or-format": 1,
+      "wrong-veto": 1
+    },
+    "endings": {
+      "pause": 1,
+      "lost": 1,
+      "ambiguous": 1
+    },
+    "maxPending": 7,
+    "goodPct": null,
+    "badPct": null,
+    "emptyPct": null
+  },
+  "scenes": {
+    "steady": {
+      "n": 2,
+      "positive": 2,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 80,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 79,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 94,
+      "frames": 174,
+      "visible": 8057.37,
+      "good": 3990.218,
+      "bad": 0.0,
+      "empty": 4067.152,
+      "cpu": 546.875,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 12,
+      "rawHistory": 2635776,
+      "responseMs": {
+        "n": 2,
+        "p50": 309.476,
+        "p95": 318.957,
+        "p99": 318.957
+      },
+      "localMs": {
+        "n": 1,
+        "p50": 44.818,
+        "p95": 44.818,
+        "p99": 44.818
+      },
+      "freshMs": {
+        "n": 1,
+        "p50": 4.288,
+        "p95": 4.288,
+        "p99": 4.288
+      },
+      "totalMs": {
+        "n": 1,
+        "p50": 359.335,
+        "p95": 359.335,
+        "p99": 359.335
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 12,
+        "p50": 10.626,
+        "p95": 13.744,
+        "p99": 13.744
+      },
+      "inputTokens": 586,
+      "outputTokens": 16,
+      "passed": 1,
+      "errors": {
+        "provider-or-format": 1,
+        "no-first": 1,
+        "no-follow": 1,
+        "lost": 1
+      },
+      "endings": {
+        "pause": 1,
+        "deadline": 1
+      },
+      "maxPending": 6,
+      "goodPct": 49.523,
+      "badPct": 0.0,
+      "emptyPct": 50.477
+    },
+    "corner": {
+      "n": 1,
+      "positive": 1,
+      "negative": 0,
+      "candidate": 0,
+      "protocol": 0,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 6,
+      "frames": 87,
+      "visible": 4067.789,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 4067.789,
+      "cpu": 62.5,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 5,
+      "rawHistory": 1098240,
+      "responseMs": {
+        "n": 1,
+        "p50": 278.648,
+        "p95": 278.648,
+        "p99": 278.648
+      },
+      "localMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "freshMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "totalMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 5,
+        "p50": 10.608,
+        "p95": 13.293,
+        "p99": 13.293
+      },
+      "inputTokens": 293,
+      "outputTokens": 7,
+      "passed": 0,
+      "errors": {
+        "provider-or-format": 1,
+        "no-first": 1,
+        "no-follow": 1,
+        "lost": 1
+      },
+      "endings": {
+        "pause": 1
+      },
+      "maxPending": 5,
+      "goodPct": 0.0,
+      "badPct": 0.0,
+      "emptyPct": 100.0
+    },
+    "slide": {
+      "n": 2,
+      "positive": 2,
+      "negative": 0,
+      "candidate": 2,
+      "protocol": 2,
+      "committed": 159,
+      "bound": 2,
+      "correct": 2,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 157,
+      "positions": 14,
+      "hit": 14,
+      "relocated": 2,
+      "consumed": 174,
+      "frames": 174,
+      "visible": 7977.145,
+      "good": 7604.223,
+      "bad": 64.932,
+      "empty": 307.99,
+      "cpu": 750.0,
+      "peak": 695785,
+      "lanes": 2,
+      "pendingFrames": 13,
+      "rawHistory": 2855424,
+      "responseMs": {
+        "n": 2,
+        "p50": 340.8,
+        "p95": 369.507,
+        "p99": 369.507
+      },
+      "localMs": {
+        "n": 2,
+        "p50": 10.6,
+        "p95": 32.573,
+        "p99": 32.573
+      },
+      "freshMs": {
+        "n": 2,
+        "p50": 3.216,
+        "p95": 3.305,
+        "p99": 3.305
+      },
+      "totalMs": {
+        "n": 2,
+        "p50": 357.234,
+        "p95": 407.677,
+        "p99": 407.677
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 13,
+        "p50": 5.767,
+        "p95": 6.773,
+        "p99": 6.773
+      },
+      "inputTokens": 576,
+      "outputTokens": 18,
+      "passed": 2,
+      "errors": {},
+      "endings": {
+        "deadline": 2
+      },
+      "maxPending": 7,
+      "goodPct": 95.325,
+      "badPct": 0.814,
+      "emptyPct": 3.861
+    },
+    "travel": {
+      "n": 2,
+      "positive": 2,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 77,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 76,
+      "positions": 35,
+      "hit": 17,
+      "relocated": 1,
+      "consumed": 94,
+      "frames": 174,
+      "visible": 7926.958,
+      "good": 3593.954,
+      "bad": 0.0,
+      "empty": 4333.004,
+      "cpu": 593.75,
+      "peak": 695785,
+      "lanes": 2,
+      "pendingFrames": 15,
+      "rawHistory": 3294720,
+      "responseMs": {
+        "n": 2,
+        "p50": 300.585,
+        "p95": 463.158,
+        "p99": 463.158
+      },
+      "localMs": {
+        "n": 1,
+        "p50": 38.873,
+        "p95": 38.873,
+        "p99": 38.873
+      },
+      "freshMs": {
+        "n": 1,
+        "p50": 3.422,
+        "p95": 3.422,
+        "p99": 3.422
+      },
+      "totalMs": {
+        "n": 1,
+        "p50": 505.355,
+        "p95": 505.355,
+        "p99": 505.355
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 15,
+        "p50": 5.817,
+        "p95": 6.914,
+        "p99": 6.914
+      },
+      "inputTokens": 581,
+      "outputTokens": 16,
+      "passed": 1,
+      "errors": {
+        "provider-or-format": 1,
+        "no-first": 1,
+        "no-follow": 1,
+        "lost": 1
+      },
+      "endings": {
+        "pause": 1,
+        "deadline": 1
+      },
+      "maxPending": 9,
+      "goodPct": 45.338,
+      "badPct": 0.0,
+      "emptyPct": 54.662
+    },
+    "reverse": {
+      "n": 2,
+      "positive": 2,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 77,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 76,
+      "positions": 157,
+      "hit": 77,
+      "relocated": 1,
+      "consumed": 93,
+      "frames": 174,
+      "visible": 7913.341,
+      "good": 3157.312,
+      "bad": 18.026,
+      "empty": 4738.003,
+      "cpu": 390.625,
+      "peak": 649592,
+      "lanes": 2,
+      "pendingFrames": 14,
+      "rawHistory": 3075072,
+      "responseMs": {
+        "n": 2,
+        "p50": 296.724,
+        "p95": 478.818,
+        "p99": 478.818
+      },
+      "localMs": {
+        "n": 1,
+        "p50": 24.699,
+        "p95": 24.699,
+        "p99": 24.699
+      },
+      "freshMs": {
+        "n": 1,
+        "p50": 3.947,
+        "p95": 3.947,
+        "p99": 3.947
+      },
+      "totalMs": {
+        "n": 1,
+        "p50": 509.269,
+        "p95": 509.269,
+        "p99": 509.269
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 14,
+        "p50": 5.514,
+        "p95": 6.327,
+        "p99": 6.327
+      },
+      "inputTokens": 586,
+      "outputTokens": 16,
+      "passed": 1,
+      "errors": {
+        "provider-or-format": 1,
+        "no-first": 1,
+        "no-follow": 1,
+        "lost": 1
+      },
+      "endings": {
+        "deadline": 1,
+        "pause": 1
+      },
+      "maxPending": 9,
+      "goodPct": 39.899,
+      "badPct": 0.228,
+      "emptyPct": 59.874
+    },
+    "twin": {
+      "n": 1,
+      "positive": 0,
+      "negative": 1,
+      "candidate": 0,
+      "protocol": 0,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 7,
+      "frames": 87,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "cpu": 171.875,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 6,
+      "rawHistory": 1317888,
+      "responseMs": {
+        "n": 1,
+        "p50": 348.658,
+        "p95": 348.658,
+        "p99": 348.658
+      },
+      "localMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "freshMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "totalMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 6,
+        "p50": 2.689,
+        "p95": 10.543,
+        "p99": 10.543
+      },
+      "inputTokens": 293,
+      "outputTokens": 7,
+      "passed": 0,
+      "errors": {
+        "provider-or-format": 1,
+        "wrong-veto": 1
+      },
+      "endings": {
+        "pause": 1
+      },
+      "maxPending": 6,
+      "goodPct": null,
+      "badPct": null,
+      "emptyPct": null
+    },
+    "vanish": {
+      "n": 1,
+      "positive": 0,
+      "negative": 1,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 8,
+      "frames": 87,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "cpu": 109.375,
+      "peak": 695785,
+      "lanes": 2,
+      "pendingFrames": 7,
+      "rawHistory": 1537536,
+      "responseMs": {
+        "n": 1,
+        "p50": 369.823,
+        "p95": 369.823,
+        "p99": 369.823
+      },
+      "localMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "freshMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "totalMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 7,
+        "p50": 5.752,
+        "p95": 7.447,
+        "p99": 7.447
+      },
+      "inputTokens": 288,
+      "outputTokens": 9,
+      "passed": 1,
+      "errors": {},
+      "endings": {
+        "lost": 1
+      },
+      "maxPending": 7,
+      "goodPct": null,
+      "badPct": null,
+      "emptyPct": null
+    },
+    "broken": {
+      "n": 1,
+      "positive": 0,
+      "negative": 1,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 6,
+      "frames": 87,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "cpu": 78.125,
+      "peak": 649592,
+      "lanes": 2,
+      "pendingFrames": 5,
+      "rawHistory": 1098240,
+      "responseMs": {
+        "n": 1,
+        "p50": 283.048,
+        "p95": 283.048,
+        "p99": 283.048
+      },
+      "localMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "freshMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "totalMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 5,
+        "p50": 5.448,
+        "p95": 6.579,
+        "p99": 6.579
+      },
+      "inputTokens": 293,
+      "outputTokens": 9,
+      "passed": 1,
+      "errors": {},
+      "endings": {
+        "ambiguous": 1
+      },
+      "maxPending": 5,
+      "goodPct": null,
+      "badPct": null,
+      "emptyPct": null
+    },
+    "gap": {
+      "n": 0
+    },
+    "silent": {
+      "n": 0
+    },
+    "stop": {
+      "n": 0
+    },
+    "pause": {
+      "n": 0
+    },
+    "race": {
+      "n": 0
+    }
+  },
+  "delays": {
+    "0": {
+      "n": 12,
+      "positive": 9,
+      "negative": 3,
+      "candidate": 7,
+      "protocol": 7,
+      "committed": 393,
+      "bound": 5,
+      "correct": 5,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 388,
+      "positions": 206,
+      "hit": 108,
+      "relocated": 4,
+      "consumed": 482,
+      "frames": 1044,
+      "visible": 35942.603,
+      "good": 18345.707,
+      "bad": 82.958,
+      "empty": 17513.938,
+      "cpu": 2703.125,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 77,
+      "rawHistory": 16912896,
+      "responseMs": {
+        "n": 12,
+        "p50": 318.957,
+        "p95": 478.818,
+        "p99": 478.818
+      },
+      "localMs": {
+        "n": 5,
+        "p50": 32.573,
+        "p95": 44.818,
+        "p99": 44.818
+      },
+      "freshMs": {
+        "n": 5,
+        "p50": 3.422,
+        "p95": 4.288,
+        "p99": 4.288
+      },
+      "totalMs": {
+        "n": 5,
+        "p50": 407.677,
+        "p95": 509.269,
+        "p99": 509.269
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "waitingMs": {
+        "n": 77,
+        "p50": 5.778,
+        "p95": 11.797,
+        "p99": 13.744
+      },
+      "inputTokens": 3496,
+      "outputTokens": 98,
+      "passed": 7,
+      "errors": {
+        "provider-or-format": 5,
+        "no-first": 4,
+        "no-follow": 4,
+        "lost": 4,
+        "wrong-veto": 1
+      },
+      "endings": {
+        "pause": 5,
+        "deadline": 5,
+        "lost": 1,
+        "ambiguous": 1
+      },
+      "maxPending": 9,
+      "goodPct": 51.042,
+      "badPct": 0.231,
+      "emptyPct": 48.728
+    },
+    "1050": {
+      "n": 0
+    },
+    "2050": {
+      "n": 0
+    },
+    "3050": {
+      "n": 0
+    }
+  },
+  "trials": [
+    {
+      "epoch": 1,
+      "scene": "steady",
+      "seed": 602100,
+      "delay": 0,
+      "ending": "pause",
+      "failed": [
+        "provider-or-format",
+        "no-first",
+        "no-follow",
+        "lost"
+      ],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 0,
+      "protocol": 0,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 7,
+      "frames": 87,
+      "visible": 4022.3345,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 4022.3345,
+      "cpu": 109.375,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 6,
+      "rawHistory": 1317888,
+      "responseMs": [
+        318.9575
+      ],
+      "localMs": [],
+      "freshMs": [],
+      "totalMs": [],
+      "stopMs": [],
+      "waitingMs": [
+        12.5526,
+        10.1684,
+        11.7972,
+        13.7437,
+        10.7768,
+        10.4452
+      ],
+      "inputTokens": 293,
+      "outputTokens": 7,
+      "passed": 0
+    },
+    {
+      "epoch": 2,
+      "scene": "slide",
+      "seed": 602101,
+      "delay": 0,
+      "ending": "deadline",
+      "failed": [],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 79,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 78,
+      "positions": 7,
+      "hit": 7,
+      "relocated": 1,
+      "consumed": 87,
+      "frames": 87,
+      "visible": 3974.2131,
+      "good": 3776.7566999999995,
+      "bad": 32.5751,
+      "empty": 164.8813000000005,
+      "cpu": 312.5,
+      "peak": 695785,
+      "lanes": 2,
+      "pendingFrames": 7,
+      "rawHistory": 1537536,
+      "responseMs": [
+        369.5075
+      ],
+      "localMs": [
+        32.5731
+      ],
+      "freshMs": [
+        3.3048
+      ],
+      "totalMs": [
+        407.6766
+      ],
+      "stopMs": [],
+      "waitingMs": [
+        5.7307,
+        5.7666,
+        5.8178,
+        5.858,
+        5.5452,
+        5.74,
+        5.7779
+      ],
+      "inputTokens": 288,
+      "outputTokens": 9,
+      "passed": 1
+    },
+    {
+      "epoch": 3,
+      "scene": "travel",
+      "seed": 602102,
+      "delay": 0,
+      "ending": "pause",
+      "failed": [
+        "provider-or-format",
+        "no-first",
+        "no-follow",
+        "lost"
+      ],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 0,
+      "protocol": 0,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 18,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 7,
+      "frames": 87,
+      "visible": 4043.6683,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 4043.6683,
+      "cpu": 62.5,
+      "peak": 649592,
+      "lanes": 2,
+      "pendingFrames": 6,
+      "rawHistory": 1317888,
+      "responseMs": [
+        300.5854
+      ],
+      "localMs": [],
+      "freshMs": [],
+      "totalMs": [],
+      "stopMs": [],
+      "waitingMs": [
+        6.167,
+        6.914,
+        5.3593,
+        5.563,
+        5.5937,
+        5.6271
+      ],
+      "inputTokens": 293,
+      "outputTokens": 7,
+      "passed": 0
+    },
+    {
+      "epoch": 4,
+      "scene": "twin",
+      "seed": 602103,
+      "delay": 0,
+      "ending": "pause",
+      "failed": [
+        "provider-or-format",
+        "wrong-veto"
+      ],
+      "positive": 0,
+      "negative": 1,
+      "candidate": 0,
+      "protocol": 0,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 7,
+      "frames": 87,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "cpu": 171.875,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 6,
+      "rawHistory": 1317888,
+      "responseMs": [
+        348.6584
+      ],
+      "localMs": [],
+      "freshMs": [],
+      "totalMs": [],
+      "stopMs": [],
+      "waitingMs": [
+        10.5426,
+        10.2198,
+        10.226,
+        2.689,
+        2.6496,
+        2.5863
+      ],
+      "inputTokens": 293,
+      "outputTokens": 7,
+      "passed": 0
+    },
+    {
+      "epoch": 5,
+      "scene": "vanish",
+      "seed": 602104,
+      "delay": 0,
+      "ending": "lost",
+      "failed": [],
+      "positive": 0,
+      "negative": 1,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 8,
+      "frames": 87,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "cpu": 109.375,
+      "peak": 695785,
+      "lanes": 2,
+      "pendingFrames": 7,
+      "rawHistory": 1537536,
+      "responseMs": [
+        369.8232
+      ],
+      "localMs": [],
+      "freshMs": [],
+      "totalMs": [],
+      "stopMs": [],
+      "waitingMs": [
+        6.0394,
+        5.7519,
+        5.7652,
+        7.4471,
+        2.6066,
+        2.5973,
+        2.7395
+      ],
+      "inputTokens": 288,
+      "outputTokens": 9,
+      "passed": 1
+    },
+    {
+      "epoch": 6,
+      "scene": "reverse",
+      "seed": 602105,
+      "delay": 0,
+      "ending": "deadline",
+      "failed": [],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 77,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 76,
+      "positions": 77,
+      "hit": 77,
+      "relocated": 1,
+      "consumed": 87,
+      "frames": 87,
+      "visible": 3865.1658,
+      "good": 3157.3122999999996,
+      "bad": 18.026299999999996,
+      "empty": 689.8272000000006,
+      "cpu": 359.375,
+      "peak": 649592,
+      "lanes": 2,
+      "pendingFrames": 9,
+      "rawHistory": 1976832,
+      "responseMs": [
+        478.8176
+      ],
+      "localMs": [
+        24.6986
+      ],
+      "freshMs": [
+        3.9475
+      ],
+      "totalMs": [
+        509.2688
+      ],
+      "stopMs": [],
+      "waitingMs": [
+        5.6446,
+        5.3939,
+        5.3482,
+        5.3493,
+        6.3267,
+        6.0815,
+        5.4523,
+        5.5143,
+        5.4724
+      ],
+      "inputTokens": 293,
+      "outputTokens": 9,
+      "passed": 1
+    },
+    {
+      "epoch": 7,
+      "scene": "corner",
+      "seed": 602106,
+      "delay": 0,
+      "ending": "pause",
+      "failed": [
+        "provider-or-format",
+        "no-first",
+        "no-follow",
+        "lost"
+      ],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 0,
+      "protocol": 0,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 6,
+      "frames": 87,
+      "visible": 4067.7895,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 4067.7895,
+      "cpu": 62.5,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 5,
+      "rawHistory": 1098240,
+      "responseMs": [
+        278.6483
+      ],
+      "localMs": [],
+      "freshMs": [],
+      "totalMs": [],
+      "stopMs": [],
+      "waitingMs": [
+        10.7755,
+        10.1882,
+        10.6081,
+        10.1331,
+        13.2925
+      ],
+      "inputTokens": 293,
+      "outputTokens": 7,
+      "passed": 0
+    },
+    {
+      "epoch": 8,
+      "scene": "slide",
+      "seed": 602107,
+      "delay": 0,
+      "ending": "deadline",
+      "failed": [],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 80,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 79,
+      "positions": 7,
+      "hit": 7,
+      "relocated": 1,
+      "consumed": 87,
+      "frames": 87,
+      "visible": 4002.9315,
+      "good": 3827.4661999999994,
+      "bad": 32.356899999999996,
+      "empty": 143.10840000000076,
+      "cpu": 437.5,
+      "peak": 695785,
+      "lanes": 2,
+      "pendingFrames": 6,
+      "rawHistory": 1317888,
+      "responseMs": [
+        340.7999
+      ],
+      "localMs": [
+        10.6003
+      ],
+      "freshMs": [
+        3.2157
+      ],
+      "totalMs": [
+        357.234
+      ],
+      "stopMs": [],
+      "waitingMs": [
+        6.7733,
+        5.5265,
+        5.5234,
+        6.0096,
+        5.501,
+        5.7774
+      ],
+      "inputTokens": 288,
+      "outputTokens": 9,
+      "passed": 1
+    },
+    {
+      "epoch": 9,
+      "scene": "broken",
+      "seed": 602108,
+      "delay": 0,
+      "ending": "ambiguous",
+      "failed": [],
+      "positive": 0,
+      "negative": 1,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 6,
+      "frames": 87,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "cpu": 78.125,
+      "peak": 649592,
+      "lanes": 2,
+      "pendingFrames": 5,
+      "rawHistory": 1098240,
+      "responseMs": [
+        283.0485
+      ],
+      "localMs": [],
+      "freshMs": [],
+      "totalMs": [],
+      "stopMs": [],
+      "waitingMs": [
+        6.579,
+        5.6199,
+        5.4483,
+        2.6443,
+        2.6218
+      ],
+      "inputTokens": 293,
+      "outputTokens": 9,
+      "passed": 1
+    },
+    {
+      "epoch": 10,
+      "scene": "steady",
+      "seed": 602109,
+      "delay": 0,
+      "ending": "deadline",
+      "failed": [],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 80,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 79,
+      "positions": 0,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 87,
+      "frames": 87,
+      "visible": 4035.0354,
+      "good": 3990.217899999999,
+      "bad": 0.0,
+      "empty": 44.81750000000102,
+      "cpu": 437.5,
+      "peak": 739133,
+      "lanes": 3,
+      "pendingFrames": 6,
+      "rawHistory": 1317888,
+      "responseMs": [
+        309.4758
+      ],
+      "localMs": [
+        44.8175
+      ],
+      "freshMs": [
+        4.2876
+      ],
+      "totalMs": [
+        359.3351
+      ],
+      "stopMs": [],
+      "waitingMs": [
+        10.5094,
+        10.6211,
+        11.1665,
+        10.5334,
+        10.8637,
+        10.626
+      ],
+      "inputTokens": 293,
+      "outputTokens": 9,
+      "passed": 1
+    },
+    {
+      "epoch": 11,
+      "scene": "travel",
+      "seed": 602110,
+      "delay": 0,
+      "ending": "deadline",
+      "failed": [],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 1,
+      "protocol": 1,
+      "committed": 77,
+      "bound": 1,
+      "correct": 1,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 76,
+      "positions": 17,
+      "hit": 17,
+      "relocated": 1,
+      "consumed": 87,
+      "frames": 87,
+      "visible": 3883.2898,
+      "good": 3593.9539000000004,
+      "bad": 0.0,
+      "empty": 289.3358999999996,
+      "cpu": 531.25,
+      "peak": 695785,
+      "lanes": 2,
+      "pendingFrames": 9,
+      "rawHistory": 1976832,
+      "responseMs": [
+        463.1575
+      ],
+      "localMs": [
+        38.8732
+      ],
+      "freshMs": [
+        3.422
+      ],
+      "totalMs": [
+        505.3552
+      ],
+      "stopMs": [],
+      "waitingMs": [
+        6.2435,
+        6.1545,
+        6.1998,
+        5.5921,
+        5.5616,
+        6.0735,
+        5.8171,
+        5.7816,
+        6.1045
+      ],
+      "inputTokens": 288,
+      "outputTokens": 9,
+      "passed": 1
+    },
+    {
+      "epoch": 12,
+      "scene": "reverse",
+      "seed": 602111,
+      "delay": 0,
+      "ending": "pause",
+      "failed": [
+        "provider-or-format",
+        "no-first",
+        "no-follow",
+        "lost"
+      ],
+      "positive": 1,
+      "negative": 0,
+      "candidate": 0,
+      "protocol": 0,
+      "committed": 0,
+      "bound": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "follow": 0,
+      "positions": 80,
+      "hit": 0,
+      "relocated": 0,
+      "consumed": 6,
+      "frames": 87,
+      "visible": 4048.1756,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 4048.1756,
+      "cpu": 31.25,
+      "peak": 649592,
+      "lanes": 2,
+      "pendingFrames": 5,
+      "rawHistory": 1098240,
+      "responseMs": [
+        296.7236
+      ],
+      "localMs": [],
+      "freshMs": [],
+      "totalMs": [],
+      "stopMs": [],
+      "waitingMs": [
+        5.6754,
+        5.6036,
+        5.7241,
+        5.7179,
+        5.4283
+      ],
+      "inputTokens": 293,
+      "outputTokens": 7,
+      "passed": 0
+    }
+  ]
+}

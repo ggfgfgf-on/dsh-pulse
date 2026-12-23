@@ -1,0 +1,45 @@
+{
+  "train": {
+    "branches": 960,
+    "requests": 720,
+    "applied": 648,
+    "refused": 72,
+    "labels": 2880,
+    "missingReceipt": 72,
+    "confirmedReceipt": 576
+  },
+  "calibrate": {
+    "branches": 320,
+    "requests": 240,
+    "applied": 216,
+    "refused": 24,
+    "labels": 960,
+    "missingReceipt": 24,
+    "confirmedReceipt": 192
+  },
+  "hold": {
+    "branches": 400,
+    "requests": 300,
+    "applied": 270,
+    "refused": 30,
+    "labels": 1200,
+    "missingReceipt": 30,
+    "confirmedReceipt": 240,
+    "sameNumericInputAsDevelopment": 0
+  },
+  "repeat": {
+    "branches": 400,
+    "requests": 300,
+    "applied": 270,
+    "labels": 1200,
+    "refused": 30,
+    "missingReceipt": 30,
+    "confirmedReceipt": 240,
+    "sameNumericInputAsDevelopment": 0
+  },
+  "guard": {
+    "lost": 30,
+    "ambiguous": 30,
+    "identity": 30
+  }
+}

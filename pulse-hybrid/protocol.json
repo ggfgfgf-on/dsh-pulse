@@ -1,0 +1,98 @@
+{
+  "trainGroups": 512,
+  "validationGroups": 128,
+  "testGroups": 192,
+  "externalGroups": 32,
+  "trainSeed": 1100157,
+  "validationSeed": 2100221,
+  "testSeed": 3100311,
+  "externalSeed": 421039,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "mechanisms": [
+    "clear",
+    "stripe",
+    "blackout",
+    "dropout"
+  ],
+  "durations": [
+    0,
+    5,
+    10,
+    20,
+    31
+  ],
+  "views": [
+    "native",
+    "recolor",
+    "relocate"
+  ],
+  "cadences": [
+    "steady",
+    "switch",
+    "ramp",
+    "jitter"
+  ],
+  "modes": [
+    "gru",
+    "ltc",
+    "ltc-gdn",
+    "neural-ekf",
+    "neural-ekf-gdn"
+  ],
+  "ticks": 64,
+  "obs": 13,
+  "gaps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "epochs": 16,
+  "batch": 96,
+  "save": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "lr": 0.0012,
+  "wd": 0.0002,
+  "bootstrap": 3000,
+  "horizons": [
+    0,
+    2,
+    4,
+    8,
+    16,
+    31
+  ],
+  "penaltyMs": 300,
+  "training": "Random stripe-only, full-black, and acquisition-drop masks, 0..30 ticks. Labels (phase/frequency/cue) are supervision only. No schedule metadata in features.",
+  "selection": "Per seed lowest validation first-hit cost. Compare locked candidate with prior vision+PLL and uniform on a separately captured, four-pane, paired-timeline Window Forms test. No promotion unless both group-bootstrap upper bounds <0 and total miss no higher.",
+  "filter": "State=[unwrapped phase cycles, cycles/sec], covariance 2x2. Predict with constant-velocity transition matrix and positive learned process noise. Measurement outputs wrapped phase, frequency, diagonal R from image. Update only when acquired AND visual contrast above validation-locked threshold. Stripe evidence may still include cue. Blackout valid=true but low contrast. Drop valid=false. These state rules do not inspect duration or environment labels.",
+  "external": "Scored after freeze. 32 groups; same cue times and four matched panes per group. Durations randomized by group so clear/stripe/full-black/drop classes each get comparable lengths. New window captures only; no OS input.",
+  "models": [
+    "gru",
+    "ltc",
+    "ltc-gdn",
+    "neural-kalman",
+    "neural-kalman-gdn"
+  ],
+  "riskThresholds": [
+    1,
+    0.5,
+    0.35,
+    0.2
+  ],
+  "riskResponse": "For the neural policies only: if predicted probability(|phase error| > 1/8 cycle) exceeds the chosen global validation threshold, cap the next gap at 4 ticks. The same thresholds are evaluated for all mechanisms and durations. No per-duration policy.",
+  "contrastGate": 0.03,
+  "contrastUnits": "spatial standard deviation of luminance / 40 in the top 12 captured rows; solid full-frame black is exactly 0."
+}

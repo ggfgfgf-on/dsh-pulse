@@ -1,0 +1,1506 @@
+{
+  "N12": {
+    "candidates": [
+      "fixed",
+      "ewma",
+      "stream-rule",
+      "pre1",
+      "pre2",
+      "dual1",
+      "dual2",
+      "dual2-notoken",
+      "dual2-noaudio",
+      "dual2-visual"
+    ],
+    "source": "c4039a968c8e2807133066c8bfb3e3515fb7ef125ce9179474161a88f910fb52",
+    "pairs": {
+      "dual2/dual1": {
+        "n": 100,
+        "seeds": 3,
+        "groups": 25,
+        "candidate": 63.445403,
+        "baseline": 61.15324,
+        "delta": 2.292163,
+        "ci95": [
+          -2.938686,
+          7.73747
+        ],
+        "win": 1.666667,
+        "loss": 2.333333,
+        "net": -0.6666660000000002,
+        "miss": 8.666667,
+        "baseMiss": 8.0,
+        "both": 89.666667,
+        "sharedLag": 0.832714,
+        "upperBound": 50.48255,
+        "price": {
+          "100": 0.95883,
+          "200": 1.625497,
+          "300": 2.292163,
+          "500": 3.625497
+        },
+        "breakEven": -43.824482,
+        "uniqueInSet": 0.0,
+        "by": {
+          "0": {
+            "events": 34,
+            "delta": 5.334039,
+            "missPct": 2.941176,
+            "baseMissPct": 1.960784,
+            "win": 0.0,
+            "loss": 0.333333
+          },
+          "1": {
+            "events": 33,
+            "delta": -0.572707,
+            "missPct": 4.040404,
+            "baseMissPct": 4.040404,
+            "win": 0.333333,
+            "loss": 0.333333
+          },
+          "2": {
+            "events": 33,
+            "delta": 2.02298,
+            "missPct": 19.191919,
+            "baseMissPct": 18.181818,
+            "win": 1.333333,
+            "loss": 1.666667
+          }
+        },
+        "method": "dual2",
+        "versus": "dual1"
+      },
+      "dual2/pre2": {
+        "n": 100,
+        "seeds": 3,
+        "groups": 25,
+        "candidate": 63.445403,
+        "baseline": 65.0185,
+        "delta": -1.573097,
+        "ci95": [
+          -11.847704,
+          9.087583
+        ],
+        "win": 4.0,
+        "loss": 4.0,
+        "net": 0.0,
+        "miss": 8.666667,
+        "baseMiss": 8.666667,
+        "both": 87.333333,
+        "sharedLag": -1.89313,
+        "upperBound": 48.019977,
+        "price": {
+          "100": -1.573097,
+          "200": -1.573097,
+          "300": -1.573097,
+          "500": -1.573097
+        },
+        "breakEven": null,
+        "uniqueInSet": 0.0,
+        "by": {
+          "0": {
+            "events": 34,
+            "delta": -2.108676,
+            "missPct": 2.941176,
+            "baseMissPct": 3.921569,
+            "win": 1.0,
+            "loss": 0.666667
+          },
+          "1": {
+            "events": 33,
+            "delta": -15.997687,
+            "missPct": 4.040404,
+            "baseMissPct": 9.090909,
+            "win": 2.0,
+            "loss": 0.333333
+          },
+          "2": {
+            "events": 33,
+            "delta": 13.403303,
+            "missPct": 19.191919,
+            "baseMissPct": 13.131313,
+            "win": 1.0,
+            "loss": 3.0
+          }
+        },
+        "method": "dual2",
+        "versus": "pre2"
+      },
+      "dual1/pre1": {
+        "n": 100,
+        "seeds": 3,
+        "groups": 25,
+        "candidate": 61.15324,
+        "baseline": 64.418047,
+        "delta": -3.264807,
+        "ci95": [
+          -10.199916,
+          3.613884
+        ],
+        "win": 4.0,
+        "loss": 3.333333,
+        "net": 0.6666669999999999,
+        "miss": 8.0,
+        "baseMiss": 8.666667,
+        "both": 88.0,
+        "sharedLag": -2.0,
+        "upperBound": 46.17566,
+        "price": {
+          "100": -1.931473,
+          "200": -2.59814,
+          "300": -3.264807,
+          "500": -4.59814
+        },
+        "breakEven": -189.720914,
+        "uniqueInSet": 0.0,
+        "by": {
+          "0": {
+            "events": 34,
+            "delta": -9.738039,
+            "missPct": 1.960784,
+            "baseMissPct": 4.901961,
+            "win": 1.0,
+            "loss": 0.0
+          },
+          "1": {
+            "events": 33,
+            "delta": -2.65399,
+            "missPct": 4.040404,
+            "baseMissPct": 5.050505,
+            "win": 1.0,
+            "loss": 0.666667
+          },
+          "2": {
+            "events": 33,
+            "delta": 2.793768,
+            "missPct": 18.181818,
+            "baseMissPct": 16.161616,
+            "win": 2.0,
+            "loss": 2.666667
+          }
+        },
+        "method": "dual1",
+        "versus": "pre1"
+      }
+    }
+  },
+  "N13": {
+    "candidates": [
+      "uniform",
+      "ewma",
+      "dual",
+      "vision",
+      "equal",
+      "rule",
+      "gate"
+    ],
+    "source": "847a5a021472adb5c779cd4136a8c3dcecea91f83f58133fbc84d3f5a9fc4952",
+    "pairs": {
+      "gate/dual": {
+        "n": 320,
+        "seeds": 3,
+        "groups": 80,
+        "candidate": 64.044251,
+        "baseline": 58.496988,
+        "delta": 5.547264,
+        "ci95": [
+          -1.325958,
+          12.665136
+        ],
+        "win": 16.666667,
+        "loss": 19.666667,
+        "net": -3.0,
+        "miss": 28.666667,
+        "baseMiss": 25.666667,
+        "both": 274.666667,
+        "sharedLag": 3.009709,
+        "upperBound": 38.251753,
+        "price": {
+          "100": 3.672264,
+          "200": 4.609764,
+          "300": 5.547264,
+          "500": 7.422264
+        },
+        "breakEven": -291.70816,
+        "uniqueInSet": 0.0,
+        "by": {
+          "0": {
+            "events": 80,
+            "delta": 4.02605,
+            "missPct": 3.75,
+            "baseMissPct": 4.166667,
+            "win": 2.666667,
+            "loss": 2.333333
+          },
+          "1": {
+            "events": 80,
+            "delta": 7.333892,
+            "missPct": 8.75,
+            "baseMissPct": 5.833333,
+            "win": 2.666667,
+            "loss": 5.0
+          },
+          "2": {
+            "events": 80,
+            "delta": 11.371746,
+            "missPct": 13.75,
+            "baseMissPct": 10.833333,
+            "win": 5.333333,
+            "loss": 7.666667
+          },
+          "3": {
+            "events": 80,
+            "delta": -0.542633,
+            "missPct": 9.583333,
+            "baseMissPct": 11.25,
+            "win": 6.0,
+            "loss": 4.666667
+          }
+        },
+        "method": "gate",
+        "versus": "dual"
+      }
+    }
+  },
+  "N14a": {
+    "candidates": [
+      "uniform",
+      "ewma",
+      "dual",
+      "vision",
+      "oldgate",
+      "residual",
+      "critic",
+      "uncertain",
+      "uncertain0"
+    ],
+    "source": "d849b065dbcf5775b08a45fb5a0c5984e572505ef88558db19e9a5a84114b233",
+    "pairs": {
+      "residual/dual": {
+        "n": 576,
+        "seeds": 3,
+        "groups": 144,
+        "candidate": 58.935157,
+        "baseline": 65.849645,
+        "delta": -6.914488,
+        "ci95": [
+          -13.837529,
+          -0.060766
+        ],
+        "win": 40.0,
+        "loss": 27.0,
+        "net": 13.0,
+        "miss": 46.0,
+        "baseMiss": 59.0,
+        "both": 490.0,
+        "sharedLag": 0.282993,
+        "upperBound": 37.982,
+        "price": {
+          "100": -2.4006,
+          "200": -4.657544,
+          "300": -6.914488,
+          "500": -11.428377
+        },
+        "breakEven": -6.365055,
+        "uniqueInSet": 0.666667,
+        "by": {
+          "0": {
+            "events": 144,
+            "delta": -1.971817,
+            "missPct": 4.62963,
+            "baseMissPct": 5.324074,
+            "win": 6.333333,
+            "loss": 5.333333
+          },
+          "1": {
+            "events": 144,
+            "delta": -11.608456,
+            "missPct": 3.935185,
+            "baseMissPct": 6.944444,
+            "win": 9.0,
+            "loss": 4.666667
+          },
+          "2": {
+            "events": 144,
+            "delta": -4.790539,
+            "missPct": 12.5,
+            "baseMissPct": 14.12037,
+            "win": 12.333333,
+            "loss": 10.0
+          },
+          "3": {
+            "events": 144,
+            "delta": -9.287141,
+            "missPct": 10.87963,
+            "baseMissPct": 14.583333,
+            "win": 12.333333,
+            "loss": 7.0
+          }
+        },
+        "method": "residual",
+        "versus": "dual"
+      },
+      "critic/dual": {
+        "n": 576,
+        "seeds": 3,
+        "groups": 144,
+        "candidate": 64.317886,
+        "baseline": 65.849645,
+        "delta": -1.531759,
+        "ci95": [
+          -6.51777,
+          3.211351
+        ],
+        "win": 22.333333,
+        "loss": 19.0,
+        "net": 3.3333329999999997,
+        "miss": 55.666667,
+        "baseMiss": 59.0,
+        "both": 498.0,
+        "sharedLag": 0.117805,
+        "upperBound": 50.401561,
+        "price": {
+          "100": -0.374352,
+          "200": -0.953056,
+          "300": -1.531759,
+          "500": -2.689167
+        },
+        "breakEven": 35.31198,
+        "uniqueInSet": 0.0,
+        "by": {
+          "0": {
+            "events": 144,
+            "delta": 3.133375,
+            "missPct": 6.481481,
+            "baseMissPct": 5.324074,
+            "win": 2.666667,
+            "loss": 4.333333
+          },
+          "1": {
+            "events": 144,
+            "delta": -7.107211,
+            "missPct": 5.555556,
+            "baseMissPct": 6.944444,
+            "win": 8.333333,
+            "loss": 6.333333
+          },
+          "2": {
+            "events": 144,
+            "delta": 1.72109,
+            "missPct": 13.888889,
+            "baseMissPct": 14.12037,
+            "win": 5.333333,
+            "loss": 5.0
+          },
+          "3": {
+            "events": 144,
+            "delta": -3.874292,
+            "missPct": 12.731481,
+            "baseMissPct": 14.583333,
+            "win": 6.0,
+            "loss": 3.333333
+          }
+        },
+        "method": "critic",
+        "versus": "dual"
+      }
+    }
+  },
+  "N14b": {
+    "candidates": [
+      "uniform",
+      "ewma",
+      "dual",
+      "residual",
+      "critic",
+      "uncertain",
+      "fixedStep"
+    ],
+    "source": "107b7e647896f6d28052f07545a190836e69c9a02e189420af75f238e70b618d",
+    "pairs": {
+      "residual/dual": {
+        "n": 480,
+        "seeds": 3,
+        "groups": 120,
+        "candidate": 59.034135,
+        "baseline": 67.633146,
+        "delta": -8.599011,
+        "ci95": [
+          -15.701878,
+          -1.302165
+        ],
+        "win": 35.333333,
+        "loss": 21.0,
+        "net": 14.333333000000003,
+        "miss": 38.666667,
+        "baseMiss": 53.0,
+        "both": 406.0,
+        "sharedLag": 0.70936,
+        "upperBound": 38.835347,
+        "price": {
+          "100": -2.626789,
+          "200": -5.6129,
+          "300": -8.599011,
+          "500": -14.571233
+        },
+        "breakEven": 12.033109,
+        "uniqueInSet": 0.0,
+        "by": {
+          "0": {
+            "events": 120,
+            "delta": -13.923906,
+            "missPct": 2.5,
+            "baseMissPct": 6.944444,
+            "win": 8.0,
+            "loss": 2.666667
+          },
+          "1": {
+            "events": 120,
+            "delta": -19.968678,
+            "missPct": 6.111111,
+            "baseMissPct": 13.333333,
+            "win": 12.666667,
+            "loss": 4.0
+          },
+          "2": {
+            "events": 120,
+            "delta": 7.276392,
+            "missPct": 12.777778,
+            "baseMissPct": 10.833333,
+            "win": 5.666667,
+            "loss": 8.0
+          },
+          "3": {
+            "events": 120,
+            "delta": -7.779853,
+            "missPct": 10.833333,
+            "baseMissPct": 13.055556,
+            "win": 9.0,
+            "loss": 6.333333
+          }
+        },
+        "method": "residual",
+        "versus": "dual"
+      },
+      "residual/fixedStep": {
+        "n": 480,
+        "seeds": 3,
+        "groups": 120,
+        "candidate": 59.034135,
+        "baseline": 59.298981,
+        "delta": -0.264846,
+        "ci95": [
+          -2.47725,
+          1.964974
+        ],
+        "win": 5.0,
+        "loss": 4.333333,
+        "net": 0.6666670000000003,
+        "miss": 38.666667,
+        "baseMiss": 39.333333,
+        "both": 436.333333,
+        "sharedLag": -0.1589,
+        "upperBound": 55.129247,
+        "price": {
+          "100": 0.012932,
+          "200": -0.125957,
+          "300": -0.264846,
+          "500": -0.542624
+        },
+        "breakEven": 109.311033,
+        "uniqueInSet": 0.0,
+        "by": {
+          "0": {
+            "events": 120,
+            "delta": 0.408561,
+            "missPct": 2.5,
+            "baseMissPct": 2.5,
+            "win": 0.333333,
+            "loss": 0.333333
+          },
+          "1": {
+            "events": 120,
+            "delta": 0.391433,
+            "missPct": 6.111111,
+            "baseMissPct": 5.833333,
+            "win": 0.666667,
+            "loss": 1.0
+          },
+          "2": {
+            "events": 120,
+            "delta": -2.582322,
+            "missPct": 12.777778,
+            "baseMissPct": 13.611111,
+            "win": 2.666667,
+            "loss": 1.666667
+          },
+          "3": {
+            "events": 120,
+            "delta": 0.722944,
+            "missPct": 10.833333,
+            "baseMissPct": 10.833333,
+            "win": 1.333333,
+            "loss": 1.333333
+          }
+        },
+        "method": "residual",
+        "versus": "fixedStep"
+      },
+      "critic/dual": {
+        "n": 480,
+        "seeds": 3,
+        "groups": 120,
+        "candidate": 61.672534,
+        "baseline": 67.633146,
+        "delta": -5.960612,
+        "ci95": [
+          -12.212404,
+          -0.094494
+        ],
+        "win": 27.333333,
+        "loss": 15.666667,
+        "net": 11.666666,
+        "miss": 41.333333,
+        "baseMiss": 53.0,
+        "both": 411.333333,
+        "sharedLag": 0.933549,
+        "upperBound": 47.622449,
+        "price": {
+          "100": -1.099501,
+          "200": -3.530056,
+          "300": -5.960612,
+          "500": -10.821723
+        },
+        "breakEven": 54.763386,
+        "uniqueInSet": 1.333333,
+        "by": {
+          "0": {
+            "events": 120,
+            "delta": -9.470944,
+            "missPct": 3.333333,
+            "baseMissPct": 6.944444,
+            "win": 5.0,
+            "loss": 0.666667
+          },
+          "1": {
+            "events": 120,
+            "delta": -16.260919,
+            "missPct": 6.944444,
+            "baseMissPct": 13.333333,
+            "win": 11.666667,
+            "loss": 4.0
+          },
+          "2": {
+            "events": 120,
+            "delta": 2.096147,
+            "missPct": 11.388889,
+            "baseMissPct": 10.833333,
+            "win": 4.0,
+            "loss": 4.666667
+          },
+          "3": {
+            "events": 120,
+            "delta": -0.206731,
+            "missPct": 12.777778,
+            "baseMissPct": 13.055556,
+            "win": 6.666667,
+            "loss": 6.333333
+          }
+        },
+        "method": "critic",
+        "versus": "dual"
+      }
+    }
+  },
+  "N15": {
+    "candidates": [
+      "uniform",
+      "dual",
+      "fixedStep",
+      "nominal",
+      "pll",
+      "world",
+      "residual",
+      "once"
+    ],
+    "source": "84ca98b88990fdf2d9f7b8a8e3f725aa717146563d2df71a6e55743809f992fe",
+    "pairs": {
+      "residual/pll": {
+        "n": 1354,
+        "seeds": 3,
+        "groups": 60,
+        "candidate": 36.545971,
+        "baseline": 37.937484,
+        "delta": -1.391513,
+        "ci95": [
+          -4.164502,
+          1.270006
+        ],
+        "win": 34.333333,
+        "loss": 6.333333,
+        "net": 28.000000000000004,
+        "miss": 38.0,
+        "baseMiss": 66.0,
+        "both": 1281.666667,
+        "sharedLag": 4.489987,
+        "upperBound": 29.107479,
+        "price": {
+          "100": 2.744381,
+          "200": 0.676434,
+          "300": -1.391513,
+          "500": -5.527406
+        },
+        "breakEven": 232.710429,
+        "uniqueInSet": 0.666667,
+        "by": {
+          "0": {
+            "events": 342,
+            "delta": 0.657445,
+            "missPct": 2.729045,
+            "baseMissPct": 4.678363,
+            "win": 7.333333,
+            "loss": 0.666667
+          },
+          "1": {
+            "events": 354,
+            "delta": 1.085945,
+            "missPct": 3.954802,
+            "baseMissPct": 4.519774,
+            "win": 5.666667,
+            "loss": 3.666667
+          },
+          "2": {
+            "events": 337,
+            "delta": -3.051563,
+            "missPct": 1.384768,
+            "baseMissPct": 4.451039,
+            "win": 10.333333,
+            "loss": 0.0
+          },
+          "3": {
+            "events": 321,
+            "delta": -4.56387,
+            "missPct": 3.115265,
+            "baseMissPct": 5.919003,
+            "win": 11.0,
+            "loss": 2.0
+          }
+        },
+        "method": "residual",
+        "versus": "pll"
+      },
+      "world/pll": {
+        "n": 1354,
+        "seeds": 3,
+        "groups": 60,
+        "candidate": 38.332659,
+        "baseline": 37.937484,
+        "delta": 0.395176,
+        "ci95": [
+          -2.043882,
+          2.753069
+        ],
+        "win": 32.333333,
+        "loss": 8.666667,
+        "net": 23.666666000000003,
+        "miss": 42.333333,
+        "baseMiss": 66.0,
+        "both": 1279.333333,
+        "sharedLag": 5.45284,
+        "upperBound": 30.012044,
+        "price": {
+          "100": 3.89099,
+          "200": 2.143083,
+          "300": 0.395176,
+          "500": -3.100639
+        },
+        "breakEven": 322.608494,
+        "uniqueInSet": 1.666667,
+        "by": {
+          "0": {
+            "events": 342,
+            "delta": 5.150358,
+            "missPct": 4.191033,
+            "baseMissPct": 4.678363,
+            "win": 3.666667,
+            "loss": 2.0
+          },
+          "1": {
+            "events": 354,
+            "delta": 2.86168,
+            "missPct": 4.143126,
+            "baseMissPct": 4.519774,
+            "win": 5.333333,
+            "loss": 4.0
+          },
+          "2": {
+            "events": 337,
+            "delta": -2.513482,
+            "missPct": 1.384768,
+            "baseMissPct": 4.451039,
+            "win": 10.333333,
+            "loss": 0.0
+          },
+          "3": {
+            "events": 321,
+            "delta": -4.337526,
+            "missPct": 2.699896,
+            "baseMissPct": 5.919003,
+            "win": 13.0,
+            "loss": 2.666667
+          }
+        },
+        "method": "world",
+        "versus": "pll"
+      }
+    }
+  },
+  "N16a": {
+    "candidates": [
+      "uniform",
+      "pll",
+      "multi",
+      "resnet",
+      "vit",
+      "resnet-ltc",
+      "resnet-ltc-gdn",
+      "resnet-ltc-gdn-aux",
+      "resnet-fixed"
+    ],
+    "source": "769a9c5caf3b9f9c60cc329b2bd3aa8839f605aa74ec4c8a931928777600244d",
+    "pairs": {
+      "resnet-ltc-gdn/pll": {
+        "n": 1424,
+        "seeds": 3,
+        "groups": 64,
+        "candidate": 75.053535,
+        "baseline": 110.453921,
+        "delta": -35.400386,
+        "ci95": [
+          -42.571449,
+          -28.537518
+        ],
+        "win": 330.0,
+        "loss": 149.0,
+        "net": 181.0,
+        "miss": 247.0,
+        "baseMiss": 428.0,
+        "both": 847.0,
+        "sharedLag": -1.90791,
+        "upperBound": 43.280365,
+        "price": {
+          "100": -9.979038,
+          "200": -22.689712,
+          "300": -35.400386,
+          "500": -60.821735
+        },
+        "breakEven": 21.490884,
+        "uniqueInSet": 0.666667,
+        "by": {
+          "occluded": {
+            "events": 356,
+            "delta": -55.027591,
+            "missPct": 19.28839,
+            "baseMissPct": 39.606742,
+            "win": 109.333333,
+            "loss": 37.0
+          },
+          "original": {
+            "events": 356,
+            "delta": 37.943904,
+            "missPct": 18.539326,
+            "baseMissPct": 4.775281,
+            "win": 1.333333,
+            "loss": 50.333333
+          },
+          "recolor": {
+            "events": 356,
+            "delta": -44.434535,
+            "missPct": 20.131086,
+            "baseMissPct": 36.235955,
+            "win": 100.333333,
+            "loss": 43.0
+          },
+          "relocated": {
+            "events": 356,
+            "delta": -80.083324,
+            "missPct": 11.423221,
+            "baseMissPct": 39.606742,
+            "win": 119.0,
+            "loss": 18.666667
+          }
+        },
+        "method": "resnet-ltc-gdn",
+        "versus": "pll"
+      },
+      "resnet-ltc-gdn/resnet-ltc": {
+        "n": 1424,
+        "seeds": 3,
+        "groups": 64,
+        "candidate": 75.053535,
+        "baseline": 77.263507,
+        "delta": -2.209972,
+        "ci95": [
+          -6.032674,
+          1.576575
+        ],
+        "win": 97.666667,
+        "loss": 89.333333,
+        "net": 8.333334000000008,
+        "miss": 247.0,
+        "baseMiss": 255.333333,
+        "both": 1079.333333,
+        "sharedLag": -0.701668,
+        "upperBound": 55.175175,
+        "price": {
+          "100": -1.03956,
+          "200": -1.624766,
+          "300": -2.209972,
+          "500": -3.380384
+        },
+        "breakEven": -77.640011,
+        "uniqueInSet": 0.666667,
+        "by": {
+          "occluded": {
+            "events": 356,
+            "delta": 6.273585,
+            "missPct": 19.28839,
+            "baseMissPct": 17.041199,
+            "win": 21.333333,
+            "loss": 29.333333
+          },
+          "original": {
+            "events": 356,
+            "delta": -4.831651,
+            "missPct": 18.539326,
+            "baseMissPct": 20.037453,
+            "win": 14.0,
+            "loss": 8.666667
+          },
+          "recolor": {
+            "events": 356,
+            "delta": -5.022505,
+            "missPct": 20.131086,
+            "baseMissPct": 21.348315,
+            "win": 42.0,
+            "loss": 37.666667
+          },
+          "relocated": {
+            "events": 356,
+            "delta": -5.259318,
+            "missPct": 11.423221,
+            "baseMissPct": 13.29588,
+            "win": 20.333333,
+            "loss": 13.666667
+          }
+        },
+        "method": "resnet-ltc-gdn",
+        "versus": "resnet-ltc"
+      }
+    }
+  },
+  "N16b": {
+    "candidates": [
+      "uniform",
+      "pll",
+      "learned",
+      "hybrid"
+    ],
+    "source": "1555835d0f25c03b7c7c6feb5bfc8373e2bc2fcf4eede9a5884571e7514a5c28",
+    "pairs": {
+      "hybrid/learned": {
+        "n": 1464,
+        "seeds": 3,
+        "groups": 64,
+        "candidate": 57.800751,
+        "baseline": 67.990825,
+        "delta": -10.190075,
+        "ci95": [
+          -12.437787,
+          -7.911589
+        ],
+        "win": 54.666667,
+        "loss": 1.333333,
+        "net": 53.333333999999994,
+        "miss": 156.666667,
+        "baseMiss": 210.0,
+        "both": 1252.666667,
+        "sharedLag": -0.072379,
+        "upperBound": 56.498854,
+        "price": {
+          "100": -2.9041,
+          "200": -6.547087,
+          "300": -10.190075,
+          "500": -17.476049
+        },
+        "breakEven": 20.282455,
+        "uniqueInSet": 0.0,
+        "by": {
+          "occluded": {
+            "events": 366,
+            "delta": 0.0,
+            "missPct": 15.482696,
+            "baseMissPct": 15.482696,
+            "win": 0.0,
+            "loss": 0.0
+          },
+          "original": {
+            "events": 366,
+            "delta": -40.760298,
+            "missPct": 1.912568,
+            "baseMissPct": 16.484517,
+            "win": 54.666667,
+            "loss": 1.333333
+          },
+          "recolor": {
+            "events": 366,
+            "delta": 0.0,
+            "missPct": 15.209472,
+            "baseMissPct": 15.209472,
+            "win": 0.0,
+            "loss": 0.0
+          },
+          "relocated": {
+            "events": 366,
+            "delta": 0.0,
+            "missPct": 10.200364,
+            "baseMissPct": 10.200364,
+            "win": 0.0,
+            "loss": 0.0
+          }
+        },
+        "method": "hybrid",
+        "versus": "learned"
+      },
+      "learned/pll": {
+        "n": 1464,
+        "seeds": 3,
+        "groups": 64,
+        "candidate": 67.990825,
+        "baseline": 107.49878,
+        "delta": -39.507954,
+        "ci95": [
+          -47.982251,
+          -31.269781
+        ],
+        "win": 344.666667,
+        "loss": 137.666667,
+        "net": 207.00000000000003,
+        "miss": 210.0,
+        "baseMiss": 417.0,
+        "both": 909.333333,
+        "sharedLag": -2.27566,
+        "upperBound": 38.876336,
+        "price": {
+          "100": -11.229266,
+          "200": -25.36861,
+          "300": -39.507954,
+          "500": -67.786643
+        },
+        "breakEven": 20.581423,
+        "uniqueInSet": 0.333333,
+        "by": {
+          "occluded": {
+            "events": 366,
+            "delta": -64.941981,
+            "missPct": 15.482696,
+            "baseMissPct": 39.344262,
+            "win": 113.333333,
+            "loss": 26.0
+          },
+          "original": {
+            "events": 366,
+            "delta": 40.760298,
+            "missPct": 16.484517,
+            "baseMissPct": 1.912568,
+            "win": 1.333333,
+            "loss": 54.666667
+          },
+          "recolor": {
+            "events": 366,
+            "delta": -51.145387,
+            "missPct": 15.209472,
+            "baseMissPct": 33.333333,
+            "win": 100.666667,
+            "loss": 34.333333
+          },
+          "relocated": {
+            "events": 366,
+            "delta": -82.704746,
+            "missPct": 10.200364,
+            "baseMissPct": 39.344262,
+            "win": 129.333333,
+            "loss": 22.666667
+          }
+        },
+        "method": "learned",
+        "versus": "pll"
+      }
+    }
+  },
+  "N17a": {
+    "candidates": [
+      "uniform",
+      "prior08",
+      "persist",
+      "holdover",
+      "resnet-gated",
+      "resnet-gru",
+      "resnet-ltc",
+      "resnet-ltc-gdn",
+      "resnet-ltc-gdn-aux",
+      "resnet-ltc-no-memory",
+      "no-risk"
+    ],
+    "source": "ec3267696192cff2d7ea6c3c27137b8e055eeb8e8ec320315587ea230a0f3b35",
+    "pairs": {
+      "resnet-gru/prior08": {
+        "n": 700,
+        "seeds": 3,
+        "groups": 32,
+        "candidate": 74.11219,
+        "baseline": 80.531945,
+        "delta": -6.419755,
+        "ci95": [
+          -17.849596,
+          4.749308
+        ],
+        "win": 66.0,
+        "loss": 52.333333,
+        "net": 13.666666999999997,
+        "miss": 121.666667,
+        "baseMiss": 135.333333,
+        "both": 512.333333,
+        "sharedLag": -1.259597,
+        "upperBound": 50.892663,
+        "price": {
+          "100": -2.514993,
+          "200": -4.467374,
+          "300": -6.419755,
+          "500": -10.324517
+        },
+        "breakEven": -28.816711,
+        "uniqueInSet": 0.0,
+        "by": {
+          "obscured": {
+            "events": 111,
+            "delta": -50.04059,
+            "missPct": 27.327327,
+            "baseMissPct": 44.744745,
+            "win": 30.666667,
+            "loss": 11.333333
+          },
+          "other": {
+            "events": 589,
+            "delta": 1.80081,
+            "missPct": 15.506508,
+            "baseMissPct": 14.544426,
+            "win": 35.333333,
+            "loss": 41.0
+          }
+        },
+        "method": "resnet-gru",
+        "versus": "prior08"
+      }
+    }
+  },
+  "N17b": {
+    "candidates": [
+      "uniform",
+      "prior08",
+      "persist",
+      "holdover",
+      "resnet-gated",
+      "resnet-gru",
+      "resnet-ltc",
+      "resnet-ltc-gdn",
+      "resnet-ltc-gdn-aux",
+      "resnet-ltc-no-memory",
+      "no-risk"
+    ],
+    "source": "ea4fe88b9d7f2a320b49815f3523aa5c3baa45293b7f419000bf82f1e5348246",
+    "pairs": {
+      "resnet-gru/prior08": {
+        "n": 724,
+        "seeds": 3,
+        "groups": 32,
+        "candidate": 66.869375,
+        "baseline": 73.20075,
+        "delta": -6.331375,
+        "ci95": [
+          -14.047925,
+          1.957459
+        ],
+        "win": 56.333333,
+        "loss": 42.0,
+        "net": 14.333333000000003,
+        "miss": 104.333333,
+        "baseMiss": 118.666667,
+        "both": 563.333333,
+        "sharedLag": -0.975148,
+        "upperBound": 47.956798,
+        "price": {
+          "100": -2.371891,
+          "200": -4.351633,
+          "300": -6.331375,
+          "500": -10.290859
+        },
+        "breakEven": -19.808086,
+        "uniqueInSet": 0.0,
+        "by": {
+          "obscured": {
+            "events": 103,
+            "delta": -40.44951,
+            "missPct": 21.682848,
+            "baseMissPct": 35.92233,
+            "win": 26.0,
+            "loss": 11.333333
+          },
+          "other": {
+            "events": 621,
+            "delta": -0.672489,
+            "missPct": 13.204509,
+            "baseMissPct": 13.150832,
+            "win": 30.333333,
+            "loss": 30.666667
+          }
+        },
+        "method": "resnet-gru",
+        "versus": "prior08"
+      },
+      "resnet-gru/holdover": {
+        "n": 724,
+        "seeds": 3,
+        "groups": 32,
+        "candidate": 66.869375,
+        "baseline": 70.157855,
+        "delta": -3.28848,
+        "ci95": [
+          -10.779188,
+          4.961452
+        ],
+        "win": 48.333333,
+        "loss": 42.0,
+        "net": 6.333333000000003,
+        "miss": 104.333333,
+        "baseMiss": 110.666667,
+        "both": 571.333333,
+        "sharedLag": -0.868145,
+        "upperBound": 47.81173,
+        "price": {
+          "100": -1.53894,
+          "200": -2.41371,
+          "300": -3.28848,
+          "500": -5.038019
+        },
+        "breakEven": -75.925151,
+        "uniqueInSet": 0.0,
+        "by": {
+          "obscured": {
+            "events": 103,
+            "delta": -22.07743,
+            "missPct": 21.682848,
+            "baseMissPct": 29.449838,
+            "win": 19.333333,
+            "loss": 11.333333
+          },
+          "other": {
+            "events": 621,
+            "delta": -0.172116,
+            "missPct": 13.204509,
+            "baseMissPct": 12.936125,
+            "win": 29.0,
+            "loss": 30.666667
+          }
+        },
+        "method": "resnet-gru",
+        "versus": "holdover"
+      }
+    }
+  },
+  "N20": {
+    "candidates": [
+      "uniform",
+      "uniform-cadence",
+      "prior08",
+      "visual-holdover",
+      "freeze",
+      "gru",
+      "ltc",
+      "ltc-gdn",
+      "neural-kalman",
+      "neural-kalman-gdn"
+    ],
+    "source": "6a98a5ab279ee1e45ffd33bd5c19a1cf808f44222e4d47ee03526ffe43a7cf23",
+    "pairs": {
+      "neural-kalman-gdn/gru": {
+        "n": 748,
+        "seeds": 3,
+        "groups": 32,
+        "candidate": 117.070954,
+        "baseline": 102.221672,
+        "delta": 14.849282,
+        "ci95": [
+          5.509604,
+          24.462609
+        ],
+        "win": 49.666667,
+        "loss": 89.666667,
+        "net": -40.00000000000001,
+        "miss": 239.666667,
+        "baseMiss": 199.666667,
+        "both": 458.666667,
+        "sharedLag": 0.348837,
+        "upperBound": 81.079844,
+        "price": {
+          "100": 4.154095,
+          "200": 9.501688,
+          "300": 14.849282,
+          "500": 25.544469
+        },
+        "breakEven": 22.318422,
+        "uniqueInSet": 0.333333,
+        "by": {
+          "blackout": {
+            "events": 187,
+            "delta": 12.399964,
+            "missPct": 37.789661,
+            "baseMissPct": 33.333333,
+            "win": 13.666667,
+            "loss": 22.0
+          },
+          "clear": {
+            "events": 187,
+            "delta": 18.576057,
+            "missPct": 25.311943,
+            "baseMissPct": 18.538324,
+            "win": 12.0,
+            "loss": 24.666667
+          },
+          "dropout": {
+            "events": 187,
+            "delta": 13.40128,
+            "missPct": 39.750446,
+            "baseMissPct": 34.937611,
+            "win": 9.333333,
+            "loss": 18.333333
+          },
+          "stripe": {
+            "events": 187,
+            "delta": 15.019826,
+            "missPct": 25.311943,
+            "baseMissPct": 19.964349,
+            "win": 14.666667,
+            "loss": 24.666667
+          }
+        },
+        "method": "neural-kalman-gdn",
+        "versus": "gru"
+      },
+      "neural-kalman-gdn/prior08": {
+        "n": 748,
+        "seeds": 3,
+        "groups": 32,
+        "candidate": 117.070954,
+        "baseline": 121.166365,
+        "delta": -4.095411,
+        "ci95": [
+          -15.164675,
+          6.605684
+        ],
+        "win": 90.666667,
+        "loss": 82.666667,
+        "net": 8.0,
+        "miss": 239.666667,
+        "baseMiss": 247.666667,
+        "both": 417.666667,
+        "sharedLag": 0.217079,
+        "upperBound": 84.950478,
+        "price": {
+          "100": -1.956374,
+          "200": -3.025893,
+          "300": -4.095411,
+          "500": -6.234449
+        },
+        "breakEven": -82.920963,
+        "uniqueInSet": 0.333333,
+        "by": {
+          "blackout": {
+            "events": 187,
+            "delta": -6.398193,
+            "missPct": 37.789661,
+            "baseMissPct": 39.750446,
+            "win": 21.666667,
+            "loss": 18.0
+          },
+          "clear": {
+            "events": 187,
+            "delta": -4.662522,
+            "missPct": 25.311943,
+            "baseMissPct": 26.559715,
+            "win": 25.333333,
+            "loss": 23.0
+          },
+          "dropout": {
+            "events": 187,
+            "delta": 2.696028,
+            "missPct": 39.750446,
+            "baseMissPct": 38.324421,
+            "win": 17.333333,
+            "loss": 20.0
+          },
+          "stripe": {
+            "events": 187,
+            "delta": -8.016958,
+            "missPct": 25.311943,
+            "baseMissPct": 27.807487,
+            "win": 26.333333,
+            "loss": 21.666667
+          }
+        },
+        "method": "neural-kalman-gdn",
+        "versus": "prior08"
+      }
+    }
+  },
+  "N21": {
+    "candidates": [
+      "gru",
+      "ekf",
+      "hybrid",
+      "pll",
+      "uniform-cadence"
+    ],
+    "source": "c7da45ccf8ce2b5da0f39ea923afe6055f7b023b389d388b80b4a65ff44a5d29",
+    "pairs": {
+      "hybrid/gru": {
+        "n": 572,
+        "seeds": 1,
+        "groups": 24,
+        "candidate": 131.558273,
+        "baseline": 107.21693,
+        "delta": 24.341343,
+        "ci95": [
+          3.584506,
+          45.113174
+        ],
+        "win": 56.0,
+        "loss": 106.0,
+        "net": -50.0,
+        "miss": 214.0,
+        "baseMiss": 164.0,
+        "both": 302.0,
+        "sharedLag": 0.360999,
+        "upperBound": 77.319415,
+        "price": {
+          "100": 6.858826,
+          "200": 15.600084,
+          "300": 24.341343,
+          "500": 41.82386
+        },
+        "breakEven": 21.535028,
+        "uniqueInSet": 4.0,
+        "by": {
+          "blackout": {
+            "events": 143,
+            "delta": 11.997601,
+            "missPct": 45.454545,
+            "baseMissPct": 40.559441,
+            "win": 19.0,
+            "loss": 26.0
+          },
+          "clear": {
+            "events": 143,
+            "delta": 43.23604,
+            "missPct": 29.370629,
+            "baseMissPct": 13.986014,
+            "win": 7.0,
+            "loss": 29.0
+          },
+          "dropout": {
+            "events": 143,
+            "delta": 17.998387,
+            "missPct": 45.454545,
+            "baseMissPct": 39.160839,
+            "win": 12.0,
+            "loss": 21.0
+          },
+          "stripe": {
+            "events": 143,
+            "delta": 24.133344,
+            "missPct": 29.370629,
+            "baseMissPct": 20.979021,
+            "win": 18.0,
+            "loss": 30.0
+          }
+        },
+        "method": "hybrid",
+        "versus": "gru"
+      },
+      "ekf/gru": {
+        "n": 572,
+        "seeds": 1,
+        "groups": 24,
+        "candidate": 132.265409,
+        "baseline": 107.21693,
+        "delta": 25.04848,
+        "ci95": [
+          5.234503,
+          44.214088
+        ],
+        "win": 60.0,
+        "loss": 112.0,
+        "net": -52.0,
+        "miss": 216.0,
+        "baseMiss": 164.0,
+        "both": 296.0,
+        "sharedLag": -0.005645,
+        "upperBound": 75.003831,
+        "price": {
+          "100": 6.866661,
+          "200": 15.95757,
+          "300": 25.04848,
+          "500": 43.230298
+        },
+        "breakEven": 24.46673,
+        "uniqueInSet": 5.0,
+        "by": {
+          "blackout": {
+            "events": 143,
+            "delta": 23.098584,
+            "missPct": 49.65035,
+            "baseMissPct": 40.559441,
+            "win": 18.0,
+            "loss": 31.0
+          },
+          "clear": {
+            "events": 143,
+            "delta": 39.61955,
+            "missPct": 28.671329,
+            "baseMissPct": 13.986014,
+            "win": 9.0,
+            "loss": 30.0
+          },
+          "dropout": {
+            "events": 143,
+            "delta": 9.497455,
+            "missPct": 41.958042,
+            "baseMissPct": 39.160839,
+            "win": 17.0,
+            "loss": 21.0
+          },
+          "stripe": {
+            "events": 143,
+            "delta": 27.97833,
+            "missPct": 30.769231,
+            "baseMissPct": 20.979021,
+            "win": 16.0,
+            "loss": 30.0
+          }
+        },
+        "method": "ekf",
+        "versus": "gru"
+      }
+    }
+  }
+}

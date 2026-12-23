@@ -1,0 +1,238 @@
+{
+  "split": "first",
+  "groups": {
+    "aligned": {
+      "fixed": {
+        "events": 120,
+        "timely": 34,
+        "hit": 57,
+        "cost": 177.2,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      },
+      "event": {
+        "events": 120,
+        "timely": 54,
+        "hit": 71,
+        "cost": 144.016667,
+        "reads": 780,
+        "boost": 26,
+        "event": 780
+      },
+      "auto": {
+        "events": 120,
+        "timely": 64,
+        "hit": 71,
+        "cost": 138.975,
+        "reads": 780,
+        "boost": 58,
+        "event": 110
+      }
+    },
+    "late": {
+      "fixed": {
+        "events": 120,
+        "timely": 40,
+        "hit": 64,
+        "cost": 161.166667,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      },
+      "event": {
+        "events": 120,
+        "timely": 50,
+        "hit": 73,
+        "cost": 140.991667,
+        "reads": 780,
+        "boost": 16,
+        "event": 780
+      },
+      "auto": {
+        "events": 120,
+        "timely": 40,
+        "hit": 64,
+        "cost": 161.166667,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      }
+    },
+    "wrong": {
+      "fixed": {
+        "events": 120,
+        "timely": 67,
+        "hit": 70,
+        "cost": 140.125,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      },
+      "event": {
+        "events": 120,
+        "timely": 56,
+        "hit": 69,
+        "cost": 146.6,
+        "reads": 780,
+        "boost": 3,
+        "event": 780
+      },
+      "auto": {
+        "events": 120,
+        "timely": 67,
+        "hit": 70,
+        "cost": 140.125,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      }
+    },
+    "silent": {
+      "fixed": {
+        "events": 120,
+        "timely": 91,
+        "hit": 104,
+        "cost": 68.016667,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      },
+      "event": {
+        "events": 120,
+        "timely": 79,
+        "hit": 92,
+        "cost": 96.183333,
+        "reads": 780,
+        "boost": 0,
+        "event": 780
+      },
+      "auto": {
+        "events": 120,
+        "timely": 91,
+        "hit": 104,
+        "cost": 68.016667,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      }
+    },
+    "clutter": {
+      "fixed": {
+        "events": 120,
+        "timely": 79,
+        "hit": 87,
+        "cost": 108.516667,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      },
+      "event": {
+        "events": 120,
+        "timely": 66,
+        "hit": 81,
+        "cost": 121.125,
+        "reads": 780,
+        "boost": 23,
+        "event": 780
+      },
+      "auto": {
+        "events": 120,
+        "timely": 79,
+        "hit": 87,
+        "cost": 108.516667,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      }
+    },
+    "flash": {
+      "fixed": {
+        "events": 120,
+        "timely": 49,
+        "hit": 87,
+        "cost": 114.933333,
+        "reads": 780,
+        "boost": 0,
+        "event": 0
+      },
+      "event": {
+        "events": 120,
+        "timely": 63,
+        "hit": 82,
+        "cost": 120.983333,
+        "reads": 780,
+        "boost": 22,
+        "event": 780
+      },
+      "auto": {
+        "events": 120,
+        "timely": 56,
+        "hit": 92,
+        "cost": 103.083333,
+        "reads": 780,
+        "boost": 7,
+        "event": 7
+      }
+    }
+  },
+  "arms": {
+    "fixed": {
+      "events": 720,
+      "timely": 360,
+      "hit": 469,
+      "cost": 128.326389,
+      "reads": 4680,
+      "boost": 0,
+      "event": 0
+    },
+    "event": {
+      "events": 720,
+      "timely": 368,
+      "hit": 468,
+      "cost": 128.316667,
+      "reads": 4680,
+      "boost": 90,
+      "event": 4680
+    },
+    "auto": {
+      "events": 720,
+      "timely": 397,
+      "hit": 488,
+      "cost": 119.980556,
+      "reads": 4680,
+      "boost": 65,
+      "event": 117
+    }
+  },
+  "compared": {
+    "fixed": {
+      "gain": 50,
+      "loss": 13,
+      "by50pp": [
+        5.138889,
+        3.611111,
+        6.666667
+      ],
+      "cost": [
+        -8.345833,
+        -13.707361,
+        -3.007813
+      ]
+    },
+    "event": {
+      "gain": 183,
+      "loss": 154,
+      "by50pp": [
+        4.027778,
+        -0.833333,
+        8.611111
+      ],
+      "cost": [
+        -8.336111,
+        -20.122326,
+        3.461389
+      ]
+    }
+  }
+}

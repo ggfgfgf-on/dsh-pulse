@@ -1,0 +1,4419 @@
+{
+ "sources": {
+  "drift.mjs": "8c47938a7c208d0c54ad06f9875c172bec9f179a94960cb4beb5bc0356e0574c",
+  "SpeechCheck.cs": "06ef2942ae82a27ef32f11fbf2ff7d57cc82f9c0ea66f6600cd3465cbb4c411f",
+  "voice-plan.json": "b3aec45cb34fe2b0d4ae3de141e3c2dca8318dcd83cfb460abf320f8268dbee2",
+  "prefix.mjs": "81e25dc07d9c51a0bc5ea9145abe4dbeb31cc9a5cf2b9b8b04263382de048e6e",
+  "../../dsh-pulse/authoring/sense/echo.js": "88a5db021fc47a01178f10af8e0ca3e5b92179a967e34cbd0aec0374da1b836e",
+  "../../dsh-pulse/native/Studio.cs": "243d8600624a98cfaecd700a2adc7aafdd46c9488bf758ec308138f0d911709c"
+ },
+ "engine": "MS-2052-80-DESK",
+ "results": [
+  {
+   "variant": "early",
+   "rate": -4,
+   "gain": 0.35,
+   "delay": 17,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 352,
+    "residualReductionDb": 18,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 26.142,
+     "confidence": 0.98955,
+     "digest": "8ede18019e8b47be49c9b0d34f7a2220d0ceb0ab5959aaee5833544a37d39d72"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.064,
+     "confidence": 0,
+     "digest": "55d8c2d19567d73d65bed26b6a5af2f041b9c56640c35e63df3b42c172dec52f"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.017,
+     "confidence": 0.96396,
+     "digest": "3c618c88618b5f6f70db610ba6ad561190215293ae90dfe37f2330501f6cc124"
+    },
+    "prefix": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.866,
+     "confidence": 0.93831,
+     "digest": "4918a40957d04e6842f28bc6bcee0ba31fda0f592ec1d6d4186511128d557405"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -4,
+   "gain": 0.6,
+   "delay": 74,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 560,
+    "residualReductionDb": 13.2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 6.269,
+     "confidence": 0.98958,
+     "digest": "6d1dac7440d333ee9b46b6c7fa5360741213cdbe813351f21cec8db764d4eda7"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.67,
+     "confidence": 0,
+     "digest": "87e5cea82c5e26e524842dce69f12f3729c089602b14a8c15e8ecf6f2b178352"
+    },
+    "reduced": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 8.693,
+     "confidence": 0.98604,
+     "digest": "dee61ecb2c04bdf34d3e03cec3b2c05597945d993d89ada15525342087f4770a"
+    },
+    "prefix": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 5.769,
+     "confidence": 0.98876,
+     "digest": "1ba7bc728ce3464064cd30f3648f4ab71a3d8566781f4c71be51e8bb75b9f62c"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -4,
+   "gain": 0.9,
+   "delay": 131,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 736,
+    "residualReductionDb": 5.6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 6.664,
+     "confidence": 0.98957,
+     "digest": "8df2d6a7b304261dc66bd7af2e6ac6d8be597b6923114c4c884b1bfc4df82da5"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.329,
+     "confidence": 0,
+     "digest": "24c82a22304b049c042687d3cf1fdb0fde1f26ea728a8dc24b0067570831fd67"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 10.87,
+     "confidence": 0.96177,
+     "digest": "ae3c827d250580fea30e0b4a0bd8a186d11c293680fe8eea04d4c919bdca7692"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.865,
+     "confidence": 0,
+     "digest": "40364949b04e144fa305fd5068c257c4c1e4e3d64962d0d7f240385ed30e101a"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -4,
+   "gain": 0.35,
+   "delay": 17,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 704,
+    "residualReductionDb": -16.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 6.023,
+     "confidence": 0.98744,
+     "digest": "d377514f02a0efb943912e12876baae855f91fa067c33697cc68441b5e544a4e"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.585,
+     "confidence": 0,
+     "digest": "f5e26082978832bb9a5a42a6ae4bfa0138c94ca728795660c1cdac0f1952685f"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.011,
+     "confidence": 0,
+     "digest": "cd757f00f377a6cab28b4b2f68246c75070ce7f2510406cbf0dbc0c20ce64970"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.612,
+     "confidence": 0.87475,
+     "digest": "7ea045f458ea8029f3797ee778d48516a0d9e5ddad7a85ac62f6984bbef7bc52"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -4,
+   "gain": 0.6,
+   "delay": 74,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 560,
+    "residualReductionDb": 3.4,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 6.572,
+     "confidence": 0.9865,
+     "digest": "98a5a95d8506a4378d2f5d69791a2ec93964f4308ae455dc763dddd99487ee10"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.686,
+     "confidence": 0,
+     "digest": "7acb6fc1b26bed7abeaa636e8e8102c4db08ea84aaae07e03efbbd73086313fa"
+    },
+    "reduced": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 7.986,
+     "confidence": 0.94949,
+     "digest": "716362e86fca43ff90be11d7c190095123997dcaa0ddede5e307a3aef3e7852f"
+    },
+    "prefix": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.723,
+     "confidence": 0.98717,
+     "digest": "b90b3281bb6d03c43d833f4273ae64372f5856b4515c2d121394c2125877351b"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -4,
+   "gain": 0.9,
+   "delay": 131,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 608,
+    "residualReductionDb": 2.2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 7.157,
+     "confidence": 0.9847,
+     "digest": "a66b2d5c412c06de3b322b2d2fe4f17afffdcfe341d227cb9577ef84f5fe3a17"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.229,
+     "confidence": 0,
+     "digest": "0a312c2f60d3e9a6640c619b3ed27b8c431080b6d2d137a6da2d48b401aed30a"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 8.543,
+     "confidence": 0.98914,
+     "digest": "b09052f4aa4c3251548882b6b2219b567581f38fe879417812e69d0be9862cf6"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 9.341,
+     "confidence": 0.98886,
+     "digest": "7b739b3e3dfeb1f71d76a9155ab0b8b4aa91436d0a3290b61cdcd0c6f59f4365"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -4,
+   "gain": 0.35,
+   "delay": 17,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 560,
+    "residualReductionDb": 1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.177,
+     "confidence": 0.9867,
+     "digest": "3cdd0cc161e0389d65e40b283f764b9735cbbe90bc46e0bf74e6f0a1b0a7834f"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.648,
+     "confidence": 0,
+     "digest": "c2e85a303b2ac808d1813273e40ada5e7cae826a2c6b393943d66e099c81ff0e"
+    },
+    "reduced": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 6.954,
+     "confidence": 0.22116,
+     "digest": "20fff085b97e1499897207b803b093a7e1a80f4c44f0b7a52d6e1838ede7202e"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.058,
+     "confidence": 0.80921,
+     "digest": "a1305e8a6514c7c28aa18c22a303be0dd750d0854fe42e047f650e863ed514ca"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -4,
+   "gain": 0.6,
+   "delay": 74,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 848,
+    "residualReductionDb": 2.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 6.971,
+     "confidence": 0.9872,
+     "digest": "46829fcbab67b321faf4137945f020f0082985ef7c4c000ee3235f6fd39f8591"
+    },
+    "mixed": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 8.998,
+     "confidence": 0.98633,
+     "digest": "110d202a1e63adfa96fa929bf1a02cd5f766448b8ef085f2bc1f950c44673e08"
+    },
+    "reduced": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 6.454,
+     "confidence": 0.83629,
+     "digest": "1e5b64fcab090ec327c2a6ed14b579cb58191b1c6f1a3d42a8e20f4f8df30e6d"
+    },
+    "prefix": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 6.074,
+     "confidence": 0.98651,
+     "digest": "a6d9d7fd312f91818bc71babdaa4c2e2c40ff0c3b6bad777cda71d768c3bb2ae"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -4,
+   "gain": 0.9,
+   "delay": 131,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 784,
+    "residualReductionDb": 3.6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 6.175,
+     "confidence": 0.98855,
+     "digest": "e197adef9db0df3a3663fd902a25cd56706f7f672d1dc97eebe4ae5b4dc7a120"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.907,
+     "confidence": 0,
+     "digest": "398194652fdbba3eadd2ca165a166ee2c4b9c6a05d0fef8825d07c43de8a3282"
+    },
+    "reduced": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 9.615,
+     "confidence": 0.91185,
+     "digest": "0b8cdf85033e5724e90cf19c6553c863252bb3756817707bebc996fe1e2e66fd"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 8.903,
+     "confidence": 0.96582,
+     "digest": "c5f8609694220d659dd78c50b817dfc6ec8814da78eed0c467d048eaf1fd41a1"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -4,
+   "gain": 0.35,
+   "delay": 17,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 304,
+    "residualReductionDb": 14.8,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 4.773,
+     "confidence": 0.99262,
+     "digest": "776595bdf95eca94aee262b629c902ed423fa3b00de70d330a83c71d3d0eb18b"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.166,
+     "confidence": 0,
+     "digest": "eebcf1a5c66c3dacb721a5691feaf88b81639a18e2ae7ddbe55729012540c456"
+    },
+    "reduced": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.667,
+     "confidence": 0.82093,
+     "digest": "4c32e0f0bb76993ee58a75b40eeee6fcd1598a3c02bafbee73151658f7e5fdd0"
+    },
+    "prefix": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.674,
+     "confidence": 0.27018,
+     "digest": "877b65a5a103bba31f4e14d17dccebc5af8cd9e60903bf3ca273867a77aff702"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -4,
+   "gain": 0.6,
+   "delay": 74,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 560,
+    "residualReductionDb": 3.7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.987,
+     "confidence": 0.99246,
+     "digest": "a404b068fc4bd09435b4425094ef235160761bf98432a47a5c1465eeb1a810a8"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.675,
+     "confidence": 0,
+     "digest": "87f2bd58e4d98c91c3c5a4b4eda7414eefa1fb2f80e067305c402668a376b614"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 9.918,
+     "confidence": 0.98206,
+     "digest": "67ae213111dfcbbabe7bd6f4d82617b9b1c1155769b8ed2222052df5cf79dbf8"
+    },
+    "prefix": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 6.455,
+     "confidence": 0.99284,
+     "digest": "b3cbb44a6dc6a8ca0f0f82cdcee11988808cead9ff748a0943fe6a287bf70c21"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -4,
+   "gain": 0.9,
+   "delay": 131,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 640,
+    "residualReductionDb": 6.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 6.256,
+     "confidence": 0.99093,
+     "digest": "d6bffeec199394203a527402a054f447bdfae2a86a465ea7edb125ba74bbde35"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.463,
+     "confidence": 0,
+     "digest": "049f82d1b9712e7bc2bf4d49dee5d40729eb6ba5671f4787f45f8302c6ec48ff"
+    },
+    "reduced": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 8.271,
+     "confidence": 0.72878,
+     "digest": "eee6cb0f7cddf5e4650bf214c080cdb2c83500e03bb7c6b1ec0b8a4f92463edf"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.038,
+     "confidence": 0,
+     "digest": "8a5ab301073abca99fdd43a9d1ad3ee7897d1f4535cc4548d07fc78a3a83f620"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -4,
+   "gain": 0.35,
+   "delay": 17,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 608,
+    "residualReductionDb": 4.2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 5.553,
+     "confidence": 0.99463,
+     "digest": "114975bb572a4bbe47c8bffed869973ed8638950fe775c9802a467db95addf95"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.267,
+     "confidence": 0,
+     "digest": "eb6a24603206d5745e6637aef5c32d04b7e54114762d4916e5fcd8d425baf23b"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.852,
+     "confidence": 0,
+     "digest": "bcbac6a43d9a66236d05070033886ecd4ff4c9aa3b12eb68a1d17203c178f122"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.438,
+     "confidence": 0,
+     "digest": "4a7fea2f8b68f18d070c5e1356f5f7f75fe3676281afdf411401c99cac23916b"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -4,
+   "gain": 0.6,
+   "delay": 74,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 1168,
+    "residualReductionDb": -2.7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 6.213,
+     "confidence": 0.9943,
+     "digest": "5e22117904ac1019a2b9e4be49debecb1b563a886d10920d70d528c3c13393b3"
+    },
+    "mixed": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 9.956,
+     "confidence": 0.98405,
+     "digest": "ea88116002c63ae95a1a251434c6e04464de9c440824e38f55c7c5e825fd8445"
+    },
+    "reduced": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 8.555,
+     "confidence": 0.2124,
+     "digest": "9c3df93491dbe7cebc894945e3c20e1247484b31920aebe3a0c1e180f0fbef48"
+    },
+    "prefix": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 6.101,
+     "confidence": 0.99422,
+     "digest": "c964b923c884ed0222578a351f86369f76bc28f968a3d2cc9c04164b81d15318"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -4,
+   "gain": 0.9,
+   "delay": 131,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 1232,
+    "residualReductionDb": -5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 7.326,
+     "confidence": 0.99409,
+     "digest": "feb9848beb814f802c2cad3db0850c138f5c3cce116ea56fb21079cb404c868a"
+    },
+    "mixed": {
+     "heard": "点击",
+     "usable": true,
+     "stop": false,
+     "ms": 8.714,
+     "confidence": 0.76962,
+     "digest": "7122b4e738aec28a745c0306375408a0b93590becac8bd2bbc0e9569a99545a9"
+    },
+    "reduced": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 9.135,
+     "confidence": 0.95132,
+     "digest": "12f81d040291b7e7dd877b6417fda19783ede94780ddaed69194a88004e2df88"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.329,
+     "confidence": 0,
+     "digest": "28e9a37d5a427f89acbc339f69a9427232fdc5a2bd2eb6617fe71056bf6c3122"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -4,
+   "gain": 0.35,
+   "delay": 17,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 688,
+    "residualReductionDb": 7.8,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 7.683,
+     "confidence": 0.99049,
+     "digest": "26bb3111ee7691054618c1de9424228303bad547aead489ef7f1301f285592d5"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.035,
+     "confidence": 0,
+     "digest": "8e768e318a5bb9661b450bb03265ace7fa5e43c16e8f8699dc55ac711590c736"
+    },
+    "reduced": {
+     "heard": "连续上翻",
+     "usable": true,
+     "stop": false,
+     "ms": 8.954,
+     "confidence": 0.99196,
+     "digest": "57618069e0054213ed40cf952dbae82b6b98dcd4d5988dd1a7c7808b746e5ed8"
+    },
+    "prefix": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 8.813,
+     "confidence": 0.99207,
+     "digest": "360efc0baf1ed03ff41807bdd1fd3bebd8426671966c309a8257d4aa5a515b11"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -4,
+   "gain": 0.6,
+   "delay": 74,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 1360,
+    "residualReductionDb": -20.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 8.02,
+     "confidence": 0.9899,
+     "digest": "e704eed7d725e2dfe18faa4002e4a1818296470ad09ebf755c8a1ed44fabf99f"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.468,
+     "confidence": 0,
+     "digest": "afddf071668e5fcd7e94c57c850b72d48a1b08052f4c30ccabde834cb8f8409e"
+    },
+    "reduced": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 9.973,
+     "confidence": 0.85384,
+     "digest": "b604bc86b366471ba18e4b578a755f0278d389375aa27603303cbf1d8344c43e"
+    },
+    "prefix": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 9.467,
+     "confidence": 0.98812,
+     "digest": "fd3b0987413dd02622f7530cf91251b2688c6c67b11e594dfc3266e949003359"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -4,
+   "gain": 0.9,
+   "delay": 131,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 2720,
+    "overlapMs": 1840,
+    "residualReductionDb": -2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 8.377,
+     "confidence": 0.99097,
+     "digest": "4a3fcc42b6c203f18db9b4461bf799be963a32819cfab5eebf925d36649e349c"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.53,
+     "confidence": 0,
+     "digest": "4fd4e4720a20cfad9def2ed6f91ef2afce3ad3e3a8f7d1c27d95862c0cb506bb"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.647,
+     "confidence": 0,
+     "digest": "84415860b72cb5f1ce39ff11fb344f485d4389982ff470775cea17f32093f2e4"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.599,
+     "confidence": 0,
+     "digest": "303aba0dba1a834453d256cc5acfdb296d070c3f2dc49fdd0523eb34e960f0e7"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -4,
+   "gain": 0.35,
+   "delay": 17,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 720,
+    "overlapMs": 0,
+    "residualReductionDb": 24.5,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.671,
+     "confidence": 0,
+     "digest": "d79f8571c00ef0367ee8b395b8d011326e92dfa3b101748f334d79e21ba3253a"
+    },
+    "mixed": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 5.416,
+     "confidence": 0.98871,
+     "digest": "f67e186b245e694e9d08835a4f51add3066cdbe0f1aea82317ce3cbb03b6837a"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.965,
+     "confidence": 0,
+     "digest": "5cbd5d9501624cc8beea3a70ac01dd24e9d779c5171ea17bbad1c6978a5d716c"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 7.131,
+     "confidence": 0,
+     "digest": "2a4dd37ae1716c10011059887cd2cbead0476365e41c48b2e978ff093fe88267"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -4,
+   "gain": 0.6,
+   "delay": 74,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 720,
+    "overlapMs": 0,
+    "residualReductionDb": 24.3,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.675,
+     "confidence": 0,
+     "digest": "c71e92b909406438b971f7a3f42754ffc1bc87df895949e7647a55acee255e46"
+    },
+    "mixed": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 6.051,
+     "confidence": 0.98935,
+     "digest": "522344c1a709bfbc1ceb5691f4783f2c0375934779de8e5571c228e0855bb212"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.552,
+     "confidence": 0,
+     "digest": "d3761698d5bd3a30f952d8444f92091e53a299dabcb8cd7223d763d8611a0fe2"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 5.724,
+     "confidence": 0,
+     "digest": "d4478cd9fad7334ba6ff32714d4ceb40136114ab8c609dee725ceabdc4836b34"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -4,
+   "gain": 0.9,
+   "delay": 131,
+   "phrase": null,
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 720,
+    "overlapMs": 144,
+    "residualReductionDb": 5.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.467,
+     "confidence": 0,
+     "digest": "22d5c593442d3b2b1a39238ab61565156baa229c3a6a4d8864f8eb731daf7374"
+    },
+    "mixed": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 5.588,
+     "confidence": 0.98921,
+     "digest": "92e23249c9391c294bf4e0fa03e09f8522682e20253271b01c8769abbb9d22dc"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 3.996,
+     "confidence": 0.75793,
+     "digest": "4ad6fcd082859570d348bbefd8875022b6144a38889cb535bbef71247a84101d"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.627,
+     "confidence": 0,
+     "digest": "bed81159109b5750237919af23cd51713c4b9b3f9aa47d734c638afb826b34ef"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -2,
+   "gain": 0.35,
+   "delay": 20,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 480,
+    "residualReductionDb": 9,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.696,
+     "confidence": 0.99199,
+     "digest": "ec83d8cfc5396a0c32ab086259cc48704743e57228fcd748c308b4dcaa8975e4"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 11.958,
+     "confidence": 0,
+     "digest": "de9e52dcffc999b026a2f8e756c6053b2aaea1d3ad5d4cb80a556997bd24c422"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.24,
+     "confidence": 0,
+     "digest": "842256c60358f0b407ae2e3fad98ecc96aeef1bb44003274e80ceeab27117cae"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 14.98,
+     "confidence": 0,
+     "digest": "f1cddcf432f712596592af0fa284b85b772697f6b92b721fd3d6fdf3283e041f"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -2,
+   "gain": 0.6,
+   "delay": 77,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 416,
+    "residualReductionDb": 14.8,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 5.647,
+     "confidence": 0.9916,
+     "digest": "b1563dd2c954ecbb7f1b5b8bbcb780e4d29d9f3c2d1589fab2f7efd52e0cb964"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.238,
+     "confidence": 0,
+     "digest": "6f1930c16b8fe5604a868aaef24486cbd25b35b617c2acf7c85af2758b62e8c4"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 7.176,
+     "confidence": 0.90651,
+     "digest": "30390833e891afdc09e509cab2b4257a6a32617d0b498ffef40bbdb9136c27f0"
+    },
+    "prefix": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 5.477,
+     "confidence": 0.99062,
+     "digest": "29f0efb7ee0b516bb5d15ba69a054ad0de87f3f1fb22eb54613ea9dc21c48511"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -2,
+   "gain": 0.9,
+   "delay": 134,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 768,
+    "residualReductionDb": 9.8,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 6.169,
+     "confidence": 0.98976,
+     "digest": "08a617dfff85b05749e3fda8fb784d239e3ddec532fd2c6ab5b66e9291490161"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.364,
+     "confidence": 0,
+     "digest": "74bce7cc2d04c7fecd6d74502e5a8fba426dc8b62396f7cc0e6a4e81cd079e64"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 8.404,
+     "confidence": 0.96624,
+     "digest": "c1af181dba13b7a405e7823800b6269cb58d2299c35fb8d0a4cf4dc1d200d169"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.256,
+     "confidence": 0,
+     "digest": "cc71b22b659d2fad804fe14235d1194f6a0d01eed4f5cfc1efe09ce43fbfe68a"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -2,
+   "gain": 0.35,
+   "delay": 20,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 176,
+    "residualReductionDb": 7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.613,
+     "confidence": 0.99053,
+     "digest": "2317b8c7371398358c650249981b0b248683fe009c12a9ccc850109b07d017cc"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.612,
+     "confidence": 0,
+     "digest": "9dac9506998566c972da7e654a4ffb336656c572d862a3ec2be3d58d3880289a"
+    },
+    "reduced": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.025,
+     "confidence": 0.98052,
+     "digest": "52760bd93d14a4311d0c9f789658aadef3f7e60081d5b609d9d3ee636d739e51"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.234,
+     "confidence": 0.99024,
+     "digest": "18cf6f3e00284e79c03606f86f21ba85cd746d74a68ac1d903665043da580996"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -2,
+   "gain": 0.6,
+   "delay": 77,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 608,
+    "residualReductionDb": -7.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.625,
+     "confidence": 0.98965,
+     "digest": "264673430e0aa85008524d0df3f7c8cc610fa2b27b9076e116dbd1193930bc28"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.012,
+     "confidence": 0,
+     "digest": "6afd394c237b08ab33ab63b922fc8a7213b146696a1c29d4e0ec5ba60f52ecc5"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.373,
+     "confidence": 0,
+     "digest": "3635e102de3310d3322d3bd2cb8aae24d2361a0ab6a0f20399616a4cacb2e590"
+    },
+    "prefix": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.71,
+     "confidence": 0.98782,
+     "digest": "edf9d15209d7696e4dcbf4fc944f28091702f11d3a1d1ca4a2a824130ce65d79"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -2,
+   "gain": 0.9,
+   "delay": 134,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 720,
+    "residualReductionDb": 3.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 7.271,
+     "confidence": 0.98864,
+     "digest": "fe77d130825291a583b3384b9dac87d7023c866143f757623d1a9a9803692b4a"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.125,
+     "confidence": 0,
+     "digest": "94e7c0e10c046b6a0e8a0e5d983fe1a66de6d312c92a4e646b3743bd57a386f9"
+    },
+    "reduced": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 7.497,
+     "confidence": 0.28849,
+     "digest": "0f1853029032270468c35186b78af84d6959bd611ff7789cb3943e357fe5af14"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.198,
+     "confidence": 0,
+     "digest": "b4def93156bc55c0a99bee6c38220e7b5e0efb2c3e86660584f14038e0c12b98"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -2,
+   "gain": 0.35,
+   "delay": 20,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 1136,
+    "residualReductionDb": -21.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.376,
+     "confidence": 0.99194,
+     "digest": "721dd0233d194b4fc360bd2a3d93c52379902020bd3c8b88968bcd00413ec097"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.604,
+     "confidence": 0,
+     "digest": "3e45e425d39bf1a1ab0332979c60595bef3f20cd053fdb34f3c448f84f1d5522"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 18.181,
+     "confidence": 0,
+     "digest": "64169d4916295a370352e739d38dc969722a09c9a1250f646542f903006239eb"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.15,
+     "confidence": 0.79278,
+     "digest": "814d66c35c2f26b04e0e842cd0504fb9d8f25e92010fcfb476527a4ed1b5d6f7"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -2,
+   "gain": 0.6,
+   "delay": 77,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 608,
+    "residualReductionDb": 9.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.217,
+     "confidence": 0.99158,
+     "digest": "b51386967b879d89c761b08be6e4c93cc73dd087325dfd74288bb8be7e521827"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.066,
+     "confidence": 0,
+     "digest": "a5d95677b23974c7f2bcd9eeb2fff3e89577f59fd2334462c74f1fd28dfce761"
+    },
+    "reduced": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 8.105,
+     "confidence": 0.93853,
+     "digest": "ae5c82d9e51685a6badc2333cc2a129dcf4a2f43906b65c69fb94af99a04bd2c"
+    },
+    "prefix": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.348,
+     "confidence": 0.99018,
+     "digest": "91fdab567c2da8bec58ff6dd0cd85e4fe9cbd4dd1e4f3fd159a509bde3508d81"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -2,
+   "gain": 0.9,
+   "delay": 134,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 976,
+    "residualReductionDb": 3.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.721,
+     "confidence": 0.98999,
+     "digest": "2e07b3aa4cc2d9136a6622a7bea8d3d1ae7706be4a327b1f948b0a71ccf913ea"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.402,
+     "confidence": 0,
+     "digest": "281a659c1c67ec521d2f0e8cf3985fdc48c98b5314e2762772d6dc61040d32b2"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.221,
+     "confidence": 0,
+     "digest": "b4def89f79c29411c09b1402222dece8174ad841dee5d06fb6c11fbe3c67562c"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 11.072,
+     "confidence": 0,
+     "digest": "a971918f556582acc42cdd280ae9f652e7781c1769346b61cecb77e3caf99736"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -2,
+   "gain": 0.35,
+   "delay": 20,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 352,
+    "residualReductionDb": 7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 4.329,
+     "confidence": 0.99338,
+     "digest": "9f5508e1e4747920e751557a2d05c4172b92ccc51b05fe2e4d35cec21e02ed80"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.976,
+     "confidence": 0,
+     "digest": "684b2ef2af4bc6dd0e25180dac4dee416ed82d825dc6d2fe96107f58568c7bcc"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.13,
+     "confidence": 0,
+     "digest": "fca79d9fb39d7354053d97c5e9a16f98e1038755ef0cc2e5ad155f625984c8c9"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.316,
+     "confidence": 0,
+     "digest": "c2979e9f8513e4e6eec96fd1ccfea18d136adf4da6cb7f60e976e6ca7d7d1e84"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -2,
+   "gain": 0.6,
+   "delay": 77,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 544,
+    "residualReductionDb": 9.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.174,
+     "confidence": 0.99316,
+     "digest": "41a09509b2749c30cebb5358069e0f9304e49fea773ad1c568f154ebaaf0bc25"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.542,
+     "confidence": 0,
+     "digest": "82a4c34984e17078d0b024ea6824189f943b4e72910ee576afde97e821e070bf"
+    },
+    "reduced": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 6.532,
+     "confidence": 0.3685,
+     "digest": "d1981e9177d1dc40c0a8c7446f346b4f156a31ce45290121e3d9a1257368b4f2"
+    },
+    "prefix": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.549,
+     "confidence": 0.99202,
+     "digest": "26dbf8f37c3a8e77250723fcb54b0ac7167ea51134b5fc6948a68b52a64b23f0"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -2,
+   "gain": 0.9,
+   "delay": 134,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 656,
+    "residualReductionDb": 2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.329,
+     "confidence": 0.99187,
+     "digest": "31344a4beee076bf204882b85f44a1feb86b4c197e66e291a7d73a2ddb0a4d5d"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.324,
+     "confidence": 0,
+     "digest": "bcf9fa88746ca114f75919d4ac33682838f66ff41b079727e8d960e26742e3c0"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.253,
+     "confidence": 0,
+     "digest": "3d591ac6b1c3d7fe7ba3c7a473d9e80136dbec72c61940a5c255c7aa7885445d"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.082,
+     "confidence": 0,
+     "digest": "986a98efa4ae7eb7584fb9a33f93788d00679466024116ffd14e39f781525db2"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -2,
+   "gain": 0.35,
+   "delay": 20,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 480,
+    "residualReductionDb": 8.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 5.723,
+     "confidence": 0.9953,
+     "digest": "6c769fcf8bbf6cf82226609228ed0f41afa35125bc1495a1c352279737aadd24"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.135,
+     "confidence": 0,
+     "digest": "1d228e4ad0a5819d13b78687b38ec1c406ccb3dc0a9170243d5e7f4d29ac9d90"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.911,
+     "confidence": 0,
+     "digest": "9abfdb8afa29a819baa2756bb9c63b8766bb97472ae234b820f08f1ee6a59784"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.874,
+     "confidence": 0.92664,
+     "digest": "9946c3945731d3639c942617b3058408c95b7584ff7118f92efc2a19655678e4"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -2,
+   "gain": 0.6,
+   "delay": 77,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 640,
+    "residualReductionDb": 3.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 6.53,
+     "confidence": 0.99479,
+     "digest": "448a313ba884f79a179a1fae097e9b5f04f10012d65dc5bd20fdd040d692234c"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 3.731,
+     "confidence": 0,
+     "digest": "9b59185b63273892bd47aaad1ebc5cf79d571efbf01804dc26260debfd1d2199"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.452,
+     "confidence": 0,
+     "digest": "92bdb77a7341314cfb09605fce9f6102e2cf3ee670fed605f9a3c132f5231685"
+    },
+    "prefix": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 5.706,
+     "confidence": 0.99403,
+     "digest": "c450cd3e4383703c48ebff9a11009fd0e4026c132438c5623202340d1dbb2c96"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -2,
+   "gain": 0.9,
+   "delay": 134,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 640,
+    "residualReductionDb": 5.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 6.595,
+     "confidence": 0.99366,
+     "digest": "0cd82ffe414c54e97896cdbf9f48a31b5ec23c0412e1825243d5a8196908b626"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.267,
+     "confidence": 0,
+     "digest": "00316f0e91dfabb641fd2f378ee610e9e95ceb3094e3f5081f56d0a1fb367fc8"
+    },
+    "reduced": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 7.942,
+     "confidence": 0.88628,
+     "digest": "2c9f4575d39b98dd0bf9ca401b46857a1487f7fc09bec958421d02997ec61a3c"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.287,
+     "confidence": 0,
+     "digest": "78c997d33776c8a5e2135240ca2b49909be7d838ae1909ec0bba481f4f21438e"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -2,
+   "gain": 0.35,
+   "delay": 20,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 992,
+    "residualReductionDb": 0.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 5.821,
+     "confidence": 0.99222,
+     "digest": "e44b0056f8f0732e50a212dffcc7330eee3fd9176081237671c6458fdb445d31"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 11.147,
+     "confidence": 0,
+     "digest": "5d3c79d9bfef3a96dcd3cb665ad153c2f744d7e468eef622a026cb4bf2c67e26"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.764,
+     "confidence": 0,
+     "digest": "a198fed9ba99c78e367abcd0b7ffdbf08ee2af3d4e93ffed7f607378bcb3c0f3"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.023,
+     "confidence": 0,
+     "digest": "dbcc2d52abef64f628dcfcf49581f09d6fee10d0c930e5362e7d6aba97fa2228"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -2,
+   "gain": 0.6,
+   "delay": 77,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 1984,
+    "residualReductionDb": -18.2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 6.804,
+     "confidence": 0.99182,
+     "digest": "d1ab28095e2c6aafd01e52f2d640899283ac762c000725f09613c1abcb5e62cb"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.165,
+     "confidence": 0,
+     "digest": "1eb468c7945eb4088457ff6bafccbdfff3877b37932c2da7b5d52b76327da071"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 6.321,
+     "confidence": 0.95115,
+     "digest": "d90d6c32e9007b63ec32ca7a6db577e4c1229e3054ad1579cbc32d9864153ef8"
+    },
+    "prefix": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 6.635,
+     "confidence": 0.98892,
+     "digest": "9124e9abcf407935940305e0dd3f58eb04fa5c234c33d6c44cfeb86013fe2e5a"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -2,
+   "gain": 0.9,
+   "delay": 134,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 3408,
+    "overlapMs": 848,
+    "residualReductionDb": 4.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 7.491,
+     "confidence": 0.99057,
+     "digest": "2c62ccb05567e7f4f289c941c48a31c29777fab80904654f4e95b428538babfd"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.01,
+     "confidence": 0,
+     "digest": "ade02a966a0f7aa40ccd2a6c2a1e810cc4ed22362e7014842ca132144109a986"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 15.06,
+     "confidence": 0,
+     "digest": "0f8737b7cf3c799e61046268a1b4ceae071977f7beb774a71fb6e166cc62d9b5"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.289,
+     "confidence": 0,
+     "digest": "561c2fb650e1c5346106bc94b01cf26a672399d6a3c664e76714e48557b5fcd8"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": -2,
+   "gain": 0.35,
+   "delay": 20,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 608,
+    "overlapMs": 0,
+    "residualReductionDb": 25.8,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.272,
+     "confidence": 0,
+     "digest": "c1f7f57070cbc1a49e638bf97f0879f36557792f64922276b63ad2c0eaf22e1a"
+    },
+    "mixed": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.404,
+     "confidence": 0.9876,
+     "digest": "96fa3a5f36987e3eb3065d8fe51ce43576e550fe9e60257c1ca0a6983d832aab"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.949,
+     "confidence": 0,
+     "digest": "cb79cb4df9cfa3eb83b441d157a8431d7d8af3f1afbc713f13f98a11f4d735f4"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 4.894,
+     "confidence": 0,
+     "digest": "68831237b266a91cec3780f339d213be61832dda8a1902b245949397eb37b1ab"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": -2,
+   "gain": 0.6,
+   "delay": 77,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 608,
+    "overlapMs": 0,
+    "residualReductionDb": 23.5,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.98,
+     "confidence": 0,
+     "digest": "12c68536acceb524068eab2d5ae79f5565fae20e4bc3cf208955036fd4bb5e8c"
+    },
+    "mixed": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.429,
+     "confidence": 0.98673,
+     "digest": "660d859f1a8024771a0c2ea33cb687704a9ddfa245d3c9e80c7086cdbe303d5e"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.867,
+     "confidence": 0,
+     "digest": "778e99a5f103af8a24e6a250db1c382a144167e446ba683c1889214ddbf000ab"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 5.94,
+     "confidence": 0,
+     "digest": "1822059c30bf3498a085c745df37bb32bb4fed5787fe03091cbfa05f75708fde"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": -2,
+   "gain": 0.9,
+   "delay": 134,
+   "phrase": null,
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 608,
+    "overlapMs": 0,
+    "residualReductionDb": 20.6,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.873,
+     "confidence": 0,
+     "digest": "2932997688659412b1c7c1d3176322cf0f3844ea6ccace0cc70a5ddad0854e15"
+    },
+    "mixed": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.645,
+     "confidence": 0.98706,
+     "digest": "5f1c5157ce9c47a5b7e11d822e3495fa6734cca1414cd5a11e0b9ccee1367397"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.427,
+     "confidence": 0,
+     "digest": "4711839202924b4e25c595decd8f3522fd8ceae32e939cde056a624e03e65315"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.477,
+     "confidence": 0.98218,
+     "digest": "9717f40f13444131fbe7bddcb43c3406b14f5e7d101ad422477cfb681272abff"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 0,
+   "gain": 0.35,
+   "delay": 23,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 176,
+    "residualReductionDb": 19.6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 3.919,
+     "confidence": 0.9926,
+     "digest": "90debd6b6987e4c1ef25d59a03eaede4d31199ff4fb907e64afc5de35ebf543f"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.996,
+     "confidence": 0,
+     "digest": "3fc20fae2e895cc475056b1dd8919951761bb1b1fb34ee5a3fe88ae9611a7946"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 3.991,
+     "confidence": 0.31286,
+     "digest": "f0f874d22a32f208b69369525dbbcf083cbaeec9d5721e4516f5887f863a5412"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 14.993,
+     "confidence": 0,
+     "digest": "8e71826dda51a0b7fd1b84bd0c1f26a2ff8a2b02711c1c2eefc3256aabce34ec"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 0,
+   "gain": 0.6,
+   "delay": 80,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 464,
+    "residualReductionDb": 4.9,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 5.168,
+     "confidence": 0.99309,
+     "digest": "dcf83aab4725ab232b3631a735f62ed673f734e01536fa7b93e451e3b145b780"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.229,
+     "confidence": 0,
+     "digest": "979ada094cdae3e84c7bfd25bbb0731e33b913f6a49d217e8a2eeb1bfed11f3e"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.769,
+     "confidence": 0.93305,
+     "digest": "4c1b013465aefd8023cd914bd5a05726d04e5f635c92439307c6b195bb2f64d5"
+    },
+    "prefix": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.713,
+     "confidence": 0.99111,
+     "digest": "37052deb6616e718bac2fd7f463a897c8892b5d7fcab8f388652f606f7462cd4"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 0,
+   "gain": 0.9,
+   "delay": 137,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 672,
+    "residualReductionDb": 11.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 6.183,
+     "confidence": 0.99133,
+     "digest": "610ad6f169f6ba1ceb9eb6cbb53f726bf27d52ab2aaf7445f3636e418b3795ed"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.737,
+     "confidence": 0,
+     "digest": "6096bbb79baaad38b1e33a6cc7a9d7c8115219b75742c78cf4f1ae6eef6b5297"
+    },
+    "reduced": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 8.106,
+     "confidence": 0.51208,
+     "digest": "cc3624e10604d381d3a18d57cd7603681649db954630b5138b64d84eb304f898"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 11.267,
+     "confidence": 0,
+     "digest": "83d91c7894d64a7042958af9d4b99ecfe2fd9e6d1b87a075b774fb539c93792e"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 0,
+   "gain": 0.35,
+   "delay": 23,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 304,
+    "residualReductionDb": 11.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.142,
+     "confidence": 0.99196,
+     "digest": "e0f02f85a8cc66c0793f166050bd48a9c08b7608c132dd122751e77ef317b32a"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.36,
+     "confidence": 0,
+     "digest": "f55854577da157326fe7b93b354bfed71af6a817427dc526f83a6975642de7bc"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 20.926,
+     "confidence": 0,
+     "digest": "e80b1cf1716e1214b4574c52a8b36f0b709ad3eb0e12f803a88a992a20beb26a"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 14,
+     "confidence": 0,
+     "digest": "e55d9dad1d4e713adf7f74ea50bd8ad66f2a2acf5e9588ef51b4921e25d5500f"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 0,
+   "gain": 0.6,
+   "delay": 80,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 1360,
+    "residualReductionDb": -6.6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.732,
+     "confidence": 0.99081,
+     "digest": "93b9827850a47f10449b1a8b395d8530c4f873f7759a80c7d039a7636a725a79"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.295,
+     "confidence": 0,
+     "digest": "e213a06dc2398b5f0ec2423119c65576c224007b235fb6964c96be9dbaeb7ea8"
+    },
+    "reduced": {
+     "heard": "橙色",
+     "usable": true,
+     "stop": false,
+     "ms": 14.957,
+     "confidence": 0.30307,
+     "digest": "715aa01b177aef2100be7c7cb60d360c88c684369d1bb73be1e55376e12b71d3"
+    },
+    "prefix": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 6.486,
+     "confidence": 0.98898,
+     "digest": "793fb36eb35e4731491442d2deb6808eb03913a618f49bc76c2b43080fbc41cf"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 0,
+   "gain": 0.9,
+   "delay": 137,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 976,
+    "residualReductionDb": 3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 7.587,
+     "confidence": 0.98984,
+     "digest": "109551fd8157f8602a7ad3aeaa956fad76c7401c3eaa7c10e3a0eb39bef7e7e5"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.726,
+     "confidence": 0,
+     "digest": "a9e2f032da239adafcf08c692400df19c26bb3a1546c48ad069302dba4fca979"
+    },
+    "reduced": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 11.835,
+     "confidence": 0.34854,
+     "digest": "f737fd9e45fb7cb9848e245d6d6167e24c6afe7468a64cc81ffef6be84e4cbe8"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.368,
+     "confidence": 0,
+     "digest": "e302c86cdbdaf50c496021fc30003c7356749523317e472f1d434247de610324"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 0,
+   "gain": 0.35,
+   "delay": 23,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 736,
+    "residualReductionDb": 7.9,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 4.319,
+     "confidence": 0.99368,
+     "digest": "42b5a28656b331a90bf7aef29194cf69e1274ee9349aa10596dbe7d20dadc317"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.7,
+     "confidence": 0,
+     "digest": "fb6dcccca50897840f60f642b6df71cc99a1be025446726a321984fcc20b91a0"
+    },
+    "reduced": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 4.371,
+     "confidence": 0.20708,
+     "digest": "7fd2f946b6984b087fd3a2b599c0ffb71ad815e0e48ee6f3fbabc4d8affdae53"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.793,
+     "confidence": 0,
+     "digest": "326cedb7c9d54e70e3355b6cc9f13502929cb8275e8322a040e7d4dfffd67d2c"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 0,
+   "gain": 0.6,
+   "delay": 80,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 1248,
+    "residualReductionDb": -15.4,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.961,
+     "confidence": 0.99277,
+     "digest": "1c21ba21c76182ba7826679310b1e3970883c398684839ca1cd6cab6280630e7"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.749,
+     "confidence": 0,
+     "digest": "588d442698a761f1f66f59c9bcfa7eef7cc348da44061e071c95761748942109"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.45,
+     "confidence": 0,
+     "digest": "5a68ec8c46848498539d510bcd3e6166ae17403d88ae5f722ee732340e4c38d8"
+    },
+    "prefix": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.156,
+     "confidence": 0.99195,
+     "digest": "c3500cd6eb5daf82bd7e0e219758b2904b33cbf9e293295a705b3d4f554e324a"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 0,
+   "gain": 0.9,
+   "delay": 137,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 720,
+    "residualReductionDb": 7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 7.262,
+     "confidence": 0.9925,
+     "digest": "a4fe953a170c611498b7813e9c15bd573955949f04baeb9abdaef9976a250275"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.865,
+     "confidence": 0,
+     "digest": "01111da60f6c6a96d8154522303d1cd97a5db9f70abae54bdb2be9a3625b0285"
+    },
+    "reduced": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 7.532,
+     "confidence": 0.80899,
+     "digest": "1bbb53582133f4837080ca33f18d178a5dec1c078317f0ca243883d830a1f8f3"
+    },
+    "prefix": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 7.04,
+     "confidence": 0.81525,
+     "digest": "c7b48138f0f72463899a65d7ec52026705a8b9d40d30a60f6bca20ab2b87363b"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 0,
+   "gain": 0.35,
+   "delay": 23,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 112,
+    "residualReductionDb": 21.9,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 4.729,
+     "confidence": 0.99443,
+     "digest": "4b0d852a3840fc7e58251ee49db864714dbab94743ccbc5fbe1be4e197a5643b"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.556,
+     "confidence": 0,
+     "digest": "1c02d13437df858a09ba52f618d7aa4a649d0bb8b620d3b50e85a28449218201"
+    },
+    "reduced": {
+     "heard": "橙色",
+     "usable": true,
+     "stop": false,
+     "ms": 4.526,
+     "confidence": 0.95313,
+     "digest": "def95f1b99efd25e06e53026db6719c3cf61e5e5f00d112c2e50968f8e81011d"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 20.015,
+     "confidence": 0,
+     "digest": "5307c0685b8a2d52218fe421f3aedff512263bb7fdfc67336a124a367b35158e"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 0,
+   "gain": 0.6,
+   "delay": 80,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 912,
+    "residualReductionDb": -1.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.259,
+     "confidence": 0.99413,
+     "digest": "df71a5a4afe5b885b86068d09298c5045e99b9b07e7e4b52c194ddf2225164cb"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.322,
+     "confidence": 0,
+     "digest": "a311af87be97a43f2fa46b848f54ab42ae63839b1dbe21ac14a94a9c1d921a9b"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 12.938,
+     "confidence": 0,
+     "digest": "7629eb364680728edb4d71f879cfbd3f6d2f89b0fb8e7cf33d2b4de003f0d067"
+    },
+    "prefix": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 6.38,
+     "confidence": 0.99338,
+     "digest": "77edf3bd0c3479820f5be05a608ecd0e28988620fd8dee107e976369d8272e7c"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 0,
+   "gain": 0.9,
+   "delay": 137,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 816,
+    "residualReductionDb": 5.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 6.593,
+     "confidence": 0.99324,
+     "digest": "92c55426a248e1132b85655d65c6762a17d6f71393536cd16f5964fad6e867e7"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.397,
+     "confidence": 0,
+     "digest": "dabb8f947617f27c23bcb5c2f1174403f0d4519eb721d75e74cd1154fa1f4629"
+    },
+    "reduced": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 7.351,
+     "confidence": 0.98631,
+     "digest": "1c0300263e7923df1e6065cd47e02e18880751c4622192d865165922834ca8f3"
+    },
+    "prefix": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 7.561,
+     "confidence": 0.23802,
+     "digest": "e060de8e8f783f57f55ecb80dac42d04be8935d9e9bc3455796573ff945737b4"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 0,
+   "gain": 0.35,
+   "delay": 23,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 816,
+    "residualReductionDb": 2.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 5.441,
+     "confidence": 0.99553,
+     "digest": "e6a0040d322420782ead0ed67c4fdf5c716b6e9d38c9a29179577ed482a82df0"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.296,
+     "confidence": 0,
+     "digest": "4e5dbe1f4dcf8dbc9aca3b4b854899c603e52ccbafbbfdcce5d729cd04a9211c"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 14.527,
+     "confidence": 0,
+     "digest": "8045ac43e9d7ed315e15ffe2d4ce4210786fd2bc64a6a1ad0e588d467b95fa09"
+    },
+    "prefix": {
+     "heard": "点击",
+     "usable": true,
+     "stop": false,
+     "ms": 5.808,
+     "confidence": 0.91244,
+     "digest": "853bbcc8e8da50a52b6d746bd013fea681088695da1d5ae405fe70b6ae5c7f22"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 0,
+   "gain": 0.6,
+   "delay": 80,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 1152,
+    "residualReductionDb": -11.4,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 5.989,
+     "confidence": 0.9951,
+     "digest": "4799c386f20a61cb46b9051595b00bce5968c49a2bc2e5b8ea95472ee33cb344"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.401,
+     "confidence": 0,
+     "digest": "354e0f7d21e2d919f9f851b8c905a9b3a77c78d5926ddde595294ea76c25e070"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 24.138,
+     "confidence": 0,
+     "digest": "de892b9f77d1e709a20e23004b06e8ea53388612c1329ee8cb925e8489b51bfc"
+    },
+    "prefix": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 6.625,
+     "confidence": 0.99376,
+     "digest": "1c1636ac29473cfa2ae1bf55c7fd4cab34fbf22a657753ab6fb2d0780c43067d"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 0,
+   "gain": 0.9,
+   "delay": 137,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 608,
+    "residualReductionDb": 6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 7.093,
+     "confidence": 0.99373,
+     "digest": "9f0b6415e8812199817cac468b56622e1c9e2c1e80dfe74af8cc7d8077d54e8d"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.74,
+     "confidence": 0,
+     "digest": "d31d740656a1301e146aa3708f3fd54abfafcf4fa3e8c94eb625720e15210193"
+    },
+    "reduced": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 9.365,
+     "confidence": 0.9689,
+     "digest": "de1fe9d01136d259734fd20a71fcb9e43625d4921f8a721b9259e6239d69768e"
+    },
+    "prefix": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 7.77,
+     "confidence": 0.47291,
+     "digest": "59cd7b2fa97ab32d5cb31f60c2a2c589aa8b9b56fc8415ec51cd0c1650c07294"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 0,
+   "gain": 0.35,
+   "delay": 23,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 832,
+    "residualReductionDb": 8.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 5.608,
+     "confidence": 0.99373,
+     "digest": "538cc710c7bc4814e5c4452516809ce8f0a011982e7982d5e6fd25501c843b05"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.735,
+     "confidence": 0,
+     "digest": "dda14a0ab78ce378e2887839b1e966eb152f35d83ee3cbb9d9f42e1ad605480c"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.93,
+     "confidence": 0,
+     "digest": "824bcc91f7fe59e69868344cc8e994a66d56dbe589b4aac9e336eeb12559e6d9"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.359,
+     "confidence": 0,
+     "digest": "f9eeed587893ecf08fcf6b67a04fcf3fb2cbc8d08a2594fc5de78562a13703ea"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 0,
+   "gain": 0.6,
+   "delay": 80,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 1152,
+    "residualReductionDb": -5.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 7.944,
+     "confidence": 0.99188,
+     "digest": "a508c002313242135acdf289fef5740f360ab11fd98c1253dfb6c0896c3a1074"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.979,
+     "confidence": 0,
+     "digest": "7e25e2ba2fcd3c3d3ff2cd8b3901a844421d14953d75bf3af204e4232b2ea284"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.399,
+     "confidence": 0,
+     "digest": "0b9462ae563387782589e9435d12ef6a97c2074edf7fd9d5808fb338d84b7a72"
+    },
+    "prefix": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 5.912,
+     "confidence": 0.99099,
+     "digest": "b808bbaefdffc9c3d238d71fd1a13b3c9496662f232f4bad217b2534d0760d76"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 0,
+   "gain": 0.9,
+   "delay": 137,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 4320,
+    "overlapMs": 1472,
+    "residualReductionDb": 0.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 8.516,
+     "confidence": 0.9879,
+     "digest": "8fe678fffd1daf6782b1df367e5f9db926bb62b2cec67ed99b612acc35ff59f3"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.961,
+     "confidence": 0,
+     "digest": "d4573dff92f5ddf0b98b156a6575b0a3d291a71db5949f2e049c37b41be6bd31"
+    },
+    "reduced": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 8.771,
+     "confidence": 0.85962,
+     "digest": "2da23eaecacbfbe0507b29798a997857981ae8dd83e021c9ffe155b6aa4221f8"
+    },
+    "prefix": {
+     "heard": "连续上翻",
+     "usable": true,
+     "stop": false,
+     "ms": 7.462,
+     "confidence": 0.9352,
+     "digest": "37678d4154d5ce96d83e0416125fbdb3077fd21dba8a6934f6da4fd5f602cfa9"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 0,
+   "gain": 0.35,
+   "delay": 23,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 384,
+    "overlapMs": 0,
+    "residualReductionDb": 22.7,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 3.892,
+     "confidence": 0,
+     "digest": "72079b6976b610a1dd13453c5ece1a5585b67569fce5b502a0e6431465249b09"
+    },
+    "mixed": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 3.948,
+     "confidence": 0.99159,
+     "digest": "13a412c757e33685ce6b70cfd63c7409d6d873a31673c90de08c1f1dfd0f21fc"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.818,
+     "confidence": 0,
+     "digest": "5e7231660bd906673e64af8c58c5fe41f6095abe09ccc4ad5e6c64d98674a43d"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 4.641,
+     "confidence": 0,
+     "digest": "2e84bf7a2ca55f43c0230f9b40c99ffb93dcf712e80080c608e4fcb994224e71"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 0,
+   "gain": 0.6,
+   "delay": 80,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 384,
+    "overlapMs": 0,
+    "residualReductionDb": 22.4,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.259,
+     "confidence": 0,
+     "digest": "22ba2014fd88738944411f89771922800de47295be777c78f1d4a63c0f189b7d"
+    },
+    "mixed": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.492,
+     "confidence": 0.99182,
+     "digest": "6219c8c2a90257b24e4a0c47fc9eddfd2452da87750f44582d1f327942f674bb"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.898,
+     "confidence": 0,
+     "digest": "b067e4f7e466ad8ca9a4e1465c791cef743bfb29403f5ed59f0e36be16c40815"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 4.094,
+     "confidence": 0,
+     "digest": "fa59b351a8bb933d0ecffdc11ca9471d484bf47e7f729f598c750f81d1643f3a"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 0,
+   "gain": 0.9,
+   "delay": 137,
+   "phrase": null,
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 384,
+    "overlapMs": 128,
+    "residualReductionDb": 8.5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.259,
+     "confidence": 0,
+     "digest": "0036b3ee342bb5c1560f672065a6bb7ca846fc7b992c2cf7b86d988147390a1a"
+    },
+    "mixed": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 3.863,
+     "confidence": 0.99099,
+     "digest": "45735f04deebf48e76536bd01762a2fe731458af62fdb19423bbd2c3208e1ef4"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.036,
+     "confidence": 0,
+     "digest": "e8a501d892db3580e77ecb3fefd128f503f924e4ca033e3a608d461eca1b968a"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.632,
+     "confidence": 0,
+     "digest": "44f30edc7e4cc4894991b2be6be211ca7534b809d443716d7dff94e72144562f"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 2,
+   "gain": 0.35,
+   "delay": 26,
+   "phrase": "停止",
+   "prefixReady": false,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 432,
+    "residualReductionDb": 9.6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.175,
+     "confidence": 0.99388,
+     "digest": "2fc4978776c1200c8572feafa4cce90cc5d7299206b7b8f43da9e23f73a2c1af"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.557,
+     "confidence": 0,
+     "digest": "60ece1107048419c3205d0247ab38bed83b4c8016bdd9b3ab9f6da558a8ec8ea"
+    },
+    "reduced": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 3.872,
+     "confidence": 0.24931,
+     "digest": "cb027d11e0564d299bafc801a7073d514ad1e1ed1134013f1b530f6e79ee936f"
+    },
+    "prefix": {
+     "heard": "停",
+     "usable": false,
+     "stop": false,
+     "ms": 3.811,
+     "confidence": 0.77521,
+     "digest": "75759ccfe9a15889b25b78eadf928e4d5812f0fa3f277f0244564159f9597500"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 2,
+   "gain": 0.6,
+   "delay": 83,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 528,
+    "residualReductionDb": 10.6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.877,
+     "confidence": 0.99314,
+     "digest": "39945782dc0137fa62cc3b32f95a6a9674d22d3d9c24ecfe0c7ca4a260f35f49"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.986,
+     "confidence": 0,
+     "digest": "29c9cf80f4cbd767da251aeb84ed5633cd4a25b18da9a81e2bfe472b3a9bda0f"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.605,
+     "confidence": 0,
+     "digest": "0c0e41f6e1f0e261151906f7a1cab6792b6915a5a8ffdc3aa3f2f5a47d56ef71"
+    },
+    "prefix": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.623,
+     "confidence": 0.99285,
+     "digest": "e68bd41e16534d67493d5d3736e074505807c9948068d51b77a226032ee3c6f0"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 2,
+   "gain": 0.9,
+   "delay": 140,
+   "phrase": "停止",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 352,
+    "residualReductionDb": 16.2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 4.975,
+     "confidence": 0.99233,
+     "digest": "cf4328b737a5bcd32bb32bff7538d1da9faf9a275069d9087e31bb044c5be80b"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.391,
+     "confidence": 0,
+     "digest": "a3429418d990dc12d5947f36a5f9a143bf23437c4060d69c4b5054334e1ab20f"
+    },
+    "reduced": {
+     "heard": "停止",
+     "usable": true,
+     "stop": true,
+     "ms": 7.145,
+     "confidence": 0.91133,
+     "digest": "18771ae10237fcbabdd5c5a396e5b36d920426eb9c5b8b0f836a52141dceb2de"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.74,
+     "confidence": 0,
+     "digest": "953f5e729ecad9c95ca9ca34777f4861b961aeb437ed34cca075b2d0619dbc38"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 2,
+   "gain": 0.35,
+   "delay": 26,
+   "phrase": "暂停",
+   "prefixReady": false,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 448,
+    "residualReductionDb": -3.2,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.182,
+     "confidence": 0.98964,
+     "digest": "e3deb15c246bdb1e98fb61a5e63197f93ff261b719cefde6e2c73a4a2281a4da"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.875,
+     "confidence": 0,
+     "digest": "9f64be02fd05bf4fbf9900a175aa820ed31c2a22917c0fccb57f52b38309b899"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 18.218,
+     "confidence": 0,
+     "digest": "2b600fa5db3e8ffdb66b10c2d12310bc30e1a3ce22e9946c11cf8472aa355365"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 7.947,
+     "confidence": 0,
+     "digest": "11116c61dd0d643c2b9fd04f461decdb7f0ec4fe778dfc8a12242eab3768af9e"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 2,
+   "gain": 0.6,
+   "delay": 83,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 496,
+    "residualReductionDb": -0.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.885,
+     "confidence": 0.98857,
+     "digest": "67e4c6de3623d1b887bad041e1d330eb6ee563ed0d6e7321a67588cb2675c741"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.109,
+     "confidence": 0,
+     "digest": "c5b71eb6ab37551f2c4944524e51a165b866a56dd12e64ff413f74a238f6355d"
+    },
+    "reduced": {
+     "heard": "停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.523,
+     "confidence": 0.83016,
+     "digest": "dfd754989bebee5fd430ff4a7defe9618adb133984b6d6593d4d5128ccc0baff"
+    },
+    "prefix": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 4.515,
+     "confidence": 0.98741,
+     "digest": "2184e35446db2441de630095b471c1441191911d60c58aba3adbd99c67cfc21c"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 2,
+   "gain": 0.9,
+   "delay": 140,
+   "phrase": "暂停",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": true,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 1376,
+    "residualReductionDb": -7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 5.901,
+     "confidence": 0.9876,
+     "digest": "df5c371d47624eaa21c15fd76ca4746cd25fd96f7d3a5f00e6cb26c6c1261c54"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.594,
+     "confidence": 0,
+     "digest": "59c0f6874a435a1d846746964f87fb288b594f3089694c08e771be727857d2cd"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 22.167,
+     "confidence": 0,
+     "digest": "cb89738b74acdeca6a996e27e0b7835da8216e62fc2899f670e6936937f4f5ac"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.624,
+     "confidence": 0,
+     "digest": "6ba87e09e40ea7b956830c759b06b8464c74ddd9c6e9dc540041f9873b8bf456"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 2,
+   "gain": 0.35,
+   "delay": 26,
+   "phrase": "开始",
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 496,
+    "residualReductionDb": -4.9,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 4.63,
+     "confidence": 0.99363,
+     "digest": "69e8c6e4f03099d71b8ecad93b0912da6fb7aafd53ce6025bc4b83131deb992b"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 8.01,
+     "confidence": 0,
+     "digest": "4f56f86f7ef08acf9a08f5e9a174d2994672767ed432b4bc57d887da99339007"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 18.557,
+     "confidence": 0,
+     "digest": "c9605c1bc7fc2e0d9f8e9ffc03c0f6bc59e4e326c4e3925b90129d12520799e9"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 18.512,
+     "confidence": 0,
+     "digest": "d89767f4cec93e1159bf5f6541d721daf7fae7836de1278e84b0b72499b9891c"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 2,
+   "gain": 0.6,
+   "delay": 83,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 576,
+    "residualReductionDb": 2.9,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 4.716,
+     "confidence": 0.99316,
+     "digest": "8bf06964f926c3d5aded269f482d649a907301e5f6d595c970d46cc593d77907"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.834,
+     "confidence": 0,
+     "digest": "461fcbe73f264b2007ac1202c715edd4e0e393d62244a52fa6e8245612ad9678"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.161,
+     "confidence": 0,
+     "digest": "fb47e41172bfd114a3f665a14af650c8f971aab412b4544320dd62c08b4eca12"
+    },
+    "prefix": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 4.873,
+     "confidence": 0.99268,
+     "digest": "fc8783100387718cac8c14858e1ca243505bb09782c1044c4635accbfa937105"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 2,
+   "gain": 0.9,
+   "delay": 140,
+   "phrase": "开始",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 1408,
+    "residualReductionDb": -7.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "开始",
+     "usable": true,
+     "stop": false,
+     "ms": 5.883,
+     "confidence": 0.9922,
+     "digest": "4d1bc398a31167d03da322e8958f1f329218f3df145771576ef96702c1482275"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.501,
+     "confidence": 0,
+     "digest": "9494fc412bb911c0bfc900d54d105d6d5cd022025ee8d06d1197fee287192b0b"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.056,
+     "confidence": 0,
+     "digest": "8d4d5cc369a47253507ece0555883e3a24afc1398723345904390eecc091d28b"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 12.962,
+     "confidence": 0,
+     "digest": "f27703348e82b55b67223ee572af375dbbb43f67196b11a0f7780aa37e8bf930"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 2,
+   "gain": 0.35,
+   "delay": 26,
+   "phrase": "绿色",
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 256,
+    "residualReductionDb": 9.7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 3.682,
+     "confidence": 0.99304,
+     "digest": "646f1d4495fdf4c4f10c34b4c8e0755e49937f6a0636d7e67decdfe3329e6be4"
+    },
+    "mixed": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 10.546,
+     "confidence": 0.4754,
+     "digest": "d24f17596a2ff872d5f8784e01edc57c44697d45855720965e5bc6cf971cf3de"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.345,
+     "confidence": 0,
+     "digest": "917f435d52ab585180092c2901aeea3f7d8df855da018482029b07175411ad28"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 15.097,
+     "confidence": 0,
+     "digest": "be5f884b8b8682a59c55a8f512a25d9a030beb35a123e66e119acd134fe66076"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 2,
+   "gain": 0.6,
+   "delay": 83,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 1184,
+    "residualReductionDb": -4.6,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 4.425,
+     "confidence": 0.99384,
+     "digest": "5a1f43513db5141fe5669443c5b080c99d99a0adb2b77b5c7c5773c20c76a420"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.028,
+     "confidence": 0,
+     "digest": "b1ef12d25783e102f27065e577741e3144742881575e25fe863c875f6f16a4ed"
+    },
+    "reduced": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.087,
+     "confidence": 0.97509,
+     "digest": "fac9b6a94e552f509320b4c80914469272255b9fa184ac3ac03b0573b9127521"
+    },
+    "prefix": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 4.711,
+     "confidence": 0.99396,
+     "digest": "e21bbca9eee8e518f5c564395bfd0bb2548d5985e42e8605034e67f42617eb7a"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 2,
+   "gain": 0.9,
+   "delay": 140,
+   "phrase": "绿色",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 1408,
+    "residualReductionDb": -5,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "绿色",
+     "usable": true,
+     "stop": false,
+     "ms": 5.682,
+     "confidence": 0.99277,
+     "digest": "a58eeb8f3f2943402a17568ddd8067f0f93755d90d61c24f5da031b8e192c95d"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.953,
+     "confidence": 0,
+     "digest": "7ed3f8d2eca210fb770effa2850a301efef16f007978da08fe4b90e4ad751af5"
+    },
+    "reduced": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 14.931,
+     "confidence": 0.38619,
+     "digest": "7cb5669fbcbd580e722f36903eec56bde0c404944aa86c24871b4464f0147022"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 11.242,
+     "confidence": 0,
+     "digest": "2d3adc9dcaafd6650111aa6b39e895386ec4873af591734718b2b32820913037"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 2,
+   "gain": 0.35,
+   "delay": 26,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 608,
+    "residualReductionDb": -3.4,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 3.917,
+     "confidence": 0.99467,
+     "digest": "39454f37c778142049e1241fdbedc4648dc5c0817566e01a6259e80f6e91dd58"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.584,
+     "confidence": 0,
+     "digest": "83f1e05b86a79db32fff6eea82137256c7bee5c9373391ddbffcb2209bbd5fab"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 20.485,
+     "confidence": 0,
+     "digest": "69594cd801546860f0cc0ebede86ae83c46b8bf117a0a9619fed043dd6a2c432"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.225,
+     "confidence": 0,
+     "digest": "e71f6bc0ce33706de9e126c5aceebb10e838c367a321704fa36ecae4cb6f4977"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 2,
+   "gain": 0.6,
+   "delay": 83,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 288,
+    "residualReductionDb": 12.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 5.047,
+     "confidence": 0.99396,
+     "digest": "ba85300a74c79cd35e3b242158038597d166aad802a54ae74d79bfd7db634a8d"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.554,
+     "confidence": 0,
+     "digest": "b5c96de8c15372b06339b4a9d7a29371e5ad8271bc634872baa0fffbe7257058"
+    },
+    "reduced": {
+     "heard": "快一点",
+     "usable": true,
+     "stop": false,
+     "ms": 6.155,
+     "confidence": 0.97328,
+     "digest": "d6e7dbd43e3b631b7faebd343146cfa6c5893d614717203ff8ae68edf0523ad1"
+    },
+    "prefix": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 4.86,
+     "confidence": 0.99296,
+     "digest": "ece2e87dcba3ee051c7b49f07228aec7aa3112c367886b21413faae54f4dd2ca"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 2,
+   "gain": 0.9,
+   "delay": 140,
+   "phrase": "慢一点",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 1568,
+    "residualReductionDb": -4.7,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "慢一点",
+     "usable": true,
+     "stop": false,
+     "ms": 5.562,
+     "confidence": 0.99278,
+     "digest": "1c05fd08f322371aefc820e7c80c2efe9766828f1da1efc4d1b64e573385856e"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 9.427,
+     "confidence": 0,
+     "digest": "83913c1ac29668ffa810d8c3f2545ef5ea2f525a8b65ae5d7781b7f2ed20a0ea"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 12.91,
+     "confidence": 0,
+     "digest": "eb189749ec9a26d6e68e05355f46d3fbddcbef06c4d8243fc236900e14e71cc4"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.898,
+     "confidence": 0,
+     "digest": "222733cdf3a51f01ef59535881c505941240768ac7b03ca8f620f1c1e719826e"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 2,
+   "gain": 0.35,
+   "delay": 26,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 1744,
+    "residualReductionDb": -3.8,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 4.866,
+     "confidence": 0.9913,
+     "digest": "4d570c7c48f2a878f593e7cfe0e8b3a2055f500336bef98c41dfef9dced7b53a"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.426,
+     "confidence": 0,
+     "digest": "011359980f6bb7487b422e97ee26351c21ed23cbe1b7edfd62ba99949c7b5ebf"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 11.691,
+     "confidence": 0,
+     "digest": "afcad79e37c5f3773705afd1b1a78006098f336bfb6a8fc835a777d79bff3ec5"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 6.723,
+     "confidence": 0,
+     "digest": "845aeaa8e065689e9cfb58a8b8bf29d42932b1693405c6f8262f0c95fa6486cb"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 2,
+   "gain": 0.6,
+   "delay": 83,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 848,
+    "residualReductionDb": 1.3,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 5.615,
+     "confidence": 0.99108,
+     "digest": "27c6847bfd274b780a6ed9466f139d0625816940a6264cfdd6449ec9a86d48cd"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 5.517,
+     "confidence": 0,
+     "digest": "e3f0b88ecf932fcd3af9d6168e336e9b3c3e6776b485ec84e670d601b5c7a215"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 10.354,
+     "confidence": 0,
+     "digest": "a2d5a92353be78e0d7a00ec98377c86752b890eba773dfb313440b607bbfb2dc"
+    },
+    "prefix": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 7.124,
+     "confidence": 0.9922,
+     "digest": "431ec0e3e036dfa6e1b7d23b47c2026df237410d0bf9bc8383a7d411158ca90d"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 2,
+   "gain": 0.9,
+   "delay": 140,
+   "phrase": "连续下翻",
+   "prefixReady": true,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 5376,
+    "overlapMs": 1440,
+    "residualReductionDb": 0.1,
+    "overlapCandidate": true,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "连续下翻",
+     "usable": true,
+     "stop": false,
+     "ms": 6.319,
+     "confidence": 0.98976,
+     "digest": "5e78d8bc9ab34a875bfd8f673162d5bcbd2d360f57c9e8445d2cbd989af657a7"
+    },
+    "mixed": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 7.902,
+     "confidence": 0,
+     "digest": "2c9d5f2c63901d005e4084a5bb0cd7f36566932b16b7c2ab8066f9732cc1a11b"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 13.478,
+     "confidence": 0,
+     "digest": "9f395f7275c5ba5dee0dae8cdab8e9d42cd26a029f3734c82a07eb5867a4acdd"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 12.215,
+     "confidence": 0,
+     "digest": "9251b3b5dba63d7da3d198fc7a3e585c0cdcbf465838478f0392b5ecc4bc801c"
+    }
+   }
+  },
+  {
+   "variant": "early",
+   "rate": 2,
+   "gain": 0.35,
+   "delay": 26,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 320,
+    "overlapMs": 0,
+    "residualReductionDb": 22.1,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 3.468,
+     "confidence": 0,
+     "digest": "be7445f366818b1da7fb6a2a373fafa693ff7c08e62276a061bdffeeec9d9a3e"
+    },
+    "mixed": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 3.489,
+     "confidence": 0.98947,
+     "digest": "70c4754663c649425ec5bf6506e200b35e3d2c819086cbdb1bf1f680f0efedd4"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.269,
+     "confidence": 0,
+     "digest": "8feb81a16385468878d31a77f44bfb062488169e427a98edf70e037411d0a35a"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 4.091,
+     "confidence": 0,
+     "digest": "22a366ccd47a13866a2461554106abc15ca8bb939f8eaac15a6b3d0c43cdba50"
+    }
+   }
+  },
+  {
+   "variant": "overlap",
+   "rate": 2,
+   "gain": 0.6,
+   "delay": 83,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 320,
+    "overlapMs": 0,
+    "residualReductionDb": 21,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 3.772,
+     "confidence": 0,
+     "digest": "c2ab30af4590b6aca1a9f1d938ca21b7b98b93edc3d719fe461a70e6e79df65b"
+    },
+    "mixed": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 3.947,
+     "confidence": 0.98917,
+     "digest": "60d0ab0b6494ca89a96c06e109a346fbe3a39feee5d32f032c6059cf06ae0691"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.368,
+     "confidence": 0,
+     "digest": "0d6949aea4d191aec12679f4debdaec941e97974071da4efa428850f2c46418d"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 4.053,
+     "confidence": 0,
+     "digest": "ebeeef0355f4aa4b77bc782003553933cde2c0119294376ec50e6ed97ffc95b2"
+    }
+   }
+  },
+  {
+   "variant": "moved",
+   "rate": 2,
+   "gain": 0.9,
+   "delay": 140,
+   "phrase": null,
+   "prefixReady": false,
+   "taps": 3,
+   "expected": false,
+   "features": {
+    "reference": "aligned-mono",
+    "analysedMs": 320,
+    "overlapMs": 0,
+    "residualReductionDb": 19.6,
+    "overlapCandidate": false,
+    "command": false
+   },
+   "outputs": {
+    "clean": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 3.75,
+     "confidence": 0,
+     "digest": "41c698d70cedf64cec8e2d9613d5eaabbdb640391a65807667c5f2a6f46323ad"
+    },
+    "mixed": {
+     "heard": "暂停",
+     "usable": true,
+     "stop": true,
+     "ms": 3.507,
+     "confidence": 0.98897,
+     "digest": "b5fafb53d7ad9d94062b7cd8c425f7e206b4d1c8e5431368829a4a5131f8992d"
+    },
+    "reduced": {
+     "heard": "",
+     "usable": true,
+     "stop": false,
+     "ms": 4.641,
+     "confidence": 0,
+     "digest": "ac7cc0e2c6a0201fb844857bd8d02a89a2757a922ef68f563f4de18a4a3231b5"
+    },
+    "prefix": {
+     "heard": "",
+     "usable": false,
+     "stop": false,
+     "ms": 4.079,
+     "confidence": 0,
+     "digest": "b5c44966cd44aacd5fe11012162d320be1e898e0c96883e70609c18301963f6d"
+    }
+   }
+  }
+ ],
+ "summary": {
+  "clean": {
+   "tp": 24,
+   "fp": 0,
+   "miss": 0,
+   "tn": 60,
+   "echoFalse": 0,
+   "otherFalse": 0,
+   "labels": 72
+  },
+  "mixed": {
+   "tp": 0,
+   "fp": 14,
+   "miss": 24,
+   "tn": 46,
+   "echoFalse": 12,
+   "otherFalse": 2,
+   "labels": 0
+  },
+  "reduced": {
+   "tp": 16,
+   "fp": 3,
+   "miss": 8,
+   "tn": 57,
+   "echoFalse": 1,
+   "otherFalse": 2,
+   "labels": 21
+  },
+  "prefix": {
+   "tp": 12,
+   "fp": 5,
+   "miss": 12,
+   "tn": 55,
+   "echoFalse": 1,
+   "otherFalse": 4,
+   "labels": 29
+  }
+ }
+}

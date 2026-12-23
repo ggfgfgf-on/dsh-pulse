@@ -1,0 +1,324 @@
+import sys,json,runpy
+from pathlib import Path
+root=Path(__file__).resolve().parent
+base=root.parents[1]/"pulse-hybrid"
+module=runpy.run_path(str(base/"export_pulse_plan.py"))
+stamp,parts=module["parse"]()
+extra=json.loads((root/"tables.json").read_bytes())
+statuses=module["STATUS"]
+status=[[k,*[sum(row[col]==k for row in parts[page][3]) for page,col in ((3,3),(0,2),(1,2),(4,2))]] for k in statuses]
+counts=[["核心必建",sum(row[2]=="核心必建" for row in parts[3][3])],["按需必建",sum(row[2]=="按需必建" for row in parts[3][3])],
+        ["模型与算法",len(parts[1][3])],["实测依据",len(parts[7][3])]]
+overview=dict(name="00 总览",description="同一项目按四种口径统计，各列单独阅读。",metrics=counts,sections=[
+    dict(title="状态分布",note="已实测仅指注明范围通过。仅实验的模型不表示已用于真实业务。",header=["状态","交付能力","声音","模型","多模态"],
+         formats="siiii",rows=status,highlight=-1)])
+pages=[overview]
+for k,(title,desc,cols,rows) in enumerate(parts,1):
+    if k==8:
+        for row in rows:
+            path=(base/row[2]).resolve();assert path.is_relative_to(base.parent) and path.is_file()
+    pages.append(dict(name=f"{k:02d} "+(module["NAV"][k-1] if k<9 else "更新记录"),description=desc if k<9 else "历史验收与本轮变更，按时间排序。",
+        sections=[dict(title=title if k<9 else "历次变更",header=cols,formats="s"*len(cols),rows=rows,highlight=-1,
+         note="R 编号可跳到实施计划，E 编号可跳到对应依据。" if k<8 else "")]))
+pages.extend(extra)
+key=extra[0]["sections"][1]["rows"][1]
+pages[10]["metrics"]=[["14 版 · 早期未决",f"{key[1]:,}"],["独立核实",f"{key[5]:,}"],["仍未决",f"{key[4]:,}"],["未决核实率",f"{key[6]:.1%}"]]
+positions={row[0]:row for table in parts[:5] for row in table[3]}
+rows=pages[13]["sections"][0]["rows"]
+for k,title,old,now,result,limit,ref in rows:
+    item=positions[k];assert item[1]==title,k
+pages[13]["metrics"]=[["第 15 版核对",str(len(rows))+" 行"],["调整状态",str(sum(r[2]!=r[3] for r in rows))+" 行"],["插件回归","111 / 111"],["缺权重回退","4 / 4"]]
+paired=json.loads((root.parent/"skill-chains/paired.json").read_bytes());edge=json.loads((root.parent/"skill-chains/edge-discovered.json").read_bytes())
+practice=json.loads((root.parent/"skill-chains/practice.json").read_bytes())
+assert paired["chain"]["wrong"]==0 and edge["wrong"]==0 and edge["recorded"]==0
+reduction=1-paired["chain"]["calls"]/paired["separate"]["calls"]
+pages[16]["metrics"]=[["配对输入",str(paired["attempts"])],["正常完成",str(paired["fullReads"])],["正确交还",str(paired["chain"]["handoffs"])],["工具调用减少",f"{reduction:.0%}"]]
+pages[17]["metrics"]=[["真实浏览器",str(len(edge["details"]))+" 次"],["正常完成",str(edge["matched"])],["异常交还",str(edge["handoffs"])],["误放",str(edge["wrong"])]]
+pages[18]["metrics"]=[["合格示范",str(practice["verifiedDemos"])],["异常凭据",str(practice["conflicts"]) + " 类"],["启用后核验",str(practice["activeEvidence"])],["插件回归","118 / 118"]]
+pages[16]["trace"]=[[row[0],row[1],row[2],row[4],row[5],row[6],next(a[8] for a in paired["pairs"] if a[1]==kind)] for row,kind in zip(pages[16]["sections"][0]["rows"],paired["types"])]
+kinds=list(dict.fromkeys(r["kind"] for r in edge["details"]))
+pages[17]["trace"]=[[item[0],*[r for r in edge["details"] if r["kind"]==kind]] for item,kind in zip(pages[17]["sections"][0]["rows"],kinds)]
+assert len(pages)==88
+def this39(n):return json.loads((root/(n+".json")).read_bytes())
+data39=this39("results");summary39=this39("summary");config39=this39("plan");verify39=this39("verification");f39=verify39["groups"]["final"]
+assert len(data39)==36 and sum(len(r["rows"]) for r in data39)==4006 and f39["sent"]==2519
+pages[85]["setup"]=config39;pages[85]["results"]=summary39;pages[85]["aggregate"]=this39("paired")["scenes"]
+pages[85]["metrics"]=[["主测窗口","21 个"],["目标分开时正确","5,235 / 5,604"],["同纹交叉后未报","360 次"],["同纹替身误续","199 / 199"]]
+pages[86]["tracks"]=data39;pages[86]["metrics"]=[["交叉后恢复","6 / 6"],["短遮挡后恢复","3 / 3"],["重叠给框","0 / 96"],["缺席给框","0 / 18"]]
+pages[87]["clock"]=verify39;pages[87]["draw"]=this39("loss-check");pages[87]["predict"]=this39("forecast")["results"]
+pages[87]["metrics"]=[["宿主发送",str(f39["sent"])],["面板接收",str(f39["accepted"])],["内存绘制 P50",f"{verify39['render'][0]:.2f} ms"],["插件回归",str(this39("tests")["pass"])+" 项"]]
+def this38(n):return json.loads((root.parent/"identity-memory"/(n+".json")).read_bytes())
+cfg38=this38("plan");main38=this38("verified-results");checks38=this38("check-results");raw38=this38("counterfactual");report38=this38("verified-summary");coverage38=this38("coverage")
+groups38=list(cfg38["groups"]);valid38=[r for group in groups38 for r in main38[group]];methods38=cfg38["methods"]
+assert len(valid38)==27 and len(checks38)==18 and len(raw38["windows"])==45
+assert sum(len(r["details"]) for r in valid38)==432 and sum(len(r["negative"]) for r in valid38)==216
+pages[82]["setup"]=cfg38;pages[82]["compare"]=this38("paired");pages[82]["measure"]=report38
+pages[82]["metrics"]=[["终版主测","27 窗"],["逐帧位移 · 干扰",str(report38["methods"]["motion"]["unexpected"])+" / 72"],["核对实例 · 可归属干扰",str(report38["methods"]["record"]["unexpected"])+" / 72"],["有记录组 · 确认",str(report38["methods"]["record"]["eligible"]["confirmed"])+" / 126"]]
+pages[83]["windows"]=raw38["windows"];loss38=this38("losses");pages[83]["failure"]=loss38["counts"]
+for w in raw38["windows"]:
+    options=checks38 if w["group"]=="check" else main38[w["group"]]
+    match=next(r for r in options if all(r[k]==w[k] for k in ("seed","method","variant")))
+    for clip in w["clips"]:
+        clip["measurement"]=next(e for e in match["details"]+match["negative"] if e["token"]==clip["token"])
+        if w["group"]!="check" and w["method"]=="record":clip["loss"]=next((r["code"] for r in loss38["examples"] if r["seed"]==w["seed"] and r["token"]==clip["token"]),None)
+pages[83]["metrics"]=[["记录路 · 目标","144 次"],["完整确认","108 次"],["未提供记录","18 次"],["未归属提示","1 条"]]
+pages[84]["past"]=this38("previous-cases")["examples"];pages[84]["pairs"]=raw38["main"];pages[84]["coverage"]=coverage38["final"]
+pages[84]["metrics"]=[["第 37 版同貌误报","9 / 9"],["同帧对照","9 窗"],["压力测试","18 窗"],["回归通过",str(this38("tests")["pass"])+" 项"]]
+def this37(n):return json.loads((root.parent/"stage-memory"/(n+".json")).read_bytes())
+cfg37=this37("plan");measured37=this37("results");paired37=this37("paired")["comparisons"];timing37=this37("full-timing");checks37=this37("check-results")+this37("final-results")+this37("strong-results")
+arms37=cfg37["methods"];groups37=list(cfg37["phases"]);valid37=[r for key in groups37 for r in measured37[key]]
+assert len(valid37)==36 and len(checks37)==35 and len(timing37["windows"])==66
+assert sum(len(r["details"]) for r in valid37)==576 and sum(len(r["negative"]) for r in valid37)==288
+pages[79]["config"]=cfg37;pages[79]["compare"]=paired37;pages[79]["stats"]=this37("summary")["batches"]
+pages[79]["metrics"]=[["主测新窗","36 个"],["长前奏 · 顺序",str(pages[79]["stats"]["first"]["ordered"]["total"]["confirmed"])+" / 48"],["备选终态 · 双终态",str(pages[79]["stats"]["second"]["variants"]["terminal"][1]["confirmed"])+" / 24"],["短遮挡 · 完整规则",str(pages[79]["stats"]["covered"]["memory"]["total"]["confirmed"])+" / 48"]]
+pages[80]["runs"]=[]
+for r in valid37+[q for q in checks37 if q["variant"]>=10]:
+    w=next(t for t in timing37["windows"] if t["group"]==r["group"] and t["seed"]==r["seed"] and t["method"]==r["method"] and t["variant"]==r["variant"])
+    for clip in w["clips"]:
+        evidence=next(e for e in r["details"]+r["negative"] if e["token"]==clip["token"]);clip["evidence"]=evidence
+        clip["fired"]=[clip["token"] in t["hits"]+t["noise"] for t in w["cases"]]
+    pages[80]["runs"].append(w)
+pages[80]["metrics"]=[["有效目标","576 次"],["干扰","288 次"],["前奏提前提示",str(sum(r["preTriggers"] for r in valid37))+" 次"],["完整规则同貌误报",str(this37("summary")["methods"]["memory"]["negatives"][-1])+" / 9"]]
+pages[81]["past"]=this37("audit36");pages[81]["sweep"]=timing37["summary"]
+pages[81]["metrics"]=[["旧版无通知","38 个"],["清晰帧不足","27 个"],["独立复验","20 + 6 + 9 窗"],["回归通过",str(this37("tests")["pass"])+" 项"]]
+def this36(n):return json.loads((root.parent/"context-policy"/(n+".json")).read_bytes())
+plan36=this36("plan");results36=this36("results");hist36=this36("history");checks36=this36("check-results");shadow36=this36("shadow")
+modes36=list(plan36["labels"]);policies36=list(plan36["profiles"]);keys36=["first","second","drift"]
+active36=[r for g in keys36 for r in results36[g]]
+assert len(active36)==54 and sum(len(r["details"]) for r in active36)==864 and sum(len(r["negative"]) for r in active36)==432
+assert len(checks36)==17 and len(shadow36["windows"])==54
+pages[76]["context"]={"plan":plan36,"fitted":hist36["fitted"],"risk":this36("paired")["profiles"],"cv":hist36["validation"]}
+pages[76]["metrics"]=[["历史窗口",str(len(hist36["records"]))+" 个"],["独立种子","18 个"],["满足换档条件",str(sum(t["reason"]=="selected" for q in hist36["fitted"].values() for t in q.values()))+" / 12"],["主测实际换档",str(sum(bool(t["context"] and t["context"]["selected"]) for t in active36))+" / 27"]]
+pages[77]["batches"]=[[[next(w for w in results36[g] if w["method"]==m and w["size"]==i) for m in modes36] for i in range(3)]for g in keys36]
+pages[77]["metrics"]=[["独立新窗口","54 个"],["目标 / 干扰","864 / 432"],["完整确认",str(sum(e["confirmed"] for v in active36 for e in v["details"]))],["来源不明",str(sum(r["unknown"] for r in active36))]]
+pages[78]["replay"]=shadow36;pages[77]["clocks"]=this36("clocks")
+pages[78]["metrics"]=[["同帧序列","54 组"],["计分任务","3 种"],["单独复验","17 窗"],["回归通过",str(this36("tests")["pass"])+" 项"]]
+def this35(n):return json.loads((root.parent/"policy-learning"/(n+".json")).read_bytes())
+plan35=this35("plan");groups35=this35("results");fit35=this35("history");choice35=this35("choices");arms35=list(choice35["strategies"])
+pages[73]["learn"]={"profiles":plan35["profiles"],"fit":fit35["profiles"],"scores":fit35["scores"],"risk":this35("paired")["profiles"],"arms":arms35,"labels":{**plan35["anchorLabels"],"speed":"推荐 16 ms"}}
+pages[73]["metrics"]=[["训练窗口","15 个"],["候选配置","255 组"],["独立新窗口","30 个"],["通过胜出门槛",str(sum(v["passed"] for v in pages[73]["learn"]["risk"].values()))+" / 3"]]
+pages[74]["batches"]=[[[next(w for w in groups35[batch] if w["method"]==m and w["size"]==i) for m in arms35] for i in range(3)] for batch in ("first","second")]
+valid35=groups35["first"]+groups35["second"];check35=this35("check-results")
+assert len(valid35)==30 and len(check35)==23
+pages[74]["metrics"]=[["有效目标",str(sum(len(v["details"]) for v in valid35))],["干扰",str(sum(len(v["negative"]) for v in valid35))],["完整确认",str(sum(e["confirmed"] for r in valid35 for e in r["details"]))],["来源不明",str(sum(v["unknown"] for v in valid35))]]
+pages[75]["extra"]=[r for r in check35 if r["variant"] in (10,11)]
+pages[75]["metrics"]=[["过渡对照","18 窗"],["授权与失效","5 窗"],["配对次数","5,000"],["回归通过",str(this35("tests")["pass"])+" 项"]]
+def this34(n):return json.loads((root.parent/"adaptive-review"/(n+".json")).read_bytes())
+cfg34=this34("plan");logs34=this34("results");totals34=this34("summary")["methods"];modes34=cfg34["methods"]
+pages[70]["batches"]=[[[next(r for r in logs34[group] if r["size"]==s and r["method"]==m) for m in modes34] for s in range(3)] for group in ("first","second")]
+runs34=[r for b in pages[70]["batches"] for g in b for r in g]
+assert sum(len(r["details"]) for r in runs34)==384 and sum(len(r["negative"]) for r in runs34)==192
+pages[70]["metrics"]=[[label+" · 16 ms 确认",str(totals34[m]["bins"][0]["confirmed"])+" / 24"] for label,m in zip(cfg34["labels"],modes34)]
+pages[71]["metrics"]=[[label+" · 干扰通知",str(totals34[m]["unexpected"])+" / 48"] for label,m in zip(cfg34["labels"],modes34)]
+timing34=this34("timing");checks34=this34("check-results")
+for w in timing34["windows"]:
+    if w["batch"]=="check":continue
+    stored=next(r for r in runs34 if r["seed"]==w["seed"] and r["method"]==w["method"])
+    stored["decisions"]=next(r for r in w["runs"] if r["actual"])["decisions"]
+pages[71]["sweep"]=timing34["sweep"]
+pages[72]["tracks"]=[]
+for w in timing34["windows"]:
+    if w["variant"] not in (10,11):continue
+    actual=next(r for r in w["runs"] if r["actual"])
+    row=next(r for r in checks34 if r["variant"]==w["variant"] and r["size"]==w["size"] and r["method"]==w["method"])
+    for track,event in zip(actual["tracks"],row["details"],strict=True):
+        assert event["token"]==track["token"];track["actual"]=event;track["limits"]=[event["token"] in q["hits"] for q in w["runs"]]
+    pages[72]["tracks"].append(dict(size=w["size"],variant=w["variant"],tracks=actual["tracks"]))
+assert len(pages[72]["tracks"])==6
+def total34(variant,m):return str(sum(e["confirmed"] for r in checks34 if r["variant"]==variant and r["method"]==m for e in r["details"]))+" / 48"
+pages[72]["metrics"]=[["固定复查 · 过渡确认",total34(10,"review")],["自适应 · 过渡确认",total34(10,"fast")],["长过渡 · 确认",total34(11,"fast")],["插件回归",str(this34("tests")["pass"])+" 项"]]
+def this33(n):return json.loads((root.parent/"visual-recovery"/(n+".json")).read_bytes())
+cfg33=this33("plan");logs33=this33("results");totals33=this33("summary")["methods"];modes33=cfg33["methods"]
+pages[67]["batches"]=[[[next(r for r in logs33[group] if r["size"]==s and r["method"]==m) for m in modes33] for s in range(3)] for group in ("first","second")]
+runs33=[r for b in pages[67]["batches"] for g in b for r in g]
+assert sum(len(r["details"]) for r in runs33)==384 and sum(len(r["negative"]) for r in runs33)==192
+pages[67]["metrics"]=[[label+" · 完整确认",str(totals33[m]["total"]["confirmed"])+" / 96"] for label,m in zip(cfg33["labels"],modes33)]
+pages[68]["metrics"]=[[label+" · 干扰通知",str(totals33[m]["unexpected"])+" / 48"] for label,m in zip(cfg33["labels"],modes33)]
+pages[68]["lab"]=this33("samples");assert len(pages[68]["lab"]["all"])==768
+pages[69]["history"]=this33("old-replay-final")
+timing33=this33("timing");check33=this33("check-results");rows33=[r for r in check33 if r["variant"]==10]
+pages[69]["traces"]=[w for w in timing33["windows"] if w["variant"]==10]
+assert len(rows33)==len(pages[69]["traces"])==6
+pages[69]["observation"]=rows33
+pages[69]["metrics"]=[[labels+" · 实窗确认",str(sum(e["confirmed"] for r in rows33 if r["method"]==m for e in r["details"]))+" / 48"] for m,labels in [("review","严格复查"),("recover","允许恢复")]]+[["旧例 · 逐帧重放","3 段"],["插件回归",str(this33("tests")["pass"])+" 项"]]
+def this32(n):return json.loads((root.parent/"visual-exemplar"/(n+".json")).read_bytes())
+cfg32=this32("plan");logs32=this32("results");totals32=this32("summary")["methods"];modes32=cfg32["methods"]
+pages[64]["batches"]=[[[next(r for r in logs32[group] if r["size"]==s and r["method"]==m) for m in modes32] for s in range(3)] for group in ("first","second")]
+runs32=[r for b in pages[64]["batches"] for g in b for r in g]
+assert sum(len(r["details"]) for r in runs32)==384 and sum(len(r["negative"]) for r in runs32)==192
+pages[64]["metrics"]=[[label+" · 完整确认",str(totals32[m]["total"]["confirmed"])+" / 96"] for label,m in zip(cfg32["labels"],modes32)]
+pages[65]["metrics"]=[[label+" · 干扰通知",str(totals32[m]["unexpected"])+" / 48"] for label,m in zip(cfg32["labels"],modes32)]
+pages[66]["lab"]=this32("samples");assert len(pages[66]["lab"]["all"])==960
+pages[66]["metrics"]=[["合成图案","8 种"],["原生匹配器","960 组"],["独立复验","9 窗"],["插件回归",str(this32("tests")["pass"])+" 项"]]
+def this31(n):return json.loads((root.parent/"frame-integrity"/(n+".json")).read_bytes())
+cfg31=this31("plan");logs31=this31("results");totals31=this31("summary")["methods"];modes31=cfg31["methods"]
+pages[61]["batches"]=[[[next(r for r in logs31[group] if r["size"]==s and r["method"]==m) for m in modes31] for s in range(3)] for group in ("first","second")]
+runs31=[r for batch in pages[61]["batches"] for g in batch for r in g]
+assert sum(len(r["details"]) for r in runs31)==384 and sum(len(r["negative"]) for r in runs31)==192
+pages[61]["metrics"]=[[name+" · 干扰通知",str(totals31[m]["unexpected"])+" / 48"] for name,m in zip(cfg31["labels"],modes31)]
+pages[62]["metrics"]=[[name+" · 完整确认",str(totals31[m]["total"]["confirmed"])+" / 96"] for name,m in zip(cfg31["labels"],modes31)]
+pages[63]["examples"]=this31("examples")
+seq31=[r for r in this31("check-results") if r["variant"]==5]
+counts31=[sum(len(r[k]) for r in seq31) for k in ("details","negative")]
+assert counts31==[18,30] and all(e["confirmed"] for r in seq31 for e in r["details"]) and not any(e["fired"] for r in seq31 for e in r["negative"])
+pages[63]["metrics"]=[["实窗顺序 · 回读确认","18 / 18"],["无效顺序 · 触发","0 / 30"],["合成试跑",str(sum(len(e["runs"]) for e in pages[63]["examples"]))+" 组"],["插件回归",str(this31("tests")["pass"])+" 项"]]
+import gzip,base64
+def this30(n):return json.loads((root.parent/"reaction-window"/(n+".json")).read_bytes())
+plan30=this30("plan");summary30=this30("summary")["methods"];logs30=this30("results");modes30=plan30["methods"]
+pages[58]["series"]=[[[next(r for r in logs30[group] if r["size"]==sz and r["method"]==mode) for mode in modes30] for sz in range(4)] for group in ("first","second")]
+assert sum(len(r["details"]) for batch in pages[58]["series"] for size in batch for r in size)==512
+pages[58]["metrics"]=[[label+" · 已确认",str(summary30[k]["total"]["confirmed"])+" / 128"] for k,label in zip(modes30,plan30["labels"],strict=True)]
+pages[59]["metrics"]=[[label+" · 回读中位数",format(summary30[k]["total"]["receiptMs"][0],".2f")+" ms"] for k,label in zip(modes30,plan30["labels"],strict=True)]
+pages[60]["examples"]=this30("examples")
+c30=this30("check-results");confirmed30=[sum(e["confirmed"] for row in c30 if row["variant"]==v for e in row["details"] if e["span"]<=16) for v in (0,5)]
+pages[60]["metrics"]=[["单帧 · 短闪确认",str(confirmed30[0])+" / 64"],["双帧 · 短闪确认",str(confirmed30[1])+" / 64"],["主测 · 未归属通知",str(sum(v["notifications"]-v["total"]["notified"] for v in summary30.values()))+" 次"],["插件回归",str(this30("tests")["pass"])+" 项"]]
+def this29(n):return json.loads((root.parent/"direct-readback"/(n+".json")).read_bytes())
+cfg29=this29("plan");raw29=this29("results");t29=raw29["groups"];m29=raw29["summary"]["methods"]
+main29=t29["first"]+t29["second"];assert len(main29)==24
+pages[55]["series"]=[[[dict(seed=r["seed"],**e) for r in sorted(main29,key=lambda x:x["seed"]) if r["method"]==mode for e in r["events"] if e["width"]==w] for mode in cfg29["methods"]] for w in cfg29["widths"]]
+assert all(len(s)==30 for v in pages[55]["series"] for s in v)
+pages[55]["metrics"]=[[label+" · 及时",str(m29[k]["total"]["timely"])+" / 150"] for k,label in zip(cfg29["methods"],cfg29["labels"])]
+pages[56]["metrics"]=[[label+" · 读回中位数",format(m29[k]["reads"][0],".3f")+" ms"] for k,label in zip(cfg29["methods"],cfg29["labels"])]
+pages[57]["metrics"]=[["新旧像素对照",str(sum(x[1] for x in pages[57]["sections"][2]["rows"]))+" 帧"],["字节差异","0"],["分类对照",str(len(this29("filter")))+" 组"],["插件回归",str(this29("tests")["pass"])+" 项"]]
+def this28(n):return json.loads((root.parent/"event-wake"/(n+".json")).read_bytes())
+sample28=this28("results");plan28=this28("plan");groups28=sample28["groups"];main28=groups28["first"]+groups28["second"]
+events28=[[[x for r in main28 if r["method"]==mode for x in r["events"] if x["requested"]==ms] for mode in plan28["methods"]] for ms in plan28["targets"]]
+assert all(len(row)==30 for grp in events28 for row in grp)
+pages[52]["traces"]=events28
+pages[52]["metrics"]=[["帧事件 · 已报告","145 / 150"],["帧事件 · 及时","119 / 150"],["固定 60 · 及时","128 / 150"],["自动轮询 · 及时","94 / 150"]]
+pages[53]["metrics"]=[["帧事件 · 检查","401 帧"],["固定 60 · 检查","3,240 帧"],["帧事件 · 准备 P50","244.09 ms"],["固定 60 · 准备 P50","33.04 ms"]]
+pages[54]["metrics"]=[["独立观察","10 × 60 秒"],["隔离操作","20 组"],["实际点击","10 次"],["重复提交","0 次"]]
+def latest27(n):return json.loads((root.parent/"adaptive-preview"/(n+".json")).read_bytes())
+sample=latest27("results");groups=sample["groups"];names=latest27("plan")["methods"];axis=[]
+for key in ("first","second"):
+    panels=[]
+    for index in range(4):
+        rows={v["method"]:v for v in groups[key] if v["index"]==index}
+        ordered=[]
+        for method in names:
+            r=rows[method];xs=[[v["end"],v["hz"],int(any(not t[2] for t in v["targets"])),v["why"]] for v in r["path"]]
+            ordered.append(dict(starts=r["starts"],switches=r["switches"],frames=xs,wakes=r["events"]))
+        panels.append(ordered)
+    axis.append(panels)
+assert sum(len(r["frames"]) for g in axis for s in g for r in s)==6153
+pages[49]["data"]=axis
+pages[49]["metrics"]=[["间歇场景少取图","46.25%"],["自动 · 运动 P95","38.64 ms"],["自动 · 起动 P95","67.48 ms"],["固定 60 · 起动 P95","32.87 ms"]]
+pages[50]["metrics"]=[["实测窗口尺寸","4 种"],["绘制方式","2 种"],["采集方法","3 种"],["有效 / 尝试","551 / 554"]]
+pages[51]["metrics"]=[["连续观察","60 秒"],["实际反馈","2,231 次"],["句柄范围","362–363"],["隔离回读","120 组"]]
+def read26(n):return json.loads((root.parent/"fast-preview"/(n+".json")).read_bytes())
+import gzip
+series=read26("results");signals=[];methods=read26("plan")["methods"]
+for batch,key in enumerate(("first","second")):
+    for r in series["runs"][key]:
+        record=json.loads(gzip.decompress((root.parent/"fast-preview"/(key+"-"+str(r["index"])+"-"+r["method"]+".run.gz")).read_bytes()))
+        lag=r["startup"];events=[]
+        for o in r["path"]:
+            events.append([round(o["end"]+lag,3),round(o["a"]+lag,3),sum(t[3] is None for t in o["targets"]),sum(t[1]=="candidate" for t in o["targets"])])
+        signals.append(dict(batch=batch,scene=r["index"],mode=methods.index(r["method"]),hz=r["feedback"],changes=r["changeRate"],
+             end=r["ended"]+lag,count=len(r["path"][0]["targets"]),events=events,replace=[round(z-record["requestAt"],3) for z in record["updates"]]))
+assert len(signals)==24 and sum(len(r["events"]) for r in signals)==2728
+pages[46]["signals"]=signals
+pages[46]["metrics"]=[["普通首回 P50","230.92 ms"],["原生 30 首回 P50","43.23 ms"],["60 档反馈","59.67 次/秒"],["60 档布局变化","38.33 次/秒"]]
+pages[47]["metrics"]=[["进程准备 P50","159.88 ms"],["共享缓冲 P50","0.666 ms"],["原生计算 P50","0.203 ms"],["同图重放","144 帧"]]
+pages[47]["bench"]={"launch":read26("transport")["launch"][0],"kernel":read26("native")["ms"][0]}
+pages[48]["metrics"]=[["正式对照","24 段"],["快速档达标","18 / 18"],["负例处理","10 / 10"],["终版补测","11 / 11"]]
+def read25(n):return json.loads((root.parent/"visual-discovery"/(n+".json")).read_bytes())
+trials=read25("viewer");assert len(trials)==46
+for v in trials:
+    raw=json.dumps(v.pop("steps"),separators=(",",":")).encode()
+    encoded=base64.b64encode(gzip.compress(raw,compresslevel=6,mtime=0)).decode()
+    v["blob"]=[encoded[i:i+1080] for i in range(0,len(encoded),1080)]
+pages[43]["trials"]=trials
+pages[43]["metrics"]=[["正式两批","24 段"],["反馈 / 位置","800 / 1,328"],["重复文字漏读","2 段"],["身份不可辨","2 段"]]
+pages[44]["metrics"]=[["默认首次调用","84.42 ms"],["只用 CPU 首次调用","0.066 ms"],["现场反馈 P50","8.96 ms"],["采样间隔 P50","80.03 ms"]]
+pages[45]["events"]=read25("browser-inputs")["rows"]
+pages[45]["metrics"]=[["真实浏览器事件","16 次"],["完整核实","4 组"],["保留未决","4 组"],["提前拦截","8 组"]]
+def trial(n):return json.loads((root.parent/"screen-first"/(n+".json")).read_bytes())
+data24=trial("viewer");assert len(data24)==44
+for record in data24:
+    packed=json.dumps(record.pop("pictures"),separators=(",",":")).encode()
+    encoded=base64.b64encode(gzip.compress(packed,compresslevel=6,mtime=0)).decode()
+    record["blob"]=[encoded[i:i+1080] for i in range(0,len(encoded),1080)]
+pages[40]["samples"]=data24
+f=trial("checks")["summaries"]["main"]
+pages[40]["metrics"]=[["正式无控件窗口",str(f["samples"])+" 段"],["UIA 读取",str(f["uiaCalls"])+" 次"],["找回相似图案","12 / 12"],["本地反馈 P95",f"{f['latency'][1]:.2f} ms"]]
+pages[41]["metrics"]=[["单次预算","360 帧"],["修订后覆盖","2 / 2"],["长时重现","12 / 12"],["派生反例","40 个"]]
+pages[42]["metrics"]=[["隔离试验","90 组"],["仅画布内标记","40 次"],["无回执未决","10 组"],["真实键鼠输入","0 次"]]
+def fresh(n):return json.loads((root.parent/"live-continuity"/(n+".json")).read_bytes())
+live=fresh("viewer-data");assert len(live)==48
+for v in live:
+    data=json.dumps(v.pop("pictures"),separators=(",",":")).encode()
+    encoded=base64.b64encode(gzip.compress(data,compresslevel=7,mtime=0)).decode()
+    v["blob"]=[encoded[i:i+1080] for i in range(0,len(encoded),1080)]
+pages[37]["runs"]=live
+check=fresh("stress");counts=check["counts"]
+pages[37]["metrics"]=[["实际窗口","48 段"],["返回状态",f"{counts['returned']:,} 帧"],["遮挡后重认","6 / 6"],["反馈 P95",f"{check['latency'][1]:.1f} ms"]]
+pages[38]["metrics"]=[["新留出录音","224 条"],["合成 6 dB · 原误触","48 / 48"],["抑噪后误触","3 / 48"],["定位达标","46 / 48"]]
+pages[38]["examples"]=[{k:v for k,v in s.items() if k in ("word","rate","snr","start","end","segments","steady","limited","negativeVAD","negativeSteady","vad","suppressed")} for s in fresh("localized")["rows"]]
+pages[39]["metrics"]=[["原始遮挡","6 段"],["派生反例","30 条"],["策略模拟","25,600 轮"],["新策略","仍为实验"]]
+def current(n):return json.loads((root.parent/"continuous-evidence"/(n+".json")).read_bytes())
+tapes=current("viewer-data");assert len(tapes)==96
+pages[34]["metrics"]=[["两轮独立实录","96 段"],["原始帧",f"{sum(r['n'] for r in tapes):,}"],["补充组完整保留","28 / 30"],["补充组按时停止","18 / 18"]]
+pages[35]["metrics"]=[["新增公开录音","224 条"],["白噪 · 原版检出","30 / 112"],["配对后检出","57 / 112"],["配对后误报","9 / 112"]]
+pages[35]["segments"]=[{k:v for k,v in r.items() if k in ("start","end","word","rate","snr","segments","added","short","combined","fallback")} for r in current("localized")["rows"]]
+stats=current("operations")["summary"]
+pages[36]["metrics"]=[["Edge 结构复查","64 次"],["临时双库",str(stats["n"])+" 组"],["实际写入",str(stats["writes"])+" 次"],["重复或错写","0 次"]]
+pages[36]["messages"]=["一段正常平移提前中止。","目标移动后仍核实当前实例。","按记录实例查找，忽略列表顺序。","目标键不变，实例变化，第二步被拦截。","多个外观候选不再继续。","目标未返回，第二步未发出。","未用过期读数作依据。","已经完成的第一步不自动撤回。","应用来源不符，保留首步。","同一记录重复不能明确定位。","丢失独立回执，不重发。","三段局部遮挡导致提前中止。"]
+def latest(n):return json.loads((root.parent/"object-feedback"/(n+".json")).read_bytes())
+appear=latest("evidence")
+for item in appear["examples"]:
+    for field in ("before","same","second"):
+        s=item[field];item[field]=[s[i:i+800] for i in range(0,len(s),800)]
+pages[31]["cases"]=appear["examples"]
+pages[31]["metrics"]=[["实测片段",str(appear["matched"])+" 段"],["原始画面",f"{appear['frames']:,} 帧"],["按条件中断",str(appear["stopped"])+" 段"],["细节错接","0 / 24"]]
+pages[32]["group"]=latest("confirmation-results")
+pages[32]["metrics"]=[["初测新录音","224 条"],["补充新录音","224 条"],["支持性复核少误报","1 次"],["相应少检出","8 次"]]
+tx=latest("actions")
+pages[33]["metrics"]=[["受控模拟",str(tx["n"])+" 组"],["实际字段写入",str(tx["writes"])+" 次"],["缺凭据未决",str(tx["counts"]["uncertain"])+" 组"],["重复或错写","0 次"]]
+pages[33]["notes"]=["按当前值和身份核对两个字段。","值已匹配，仅核对，无写入。","通知缺失时由独立回执核实。","结构来源在写入前拒绝。","组合已变，旧授权不可延续。","开始前停止，未发出写入。","只保留已经完成的第一步。","先核实首步已提交，再重获测试授权。","终值正确也不能替代回执，保持未决。","只有应用明确拒绝才能进入后续重试判断。","过期的结构读数在写入前被拒绝。","外观中断是额外停止条件，不是业务核验。","业务对象变更，第二步停止。","判断过期后不再派发第二步。"]
+def this_round(n):return json.loads((root.parent/"feedback-loop"/(n+".json")).read_bytes())
+trials=this_round("cross-check")["panel"]
+pages[28]["cases"]={k:v["witness"] for k,v in trials.items()}
+cases=[this_round(k+"-panel")["native"]["arms"] for k in ("first","second")]
+def value(name,k):return sum(d[name][k] for d in cases)
+pages[28]["metrics"]=[["主试验窗口","128 次"],["每种方法","358 个目标"],["比固定少抓",str(value("uniform","reads")-value("discover","reads"))+" 帧"],["比固定多及时",str(value("discover","timely")-value("uniform","timely"))+" 个"]]
+pages[29]["metrics"]=[["首次模拟","480 段"],["换位模拟","600 段"],["额外实采","40 次"],["快速断开","未采用"]]
+pages[30]["examples"]=[{k:v for k,v in x.items() if k!="source"} for x in this_round("onsets")["rows"]]
+pages[30]["metrics"]=[["新录音","224 条"],["6 dB 白噪 · 原版","39 / 112"],["合并检出","55 / 112"],["新增误报","3 条"]]
+older=root.parent/"live-advisors"
+def batch(n):return json.loads((root.parent/"auto-observe"/(n+".json")).read_bytes())
+for name,tag in [("main","panel"),("guard","guard")]:
+    pages[25][name]=[batch(k+"-"+tag) for k in ("first","second")]
+def overall(arm,key):return sum(r["native"]["arms"][arm][key] for r in pages[25]["main"])
+pages[25]["metrics"]=[["主试验 + 补充试验","96 + 48 次"],["主试验目标",str(overall("auto","events"))+" 个"],["自动较固定少抓",str(overall("fixed80","reads")-overall("auto","reads"))+" 帧"],["自动较固定多及时",str(overall("auto","timely")-overall("fixed80","timely"))+" 个"]]
+a,b=[batch(k+"-align-score") for k in ("first","second")]
+pages[26]["metrics"]=[["初次对照","720 条"],["独立复验","960 条"],["较固定多及时",str(sum(q["arms"]["auto"]["timely"]-q["arms"]["fixed"]["timely"] for q in (a,b)))+" 个"],["校时适用范围","回放试验"]]
+speech=batch("new-voice");regions=batch("onsets")
+pages[27]["examples"]=[{k:v for k,v in r.items() if k!="source"} for r in regions["rows"]]
+pages[27]["metrics"]=[["新增录音",str(speech["n"])+" 条"],["局部窗 / 步长","480 / 160 ms"],["18 dB 区间交叠","43 / 48"],["6 dB 区间交叠","17 / 48"]]
+measurements=[json.loads((older/(s+"-panel.json")).read_bytes()) for s in ("first","second")]
+pages[22]["measurements"]=measurements
+def total(k,field):return sum(doc["native"]["arms"][k][field] for doc in measurements)
+pages[22]["metrics"]=[["窗口试验",str(sum(doc["n"] for doc in measurements)*4)+" 次"],["每种策略的信号",str(total("periodic","events"))+" 个"],["周期比固定少读",str(total("fixed80","reads")-total("periodic","reads"))+" 帧"],["两批及时净增",str(total("periodic","timely")-total("fixed80","timely"))+" 个"]]
+cpu=json.loads((older/"compute.json").read_bytes())["summary"]
+pages[23]["metrics"]=[["新时序","1,024 条"],["单速 · 每步",format(cpu[0]["p50"],".3f")+" ms"],["事件 · 每步",format(cpu[2]["p50"],".3f")+" ms"],["同输入计算节省",format(1-cpu[2]["ratioToDual1"],".1%")]]
+audio=json.loads((older/"fresh-voice.json").read_bytes())
+head=audio["clean"]["temporal"]
+pages[24]["metrics"]=[["新增录音",str(audio["n"])+" 条"],["17 版语音命中",str(audio["clean"]["v17"]["voice"])+" / 64"],["补检后语音命中",str(head["voice"])+" / 64"],["未知误报",str(head["unknownFP"])+" / 64"]]
+compare=json.loads((root.parent/"candidate-review/comparisons.json").read_bytes());pages[20]["compare"]=compare
+pages[19]["metrics"]=[["复核判断",str(len(pages[19]["sections"][0]["rows"]))+" 项"],["新周期事件","2,151"],["新录音","197 条"],["默认改动","0 项"]]
+pages[20]["metrics"]=[["成对比较",str(len(compare))+" 组"],["历史分析","22 组"],["新增比较","6 组"],["配对重采样","5,000 次"]]
+pages[21]["metrics"]=[["独立窗口","2 批"],["合成时序","1,024 条"],["前缀分片流","8,000 条"],["预填场景","144 组"]]
+refs={r[0] for r in parts[7][3]}
+assert all(r[0] in positions and r[-1] in refs for r in pages[19]["sections"][0]["rows"])
+encoded=json.dumps(pages,ensure_ascii=False,separators=(",",":"),allow_nan=False).replace("<",chr(92)+"u003c")
+payload="JSON.parse([\n"+",\n".join(json.dumps(encoded[i:i+870],ensure_ascii=False) for i in range(0,len(encoded),870))+"\n].join(\"\"))"
+packed=json.dumps(tapes,ensure_ascii=True,separators=(",",":")).replace("<",chr(92)+"u003c")
+data="all[34].tapes=JSON.parse([\n"+",\n".join(json.dumps(packed[k:k+1024]) for k in range(0,len(packed),1024))+"\n].join(\"\"))"
+payload+= "\n"+data
+html=(root/"tables.template.html").read_text(encoding="utf-8").replace("/* TABLE_DATA */null",payload)
+dest=base/"Pulse_重点表速览_39.html"
+if "--build" in sys.argv:
+    with dest.open("x",encoding="utf-8",newline="\n") as f:f.write(html)
+else:assert dest.read_text(encoding="utf-8")==html
+print(len(pages),"tabs",sum(len(s["rows"]) for page in pages for s in page["sections"]),"rows")

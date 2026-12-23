@@ -1,0 +1,10010 @@
+{
+ "source": "070a1f14d29a75a1f285ab4b065b3be16a061b006e3ad9947354664c7ae01668",
+ "inputs": {
+  "live-lock.json": "be28df4418afe1e9f76b36915906a62d7b918dd9e82598debb638b51a5d02549",
+  "first-capture.json": "e5079e418e6ec9a7b297229aa0b49ec75aa74218b9145a329238abbb761734ba",
+  "first-0-fast-0.run.gz": "929b83693d47329ba19d597843fa87e2586e70f5645809ec8e6ce1213f5c8530",
+  "first-0-careful-0.run.gz": "b50cbfbd4e16e745f929a77fc6d0acf06a07b3cc2a85c2d1219dfca5f0f1fa88",
+  "first-1-careful-0.run.gz": "b0dd252afb58dcb555d4bbd43a1c7a5699ae3c8fd210955139d21698defc973c",
+  "first-1-fast-0.run.gz": "887ba9076133ceb476a943edce8491e15992f968635888cbcb45813a303e2f40",
+  "first-2-fast-0.run.gz": "6df865da4b566a335a672958a37c8675ec817e383053119bada75c0b2bcad6f0",
+  "first-2-careful-0.run.gz": "ed52c16fabf023d4c19431aba8fbac3cbf177eac7f9bbb8664b2ebe90edeb7c0",
+  "second-capture.json": "057f4215b3905521cf8688515b259438260b4b55609cf08dfacceea6b7c67603",
+  "second-0-fast-0.run.gz": "b2e45734a48eba0076c576d0bb552b29e57953bb1bd5cf83b7ba8b77dd7f219a",
+  "second-0-careful-0.run.gz": "5f9565002baf80c633798b45559c7a3f04013eda7914b5a7f8155c8bc24bc62f",
+  "second-1-careful-0.run.gz": "0afe1b5d733f8849a49c44a2108ee0276e7e8f4320112b4124a165ca37603028",
+  "second-1-fast-0.run.gz": "ee42aeb12c03af16ea2f07802f4e7ab245f19894853e22c446e2544ff623117a",
+  "second-2-fast-0.run.gz": "09fc265ebda0b9d9beb7eb9765a77374b689d63bdae07a2a6f4eeb6e95109062",
+  "second-2-careful-0.run.gz": "72062a7ff978869f00e13de04f825ab443a642e963da9357fd789941d2edf8ee",
+  "check-lock.json": "e6c7cdd030439a41ea9e1da953b278b79041da7ab183a51d8beb0dd0a2952065",
+  "check-capture.json": "4c7b0c53baa16fe141b9f045dc7a7cbcb85c017d118033f43ef378724a6c557b",
+  "check-0-fast-10.run.gz": "3f2c3d300f0c4cc9bfc1eac77abb90ddde66fd9ed0d131bd23412185c3510fdb",
+  "check-1-fast-10.run.gz": "7e0e8c42fbe0c2a02a58260d2dcc004b27265203b99172b29ca031743d1936b5",
+  "check-2-fast-10.run.gz": "870c275116bc82d119939242c5e2f6897e3dfbfd474e1fbc57a9eea6394b1429"
+ },
+ "records": [
+  {
+   "file": "first-0-fast-0.run.gz",
+   "seed": 34100,
+   "size": 0,
+   "frames": 528
+  },
+  {
+   "file": "first-0-careful-0.run.gz",
+   "seed": 34100,
+   "size": 0,
+   "frames": 524
+  },
+  {
+   "file": "first-1-careful-0.run.gz",
+   "seed": 34101,
+   "size": 1,
+   "frames": 514
+  },
+  {
+   "file": "first-1-fast-0.run.gz",
+   "seed": 34101,
+   "size": 1,
+   "frames": 521
+  },
+  {
+   "file": "first-2-fast-0.run.gz",
+   "seed": 34102,
+   "size": 2,
+   "frames": 505
+  },
+  {
+   "file": "first-2-careful-0.run.gz",
+   "seed": 34102,
+   "size": 2,
+   "frames": 491
+  },
+  {
+   "file": "second-0-fast-0.run.gz",
+   "seed": 34200,
+   "size": 0,
+   "frames": 528
+  },
+  {
+   "file": "second-0-careful-0.run.gz",
+   "seed": 34200,
+   "size": 0,
+   "frames": 528
+  },
+  {
+   "file": "second-1-careful-0.run.gz",
+   "seed": 34201,
+   "size": 1,
+   "frames": 519
+  },
+  {
+   "file": "second-1-fast-0.run.gz",
+   "seed": 34201,
+   "size": 1,
+   "frames": 509
+  },
+  {
+   "file": "second-2-fast-0.run.gz",
+   "seed": 34202,
+   "size": 2,
+   "frames": 499
+  },
+  {
+   "file": "second-2-careful-0.run.gz",
+   "seed": 34202,
+   "size": 2,
+   "frames": 501
+  },
+  {
+   "file": "check-0-fast-10.run.gz",
+   "seed": 34400,
+   "size": 0,
+   "frames": 540
+  },
+  {
+   "file": "check-1-fast-10.run.gz",
+   "seed": 34401,
+   "size": 1,
+   "frames": 521
+  },
+  {
+   "file": "check-2-fast-10.run.gz",
+   "seed": 34402,
+   "size": 2,
+   "frames": 510
+  }
+ ],
+ "scores": [
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1407421
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 731110
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1789605
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 897176
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1886200
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 935141
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1984686
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 974808
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 9,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2058581
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 5,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 1013483
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1407421
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 731110
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1789605
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 897176
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1886200
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 935141
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1984686
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 974808
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2122319
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 1058034
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1407421
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 731110
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1789605
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 897176
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1886200
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 935141
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1984686
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 974808
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 8,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2122319
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 1058034
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1363901
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 687590
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1746085
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 853656
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1842680
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 891621
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1941166
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 931288
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 9,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2015061
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 5,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 969963
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1363901
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 687590
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1746085
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 853656
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1842680
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 891621
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1941166
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 931288
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2078799
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 1014514
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1363901
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 687590
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1746085
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 853656
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1842680
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 891621
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1941166
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 931288
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 10,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2078799
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 1014514
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1337301
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1719485
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1816080
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1914566
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 9,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1988461
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 5,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 943363
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1337301
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1719485
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1816080
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1914566
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2052199
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 987914
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1337301
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 279700
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1719485
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 374883
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1816080
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 399759
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1914566
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 431669
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 12,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 2052199
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 466889
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 987914
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 1737666
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 680065
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2119850
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 775248
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2216445
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 800124
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2314931
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 832034
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 9,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2388826
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 867254
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 5,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 943363
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 1737666
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 680065
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2119850
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 775248
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2216445
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 800124
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2314931
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 832034
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2452564
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 867254
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 987914
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 1737666
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 680065
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2119850
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 775248
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 517546
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2216445
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 800124
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 551300
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2314931
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 832034
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 578209
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2452564
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 867254
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 987914
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2216153
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 847107
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2598337
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 968042
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2694932
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1001796
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2793418
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1028705
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 9,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2867313
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1028705
+    },
+    {
+     "n": 120,
+     "miss": 5,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 943363
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2216153
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 847107
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2598337
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 968042
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2694932
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1001796
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2793418
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1028705
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2931051
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1047892
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 987914
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 52,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2216153
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 847107
+    },
+    {
+     "n": 120,
+     "miss": 20,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 660990
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 27,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2598337
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 968042
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 827056
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 21,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2694932
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1001796
+    },
+    {
+     "n": 120,
+     "miss": 9,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 865021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 15,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2793418
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1028705
+    },
+    {
+     "n": 120,
+     "miss": 7,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 904688
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2931051
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1047892
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 987914
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 60,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2422015
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 28,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 842652
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 35,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2804199
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 19,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1008718
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 29,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2900794
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 17,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1046683
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 23,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2999280
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 15,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1086350
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 17,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 3073175
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 13,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1125025
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 60,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2422015
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 28,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 842652
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 35,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2804199
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 19,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1008718
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 29,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2900794
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 17,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1046683
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 23,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2999280
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 15,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1086350
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 14,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 3136913
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1169576
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 60,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2422015
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 28,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 842652
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 35,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2804199
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 19,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1008718
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 29,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2900794
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 17,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1046683
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 23,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 2999280
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 15,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1086350
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 18,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 14,
+    "bad": 23,
+    "unknown": 2,
+    "delayUs": 3136913
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 11,
+     "bad": 13,
+     "unknown": 2,
+     "delayUs": 1169576
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 2572610
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 993247
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 2954794
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1159313
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3051389
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1197278
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3149875
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1236945
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3223770
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1275620
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 2572610
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 993247
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 2954794
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1159313
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3051389
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1197278
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3149875
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1236945
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3287508
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1320171
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 2572610
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 993247
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 2954794
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1159313
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3051389
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1197278
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3149875
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1236945
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 20,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 16,
+    "unknown": 0,
+    "delayUs": 3287508
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 6,
+     "unknown": 0,
+     "delayUs": 1320171
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2623164
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1043801
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3005348
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1209867
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3101943
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1247832
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3200429
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1287499
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3274324
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1326174
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2623164
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1043801
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3005348
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1209867
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3101943
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1247832
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3200429
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1287499
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3338062
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1370725
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2623164
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1043801
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3005348
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1209867
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3101943
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1247832
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3200429
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1287499
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3338062
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1370725
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2643686
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1064323
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3025870
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1230389
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3122465
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1268354
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3220951
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1308021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3294846
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1346696
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2643686
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1064323
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3025870
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1230389
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3122465
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1268354
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3220951
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1308021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3358584
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1391247
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2643686
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1064323
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3025870
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1230389
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3122465
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1268354
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3220951
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1308021
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 24,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3358584
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1391247
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 26,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 28,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 30,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 32,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 34,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 36,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 38,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 52,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 52,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 52,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 52,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 52,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 16,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3300924
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 12,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1352774
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 72,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 72,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 72,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 72,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 96,
+    "maxUncertain": 0
+   },
+   "all": {
+    "n": 360,
+    "miss": 59,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 2649764
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 708056
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 871307
+    },
+    {
+     "n": 120,
+     "miss": 27,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1070401
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 96,
+    "maxUncertain": 1
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 96,
+    "maxUncertain": 2
+   },
+   "all": {
+    "n": 360,
+    "miss": 28,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3128543
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 828115
+    },
+    {
+     "n": 120,
+     "miss": 6,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1025996
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1274432
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 96,
+    "maxUncertain": 3
+   },
+   "all": {
+    "n": 360,
+    "miss": 22,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3227029
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 860025
+    },
+    {
+     "n": 120,
+     "miss": 4,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1052905
+    },
+    {
+     "n": 120,
+     "miss": 14,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1314099
+    }
+   ]
+  },
+  {
+   "config": {
+    "budgetMs": 40,
+    "withinMs": 96,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1397325
+    }
+   ]
+  }
+ ],
+ "fixed": {
+  "detail": {
+   "config": null,
+   "all": {
+    "n": 360,
+    "miss": 51,
+    "bad": 46,
+    "unknown": 2,
+    "delayUs": 1338015
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 15,
+     "unknown": 0,
+     "delayUs": 271256
+    },
+    {
+     "n": 120,
+     "miss": 16,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 396611
+    },
+    {
+     "n": 120,
+     "miss": 19,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 670148
+    }
+   ]
+  },
+  "review": {
+   "config": {
+    "withinMs": 52,
+    "recover": true
+   },
+   "all": {
+    "n": 360,
+    "miss": 34,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3031948
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 803239
+    },
+    {
+     "n": 120,
+     "miss": 8,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 992242
+    },
+    {
+     "n": 120,
+     "miss": 18,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1236467
+    }
+   ]
+  },
+  "fast": {
+   "config": {
+    "budgetMs": 14,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 6,
+    "bad": 36,
+    "unknown": 2,
+    "delayUs": 2452564
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 867254
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 14,
+     "unknown": 0,
+     "delayUs": 597396
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 17,
+     "unknown": 2,
+     "delayUs": 987914
+    }
+   ]
+  },
+  "careful": {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "all": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3338062
+   },
+   "sizes": [
+    {
+     "n": 120,
+     "miss": 0,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 895245
+    },
+    {
+     "n": 120,
+     "miss": 3,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1072092
+    },
+    {
+     "n": 120,
+     "miss": 10,
+     "bad": 5,
+     "unknown": 0,
+     "delayUs": 1370725
+    }
+   ]
+  }
+ },
+ "profiles": {
+  "speed": {
+   "config": {
+    "budgetMs": 16,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "trainCost": 28.323824,
+   "train": {
+    "n": 360,
+    "miss": 6,
+    "bad": 28,
+    "unknown": 2,
+    "delayUs": 2931051
+   },
+   "folds": [
+    {
+     "config": {
+      "budgetMs": 16,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 34.807121,
+     "train": {
+      "n": 240,
+      "miss": 6,
+      "bad": 23,
+      "unknown": 2,
+      "delayUs": 2035806
+     },
+     "size": 0,
+     "held": {
+      "n": 120,
+      "miss": 0,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 895245
+     },
+     "heldCost": 15.357229
+    },
+    {
+     "config": {
+      "budgetMs": 14,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 27.011467,
+     "train": {
+      "n": 240,
+      "miss": 3,
+      "bad": 22,
+      "unknown": 2,
+      "delayUs": 1855168
+     },
+     "size": 1,
+     "held": {
+      "n": 120,
+      "miss": 3,
+      "bad": 14,
+      "unknown": 0,
+      "delayUs": 597396
+     },
+     "heldCost": 31.634117
+    },
+    {
+     "config": {
+      "budgetMs": 40,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 22.712523,
+     "train": {
+      "n": 240,
+      "miss": 3,
+      "bad": 10,
+      "unknown": 0,
+      "delayUs": 1967337
+     },
+     "size": 2,
+     "held": {
+      "n": 120,
+      "miss": 10,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 1397325
+     },
+     "heldCost": 63.299896
+    }
+   ],
+   "held": {
+    "n": 360,
+    "miss": 13,
+    "bad": 24,
+    "unknown": 0,
+    "delayUs": 2889966
+   },
+   "cvCost": 36.763747,
+   "fixedCost": {
+    "detail": 89.186174,
+    "review": 64.022006,
+    "fast": 28.55235,
+    "careful": 36.130814
+   }
+  },
+  "balanced": {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "trainCost": 27.146049,
+   "train": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3338062
+   },
+   "folds": [
+    {
+     "config": {
+      "budgetMs": 22,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 31.889672,
+     "train": {
+      "n": 240,
+      "miss": 13,
+      "bad": 10,
+      "unknown": 0,
+      "delayUs": 2442817
+     },
+     "size": 0,
+     "held": {
+      "n": 120,
+      "miss": 0,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 895245
+     },
+     "heldCost": 17.658802
+    },
+    {
+     "config": {
+      "budgetMs": 22,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 28.468594,
+     "train": {
+      "n": 240,
+      "miss": 10,
+      "bad": 10,
+      "unknown": 0,
+      "delayUs": 2265970
+     },
+     "size": 1,
+     "held": {
+      "n": 120,
+      "miss": 3,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 1072092
+     },
+     "heldCost": 24.500958
+    },
+    {
+     "config": {
+      "budgetMs": 40,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 21.07988,
+     "train": {
+      "n": 240,
+      "miss": 3,
+      "bad": 10,
+      "unknown": 0,
+      "delayUs": 1967337
+     },
+     "size": 2,
+     "held": {
+      "n": 120,
+      "miss": 10,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 1397325
+     },
+     "heldCost": 39.555469
+    }
+   ],
+   "held": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "cvCost": 27.23841,
+   "fixedCost": {
+    "detail": 58.534774,
+    "review": 37.749819,
+    "fast": 31.849181,
+    "careful": 27.146049
+   }
+  },
+  "quiet": {
+   "config": {
+    "budgetMs": 22,
+    "withinMs": 72,
+    "maxUncertain": 4
+   },
+   "trainCost": 30.239691,
+   "train": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3338062
+   },
+   "folds": [
+    {
+     "config": {
+      "budgetMs": 22,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 32.611503,
+     "train": {
+      "n": 240,
+      "miss": 13,
+      "bad": 10,
+      "unknown": 0,
+      "delayUs": 2442817
+     },
+     "size": 0,
+     "held": {
+      "n": 120,
+      "miss": 0,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 895245
+     },
+     "heldCost": 25.496068
+    },
+    {
+     "config": {
+      "budgetMs": 22,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 30.900964,
+     "train": {
+      "n": 240,
+      "miss": 10,
+      "bad": 10,
+      "unknown": 0,
+      "delayUs": 2265970
+     },
+     "size": 1,
+     "held": {
+      "n": 120,
+      "miss": 3,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 1072092
+     },
+     "heldCost": 28.917146
+    },
+    {
+     "config": {
+      "budgetMs": 40,
+      "withinMs": 72,
+      "maxUncertain": 4
+     },
+     "trainCost": 27.206607,
+     "train": {
+      "n": 240,
+      "miss": 3,
+      "bad": 10,
+      "unknown": 0,
+      "delayUs": 1967337
+     },
+     "size": 2,
+     "held": {
+      "n": 120,
+      "miss": 10,
+      "bad": 5,
+      "unknown": 0,
+      "delayUs": 1397325
+     },
+     "heldCost": 36.444401
+    }
+   ],
+   "held": {
+    "n": 360,
+    "miss": 13,
+    "bad": 15,
+    "unknown": 0,
+    "delayUs": 3364662
+   },
+   "cvCost": 30.285872,
+   "fixedCost": {
+    "detail": 80.378498,
+    "review": 35.541576,
+    "fast": 55.92459,
+    "careful": 30.239691
+   }
+  }
+ }
+}

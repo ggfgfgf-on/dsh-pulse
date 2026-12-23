@@ -1,0 +1,2656 @@
+{
+ "calls": 264,
+ "totals": {
+  "corroborated": 192,
+  "changed_effect": 6,
+  "stopped_effect": 18,
+  "not_applied": 24,
+  "unresolved": 12,
+  "conflict": 6,
+  "in_flight": 6
+ },
+ "blocked": 6,
+ "opened": 0,
+ "results": [
+  {
+   "case": "delayed",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeAccepted",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "changed_effect",
+   "late": true,
+   "review": true
+  },
+  {
+   "case": "changeAccepted",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "changed_effect",
+   "late": true,
+   "review": true
+  },
+  {
+   "case": "failBranch",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopAccepted",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "drift",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 2,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashQueue",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "expired",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "priorRev",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopPublished",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "priorRev",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopPublished",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "expired",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "wrongReceipt",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "conflict",
+   "late": false,
+   "review": true
+  },
+  {
+   "case": "expired",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "wrongReceipt",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "conflict",
+   "late": false,
+   "review": true
+  },
+  {
+   "case": "branch",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeAccepted",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "changed_effect",
+   "late": true,
+   "review": true
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "changeAccepted",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "changed_effect",
+   "late": true,
+   "review": true
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashQueue",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44105,
+   "op": "b",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44105,
+   "op": "b",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44105,
+   "op": "b",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopPublished",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopAccepted",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "stopQueue",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44101,
+   "op": "b",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44101,
+   "op": "b",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44101,
+   "op": "b",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44104,
+   "op": "b",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44104,
+   "op": "b",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44104,
+   "op": "b",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "priorRev",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "failBranch",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "wrongReceipt",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "conflict",
+   "late": false,
+   "review": true
+  },
+  {
+   "case": "drift",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "lateLock",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "in_flight",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "lateLock",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "in_flight",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashQueue",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "wrongReceipt",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "conflict",
+   "late": false,
+   "review": true
+  },
+  {
+   "case": "lateLock",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "in_flight",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "drift",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopAccepted",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "priorRev",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopPublished",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashQueue",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "lateLock",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "in_flight",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopQueue",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "wrongReceipt",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "conflict",
+   "late": false,
+   "review": true
+  },
+  {
+   "case": "retry",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 2,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "lateLock",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "in_flight",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44102,
+   "op": "b",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44102,
+   "op": "b",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44102,
+   "op": "b",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "expired",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "failBranch",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 2,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44103,
+   "op": "b",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44103,
+   "op": "b",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44103,
+   "op": "b",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopAccepted",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopQueue",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "wrongReceipt",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "conflict",
+   "late": false,
+   "review": true
+  },
+  {
+   "case": "branch",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "stopPublished",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "failBranch",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopQueue",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "drift",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopAccepted",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 2,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "drift",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "priorRev",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "expired",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeAccepted",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "changed_effect",
+   "late": true,
+   "review": true
+  },
+  {
+   "case": "crashQueue",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "failBranch",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "lateLock",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "in_flight",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "branch",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44104,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "delayed",
+   "seed": 44104,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 2,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopQueue",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashThird",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 2,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "retry",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "drift",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44102,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44102,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopQueue",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopAccepted",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": true,
+   "review": false
+  },
+  {
+   "case": "priorRev",
+   "seed": 44104,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeAccepted",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "changed_effect",
+   "late": true,
+   "review": true
+  },
+  {
+   "case": "crashQueue",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44101,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44101,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "normal",
+   "seed": 44101,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44103,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44103,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44103,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "failBranch",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "not_applied",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44100,
+   "op": "b",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44100,
+   "op": "b",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44100,
+   "op": "b",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "stopPublished",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "stopped_effect",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44105,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44105,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44105,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44100,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44100,
+   "op": "a",
+   "step": 2,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "replay",
+   "seed": 44100,
+   "op": "a",
+   "step": 3,
+   "attempt": 1,
+   "result": "corroborated",
+   "late": false,
+   "review": false
+  },
+  {
+   "case": "expired",
+   "seed": 44102,
+   "op": "a",
+   "step": 1,
+   "attempt": 1,
+   "result": "unresolved",
+   "late": false,
+   "review": false
+  }
+ ]
+}

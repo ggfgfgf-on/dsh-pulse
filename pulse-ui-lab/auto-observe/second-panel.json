@@ -1,0 +1,592 @@
+{
+  "split": "second",
+  "source": "b4f8161bed625274b2af481b627ae4c65e4b6ee7f8cbf60f6fc9ee156cb8a7ae",
+  "seal": "29ec5f0fac52dbcf725a2db7252174049f3cb4fada6714bc1a93ac5bc5fa11f8",
+  "n": 16,
+  "evidence": {
+    "fixed80": {
+      "frames": 493,
+      "accepted": 493,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "standard": 488
+      },
+      "endMs": [
+        12.5515,
+        30.070155
+      ],
+      "pacingErrorMs": [
+        0.5198,
+        12.05504
+      ]
+    },
+    "periodic": {
+      "frames": 487,
+      "accepted": 487,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "layout": 320,
+        "acquiring": 53,
+        "phase": 4,
+        "locked": 102,
+        "late": 1
+      },
+      "endMs": [
+        14.9295,
+        31.885385
+      ],
+      "pacingErrorMs": [
+        0.50035,
+        12.33335
+      ]
+    },
+    "auto": {
+      "frames": 488,
+      "accepted": 488,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "acquiring": 112,
+        "unlinked": 203,
+        "tracked": 149,
+        "lost": 17
+      },
+      "endMs": [
+        13.4904,
+        30.2337
+      ],
+      "pacingErrorMs": [
+        0.4931,
+        12.0561
+      ]
+    }
+  },
+  "conditions": {
+    "colored": {
+      "arms": {
+        "fixed80": {
+          "events": 52,
+          "ok": 15,
+          "timely": 15,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 16,
+          "reads": 123,
+          "by50": 0.288462,
+          "miss": 37,
+          "cost": 222.713313,
+          "p50": 34.7031,
+          "p95": 43.80064,
+          "readsPerSecond": 12.349398
+        },
+        "periodic": {
+          "events": 52,
+          "ok": 12,
+          "timely": 10,
+          "invalid": 0,
+          "late": 5,
+          "boundary": 13,
+          "reads": 122,
+          "by50": 0.192308,
+          "miss": 40,
+          "cost": 238.23174,
+          "p50": 28.32015,
+          "p95": 55.583175,
+          "readsPerSecond": 12.248996
+        },
+        "auto": {
+          "events": 52,
+          "ok": 34,
+          "timely": 33,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 12,
+          "reads": 122,
+          "by50": 0.634615,
+          "miss": 18,
+          "cost": 121.943217,
+          "p50": 23.35785,
+          "p95": 46.118425,
+          "readsPerSecond": 12.248996
+        }
+      },
+      "tracked": 73,
+      "decisions": 122,
+      "drops": 4
+    },
+    "reverse": {
+      "arms": {
+        "fixed80": {
+          "events": 45,
+          "ok": 11,
+          "timely": 11,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 12,
+          "reads": 121,
+          "by50": 0.244444,
+          "miss": 34,
+          "cost": 233.725391,
+          "p50": 24.0685,
+          "p95": 45.75395,
+          "readsPerSecond": 12.148594
+        },
+        "periodic": {
+          "events": 45,
+          "ok": 13,
+          "timely": 13,
+          "invalid": 0,
+          "late": 4,
+          "boundary": 9,
+          "reads": 121,
+          "by50": 0.288889,
+          "miss": 32,
+          "cost": 221.893227,
+          "p50": 27.4975,
+          "p95": 41.94674,
+          "readsPerSecond": 12.148594
+        },
+        "auto": {
+          "events": 45,
+          "ok": 16,
+          "timely": 16,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 14,
+          "reads": 115,
+          "by50": 0.355556,
+          "miss": 29,
+          "cost": 204.377187,
+          "p50": 31.64305,
+          "p95": 37.839575,
+          "readsPerSecond": 11.546185
+        }
+      },
+      "tracked": 41,
+      "decisions": 115,
+      "drops": 4
+    },
+    "jump": {
+      "arms": {
+        "fixed80": {
+          "events": 56,
+          "ok": 13,
+          "timely": 11,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 13,
+          "reads": 122,
+          "by50": 0.196429,
+          "miss": 43,
+          "cost": 237.570264,
+          "p50": 25.0066,
+          "p95": 51.6976,
+          "readsPerSecond": 12.248996
+        },
+        "periodic": {
+          "events": 56,
+          "ok": 11,
+          "timely": 11,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 18,
+          "reads": 122,
+          "by50": 0.196429,
+          "miss": 45,
+          "cost": 246.784425,
+          "p50": 27.64,
+          "p95": 43.78245,
+          "readsPerSecond": 12.248996
+        },
+        "auto": {
+          "events": 56,
+          "ok": 31,
+          "timely": 29,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 7,
+          "reads": 122,
+          "by50": 0.517857,
+          "miss": 25,
+          "cost": 151.585718,
+          "p50": 31.5524,
+          "p95": 46.6688,
+          "readsPerSecond": 12.248996
+        }
+      },
+      "tracked": 26,
+      "decisions": 122,
+      "drops": 7
+    },
+    "unrelated": {
+      "arms": {
+        "fixed80": {
+          "events": 41,
+          "ok": 8,
+          "timely": 8,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 13,
+          "reads": 122,
+          "by50": 0.195122,
+          "miss": 33,
+          "cost": 246.687393,
+          "p50": 25.3862,
+          "p95": 35.188645,
+          "readsPerSecond": 12.248996
+        },
+        "periodic": {
+          "events": 41,
+          "ok": 13,
+          "timely": 13,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 10,
+          "reads": 115,
+          "by50": 0.317073,
+          "miss": 28,
+          "cost": 214.438624,
+          "p50": 25.747,
+          "p95": 43.65756,
+          "readsPerSecond": 11.546185
+        },
+        "auto": {
+          "events": 41,
+          "ok": 11,
+          "timely": 10,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 8,
+          "reads": 122,
+          "by50": 0.243902,
+          "miss": 30,
+          "cost": 227.785602,
+          "p50": 25.1643,
+          "p95": 48.19675,
+          "readsPerSecond": 12.248996
+        }
+      },
+      "tracked": 9,
+      "decisions": 122,
+      "drops": 2
+    }
+  },
+  "returns": [
+    {
+      "seed": 196000,
+      "kind": "colored",
+      "first": 924.6562,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196001,
+      "kind": "reverse",
+      "first": 1250.0536,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196002,
+      "kind": "jump",
+      "first": 1845.802,
+      "afterGap": 505.802,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196003,
+      "kind": "unrelated",
+      "first": 593.1678,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196004,
+      "kind": "colored",
+      "first": 688.9028,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196005,
+      "kind": "reverse",
+      "first": 778.8879,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196006,
+      "kind": "jump",
+      "first": 841.4921,
+      "afterGap": 695.3009,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196007,
+      "kind": "unrelated",
+      "first": null,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196008,
+      "kind": "colored",
+      "first": 752.079,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196009,
+      "kind": "reverse",
+      "first": 934.5117,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196010,
+      "kind": "jump",
+      "first": 528.9935,
+      "afterGap": 556.225,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196011,
+      "kind": "unrelated",
+      "first": null,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196012,
+      "kind": "colored",
+      "first": 579.4623,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196013,
+      "kind": "reverse",
+      "first": 1080.937,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196014,
+      "kind": "jump",
+      "first": 523.4362,
+      "afterGap": 618.2166,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 196015,
+      "kind": "unrelated",
+      "first": null,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    }
+  ],
+  "native": {
+    "arms": {
+      "fixed80": {
+        "events": 194,
+        "ok": 47,
+        "timely": 45,
+        "invalid": 0,
+        "late": 4,
+        "boundary": 54,
+        "reads": 488,
+        "by50": 0.231959,
+        "miss": 147,
+        "cost": 234.622953,
+        "p50": 25.8034,
+        "p95": 47.34348,
+        "readsPerSecond": 12.248996
+      },
+      "periodic": {
+        "events": 194,
+        "ok": 49,
+        "timely": 47,
+        "invalid": 0,
+        "late": 11,
+        "boundary": 50,
+        "reads": 480,
+        "by50": 0.242268,
+        "miss": 145,
+        "cost": 231.882253,
+        "p50": 27.4975,
+        "p95": 48.77312,
+        "readsPerSecond": 12.048193
+      },
+      "auto": {
+        "events": 194,
+        "ok": 92,
+        "timely": 88,
+        "invalid": 0,
+        "late": 5,
+        "boundary": 41,
+        "reads": 481,
+        "by50": 0.453608,
+        "miss": 102,
+        "cost": 171.989848,
+        "p50": 28.90515,
+        "p95": 46.458575,
+        "readsPerSecond": 12.073293
+      }
+    },
+    "comparisons": {
+      "auto-fixed80": {
+        "timelyPP": {
+          "delta": 22.164948,
+          "ci95": [
+            11.290323,
+            33.333333
+          ]
+        },
+        "cost": {
+          "delta": -62.633104,
+          "ci95": [
+            -91.846245,
+            -33.312411
+          ]
+        },
+        "okPP": {
+          "delta": 23.195876,
+          "ci95": [
+            12.435163,
+            33.857095
+          ]
+        },
+        "gain": 67,
+        "loss": 24
+      },
+      "auto-periodic": {
+        "timelyPP": {
+          "delta": 21.134021,
+          "ci95": [
+            8.743169,
+            33.165829
+          ]
+        },
+        "cost": {
+          "delta": -59.892405,
+          "ci95": [
+            -93.449092,
+            -26.362532
+          ]
+        },
+        "okPP": {
+          "delta": 22.164948,
+          "ci95": [
+            9.793534,
+            34.450167
+          ]
+        },
+        "gain": 64,
+        "loss": 23
+      }
+    }
+  },
+  "equalPrefix": {
+    "arms": {
+      "fixed80": {
+        "events": 194,
+        "ok": 47,
+        "timely": 45,
+        "invalid": 0,
+        "late": 4,
+        "boundary": 52,
+        "reads": 471,
+        "by50": 0.231959,
+        "miss": 147,
+        "cost": 234.622953,
+        "p50": 25.8034,
+        "p95": 47.34348,
+        "readsPerSecond": 11.822289
+      },
+      "periodic": {
+        "events": 194,
+        "ok": 48,
+        "timely": 46,
+        "invalid": 0,
+        "late": 10,
+        "boundary": 50,
+        "reads": 471,
+        "by50": 0.237113,
+        "miss": 146,
+        "cost": 233.296742,
+        "p50": 27.56875,
+        "p95": 48.91078,
+        "readsPerSecond": 11.822289
+      },
+      "auto": {
+        "events": 194,
+        "ok": 92,
+        "timely": 88,
+        "invalid": 0,
+        "late": 5,
+        "boundary": 41,
+        "reads": 471,
+        "by50": 0.453608,
+        "miss": 102,
+        "cost": 171.989848,
+        "p50": 28.90515,
+        "p95": 46.458575,
+        "readsPerSecond": 11.822289
+      }
+    },
+    "comparisons": {
+      "auto-fixed80": {
+        "timelyPP": {
+          "delta": 22.164948,
+          "ci95": [
+            11.290323,
+            33.333333
+          ]
+        },
+        "cost": {
+          "delta": -62.633104,
+          "ci95": [
+            -91.846245,
+            -33.312411
+          ]
+        },
+        "okPP": {
+          "delta": 23.195876,
+          "ci95": [
+            12.435163,
+            33.857095
+          ]
+        },
+        "gain": 67,
+        "loss": 24
+      },
+      "auto-periodic": {
+        "timelyPP": {
+          "delta": 21.649485,
+          "ci95": [
+            9.289336,
+            33.495205
+          ]
+        },
+        "cost": {
+          "delta": -61.306894,
+          "ci95": [
+            -94.532239,
+            -27.114927
+          ]
+        },
+        "okPP": {
+          "delta": 22.680412,
+          "ci95": [
+            10.160428,
+            34.783142
+          ]
+        },
+        "gain": 64,
+        "loss": 22
+      }
+    }
+  }
+}

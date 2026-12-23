@@ -1,0 +1,8572 @@
+{
+ "total": {
+  "n": 144,
+  "steps": 4148,
+  "writes": 804,
+  "skip": 8,
+  "sends": 836,
+  "queries": 1016,
+  "lost": 36,
+  "hard": 452,
+  "sessions": 296,
+  "resumed": 152,
+  "serviceCalls": 2716,
+  "proxyCalls": 2768,
+  "expired": 16,
+  "done": 76,
+  "review": 20,
+  "unknown": 44,
+  "stopped": 4,
+  "duration": [
+   782.4085,
+   1045.809,
+   1517.004
+  ],
+  "query": [
+   4.884,
+   7.767,
+   11.799
+  ],
+  "recovery": [
+   321.264,
+   341.885,
+   382.682
+  ]
+ },
+ "details": [
+  {
+   "kind": "stopOffline",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 21,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.944,
+    5.377
+   ],
+   "recovery": [
+    324.303
+   ],
+   "duration": 757.931
+  },
+  {
+   "kind": "wrong",
+   "seed": 46013,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    5.119,
+    5.538,
+    5.097,
+    5.799
+   ],
+   "recovery": [
+    315.562
+   ],
+   "duration": 771.836
+  },
+  {
+   "kind": "drift",
+   "seed": 46014,
+   "state": "review",
+   "steps": 23,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    48,
+    5,
+    1,
+    5,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 4,
+   "queryTimes": [
+    4.849,
+    5.176,
+    5.11,
+    5.681,
+    5.235
+   ],
+   "recovery": [
+    331.36
+   ],
+   "duration": 760.997
+  },
+  {
+   "kind": "oldFirst",
+   "seed": 46012,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5,
+    5.27,
+    7.87,
+    4.738,
+    4.851,
+    4.823,
+    4.413,
+    4.306,
+    5.266
+   ],
+   "recovery": [
+    344.845
+   ],
+   "duration": 831.458
+  },
+  {
+   "kind": "stale",
+   "seed": 46012,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.94,
+    5.96,
+    4.487,
+    5.362,
+    5.612,
+    4.475,
+    4.647,
+    7.512,
+    4.576
+   ],
+   "recovery": [
+    312.949
+   ],
+   "duration": 816.77
+  },
+  {
+   "kind": "claimBefore",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": null,
+   "queryTimes": [
+    5.429,
+    5.674,
+    4.68
+   ],
+   "recovery": [],
+   "duration": 702.466
+  },
+  {
+   "kind": "incomplete",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.714,
+    5.006,
+    5.072,
+    5.527
+   ],
+   "recovery": [
+    316.702
+   ],
+   "duration": 726.868
+  },
+  {
+   "kind": "ttlExact",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.269,
+    5.271,
+    4.702,
+    5.095
+   ],
+   "recovery": [
+    319.763
+   ],
+   "duration": 733.189
+  },
+  {
+   "kind": "wrong",
+   "seed": 46012,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.941,
+    5.367,
+    5.549,
+    5.141
+   ],
+   "recovery": [
+    319.01
+   ],
+   "duration": 717.623
+  },
+  {
+   "kind": "newFirst",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 17,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    5.144,
+    7.734,
+    5.487
+   ],
+   "recovery": [
+    323.42
+   ],
+   "duration": 698.959
+  },
+  {
+   "kind": "replaced",
+   "seed": 46011,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.981,
+    5.403,
+    5.727,
+    5.369
+   ],
+   "recovery": [
+    319.094
+   ],
+   "duration": 724.194
+  },
+  {
+   "kind": "delayed",
+   "seed": 46013,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.028,
+    5.593,
+    4.886,
+    4.726,
+    5.829,
+    4.37,
+    5.598,
+    4.406,
+    4.908
+   ],
+   "recovery": [
+    311.752
+   ],
+   "duration": 811.69
+  },
+  {
+   "kind": "claimGap",
+   "seed": 46011,
+   "state": "done",
+   "steps": 38,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 3,
+   "hard": 5,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 2,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.998,
+    4.952,
+    4.807,
+    5.808,
+    7.837,
+    4.792,
+    4.831,
+    4.669,
+    4.066
+   ],
+   "recovery": [
+    252.11
+   ],
+   "duration": 1056.109
+  },
+  {
+   "kind": "branch",
+   "seed": 46011,
+   "state": "done",
+   "steps": 34,
+   "writes": 6,
+   "skip": 2,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.909,
+    5.361,
+    6.212,
+    5.033,
+    7.989,
+    4.534,
+    4.346,
+    4.545,
+    4.005
+   ],
+   "recovery": [
+    317.107
+   ],
+   "duration": 791.033
+  },
+  {
+   "kind": "purgeRetry",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.866,
+    4.957,
+    5.62
+   ],
+   "recovery": [
+    316.684
+   ],
+   "duration": 701.401
+  },
+  {
+   "kind": "many",
+   "seed": 46012,
+   "state": "done",
+   "steps": 44,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 4,
+   "hard": 9,
+   "serviceCalls": 29,
+   "proxyCalls": 29,
+   "resumed": 3,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.927,
+    5.103,
+    7.993,
+    4.792,
+    4.322,
+    8.552,
+    4.46,
+    7.806,
+    5.203
+   ],
+   "recovery": [
+    320.481,
+    327.975,
+    316.976
+   ],
+   "duration": 1441.149
+  },
+  {
+   "kind": "replay",
+   "seed": 46011,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.788,
+    8.798,
+    4.837,
+    4.729,
+    4.496,
+    4.152,
+    4.518,
+    4.565,
+    4.247
+   ],
+   "recovery": [
+    331.472
+   ],
+   "duration": 809.053
+  },
+  {
+   "kind": "double",
+   "seed": 46014,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 26,
+   "proxyCalls": 26,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.091,
+    5.445,
+    4.857,
+    5.358,
+    8.07,
+    5.515,
+    4.746,
+    4.763,
+    4.212
+   ],
+   "recovery": [
+    346.162
+   ],
+   "duration": 846.184
+  },
+  {
+   "kind": "oldFirst",
+   "seed": 46013,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.249,
+    5.437,
+    8.658,
+    4.853,
+    4.992,
+    4.518,
+    4.406,
+    4.488,
+    4.104
+   ],
+   "recovery": [
+    334.948
+   ],
+   "duration": 822.311
+  },
+  {
+   "kind": "many",
+   "seed": 46014,
+   "state": "done",
+   "steps": 44,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 4,
+   "hard": 9,
+   "serviceCalls": 29,
+   "proxyCalls": 29,
+   "resumed": 3,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.975,
+    5.227,
+    8.058,
+    4.63,
+    4.895,
+    7.589,
+    4.816,
+    8.27,
+    4.478
+   ],
+   "recovery": [
+    362.372,
+    326.245,
+    318.318
+   ],
+   "duration": 1497.558
+  },
+  {
+   "kind": "stale",
+   "seed": 46011,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.414,
+    5.033,
+    4.365,
+    5.097,
+    5.299,
+    4.561,
+    4.788,
+    4.297,
+    4.326
+   ],
+   "recovery": [
+    311.705
+   ],
+   "duration": 811.931
+  },
+  {
+   "kind": "claimBefore",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": null,
+   "queryTimes": [
+    4.787,
+    5.54,
+    5.042
+   ],
+   "recovery": [],
+   "duration": 705.17
+  },
+  {
+   "kind": "timeout",
+   "seed": 46013,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.628,
+    4.874,
+    5.355,
+    8.073,
+    4.814,
+    4.837,
+    4.509,
+    4.218,
+    3.913
+   ],
+   "recovery": [
+    330.499
+   ],
+   "duration": 935.847
+  },
+  {
+   "kind": "drop",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 16,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 11,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    4.931,
+    4.905,
+    5.499
+   ],
+   "recovery": [
+    316.476
+   ],
+   "duration": 687.468
+  },
+  {
+   "kind": "partialReply",
+   "seed": 46013,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.832,
+    5.788,
+    4.871,
+    5.124,
+    7.694,
+    4.742,
+    4.262,
+    4.322,
+    4.367
+   ],
+   "recovery": [
+    319.478
+   ],
+   "duration": 801.751
+  },
+  {
+   "kind": "outbox",
+   "seed": 46014,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.969,
+    5.231,
+    5.462,
+    5.362,
+    5.199,
+    4.871,
+    4.381,
+    4.083,
+    4.321,
+    3.843
+   ],
+   "recovery": [
+    306.62
+   ],
+   "duration": 801.793
+  },
+  {
+   "kind": "onlyStale",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    5,
+    1,
+    5,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.785,
+    4.925,
+    4.953,
+    5.07,
+    4.26
+   ],
+   "recovery": [
+    318.517
+   ],
+   "duration": 744.071
+  },
+  {
+   "kind": "offline",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 25,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 6,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 14,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    4,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.297,
+    5.381,
+    4.567,
+    4.562
+   ],
+   "recovery": [
+    311.97
+   ],
+   "duration": 724.254
+  },
+  {
+   "kind": "acceptLost",
+   "seed": 46012,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.247,
+    4.987,
+    5.479,
+    6.479,
+    4.469,
+    4.568,
+    4.567,
+    4.313,
+    4.239,
+    4.604
+   ],
+   "recovery": [
+    309.171
+   ],
+   "duration": 792.044
+  },
+  {
+   "kind": "ttlGone",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 26,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 6,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 17,
+   "proxyCalls": 17,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    3,
+    1,
+    3,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.779,
+    5.217,
+    4.224,
+    4.764,
+    4.507,
+    5.26
+   ],
+   "recovery": [
+    305.535
+   ],
+   "duration": 737.09
+  },
+  {
+   "kind": "replaced",
+   "seed": 46014,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.828,
+    5.739,
+    6.147,
+    5.505
+   ],
+   "recovery": [
+    325.465
+   ],
+   "duration": 730.166
+  },
+  {
+   "kind": "claimLost",
+   "seed": 46014,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.621,
+    5.236,
+    8.827,
+    5.658,
+    4.859,
+    4.736,
+    4.198,
+    4.51,
+    3.879
+   ],
+   "recovery": [
+    325.237
+   ],
+   "duration": 807.072
+  },
+  {
+   "kind": "newFirst",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 17,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    4.73,
+    4.772,
+    5.226
+   ],
+   "recovery": [
+    316.45
+   ],
+   "duration": 728.62
+  },
+  {
+   "kind": "partialReply",
+   "seed": 46012,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.167,
+    4.798,
+    4.756,
+    4.613,
+    9.081,
+    4.592,
+    4.307,
+    4.413,
+    4.458
+   ],
+   "recovery": [
+    321.372
+   ],
+   "duration": 787.358
+  },
+  {
+   "kind": "stopOffline",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 21,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.859,
+    5.051
+   ],
+   "recovery": [
+    309.202
+   ],
+   "duration": 697.11
+  },
+  {
+   "kind": "newFirst",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 17,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    5.449,
+    4.847,
+    5.1
+   ],
+   "recovery": [
+    321.325
+   ],
+   "duration": 682.418
+  },
+  {
+   "kind": "ttlBefore",
+   "seed": 46013,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.773,
+    4.825,
+    4.57,
+    7.617,
+    4.537,
+    4.646,
+    4.717,
+    4.581,
+    5.624
+   ],
+   "recovery": [
+    318.643
+   ],
+   "duration": 792.362
+  },
+  {
+   "kind": "oldFirst",
+   "seed": 46011,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.897,
+    5.114,
+    9.98,
+    5.285,
+    5.235,
+    5.127,
+    4.574,
+    4.641,
+    4.323
+   ],
+   "recovery": [
+    326.457
+   ],
+   "duration": 795.127
+  },
+  {
+   "kind": "readLost",
+   "seed": 46013,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.993,
+    5.169,
+    4.968,
+    6.204,
+    5.628,
+    5.54,
+    4.575,
+    4.451,
+    4.307
+   ],
+   "recovery": [
+    330.999
+   ],
+   "duration": 844.328
+  },
+  {
+   "kind": "replaced",
+   "seed": 46012,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.969,
+    5.086,
+    4.932,
+    5.525
+   ],
+   "recovery": [
+    334.09
+   ],
+   "duration": 743.876
+  },
+  {
+   "kind": "incomplete",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.936,
+    5.049,
+    4.922,
+    5.43
+   ],
+   "recovery": [
+    334.446
+   ],
+   "duration": 749.37
+  },
+  {
+   "kind": "acceptLost",
+   "seed": 46014,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.401,
+    5.932,
+    11.799,
+    7.913,
+    5.059,
+    5.264,
+    5.459,
+    4.412,
+    4.39,
+    4.839
+   ],
+   "recovery": [
+    332.817
+   ],
+   "duration": 841.569
+  },
+  {
+   "kind": "pendingStop",
+   "seed": 46012,
+   "state": "stopped",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    5.083,
+    5.041,
+    4.923,
+    6.33
+   ],
+   "recovery": [
+    318.684
+   ],
+   "duration": 723.514
+  },
+  {
+   "kind": "replay",
+   "seed": 46013,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.666,
+    7.65,
+    4.614,
+    4.313,
+    4.414,
+    4.145,
+    4.121,
+    4.399,
+    4.212
+   ],
+   "recovery": [
+    311.621
+   ],
+   "duration": 793.846
+  },
+  {
+   "kind": "commitLost",
+   "seed": 46012,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.04,
+    8.613,
+    4.941,
+    4.978,
+    4.646,
+    4.592,
+    4.29,
+    4.852,
+    4.42
+   ],
+   "recovery": [
+    382.682
+   ],
+   "duration": 864.315
+  },
+  {
+   "kind": "stale",
+   "seed": 46013,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.925,
+    5.257,
+    4.677,
+    5.224,
+    5.544,
+    4.388,
+    4.547,
+    5.448,
+    4.512
+   ],
+   "recovery": [
+    316.408
+   ],
+   "duration": 873.285
+  },
+  {
+   "kind": "drift",
+   "seed": 46012,
+   "state": "review",
+   "steps": 23,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    48,
+    3,
+    1,
+    3,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 4,
+   "queryTimes": [
+    5.131,
+    5,
+    4.82,
+    4.897,
+    5.364
+   ],
+   "recovery": [
+    314.274
+   ],
+   "duration": 731.622
+  },
+  {
+   "kind": "claimBefore",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": null,
+   "queryTimes": [
+    4.865,
+    4.944,
+    4.517
+   ],
+   "recovery": [],
+   "duration": 708.424
+  },
+  {
+   "kind": "claimGap",
+   "seed": 46012,
+   "state": "done",
+   "steps": 38,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 3,
+   "hard": 5,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 2,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.609,
+    5.538,
+    4.392,
+    4.386,
+    7.561,
+    4.914,
+    4.489,
+    4.497,
+    4.221
+   ],
+   "recovery": [
+    262.92
+   ],
+   "duration": 1068.857
+  },
+  {
+   "kind": "branch",
+   "seed": 46014,
+   "state": "done",
+   "steps": 34,
+   "writes": 6,
+   "skip": 2,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.787,
+    4.942,
+    4.426,
+    4.53,
+    8.789,
+    4.917,
+    4.535,
+    4.644,
+    4.635
+   ],
+   "recovery": [
+    318.072
+   ],
+   "duration": 805.244
+  },
+  {
+   "kind": "ttlExact",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.97,
+    6.121,
+    5.675,
+    4.872
+   ],
+   "recovery": [
+    306.632
+   ],
+   "duration": 711.418
+  },
+  {
+   "kind": "pendingStop",
+   "seed": 46011,
+   "state": "stopped",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.93,
+    5.495,
+    5.518,
+    7.292
+   ],
+   "recovery": [
+    321.818
+   ],
+   "duration": 720.971
+  },
+  {
+   "kind": "oldFirst",
+   "seed": 46014,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.282,
+    5.542,
+    8.676,
+    4.895,
+    4.82,
+    4.96,
+    4.124,
+    5.172,
+    5.072
+   ],
+   "recovery": [
+    336.743
+   ],
+   "duration": 838.865
+  },
+  {
+   "kind": "timeout",
+   "seed": 46014,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.684,
+    5.479,
+    7.616,
+    8.567,
+    7.142,
+    5.155,
+    4.895,
+    4.628,
+    4.104
+   ],
+   "recovery": [
+    328.7
+   ],
+   "duration": 967.674
+  },
+  {
+   "kind": "changed",
+   "seed": 46011,
+   "state": "review",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 18,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    0
+   ],
+   "prefix": 5,
+   "queryTimes": [
+    5.081,
+    5.014,
+    4.155,
+    4.362,
+    4.694,
+    6.021,
+    4.67
+   ],
+   "recovery": [
+    314.818
+   ],
+   "duration": 760.564
+  },
+  {
+   "kind": "drift",
+   "seed": 46013,
+   "state": "review",
+   "steps": 23,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    48,
+    4,
+    1,
+    4,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 4,
+   "queryTimes": [
+    4.819,
+    4.991,
+    5.091,
+    5.001,
+    5.754
+   ],
+   "recovery": [
+    313.145
+   ],
+   "duration": 729.478
+  },
+  {
+   "kind": "incomplete",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.702,
+    5.029,
+    4.435,
+    5.443
+   ],
+   "recovery": [
+    313.471
+   ],
+   "duration": 712.645
+  },
+  {
+   "kind": "wrong",
+   "seed": 46011,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.995,
+    6.267,
+    4.724,
+    5.552
+   ],
+   "recovery": [
+    316.864
+   ],
+   "duration": 719.51
+  },
+  {
+   "kind": "claimGap",
+   "seed": 46014,
+   "state": "done",
+   "steps": 38,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 3,
+   "hard": 5,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 2,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.833,
+    4.896,
+    4.511,
+    4.579,
+    7.415,
+    4.478,
+    4.399,
+    4.415,
+    4.071
+   ],
+   "recovery": [
+    262.33
+   ],
+   "duration": 1045.809
+  },
+  {
+   "kind": "plain",
+   "seed": 46011,
+   "state": "done",
+   "steps": 29,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 1,
+   "hard": 0,
+   "serviceCalls": 20,
+   "proxyCalls": 20,
+   "resumed": 0,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.108,
+    5.998,
+    4.562,
+    4.459,
+    4.047,
+    3.988,
+    4.117,
+    4.015,
+    3.852
+   ],
+   "recovery": [],
+   "duration": 520.683
+  },
+  {
+   "kind": "lastLost",
+   "seed": 46014,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.753,
+    5.464,
+    4.363,
+    4.877,
+    4.855,
+    4.538,
+    4.089,
+    5.295,
+    10.986
+   ],
+   "recovery": [
+    320.962
+   ],
+   "duration": 802.316
+  },
+  {
+   "kind": "claimLost",
+   "seed": 46013,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.096,
+    5.479,
+    8.096,
+    5.636,
+    4.389,
+    4.376,
+    5.014,
+    4.761,
+    4.337
+   ],
+   "recovery": [
+    331.064
+   ],
+   "duration": 821.346
+  },
+  {
+   "kind": "offline",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 25,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 6,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 14,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.177,
+    5.635,
+    4.813,
+    5.525
+   ],
+   "recovery": [
+    315.244
+   ],
+   "duration": 743.185
+  },
+  {
+   "kind": "refused",
+   "seed": 46011,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 9,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.426,
+    5.141,
+    5.42,
+    5.134,
+    5.009,
+    4.923,
+    4.942,
+    3.978,
+    4.219,
+    4.638
+   ],
+   "recovery": [
+    324.559
+   ],
+   "duration": 832.962
+  },
+  {
+   "kind": "double",
+   "seed": 46012,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 26,
+   "proxyCalls": 26,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.155,
+    4.857,
+    5.313,
+    5.258,
+    7.858,
+    5.149,
+    4.582,
+    4.457,
+    4.992
+   ],
+   "recovery": [
+    341.885
+   ],
+   "duration": 839.109
+  },
+  {
+   "kind": "plain",
+   "seed": 46012,
+   "state": "done",
+   "steps": 29,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 1,
+   "hard": 0,
+   "serviceCalls": 20,
+   "proxyCalls": 20,
+   "resumed": 0,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.928,
+    5.051,
+    5.353,
+    4.734,
+    4.883,
+    4.261,
+    4.382,
+    4.248,
+    3.996
+   ],
+   "recovery": [],
+   "duration": 486.358
+  },
+  {
+   "kind": "readLost",
+   "seed": 46014,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.242,
+    4.722,
+    4.665,
+    6.534,
+    4.534,
+    4.323,
+    4.439,
+    4.039,
+    4.312
+   ],
+   "recovery": [
+    306.777
+   ],
+   "duration": 777.554
+  },
+  {
+   "kind": "onlyStale",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    3,
+    1,
+    3,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.945,
+    4.85,
+    4.625,
+    4.475,
+    4.237
+   ],
+   "recovery": [
+    303.885
+   ],
+   "duration": 730.027
+  },
+  {
+   "kind": "many",
+   "seed": 46011,
+   "state": "done",
+   "steps": 44,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 4,
+   "hard": 9,
+   "serviceCalls": 29,
+   "proxyCalls": 29,
+   "resumed": 3,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.772,
+    4.835,
+    7.893,
+    4.512,
+    4.2,
+    7.788,
+    4.489,
+    7.931,
+    4.617
+   ],
+   "recovery": [
+    317.72,
+    318.163,
+    321.213
+   ],
+   "duration": 1433.209
+  },
+  {
+   "kind": "pendingStop",
+   "seed": 46013,
+   "state": "stopped",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    5.337,
+    5.204,
+    5.899,
+    7.436
+   ],
+   "recovery": [
+    312.163
+   ],
+   "duration": 706.852
+  },
+  {
+   "kind": "ttlBefore",
+   "seed": 46012,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.276,
+    5.108,
+    4.392,
+    7.981,
+    4.613,
+    4.331,
+    4.342,
+    4.285,
+    4.169
+   ],
+   "recovery": [
+    319.954
+   ],
+   "duration": 800.091
+  },
+  {
+   "kind": "changed",
+   "seed": 46012,
+   "state": "review",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 18,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    3,
+    1,
+    3,
+    0,
+    0
+   ],
+   "prefix": 5,
+   "queryTimes": [
+    4.859,
+    5.202,
+    4.951,
+    4.64,
+    4.118,
+    5.762,
+    4.788
+   ],
+   "recovery": [
+    326.868
+   ],
+   "duration": 763.659
+  },
+  {
+   "kind": "refused",
+   "seed": 46012,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 9,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.713,
+    4.81,
+    5.679,
+    4.319,
+    4.686,
+    4.255,
+    4.46,
+    4.197,
+    4.507,
+    4.035
+   ],
+   "recovery": [
+    315.399
+   ],
+   "duration": 800.013
+  },
+  {
+   "kind": "drop",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 16,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 11,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    5.067,
+    5.235,
+    5.584
+   ],
+   "recovery": [
+    315.63
+   ],
+   "duration": 696.524
+  },
+  {
+   "kind": "stale",
+   "seed": 46014,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.411,
+    4.79,
+    4.093,
+    4.513,
+    6.341,
+    4.478,
+    4.542,
+    5.699,
+    4.413
+   ],
+   "recovery": [
+    322.125
+   ],
+   "duration": 809.801
+  },
+  {
+   "kind": "plain",
+   "seed": 46014,
+   "state": "done",
+   "steps": 29,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 1,
+   "hard": 0,
+   "serviceCalls": 20,
+   "proxyCalls": 20,
+   "resumed": 0,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.468,
+    5.438,
+    4.567,
+    5.366,
+    3.971,
+    4.476,
+    4.642,
+    4.471,
+    4.187
+   ],
+   "recovery": [],
+   "duration": 491.107
+  },
+  {
+   "kind": "lastLost",
+   "seed": 46013,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.95,
+    5.066,
+    4.604,
+    4.552,
+    4.316,
+    4.443,
+    4.806,
+    4.356,
+    7.788
+   ],
+   "recovery": [
+    323.519
+   ],
+   "duration": 791.752
+  },
+  {
+   "kind": "replaced",
+   "seed": 46013,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.685,
+    5.322,
+    4.754,
+    5.388
+   ],
+   "recovery": [
+    330.417
+   ],
+   "duration": 731.856
+  },
+  {
+   "kind": "claimGap",
+   "seed": 46013,
+   "state": "done",
+   "steps": 38,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 3,
+   "hard": 5,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 2,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.022,
+    5.134,
+    5.375,
+    4.56,
+    8.731,
+    5.261,
+    6.424,
+    5.306,
+    5.191
+   ],
+   "recovery": [
+    269.256
+   ],
+   "duration": 1075.837
+  },
+  {
+   "kind": "timeout",
+   "seed": 46012,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.257,
+    5.023,
+    4.613,
+    8.573,
+    4.844,
+    5.94,
+    5.815,
+    4.88,
+    5.501
+   ],
+   "recovery": [
+    337.338
+   ],
+   "duration": 955.534
+  },
+  {
+   "kind": "purgeRetry",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.031,
+    5.107,
+    4.579
+   ],
+   "recovery": [
+    325.922
+   ],
+   "duration": 747.008
+  },
+  {
+   "kind": "commitLost",
+   "seed": 46014,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.853,
+    8.109,
+    5.088,
+    5.091,
+    4.412,
+    5.258,
+    5.148,
+    4.773,
+    4.251
+   ],
+   "recovery": [
+    326.525
+   ],
+   "duration": 837.914
+  },
+  {
+   "kind": "ttlLater",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 24,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    3,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.183,
+    4.762,
+    4.29,
+    4.854,
+    4.953
+   ],
+   "recovery": [
+    322.384
+   ],
+   "duration": 733.665
+  },
+  {
+   "kind": "newFirst",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 17,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    5.036,
+    5.564,
+    5.853
+   ],
+   "recovery": [
+    327.018
+   ],
+   "duration": 695.57
+  },
+  {
+   "kind": "commitLost",
+   "seed": 46013,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.751,
+    7.767,
+    4.427,
+    4.23,
+    4.391,
+    4.462,
+    4.118,
+    4.048,
+    3.983
+   ],
+   "recovery": [
+    321.468
+   ],
+   "duration": 793.332
+  },
+  {
+   "kind": "limit",
+   "seed": 46013,
+   "state": "review",
+   "steps": 22,
+   "writes": 2,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    5.394,
+    5.372,
+    4.292,
+    6.024,
+    2.674
+   ],
+   "recovery": [
+    306.873
+   ],
+   "duration": 732.977
+  },
+  {
+   "kind": "delayed",
+   "seed": 46012,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.781,
+    5.45,
+    4.906,
+    6.827,
+    5.262,
+    5.987,
+    5.414,
+    4.675,
+    4.471
+   ],
+   "recovery": [
+    329.93
+   ],
+   "duration": 913.528
+  },
+  {
+   "kind": "replay",
+   "seed": 46012,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.091,
+    8.754,
+    4.85,
+    4.468,
+    5.281,
+    4.762,
+    4.546,
+    4.705,
+    4.397
+   ],
+   "recovery": [
+    337.092
+   ],
+   "duration": 911.036
+  },
+  {
+   "kind": "changed",
+   "seed": 46014,
+   "state": "review",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 18,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    5,
+    1,
+    5,
+    0,
+    0
+   ],
+   "prefix": 5,
+   "queryTimes": [
+    5.57,
+    5.286,
+    5.019,
+    5.019,
+    4.397,
+    5.795,
+    5.281
+   ],
+   "recovery": [
+    313.944
+   ],
+   "duration": 767.462
+  },
+  {
+   "kind": "limit",
+   "seed": 46012,
+   "state": "review",
+   "steps": 22,
+   "writes": 2,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.811,
+    4.997,
+    4.363,
+    5.407,
+    2.257
+   ],
+   "recovery": [
+    330.686
+   ],
+   "duration": 743.206
+  },
+  {
+   "kind": "onlyStale",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    4,
+    1,
+    4,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.947,
+    5.149,
+    4.539,
+    4.422,
+    5.21
+   ],
+   "recovery": [
+    316.034
+   ],
+   "duration": 764.268
+  },
+  {
+   "kind": "ttlLater",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 24,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    5,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.783,
+    5.038,
+    4.708,
+    5.373,
+    4.805
+   ],
+   "recovery": [
+    327.647
+   ],
+   "duration": 759.585
+  },
+  {
+   "kind": "delayed",
+   "seed": 46011,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.935,
+    5.285,
+    4.983,
+    4.761,
+    6.044,
+    5.453,
+    5.504,
+    5.663,
+    5.014
+   ],
+   "recovery": [
+    309.055
+   ],
+   "duration": 820.094
+  },
+  {
+   "kind": "readLost",
+   "seed": 46011,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.74,
+    4.815,
+    4.577,
+    6.118,
+    5.862,
+    5.925,
+    5.501,
+    5.647,
+    4.428
+   ],
+   "recovery": [
+    325.686
+   ],
+   "duration": 829.765
+  },
+  {
+   "kind": "ttlLater",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 24,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    4,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.957,
+    4.974,
+    4.766,
+    4.588,
+    5.566
+   ],
+   "recovery": [
+    315.382
+   ],
+   "duration": 750.722
+  },
+  {
+   "kind": "offline",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 25,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 6,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 14,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    5,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.623,
+    5.312,
+    4.769,
+    4.722
+   ],
+   "recovery": [
+    314.854
+   ],
+   "duration": 740.173
+  },
+  {
+   "kind": "pendingStop",
+   "seed": 46014,
+   "state": "stopped",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.793,
+    4.748,
+    5.734,
+    7.41
+   ],
+   "recovery": [
+    322.041
+   ],
+   "duration": 726.009
+  },
+  {
+   "kind": "ttlExact",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.747,
+    4.841,
+    4.745,
+    5.43
+   ],
+   "recovery": [
+    319.922
+   ],
+   "duration": 729.147
+  },
+  {
+   "kind": "drop",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 16,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 11,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    5.015,
+    5.244,
+    5.211
+   ],
+   "recovery": [
+    329.859
+   ],
+   "duration": 718.218
+  },
+  {
+   "kind": "drift",
+   "seed": 46011,
+   "state": "review",
+   "steps": 23,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    48,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 4,
+   "queryTimes": [
+    5.005,
+    4.945,
+    4.38,
+    4.789,
+    5.633
+   ],
+   "recovery": [
+    328.248
+   ],
+   "duration": 749.38
+  },
+  {
+   "kind": "stopOffline",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 21,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.161,
+    5.032
+   ],
+   "recovery": [
+    365.317
+   ],
+   "duration": 776.168
+  },
+  {
+   "kind": "readLost",
+   "seed": 46012,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.754,
+    6.054,
+    5.156,
+    6.721,
+    4.97,
+    4.945,
+    4.512,
+    4.704,
+    4.434
+   ],
+   "recovery": [
+    330.275
+   ],
+   "duration": 930.636
+  },
+  {
+   "kind": "double",
+   "seed": 46013,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 26,
+   "proxyCalls": 26,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.856,
+    5.823,
+    4.867,
+    4.802,
+    9.626,
+    4.54,
+    4.185,
+    4.419,
+    4.57
+   ],
+   "recovery": [
+    345.482
+   ],
+   "duration": 840.411
+  },
+  {
+   "kind": "claimLost",
+   "seed": 46012,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.927,
+    5.061,
+    9.566,
+    4.635,
+    5.326,
+    4.657,
+    4.186,
+    4.059,
+    4.801
+   ],
+   "recovery": [
+    324.662
+   ],
+   "duration": 816.23
+  },
+  {
+   "kind": "outbox",
+   "seed": 46011,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.022,
+    4.868,
+    5.997,
+    4.436,
+    4.825,
+    4.51,
+    4.307,
+    4.056,
+    4.086,
+    4.506
+   ],
+   "recovery": [
+    327.426
+   ],
+   "duration": 803.065
+  },
+  {
+   "kind": "stopOffline",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 21,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 4,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.891,
+    4.631
+   ],
+   "recovery": [
+    315.541
+   ],
+   "duration": 705.752
+  },
+  {
+   "kind": "offline",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 25,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 6,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 14,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    3,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    6.185,
+    5.29,
+    5.078,
+    5.309
+   ],
+   "recovery": [
+    315.129
+   ],
+   "duration": 745.84
+  },
+  {
+   "kind": "plain",
+   "seed": 46013,
+   "state": "done",
+   "steps": 29,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 1,
+   "hard": 0,
+   "serviceCalls": 20,
+   "proxyCalls": 20,
+   "resumed": 0,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.982,
+    6.44,
+    4.594,
+    4.593,
+    4.561,
+    4.526,
+    4.528,
+    4.238,
+    4.013
+   ],
+   "recovery": [],
+   "duration": 477.742
+  },
+  {
+   "kind": "drop",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 16,
+   "writes": 1,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 10,
+   "proxyCalls": 11,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 1,
+   "queryTimes": [
+    4.93,
+    4.777,
+    5.99
+   ],
+   "recovery": [
+    318.3
+   ],
+   "duration": 696.424
+  },
+  {
+   "kind": "branch",
+   "seed": 46013,
+   "state": "done",
+   "steps": 34,
+   "writes": 6,
+   "skip": 2,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.626,
+    5.318,
+    4.332,
+    4.411,
+    7.683,
+    4.45,
+    4.59,
+    4.505,
+    4.113
+   ],
+   "recovery": [
+    328.71
+   ],
+   "duration": 819.964
+  },
+  {
+   "kind": "commitLost",
+   "seed": 46011,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.064,
+    7.692,
+    4.621,
+    4.418,
+    5.196,
+    4.531,
+    4.305,
+    3.934,
+    3.956
+   ],
+   "recovery": [
+    330.763
+   ],
+   "duration": 804.893
+  },
+  {
+   "kind": "partialReply",
+   "seed": 46011,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.717,
+    5.611,
+    4.639,
+    4.967,
+    8.261,
+    5.35,
+    5.169,
+    4.528,
+    4.73
+   ],
+   "recovery": [
+    339.285
+   ],
+   "duration": 839.301
+  },
+  {
+   "kind": "ttlGone",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 26,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 6,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 17,
+   "proxyCalls": 17,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.29,
+    5.458,
+    5.335,
+    5.473,
+    4.284,
+    4.633
+   ],
+   "recovery": [
+    322.309
+   ],
+   "duration": 764.41
+  },
+  {
+   "kind": "changed",
+   "seed": 46013,
+   "state": "review",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 18,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    4,
+    1,
+    4,
+    0,
+    0
+   ],
+   "prefix": 5,
+   "queryTimes": [
+    4.849,
+    5.787,
+    4.444,
+    5.147,
+    4.529,
+    5.426,
+    4.35
+   ],
+   "recovery": [
+    314.073
+   ],
+   "duration": 766.973
+  },
+  {
+   "kind": "double",
+   "seed": 46011,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 26,
+   "proxyCalls": 26,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.482,
+    5.485,
+    4.297,
+    5.884,
+    8.473,
+    5.265,
+    5.478,
+    4.972,
+    4.483
+   ],
+   "recovery": [
+    351.745
+   ],
+   "duration": 842.828
+  },
+  {
+   "kind": "wrong",
+   "seed": 46014,
+   "state": "review",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.874,
+    6.017,
+    5.351,
+    5.442
+   ],
+   "recovery": [
+    336.525
+   ],
+   "duration": 804.414
+  },
+  {
+   "kind": "purgeRetry",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.143,
+    5.841,
+    4.706
+   ],
+   "recovery": [
+    323.274
+   ],
+   "duration": 725.58
+  },
+  {
+   "kind": "limit",
+   "seed": 46014,
+   "state": "review",
+   "steps": 22,
+   "writes": 2,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.863,
+    5.467,
+    4.571,
+    5.437,
+    2.064
+   ],
+   "recovery": [
+    331.175
+   ],
+   "duration": 774.93
+  },
+  {
+   "kind": "ttlGone",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 26,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 6,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 17,
+   "proxyCalls": 17,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    4,
+    1,
+    4,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.733,
+    5.361,
+    5.25,
+    4.669,
+    5.283,
+    4.651
+   ],
+   "recovery": [
+    313.207
+   ],
+   "duration": 755.133
+  },
+  {
+   "kind": "ttlGone",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 26,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 6,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 17,
+   "proxyCalls": 17,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    5,
+    1,
+    5,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.054,
+    4.953,
+    4.796,
+    4.636,
+    4.236,
+    4.844
+   ],
+   "recovery": [
+    319.55
+   ],
+   "duration": 763.562
+  },
+  {
+   "kind": "acceptLost",
+   "seed": 46011,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.784,
+    5.636,
+    5.675,
+    7.656,
+    4.839,
+    4.795,
+    4.726,
+    4.754,
+    5.092,
+    4.305
+   ],
+   "recovery": [
+    308.254
+   ],
+   "duration": 808.782
+  },
+  {
+   "kind": "ttlBefore",
+   "seed": 46011,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.786,
+    5.683,
+    4.799,
+    8.042,
+    4.792,
+    4.953,
+    4.537,
+    4.319,
+    5.428
+   ],
+   "recovery": [
+    321.315
+   ],
+   "duration": 819.947
+  },
+  {
+   "kind": "partialReply",
+   "seed": 46014,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.911,
+    7.943,
+    4.776,
+    4.354,
+    8.092,
+    5.157,
+    4.561,
+    4.576,
+    4.686
+   ],
+   "recovery": [
+    330.321
+   ],
+   "duration": 828.942
+  },
+  {
+   "kind": "acceptLost",
+   "seed": 46013,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.059,
+    4.885,
+    5.459,
+    6.478,
+    4.63,
+    4.624,
+    5.468,
+    4.067,
+    4.393,
+    4.462
+   ],
+   "recovery": [
+    315.111
+   ],
+   "duration": 811.727
+  },
+  {
+   "kind": "lastLost",
+   "seed": 46011,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.028,
+    5.404,
+    4.544,
+    4.465,
+    5.284,
+    4.757,
+    4.666,
+    4.329,
+    8.61
+   ],
+   "recovery": [
+    322.251
+   ],
+   "duration": 809.949
+  },
+  {
+   "kind": "purgeRetry",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 2,
+   "skip": 0,
+   "sends": 2,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.782,
+    5.22,
+    5.221
+   ],
+   "recovery": [
+    309.34
+   ],
+   "duration": 692.469
+  },
+  {
+   "kind": "limit",
+   "seed": 46011,
+   "state": "review",
+   "steps": 22,
+   "writes": 2,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 15,
+   "proxyCalls": 15,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    5.136,
+    4.808,
+    4.267,
+    5.733,
+    2.067
+   ],
+   "recovery": [
+    309.9
+   ],
+   "duration": 720.858
+  },
+  {
+   "kind": "replay",
+   "seed": 46014,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.917,
+    7.596,
+    4.355,
+    4.331,
+    4.402,
+    3.98,
+    4.449,
+    4.349,
+    4.424
+   ],
+   "recovery": [
+    329.696
+   ],
+   "duration": 802.086
+  },
+  {
+   "kind": "lastLost",
+   "seed": 46012,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.857,
+    5.129,
+    4.565,
+    5.174,
+    4.837,
+    4.311,
+    4.569,
+    4.425,
+    8.109
+   ],
+   "recovery": [
+    315.521
+   ],
+   "duration": 797.9
+  },
+  {
+   "kind": "refused",
+   "seed": 46014,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 9,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.673,
+    5.288,
+    6.133,
+    4.298,
+    4.34,
+    4.458,
+    4.402,
+    5.319,
+    4.337,
+    4.033
+   ],
+   "recovery": [
+    325.054
+   ],
+   "duration": 821.133
+  },
+  {
+   "kind": "ttlExact",
+   "seed": 46013,
+   "state": "unknown",
+   "steps": 20,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 13,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    4,
+    1,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.206,
+    4.894,
+    4.454,
+    4.856
+   ],
+   "recovery": [
+    330.562
+   ],
+   "duration": 729.807
+  },
+  {
+   "kind": "delayed",
+   "seed": 46014,
+   "state": "done",
+   "steps": 36,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 1,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.832,
+    5.335,
+    4.484,
+    5.012,
+    5.153,
+    4.425,
+    4.666,
+    4.835,
+    4.497
+   ],
+   "recovery": [
+    312.703
+   ],
+   "duration": 816.926
+  },
+  {
+   "kind": "refused",
+   "seed": 46013,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 9,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 25,
+   "proxyCalls": 25,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.058,
+    5.636,
+    5.692,
+    5.433,
+    4.639,
+    5.139,
+    4.681,
+    5.323,
+    4.425,
+    4.177
+   ],
+   "recovery": [
+    329.117
+   ],
+   "duration": 835.907
+  },
+  {
+   "kind": "outbox",
+   "seed": 46013,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.802,
+    5.916,
+    5.497,
+    4.941,
+    4.929,
+    5.304,
+    4.832,
+    5.011,
+    5.4,
+    4.324
+   ],
+   "recovery": [
+    334.055
+   ],
+   "duration": 840.472
+  },
+  {
+   "kind": "claimBefore",
+   "seed": 46014,
+   "state": "unknown",
+   "steps": 18,
+   "writes": 3,
+   "skip": 0,
+   "sends": 3,
+   "queries": 3,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 11,
+   "proxyCalls": 12,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    5,
+    1,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": null,
+   "queryTimes": [
+    5.165,
+    6.011,
+    4.771
+   ],
+   "recovery": [],
+   "duration": 733.571
+  },
+  {
+   "kind": "outbox",
+   "seed": 46012,
+   "state": "done",
+   "steps": 37,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 10,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 24,
+   "proxyCalls": 24,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.911,
+    5.852,
+    5.238,
+    4.567,
+    4.53,
+    4.399,
+    4.459,
+    4.739,
+    4.579,
+    3.924
+   ],
+   "recovery": [
+    328.106
+   ],
+   "duration": 819.553
+  },
+  {
+   "kind": "incomplete",
+   "seed": 46012,
+   "state": "unknown",
+   "steps": 19,
+   "writes": 2,
+   "skip": 0,
+   "sends": 3,
+   "queries": 4,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 12,
+   "proxyCalls": 13,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "prefix": 2,
+   "queryTimes": [
+    4.801,
+    4.852,
+    4.514,
+    5.602
+   ],
+   "recovery": [
+    316.013
+   ],
+   "duration": 715.208
+  },
+  {
+   "kind": "claimLost",
+   "seed": 46011,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.843,
+    4.868,
+    8.616,
+    5.353,
+    4.299,
+    4.43,
+    4.222,
+    4.296,
+    4.218
+   ],
+   "recovery": [
+    328.495
+   ],
+   "duration": 800.871
+  },
+  {
+   "kind": "onlyStale",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 28,
+   "writes": 5,
+   "skip": 0,
+   "sends": 5,
+   "queries": 7,
+   "lost": 2,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 18,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    1,
+    2,
+    1,
+    2,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    4.771,
+    5.051,
+    4.386,
+    4.396,
+    5.204
+   ],
+   "recovery": [
+    315.914
+   ],
+   "duration": 743.321
+  },
+  {
+   "kind": "branch",
+   "seed": 46012,
+   "state": "done",
+   "steps": 34,
+   "writes": 6,
+   "skip": 2,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    50,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.02,
+    4.807,
+    4.444,
+    4.271,
+    7.857,
+    4.939,
+    4.728,
+    4.724,
+    4.282
+   ],
+   "recovery": [
+    320.583
+   ],
+   "duration": 787.263
+  },
+  {
+   "kind": "ttlLater",
+   "seed": 46011,
+   "state": "unknown",
+   "steps": 24,
+   "writes": 4,
+   "skip": 0,
+   "sends": 4,
+   "queries": 5,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 16,
+   "proxyCalls": 16,
+   "resumed": 1,
+   "expired": true,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "prefix": 0,
+   "queryTimes": [
+    5.635,
+    5.488,
+    4.711,
+    4.601,
+    5.076
+   ],
+   "recovery": [
+    333.057
+   ],
+   "duration": 746.788
+  },
+  {
+   "kind": "ttlBefore",
+   "seed": 46014,
+   "state": "done",
+   "steps": 35,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    5,
+    1,
+    0,
+    0,
+    5
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.848,
+    6.038,
+    4.667,
+    8.149,
+    4.973,
+    4.733,
+    5.398,
+    4.774,
+    4.317
+   ],
+   "recovery": [
+    339.348
+   ],
+   "duration": 843.855
+  },
+  {
+   "kind": "many",
+   "seed": 46013,
+   "state": "done",
+   "steps": 44,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 4,
+   "hard": 9,
+   "serviceCalls": 29,
+   "proxyCalls": 29,
+   "resumed": 3,
+   "expired": false,
+   "initial": [
+    51,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    4,
+    1,
+    0,
+    0,
+    4
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    5.249,
+    5.706,
+    8.656,
+    4.737,
+    5.42,
+    8.328,
+    4.839,
+    7.841,
+    4.369
+   ],
+   "recovery": [
+    323.412,
+    327.208,
+    311.618
+   ],
+   "duration": 1517.004
+  },
+  {
+   "kind": "timeout",
+   "seed": 46011,
+   "state": "done",
+   "steps": 34,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 9,
+   "lost": 0,
+   "sessions": 2,
+   "hard": 3,
+   "serviceCalls": 23,
+   "proxyCalls": 23,
+   "resumed": 1,
+   "expired": false,
+   "initial": [
+    49,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "final": [
+    47,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2
+   ],
+   "prefix": 8,
+   "queryTimes": [
+    4.872,
+    5.206,
+    4.294,
+    7.929,
+    4.482,
+    4.534,
+    4.221,
+    3.963,
+    4.157
+   ],
+   "recovery": [
+    308.225
+   ],
+   "duration": 927.035
+  }
+ ],
+ "cases": {
+  "plain": {
+   "n": 4,
+   "steps": 116,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 0,
+   "sessions": 4,
+   "resumed": 0,
+   "serviceCalls": 80,
+   "proxyCalls": 80,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    488.7325,
+    520.683,
+    520.683
+   ],
+   "query": [
+    4.5445,
+    5.998,
+    6.44
+   ],
+   "recovery": [
+    null,
+    null,
+    null
+   ]
+  },
+  "outbox": {
+   "n": 4,
+   "steps": 148,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 40,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 96,
+   "proxyCalls": 96,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    811.309,
+    840.472,
+    840.472
+   ],
+   "query": [
+    4.8285,
+    5.852,
+    5.997
+   ],
+   "recovery": [
+    327.766,
+    334.055,
+    334.055
+   ]
+  },
+  "drop": {
+   "n": 4,
+   "steps": 64,
+   "writes": 4,
+   "skip": 0,
+   "sends": 8,
+   "queries": 12,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 40,
+   "proxyCalls": 44,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    696.474,
+    718.218,
+    718.218
+   ],
+   "query": [
+    5.139,
+    5.99,
+    5.99
+   ],
+   "recovery": [
+    317.388,
+    329.859,
+    329.859
+   ]
+  },
+  "incomplete": {
+   "n": 4,
+   "steps": 76,
+   "writes": 8,
+   "skip": 0,
+   "sends": 12,
+   "queries": 16,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 48,
+   "proxyCalls": 52,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    721.038,
+    749.37,
+    749.37
+   ],
+   "query": [
+    4.971,
+    5.602,
+    5.602
+   ],
+   "recovery": [
+    316.3575,
+    334.446,
+    334.446
+   ]
+  },
+  "refused": {
+   "n": 4,
+   "steps": 148,
+   "writes": 32,
+   "skip": 0,
+   "sends": 36,
+   "queries": 40,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 100,
+   "proxyCalls": 100,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    827.0475,
+    835.907,
+    835.907
+   ],
+   "query": [
+    4.6995,
+    5.679,
+    6.133
+   ],
+   "recovery": [
+    324.8065,
+    329.117,
+    329.117
+   ]
+  },
+  "limit": {
+   "n": 4,
+   "steps": 88,
+   "writes": 8,
+   "skip": 0,
+   "sends": 16,
+   "queries": 20,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 60,
+   "proxyCalls": 60,
+   "expired": 0,
+   "done": 0,
+   "review": 4,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    738.0915,
+    774.93,
+    774.93
+   ],
+   "query": [
+    4.837,
+    5.733,
+    6.024
+   ],
+   "recovery": [
+    320.293,
+    331.175,
+    331.175
+   ]
+  },
+  "acceptLost": {
+   "n": 4,
+   "steps": 144,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 40,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 96,
+   "proxyCalls": 96,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    810.2545,
+    841.569,
+    841.569
+   ],
+   "query": [
+    4.862,
+    7.656,
+    11.799
+   ],
+   "recovery": [
+    312.141,
+    332.817,
+    332.817
+   ]
+  },
+  "commitLost": {
+   "n": 4,
+   "steps": 136,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 92,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    821.4035,
+    864.315,
+    864.315
+   ],
+   "query": [
+    4.6335,
+    8.109,
+    8.613
+   ],
+   "recovery": [
+    328.644,
+    382.682,
+    382.682
+   ]
+  },
+  "partialReply": {
+   "n": 4,
+   "steps": 136,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 92,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    815.3465,
+    839.301,
+    839.301
+   ],
+   "query": [
+    4.766,
+    8.261,
+    9.081
+   ],
+   "recovery": [
+    325.8465,
+    339.285,
+    339.285
+   ]
+  },
+  "readLost": {
+   "n": 4,
+   "steps": 144,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 40,
+   "lost": 4,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 96,
+   "proxyCalls": 96,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    837.0465,
+    930.636,
+    930.636
+   ],
+   "query": [
+    4.9565,
+    6.534,
+    6.721
+   ],
+   "recovery": [
+    327.9805,
+    330.999,
+    330.999
+   ]
+  },
+  "offline": {
+   "n": 4,
+   "steps": 100,
+   "writes": 16,
+   "skip": 0,
+   "sends": 16,
+   "queries": 24,
+   "lost": 8,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 56,
+   "proxyCalls": 64,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    741.679,
+    745.84,
+    745.84
+   ],
+   "query": [
+    5.2335,
+    6.185,
+    6.185
+   ],
+   "recovery": [
+    314.9915,
+    315.244,
+    315.244
+   ]
+  },
+  "stale": {
+   "n": 4,
+   "steps": 144,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 40,
+   "lost": 4,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 96,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    814.3505,
+    873.285,
+    873.285
+   ],
+   "query": [
+    4.789,
+    6.341,
+    7.512
+   ],
+   "recovery": [
+    314.6785,
+    322.125,
+    322.125
+   ]
+  },
+  "onlyStale": {
+   "n": 4,
+   "steps": 112,
+   "writes": 20,
+   "skip": 0,
+   "sends": 20,
+   "queries": 28,
+   "lost": 8,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 64,
+   "proxyCalls": 72,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    743.696,
+    764.268,
+    764.268
+   ],
+   "query": [
+    4.8175,
+    5.204,
+    5.21
+   ],
+   "recovery": [
+    315.974,
+    318.517,
+    318.517
+   ]
+  },
+  "delayed": {
+   "n": 4,
+   "steps": 144,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 40,
+   "lost": 4,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 96,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    818.51,
+    913.528,
+    913.528
+   ],
+   "query": [
+    4.9975,
+    6.044,
+    6.827
+   ],
+   "recovery": [
+    312.2275,
+    329.93,
+    329.93
+   ]
+  },
+  "timeout": {
+   "n": 4,
+   "steps": 136,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 92,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    945.6905,
+    967.674,
+    967.674
+   ],
+   "query": [
+    4.877,
+    8.567,
+    8.573
+   ],
+   "recovery": [
+    329.5995,
+    337.338,
+    337.338
+   ]
+  },
+  "ttlBefore": {
+   "n": 4,
+   "steps": 140,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 92,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    810.019,
+    843.855,
+    843.855
+   ],
+   "query": [
+    4.78,
+    8.042,
+    8.149
+   ],
+   "recovery": [
+    320.6345,
+    339.348,
+    339.348
+   ]
+  },
+  "ttlExact": {
+   "n": 4,
+   "steps": 80,
+   "writes": 12,
+   "skip": 0,
+   "sends": 12,
+   "queries": 16,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 52,
+   "proxyCalls": 52,
+   "expired": 4,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    729.477,
+    733.189,
+    733.189
+   ],
+   "query": [
+    4.932,
+    6.121,
+    6.121
+   ],
+   "recovery": [
+    319.8425,
+    330.562,
+    330.562
+   ]
+  },
+  "ttlLater": {
+   "n": 4,
+   "steps": 96,
+   "writes": 16,
+   "skip": 0,
+   "sends": 16,
+   "queries": 20,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 64,
+   "proxyCalls": 64,
+   "expired": 4,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    748.755,
+    759.585,
+    759.585
+   ],
+   "query": [
+    4.9035,
+    5.566,
+    5.635
+   ],
+   "recovery": [
+    325.0155,
+    333.057,
+    333.057
+   ]
+  },
+  "ttlGone": {
+   "n": 4,
+   "steps": 104,
+   "writes": 20,
+   "skip": 0,
+   "sends": 20,
+   "queries": 24,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 68,
+   "proxyCalls": 68,
+   "expired": 4,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    759.3475,
+    764.41,
+    764.41
+   ],
+   "query": [
+    4.82,
+    5.458,
+    5.473
+   ],
+   "recovery": [
+    316.3785,
+    322.309,
+    322.309
+   ]
+  },
+  "purgeRetry": {
+   "n": 4,
+   "steps": 72,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 12,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 48,
+   "proxyCalls": 48,
+   "expired": 4,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    713.4905,
+    747.008,
+    747.008
+   ],
+   "query": [
+    5.069,
+    5.841,
+    5.841
+   ],
+   "recovery": [
+    319.979,
+    325.922,
+    325.922
+   ]
+  },
+  "claimLost": {
+   "n": 4,
+   "steps": 136,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 92,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    811.651,
+    821.346,
+    821.346
+   ],
+   "query": [
+    4.781,
+    8.827,
+    9.566
+   ],
+   "recovery": [
+    326.866,
+    331.064,
+    331.064
+   ]
+  },
+  "claimBefore": {
+   "n": 4,
+   "steps": 72,
+   "writes": 12,
+   "skip": 0,
+   "sends": 12,
+   "queries": 12,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 44,
+   "proxyCalls": 48,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    706.797,
+    733.571,
+    733.571
+   ],
+   "query": [
+    4.993,
+    6.011,
+    6.011
+   ],
+   "recovery": [
+    null,
+    null,
+    null
+   ]
+  },
+  "claimGap": {
+   "n": 4,
+   "steps": 152,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 20,
+   "sessions": 12,
+   "resumed": 8,
+   "serviceCalls": 100,
+   "proxyCalls": 100,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    1062.483,
+    1075.837,
+    1075.837
+   ],
+   "query": [
+    4.8645,
+    7.837,
+    8.731
+   ],
+   "recovery": [
+    262.625,
+    269.256,
+    269.256
+   ]
+  },
+  "oldFirst": {
+   "n": 4,
+   "steps": 140,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 96,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    826.8845,
+    838.865,
+    838.865
+   ],
+   "query": [
+    4.976,
+    8.676,
+    9.98
+   ],
+   "recovery": [
+    335.8455,
+    344.845,
+    344.845
+   ]
+  },
+  "newFirst": {
+   "n": 4,
+   "steps": 68,
+   "writes": 4,
+   "skip": 0,
+   "sends": 8,
+   "queries": 12,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 44,
+   "proxyCalls": 48,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    697.2645,
+    728.62,
+    728.62
+   ],
+   "query": [
+    5.185,
+    7.734,
+    7.734
+   ],
+   "recovery": [
+    322.3725,
+    327.018,
+    327.018
+   ]
+  },
+  "double": {
+   "n": 4,
+   "steps": 140,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 104,
+   "proxyCalls": 104,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    841.6195,
+    846.184,
+    846.184
+   ],
+   "query": [
+    5.0415,
+    8.473,
+    9.626
+   ],
+   "recovery": [
+    345.822,
+    351.745,
+    351.745
+   ]
+  },
+  "pendingStop": {
+   "n": 4,
+   "steps": 76,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 16,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 48,
+   "proxyCalls": 48,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 4,
+   "duration": [
+    722.2425,
+    726.009,
+    726.009
+   ],
+   "query": [
+    5.416,
+    7.436,
+    7.436
+   ],
+   "recovery": [
+    320.251,
+    322.041,
+    322.041
+   ]
+  },
+  "changed": {
+   "n": 4,
+   "steps": 112,
+   "writes": 20,
+   "skip": 0,
+   "sends": 20,
+   "queries": 28,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 72,
+   "proxyCalls": 72,
+   "expired": 0,
+   "done": 0,
+   "review": 4,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    765.316,
+    767.462,
+    767.462
+   ],
+   "query": [
+    4.9825,
+    5.795,
+    6.021
+   ],
+   "recovery": [
+    314.4455,
+    326.868,
+    326.868
+   ]
+  },
+  "stopOffline": {
+   "n": 4,
+   "steps": 84,
+   "writes": 8,
+   "skip": 0,
+   "sends": 8,
+   "queries": 16,
+   "lost": 8,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 40,
+   "proxyCalls": 48,
+   "expired": 0,
+   "done": 0,
+   "review": 0,
+   "unknown": 4,
+   "stopped": 0,
+   "duration": [
+    731.8415,
+    776.168,
+    776.168
+   ],
+   "query": [
+    4.988,
+    5.377,
+    5.377
+   ],
+   "recovery": [
+    319.922,
+    365.317,
+    365.317
+   ]
+  },
+  "lastLost": {
+   "n": 4,
+   "steps": 136,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 92,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    800.108,
+    809.949,
+    809.949
+   ],
+   "query": [
+    4.7815,
+    8.61,
+    10.986
+   ],
+   "recovery": [
+    321.6065,
+    323.519,
+    323.519
+   ]
+  },
+  "branch": {
+   "n": 4,
+   "steps": 136,
+   "writes": 24,
+   "skip": 8,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 92,
+   "proxyCalls": 92,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    798.1385,
+    819.964,
+    819.964
+   ],
+   "query": [
+    4.684,
+    7.989,
+    8.789
+   ],
+   "recovery": [
+    319.3275,
+    328.71,
+    328.71
+   ]
+  },
+  "many": {
+   "n": 4,
+   "steps": 176,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 36,
+   "sessions": 16,
+   "resumed": 12,
+   "serviceCalls": 116,
+   "proxyCalls": 116,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    1469.3535,
+    1517.004,
+    1517.004
+   ],
+   "query": [
+    5.039,
+    8.552,
+    8.656
+   ],
+   "recovery": [
+    320.847,
+    362.372,
+    362.372
+   ]
+  },
+  "replaced": {
+   "n": 4,
+   "steps": 80,
+   "writes": 12,
+   "skip": 0,
+   "sends": 12,
+   "queries": 16,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 52,
+   "proxyCalls": 52,
+   "expired": 0,
+   "done": 0,
+   "review": 4,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    731.011,
+    743.876,
+    743.876
+   ],
+   "query": [
+    5.3785,
+    6.147,
+    6.147
+   ],
+   "recovery": [
+    327.941,
+    334.09,
+    334.09
+   ]
+  },
+  "wrong": {
+   "n": 4,
+   "steps": 80,
+   "writes": 12,
+   "skip": 0,
+   "sends": 12,
+   "queries": 16,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 52,
+   "proxyCalls": 52,
+   "expired": 0,
+   "done": 0,
+   "review": 4,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    745.673,
+    804.414,
+    804.414
+   ],
+   "query": [
+    5.359,
+    6.267,
+    6.267
+   ],
+   "recovery": [
+    317.937,
+    336.525,
+    336.525
+   ]
+  },
+  "drift": {
+   "n": 4,
+   "steps": 92,
+   "writes": 16,
+   "skip": 0,
+   "sends": 16,
+   "queries": 20,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 60,
+   "proxyCalls": 60,
+   "expired": 0,
+   "done": 0,
+   "review": 4,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    740.501,
+    760.997,
+    760.997
+   ],
+   "query": [
+    5.003,
+    5.681,
+    5.754
+   ],
+   "recovery": [
+    321.261,
+    331.36,
+    331.36
+   ]
+  },
+  "replay": {
+   "n": 4,
+   "steps": 140,
+   "writes": 32,
+   "skip": 0,
+   "sends": 32,
+   "queries": 36,
+   "lost": 0,
+   "hard": 12,
+   "sessions": 8,
+   "resumed": 4,
+   "serviceCalls": 96,
+   "proxyCalls": 96,
+   "expired": 0,
+   "done": 4,
+   "review": 0,
+   "unknown": 0,
+   "stopped": 0,
+   "duration": [
+    805.5695,
+    911.036,
+    911.036
+   ],
+   "query": [
+    4.507,
+    8.754,
+    8.798
+   ],
+   "recovery": [
+    330.584,
+    337.092,
+    337.092
+   ]
+  }
+ }
+}

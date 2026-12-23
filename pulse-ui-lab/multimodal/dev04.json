@@ -1,0 +1,643 @@
+{
+  "samples": 6,
+  "elapsedMs": 3001.9374000000003,
+  "groups": {
+    "A": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": null
+    },
+    "B": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": null
+    },
+    "both": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": null
+    },
+    "silent-complete": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": null
+    },
+    "switch": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": 4.509800000000041
+    },
+    "stop": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": 4.090700000000197
+    }
+  },
+  "panels": [
+    {
+      "frames": 26,
+      "labels": 10,
+      "maxTransit": 0.552299976348877,
+      "clock": "Duplex dual1 · 26 次 · 平均 72 ms · 回退 0 次"
+    },
+    {
+      "frames": 25,
+      "labels": 0,
+      "maxTransit": 0.4797999858856201,
+      "clock": "Duplex dual1 · 25 次 · 平均 74 ms · 回退 0 次"
+    }
+  ],
+  "hashes": {
+    "index.js": "d971826e237bd9015c40a193ec602dba1d5c0a0d07bae5237d2a4475d7e912f0",
+    "native/Studio.cs": "7c2d77dbfecb6f5d58c990fc6e509f3a4963cd83d0ebb49c20484bf49586beb6",
+    "authoring/streams.js": "1c1690c9eb03cb20eb49c2f5dda6f0823cc9b432c7c717c0120da904d9bdc128",
+    "authoring/tool.js": "64cd3ef1ec81872bb83c77803fd57e182f7dd48bacc4c9c1e85356650827ad63",
+    "authoring/sense/Wasapi.cs": "f97408780ae8d43806f5017e4af5454c4bfc245b438d0ea4f0933cbed88bd7be",
+    "authoring/sense/acoustics.js": "354918452da1be33f0b556b43aea11a61d0cca1dff144cc043b230b1088bd1f3",
+    "authoring/sense/native.js": "1d00a1561dcd2e16f9686fcd5f39be691e84db8bb18dff0a8e9f0a207c2b2eb1",
+    "authoring/sense/timeline.js": "7e56d342ca0bd2dd0844c2cfa96e66fc2e4c6dd6034374e35b4f162de41c2810",
+    "authoring/sense/live.js": "dffb5f6cf2a257a34102102636e972f5ef529bfbb92a8c94c37ee42906e0fbf6",
+    "authoring/sense/duplex.js": "5736ae5c763d2fd1b6aacf0002104b12e56ffde211f0aa2969812730b168012a",
+    "authoring/sense/dual1.json": "8a1bb0807780f8adda02321e53d9abd84ef4fc01b8e7ee8cf0fe293da59b3cf0",
+    "authoring/sense/dual1.f32": "9c1260fc68cd6008700630add762e915f4b81f0eb3efeb7681198bf7a13af4c3",
+    "authoring/sense/hub.js": "49fb74b26ba6f46ad04d30dc390ed09016bb7cbb917044b4ac253338478edf06",
+    "authoring/sense/classify.js": "6794f0ef5944682ba1b4218b8bf3fc5648e5418166ace71e056e986f9550ef2a",
+    "../pulse-ui-lab/multimodal/trials.mjs": "75a247f556e435fd2225ee26cbf4c38b5408f73dcb473fc417522710b84fbe6a",
+    "../pulse-ui-lab/multimodal/TestTone.cs": "78a278b842919d5ae8865d862352f389de971d9d3211ddc056a351e41f63d3fd",
+    "../pulse-ui-lab/multimodal/fixtures.mjs": "62cb4c0cf44404d266bc7d6f0d0e718e76e8bed6933d46b3a83d9f4e82db5a78",
+    "../pulse-ui-lab/multimodal/Probe.cs": "177809120c673389165441b3438bc2e442adaa879c84ddc1ffc2343d80d8be9f",
+    "../pulse-ui-lab/multimodal/panel.mjs": "d38dbdafdeb21cea57923f48eaa35d779203fd3b9709a58b1852e6fbdc01f8b7"
+  },
+  "results": [
+    {
+      "name": "B",
+      "index": 0,
+      "hz": 950,
+      "heard": false,
+      "verified": false,
+      "brightness": 0.13384424700435743,
+      "labels": "Working",
+      "age": {
+        "audio": 30.08,
+        "text": 165.26,
+        "vision": 45.7,
+        "structure": 45.7
+      },
+      "status": "observed",
+      "events": [],
+      "timing": [
+        {
+          "channel": "audio",
+          "seq": 15,
+          "atMs": 209.79,
+          "receivedMs": 217.47,
+          "delayMs": 7.68,
+          "processedMs": 217.52
+        },
+        {
+          "channel": "audio",
+          "seq": 16,
+          "atMs": 225.79,
+          "receivedMs": 227.44,
+          "delayMs": 1.65,
+          "processedMs": 227.5
+        },
+        {
+          "channel": "vision",
+          "seq": 17,
+          "atMs": 228.52,
+          "receivedMs": 238.81,
+          "delayMs": 10.29,
+          "processedMs": 238.86
+        },
+        {
+          "channel": "structure",
+          "seq": 18,
+          "atMs": 228.52,
+          "receivedMs": 238.81,
+          "delayMs": 10.29,
+          "processedMs": 238.87
+        },
+        {
+          "channel": "audio",
+          "seq": 19,
+          "atMs": 241.79,
+          "receivedMs": 248.26,
+          "delayMs": 6.47,
+          "processedMs": 248.3
+        },
+        {
+          "channel": "audio",
+          "seq": 20,
+          "atMs": 257.79,
+          "receivedMs": 267.65,
+          "delayMs": 9.86,
+          "processedMs": 267.69
+        },
+        {
+          "channel": "audio",
+          "seq": 21,
+          "atMs": 273.79,
+          "receivedMs": 278.48,
+          "delayMs": 4.7,
+          "processedMs": 278.59
+        },
+        {
+          "channel": "audio",
+          "seq": 22,
+          "atMs": 289.79,
+          "receivedMs": 296.56,
+          "delayMs": 6.77,
+          "processedMs": 296.63
+        },
+        {
+          "channel": "audio",
+          "seq": 23,
+          "atMs": 305.79,
+          "receivedMs": 306.02,
+          "delayMs": 0.24,
+          "processedMs": 306.11
+        },
+        {
+          "channel": "vision",
+          "seq": 24,
+          "atMs": 306.17,
+          "receivedMs": 309.8,
+          "delayMs": 3.63,
+          "processedMs": 309.85
+        },
+        {
+          "channel": "structure",
+          "seq": 25,
+          "atMs": 306.17,
+          "receivedMs": 309.8,
+          "delayMs": 3.63,
+          "processedMs": 309.86
+        },
+        {
+          "channel": "audio",
+          "seq": 26,
+          "atMs": 321.79,
+          "receivedMs": 326.85,
+          "delayMs": 5.06,
+          "processedMs": 326.89
+        }
+      ],
+      "elapsed": 351.87,
+      "published": 352,
+      "scope": "process-tree",
+      "advice": {
+        "policy": "duplex",
+        "requestedMs": 64,
+        "actualGapMs": 77.66,
+        "transportMs": 0.08
+      },
+      "epoch": 3,
+      "sequence": 26,
+      "source": "e32babff-4845-403d-99d3-41aad382bbd1",
+      "error": null,
+      "passed": true,
+      "stopMs": null,
+      "durationMs": 353.06950000000006
+    },
+    {
+      "name": "switch",
+      "index": 0,
+      "hz": 850,
+      "heard": false,
+      "verified": false,
+      "brightness": null,
+      "age": {},
+      "status": null,
+      "events": [],
+      "error": "Observation cancelled",
+      "passed": true,
+      "stopMs": 4.509800000000041,
+      "durationMs": 142.89149999999995
+    },
+    {
+      "name": "silent-complete",
+      "index": 0,
+      "hz": 700,
+      "heard": false,
+      "verified": true,
+      "brightness": 0.996161051538669,
+      "labels": "Finished",
+      "age": {
+        "audio": 19.51,
+        "text": 155.44,
+        "vision": 42.68,
+        "structure": 42.68
+      },
+      "status": "observed",
+      "events": [],
+      "timing": [
+        {
+          "channel": "audio",
+          "seq": 13,
+          "atMs": 188.85,
+          "receivedMs": 196.71,
+          "delayMs": 7.86,
+          "processedMs": 196.75
+        },
+        {
+          "channel": "audio",
+          "seq": 14,
+          "atMs": 204.85,
+          "receivedMs": 204.38,
+          "delayMs": -0.47,
+          "processedMs": 204.52
+        },
+        {
+          "channel": "vision",
+          "seq": 15,
+          "atMs": 198.88,
+          "receivedMs": 207.89,
+          "delayMs": 9.01,
+          "processedMs": 207.94
+        },
+        {
+          "channel": "structure",
+          "seq": 16,
+          "atMs": 198.88,
+          "receivedMs": 207.89,
+          "delayMs": 9.01,
+          "processedMs": 207.95
+        },
+        {
+          "channel": "audio",
+          "seq": 17,
+          "atMs": 220.85,
+          "receivedMs": 226.57,
+          "delayMs": 5.72,
+          "processedMs": 226.62
+        },
+        {
+          "channel": "audio",
+          "seq": 18,
+          "atMs": 236.85,
+          "receivedMs": 246.7,
+          "delayMs": 9.84,
+          "processedMs": 246.81
+        },
+        {
+          "channel": "audio",
+          "seq": 19,
+          "atMs": 252.85,
+          "receivedMs": 256.52,
+          "delayMs": 3.67,
+          "processedMs": 256.57
+        },
+        {
+          "channel": "audio",
+          "seq": 20,
+          "atMs": 268.85,
+          "receivedMs": 276.63,
+          "delayMs": 7.77,
+          "processedMs": 276.67
+        },
+        {
+          "channel": "audio",
+          "seq": 21,
+          "atMs": 284.85,
+          "receivedMs": 286.5,
+          "delayMs": 1.64,
+          "processedMs": 286.64
+        },
+        {
+          "channel": "vision",
+          "seq": 22,
+          "atMs": 277.68,
+          "receivedMs": 287.69,
+          "delayMs": 10.01,
+          "processedMs": 287.74
+        },
+        {
+          "channel": "structure",
+          "seq": 23,
+          "atMs": 277.68,
+          "receivedMs": 287.69,
+          "delayMs": 10.01,
+          "processedMs": 287.74
+        },
+        {
+          "channel": "audio",
+          "seq": 24,
+          "atMs": 300.85,
+          "receivedMs": 306.23,
+          "delayMs": 5.37,
+          "processedMs": 306.28
+        }
+      ],
+      "elapsed": 320.36,
+      "published": 320,
+      "scope": "process-tree",
+      "advice": {
+        "policy": "duplex",
+        "requestedMs": 64,
+        "actualGapMs": 78.8,
+        "transportMs": 0.08
+      },
+      "epoch": 3,
+      "sequence": 24,
+      "source": "760a5757-ed52-4bb3-bfc8-55cb4388ddd5",
+      "error": null,
+      "passed": true,
+      "stopMs": null,
+      "durationMs": 320.62109999999984
+    },
+    {
+      "name": "stop",
+      "index": 0,
+      "hz": 1100,
+      "heard": false,
+      "verified": false,
+      "brightness": null,
+      "age": {},
+      "status": null,
+      "events": [],
+      "error": "Observation cancelled",
+      "passed": true,
+      "stopMs": 4.090700000000197,
+      "durationMs": 134.3442
+    },
+    {
+      "name": "both",
+      "index": 0,
+      "hz": 500,
+      "heard": true,
+      "verified": false,
+      "brightness": 0.13384424700435743,
+      "labels": "Working",
+      "age": {
+        "audio": 28.41,
+        "text": 164.19,
+        "vision": 77.14,
+        "structure": 77.14
+      },
+      "status": "observed",
+      "events": [
+        {
+          "startMs": 91.451,
+          "endMs": 299.451,
+          "peakDb": -52.326,
+          "peakHz": 500,
+          "shape": "tonal"
+        }
+      ],
+      "timing": [
+        {
+          "channel": "vision",
+          "seq": 15,
+          "atMs": 171.82,
+          "receivedMs": 177.72,
+          "delayMs": 5.9,
+          "processedMs": 177.76
+        },
+        {
+          "channel": "structure",
+          "seq": 16,
+          "atMs": 171.82,
+          "receivedMs": 177.72,
+          "delayMs": 5.9,
+          "processedMs": 177.76
+        },
+        {
+          "channel": "audio",
+          "seq": 17,
+          "atMs": 187.45,
+          "receivedMs": 194.1,
+          "delayMs": 6.65,
+          "processedMs": 195.04
+        },
+        {
+          "channel": "audio",
+          "seq": 18,
+          "atMs": 203.45,
+          "receivedMs": 205.1,
+          "delayMs": 1.65,
+          "processedMs": 205.27
+        },
+        {
+          "channel": "audio",
+          "seq": 19,
+          "atMs": 219.45,
+          "receivedMs": 223.56,
+          "delayMs": 4.11,
+          "processedMs": 223.66
+        },
+        {
+          "channel": "audio",
+          "seq": 20,
+          "atMs": 235.45,
+          "receivedMs": 243.51,
+          "delayMs": 8.06,
+          "processedMs": 243.63
+        },
+        {
+          "channel": "audio",
+          "seq": 21,
+          "atMs": 251.45,
+          "receivedMs": 255.71,
+          "delayMs": 4.26,
+          "processedMs": 255.85
+        },
+        {
+          "channel": "vision",
+          "seq": 22,
+          "atMs": 250.72,
+          "receivedMs": 261.61,
+          "delayMs": 10.89,
+          "processedMs": 261.66
+        },
+        {
+          "channel": "structure",
+          "seq": 23,
+          "atMs": 250.72,
+          "receivedMs": 261.61,
+          "delayMs": 10.89,
+          "processedMs": 261.66
+        },
+        {
+          "channel": "audio",
+          "seq": 24,
+          "atMs": 267.45,
+          "receivedMs": 274.28,
+          "delayMs": 6.83,
+          "processedMs": 274.38
+        },
+        {
+          "channel": "audio",
+          "seq": 25,
+          "atMs": 283.45,
+          "receivedMs": 283.44,
+          "delayMs": -0.01,
+          "processedMs": 283.77
+        },
+        {
+          "channel": "audio",
+          "seq": 26,
+          "atMs": 299.45,
+          "receivedMs": 303.54,
+          "delayMs": 4.09,
+          "processedMs": 303.59
+        }
+      ],
+      "elapsed": 327.86,
+      "published": 328,
+      "scope": "process-tree",
+      "advice": {
+        "policy": "duplex",
+        "requestedMs": 64,
+        "actualGapMs": 78.91,
+        "transportMs": 0.08
+      },
+      "epoch": 3,
+      "sequence": 26,
+      "source": "b16fc1e2-7117-42b2-8d83-0d50e4c04cbf",
+      "error": null,
+      "passed": true,
+      "stopMs": null,
+      "durationMs": 328.34850000000006
+    },
+    {
+      "name": "A",
+      "index": 0,
+      "hz": 1000,
+      "heard": true,
+      "verified": false,
+      "brightness": 0.13384424700435743,
+      "labels": "Working",
+      "age": {
+        "audio": 29.1,
+        "text": 163.96,
+        "vision": 67.21,
+        "structure": 67.21
+      },
+      "status": "observed",
+      "events": [
+        {
+          "startMs": 109.007,
+          "endMs": 301.007,
+          "peakDb": -53.93,
+          "peakHz": 1000,
+          "shape": "tonal"
+        }
+      ],
+      "timing": [
+        {
+          "channel": "text",
+          "seq": 13,
+          "atMs": 166.14,
+          "receivedMs": 173.3,
+          "delayMs": 7.16,
+          "processedMs": 173.31
+        },
+        {
+          "channel": "audio",
+          "seq": 14,
+          "atMs": 173.01,
+          "receivedMs": 177.32,
+          "delayMs": 4.31,
+          "processedMs": 177.37
+        },
+        {
+          "channel": "audio",
+          "seq": 15,
+          "atMs": 189.01,
+          "receivedMs": 196.06,
+          "delayMs": 7.06,
+          "processedMs": 196.17
+        },
+        {
+          "channel": "audio",
+          "seq": 16,
+          "atMs": 205.01,
+          "receivedMs": 206.15,
+          "delayMs": 1.14,
+          "processedMs": 206.28
+        },
+        {
+          "channel": "audio",
+          "seq": 17,
+          "atMs": 221.01,
+          "receivedMs": 226.05,
+          "delayMs": 5.04,
+          "processedMs": 226.09
+        },
+        {
+          "channel": "audio",
+          "seq": 18,
+          "atMs": 237.01,
+          "receivedMs": 246.07,
+          "delayMs": 9.06,
+          "processedMs": 246.16
+        },
+        {
+          "channel": "audio",
+          "seq": 19,
+          "atMs": 253.01,
+          "receivedMs": 256.06,
+          "delayMs": 3.05,
+          "processedMs": 256.11
+        },
+        {
+          "channel": "vision",
+          "seq": 20,
+          "atMs": 262.9,
+          "receivedMs": 269.47,
+          "delayMs": 6.57,
+          "processedMs": 269.51
+        },
+        {
+          "channel": "structure",
+          "seq": 21,
+          "atMs": 262.9,
+          "receivedMs": 269.47,
+          "delayMs": 6.57,
+          "processedMs": 269.52
+        },
+        {
+          "channel": "audio",
+          "seq": 22,
+          "atMs": 269.01,
+          "receivedMs": 276.11,
+          "delayMs": 7.11,
+          "processedMs": 276.16
+        },
+        {
+          "channel": "audio",
+          "seq": 23,
+          "atMs": 285.01,
+          "receivedMs": 286.16,
+          "delayMs": 1.16,
+          "processedMs": 286.27
+        },
+        {
+          "channel": "audio",
+          "seq": 24,
+          "atMs": 301.01,
+          "receivedMs": 305.67,
+          "delayMs": 4.67,
+          "processedMs": 305.72
+        }
+      ],
+      "elapsed": 330.11,
+      "published": 330,
+      "scope": "process-tree",
+      "advice": {
+        "policy": "duplex",
+        "requestedMs": 112,
+        "actualGapMs": 123.61,
+        "transportMs": 0.08
+      },
+      "epoch": 3,
+      "sequence": 24,
+      "source": "47cca840-3f27-4cae-a7ea-e0103577665e",
+      "error": null,
+      "passed": true,
+      "stopMs": null,
+      "durationMs": 330.4656
+    }
+  ]
+}

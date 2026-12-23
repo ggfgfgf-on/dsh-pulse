@@ -1,0 +1,25 @@
+{
+  "id": "pulse-value-replication",
+  "kind": "Second frozen test only. After first evaluation, no refitting or changing validation choices.",
+  "priorSha": "d849b065dbcf5775b08a45fb5a0c5984e572505ef88558db19e9a5a84114b233",
+  "seed": 800624,
+  "batches": 120,
+  "protocol": "480 new recording IDs; 1 lane per mode per batch; within each mode 40 batches with original launch cadence, 40 earlier and 40 later, shuffled across batches. One voice per speaker, disjoint from 576 prior voices. Original offset U[1,19], early U[1,8], late U[12,24].",
+  "predefined": "Per seed, use the observed modal nonzero (step,direction) on VALIDATION sample from the prefit residual policy. On the new recordings compare this deterministic no-network adjustment with residual and frozen dual. Never choose a rule from the new data. Also compare the frozen critic and uncertainty gate.",
+  "modal": {
+    "17": [
+      2,
+      1
+    ],
+    "73": [
+      1,
+      1
+    ],
+    "211": [
+      2,
+      1
+    ]
+  },
+  "primary": "fixed validation step vs original Dual2 and vs residual. Main statistics across the three equal launch schedules, per-batch paired CI resampled within launch schedule. A lower CI endpoint below zero alone is insufficient; require upper bound <0 to claim improved cost. Keep all censored records.",
+  "boot": 4000
+}

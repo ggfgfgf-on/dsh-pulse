@@ -1,0 +1,212 @@
+{
+  "name": "dual1",
+  "checkpoint": {
+    "seed": 17,
+    "path": "refine/1-17/epoch-24.pt",
+    "epoch": 24,
+    "val": 48.26433297887927,
+    "recheck": 48.26433297887927,
+    "err": 0.0
+  },
+  "original": "088ff9649b80b1636c386ddb0bf2a3945984fb1acd53ce259b4d140b3a947e3f",
+  "sha256": "9c1260fc68cd6008700630add762e915f4b81f0eb3efeb7681198bf7a13af4c3",
+  "tensors": {
+    "enc.0.map.0.weight": [
+      0,
+      16,
+      10
+    ],
+    "enc.0.map.0.bias": [
+      160,
+      16
+    ],
+    "enc.0.map.2.weight": [
+      176,
+      16,
+      16
+    ],
+    "enc.0.map.2.bias": [
+      432,
+      16
+    ],
+    "enc.1.map.0.weight": [
+      448,
+      16,
+      16
+    ],
+    "enc.1.map.0.bias": [
+      704,
+      16
+    ],
+    "enc.1.map.2.weight": [
+      720,
+      16,
+      16
+    ],
+    "enc.1.map.2.bias": [
+      976,
+      16
+    ],
+    "enc.2.map.0.weight": [
+      992,
+      16,
+      8
+    ],
+    "enc.2.map.0.bias": [
+      1120,
+      16
+    ],
+    "enc.2.map.2.weight": [
+      1136,
+      16,
+      16
+    ],
+    "enc.2.map.2.bias": [
+      1392,
+      16
+    ],
+    "enc.3.map.0.weight": [
+      1408,
+      16,
+      10
+    ],
+    "enc.3.map.0.bias": [
+      1568,
+      16
+    ],
+    "enc.3.map.2.weight": [
+      1584,
+      16,
+      16
+    ],
+    "enc.3.map.2.bias": [
+      1840,
+      16
+    ],
+    "mix.0.weight": [
+      1856,
+      64,
+      64
+    ],
+    "mix.0.bias": [
+      5952,
+      64
+    ],
+    "mix.2.weight": [
+      6016,
+      64
+    ],
+    "mix.2.bias": [
+      6080,
+      64
+    ],
+    "local.x.weight": [
+      6144,
+      256,
+      64
+    ],
+    "local.x.bias": [
+      22528,
+      256
+    ],
+    "local.h.weight": [
+      22784,
+      256,
+      64
+    ],
+    "memory.qkv.weight": [
+      39168,
+      192,
+      64
+    ],
+    "memory.qkv.bias": [
+      51456,
+      192
+    ],
+    "memory.gates.weight": [
+      51648,
+      16,
+      64
+    ],
+    "memory.gates.bias": [
+      52672,
+      16
+    ],
+    "memory.out.weight": [
+      52688,
+      64,
+      64
+    ],
+    "memory.out.bias": [
+      56784,
+      64
+    ],
+    "merge.weight": [
+      56848,
+      64,
+      128
+    ],
+    "merge.bias": [
+      65040,
+      64
+    ],
+    "norm.weight": [
+      65104,
+      64
+    ],
+    "norm.bias": [
+      65168,
+      64
+    ],
+    "fast.0.weight": [
+      65232,
+      64,
+      64
+    ],
+    "fast.0.bias": [
+      69328,
+      64
+    ],
+    "slow.0.weight": [
+      69392,
+      64,
+      64
+    ],
+    "slow.0.bias": [
+      73488,
+      64
+    ],
+    "future.weight": [
+      73552,
+      16,
+      64
+    ],
+    "future.bias": [
+      74576,
+      16
+    ],
+    "risk.weight": [
+      74592,
+      1,
+      64
+    ],
+    "risk.bias": [
+      74656,
+      1
+    ],
+    "value.weight": [
+      74657,
+      7,
+      64
+    ],
+    "value.bias": [
+      75105,
+      7
+    ],
+    "cross.weight": [
+      75112,
+      64,
+      64
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "pulse-lane-replay-v1",
+  "actions": [
+    "coast",
+    "brake",
+    "wait100",
+    "reverse"
+  ],
+  "modes": [
+    "ok",
+    "missing",
+    "refused",
+    "silent",
+    "late",
+    "lateMissing"
+  ],
+  "seed": {
+    "smoke": 1321701,
+    "pilot": 1509503,
+    "first": 2011425,
+    "second": 3810361
+  },
+  "groups": {
+    "smoke": 4,
+    "pilot": 30,
+    "first": 120,
+    "second": 120
+  },
+  "stride": 53,
+  "width": 352,
+  "lane": 84,
+  "cutoffMs": 200,
+  "cuts": [
+    0,
+    100,
+    200
+  ],
+  "targetMs": 300,
+  "draws": 5000,
+  "bootstrap": 880131
+}

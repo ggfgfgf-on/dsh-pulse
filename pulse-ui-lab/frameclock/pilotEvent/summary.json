@@ -1,0 +1,894 @@
+{
+  "source": "9d0abfe7e5eade35acdc4c55674de2880b896a96581957803e4312334bd6ae57",
+  "manifest": "e647fef81071ef7cb734a1dff1781c21a6cf43c249cacfb9267309b43468cf6d",
+  "baseline": "5589c4e45c2dfc2565d5a169757d39e17e307d23cd3e0fc6a7a077070d6f4fd1",
+  "groups": {
+    "static": {
+      "trials": 2,
+      "total": 2,
+      "first": {
+        "n": 2,
+        "p50": 3.609,
+        "p95": 4.736,
+        "p99": 4.736
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 0,
+      "unsafe": 0,
+      "age": {
+        "n": 2,
+        "p50": 3.609,
+        "p95": 4.736,
+        "p99": 4.736
+      },
+      "opportunities": 0,
+      "hit": 0,
+      "by50": 0,
+      "delay": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "complete": 2,
+      "delivered": 2,
+      "replaced": 0,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 2,
+        "p50": 0.218,
+        "p95": 0.263,
+        "p99": 0.263
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "fifoAgeAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "recovery": 0,
+      "fifoRecovery": 0
+    },
+    "redraw": {
+      "trials": 2,
+      "total": 22,
+      "first": {
+        "n": 2,
+        "p50": 4.999,
+        "p95": 5.309,
+        "p99": 5.309
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 0,
+      "unsafe": 0,
+      "age": {
+        "n": 22,
+        "p50": 204.802,
+        "p95": 405.122,
+        "p99": 405.536
+      },
+      "opportunities": 0,
+      "hit": 0,
+      "by50": 0,
+      "delay": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "complete": 2,
+      "delivered": 22,
+      "replaced": 0,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 22,
+        "p50": 0.2,
+        "p95": 0.357,
+        "p99": 0.475
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "fifoAgeAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "recovery": 0,
+      "fifoRecovery": 0
+    },
+    "corner": {
+      "trials": 2,
+      "total": 22,
+      "first": {
+        "n": 2,
+        "p50": 4.046,
+        "p95": 4.631,
+        "p99": 4.631
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 0,
+      "unsafe": 0,
+      "age": {
+        "n": 22,
+        "p50": 3.493,
+        "p95": 5.2,
+        "p99": 5.28
+      },
+      "opportunities": 20,
+      "hit": 20,
+      "by50": 20,
+      "delay": {
+        "n": 20,
+        "p50": 3.46,
+        "p95": 5.2,
+        "p99": 5.28
+      },
+      "complete": 2,
+      "delivered": 22,
+      "replaced": 0,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 22,
+        "p50": 0.208,
+        "p95": 0.265,
+        "p99": 0.274
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "fifoAgeAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "recovery": 0,
+      "fifoRecovery": 0
+    },
+    "move": {
+      "trials": 2,
+      "total": 22,
+      "first": {
+        "n": 2,
+        "p50": 4.606,
+        "p95": 5.362,
+        "p99": 5.362
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 0,
+      "unsafe": 0,
+      "age": {
+        "n": 22,
+        "p50": 3.388,
+        "p95": 5.392,
+        "p99": 5.555
+      },
+      "opportunities": 20,
+      "hit": 20,
+      "by50": 20,
+      "delay": {
+        "n": 20,
+        "p50": 3.377,
+        "p95": 5.392,
+        "p99": 5.555
+      },
+      "complete": 2,
+      "delivered": 22,
+      "replaced": 0,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 22,
+        "p50": 0.22,
+        "p95": 0.303,
+        "p99": 0.516
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "fifoAgeAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "recovery": 0,
+      "fifoRecovery": 0
+    },
+    "burst": {
+      "trials": 2,
+      "total": 49,
+      "first": {
+        "n": 2,
+        "p50": 1.462,
+        "p95": 2.557,
+        "p99": 2.557
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 4,
+      "unsafe": 0,
+      "age": {
+        "n": 49,
+        "p50": 8.562,
+        "p95": 16.343,
+        "p99": 17.137
+      },
+      "opportunities": 50,
+      "hit": 43,
+      "by50": 43,
+      "delay": {
+        "n": 43,
+        "p50": 8.291,
+        "p95": 14.9,
+        "p99": 15.412
+      },
+      "complete": 0,
+      "delivered": 49,
+      "replaced": 0,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 49,
+        "p50": 0.203,
+        "p95": 0.446,
+        "p99": 0.495
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "fifoAgeAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "recovery": 0,
+      "fifoRecovery": 0
+    },
+    "block": {
+      "trials": 2,
+      "total": 16,
+      "first": {
+        "n": 2,
+        "p50": 2.065,
+        "p95": 4.314,
+        "p99": 4.314
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 0,
+      "unsafe": 0,
+      "age": {
+        "n": 16,
+        "p50": 2.812,
+        "p95": 24.26,
+        "p99": 24.26
+      },
+      "opportunities": 20,
+      "hit": 14,
+      "by50": 14,
+      "delay": {
+        "n": 14,
+        "p50": 2.812,
+        "p95": 24.26,
+        "p99": 24.26
+      },
+      "complete": 0,
+      "delivered": 22,
+      "replaced": 6,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 16,
+        "p50": 0.21,
+        "p95": 20.778,
+        "p99": 20.778
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 2,
+        "p50": 23.985,
+        "p95": 24.26,
+        "p99": 24.26
+      },
+      "fifoAgeAfterPause": {
+        "n": 2,
+        "p50": 140.423,
+        "p95": 144.594,
+        "p99": 144.594
+      },
+      "recovery": 2,
+      "fifoRecovery": 0
+    },
+    "cover": {
+      "trials": 2,
+      "total": 22,
+      "first": {
+        "n": 2,
+        "p50": 4.276,
+        "p95": 5.113,
+        "p99": 5.113
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 0,
+      "unsafe": 0,
+      "age": {
+        "n": 22,
+        "p50": 3.762,
+        "p95": 5.303,
+        "p99": 5.519
+      },
+      "opportunities": 20,
+      "hit": 20,
+      "by50": 20,
+      "delay": {
+        "n": 20,
+        "p50": 3.733,
+        "p95": 5.303,
+        "p99": 5.519
+      },
+      "complete": 2,
+      "delivered": 22,
+      "replaced": 0,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 22,
+        "p50": 0.194,
+        "p95": 0.359,
+        "p99": 0.375
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "fifoAgeAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "recovery": 0,
+      "fifoRecovery": 0
+    },
+    "stop": {
+      "trials": 2,
+      "total": 6,
+      "first": {
+        "n": 2,
+        "p50": 2.741,
+        "p95": 2.914,
+        "p99": 2.914
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 0,
+      "unsafe": 0,
+      "age": {
+        "n": 6,
+        "p50": 2.741,
+        "p95": 4.834,
+        "p99": 4.834
+      },
+      "opportunities": 8,
+      "hit": 4,
+      "by50": 4,
+      "delay": {
+        "n": 4,
+        "p50": 2.036,
+        "p95": 4.834,
+        "p99": 4.834
+      },
+      "complete": 0,
+      "delivered": 8,
+      "replaced": 0,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 6,
+        "p50": 0.219,
+        "p95": 0.345,
+        "p99": 0.345
+      },
+      "stopLatency": {
+        "n": 2,
+        "p50": 0.001,
+        "p95": 0.002,
+        "p99": 0.002
+      },
+      "inflight": 2,
+      "ageAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "fifoAgeAfterPause": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "recovery": 0,
+      "fifoRecovery": 0
+    },
+    "dynamic": {
+      "trials": 8,
+      "total": 109,
+      "first": {
+        "n": 8,
+        "p50": 4.276,
+        "p95": 5.362,
+        "p99": 5.362
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 4,
+      "unsafe": 0,
+      "age": {
+        "n": 109,
+        "p50": 4.423,
+        "p95": 16.129,
+        "p99": 23.985
+      },
+      "opportunities": 110,
+      "hit": 97,
+      "by50": 97,
+      "delay": {
+        "n": 97,
+        "p50": 4.403,
+        "p95": 14.9,
+        "p99": 24.26
+      },
+      "complete": 4,
+      "delivered": 115,
+      "replaced": 6,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 109,
+        "p50": 0.207,
+        "p95": 0.446,
+        "p99": 18.841
+      },
+      "stopLatency": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "inflight": 0,
+      "ageAfterPause": {
+        "n": 2,
+        "p50": 23.985,
+        "p95": 24.26,
+        "p99": 24.26
+      },
+      "fifoAgeAfterPause": {
+        "n": 2,
+        "p50": 140.423,
+        "p95": 144.594,
+        "p99": 144.594
+      },
+      "recovery": 2,
+      "fifoRecovery": 0
+    },
+    "all": {
+      "trials": 16,
+      "total": 161,
+      "first": {
+        "n": 16,
+        "p50": 4.276,
+        "p95": 5.362,
+        "p99": 5.362
+      },
+      "unknown": 0,
+      "early": 0,
+      "stale": 4,
+      "unsafe": 0,
+      "age": {
+        "n": 161,
+        "p50": 4.606,
+        "p95": 242.859,
+        "p99": 405.122
+      },
+      "opportunities": 138,
+      "hit": 121,
+      "by50": 121,
+      "delay": {
+        "n": 121,
+        "p50": 4.278,
+        "p95": 14.042,
+        "p99": 23.985
+      },
+      "complete": 10,
+      "delivered": 169,
+      "replaced": 6,
+      "pending": 0,
+      "ignored": 0,
+      "afterCut": 0,
+      "wakeMs": {
+        "n": 161,
+        "p50": 0.208,
+        "p95": 0.359,
+        "p99": 18.841
+      },
+      "stopLatency": {
+        "n": 2,
+        "p50": 0.001,
+        "p95": 0.002,
+        "p99": 0.002
+      },
+      "inflight": 2,
+      "ageAfterPause": {
+        "n": 2,
+        "p50": 23.985,
+        "p95": 24.26,
+        "p99": 24.26
+      },
+      "fifoAgeAfterPause": {
+        "n": 2,
+        "p50": 140.423,
+        "p95": 144.594,
+        "p99": 144.594
+      },
+      "recovery": 2,
+      "fifoRecovery": 0
+    }
+  },
+  "paired": {
+    "wgc": {
+      "move": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -3.307,
+          "ci95": [
+            -3.852,
+            -2.762
+          ]
+        }
+      },
+      "burst": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 70.0,
+          "ci95": [
+            68.0,
+            72.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 70.0,
+          "ci95": [
+            68.0,
+            72.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -6.355,
+          "ci95": [
+            -7.118,
+            -5.592
+          ]
+        }
+      },
+      "block": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -4.987,
+          "ci95": [
+            -5.853,
+            -4.122
+          ]
+        }
+      },
+      "cover": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -3.698,
+          "ci95": [
+            -3.908,
+            -3.488
+          ]
+        }
+      },
+      "corner": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -3.844,
+          "ci95": [
+            -4.252,
+            -3.436
+          ]
+        }
+      }
+    },
+    "pw": {
+      "move": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -7.879,
+          "ci95": [
+            -8.826,
+            -6.932
+          ]
+        }
+      },
+      "burst": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 18.0,
+          "ci95": [
+            16.0,
+            20.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 18.0,
+          "ci95": [
+            16.0,
+            20.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -11.163,
+          "ci95": [
+            -11.563,
+            -10.763
+          ]
+        }
+      },
+      "block": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -6.588,
+          "ci95": [
+            -7.383,
+            -5.792
+          ]
+        }
+      },
+      "cover": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -6.933,
+          "ci95": [
+            -9.285,
+            -4.582
+          ]
+        }
+      },
+      "corner": {
+        "coveragePoints": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by50Points": {
+          "n": 2,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "initialDeltaMs": {
+          "n": 2,
+          "mean": -6.529,
+          "ci95": [
+            -6.64,
+            -6.419
+          ]
+        }
+      }
+    }
+  },
+  "warnings": []
+}

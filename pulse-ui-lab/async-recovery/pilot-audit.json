@@ -1,0 +1,1408 @@
+{
+ "totals": {
+  "n": 24,
+  "steps": 38,
+  "confirmed": 36,
+  "attempts": 44,
+  "crashes": 5,
+  "afterStop": 3,
+  "late": 4,
+  "skipped": 1,
+  "timeout": 2,
+  "rejected": 8,
+  "completed": 10,
+  "stopped": 5,
+  "uncertain": 3,
+  "review": 3,
+  "refused": 3,
+  "duration": [
+   446.2822,
+   1438.9371,
+   2154.3282
+  ],
+  "service": [
+   347.1568,
+   602.9722,
+   1113.1003
+  ],
+  "office": [
+   270.2353,
+   576.2036,
+   1104.9898
+  ]
+ },
+ "completeLatency": [
+  1219.4554,
+  2154.3282,
+  2154.3282
+ ],
+ "three": 9,
+ "cases": {
+  "normal": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 3,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1065.753,
+    1065.753,
+    1065.753
+   ],
+   "service": [
+    269.1281,
+    489.5424,
+    489.5424
+   ],
+   "office": [
+    261.2617,
+    477.3888,
+    477.3888
+   ]
+  },
+  "branch": {
+   "n": 1,
+   "steps": 2,
+   "confirmed": 2,
+   "attempts": 2,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 1,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    575.325,
+    575.325,
+    575.325
+   ],
+   "service": [
+    271.9496,
+    275.259,
+    275.259
+   ],
+   "office": [
+    264.3211,
+    267.2015,
+    267.2015
+   ]
+  },
+  "delayed": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 3,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 1,
+   "rejected": 1,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1219.4554,
+    1219.4554,
+    1219.4554
+   ],
+   "service": [
+    425.3519,
+    481.063,
+    481.063
+   ],
+   "office": [
+    262.3199,
+    469.4369,
+    469.4369
+   ]
+  },
+  "retry": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 4,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1115.4349,
+    1115.4349,
+    1115.4349
+   ],
+   "service": [
+    282.8299,
+    474.9364,
+    474.9364
+   ],
+   "office": [
+    271.9057,
+    465.5883,
+    465.5883
+   ]
+  },
+  "stopQueue": {
+   "n": 1,
+   "steps": 0,
+   "confirmed": 0,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 1,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    57.0083,
+    57.0083,
+    57.0083
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    null,
+    null,
+    null
+   ]
+  },
+  "stopAccepted": {
+   "n": 1,
+   "steps": 1,
+   "confirmed": 1,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 1,
+   "late": 1,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 1,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    445.2733,
+    445.2733,
+    445.2733
+   ],
+   "service": [
+    435.022,
+    435.022,
+    435.022
+   ],
+   "office": [
+    264.1999,
+    264.1999,
+    264.1999
+   ]
+  },
+  "stopPublished": {
+   "n": 1,
+   "steps": 1,
+   "confirmed": 1,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 1,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 1,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    287.8814,
+    287.8814,
+    287.8814
+   ],
+   "service": [
+    277.3815,
+    277.3815,
+    277.3815
+   ],
+   "office": [
+    261.9991,
+    261.9991,
+    261.9991
+   ]
+  },
+  "changeQueue": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 4,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1150.538,
+    1150.538,
+    1150.538
+   ],
+   "service": [
+    282.2305,
+    497.3134,
+    497.3134
+   ],
+   "office": [
+    269.3611,
+    488.5019,
+    488.5019
+   ]
+  },
+  "changeAccepted": {
+   "n": 1,
+   "steps": 1,
+   "confirmed": 1,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 1,
+   "late": 1,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 1,
+   "refused": 0,
+   "duration": [
+    447.2911,
+    447.2911,
+    447.2911
+   ],
+   "service": [
+    436.6767,
+    436.6767,
+    436.6767
+   ],
+   "office": [
+    265.8192,
+    265.8192,
+    265.8192
+   ]
+  },
+  "expired": {
+   "n": 1,
+   "steps": 1,
+   "confirmed": 0,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 1,
+   "rejected": 1,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 1,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    436.8049,
+    436.8049,
+    436.8049
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    262.6974,
+    262.6974,
+    262.6974
+   ]
+  },
+  "crashQueue": {
+   "n": 1,
+   "steps": 0,
+   "confirmed": 0,
+   "attempts": 1,
+   "crashes": 1,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 1,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 1,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    127.6963,
+    127.6963,
+    127.6963
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    null,
+    null,
+    null
+   ]
+  },
+  "crashAccepted": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 3,
+   "crashes": 1,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 1,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1438.9371,
+    1438.9371,
+    1438.9371
+   ],
+   "service": [
+    527.3394,
+    592.8307,
+    592.8307
+   ],
+   "office": [
+    307.3423,
+    515.0877,
+    515.0877
+   ]
+  },
+  "crashPublished": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 3,
+   "crashes": 1,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 1,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1253.9845,
+    1253.9845,
+    1253.9845
+   ],
+   "service": [
+    398.7916,
+    537.0303,
+    537.0303
+   ],
+   "office": [
+    273.3096,
+    529.9023,
+    529.9023
+   ]
+  },
+  "crashSecond": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 3,
+   "crashes": 1,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 1,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1189.5093,
+    1189.5093,
+    1189.5093
+   ],
+   "service": [
+    279.1428,
+    602.9722,
+    602.9722
+   ],
+   "office": [
+    271.1095,
+    474.0094,
+    474.0094
+   ]
+  },
+  "crashThird": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 3,
+   "crashes": 1,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 1,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    2154.3282,
+    2154.3282,
+    2154.3282
+   ],
+   "service": [
+    599.8118,
+    1113.1003,
+    1113.1003
+   ],
+   "office": [
+    576.2036,
+    1104.9898,
+    1104.9898
+   ]
+  },
+  "wrongReceipt": {
+   "n": 1,
+   "steps": 1,
+   "confirmed": 0,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 1,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    281.0277,
+    281.0277,
+    281.0277
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    263.4004,
+    263.4004,
+    263.4004
+   ]
+  },
+  "replacement": {
+   "n": 1,
+   "steps": 0,
+   "confirmed": 0,
+   "attempts": 0,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 1,
+   "duration": [
+    19.7342,
+    19.7342,
+    19.7342
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    null,
+    null,
+    null
+   ]
+  },
+  "drift": {
+   "n": 1,
+   "steps": 1,
+   "confirmed": 1,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 1,
+   "refused": 0,
+   "duration": [
+    334.4264,
+    334.4264,
+    334.4264
+   ],
+   "service": [
+    295.522,
+    295.522,
+    295.522
+   ],
+   "office": [
+    287.429,
+    287.429,
+    287.429
+   ]
+  },
+  "replay": {
+   "n": 1,
+   "steps": 3,
+   "confirmed": 3,
+   "attempts": 3,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 1,
+   "completed": 1,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    1280.9736,
+    1280.9736,
+    1280.9736
+   ],
+   "service": [
+    472.8256,
+    494.3221,
+    494.3221
+   ],
+   "office": [
+    269.0524,
+    461.7959,
+    461.7959
+   ]
+  },
+  "lateLock": {
+   "n": 1,
+   "steps": 0,
+   "confirmed": 0,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 1,
+   "duration": [
+    286.4986,
+    286.4986,
+    286.4986
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    null,
+    null,
+    null
+   ]
+  },
+  "conflict": {
+   "n": 1,
+   "steps": 0,
+   "confirmed": 0,
+   "attempts": 0,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 1,
+   "duration": [
+    24.8743,
+    24.8743,
+    24.8743
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    null,
+    null,
+    null
+   ]
+  },
+  "priorRev": {
+   "n": 1,
+   "steps": 0,
+   "confirmed": 0,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 1,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    58.0709,
+    58.0709,
+    58.0709
+   ],
+   "service": [
+    null,
+    null,
+    null
+   ],
+   "office": [
+    null,
+    null,
+    null
+   ]
+  },
+  "staleAfter": {
+   "n": 1,
+   "steps": 2,
+   "confirmed": 2,
+   "attempts": 2,
+   "crashes": 0,
+   "afterStop": 1,
+   "late": 1,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 1,
+   "uncertain": 0,
+   "review": 0,
+   "refused": 0,
+   "duration": [
+    808.5892,
+    808.5892,
+    808.5892
+   ],
+   "service": [
+    391.4357,
+    491.2378,
+    491.2378
+   ],
+   "office": [
+    380.1386,
+    476.0998,
+    476.0998
+   ]
+  },
+  "failBranch": {
+   "n": 1,
+   "steps": 1,
+   "confirmed": 1,
+   "attempts": 1,
+   "crashes": 0,
+   "afterStop": 0,
+   "late": 0,
+   "skipped": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "completed": 0,
+   "stopped": 0,
+   "uncertain": 0,
+   "review": 1,
+   "refused": 0,
+   "duration": [
+    311.5762,
+    311.5762,
+    311.5762
+   ],
+   "service": [
+    267.0535,
+    267.0535,
+    267.0535
+   ],
+   "office": [
+    259.4129,
+    259.4129,
+    259.4129
+   ]
+  }
+ },
+ "rows": [
+  {
+   "case": "crashThird",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 3,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 1,
+   "crashes": 1,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 2154.3282,
+   "service": [
+    599.8118,
+    1113.1003,
+    405.6302999999998
+   ],
+   "office": [
+    576.2036,
+    1104.9898,
+    274.8871
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "stopAccepted",
+   "seed": 44000,
+   "status": "stopped",
+   "steps": 1,
+   "attempts": 1,
+   "confirmed": 1,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 1,
+   "afterStop": 1,
+   "skipped": 0,
+   "duration": 445.2733,
+   "service": [
+    435.022
+   ],
+   "office": [
+    264.1999
+   ],
+   "positions": [
+    1
+   ]
+  },
+  {
+   "case": "drift",
+   "seed": 44000,
+   "status": "review",
+   "steps": 1,
+   "attempts": 1,
+   "confirmed": 1,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 334.4264,
+   "service": [
+    295.522
+   ],
+   "office": [
+    287.429
+   ],
+   "positions": [
+    1
+   ]
+  },
+  {
+   "case": "lateLock",
+   "seed": 44000,
+   "status": "rejected",
+   "steps": 0,
+   "attempts": 1,
+   "confirmed": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 286.4986,
+   "service": [],
+   "office": [],
+   "positions": []
+  },
+  {
+   "case": "crashPublished",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 3,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 1,
+   "crashes": 1,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1253.9845,
+   "service": [
+    398.7916,
+    537.0302999999999,
+    282.31950000000006
+   ],
+   "office": [
+    268.2009,
+    529.9023,
+    273.3096
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "conflict",
+   "seed": 44000,
+   "status": "rejected",
+   "steps": 0,
+   "attempts": 0,
+   "confirmed": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 24.8743,
+   "service": [],
+   "office": [],
+   "positions": []
+  },
+  {
+   "case": "crashAccepted",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 3,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 1,
+   "crashes": 1,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1438.9371,
+   "service": [
+    592.8307,
+    527.3394,
+    281.0711000000001
+   ],
+   "office": [
+    307.3423,
+    515.0877,
+    273.4302
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "crashSecond",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 3,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 1,
+   "crashes": 1,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1189.5093,
+   "service": [
+    269.8646,
+    602.9722,
+    279.14279999999997
+   ],
+   "office": [
+    263.0986,
+    474.0094,
+    271.1095
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "replay",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 3,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 1,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1280.9736,
+   "service": [
+    494.32210000000003,
+    472.8256,
+    277.1868999999999
+   ],
+   "office": [
+    266.359,
+    461.7959,
+    269.0524
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "branch",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 2,
+   "attempts": 2,
+   "confirmed": 2,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 1,
+   "duration": 575.325,
+   "service": [
+    268.6401,
+    275.25900000000007
+   ],
+   "office": [
+    261.4407,
+    267.2015
+   ],
+   "positions": [
+    1,
+    3
+   ]
+  },
+  {
+   "case": "expired",
+   "seed": 44000,
+   "status": "uncertain",
+   "steps": 1,
+   "attempts": 1,
+   "confirmed": 0,
+   "timeout": 1,
+   "rejected": 1,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 436.8049,
+   "service": [],
+   "office": [
+    262.6974
+   ],
+   "positions": [
+    1
+   ]
+  },
+  {
+   "case": "staleAfter",
+   "seed": 44000,
+   "status": "stopped",
+   "steps": 2,
+   "attempts": 2,
+   "confirmed": 2,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 1,
+   "afterStop": 1,
+   "skipped": 0,
+   "duration": 808.5892,
+   "service": [
+    291.63349999999997,
+    491.2378
+   ],
+   "office": [
+    284.1773,
+    476.0998
+   ],
+   "positions": [
+    1,
+    2
+   ]
+  },
+  {
+   "case": "wrongReceipt",
+   "seed": 44000,
+   "status": "uncertain",
+   "steps": 1,
+   "attempts": 1,
+   "confirmed": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 281.0277,
+   "service": [],
+   "office": [
+    263.4004
+   ],
+   "positions": [
+    1
+   ]
+  },
+  {
+   "case": "priorRev",
+   "seed": 44000,
+   "status": "stopped",
+   "steps": 0,
+   "attempts": 1,
+   "confirmed": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 58.0709,
+   "service": [],
+   "office": [],
+   "positions": []
+  },
+  {
+   "case": "stopQueue",
+   "seed": 44000,
+   "status": "stopped",
+   "steps": 0,
+   "attempts": 1,
+   "confirmed": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 57.0083,
+   "service": [],
+   "office": [],
+   "positions": []
+  },
+  {
+   "case": "retry",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 4,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1115.4349,
+   "service": [
+    271.8446,
+    474.9364,
+    282.82989999999995
+   ],
+   "office": [
+    263.7999,
+    465.5883,
+    271.9057
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "crashQueue",
+   "seed": 44000,
+   "status": "uncertain",
+   "steps": 0,
+   "attempts": 1,
+   "confirmed": 0,
+   "timeout": 0,
+   "rejected": 1,
+   "crashes": 1,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 127.6963,
+   "service": [],
+   "office": [],
+   "positions": []
+  },
+  {
+   "case": "changeAccepted",
+   "seed": 44000,
+   "status": "review",
+   "steps": 1,
+   "attempts": 1,
+   "confirmed": 1,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 1,
+   "afterStop": 1,
+   "skipped": 0,
+   "duration": 447.2911,
+   "service": [
+    436.6767
+   ],
+   "office": [
+    265.8192
+   ],
+   "positions": [
+    1
+   ]
+  },
+  {
+   "case": "normal",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 3,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1065.753,
+   "service": [
+    266.48179999999996,
+    489.54240000000004,
+    269.1281
+   ],
+   "office": [
+    258.0659,
+    477.3888,
+    261.2617
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "stopPublished",
+   "seed": 44000,
+   "status": "stopped",
+   "steps": 1,
+   "attempts": 1,
+   "confirmed": 1,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 1,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 287.8814,
+   "service": [
+    277.3815
+   ],
+   "office": [
+    261.9991
+   ],
+   "positions": [
+    1
+   ]
+  },
+  {
+   "case": "replacement",
+   "seed": 44000,
+   "status": "rejected",
+   "steps": 0,
+   "attempts": 0,
+   "confirmed": 0,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 19.7342,
+   "service": [],
+   "office": [],
+   "positions": []
+  },
+  {
+   "case": "delayed",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 3,
+   "confirmed": 3,
+   "timeout": 1,
+   "rejected": 1,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1219.4554,
+   "service": [
+    425.3519,
+    481.063,
+    277.0495000000001
+   ],
+   "office": [
+    257.2523,
+    469.4369,
+    262.3199
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "changeQueue",
+   "seed": 44000,
+   "status": "completed",
+   "steps": 3,
+   "attempts": 4,
+   "confirmed": 3,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 1150.538,
+   "service": [
+    277.5209,
+    497.31339999999994,
+    282.2305
+   ],
+   "office": [
+    264.2364,
+    488.5019,
+    269.3611
+   ],
+   "positions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "case": "failBranch",
+   "seed": 44000,
+   "status": "review",
+   "steps": 1,
+   "attempts": 1,
+   "confirmed": 1,
+   "timeout": 0,
+   "rejected": 0,
+   "crashes": 0,
+   "late": 0,
+   "afterStop": 0,
+   "skipped": 0,
+   "duration": 311.5762,
+   "service": [
+    267.0535
+   ],
+   "office": [
+    259.4129
+   ],
+   "positions": [
+    1
+   ]
+  }
+ ]
+}

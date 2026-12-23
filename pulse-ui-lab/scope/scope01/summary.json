@@ -1,0 +1,577 @@
+{
+  "pairs": 600,
+  "reads": 1800,
+  "visible": {
+    "tested": 600,
+    "passed": 420,
+    "failed": 180,
+    "falseMatches": 180,
+    "missed": 0,
+    "preview": 240,
+    "paused": 360,
+    "reasons": {
+      "unsupported": 30,
+      "preview": 240,
+      "data-changed": 60,
+      "status": 60,
+      "headers": 30,
+      "count-or-filter": 60,
+      "view-changed": 60,
+      "viewport": 30,
+      "duplicate": 30
+    }
+  },
+  "roster": {
+    "tested": 600,
+    "passed": 600,
+    "failed": 0,
+    "falseMatches": 0,
+    "missed": 0,
+    "preview": 60,
+    "paused": 540,
+    "reasons": {
+      "unsupported": 30,
+      "membership": 90,
+      "data-changed": 60,
+      "status": 60,
+      "preview": 60,
+      "headers": 30,
+      "no-inventory": 60,
+      "count-or-filter": 60,
+      "view-changed": 30,
+      "unbound": 60,
+      "viewport": 30,
+      "duplicate": 30
+    }
+  },
+  "byCase": {
+    "mixed": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "unsupported": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "unsupported": 30
+        }
+      }
+    },
+    "wrong-set": {
+      "visible": {
+        "tested": 30,
+        "passed": 0,
+        "failed": 30,
+        "falseMatches": 30,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "membership": 30
+        }
+      }
+    },
+    "late-swap": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "data-changed": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "data-changed": 30
+        }
+      }
+    },
+    "missing-count": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "status": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "status": 30
+        }
+      }
+    },
+    "complete": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      }
+    },
+    "silent-filter": {
+      "visible": {
+        "tested": 30,
+        "passed": 0,
+        "failed": 30,
+        "falseMatches": 30,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "membership": 30
+        }
+      }
+    },
+    "ambiguous-status": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "status": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "status": 30
+        }
+      }
+    },
+    "bad-header": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "headers": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "headers": 30
+        }
+      }
+    },
+    "swap": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "data-changed": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "data-changed": 30
+        }
+      }
+    },
+    "reorder": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      }
+    },
+    "hidden-duplicate": {
+      "visible": {
+        "tested": 30,
+        "passed": 0,
+        "failed": 30,
+        "falseMatches": 30,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "no-inventory": 30
+        }
+      }
+    },
+    "page": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "count-or-filter": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "count-or-filter": 30
+        }
+      }
+    },
+    "silent-page": {
+      "visible": {
+        "tested": 30,
+        "passed": 0,
+        "failed": 30,
+        "falseMatches": 30,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "membership": 30
+        }
+      }
+    },
+    "new-view": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "view-changed": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "view-changed": 30
+        }
+      }
+    },
+    "stale-inventory": {
+      "visible": {
+        "tested": 30,
+        "passed": 0,
+        "failed": 30,
+        "falseMatches": 30,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "unbound": 30
+        }
+      }
+    },
+    "scroll": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "viewport": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "viewport": 30
+        }
+      }
+    },
+    "filtered": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "count-or-filter": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "count-or-filter": 30
+        }
+      }
+    },
+    "revision": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "view-changed": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "unbound": 30
+        }
+      }
+    },
+    "no-inventory": {
+      "visible": {
+        "tested": 30,
+        "passed": 0,
+        "failed": 30,
+        "falseMatches": 30,
+        "missed": 0,
+        "preview": 30,
+        "paused": 0,
+        "reasons": {
+          "preview": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "no-inventory": 30
+        }
+      }
+    },
+    "duplicate": {
+      "visible": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "duplicate": 30
+        }
+      },
+      "roster": {
+        "tested": 30,
+        "passed": 30,
+        "failed": 0,
+        "falseMatches": 0,
+        "missed": 0,
+        "preview": 0,
+        "paused": 30,
+        "reasons": {
+          "duplicate": 30
+        }
+      }
+    }
+  },
+  "matchedSets": 30,
+  "appChecks": 3600,
+  "readMs": {
+    "n": 1800,
+    "p50": 63.123,
+    "p95": 72.016,
+    "p99": 86.075
+  }
+}

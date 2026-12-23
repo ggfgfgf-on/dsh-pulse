@@ -1,0 +1,110 @@
+import {readFile,writeFile} from "node:fs/promises"
+import {createHash} from "node:crypto"
+import assert from "node:assert/strict"
+const here=n=>new URL(n,import.meta.url)
+const read=async n=>JSON.parse(await readFile(here(n)))
+const hash=data=>createHash("sha256").update(data).digest("hex")
+const old=await read("../screen-first/release.json"),snapshot=await read("previous.json")
+const files={},previous={},evidence={},added=["visual/find_targets.py","visual/Phrase.cs","authoring/find.js","test/SearchTrial.cs"]
+for(const name of [...Object.keys(old.files),...added]){
+  files[name]=hash(await readFile(here("../../dsh-pulse/"+name)))
+  if(old.files[name]&&old.files[name]!==files[name]){
+    assert.ok(snapshot[name],name);previous[name]=hash(snapshot[name].join("\n")+"\n");assert.equal(previous[name],old.files[name])
+  }
+}
+const inputs=[
+  "PERF.zh.md",
+  "PROTOCOL.zh.md",
+  "README.zh.md",
+  "RmsCost.cs",
+  "browser-inputs.json",
+  "browser-run.mjs",
+  "build-view.py",
+  "canvas-reader.js",
+  "capture-version.json",
+  "capture.mjs",
+  "compatibility.py",
+  "echo-12.run.gz",
+  "echo-13.run.gz",
+  "echo-14.run.gz",
+  "echo-15.run.gz",
+  "echo-capture.json",
+  "final-0.run.gz",
+  "final-1.run.gz",
+  "final-11.run.gz",
+  "final-12.run.gz",
+  "final-13.run.gz",
+  "final-14.run.gz",
+  "final-15.run.gz",
+  "final-16.run.gz",
+  "final-2.run.gz",
+  "final-3.run.gz",
+  "final-8.run.gz",
+  "final-9.run.gz",
+  "final-capture.json",
+  "final-lock.json",
+  "final.mjs",
+  "first-0.run.gz",
+  "first-1.run.gz",
+  "first-10.run.gz",
+  "first-11.run.gz",
+  "first-2.run.gz",
+  "first-3.run.gz",
+  "first-4.run.gz",
+  "first-5.run.gz",
+  "first-6.run.gz",
+  "first-7.run.gz",
+  "first-8.run.gz",
+  "first-9.run.gz",
+  "first-capture.json",
+  "host.json",
+  "inputs.html",
+  "legacy.json",
+  "live-lock.json",
+  "ocr-replay.mjs",
+  "ocr.json",
+  "performance.json",
+  "performance.py",
+  "pilot-0.run.gz",
+  "pilot-1.run.gz",
+  "pilot-11.run.gz",
+  "pilot-8.run.gz",
+  "pilot-9.run.gz",
+  "pilotB-0.run.gz",
+  "pilotB-1.run.gz",
+  "pilotB-11.run.gz",
+  "pilotB-12.run.gz",
+  "pilotB-8.run.gz",
+  "pilotB-9.run.gz",
+  "pilotB-capture.json",
+  "plan.json",
+  "previous.json",
+  "release.mjs",
+  "replay.json",
+  "replay.py",
+  "results.json",
+  "score.py",
+  "second-0.run.gz",
+  "second-1.run.gz",
+  "second-10.run.gz",
+  "second-11.run.gz",
+  "second-2.run.gz",
+  "second-3.run.gz",
+  "second-4.run.gz",
+  "second-5.run.gz",
+  "second-6.run.gz",
+  "second-7.run.gz",
+  "second-8.run.gz",
+  "second-9.run.gz",
+  "second-capture.json",
+  "tables.json",
+  "tables.py",
+  "tables.template.html",
+  "tests.json",
+  "viewer.json",
+]
+for(const n of inputs)evidence[n]=hash(await readFile(here(n)))
+const release={version:25,files,previous,added,evidence,regression:await read("tests.json")}
+if(process.argv[2]==="record")await writeFile(here("release.json"),JSON.stringify(release,null,2)+"\n",{flag:"wx"})
+else assert.deepEqual(await read("release.json"),release)
+console.log(Object.keys(files).length,"plugin entries",Object.keys(previous).length,"prior hashes",Object.keys(evidence).length,"evidence files")

@@ -1,0 +1,871 @@
+{
+ "total": {
+  "tasks": 20,
+  "done": 7,
+  "publishes": 17,
+  "cells": 578,
+  "receipts": 16,
+  "exits": 3,
+  "positionRisk": 7,
+  "elapsed": [
+   1033.3188,
+   1865.2046,
+   1865.2046
+  ],
+  "nonTarget": 0,
+  "repeat": 0,
+  "falseDone": 0
+ },
+ "byApp": {
+  "excel": {
+   "staged": 12,
+   "saved": 10,
+   "saveMs": [
+    175.0887,
+    489.3847,
+    489.3847
+   ],
+   "reopenMs": [
+    281.7301,
+    602.1135,
+    602.1135
+   ]
+  },
+  "word": {
+   "staged": 7,
+   "saved": 7,
+   "saveMs": [
+    366.5312,
+    921.4103,
+    921.4103
+   ],
+   "reopenMs": [
+    557.3054,
+    1101.8517,
+    1101.8517
+   ]
+  }
+ },
+ "cases": {
+  "normal": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    1865.2046,
+    1865.2046,
+    1865.2046
+   ]
+  },
+  "reordered": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    1036.6305,
+    1036.6305,
+    1036.6305
+   ]
+  },
+  "aliases": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    992.2925,
+    992.2925,
+    992.2925
+   ]
+  },
+  "same": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    120.5228,
+    120.5228,
+    120.5228
+   ]
+  },
+  "duplicate": {
+   "expected": "duplicate",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    91.0244,
+    91.0244,
+    91.0244
+   ]
+  },
+  "replaced": {
+   "expected": "replaced",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    100.9272,
+    100.9272,
+    100.9272
+   ]
+  },
+  "changed": {
+   "expected": "changed",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    92.7723,
+    92.7723,
+    92.7723
+   ]
+  },
+  "stopBefore": {
+   "expected": "stopped",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    103.5512,
+    103.5512,
+    103.5512
+   ]
+  },
+  "retarget": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    1030.0071,
+    1030.0071,
+    1030.0071
+   ]
+  },
+  "stopBetween": {
+   "expected": "stopped",
+   "runs": 1,
+   "done": 0,
+   "saves": 1,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    398.5966,
+    398.5966,
+    398.5966
+   ]
+  },
+  "lostAck": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    910.5379,
+    910.5379,
+    910.5379
+   ]
+  },
+  "restartBefore": {
+   "expected": "uncertain",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    242.5562,
+    242.5562,
+    242.5562
+   ]
+  },
+  "restartAfter": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    1277.9196,
+    1277.9196,
+    1277.9196
+   ]
+  },
+  "receiptMissing": {
+   "expected": "unverified",
+   "runs": 1,
+   "done": 0,
+   "saves": 1,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    498.0476,
+    498.0476,
+    498.0476
+   ]
+  },
+  "revision": {
+   "expected": "revision",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    103.3858,
+    103.3858,
+    103.3858
+   ]
+  },
+  "saveFailed": {
+   "expected": "saveFailed",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    393.5386,
+    393.5386,
+    393.5386
+   ]
+  },
+  "bystander": {
+   "expected": "bystander",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    409.0353,
+    409.0353,
+    409.0353
+   ]
+  },
+  "afterFirst": {
+   "expected": "changed",
+   "runs": 1,
+   "done": 0,
+   "saves": 1,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    413.0883,
+    413.0883,
+    413.0883
+   ]
+  },
+  "wrongSource": {
+   "expected": "missing",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    93.158,
+    93.158,
+    93.158
+   ]
+  },
+  "restartSecond": {
+   "expected": "done",
+   "runs": 1,
+   "done": 0,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    1083.1696,
+    1083.1696,
+    1083.1696
+   ]
+  }
+ },
+ "details": [
+  {
+   "case": "normal",
+   "seed": 43009,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    2,
+    5
+   ],
+   "positionRisk": 1,
+   "restart": false,
+   "elapsed": 1865.2046,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "reordered",
+   "seed": 43009,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    2,
+    1
+   ],
+   "positionRisk": 1,
+   "restart": false,
+   "elapsed": 1036.6305,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "external",
+    "external",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "aliases",
+   "seed": 43009,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    2,
+    5
+   ],
+   "positionRisk": 1,
+   "restart": false,
+   "elapsed": 992.2925,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "same",
+   "seed": 43009,
+   "status": "done",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 120.5228,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "already",
+    "verified",
+    "observe",
+    "intent",
+    "already",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "duplicate",
+   "seed": 43009,
+   "status": "duplicate",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 91.0244,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "external",
+    "start",
+    "observe",
+    "outcome"
+   ]
+  },
+  {
+   "case": "replaced",
+   "seed": 43009,
+   "status": "replaced",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 100.9272,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "external",
+    "start",
+    "observe",
+    "outcome"
+   ]
+  },
+  {
+   "case": "changed",
+   "seed": 43009,
+   "status": "changed",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 92.7723,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "external",
+    "start",
+    "observe",
+    "outcome"
+   ]
+  },
+  {
+   "case": "stopBefore",
+   "seed": 43009,
+   "status": "stopped",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 103.5512,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "stop",
+    "blocked",
+    "outcome"
+   ]
+  },
+  {
+   "case": "retarget",
+   "seed": 43009,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    5,
+    4
+   ],
+   "positionRisk": 1,
+   "restart": false,
+   "elapsed": 1030.0071,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "stop",
+    "blocked",
+    "new_target",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "stopBetween",
+   "seed": 43009,
+   "status": "stopped",
+   "published": 1,
+   "untouched": 34,
+   "rows": [
+    2
+   ],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 398.5966,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "stop",
+    "outcome"
+   ]
+  },
+  {
+   "case": "lostAck",
+   "seed": 43009,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    2,
+    5
+   ],
+   "positionRisk": 1,
+   "restart": false,
+   "elapsed": 910.5379,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "restartBefore",
+   "seed": 43009,
+   "status": "uncertain",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": true,
+   "elapsed": 242.5562,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "exit",
+    "unknown",
+    "denied_restart",
+    "start",
+    "outcome"
+   ]
+  },
+  {
+   "case": "restartAfter",
+   "seed": 43009,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    2,
+    5
+   ],
+   "positionRisk": 1,
+   "restart": true,
+   "elapsed": 1277.9196,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "exit",
+    "reconciled",
+    "denied_restart",
+    "start",
+    "observe",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "receiptMissing",
+   "seed": 43009,
+   "status": "unverified",
+   "published": 1,
+   "untouched": 34,
+   "rows": [
+    2
+   ],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 498.0476,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "unproven",
+    "start",
+    "outcome"
+   ]
+  },
+  {
+   "case": "revision",
+   "seed": 43009,
+   "status": "revision",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 103.3858,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "revoke",
+    "blocked",
+    "outcome"
+   ]
+  },
+  {
+   "case": "saveFailed",
+   "seed": 43009,
+   "status": "saveFailed",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 393.5386,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "locked",
+    "outcome"
+   ]
+  },
+  {
+   "case": "bystander",
+   "seed": 43009,
+   "status": "bystander",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 409.0353,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "bad_stage",
+    "outcome"
+   ]
+  },
+  {
+   "case": "afterFirst",
+   "seed": 43009,
+   "status": "changed",
+   "published": 1,
+   "untouched": 34,
+   "rows": [
+    2
+   ],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 413.0883,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "external",
+    "observe",
+    "outcome"
+   ]
+  },
+  {
+   "case": "wrongSource",
+   "seed": 43009,
+   "status": "missing",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 93.158,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "external",
+    "start",
+    "observe",
+    "outcome"
+   ]
+  },
+  {
+   "case": "restartSecond",
+   "seed": 43009,
+   "status": "changed",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    2,
+    5
+   ],
+   "positionRisk": 1,
+   "restart": true,
+   "elapsed": 1083.1696,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "exit",
+    "reconciled",
+    "denied_restart",
+    "start",
+    "observe",
+    "outcome"
+   ]
+  }
+ ]
+}

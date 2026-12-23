@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Pulse 28 · 临时回执试验</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>body{margin:0;background:#172032}canvas{display:block;outline:none}</style>
+<canvas tabindex="0" width="640" height="400" aria-label="临时回执画布"></canvas>
+<script>
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d");
+let scenario,box,generation=0,revision,instance,permit,shown,twice,painted,ledger,events,timer,start,marked,token;
+function paint(){
+  ctx.fillStyle="#172032";ctx.fillRect(0,0,640,400);ctx.fillStyle="#eaf1fa";ctx.font="bold 22px Microsoft YaHei";ctx.fillText("短闪后的独立复核",28,42);
+  ctx.fillStyle="#b9c5d7";ctx.font="16px Microsoft YaHei";ctx.fillText("先重新观察蓝色方块，再核对标记与回执。",28,77);
+  if(shown){ctx.fillStyle="#2479ee";ctx.fillRect(box.x,box.y,54,54);if(twice)ctx.fillRect(478,148,54,54)}
+  ctx.fillStyle=painted?"#36c66d":"#405063";ctx.fillRect(28,317,190,37);
+  ctx.fillStyle="#eff5ff";ctx.fillText(painted?"标记已绘制":"等待标记",60,342);
+}
+window.begin=(kind,layout)=>{clearTimeout(timer);generation++;scenario=kind;box={x:91+layout*162,y:125+layout*54};
+  revision=1;instance="row-"+generation;token="trial-"+generation;permit=true;shown=true;twice=painted=false;ledger=[];events=[];marked=0;start=performance.now();paint()};
+window.change=()=>{
+  if(scenario==="gone")shown=false;
+  if(scenario==="duplicate")twice=true;
+  if(scenario==="moved")box.x+=92;
+  if(scenario==="replace"){revision++;instance+="-new"}
+  if(scenario==="cancel")permit=false;
+  if(scenario==="lateGone")timer=setTimeout(()=>{shown=false;paint()},28);
+  paint()
+};
+window.permitNow=()=>({generation,revision,instance,token,permit});
+window.audit=()=>({events:events.slice(),ledger:ledger.slice(),marked,painted,start});
+canvas.addEventListener("click",e=>{
+  const within=e.offsetX>=box.x&&e.offsetX<box.x+54&&e.offsetY>=box.y&&e.offsetY<box.y+54;
+  const accept=e.isTrusted&&permit&&shown&&!twice&&within&&!marked;
+  events.push({trusted:e.isTrusted,within,accept,at:performance.now()});if(!accept)return;
+  marked++;if(scenario!=="frozen")painted=true;paint();
+  const add=()=>ledger.push({token,revision,instance,at:performance.now()});
+  if(scenario==="lateAck")timer=setTimeout(add,180);else if(scenario!=="noAck")add();
+});
+window.begin("normal",0);
+</script></html>

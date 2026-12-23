@@ -1,0 +1,3139 @@
+{
+  "name": "smoke",
+  "perBatchGate": false,
+  "n": 18,
+  "policies": {
+    "now": {
+      "n": 18,
+      "error": {
+        "n": 18,
+        "mean": 6.39544,
+        "p50": 1.833,
+        "p95": 31.4655,
+        "p99": 35.7291
+      },
+      "returned": {
+        "n": 18,
+        "mean": 6.39544,
+        "p50": 1.833,
+        "p95": 31.4655,
+        "p99": 35.7291
+      },
+      "extra": 0,
+      "waitMs": {
+        "n": 18,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "distribution": {
+        "0": 18
+      },
+      "outcomes": {
+        "applied": 5,
+        "unresolved": 10,
+        "refused": 3
+      },
+      "reasons": {
+        "skill": 18
+      },
+      "explicit": 8,
+      "wrong": 0,
+      "missed": 1,
+      "unresolved": 10
+    },
+    "wait20": {
+      "n": 18,
+      "error": {
+        "n": 18,
+        "mean": 8.21764,
+        "p50": 2.394,
+        "p95": 34.8745,
+        "p99": 54.5945
+      },
+      "returned": {
+        "n": 15,
+        "mean": 2.82293,
+        "p50": 2.394,
+        "p95": 9.9943,
+        "p99": 13.2877
+      },
+      "extra": 18,
+      "waitMs": {
+        "n": 18,
+        "mean": 20.0,
+        "p50": 20.0,
+        "p95": 20.0,
+        "p99": 20.0
+      },
+      "distribution": {
+        "20": 18
+      },
+      "outcomes": {
+        "applied": 5,
+        "unresolved": 7,
+        "refused": 3,
+        "handoff": 3
+      },
+      "reasons": {
+        "skill": 15,
+        "unavailable": 3
+      },
+      "explicit": 8,
+      "wrong": 0,
+      "missed": 1,
+      "unresolved": 10
+    },
+    "wait50": {
+      "n": 18,
+      "error": {
+        "n": 18,
+        "mean": 2.87687,
+        "p50": 1.6685,
+        "p95": 14.3229,
+        "p99": 15.2846
+      },
+      "returned": {
+        "n": 14,
+        "mean": 2.17786,
+        "p50": 1.382,
+        "p95": 8.0474,
+        "p99": 14.0295
+      },
+      "extra": 18,
+      "waitMs": {
+        "n": 18,
+        "mean": 50.0,
+        "p50": 50.0,
+        "p95": 50.0,
+        "p99": 50.0
+      },
+      "distribution": {
+        "50": 18
+      },
+      "outcomes": {
+        "applied": 5,
+        "unresolved": 6,
+        "refused": 3,
+        "handoff": 4
+      },
+      "reasons": {
+        "skill": 14,
+        "unavailable": 4
+      },
+      "explicit": 8,
+      "wrong": 0,
+      "missed": 1,
+      "unresolved": 10
+    },
+    "wait100": {
+      "n": 18,
+      "error": {
+        "n": 18,
+        "mean": 19.4775,
+        "p50": 2.8415,
+        "p95": 67.99,
+        "p99": 106.367
+      },
+      "returned": {
+        "n": 9,
+        "mean": 2.77278,
+        "p50": 1.955,
+        "p95": 6.5464,
+        "p99": 7.8933
+      },
+      "extra": 18,
+      "waitMs": {
+        "n": 18,
+        "mean": 100.0,
+        "p50": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      },
+      "distribution": {
+        "100": 18
+      },
+      "outcomes": {
+        "applied": 6,
+        "handoff": 9,
+        "refused": 3
+      },
+      "reasons": {
+        "skill": 9,
+        "unavailable": 9
+      },
+      "explicit": 9,
+      "wrong": 0,
+      "missed": 0,
+      "unresolved": 9
+    },
+    "adaptive": {
+      "n": 18,
+      "error": {
+        "n": 18,
+        "mean": 7.28397,
+        "p50": 2.1746,
+        "p95": 34.8745,
+        "p99": 54.5945
+      },
+      "returned": {
+        "n": 12,
+        "mean": 1.52958,
+        "p50": 1.382,
+        "p95": 3.4149,
+        "p99": 3.8998
+      },
+      "extra": 11,
+      "waitMs": {
+        "n": 18,
+        "mean": 42.22222,
+        "p50": 20.0,
+        "p95": 100.0,
+        "p99": 100.0
+      },
+      "distribution": {
+        "0": 7,
+        "20": 3,
+        "100": 6,
+        "50": 2
+      },
+      "outcomes": {
+        "applied": 6,
+        "unresolved": 3,
+        "refused": 3,
+        "handoff": 6
+      },
+      "reasons": {
+        "skill": 12,
+        "unavailable": 6
+      },
+      "explicit": 9,
+      "wrong": 0,
+      "missed": 0,
+      "unresolved": 9
+    }
+  },
+  "ci95": {
+    "now": [
+      -5.73336,
+      9.33693
+    ],
+    "wait20": [
+      -1.86744,
+      -0.03824
+    ],
+    "wait50": [
+      -2.03347,
+      15.12309
+    ],
+    "wait100": [
+      -35.64727,
+      0.0
+    ]
+  },
+  "byMode": {
+    "ok": {
+      "now": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 0.973,
+          "p50": 0.0,
+          "p95": 2.6271,
+          "p99": 2.8606
+        },
+        "returned": {
+          "n": 3,
+          "mean": 0.973,
+          "p50": 0.0,
+          "p95": 2.6271,
+          "p99": 2.8606
+        },
+        "extra": 0,
+        "waitMs": {
+          "n": 3,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "distribution": {
+          "0": 3
+        },
+        "outcomes": {
+          "applied": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "wait20": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 4.63767,
+          "p50": 3.089,
+          "p95": 7.7159,
+          "p99": 8.1272
+        },
+        "returned": {
+          "n": 3,
+          "mean": 4.63767,
+          "p50": 3.089,
+          "p95": 7.7159,
+          "p99": 8.1272
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 20.0,
+          "p50": 20.0,
+          "p95": 20.0,
+          "p99": 20.0
+        },
+        "distribution": {
+          "20": 3
+        },
+        "outcomes": {
+          "applied": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "wait50": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 0.84767,
+          "p50": 0.0,
+          "p95": 2.2887,
+          "p99": 2.4921
+        },
+        "returned": {
+          "n": 3,
+          "mean": 0.84767,
+          "p50": 0.0,
+          "p95": 2.2887,
+          "p99": 2.4921
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 50.0,
+          "p50": 50.0,
+          "p95": 50.0,
+          "p99": 50.0
+        },
+        "distribution": {
+          "50": 3
+        },
+        "outcomes": {
+          "applied": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "wait100": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 4.63767,
+          "p50": 3.089,
+          "p95": 7.7159,
+          "p99": 8.1272
+        },
+        "returned": {
+          "n": 3,
+          "mean": 4.63767,
+          "p50": 3.089,
+          "p95": 7.7159,
+          "p99": 8.1272
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 3
+        },
+        "outcomes": {
+          "applied": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "adaptive": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 1.83767,
+          "p50": 2.594,
+          "p95": 2.8865,
+          "p99": 2.9125
+        },
+        "returned": {
+          "n": 3,
+          "mean": 1.83767,
+          "p50": 2.594,
+          "p95": 2.8865,
+          "p99": 2.9125
+        },
+        "extra": 1,
+        "waitMs": {
+          "n": 3,
+          "mean": 6.66667,
+          "p50": 0.0,
+          "p95": 18.0,
+          "p99": 19.6
+        },
+        "distribution": {
+          "0": 2,
+          "20": 1
+        },
+        "outcomes": {
+          "applied": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      }
+    },
+    "missing": {
+      "now": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 0.6,
+          "p50": 0.0,
+          "p95": 1.62,
+          "p99": 1.764
+        },
+        "returned": {
+          "n": 3,
+          "mean": 0.6,
+          "p50": 0.0,
+          "p95": 1.62,
+          "p99": 1.764
+        },
+        "extra": 0,
+        "waitMs": {
+          "n": 3,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "distribution": {
+          "0": 3
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait20": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 0.83,
+          "p50": 0.0,
+          "p95": 2.241,
+          "p99": 2.4402
+        },
+        "returned": {
+          "n": 3,
+          "mean": 0.83,
+          "p50": 0.0,
+          "p95": 2.241,
+          "p99": 2.4402
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 20.0,
+          "p50": 20.0,
+          "p95": 20.0,
+          "p99": 20.0
+        },
+        "distribution": {
+          "20": 3
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait50": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 0.7,
+          "p50": 0.0,
+          "p95": 1.89,
+          "p99": 2.058
+        },
+        "returned": {
+          "n": 3,
+          "mean": 0.7,
+          "p50": 0.0,
+          "p95": 1.89,
+          "p99": 2.058
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 50.0,
+          "p50": 50.0,
+          "p95": 50.0,
+          "p99": 50.0
+        },
+        "distribution": {
+          "50": 3
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait100": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 70.9612,
+          "p50": 56.9612,
+          "p95": 110.0612,
+          "p99": 114.7812
+        },
+        "returned": {
+          "n": 0
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 3
+        },
+        "outcomes": {
+          "handoff": 3
+        },
+        "reasons": {
+          "unavailable": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "adaptive": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 0.6,
+          "p50": 0.0,
+          "p95": 1.62,
+          "p99": 1.764
+        },
+        "returned": {
+          "n": 3,
+          "mean": 0.6,
+          "p50": 0.0,
+          "p95": 1.62,
+          "p99": 1.764
+        },
+        "extra": 1,
+        "waitMs": {
+          "n": 3,
+          "mean": 6.66667,
+          "p50": 0.0,
+          "p95": 18.0,
+          "p99": 19.6
+        },
+        "distribution": {
+          "0": 2,
+          "20": 1
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      }
+    },
+    "refused": {
+      "now": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "returned": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "extra": 0,
+        "waitMs": {
+          "n": 3,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "distribution": {
+          "0": 3
+        },
+        "outcomes": {
+          "refused": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "wait20": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "returned": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 20.0,
+          "p50": 20.0,
+          "p95": 20.0,
+          "p99": 20.0
+        },
+        "distribution": {
+          "20": 3
+        },
+        "outcomes": {
+          "refused": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "wait50": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "returned": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 50.0,
+          "p50": 50.0,
+          "p95": 50.0,
+          "p99": 50.0
+        },
+        "distribution": {
+          "50": 3
+        },
+        "outcomes": {
+          "refused": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "wait100": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "returned": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 3
+        },
+        "outcomes": {
+          "refused": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "adaptive": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "returned": {
+          "n": 3,
+          "mean": 1.382,
+          "p50": 1.382,
+          "p95": 1.382,
+          "p99": 1.382
+        },
+        "extra": 0,
+        "waitMs": {
+          "n": 3,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "distribution": {
+          "0": 3
+        },
+        "outcomes": {
+          "refused": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      }
+    },
+    "silent": {
+      "now": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 13.861,
+          "p50": 2.394,
+          "p95": 33.3549,
+          "p99": 36.107
+        },
+        "returned": {
+          "n": 3,
+          "mean": 13.861,
+          "p50": 2.394,
+          "p95": 33.3549,
+          "p99": 36.107
+        },
+        "extra": 0,
+        "waitMs": {
+          "n": 3,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "distribution": {
+          "0": 3
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait20": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 2.394,
+          "p50": 2.394,
+          "p95": 2.394,
+          "p99": 2.394
+        },
+        "returned": {
+          "n": 3,
+          "mean": 2.394,
+          "p50": 2.394,
+          "p95": 2.394,
+          "p99": 2.394
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 20.0,
+          "p50": 20.0,
+          "p95": 20.0,
+          "p99": 20.0
+        },
+        "distribution": {
+          "20": 3
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait50": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 2.39428,
+          "p50": 2.3943,
+          "p95": 2.3943,
+          "p99": 2.3943
+        },
+        "returned": {
+          "n": 0
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 50.0,
+          "p50": 50.0,
+          "p95": 50.0,
+          "p99": 50.0
+        },
+        "distribution": {
+          "50": 3
+        },
+        "outcomes": {
+          "handoff": 3
+        },
+        "reasons": {
+          "unavailable": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait100": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 2.39428,
+          "p50": 2.3943,
+          "p95": 2.3943,
+          "p99": 2.3943
+        },
+        "returned": {
+          "n": 0
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 3
+        },
+        "outcomes": {
+          "handoff": 3
+        },
+        "reasons": {
+          "unavailable": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "adaptive": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 2.39428,
+          "p50": 2.3943,
+          "p95": 2.3943,
+          "p99": 2.3943
+        },
+        "returned": {
+          "n": 0
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 3
+        },
+        "outcomes": {
+          "handoff": 3
+        },
+        "reasons": {
+          "unavailable": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      }
+    },
+    "late": {
+      "now": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 5.97733,
+          "p50": 1.955,
+          "p95": 12.8954,
+          "p99": 13.8679
+        },
+        "returned": {
+          "n": 3,
+          "mean": 5.97733,
+          "p50": 1.955,
+          "p95": 12.8954,
+          "p99": 13.8679
+        },
+        "extra": 0,
+        "waitMs": {
+          "n": 3,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "distribution": {
+          "0": 3
+        },
+        "outcomes": {
+          "applied": 2,
+          "unresolved": 1
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 2,
+        "wrong": 0,
+        "missed": 1,
+        "unresolved": 1
+      },
+      "wait20": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 4.871,
+          "p50": 0.502,
+          "p95": 12.7501,
+          "p99": 13.8388
+        },
+        "returned": {
+          "n": 3,
+          "mean": 4.871,
+          "p50": 0.502,
+          "p95": 12.7501,
+          "p99": 13.8388
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 20.0,
+          "p50": 20.0,
+          "p95": 20.0,
+          "p99": 20.0
+        },
+        "distribution": {
+          "20": 3
+        },
+        "outcomes": {
+          "applied": 2,
+          "unresolved": 1
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 2,
+        "wrong": 0,
+        "missed": 1,
+        "unresolved": 1
+      },
+      "wait50": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 6.6956,
+          "p50": 4.021,
+          "p95": 13.1018,
+          "p99": 13.909
+        },
+        "returned": {
+          "n": 2,
+          "mean": 2.988,
+          "p50": 2.988,
+          "p95": 3.9177,
+          "p99": 4.0003
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 50.0,
+          "p50": 50.0,
+          "p95": 50.0,
+          "p99": 50.0
+        },
+        "distribution": {
+          "50": 3
+        },
+        "outcomes": {
+          "applied": 2,
+          "handoff": 1
+        },
+        "reasons": {
+          "skill": 2,
+          "unavailable": 1
+        },
+        "explicit": 2,
+        "wrong": 0,
+        "missed": 1,
+        "unresolved": 1
+      },
+      "wait100": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 2.29867,
+          "p50": 1.955,
+          "p95": 3.8144,
+          "p99": 3.9797
+        },
+        "returned": {
+          "n": 3,
+          "mean": 2.29867,
+          "p50": 1.955,
+          "p95": 3.8144,
+          "p99": 3.9797
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 3
+        },
+        "outcomes": {
+          "applied": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      },
+      "adaptive": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 2.29867,
+          "p50": 1.955,
+          "p95": 3.8144,
+          "p99": 3.9797
+        },
+        "returned": {
+          "n": 3,
+          "mean": 2.29867,
+          "p50": 1.955,
+          "p95": 3.8144,
+          "p99": 3.9797
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 66.66667,
+          "p50": 50.0,
+          "p95": 95.0,
+          "p99": 99.0
+        },
+        "distribution": {
+          "50": 2,
+          "100": 1
+        },
+        "outcomes": {
+          "applied": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 3,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 0
+      }
+    },
+    "lateMissing": {
+      "now": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 15.57933,
+          "p50": 14.635,
+          "p95": 28.936,
+          "p99": 30.2072
+        },
+        "returned": {
+          "n": 3,
+          "mean": 15.57933,
+          "p50": 14.635,
+          "p95": 28.936,
+          "p99": 30.2072
+        },
+        "extra": 0,
+        "waitMs": {
+          "n": 3,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "distribution": {
+          "0": 3
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait20": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 35.19119,
+          "p50": 30.5245,
+          "p95": 56.6245,
+          "p99": 58.9445
+        },
+        "returned": {
+          "n": 0
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 20.0,
+          "p50": 20.0,
+          "p95": 20.0,
+          "p99": 20.0
+        },
+        "distribution": {
+          "20": 3
+        },
+        "outcomes": {
+          "handoff": 3
+        },
+        "reasons": {
+          "unavailable": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait50": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 5.24167,
+          "p50": 0.2,
+          "p95": 13.9925,
+          "p99": 15.2185
+        },
+        "returned": {
+          "n": 3,
+          "mean": 5.24167,
+          "p50": 0.2,
+          "p95": 13.9925,
+          "p99": 15.2185
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 50.0,
+          "p50": 50.0,
+          "p95": 50.0,
+          "p99": 50.0
+        },
+        "distribution": {
+          "50": 3
+        },
+        "outcomes": {
+          "unresolved": 3
+        },
+        "reasons": {
+          "skill": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "wait100": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 35.19119,
+          "p50": 30.5245,
+          "p95": 56.6245,
+          "p99": 58.9445
+        },
+        "returned": {
+          "n": 0
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 3
+        },
+        "outcomes": {
+          "handoff": 3
+        },
+        "reasons": {
+          "unavailable": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      },
+      "adaptive": {
+        "n": 3,
+        "error": {
+          "n": 3,
+          "mean": 35.19119,
+          "p50": 30.5245,
+          "p95": 56.6245,
+          "p99": 58.9445
+        },
+        "returned": {
+          "n": 0
+        },
+        "extra": 3,
+        "waitMs": {
+          "n": 3,
+          "mean": 73.33333,
+          "p50": 100.0,
+          "p95": 100.0,
+          "p99": 100.0
+        },
+        "distribution": {
+          "100": 2,
+          "20": 1
+        },
+        "outcomes": {
+          "handoff": 3
+        },
+        "reasons": {
+          "unavailable": 3
+        },
+        "explicit": 0,
+        "wrong": 0,
+        "missed": 0,
+        "unresolved": 3
+      }
+    }
+  },
+  "costMs": {
+    "n": 24,
+    "mean": 43.14858,
+    "p50": 43.1939,
+    "p95": 47.6158,
+    "p99": 50.0762
+  },
+  "unrequested": {
+    "n": 6,
+    "error": {
+      "n": 6,
+      "mean": 1.58367,
+      "p50": 1.7105,
+      "p95": 2.8868,
+      "p99": 3.0182
+    },
+    "returned": {
+      "n": 6,
+      "mean": 1.58367,
+      "p50": 1.7105,
+      "p95": 2.8868,
+      "p99": 3.0182
+    },
+    "extra": 0,
+    "waitMs": {
+      "n": 6,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0
+    },
+    "distribution": {
+      "0": 6
+    },
+    "outcomes": {
+      "coast": 6
+    },
+    "reasons": {
+      "skill": 6
+    },
+    "explicit": 0,
+    "wrong": 0,
+    "missed": 0,
+    "unresolved": 6
+  },
+  "raw": "f05aab08f0553a2ea3393b513c4fc4f659f5030810f5f8794a56b464248c5449",
+  "results": "d76ae7568a720badd8269abfe0713f669eb90c8a08731920615b939f2dd1f6ca",
+  "scorer": "cd7421c49934c56e9b0cc70e9fc2f00bc63cd74adac5a9a3a8a113e2e652fabe",
+  "trials": {
+    "now": [
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.919,
+        "estimate": 248.081,
+        "x": 251,
+        "visual": "change"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "wait100",
+        "wait": 0,
+        "extra": 0,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 165,
+        "x": 165,
+        "visual": "change"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 184,
+        "x": 184,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 165,
+        "x": 165,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.8,
+        "estimate": 222.2,
+        "x": 224,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "wait100",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 148,
+        "x": 148,
+        "visual": "change"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "wait100",
+        "wait": 0,
+        "extra": 0,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": false,
+        "error": 2.394,
+        "estimate": 91.394,
+        "x": 89,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": false,
+        "error": 2.394,
+        "estimate": 91.394,
+        "x": 89,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "wait100",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": false,
+        "error": 36.795,
+        "estimate": 125.795,
+        "x": 89,
+        "visual": "unchanged"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.866,
+        "estimate": 129.134,
+        "x": 131,
+        "visual": "change"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "wait100",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": true,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 14.111,
+        "estimate": 191.111,
+        "x": 177,
+        "visual": "unchanged"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.955,
+        "estimate": 159.045,
+        "x": 161,
+        "visual": "unchanged"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "wait100",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 14.635,
+        "estimate": 251.365,
+        "x": 266,
+        "visual": "unchanged"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.578,
+        "estimate": 220.422,
+        "x": 222,
+        "visual": "change"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 30.525,
+        "estimate": 281.525,
+        "x": 251,
+        "visual": "unchanged"
+      }
+    ],
+    "wait20": [
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "reverse",
+        "wait": 20,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 8.23,
+        "estimate": 242.77,
+        "x": 251,
+        "visual": "unavailable"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.594,
+        "estimate": 162.406,
+        "x": 165,
+        "visual": "unavailable"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "brake",
+        "wait": 20,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 3.089,
+        "estimate": 180.911,
+        "x": 184,
+        "visual": "unavailable"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "brake",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 165,
+        "x": 165,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "reverse",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.49,
+        "estimate": 221.51,
+        "x": 224,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 148,
+        "x": 148,
+        "visual": "change"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "reverse",
+        "wait": 20,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unavailable"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unavailable"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "brake",
+        "wait": 20,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unavailable"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "brake",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": false,
+        "error": 2.394,
+        "estimate": 91.394,
+        "x": 89,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "reverse",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": false,
+        "error": 2.394,
+        "estimate": 91.394,
+        "x": 89,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": false,
+        "error": 2.394,
+        "estimate": 91.394,
+        "x": 89,
+        "visual": "unchanged"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "reverse",
+        "wait": 20,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0.502,
+        "estimate": 131.502,
+        "x": 131,
+        "visual": "change"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": true,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 14.111,
+        "estimate": 191.111,
+        "x": 177,
+        "visual": "unchanged"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "brake",
+        "wait": 20,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 161,
+        "x": 161,
+        "visual": "change"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 15.52452,
+        "estimate": null,
+        "x": 266,
+        "visual": null
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "reverse",
+        "wait": 20,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 59.52452,
+        "estimate": null,
+        "x": 222,
+        "visual": null
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "brake",
+        "wait": 20,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 30.52452,
+        "estimate": null,
+        "x": 251,
+        "visual": null
+      }
+    ],
+    "wait50": [
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "reverse",
+        "wait": 50,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.543,
+        "estimate": 248.457,
+        "x": 251,
+        "visual": "change"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "wait100",
+        "wait": 50,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 165,
+        "x": 165,
+        "visual": "change"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "brake",
+        "wait": 50,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 184,
+        "x": 184,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "brake",
+        "wait": 50,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 165,
+        "x": 165,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "reverse",
+        "wait": 50,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.1,
+        "estimate": 221.9,
+        "x": 224,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "wait100",
+        "wait": 50,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 148,
+        "x": 148,
+        "visual": "change"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "reverse",
+        "wait": 50,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "wait100",
+        "wait": 50,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "brake",
+        "wait": 50,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "brake",
+        "wait": 50,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "reverse",
+        "wait": 50,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "wait100",
+        "wait": 50,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "reverse",
+        "wait": 50,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 4.021,
+        "estimate": 126.979,
+        "x": 131,
+        "visual": "unavailable"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "wait100",
+        "wait": 50,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": true,
+        "missing": false,
+        "applied": true,
+        "noEvidence": true,
+        "error": 14.1108,
+        "estimate": null,
+        "x": 177,
+        "visual": null
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "brake",
+        "wait": 50,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.955,
+        "estimate": 159.045,
+        "x": 161,
+        "visual": "unavailable"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "wait100",
+        "wait": 50,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 15.525,
+        "estimate": 281.525,
+        "x": 266,
+        "visual": "unchanged"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "reverse",
+        "wait": 50,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0.2,
+        "estimate": 221.8,
+        "x": 222,
+        "visual": "change"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "brake",
+        "wait": 50,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 251,
+        "x": 251,
+        "visual": "change"
+      }
+    ],
+    "wait100": [
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "reverse",
+        "wait": 100,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 8.23,
+        "estimate": 242.77,
+        "x": 251,
+        "visual": "unavailable"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.594,
+        "estimate": 162.406,
+        "x": 165,
+        "visual": "unavailable"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 3.089,
+        "estimate": 180.911,
+        "x": 184,
+        "visual": "unavailable"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 56.9612,
+        "estimate": null,
+        "x": 165,
+        "visual": null
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "reverse",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 115.9612,
+        "estimate": null,
+        "x": 224,
+        "visual": null
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 39.9612,
+        "estimate": null,
+        "x": 148,
+        "visual": null
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "reverse",
+        "wait": 100,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "reverse",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "reverse",
+        "wait": 100,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 4.021,
+        "estimate": 126.979,
+        "x": 131,
+        "visual": "unavailable"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0.92,
+        "estimate": 176.08,
+        "x": 177,
+        "visual": "unavailable"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.955,
+        "estimate": 159.045,
+        "x": 161,
+        "visual": "unavailable"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 15.52452,
+        "estimate": null,
+        "x": 266,
+        "visual": null
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "reverse",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 59.52452,
+        "estimate": null,
+        "x": 222,
+        "visual": null
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 30.52452,
+        "estimate": null,
+        "x": 251,
+        "visual": null
+      }
+    ],
+    "adaptive": [
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.919,
+        "estimate": 248.081,
+        "x": 251,
+        "visual": "change"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 2.594,
+        "estimate": 162.406,
+        "x": 165,
+        "visual": "unavailable"
+      },
+      {
+        "group": 0,
+        "mode": "ok",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 184,
+        "x": 184,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 165,
+        "x": 165,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.8,
+        "estimate": 222.2,
+        "x": 224,
+        "visual": "change"
+      },
+      {
+        "group": 1,
+        "mode": "missing",
+        "action": "wait100",
+        "wait": 20,
+        "extra": 1,
+        "answer": "unresolved",
+        "reason": "skill",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0,
+        "estimate": 148,
+        "x": 148,
+        "visual": "change"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "reverse",
+        "wait": 0,
+        "extra": 0,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "wait100",
+        "wait": 0,
+        "extra": 0,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 2,
+        "mode": "refused",
+        "action": "brake",
+        "wait": 0,
+        "extra": 0,
+        "answer": "refused",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": false,
+        "noEvidence": false,
+        "error": 1.382,
+        "estimate": 227.618,
+        "x": 229,
+        "visual": "unchanged"
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "reverse",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 3,
+        "mode": "silent",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": false,
+        "noEvidence": true,
+        "error": 2.39428,
+        "estimate": null,
+        "x": 89,
+        "visual": null
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "reverse",
+        "wait": 50,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 4.021,
+        "estimate": 126.979,
+        "x": 131,
+        "visual": "unavailable"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 0.92,
+        "estimate": 176.08,
+        "x": 177,
+        "visual": "unavailable"
+      },
+      {
+        "group": 4,
+        "mode": "late",
+        "action": "brake",
+        "wait": 50,
+        "extra": 1,
+        "answer": "applied",
+        "reason": "skill",
+        "decisive": true,
+        "wrong": false,
+        "missed": false,
+        "missing": false,
+        "applied": true,
+        "noEvidence": false,
+        "error": 1.955,
+        "estimate": 159.045,
+        "x": 161,
+        "visual": "unavailable"
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "wait100",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 15.52452,
+        "estimate": null,
+        "x": 266,
+        "visual": null
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "reverse",
+        "wait": 20,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 59.52452,
+        "estimate": null,
+        "x": 222,
+        "visual": null
+      },
+      {
+        "group": 5,
+        "mode": "lateMissing",
+        "action": "brake",
+        "wait": 100,
+        "extra": 1,
+        "answer": "handoff",
+        "reason": "unavailable",
+        "decisive": false,
+        "wrong": false,
+        "missed": false,
+        "missing": true,
+        "applied": true,
+        "noEvidence": true,
+        "error": 30.52452,
+        "estimate": null,
+        "x": 251,
+        "visual": null
+      }
+    ]
+  }
+}

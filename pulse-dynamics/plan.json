@@ -1,0 +1,56 @@
+{
+  "experiment": "Pulse Dynamics 07",
+  "seed": 7911233,
+  "seedList": [
+    17,
+    73,
+    211
+  ],
+  "corpusSha": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0",
+  "train": 72,
+  "val": 20,
+  "test": 60,
+  "modes": [
+    "steady",
+    "switch",
+    "ramp",
+    "jitter"
+  ],
+  "tickMs": 16,
+  "ticks": 64,
+  "minGap": 2,
+  "maxGap": 8,
+  "budget": 13,
+  "protocol": "One disjoint recording ID per lane. Each concurrent group has all four conditions in a random order. Previous 1056 speaker ids excluded. 16 normalised brightness cells; first row shows an ordinary progress bar. SSE and speech in the window are distractors independent of the periodic source. Never use phase, epoch type, hidden period, target status, labels, or future input as policy features. Only the current and previously sampled thumbnails, durations and local clock. The dual baseline additionally sees already received API and acoustic bins as in Pulse Value.",
+  "design": "All policies see 13 samples including endpoints. Each cue first visible in [0,1008] counts once, even if missed; penalty 300ms. Use the same budget for fixed and adaptive schedules. Test episodes held until all weights selected. Full clock, including boundary events. No new global model installation.",
+  "score": "Micro average of event delay or 300 ms for missed cue. P50/P95 only on detected signals. Paired common-hit delta reported separately. Same-batch bootstrap 4000; average seeds before resampling.",
+  "methods": [
+    "uniform",
+    "dual",
+    "fixedStep",
+    "nominal",
+    "pll",
+    "world",
+    "residual",
+    "once"
+  ],
+  "primary": "Residual (online single tick correction per decision to PLL) vs old fixedStep and vs uncorrected PLL overall. Report validation-selected raw world controller too. Need both paired 95% upper bounds <0 and no higher miss counts than PLL to claim learned benefit. Report last-half and changed-rate groups, no model retuning based on test.",
+  "timingChange": "visible progress is a causal phase signal, not future period. switch at a uniformly random time between 380 and 600ms; ramp interpolated over 1s. Jitter changes frequency at wrap. Width and phase randomly initialised.",
+  "forecast": "Train 3 seeds of continuous time recurrent neural predictor using only sampled prefixes. Estimate future phase and signal events for the next 16 ticks. Only train split for gradient updates. 40 epochs; check every 5, select by validation residual cost. Use no desktop inputs.",
+  "bootstrap": 4000,
+  "epochs": 40,
+  "modal": {
+    "17": [
+      2,
+      1
+    ],
+    "73": [
+      1,
+      1
+    ],
+    "211": [
+      2,
+      1
+    ]
+  }
+}

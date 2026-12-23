@@ -1,0 +1,122 @@
+{
+  "method": "Exploratory only. AUC = timing risk ranking only among targets not yet presented. changes = average added misses / recovered misses / missed by both. No time or label supplied to model beyond observed inputs.",
+  "diagnostic": {
+    "128": {
+      "independent": {
+        "n": 320,
+        "positive": 160,
+        "auc": 0.75810546875
+      },
+      "mismatch": {
+        "n": 240,
+        "positive": 80,
+        "auc": 0.7469140625
+      },
+      "sham": {
+        "n": 240,
+        "positive": 80,
+        "auc": 0.769296875
+      }
+    },
+    "320": {
+      "independent": {
+        "n": 283,
+        "positive": 130,
+        "auc": 0.7870035193564605
+      },
+      "mismatch": {
+        "n": 220,
+        "positive": 67,
+        "auc": 0.815871622280753
+      },
+      "sham": {
+        "n": 216,
+        "positive": 63,
+        "auc": 0.7563025210084033
+      }
+    },
+    "512": {
+      "independent": {
+        "n": 188,
+        "positive": 71,
+        "auc": 0.8370049355964849
+      },
+      "mismatch": {
+        "n": 151,
+        "positive": 34,
+        "auc": 0.9457013574660633
+      },
+      "sham": {
+        "n": 154,
+        "positive": 37,
+        "auc": 0.7371217371217371
+      }
+    }
+  },
+  "summary": {
+    "normal": {
+      "pre": 0.17648445069789886,
+      "changes": [
+        2.3333333333333335,
+        2.6666666666666665,
+        0.6666666666666666
+      ],
+      "hard": 46.97197500000001,
+      "hardMiss": 2.3333333333333335,
+      "soft": 50.79473333333333,
+      "dual": 46.76868333333333
+    },
+    "busy": {
+      "pre": 0.009028756059706211,
+      "changes": [
+        5.0,
+        2.6666666666666665,
+        2.0
+      ],
+      "hard": 54.561658333333334,
+      "hardMiss": 5.333333333333333,
+      "soft": 58.522916666666674,
+      "dual": 51.189025
+    },
+    "mismatch": {
+      "pre": 0.7516880035400391,
+      "changes": [
+        7.666666666666667,
+        5.333333333333333,
+        3.3333333333333335
+      ],
+      "hard": 80.16557083333332,
+      "hardMiss": 11.0,
+      "soft": 78.30335,
+      "dual": 66.93160416666666
+    },
+    "sham": {
+      "pre": 0.4646030366420746,
+      "changes": [
+        4.666666666666667,
+        6.0,
+        3.0
+      ],
+      "hard": 70.3598375,
+      "hardMiss": 8.0,
+      "soft": 68.55600416666667,
+      "dual": 69.0986375
+    },
+    "all": {
+      "pre": 0.3504510819911957,
+      "changes": [
+        19.666666666666668,
+        16.666666666666668,
+        9.0
+      ],
+      "hard": 63.01476041666666,
+      "hardMiss": 26.666666666666668,
+      "soft": 64.04425104166667,
+      "dual": 58.4969875
+    }
+  },
+  "shamTiming": {
+    "firstFragmentBeforeCue": 54,
+    "prefixBeforeCue": 41
+  }
+}

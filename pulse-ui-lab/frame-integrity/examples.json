@@ -1,0 +1,1791 @@
+[
+ {
+  "title": "正常先后",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 160,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [
+     5
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 128,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "同帧首现",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [
+     2
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 32,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "先后并存",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "逆序",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "已知跳帧",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": true
+   },
+   {
+    "ms": 96,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 160,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 1
+   }
+  ]
+ },
+ {
+  "title": "参照丢失",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "absent",
+    "other": "absent",
+    "quality": "flat",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 160,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 1,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "超时后重来",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 160,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 192,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 224,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 256,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 288,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 320,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [
+     10
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 288,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [
+     10
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 288,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [
+     10
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 288,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 2,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [
+     11
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 320,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [
+     11
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 320,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "第二目标冲突",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "present",
+    "other": "ambiguous",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 160,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 192,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [
+     7
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 192,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [
+     7
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 192,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [
+     7
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 192,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [
+     7
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 192,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 1,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "主目标触边",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "boundary",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 160,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 192,
+    "state": "absent",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [
+     7
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 192,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [
+     7
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 192,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [
+     7
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 192,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ },
+ {
+  "title": "持续显示",
+  "frames": [
+   {
+    "ms": 0,
+    "state": "absent",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 32,
+    "state": "present",
+    "other": "absent",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 64,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 96,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 128,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 160,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   },
+   {
+    "ms": 192,
+    "state": "present",
+    "other": "present",
+    "quality": "ok",
+    "gap": false
+   }
+  ],
+  "runs": [
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "both",
+    "withinMs": null,
+    "confirmFrames": 2,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 1,
+    "ordinals": [
+     3
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 64,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 40,
+    "confirmFrames": 2,
+    "ordinals": [],
+    "triggers": 0,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": null,
+    "rejectedFrames": 0,
+    "timeouts": 1,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 90,
+    "confirmFrames": 2,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   },
+   {
+    "mode": "then",
+    "withinMs": 130,
+    "confirmFrames": 2,
+    "ordinals": [
+     4
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 0,
+    "lastTriggerMs": 96,
+    "rejectedFrames": 0,
+    "timeouts": 0,
+    "otherAmbiguous": 0,
+    "otherBoundary": 0,
+    "gapResets": 0
+   }
+  ]
+ }
+]

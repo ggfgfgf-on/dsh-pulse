@@ -1,0 +1,6624 @@
+{
+ "source": {
+  "adaptive-review": "070a1f14d29a75a1f285ab4b065b3be16a061b006e3ad9947354664c7ae01668",
+  "policy-learning": "a55019565db64ed91ade46c7e45250d85ef8ddf6152fdbadef72c225cba15fd2"
+ },
+ "inputs": {
+  "adaptive-review": {
+   "live-lock.json": "be28df4418afe1e9f76b36915906a62d7b918dd9e82598debb638b51a5d02549",
+   "first-capture.json": "e5079e418e6ec9a7b297229aa0b49ec75aa74218b9145a329238abbb761734ba",
+   "first-0-fast-0.run.gz": "929b83693d47329ba19d597843fa87e2586e70f5645809ec8e6ce1213f5c8530",
+   "first-0-careful-0.run.gz": "b50cbfbd4e16e745f929a77fc6d0acf06a07b3cc2a85c2d1219dfca5f0f1fa88",
+   "first-1-careful-0.run.gz": "b0dd252afb58dcb555d4bbd43a1c7a5699ae3c8fd210955139d21698defc973c",
+   "first-1-fast-0.run.gz": "887ba9076133ceb476a943edce8491e15992f968635888cbcb45813a303e2f40",
+   "first-2-fast-0.run.gz": "6df865da4b566a335a672958a37c8675ec817e383053119bada75c0b2bcad6f0",
+   "first-2-careful-0.run.gz": "ed52c16fabf023d4c19431aba8fbac3cbf177eac7f9bbb8664b2ebe90edeb7c0",
+   "second-capture.json": "057f4215b3905521cf8688515b259438260b4b55609cf08dfacceea6b7c67603",
+   "second-0-fast-0.run.gz": "b2e45734a48eba0076c576d0bb552b29e57953bb1bd5cf83b7ba8b77dd7f219a",
+   "second-0-careful-0.run.gz": "5f9565002baf80c633798b45559c7a3f04013eda7914b5a7f8155c8bc24bc62f",
+   "second-1-careful-0.run.gz": "0afe1b5d733f8849a49c44a2108ee0276e7e8f4320112b4124a165ca37603028",
+   "second-1-fast-0.run.gz": "ee42aeb12c03af16ea2f07802f4e7ab245f19894853e22c446e2544ff623117a",
+   "second-2-fast-0.run.gz": "09fc265ebda0b9d9beb7eb9765a77374b689d63bdae07a2a6f4eeb6e95109062",
+   "second-2-careful-0.run.gz": "72062a7ff978869f00e13de04f825ab443a642e963da9357fd789941d2edf8ee",
+   "check-lock.json": "e6c7cdd030439a41ea9e1da953b278b79041da7ab183a51d8beb0dd0a2952065",
+   "check-capture.json": "4c7b0c53baa16fe141b9f045dc7a7cbcb85c017d118033f43ef378724a6c557b",
+   "check-0-fast-10.run.gz": "3f2c3d300f0c4cc9bfc1eac77abb90ddde66fd9ed0d131bd23412185c3510fdb",
+   "check-1-fast-10.run.gz": "7e0e8c42fbe0c2a02a58260d2dcc004b27265203b99172b29ca031743d1936b5",
+   "check-2-fast-10.run.gz": "870c275116bc82d119939242c5e2f6897e3dfbfd474e1fbc57a9eea6394b1429"
+  },
+  "policy-learning": {
+   "live-lock.json": "180020d36a187f9eb0e8baa35f8b241df49bc619879c0677a4967f1871d5d25d",
+   "first-capture.json": "0fe3ad2c694b9e9d2eb4d8cde1f02fbeb0b818cd26c6210caf8d2e769434a110",
+   "first-0-fast-0.run.gz": "6b3ececffa5ee4ff6604aaf474d73b0a572fc67301979a0bd92ee2802df3946b",
+   "first-0-careful-0.run.gz": "2d1e3b78a97f90121bc39b922e79d53534d6553982c10ac64941cc5ecd43d1c2",
+   "first-0-speed-0.run.gz": "e846889194de532b9da7a2d5167ca8fb058fa5adeee6b47532f63889f92a8a7c",
+   "first-1-fast-0.run.gz": "b809edc06cecaea622850452b1f84bb7983aec231be09a92d6372118a80dbdb2",
+   "first-1-careful-0.run.gz": "057f29b11b9c09778568e40c6b47ce8cd8b69a6f193b5cb76e953f3ed371c3e3",
+   "first-1-speed-0.run.gz": "65aac6661ac0cf603db4f30477258dd7aca90bfd0a1501f1c37ee039b270ecf1",
+   "first-2-fast-0.run.gz": "fdc9b05b7112be186bbfec7896d1c02c5f6c4a6bb17466d3f3b222bd435b08a1",
+   "first-2-careful-0.run.gz": "1b9a251754ce9741e4f00ba752c7737296ec1bce75833d4130e43c03a144fd93",
+   "first-2-speed-0.run.gz": "8a3e9b71ecd734edb135e6c0be7d42a63d27be7d8173d3767657b065f8292995",
+   "second-capture.json": "a36470bdebe548f15c81b2c23f88415c617db77600cc31bd0b310eb918fe1efb",
+   "second-0-careful-0.run.gz": "5fab4e9796ecea9eaf6628f25aeca9dc340af73c33a57bd472a85b3fbb403f3c",
+   "second-0-fast-0.run.gz": "9573cedc6f998af5bdde2128d4a23daf1d2a60e645106584442f5dd87f6233bc",
+   "second-0-speed-0.run.gz": "9d82822abbaceac51aebb1cc86e5d9263db2434751688f7b4a0e672f40f0ab25",
+   "second-1-speed-0.run.gz": "c50d08b2694bea0a222f758a796b2b50a4e466baf4747e24a085c8e3f4685b04",
+   "second-1-careful-0.run.gz": "d9f79b60ca0ae5e9235ea90967484038f29765e2effccced20020d8ef5896809",
+   "second-1-fast-0.run.gz": "c8d8a4e9ca2e1564b9ef3f2681e13ff26db836eff1bab47dc0960fdcf29b60e9",
+   "second-2-speed-0.run.gz": "d08c758e86b0d5756f7119195e1dfb20132c0be585bcac73f4f5d9da2a83e5d5",
+   "second-2-careful-0.run.gz": "e022d207a404b9aaa74436f3f172aa9a8e89c41b9f0f928e98f738e2de8e1fa7",
+   "second-2-fast-0.run.gz": "1e4d15cfd40dacc8f3d47146f41b3c4cda0d6869d15e24bcf1d57054929ca7ce",
+   "check-lock.json": "c539c0c7f534a5d95f72b32d8e407d2335ef7aefb37225e0f076e77b0fbe03ef",
+   "check-capture.json": "52ef9d72d299a96d1d12979d93a42b08d94db5b9f679beb32c8ec0b533912e6d",
+   "check-0-careful-10.run.gz": "d198d5be485b0f0bffc18896e1fb9643f3a7bb9ebf8d9a3b06911f8ea34c27a4",
+   "check-0-speed-10.run.gz": "c43cf3cd4cd07521c7636280870b5569ecac56c6272fe95ca539303cd9e982a3",
+   "check-0-fast-10.run.gz": "01bdc8f7edecddef98d1d9e46bc6335729debcc26a89457598d56e365d33eb75",
+   "check-1-speed-10.run.gz": "a9a98fa276878cfdd992e6c08c7ee67e7d57f4a56792f37a195e7217a605f71c",
+   "check-1-fast-10.run.gz": "592da3dcc5ad44966d5ee8c3db0952edde83eaaa2d1f2984e743fc3426aef844",
+   "check-1-careful-10.run.gz": "d2be976bf8752e5d16e73f5b216c38f6174fe4c311937c3001fea7d8f2b15df5",
+   "check-2-fast-10.run.gz": "f0813a7eb72b5732dc5d1afcac208b979b840dfc83687c9adcbb11101f93095e",
+   "check-2-careful-10.run.gz": "0a9630aca258d634421671a739f8f162c42f40d6d0612c5a5b470849b60ae157",
+   "check-2-speed-10.run.gz": "14112208f3151eda491924cd2451f86081c9f49bc030fd6302739165bf9aaa48"
+  }
+ },
+ "records": [
+  {
+   "file": "adaptive-review/first-0-fast-0.run.gz",
+   "seed": 34100,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0.001,
+     "nativeMs": 0.933,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 528,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 62539
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 166195
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 173205
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 173205
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 173205
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 173205
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 173205
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/first-0-careful-0.run.gz",
+   "seed": 34100,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0.005,
+     "nativeMs": 1.016,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 524,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 78282
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 174223
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176946
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176946
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176946
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176946
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176946
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/first-1-careful-0.run.gz",
+   "seed": 34101,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0.007,
+     "nativeMs": 2.202,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 514,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 105194
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 105194
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 226666
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 241247
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 241247
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 241247
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 241247
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/first-1-fast-0.run.gz",
+   "seed": 34101,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0,
+     "nativeMs": 2.147,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 521,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 106110
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 106110
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 198139
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200831
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200831
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200831
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200831
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/first-2-fast-0.run.gz",
+   "seed": 34102,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0.001,
+     "nativeMs": 3.634,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 505,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 176218
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 176218
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 176218
+    },
+    "18": {
+     "n": 24,
+     "miss": 5,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 171590
+    },
+    "20": {
+     "n": 24,
+     "miss": 4,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 193345
+    },
+    "22": {
+     "n": 24,
+     "miss": 4,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 219627
+    },
+    "24": {
+     "n": 24,
+     "miss": 4,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 240149
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/first-2-careful-0.run.gz",
+   "seed": 34102,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 4.166,
+     "nativeMs": 4.357,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 491,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 157392
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 157392
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 157392
+    },
+    "18": {
+     "n": 24,
+     "miss": 3,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 231110
+    },
+    "20": {
+     "n": 24,
+     "miss": 3,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 273418
+    },
+    "22": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 273418
+    },
+    "24": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 273418
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/second-0-fast-0.run.gz",
+   "seed": 34200,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 0.946,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 528,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 76370
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 159600
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 166649
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 166649
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 166649
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 166649
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 166649
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/second-0-careful-0.run.gz",
+   "seed": 34200,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.495,
+     "madMs": 0.003,
+     "nativeMs": 0.966,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 528,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 62509
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 180047
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 191256
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 191256
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 191256
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 191256
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 191256
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/second-1-careful-0.run.gz",
+   "seed": 34201,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0,
+     "nativeMs": 1.993,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 519,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 88975
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 88975
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 211773
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 211773
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 211773
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 211773
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 211773
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/second-1-fast-0.run.gz",
+   "seed": 34201,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.496,
+     "madMs": 0.003,
+     "nativeMs": 2.206,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 509,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 96332
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 96332
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 210529
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 217456
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 217456
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 217456
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 217456
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/second-2-fast-0.run.gz",
+   "seed": 34202,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 4.063,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 499,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 163292
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 163292
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 163292
+    },
+    "18": {
+     "n": 24,
+     "miss": 3,
+     "bad": 2,
+     "unknown": 1,
+     "delayUs": 230759
+    },
+    "20": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 261315
+    },
+    "22": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 273244
+    },
+    "24": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 273244
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/second-2-careful-0.run.gz",
+   "seed": 34202,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.498,
+     "madMs": 0.002,
+     "nativeMs": 3.763,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 501,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 181263
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 181263
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 181263
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 226368
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 282344
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 294687
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 294687
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/check-0-fast-10.run.gz",
+   "seed": 34400,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 1.045,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 540,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 187189
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 187189
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 187189
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 187189
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 187189
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 187189
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 187189
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/check-1-fast-10.run.gz",
+   "seed": 34401,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.509,
+     "madMs": 4.161,
+     "nativeMs": 2.39,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 521,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 3,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 200785
+    },
+    "14": {
+     "n": 24,
+     "miss": 3,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 200785
+    },
+    "16": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200785
+    },
+    "18": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200785
+    },
+    "20": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200785
+    },
+    "22": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200785
+    },
+    "24": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 200785
+    }
+   }
+  },
+  {
+   "file": "adaptive-review/check-2-fast-10.run.gz",
+   "seed": 34402,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0,
+     "nativeMs": 3.819,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 510,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 309749
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 309749
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 309749
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 309749
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 309749
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 309749
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 309749
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-0-fast-0.run.gz",
+   "seed": 35100,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.506,
+     "madMs": 4.164,
+     "nativeMs": 0.992,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 526,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 84313
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 175937
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 183210
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 183210
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 183210
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 183210
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 183210
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-0-careful-0.run.gz",
+   "seed": 35100,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.505,
+     "madMs": 2.086,
+     "nativeMs": 0.938,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 527,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 65768
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 158238
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 165083
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 165083
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 165083
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 165083
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 165083
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-0-speed-0.run.gz",
+   "seed": 35100,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 0.958,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 535,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 74924
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 177390
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 184102
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 184102
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 184102
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 184102
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 184102
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-1-fast-0.run.gz",
+   "seed": 35101,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0,
+     "nativeMs": 2.156,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 516,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 118702
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 118702
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 190941
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 229494
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 229494
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 229494
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 229494
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-1-careful-0.run.gz",
+   "seed": 35101,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.498,
+     "madMs": 0,
+     "nativeMs": 2.28,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 521,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 96418
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 96418
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 203509
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 203509
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 203509
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 203509
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 203509
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-1-speed-0.run.gz",
+   "seed": 35101,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 2.266,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 517,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 99412
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 99412
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 191103
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 197729
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 197729
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 197729
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 197729
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-2-fast-0.run.gz",
+   "seed": 35102,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0.001,
+     "nativeMs": 4.009,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 489,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 189940
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 183692
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 183692
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 230146
+    },
+    "20": {
+     "n": 24,
+     "miss": 2,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 235500
+    },
+    "22": {
+     "n": 24,
+     "miss": 2,
+     "bad": 2,
+     "unknown": 1,
+     "delayUs": 268858
+    },
+    "24": {
+     "n": 24,
+     "miss": 2,
+     "bad": 2,
+     "unknown": 1,
+     "delayUs": 287410
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-2-careful-0.run.gz",
+   "seed": 35102,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 4,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 500,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 191979
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 185016
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 1,
+     "delayUs": 177297
+    },
+    "18": {
+     "n": 24,
+     "miss": 3,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 174689
+    },
+    "20": {
+     "n": 24,
+     "miss": 4,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 211957
+    },
+    "22": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 247876
+    },
+    "24": {
+     "n": 24,
+     "miss": 3,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 247876
+    }
+   }
+  },
+  {
+   "file": "policy-learning/first-2-speed-0.run.gz",
+   "seed": 35102,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 3.843,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 494,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 187458
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 180027
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 180027
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 226226
+    },
+    "20": {
+     "n": 24,
+     "miss": 2,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 274030
+    },
+    "22": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 279904
+    },
+    "24": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 292991
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-0-careful-0.run.gz",
+   "seed": 35200,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.666,
+     "madMs": 0,
+     "nativeMs": 0.976,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 418,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 93148
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 93148
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 93148
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 166549
+    },
+    "20": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 159571
+    },
+    "22": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 159571
+    },
+    "24": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 159571
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-0-fast-0.run.gz",
+   "seed": 35200,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.666,
+     "madMs": 0.005,
+     "nativeMs": 0.986,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 418,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 74649
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 74649
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 74649
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 119514
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 131186
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 131186
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 131186
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-0-speed-0.run.gz",
+   "seed": 35200,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.661,
+     "madMs": 2.086,
+     "nativeMs": 0.983,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 416,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 75496
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 75496
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 75496
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 141511
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 149015
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 149015
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 149015
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-1-speed-0.run.gz",
+   "seed": 35201,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.666,
+     "madMs": 0,
+     "nativeMs": 2.227,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 413,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 132649
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 132649
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 132649
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 132649
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 198611
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 217097
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 217097
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-1-careful-0.run.gz",
+   "seed": 35201,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.667,
+     "madMs": 0,
+     "nativeMs": 2.606,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 416,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 143349
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 143349
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 143349
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 143349
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 202321
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 239657
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 239657
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-1-fast-0.run.gz",
+   "seed": 35201,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.666,
+     "madMs": 0,
+     "nativeMs": 2.416,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 413,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 131965
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 131965
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 131965
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 131965
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 203665
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 214687
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 214687
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-2-speed-0.run.gz",
+   "seed": 35202,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.665,
+     "madMs": 0,
+     "nativeMs": 3.838,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 412,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 189311
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 189311
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 189311
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 189311
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 189311
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 207857
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 256154
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-2-careful-0.run.gz",
+   "seed": 35202,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.674,
+     "madMs": 0.007,
+     "nativeMs": 3.79,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 414,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 2,
+     "delayUs": 183573
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 2,
+     "delayUs": 183573
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 2,
+     "delayUs": 183573
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 2,
+     "delayUs": 183573
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 4,
+     "unknown": 2,
+     "delayUs": 183573
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 2,
+     "delayUs": 199475
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 2,
+     "unknown": 1,
+     "delayUs": 287950
+    }
+   }
+  },
+  {
+   "file": "policy-learning/second-2-fast-0.run.gz",
+   "seed": 35202,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 16.67,
+     "madMs": 0.002,
+     "nativeMs": 3.89,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 409,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 207327
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 207327
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 207327
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 207327
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 207327
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 1,
+     "delayUs": 249630
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 1,
+     "delayUs": 289814
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-0-careful-10.run.gz",
+   "seed": 35400,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 0.952,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 535,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 176129
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176129
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176129
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176129
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176129
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176129
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 176129
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-0-speed-10.run.gz",
+   "seed": 35400,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.497,
+     "madMs": 0,
+     "nativeMs": 0.946,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 534,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 189840
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 189840
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 189840
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 189840
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 189840
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 189840
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 189840
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-0-fast-10.run.gz",
+   "seed": 35400,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0.003,
+     "nativeMs": 0.968,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 532,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 177093
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 177093
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 177093
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 177093
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 177093
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 177093
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 177093
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-1-speed-10.run.gz",
+   "seed": 35401,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 2.023,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 525,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 232489
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 232489
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 232489
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 232489
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 232489
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 232489
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 232489
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-1-fast-10.run.gz",
+   "seed": 35401,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0,
+     "nativeMs": 2.139,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 518,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 226327
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 226327
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 226327
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 226327
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 226327
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 226327
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 226327
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-1-careful-10.run.gz",
+   "seed": 35401,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.499,
+     "madMs": 0,
+     "nativeMs": 2.191,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 520,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 248725
+    },
+    "14": {
+     "n": 24,
+     "miss": 0,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 248725
+    },
+    "16": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 248725
+    },
+    "18": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 248725
+    },
+    "20": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 248725
+    },
+    "22": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 248725
+    },
+    "24": {
+     "n": 24,
+     "miss": 0,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 248725
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-2-fast-10.run.gz",
+   "seed": 35402,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.5,
+     "madMs": 0.001,
+     "nativeMs": 3.854,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 508,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 2,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 247842
+    },
+    "14": {
+     "n": 24,
+     "miss": 2,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 247842
+    },
+    "16": {
+     "n": 24,
+     "miss": 2,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 247842
+    },
+    "18": {
+     "n": 24,
+     "miss": 2,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 247842
+    },
+    "20": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 247842
+    },
+    "22": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 247842
+    },
+    "24": {
+     "n": 24,
+     "miss": 2,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 247842
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-2-careful-10.run.gz",
+   "seed": 35402,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.491,
+     "madMs": 0.003,
+     "nativeMs": 3.761,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 495,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 300608
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 300608
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 300608
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 300608
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 300608
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 300608
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 300608
+    }
+   }
+  },
+  {
+   "file": "policy-learning/check-2-speed-10.run.gz",
+   "seed": 35402,
+   "features": {
+    "profile": "speed",
+    "initial": 16,
+    "opening": {
+     "spacingMs": 12.505,
+     "madMs": 0.006,
+     "nativeMs": 3.736,
+     "regular": false
+    },
+    "cell": null,
+    "selected": null,
+    "budgetMs": 16,
+    "reason": "range",
+    "revertedAt": null
+   },
+   "frames": 505,
+   "scores": {
+    "12": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 302598
+    },
+    "14": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 302598
+    },
+    "16": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 302598
+    },
+    "18": {
+     "n": 24,
+     "miss": 1,
+     "bad": 3,
+     "unknown": 0,
+     "delayUs": 302598
+    },
+    "20": {
+     "n": 24,
+     "miss": 1,
+     "bad": 2,
+     "unknown": 0,
+     "delayUs": 302598
+    },
+    "22": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 302598
+    },
+    "24": {
+     "n": 24,
+     "miss": 1,
+     "bad": 1,
+     "unknown": 0,
+     "delayUs": 302598
+    }
+   }
+  }
+ ],
+ "fitted": {
+  "speed": {
+   "light": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 16,
+    "budgetMs": 16,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "medium": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 16,
+    "budgetMs": 16,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "heavy": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 16,
+    "budgetMs": 16,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "slow": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 16,
+    "budgetMs": 16,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   }
+  },
+  "balanced": {
+   "light": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "medium": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "heavy": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "slow": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   }
+  },
+  "quiet": {
+   "light": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "medium": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "heavy": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   },
+   "slow": {
+    "seeds": 0,
+    "windows": 0,
+    "best": 22,
+    "budgetMs": 22,
+    "reason": "sparse",
+    "gain": 0,
+    "held": 0,
+    "wins": 0,
+    "folds": []
+   }
+  }
+ },
+ "validation": {
+  "speed": {
+   "folds": [
+    {
+     "seed": 34100,
+     "picks": [
+      16,
+      16
+     ],
+     "score": 15.108885,
+     "baseline": 15.108885,
+     "delta": 0
+    },
+    {
+     "seed": 34101,
+     "picks": [
+      16,
+      16
+     ],
+     "score": 17.441823,
+     "baseline": 17.441823,
+     "delta": 0
+    },
+    {
+     "seed": 34102,
+     "picks": [
+      16,
+      16
+     ],
+     "score": 45.841979,
+     "baseline": 45.841979,
+     "delta": 0
+    },
+    {
+     "seed": 34200,
+     "picks": [
+      16,
+      16
+     ],
+     "score": 15.351198,
+     "baseline": 15.351198,
+     "delta": 0
+    },
+    {
+     "seed": 34201,
+     "picks": [
+      16,
+      16
+     ],
+     "score": 19.446938,
+     "baseline": 19.446938,
+     "delta": 0
+    },
+    {
+     "seed": 34202,
+     "picks": [
+      16,
+      16
+     ],
+     "score": 35.767344,
+     "baseline": 35.767344,
+     "delta": 0
+    },
+    {
+     "seed": 34400,
+     "picks": [
+      16
+     ],
+     "score": 15.865979,
+     "baseline": 15.865979,
+     "delta": 0
+    },
+    {
+     "seed": 34401,
+     "picks": [
+      16
+     ],
+     "score": 79.215729,
+     "baseline": 79.215729,
+     "delta": 0
+    },
+    {
+     "seed": 34402,
+     "picks": [
+      16
+     ],
+     "score": 31.859313,
+     "baseline": 31.859313,
+     "delta": 0
+    },
+    {
+     "seed": 35100,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 22.202674,
+     "baseline": 22.202674,
+     "delta": 0
+    },
+    {
+     "seed": 35101,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 33.032354,
+     "baseline": 33.032354,
+     "delta": 0
+    },
+    {
+     "seed": 35102,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 32.1045,
+     "baseline": 32.1045,
+     "delta": 0
+    },
+    {
+     "seed": 35200,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 30.068604,
+     "baseline": 30.068604,
+     "delta": 0
+    },
+    {
+     "seed": 35201,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 34.888118,
+     "baseline": 34.888118,
+     "delta": 0
+    },
+    {
+     "seed": 35202,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 32.921062,
+     "baseline": 32.921062,
+     "delta": 0
+    },
+    {
+     "seed": 35400,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 36.313792,
+     "baseline": 36.313792,
+     "delta": 0
+    },
+    {
+     "seed": 35401,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 25.851549,
+     "baseline": 25.851549,
+     "delta": 0
+    },
+    {
+     "seed": 35402,
+     "picks": [
+      16,
+      16,
+      16
+     ],
+     "score": 58.007944,
+     "baseline": 58.007944,
+     "delta": 0
+    }
+   ],
+   "score": 32.293877,
+   "baseline": 32.293877
+  },
+  "balanced": {
+   "folds": [
+    {
+     "seed": 34100,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 17.451849,
+     "baseline": 17.451849,
+     "delta": 0
+    },
+    {
+     "seed": 34101,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 19.845781,
+     "baseline": 19.845781,
+     "delta": 0
+    },
+    {
+     "seed": 34102,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 50.339714,
+     "baseline": 50.339714,
+     "delta": 0
+    },
+    {
+     "seed": 34200,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 17.653776,
+     "baseline": 17.653776,
+     "delta": 0
+    },
+    {
+     "seed": 34201,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 19.511172,
+     "baseline": 19.511172,
+     "delta": 0
+    },
+    {
+     "seed": 34202,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 35.623203,
+     "baseline": 35.623203,
+     "delta": 0
+    },
+    {
+     "seed": 34400,
+     "picks": [
+      22
+     ],
+     "score": 18.08276,
+     "baseline": 18.08276,
+     "delta": 0
+    },
+    {
+     "seed": 34401,
+     "picks": [
+      22
+     ],
+     "score": 43.790885,
+     "baseline": 43.790885,
+     "delta": 0
+    },
+    {
+     "seed": 34402,
+     "picks": [
+      22
+     ],
+     "score": 24.466094,
+     "baseline": 24.466094,
+     "delta": 0
+    },
+    {
+     "seed": 35100,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 20.35408,
+     "baseline": 20.35408,
+     "delta": 0
+    },
+    {
+     "seed": 35101,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 24.839097,
+     "baseline": 24.839097,
+     "delta": 0
+    },
+    {
+     "seed": 35102,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 44.386076,
+     "baseline": 44.386076,
+     "delta": 0
+    },
+    {
+     "seed": 35200,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 27.079375,
+     "baseline": 27.079375,
+     "delta": 0
+    },
+    {
+     "seed": 35201,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 25.545851,
+     "baseline": 25.545851,
+     "delta": 0
+    },
+    {
+     "seed": 35202,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 36.40559,
+     "baseline": 36.40559,
+     "delta": 0
+    },
+    {
+     "seed": 35400,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 26.094826,
+     "baseline": 26.094826,
+     "delta": 0
+    },
+    {
+     "seed": 35401,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 23.394809,
+     "baseline": 23.394809,
+     "delta": 0
+    },
+    {
+     "seed": 35402,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 34.219583,
+     "baseline": 34.219583,
+     "delta": 0
+    }
+   ],
+   "score": 28.282473,
+   "baseline": 28.282473
+  },
+  "quiet": {
+   "folds": [
+    {
+     "seed": 34100,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 25.392591,
+     "baseline": 25.392591,
+     "delta": 0
+    },
+    {
+     "seed": 34101,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 26.589557,
+     "baseline": 26.589557,
+     "delta": 0
+    },
+    {
+     "seed": 34102,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 41.836523,
+     "baseline": 41.836523,
+     "delta": 0
+    },
+    {
+     "seed": 34200,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 25.493555,
+     "baseline": 25.493555,
+     "delta": 0
+    },
+    {
+     "seed": 34201,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 26.422253,
+     "baseline": 26.422253,
+     "delta": 0
+    },
+    {
+     "seed": 34202,
+     "picks": [
+      22,
+      22
+     ],
+     "score": 34.478268,
+     "baseline": 34.478268,
+     "delta": 0
+    },
+    {
+     "seed": 34400,
+     "picks": [
+      22
+     ],
+     "score": 25.708047,
+     "baseline": 25.708047,
+     "delta": 0
+    },
+    {
+     "seed": 34401,
+     "picks": [
+      22
+     ],
+     "score": 38.562109,
+     "baseline": 38.562109,
+     "delta": 0
+    },
+    {
+     "seed": 34402,
+     "picks": [
+      22
+     ],
+     "score": 28.899714,
+     "baseline": 28.899714,
+     "delta": 0
+    },
+    {
+     "seed": 35100,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 26.843707,
+     "baseline": 26.843707,
+     "delta": 0
+    },
+    {
+     "seed": 35101,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 29.086215,
+     "baseline": 29.086215,
+     "delta": 0
+    },
+    {
+     "seed": 35102,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 44.41526,
+     "baseline": 44.41526,
+     "delta": 0
+    },
+    {
+     "seed": 35200,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 30.206354,
+     "baseline": 30.206354,
+     "delta": 0
+    },
+    {
+     "seed": 35201,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 29.439592,
+     "baseline": 29.439592,
+     "delta": 0
+    },
+    {
+     "seed": 35202,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 62.64724,
+     "baseline": 62.64724,
+     "delta": 0
+    },
+    {
+     "seed": 35400,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 29.71408,
+     "baseline": 29.71408,
+     "delta": 0
+    },
+    {
+     "seed": 35401,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 28.364071,
+     "baseline": 28.364071,
+     "delta": 0
+    },
+    {
+     "seed": 35402,
+     "picks": [
+      22,
+      22,
+      22
+     ],
+     "score": 33.776458,
+     "baseline": 33.776458,
+     "delta": 0
+    }
+   ],
+   "score": 32.659755,
+   "baseline": 32.659755
+  }
+ },
+ "replayed": [
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 173205,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 0.933,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 173205,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 0.933,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 173205,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 0.933,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 176946,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.005,
+      "nativeMs": 1.016,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 176946,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.005,
+      "nativeMs": 1.016,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 176946,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.005,
+      "nativeMs": 1.016,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 226666,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.007,
+      "nativeMs": 2.202,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 241247,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.007,
+      "nativeMs": 2.202,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 241247,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.007,
+      "nativeMs": 2.202,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 198139,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.147,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 200831,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.147,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 200831,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.147,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 4,
+    "unknown": 1,
+    "delayUs": 176218,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 3.634,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 4,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 219627,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 3.634,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 4,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 219627,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 3.634,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 157392,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 4.166,
+      "nativeMs": 4.357,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 273418,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 4.166,
+      "nativeMs": 4.357,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 273418,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 4.166,
+      "nativeMs": 4.357,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 166649,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.946,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 166649,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.946,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 166649,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.946,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 191256,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.495,
+      "madMs": 0.003,
+      "nativeMs": 0.966,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 191256,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.495,
+      "madMs": 0.003,
+      "nativeMs": 0.966,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 191256,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.495,
+      "madMs": 0.003,
+      "nativeMs": 0.966,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 2,
+    "unknown": 0,
+    "delayUs": 211773,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 1.993,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 211773,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 1.993,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 211773,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 1.993,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 210529,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.496,
+      "madMs": 0.003,
+      "nativeMs": 2.206,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 217456,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.496,
+      "madMs": 0.003,
+      "nativeMs": 2.206,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 217456,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.496,
+      "madMs": 0.003,
+      "nativeMs": 2.206,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 4,
+    "unknown": 1,
+    "delayUs": 163292,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 4.063,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 273244,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 4.063,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 273244,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 4.063,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 181263,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.498,
+      "madMs": 0.002,
+      "nativeMs": 3.763,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 294687,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.498,
+      "madMs": 0.002,
+      "nativeMs": 3.763,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 294687,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.498,
+      "madMs": 0.002,
+      "nativeMs": 3.763,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 187189,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 1.045,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 187189,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 1.045,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 187189,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 1.045,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 200785,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.509,
+      "madMs": 4.161,
+      "nativeMs": 2.39,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 200785,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.509,
+      "madMs": 4.161,
+      "nativeMs": 2.39,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 200785,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.509,
+      "madMs": 4.161,
+      "nativeMs": 2.39,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 309749,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 3.819,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 309749,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 3.819,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 309749,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 3.819,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 183210,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.506,
+      "madMs": 4.164,
+      "nativeMs": 0.992,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 183210,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.506,
+      "madMs": 4.164,
+      "nativeMs": 0.992,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 183210,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.506,
+      "madMs": 4.164,
+      "nativeMs": 0.992,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 165083,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.505,
+      "madMs": 2.086,
+      "nativeMs": 0.938,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 165083,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.505,
+      "madMs": 2.086,
+      "nativeMs": 0.938,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 165083,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.505,
+      "madMs": 2.086,
+      "nativeMs": 0.938,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 184102,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.958,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 184102,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.958,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 184102,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.958,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 190941,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.156,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 229494,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.156,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 229494,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.156,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 2,
+    "unknown": 0,
+    "delayUs": 203509,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.498,
+      "madMs": 0,
+      "nativeMs": 2.28,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 203509,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.498,
+      "madMs": 0,
+      "nativeMs": 2.28,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 203509,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.498,
+      "madMs": 0,
+      "nativeMs": 2.28,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 2,
+    "unknown": 0,
+    "delayUs": 191103,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.266,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 197729,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.266,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 197729,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.266,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 183692,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.001,
+      "nativeMs": 4.009,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 2,
+    "bad": 2,
+    "unknown": 1,
+    "delayUs": 268858,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.001,
+      "nativeMs": 4.009,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 2,
+    "bad": 2,
+    "unknown": 1,
+    "delayUs": 268858,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.001,
+      "nativeMs": 4.009,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 4,
+    "unknown": 1,
+    "delayUs": 177297,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 4,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 247876,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 4,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 3,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 247876,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 4,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 180027,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 3.843,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 2,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 279904,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 3.843,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 2,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 279904,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 3.843,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 2,
+    "unknown": 0,
+    "delayUs": 93148,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 0.976,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 2,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 159571,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 0.976,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 2,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 159571,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 0.976,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 74649,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0.005,
+      "nativeMs": 0.986,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 131186,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0.005,
+      "nativeMs": 0.986,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 131186,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0.005,
+      "nativeMs": 0.986,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 75496,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.661,
+      "madMs": 2.086,
+      "nativeMs": 0.983,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 149015,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.661,
+      "madMs": 2.086,
+      "nativeMs": 0.983,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 149015,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.661,
+      "madMs": 2.086,
+      "nativeMs": 0.983,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 132649,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 2.227,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 217097,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 2.227,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 217097,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 2.227,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 143349,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.667,
+      "madMs": 0,
+      "nativeMs": 2.606,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 239657,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.667,
+      "madMs": 0,
+      "nativeMs": 2.606,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 239657,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.667,
+      "madMs": 0,
+      "nativeMs": 2.606,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 131965,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 2.416,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 214687,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 2.416,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 214687,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.666,
+      "madMs": 0,
+      "nativeMs": 2.416,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 189311,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.665,
+      "madMs": 0,
+      "nativeMs": 3.838,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 2,
+    "unknown": 0,
+    "delayUs": 207857,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.665,
+      "madMs": 0,
+      "nativeMs": 3.838,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 2,
+    "unknown": 0,
+    "delayUs": 207857,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.665,
+      "madMs": 0,
+      "nativeMs": 3.838,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 4,
+    "unknown": 2,
+    "delayUs": 183573,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.674,
+      "madMs": 0.007,
+      "nativeMs": 3.79,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 2,
+    "delayUs": 199475,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.674,
+      "madMs": 0.007,
+      "nativeMs": 3.79,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 2,
+    "delayUs": 199475,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.674,
+      "madMs": 0.007,
+      "nativeMs": 3.79,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 1,
+    "delayUs": 207327,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 16.67,
+      "madMs": 0.002,
+      "nativeMs": 3.89,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 1,
+    "delayUs": 249630,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.67,
+      "madMs": 0.002,
+      "nativeMs": 3.89,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 3,
+    "unknown": 1,
+    "delayUs": 249630,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 16.67,
+      "madMs": 0.002,
+      "nativeMs": 3.89,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 176129,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.952,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 176129,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.952,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 176129,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 0.952,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 189840,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.497,
+      "madMs": 0,
+      "nativeMs": 0.946,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 189840,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.497,
+      "madMs": 0,
+      "nativeMs": 0.946,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 189840,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.497,
+      "madMs": 0,
+      "nativeMs": 0.946,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 177093,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.003,
+      "nativeMs": 0.968,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 177093,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.003,
+      "nativeMs": 0.968,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 177093,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0.003,
+      "nativeMs": 0.968,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 232489,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.023,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 232489,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.023,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 232489,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.023,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 226327,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.139,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 226327,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.139,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 226327,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0,
+      "nativeMs": 2.139,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 248725,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.191,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 248725,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.191,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 0,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 248725,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.499,
+      "madMs": 0,
+      "nativeMs": 2.191,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 2,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 247842,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 3.854,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 2,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 247842,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 3.854,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 2,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 247842,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.5,
+      "madMs": 0.001,
+      "nativeMs": 3.854,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 300608,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.491,
+      "madMs": 0.003,
+      "nativeMs": 3.761,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 300608,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.491,
+      "madMs": 0.003,
+      "nativeMs": 3.761,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 300608,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.491,
+      "madMs": 0.003,
+      "nativeMs": 3.761,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  },
+  {
+   "speed": {
+    "n": 24,
+    "miss": 1,
+    "bad": 3,
+    "unknown": 0,
+    "delayUs": 302598,
+    "context": {
+     "profile": "speed",
+     "initial": 16,
+     "opening": {
+      "spacingMs": 12.505,
+      "madMs": 0.006,
+      "nativeMs": 3.736,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 16,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "balanced": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 302598,
+    "context": {
+     "profile": "balanced",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.505,
+      "madMs": 0.006,
+      "nativeMs": 3.736,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   },
+   "quiet": {
+    "n": 24,
+    "miss": 1,
+    "bad": 1,
+    "unknown": 0,
+    "delayUs": 302598,
+    "context": {
+     "profile": "quiet",
+     "initial": 22,
+     "opening": {
+      "spacingMs": 12.505,
+      "madMs": 0.006,
+      "nativeMs": 3.736,
+      "regular": false
+     },
+     "cell": null,
+     "selected": null,
+     "budgetMs": 22,
+     "reason": "range",
+     "revertedAt": null
+    }
+   }
+  }
+ ]
+}

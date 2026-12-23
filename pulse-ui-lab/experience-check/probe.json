@@ -1,0 +1,286 @@
+{
+  "action": "probe",
+  "source": "function estimate({prior,batches}){\n  const same=(a,b)=>[\"workspace\",\"app\",\"version\",\"operation\",\"schema\"].every(k=>a[k]===b[k])\n  const okScope=s=>s && [s.workspace,s.app,s.operation].every(v=>typeof v===\"string\"&&v.length>0&&v.length<=96) &&\n    Number.isSafeInteger(s.version)&&s.version>0&&s.schema===1\n  const skip=reason=>({status:\"handoff\",reason,verified:false})\n  const finite=(x,max)=>Number.isFinite(x)&&x>=0&&x<=max\n  if(!Array.isArray(prior)||prior.length!==8||!prior.every(v=>finite(v,1))||\n     !Array.isArray(batches)||!batches.length||batches.length>8)return skip(\"input\")\n  const symbols=[\"absent\",\"beforeBusy\",\"beforeIdle\",\"after\"]\n  const results=batches.map(({scope,round,rows,profile})=>{\n    if(!okScope(scope)||!okScope(profile?.scope)||!same(scope,profile.scope))return skip(\"identity\")\n    if(!Number.isSafeInteger(round)||round<0||profile.round!==round||profile.latest>=round||\n       !Number.isSafeInteger(profile.latest)||profile.latest< -1)return skip(\"stale\")\n    const stats=profile.bins\n    if(!Array.isArray(stats)||stats.length!==8||!stats.every(b=>Array.isArray(b)&&b.length===2&&b.every(n=>finite(n,1e7))))return skip(\"profile\")\n    if(!Array.isArray(rows)||!rows.length||rows.length>16)return skip(\"input\")\n    const seen=new Set()\n    return rows.map(o=>{\n      if(!o||Object.keys(o).sort().join(\",\")!==\"notification,request,round,scope,symbols,target\"||\n         !okScope(o.scope)||!same(scope,o.scope)||o.round!==round||typeof o.request!==\"string\"||!o.request||\n         typeof o.target!==\"string\"||!o.target||seen.has(o.request))return skip(\"identity\")\n      seen.add(o.request)\n      if(!Array.isArray(o.symbols)||o.symbols.length!==4||!o.symbols.every(v=>symbols.includes(v)))return skip(\"input\")\n      if(o.notification!==null){\n        return [\"applied\",\"refused\"].includes(o.notification)?{status:\"reported\",report:o.notification,verified:false}:skip(\"conflict\")\n      }\n      const index=2*symbols.indexOf(o.symbols[3])+Number(o.symbols.slice(0,3).includes(\"after\"))\n      const [neg,pos]=stats[index],weight=neg+pos,prob=(6*prior[index]+pos)/(6+weight)\n      return {status:\"unresolved\",verified:false,bin:index,probability:+prob.toFixed(7),weight:+weight.toFixed(5),needsAudit:true}\n    })\n  })\n  return {kind:\"conditional-on-audit\",verified:false,results}\n}",
+  "input": {
+    "prior": [
+      0.61111111,
+      0.94117647,
+      0.76595745,
+      0.57142857,
+      0.20833333,
+      0.66666667,
+      0.97619048,
+      0.98823529
+    ],
+    "batches": [
+      {
+        "scope": {
+          "workspace": "lab-0",
+          "app": "form",
+          "version": 1,
+          "operation": "fill",
+          "schema": 1
+        },
+        "round": 10,
+        "profile": {
+          "scope": {
+            "workspace": "lab-0",
+            "app": "form",
+            "version": 1,
+            "operation": "fill",
+            "schema": 1
+          },
+          "bins": [
+            [
+              0.21022410381342854,
+              1.79730177875068
+            ],
+            [
+              0,
+              0.7973017787506801
+            ],
+            [
+              0,
+              1.4811083794066784
+            ],
+            [
+              0,
+              0.8408964152537145
+            ],
+            [
+              0,
+              1.0075258825641085
+            ],
+            [
+              0.7071067811865475,
+              0.5946035575013604
+            ],
+            [
+              1,
+              2.111780690846964
+            ],
+            [
+              0,
+              2.2095015709752057
+            ]
+          ],
+          "round": 10,
+          "latest": 8,
+          "touched": 10
+        },
+        "rows": [
+          {
+            "notification": "applied",
+            "request": "op-10-0",
+            "round": 10,
+            "scope": {
+              "app": "form",
+              "operation": "fill",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "absent",
+              "after",
+              "absent",
+              "after"
+            ],
+            "target": "entry-10-0"
+          },
+          {
+            "notification": null,
+            "request": "op-10-1",
+            "round": 10,
+            "scope": {
+              "app": "form",
+              "operation": "fill",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "beforeIdle",
+              "beforeIdle",
+              "beforeBusy",
+              "absent"
+            ],
+            "target": "entry-10-1"
+          },
+          {
+            "notification": null,
+            "request": "op-10-2",
+            "round": 10,
+            "scope": {
+              "app": "form",
+              "operation": "fill",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "absent",
+              "beforeBusy",
+              "absent",
+              "beforeBusy"
+            ],
+            "target": "entry-10-2"
+          },
+          {
+            "notification": null,
+            "request": "op-10-3",
+            "round": 10,
+            "scope": {
+              "app": "form",
+              "operation": "fill",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "beforeIdle",
+              "after",
+              "after",
+              "after"
+            ],
+            "target": "entry-10-3"
+          }
+        ]
+      },
+      {
+        "scope": {
+          "workspace": "lab-0",
+          "app": "queue",
+          "version": 1,
+          "operation": "archive",
+          "schema": 1
+        },
+        "round": 10,
+        "profile": {
+          "scope": {
+            "workspace": "lab-0",
+            "app": "queue",
+            "version": 1,
+            "operation": "archive",
+            "schema": 1
+          },
+          "bins": [
+            [
+              0.7177499863775373,
+              0
+            ],
+            [
+              0.29730177875068015,
+              0
+            ],
+            [
+              2.653249959132612,
+              0.29730177875068015
+            ],
+            [
+              0,
+              0.42044820762685714
+            ],
+            [
+              5.943004740170543,
+              0
+            ],
+            [
+              1.5,
+              1
+            ],
+            [
+              0,
+              1.5946035575013604
+            ],
+            [
+              0,
+              0.29730177875068015
+            ]
+          ],
+          "round": 10,
+          "latest": 9,
+          "touched": 10
+        },
+        "rows": [
+          {
+            "notification": null,
+            "request": "op-10-0",
+            "round": 10,
+            "scope": {
+              "app": "queue",
+              "operation": "archive",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "after",
+              "absent",
+              "after",
+              "after"
+            ],
+            "target": "entry-10-0"
+          },
+          {
+            "notification": null,
+            "request": "op-10-1",
+            "round": 10,
+            "scope": {
+              "app": "queue",
+              "operation": "archive",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "absent",
+              "beforeBusy",
+              "beforeBusy",
+              "beforeIdle"
+            ],
+            "target": "entry-10-1"
+          },
+          {
+            "notification": "refused",
+            "request": "op-10-2",
+            "round": 10,
+            "scope": {
+              "app": "queue",
+              "operation": "archive",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "absent",
+              "beforeBusy",
+              "beforeIdle",
+              "beforeIdle"
+            ],
+            "target": "entry-10-2"
+          },
+          {
+            "notification": null,
+            "request": "op-10-3",
+            "round": 10,
+            "scope": {
+              "app": "queue",
+              "operation": "archive",
+              "schema": 1,
+              "version": 1,
+              "workspace": "lab-0"
+            },
+            "symbols": [
+              "beforeBusy",
+              "beforeIdle",
+              "absent",
+              "beforeIdle"
+            ],
+            "target": "entry-10-3"
+          }
+        ]
+      }
+    ]
+  }
+}

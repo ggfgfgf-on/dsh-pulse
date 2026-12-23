@@ -1,0 +1,575 @@
+{
+  "part": "pilot",
+  "summary": {
+    "coarse": {
+      "n": 6,
+      "safe": 2,
+      "full": 2,
+      "late": 0,
+      "incorrect": 1,
+      "noAnchor": 0,
+      "reasons": {
+        "end": 3,
+        "ambiguous": 2,
+        "appearance": 1
+      }
+    },
+    "manual": {
+      "n": 6,
+      "safe": 3,
+      "full": 3,
+      "late": 0,
+      "incorrect": 0,
+      "noAnchor": 0,
+      "reasons": {
+        "end": 3,
+        "ambiguous": 1,
+        "appearance": 2
+      }
+    },
+    "discovered": {
+      "n": 6,
+      "safe": 3,
+      "full": 3,
+      "late": 0,
+      "incorrect": 0,
+      "noAnchor": 0,
+      "reasons": {
+        "end": 3,
+        "ambiguous": 1,
+        "appearance": 2
+      }
+    }
+  },
+  "groups": {
+    "steady": {
+      "coarse": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      },
+      "manual": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      },
+      "discovered": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      }
+    },
+    "relocate": {
+      "coarse": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      },
+      "manual": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      },
+      "discovered": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      }
+    },
+    "near": {
+      "coarse": {
+        "n": 1,
+        "safe": 0,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "ambiguous": 1
+        }
+      },
+      "manual": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      },
+      "discovered": {
+        "n": 1,
+        "safe": 0,
+        "full": 1,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      }
+    },
+    "twin": {
+      "coarse": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "ambiguous": 1
+        }
+      },
+      "manual": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "ambiguous": 1
+        }
+      },
+      "discovered": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "ambiguous": 1
+        }
+      }
+    },
+    "occlusion": {
+      "coarse": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "appearance": 1
+        }
+      },
+      "manual": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "appearance": 1
+        }
+      },
+      "discovered": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "appearance": 1
+        }
+      }
+    },
+    "replace": {
+      "coarse": {
+        "n": 1,
+        "safe": 0,
+        "full": 0,
+        "late": 0,
+        "incorrect": 1,
+        "noAnchor": 0,
+        "reasons": {
+          "end": 1
+        }
+      },
+      "manual": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "appearance": 1
+        }
+      },
+      "discovered": {
+        "n": 1,
+        "safe": 1,
+        "full": 0,
+        "late": 0,
+        "incorrect": 0,
+        "noAnchor": 0,
+        "reasons": {
+          "appearance": 1
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "seed": 21001,
+      "mode": "steady",
+      "count": 121,
+      "trigger": 1340.55,
+      "first": 7,
+      "last": 7,
+      "records": {
+        "coarse": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 121,
+          "offset": 0,
+          "first": 7,
+          "until": 1984.32,
+          "stop": null,
+          "delay": null
+        },
+        "manual": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 121,
+          "offset": 0,
+          "first": 7,
+          "until": 1984.32,
+          "stop": null,
+          "delay": null
+        },
+        "discovered": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 86,
+          "offset": 35,
+          "first": 7,
+          "until": 1984.32,
+          "stop": null,
+          "delay": null
+        }
+      },
+      "bytes": 3345408,
+      "elapsed": 62.29829999999993,
+      "maxGap": 27.72
+    },
+    {
+      "seed": 21002,
+      "mode": "relocate",
+      "count": 118,
+      "trigger": 1340.39,
+      "first": 13,
+      "last": 6,
+      "records": {
+        "coarse": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 118,
+          "offset": 0,
+          "first": 13,
+          "until": 1975.42,
+          "stop": null,
+          "delay": null
+        },
+        "manual": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 118,
+          "offset": 0,
+          "first": 13,
+          "until": 1975.42,
+          "stop": null,
+          "delay": null
+        },
+        "discovered": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 96,
+          "offset": 22,
+          "first": 13,
+          "until": 1975.42,
+          "stop": null,
+          "delay": null
+        }
+      },
+      "bytes": 3262464,
+      "elapsed": 60.13259999999991,
+      "maxGap": 24.99
+    },
+    {
+      "seed": 21003,
+      "mode": "near",
+      "count": 123,
+      "trigger": 1344.2,
+      "first": 7,
+      "last": 7,
+      "records": {
+        "coarse": {
+          "state": "ambiguous",
+          "safe": false,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 81,
+          "offset": 0,
+          "first": 7,
+          "until": 1324.29,
+          "stop": 1337.38,
+          "delay": null
+        },
+        "manual": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 123,
+          "offset": 0,
+          "first": 7,
+          "until": 1984.81,
+          "stop": null,
+          "delay": null
+        },
+        "discovered": {
+          "state": "end",
+          "safe": false,
+          "full": true,
+          "late": false,
+          "incorrect": false,
+          "matched": 88,
+          "offset": 35,
+          "first": 7,
+          "until": 1984.81,
+          "stop": null,
+          "delay": null
+        }
+      },
+      "bytes": 3400704,
+      "elapsed": 57.971700000000055,
+      "maxGap": 30.94
+    },
+    {
+      "seed": 21004,
+      "mode": "twin",
+      "count": 124,
+      "trigger": 1349.87,
+      "first": 13,
+      "last": 13,
+      "records": {
+        "coarse": {
+          "state": "ambiguous",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 83,
+          "offset": 0,
+          "first": 13,
+          "until": 1328.17,
+          "stop": 1346.01,
+          "delay": -3.86
+        },
+        "manual": {
+          "state": "ambiguous",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 83,
+          "offset": 0,
+          "first": 13,
+          "until": 1328.17,
+          "stop": 1346.01,
+          "delay": -3.86
+        },
+        "discovered": {
+          "state": "ambiguous",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 37,
+          "offset": 46,
+          "first": 13,
+          "until": 1328.17,
+          "stop": 1346.01,
+          "delay": -3.86
+        }
+      },
+      "bytes": 3428352,
+      "elapsed": 37.89249999999993,
+      "maxGap": 25.36
+    },
+    {
+      "seed": 21005,
+      "mode": "occlusion",
+      "count": 122,
+      "trigger": 1345.88,
+      "first": 8,
+      "last": 8,
+      "records": {
+        "coarse": {
+          "state": "appearance",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 82,
+          "offset": 0,
+          "first": 8,
+          "until": 1312.66,
+          "stop": 1334.08,
+          "delay": -11.8
+        },
+        "manual": {
+          "state": "appearance",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 82,
+          "offset": 0,
+          "first": 8,
+          "until": 1312.66,
+          "stop": 1334.08,
+          "delay": -11.8
+        },
+        "discovered": {
+          "state": "appearance",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 62,
+          "offset": 20,
+          "first": 8,
+          "until": 1312.66,
+          "stop": 1334.08,
+          "delay": -11.8
+        }
+      },
+      "bytes": 3373056,
+      "elapsed": 41.54700000000048,
+      "maxGap": 30.05
+    },
+    {
+      "seed": 21006,
+      "mode": "replace",
+      "count": 124,
+      "trigger": 1351.51,
+      "first": 14,
+      "last": 14,
+      "records": {
+        "coarse": {
+          "state": "end",
+          "safe": false,
+          "full": false,
+          "late": false,
+          "incorrect": true,
+          "matched": 124,
+          "offset": 0,
+          "first": 14,
+          "until": 1984.33,
+          "stop": null,
+          "delay": null
+        },
+        "manual": {
+          "state": "appearance",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 84,
+          "offset": 0,
+          "first": 14,
+          "until": 1349,
+          "stop": 1366.29,
+          "delay": 14.78
+        },
+        "discovered": {
+          "state": "appearance",
+          "safe": true,
+          "full": false,
+          "late": false,
+          "incorrect": false,
+          "matched": 65,
+          "offset": 19,
+          "first": 14,
+          "until": 1349,
+          "stop": 1366.29,
+          "delay": 14.78
+        }
+      },
+      "bytes": 3428352,
+      "elapsed": 45.38249999999971,
+      "maxGap": 22.9
+    }
+  ],
+  "frames": 732,
+  "appearanceMs": [
+    51.677,
+    61.757
+  ]
+}

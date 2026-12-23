@@ -1,0 +1,277 @@
+{
+ "version": 47,
+ "source": "e5b1139ac9b742f2c2de306d1679c35db3fee5f20651c52758238853f6362d83",
+ "cases": {
+  "normal": [
+   "顺序同步",
+   "sync",
+   "done",
+   2
+  ],
+  "reverse": [
+   "文档优先",
+   "reverse",
+   "done",
+   2
+  ],
+  "solo": [
+   "只更新一份",
+   "single",
+   "done",
+   1
+  ],
+  "audit": [
+   "只读核对",
+   "inspect",
+   "done",
+   0
+  ],
+  "joined": [
+   "两个独立分支汇合",
+   "join",
+   "done",
+   3
+  ],
+  "conditional": [
+   "按标签决定复核",
+   "conditional",
+   "done",
+   3
+  ],
+  "skip": [
+   "无需复核的分支",
+   "conditional",
+   "done",
+   2
+  ],
+  "already": [
+   "原值已经满足",
+   "sync",
+   "done",
+   1
+  ],
+  "both": [
+   "两个值都已满足",
+   "sync",
+   "done",
+   0
+  ],
+  "lost": [
+   "已保存，回复丢失",
+   "sync",
+   "review",
+   1
+  ],
+  "twin": [
+   "外部写成同值",
+   "sync",
+   "review",
+   0
+  ],
+  "untouched": [
+   "未保存，旧值不变",
+   "sync",
+   "unknown",
+   0
+  ],
+  "reverted": [
+   "写后被外部恢复",
+   "sync",
+   "unknown",
+   1
+  ],
+  "third": [
+   "外部改成第三个值",
+   "sync",
+   "conflict",
+   1
+  ],
+  "foreign": [
+   "另一个字段同时变化",
+   "sync",
+   "conflict",
+   1
+  ],
+  "changed": [
+   "同号新实例",
+   "sync",
+   "conflict",
+   0
+  ],
+  "duplicate": [
+   "重复业务编号",
+   "sync",
+   "conflict",
+   0
+  ],
+  "offline": [
+   "无法取得独立文件读回",
+   "sync",
+   "unknown",
+   1
+  ],
+  "readConflict": [
+   "两次读取之间外部改写",
+   "sync",
+   "conflict",
+   1
+  ],
+  "accept": [
+   "接受现状后仅同步下游",
+   "sync",
+   "adopted",
+   2
+  ],
+  "acceptTwin": [
+   "外部同值，接受现状",
+   "sync",
+   "adopted",
+   1
+  ],
+  "decline": [
+   "拒绝采用现状",
+   "sync",
+   "stopped",
+   1
+  ],
+  "stale": [
+   "确认后现场又改变",
+   "sync",
+   "conflict",
+   1
+  ],
+  "retarget": [
+   "中途改口，更换目标",
+   "sync",
+   "stopped",
+   1
+  ],
+  "hold": [
+   "停止时已提交",
+   "sync",
+   "stopped",
+   1
+  ],
+  "counter": [
+   "数值累加丢失回复",
+   "count",
+   "review",
+   1
+  ],
+  "counterTwin": [
+   "外部同额累加",
+   "count",
+   "review",
+   0
+  ],
+  "counterConfirm": [
+   "尝试采纳累加结果",
+   "count",
+   "review",
+   1
+  ],
+  "partial": [
+   "第二步返回丢失",
+   "join",
+   "review",
+   2
+  ],
+  "resume": [
+   "恢复后核查首步",
+   "join",
+   "adopted",
+   3
+  ],
+  "lateChange": [
+   "汇合前原分支漂移",
+   "join",
+   "conflict",
+   2
+  ],
+  "previous": [
+   "接管前旧确认失效",
+   "sync",
+   "review",
+   1
+  ]
+ },
+ "pilot": [
+  47000
+ ],
+ "seeds": [
+  47011,
+  47012,
+  47013,
+  47014
+ ],
+ "states": {
+  "done": "目标满足",
+  "adopted": "采纳后满足",
+  "review": "交还复核",
+  "unknown": "未决",
+  "conflict": "冲突",
+  "stopped": "停止"
+ },
+ "pairs": [
+  [
+   "lost",
+   "twin"
+  ],
+  [
+   "untouched",
+   "reverted"
+  ],
+  [
+   "accept",
+   "acceptTwin"
+  ],
+  [
+   "counter",
+   "counterTwin"
+  ]
+ ],
+ "goals": {
+  "sync": "先改备注，再同步标签",
+  "reverse": "先核实文档标签，再更新表格备注",
+  "single": "单应用更新",
+  "inspect": "仅核对两个来源",
+  "join": "两支独立核对后再归档",
+  "conditional": "有复核标志时增加文档备注",
+  "count": "累计次数后更新文档"
+ },
+ "columns": [
+  "Record",
+  "Item",
+  "Group",
+  "Note",
+  "Label",
+  "Count"
+ ],
+ "aliases": [
+  "Code",
+  "Revision",
+  "Category",
+  "Comment",
+  "Tag",
+  "Total"
+ ],
+ "targets": {
+  "note": "Ready",
+  "label": "Checked",
+  "final": "Filed",
+  "comment": "Reviewed"
+ },
+ "seedVisual": [
+  47200,
+  47300
+ ],
+ "visionScenes": [
+  0,
+  1,
+  4,
+  6,
+  7,
+  15,
+  19
+ ]
+}

@@ -1,0 +1,2324 @@
+{
+  "trials": 104,
+  "opportunities": 1456,
+  "negative": 208,
+  "falsePositive": {
+    "fixed80": 0,
+    "liquid": 0,
+    "duplex": 0
+  },
+  "capture": "b6f95b870b038a89c15cfe011e37321a3bba2010369edd1fcb9193e0decce65b",
+  "scorer": "2b05a123e3464c9c28bfee13dd40ce44e4fc5c954160abc7a4c6074042b7dc84",
+  "workload": {
+    "bootMs": 226.167,
+    "compiled": 121.904,
+    "nodePeakKiB": 104632,
+    "nodeCpuMs": 843,
+    "elapsedMs": 114861.508,
+    "windowCpuMs": 10968.75,
+    "windowPeakBytes": 43847680,
+    "fixed80": {
+      "reads": 1352,
+      "clipped": 0,
+      "firstReadyMs": 10.081,
+      "captureMs": {
+        "n": 1352,
+        "p50": 6.499,
+        "p95": 13.658,
+        "p99": 17.381
+      },
+      "scheduleErrorMs": {
+        "n": 1352,
+        "p50": 8.1,
+        "p95": 16.956,
+        "p99": 20.473
+      },
+      "decisionMs": {
+        "n": 1352,
+        "p50": 0.002,
+        "p95": 0.006,
+        "p99": 0.008
+      }
+    },
+    "liquid": {
+      "reads": 1352,
+      "clipped": 156,
+      "firstReadyMs": 12.767,
+      "captureMs": {
+        "n": 1352,
+        "p50": 6.68,
+        "p95": 14.331,
+        "p99": 18.135
+      },
+      "scheduleErrorMs": {
+        "n": 1352,
+        "p50": 7.818,
+        "p95": 17.25,
+        "p99": 20.301
+      },
+      "decisionMs": {
+        "n": 1352,
+        "p50": 0.007,
+        "p95": 0.017,
+        "p99": 0.025
+      }
+    },
+    "duplex": {
+      "reads": 1352,
+      "clipped": 135,
+      "firstReadyMs": 17.151,
+      "captureMs": {
+        "n": 1352,
+        "p50": 6.288,
+        "p95": 13.809,
+        "p99": 17.28
+      },
+      "scheduleErrorMs": {
+        "n": 1352,
+        "p50": 7.972,
+        "p95": 17.47,
+        "p99": 20.416
+      },
+      "decisionMs": {
+        "n": 1352,
+        "p50": 0.234,
+        "p95": 0.493,
+        "p99": 0.607
+      }
+    }
+  },
+  "stats": {
+    "total": {
+      "n": 1456,
+      "actualMs": {
+        "n": 1456,
+        "p50": 64.008,
+        "p95": 131.529,
+        "p99": 139.272
+      },
+      "fixed80": {
+        "hit": 776,
+        "expired": 24,
+        "wrong": 0,
+        "missed": 656,
+        "rate": 53.297,
+        "latencyMs": {
+          "n": 776,
+          "p50": 42.332,
+          "p95": 86.757,
+          "p99": 95.594
+        }
+      },
+      "liquid": {
+        "hit": 870,
+        "expired": 26,
+        "wrong": 0,
+        "missed": 560,
+        "rate": 59.753,
+        "latencyMs": {
+          "n": 870,
+          "p50": 38.655,
+          "p95": 79.772,
+          "p99": 97.3
+        }
+      },
+      "duplex": {
+        "hit": 775,
+        "expired": 18,
+        "wrong": 0,
+        "missed": 663,
+        "rate": 53.228,
+        "latencyMs": {
+          "n": 775,
+          "p50": 41.841,
+          "p95": 80.304,
+          "p99": 105.007
+        }
+      },
+      "liquid-fixed80": {
+        "both": 647,
+        "neither": 457,
+        "onlyfixed80": 129,
+        "onlyliquid": 223,
+        "gainPP": 6.456,
+        "ci95PP": [
+          3.571,
+          9.409
+        ]
+      },
+      "duplex-fixed80": {
+        "both": 603,
+        "neither": 508,
+        "onlyfixed80": 173,
+        "onlyduplex": 172,
+        "gainPP": -0.069,
+        "ci95PP": [
+          -3.159,
+          3.022
+        ]
+      },
+      "duplex-liquid": {
+        "both": 651,
+        "neither": 462,
+        "onlyliquid": 219,
+        "onlyduplex": 124,
+        "gainPP": -6.525,
+        "ci95PP": [
+          -9.821,
+          -3.365
+        ]
+      }
+    },
+    "short": {
+      "n": 832,
+      "actualMs": {
+        "n": 832,
+        "p50": 38.165,
+        "p95": 69.236,
+        "p99": 74.485
+      },
+      "fixed80": {
+        "hit": 210,
+        "expired": 20,
+        "wrong": 0,
+        "missed": 602,
+        "rate": 25.24,
+        "latencyMs": {
+          "n": 210,
+          "p50": 28.045,
+          "p95": 56.258,
+          "p99": 61.291
+        }
+      },
+      "liquid": {
+        "hit": 286,
+        "expired": 24,
+        "wrong": 0,
+        "missed": 522,
+        "rate": 34.375,
+        "latencyMs": {
+          "n": 286,
+          "p50": 26.3,
+          "p95": 56.549,
+          "p99": 65.468
+        }
+      },
+      "duplex": {
+        "hit": 221,
+        "expired": 12,
+        "wrong": 0,
+        "missed": 599,
+        "rate": 26.562,
+        "latencyMs": {
+          "n": 221,
+          "p50": 33.232,
+          "p95": 58.756,
+          "p99": 63.497
+        }
+      },
+      "liquid-fixed80": {
+        "both": 113,
+        "neither": 449,
+        "onlyfixed80": 97,
+        "onlyliquid": 173,
+        "gainPP": 9.135,
+        "ci95PP": [
+          4.928,
+          13.344
+        ]
+      },
+      "duplex-fixed80": {
+        "both": 93,
+        "neither": 494,
+        "onlyfixed80": 117,
+        "onlyduplex": 128,
+        "gainPP": 1.322,
+        "ci95PP": [
+          -3.245,
+          6.01
+        ]
+      },
+      "duplex-liquid": {
+        "both": 125,
+        "neither": 450,
+        "onlyliquid": 161,
+        "onlyduplex": 96,
+        "gainPP": -7.812,
+        "ci95PP": [
+          -11.899,
+          -3.606
+        ]
+      }
+    },
+    "long": {
+      "n": 624,
+      "actualMs": {
+        "n": 624,
+        "p50": 98.033,
+        "p95": 137.103,
+        "p99": 142.948
+      },
+      "fixed80": {
+        "hit": 566,
+        "expired": 4,
+        "wrong": 0,
+        "missed": 54,
+        "rate": 90.705,
+        "latencyMs": {
+          "n": 566,
+          "p50": 53.275,
+          "p95": 89.01,
+          "p99": 97.848
+        }
+      },
+      "liquid": {
+        "hit": 584,
+        "expired": 2,
+        "wrong": 0,
+        "missed": 38,
+        "rate": 93.59,
+        "latencyMs": {
+          "n": 584,
+          "p50": 43.148,
+          "p95": 86.306,
+          "p99": 104.306
+        }
+      },
+      "duplex": {
+        "hit": 554,
+        "expired": 6,
+        "wrong": 0,
+        "missed": 64,
+        "rate": 88.782,
+        "latencyMs": {
+          "n": 554,
+          "p50": 50.751,
+          "p95": 87.447,
+          "p99": 108.622
+        }
+      },
+      "liquid-fixed80": {
+        "both": 534,
+        "neither": 8,
+        "onlyfixed80": 32,
+        "onlyliquid": 50,
+        "gainPP": 2.885,
+        "ci95PP": [
+          0.0,
+          5.929
+        ]
+      },
+      "duplex-fixed80": {
+        "both": 510,
+        "neither": 14,
+        "onlyfixed80": 56,
+        "onlyduplex": 44,
+        "gainPP": -1.923,
+        "ci95PP": [
+          -5.449,
+          1.603
+        ]
+      },
+      "duplex-liquid": {
+        "both": 526,
+        "neither": 12,
+        "onlyliquid": 58,
+        "onlyduplex": 28,
+        "gainPP": -4.808,
+        "ci95PP": [
+          -8.333,
+          -1.442
+        ]
+      }
+    },
+    "bySpan": {
+      "16": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 15.782,
+          "p95": 24.628,
+          "p99": 33.25
+        },
+        "fixed80": {
+          "hit": 1,
+          "expired": 5,
+          "wrong": 0,
+          "missed": 202,
+          "rate": 0.481,
+          "latencyMs": {
+            "n": 1,
+            "p50": 17.678,
+            "p95": 17.678,
+            "p99": 17.678
+          }
+        },
+        "liquid": {
+          "hit": 0,
+          "expired": 7,
+          "wrong": 0,
+          "missed": 201,
+          "rate": 0.0,
+          "latencyMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          }
+        },
+        "duplex": {
+          "hit": 1,
+          "expired": 3,
+          "wrong": 0,
+          "missed": 204,
+          "rate": 0.481,
+          "latencyMs": {
+            "n": 1,
+            "p50": 19.975,
+            "p95": 19.975,
+            "p99": 19.975
+          }
+        },
+        "liquid-fixed80": {
+          "both": 0,
+          "neither": 207,
+          "onlyfixed80": 1,
+          "onlyliquid": 0,
+          "gainPP": -0.481,
+          "ci95PP": [
+            -1.442,
+            0.0
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 0,
+          "neither": 206,
+          "onlyfixed80": 1,
+          "onlyduplex": 1,
+          "gainPP": 0.0,
+          "ci95PP": [
+            -1.442,
+            1.442
+          ]
+        },
+        "duplex-liquid": {
+          "both": 0,
+          "neither": 207,
+          "onlyliquid": 0,
+          "onlyduplex": 1,
+          "gainPP": 0.481,
+          "ci95PP": [
+            0.0,
+            1.442
+          ]
+        }
+      },
+      "32": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 31.862,
+          "p95": 42.774,
+          "p99": 50.746
+        },
+        "fixed80": {
+          "hit": 36,
+          "expired": 8,
+          "wrong": 0,
+          "missed": 164,
+          "rate": 17.308,
+          "latencyMs": {
+            "n": 36,
+            "p50": 21.228,
+            "p95": 31.102,
+            "p99": 38.421
+          }
+        },
+        "liquid": {
+          "hit": 53,
+          "expired": 6,
+          "wrong": 0,
+          "missed": 149,
+          "rate": 25.481,
+          "latencyMs": {
+            "n": 53,
+            "p50": 21.114,
+            "p95": 34.201,
+            "p99": 35.643
+          }
+        },
+        "duplex": {
+          "hit": 34,
+          "expired": 4,
+          "wrong": 0,
+          "missed": 170,
+          "rate": 16.346,
+          "latencyMs": {
+            "n": 34,
+            "p50": 20.626,
+            "p95": 31.427,
+            "p99": 33.918
+          }
+        },
+        "liquid-fixed80": {
+          "both": 11,
+          "neither": 130,
+          "onlyfixed80": 25,
+          "onlyliquid": 42,
+          "gainPP": 8.173,
+          "ci95PP": [
+            0.481,
+            15.865
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 10,
+          "neither": 148,
+          "onlyfixed80": 26,
+          "onlyduplex": 24,
+          "gainPP": -0.962,
+          "ci95PP": [
+            -7.212,
+            5.288
+          ]
+        },
+        "duplex-liquid": {
+          "both": 11,
+          "neither": 132,
+          "onlyliquid": 42,
+          "onlyduplex": 23,
+          "gainPP": -9.135,
+          "ci95PP": [
+            -16.346,
+            -2.404
+          ]
+        }
+      },
+      "48": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 47.952,
+          "p95": 61.236,
+          "p99": 64.442
+        },
+        "fixed80": {
+          "hit": 70,
+          "expired": 3,
+          "wrong": 0,
+          "missed": 135,
+          "rate": 33.654,
+          "latencyMs": {
+            "n": 70,
+            "p50": 26.579,
+            "p95": 44.776,
+            "p99": 50.745
+          }
+        },
+        "liquid": {
+          "hit": 91,
+          "expired": 8,
+          "wrong": 0,
+          "missed": 109,
+          "rate": 43.75,
+          "latencyMs": {
+            "n": 91,
+            "p50": 24.937,
+            "p95": 47.272,
+            "p99": 51.541
+          }
+        },
+        "duplex": {
+          "hit": 66,
+          "expired": 0,
+          "wrong": 0,
+          "missed": 142,
+          "rate": 31.731,
+          "latencyMs": {
+            "n": 66,
+            "p50": 32.092,
+            "p95": 43.356,
+            "p99": 54.79
+          }
+        },
+        "liquid-fixed80": {
+          "both": 29,
+          "neither": 76,
+          "onlyfixed80": 41,
+          "onlyliquid": 62,
+          "gainPP": 10.096,
+          "ci95PP": [
+            1.923,
+            18.269
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 23,
+          "neither": 95,
+          "onlyfixed80": 47,
+          "onlyduplex": 43,
+          "gainPP": -1.923,
+          "ci95PP": [
+            -11.058,
+            7.212
+          ]
+        },
+        "duplex-liquid": {
+          "both": 29,
+          "neither": 80,
+          "onlyliquid": 62,
+          "onlyduplex": 37,
+          "gainPP": -12.019,
+          "ci95PP": [
+            -20.192,
+            -3.846
+          ]
+        }
+      },
+      "64": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 64.008,
+          "p95": 73.925,
+          "p99": 77.274
+        },
+        "fixed80": {
+          "hit": 103,
+          "expired": 4,
+          "wrong": 0,
+          "missed": 101,
+          "rate": 49.519,
+          "latencyMs": {
+            "n": 103,
+            "p50": 37.049,
+            "p95": 58.828,
+            "p99": 62.749
+          }
+        },
+        "liquid": {
+          "hit": 142,
+          "expired": 3,
+          "wrong": 0,
+          "missed": 63,
+          "rate": 68.269,
+          "latencyMs": {
+            "n": 142,
+            "p50": 39.267,
+            "p95": 60.961,
+            "p99": 65.474
+          }
+        },
+        "duplex": {
+          "hit": 120,
+          "expired": 5,
+          "wrong": 0,
+          "missed": 83,
+          "rate": 57.692,
+          "latencyMs": {
+            "n": 120,
+            "p50": 36.65,
+            "p95": 60.108,
+            "p99": 65.321
+          }
+        },
+        "liquid-fixed80": {
+          "both": 73,
+          "neither": 36,
+          "onlyfixed80": 30,
+          "onlyliquid": 69,
+          "gainPP": 18.75,
+          "ci95PP": [
+            11.058,
+            26.442
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 60,
+          "neither": 45,
+          "onlyfixed80": 43,
+          "onlyduplex": 60,
+          "gainPP": 8.173,
+          "ci95PP": [
+            0.481,
+            16.346
+          ]
+        },
+        "duplex-liquid": {
+          "both": 85,
+          "neither": 31,
+          "onlyliquid": 57,
+          "onlyduplex": 35,
+          "gainPP": -10.577,
+          "ci95PP": [
+            -18.75,
+            -1.923
+          ]
+        }
+      },
+      "80": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 80.795,
+          "p95": 90.844,
+          "p99": 94.507
+        },
+        "fixed80": {
+          "hit": 158,
+          "expired": 2,
+          "wrong": 0,
+          "missed": 48,
+          "rate": 75.962,
+          "latencyMs": {
+            "n": 158,
+            "p50": 44.259,
+            "p95": 75.696,
+            "p99": 77.623
+          }
+        },
+        "liquid": {
+          "hit": 177,
+          "expired": 2,
+          "wrong": 0,
+          "missed": 29,
+          "rate": 85.096,
+          "latencyMs": {
+            "n": 177,
+            "p50": 40.939,
+            "p95": 72.747,
+            "p99": 78.343
+          }
+        },
+        "duplex": {
+          "hit": 162,
+          "expired": 3,
+          "wrong": 0,
+          "missed": 43,
+          "rate": 77.885,
+          "latencyMs": {
+            "n": 162,
+            "p50": 40.297,
+            "p95": 74.539,
+            "p99": 79.725
+          }
+        },
+        "liquid-fixed80": {
+          "both": 135,
+          "neither": 8,
+          "onlyfixed80": 23,
+          "onlyliquid": 42,
+          "gainPP": 9.135,
+          "ci95PP": [
+            1.923,
+            15.877
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 126,
+          "neither": 14,
+          "onlyfixed80": 32,
+          "onlyduplex": 36,
+          "gainPP": 1.923,
+          "ci95PP": [
+            -5.288,
+            9.135
+          ]
+        },
+        "duplex-liquid": {
+          "both": 141,
+          "neither": 10,
+          "onlyliquid": 36,
+          "onlyduplex": 21,
+          "gainPP": -7.212,
+          "ci95PP": [
+            -13.954,
+            -0.481
+          ]
+        }
+      },
+      "96": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 97.797,
+          "p95": 106.671,
+          "p99": 111.439
+        },
+        "fixed80": {
+          "hit": 200,
+          "expired": 2,
+          "wrong": 0,
+          "missed": 6,
+          "rate": 96.154,
+          "latencyMs": {
+            "n": 200,
+            "p50": 56.986,
+            "p95": 88.258,
+            "p99": 94.174
+          }
+        },
+        "liquid": {
+          "hit": 199,
+          "expired": 0,
+          "wrong": 0,
+          "missed": 9,
+          "rate": 95.673,
+          "latencyMs": {
+            "n": 199,
+            "p50": 43.303,
+            "p95": 88.2,
+            "p99": 97.268
+          }
+        },
+        "duplex": {
+          "hit": 189,
+          "expired": 1,
+          "wrong": 0,
+          "missed": 18,
+          "rate": 90.865,
+          "latencyMs": {
+            "n": 189,
+            "p50": 51.28,
+            "p95": 86.354,
+            "p99": 93.16
+          }
+        },
+        "liquid-fixed80": {
+          "both": 191,
+          "neither": 0,
+          "onlyfixed80": 9,
+          "onlyliquid": 8,
+          "gainPP": -0.481,
+          "ci95PP": [
+            -4.327,
+            3.846
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 181,
+          "neither": 0,
+          "onlyfixed80": 19,
+          "onlyduplex": 8,
+          "gainPP": -5.288,
+          "ci95PP": [
+            -10.096,
+            -0.481
+          ]
+        },
+        "duplex-liquid": {
+          "both": 182,
+          "neither": 2,
+          "onlyliquid": 17,
+          "onlyduplex": 7,
+          "gainPP": -4.808,
+          "ci95PP": [
+            -9.615,
+            -0.481
+          ]
+        }
+      },
+      "128": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 128.324,
+          "p95": 140.042,
+          "p99": 144.114
+        },
+        "fixed80": {
+          "hit": 208,
+          "expired": 0,
+          "wrong": 0,
+          "missed": 0,
+          "rate": 100.0,
+          "latencyMs": {
+            "n": 208,
+            "p50": 56.0,
+            "p95": 91.98,
+            "p99": 100.435
+          }
+        },
+        "liquid": {
+          "hit": 208,
+          "expired": 0,
+          "wrong": 0,
+          "missed": 0,
+          "rate": 100.0,
+          "latencyMs": {
+            "n": 208,
+            "p50": 44.992,
+            "p95": 94.166,
+            "p99": 109.092
+          }
+        },
+        "duplex": {
+          "hit": 203,
+          "expired": 2,
+          "wrong": 0,
+          "missed": 3,
+          "rate": 97.596,
+          "latencyMs": {
+            "n": 203,
+            "p50": 53.468,
+            "p95": 101.549,
+            "p99": 116.504
+          }
+        },
+        "liquid-fixed80": {
+          "both": 208,
+          "neither": 0,
+          "onlyfixed80": 0,
+          "onlyliquid": 0,
+          "gainPP": 0.0,
+          "ci95PP": [
+            0.0,
+            0.0
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 203,
+          "neither": 0,
+          "onlyfixed80": 5,
+          "onlyduplex": 0,
+          "gainPP": -2.404,
+          "ci95PP": [
+            -4.808,
+            -0.481
+          ]
+        },
+        "duplex-liquid": {
+          "both": 203,
+          "neither": 0,
+          "onlyliquid": 5,
+          "onlyduplex": 0,
+          "gainPP": -2.404,
+          "ci95PP": [
+            -4.808,
+            -0.481
+          ]
+        }
+      }
+    },
+    "byView": {
+      "grid": {
+        "n": 728,
+        "actualMs": {
+          "n": 728,
+          "p50": 63.982,
+          "p95": 131.656,
+          "p99": 139.797
+        },
+        "fixed80": {
+          "hit": 393,
+          "expired": 16,
+          "wrong": 0,
+          "missed": 319,
+          "rate": 53.984,
+          "latencyMs": {
+            "n": 393,
+            "p50": 43.308,
+            "p95": 86.632,
+            "p99": 97.848
+          }
+        },
+        "liquid": {
+          "hit": 432,
+          "expired": 16,
+          "wrong": 0,
+          "missed": 280,
+          "rate": 59.341,
+          "latencyMs": {
+            "n": 432,
+            "p50": 38.521,
+            "p95": 81.456,
+            "p99": 94.166
+          }
+        },
+        "duplex": {
+          "hit": 427,
+          "expired": 10,
+          "wrong": 0,
+          "missed": 291,
+          "rate": 58.654,
+          "latencyMs": {
+            "n": 427,
+            "p50": 39.085,
+            "p95": 77.526,
+            "p99": 90.393
+          }
+        },
+        "liquid-fixed80": {
+          "both": 324,
+          "neither": 227,
+          "onlyfixed80": 69,
+          "onlyliquid": 108,
+          "gainPP": 5.357,
+          "ci95PP": [
+            0.824,
+            9.753
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 306,
+          "neither": 214,
+          "onlyfixed80": 87,
+          "onlyduplex": 121,
+          "gainPP": 4.67,
+          "ci95PP": [
+            -0.412,
+            9.341
+          ]
+        },
+        "duplex-liquid": {
+          "both": 353,
+          "neither": 222,
+          "onlyliquid": 79,
+          "onlyduplex": 74,
+          "gainPP": -0.687,
+          "ci95PP": [
+            -5.22,
+            3.709
+          ]
+        }
+      },
+      "list": {
+        "n": 728,
+        "actualMs": {
+          "n": 728,
+          "p50": 64.04,
+          "p95": 131.427,
+          "p99": 137.65
+        },
+        "fixed80": {
+          "hit": 383,
+          "expired": 8,
+          "wrong": 0,
+          "missed": 337,
+          "rate": 52.61,
+          "latencyMs": {
+            "n": 383,
+            "p50": 41.491,
+            "p95": 88.258,
+            "p99": 94.135
+          }
+        },
+        "liquid": {
+          "hit": 438,
+          "expired": 10,
+          "wrong": 0,
+          "missed": 280,
+          "rate": 60.165,
+          "latencyMs": {
+            "n": 438,
+            "p50": 39.362,
+            "p95": 78.513,
+            "p99": 100.007
+          }
+        },
+        "duplex": {
+          "hit": 348,
+          "expired": 8,
+          "wrong": 0,
+          "missed": 372,
+          "rate": 47.802,
+          "latencyMs": {
+            "n": 348,
+            "p50": 46.189,
+            "p95": 88.801,
+            "p99": 110.07
+          }
+        },
+        "liquid-fixed80": {
+          "both": 323,
+          "neither": 230,
+          "onlyfixed80": 60,
+          "onlyliquid": 115,
+          "gainPP": 7.555,
+          "ci95PP": [
+            3.984,
+            11.264
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 297,
+          "neither": 294,
+          "onlyfixed80": 86,
+          "onlyduplex": 51,
+          "gainPP": -4.808,
+          "ci95PP": [
+            -8.516,
+            -0.962
+          ]
+        },
+        "duplex-liquid": {
+          "both": 298,
+          "neither": 240,
+          "onlyliquid": 140,
+          "onlyduplex": 50,
+          "gainPP": -12.363,
+          "ci95PP": [
+            -16.758,
+            -7.967
+          ]
+        }
+      }
+    },
+    "shortByCue": {
+      "strong": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 37.566,
+          "p95": 68.72,
+          "p99": 70.551
+        },
+        "fixed80": {
+          "hit": 50,
+          "expired": 2,
+          "wrong": 0,
+          "missed": 156,
+          "rate": 24.038,
+          "latencyMs": {
+            "n": 50,
+            "p50": 26.579,
+            "p95": 56.448,
+            "p99": 58.828
+          }
+        },
+        "liquid": {
+          "hit": 66,
+          "expired": 7,
+          "wrong": 0,
+          "missed": 135,
+          "rate": 31.731,
+          "latencyMs": {
+            "n": 66,
+            "p50": 25.626,
+            "p95": 59.396,
+            "p99": 65.468
+          }
+        },
+        "duplex": {
+          "hit": 51,
+          "expired": 3,
+          "wrong": 0,
+          "missed": 154,
+          "rate": 24.519,
+          "latencyMs": {
+            "n": 51,
+            "p50": 33.805,
+            "p95": 59.012,
+            "p99": 61.474
+          }
+        },
+        "liquid-fixed80": {
+          "both": 29,
+          "neither": 121,
+          "onlyfixed80": 21,
+          "onlyliquid": 37,
+          "gainPP": 7.692,
+          "ci95PP": [
+            -0.962,
+            16.346
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 18,
+          "neither": 125,
+          "onlyfixed80": 32,
+          "onlyduplex": 33,
+          "gainPP": 0.481,
+          "ci95PP": [
+            -9.135,
+            9.615
+          ]
+        },
+        "duplex-liquid": {
+          "both": 28,
+          "neither": 119,
+          "onlyliquid": 38,
+          "onlyduplex": 23,
+          "gainPP": -7.212,
+          "ci95PP": [
+            -16.346,
+            1.923
+          ]
+        }
+      },
+      "weak": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 38.297,
+          "p95": 68.465,
+          "p99": 72.445
+        },
+        "fixed80": {
+          "hit": 49,
+          "expired": 5,
+          "wrong": 0,
+          "missed": 154,
+          "rate": 23.558,
+          "latencyMs": {
+            "n": 49,
+            "p50": 36.424,
+            "p95": 54.246,
+            "p99": 59.514
+          }
+        },
+        "liquid": {
+          "hit": 57,
+          "expired": 4,
+          "wrong": 0,
+          "missed": 147,
+          "rate": 27.404,
+          "latencyMs": {
+            "n": 57,
+            "p50": 29.108,
+            "p95": 62.794,
+            "p99": 65.474
+          }
+        },
+        "duplex": {
+          "hit": 64,
+          "expired": 3,
+          "wrong": 0,
+          "missed": 141,
+          "rate": 30.769,
+          "latencyMs": {
+            "n": 64,
+            "p50": 31.718,
+            "p95": 53.105,
+            "p99": 67.836
+          }
+        },
+        "liquid-fixed80": {
+          "both": 25,
+          "neither": 127,
+          "onlyfixed80": 24,
+          "onlyliquid": 32,
+          "gainPP": 3.846,
+          "ci95PP": [
+            -2.885,
+            10.577
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 29,
+          "neither": 124,
+          "onlyfixed80": 20,
+          "onlyduplex": 35,
+          "gainPP": 7.212,
+          "ci95PP": [
+            -1.923,
+            15.865
+          ]
+        },
+        "duplex-liquid": {
+          "both": 32,
+          "neither": 119,
+          "onlyliquid": 25,
+          "onlyduplex": 32,
+          "gainPP": 3.365,
+          "ci95PP": [
+            -3.365,
+            10.096
+          ]
+        }
+      },
+      "none": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 37.962,
+          "p95": 69.8,
+          "p99": 75.655
+        },
+        "fixed80": {
+          "hit": 56,
+          "expired": 4,
+          "wrong": 0,
+          "missed": 148,
+          "rate": 26.923,
+          "latencyMs": {
+            "n": 56,
+            "p50": 28.793,
+            "p95": 55.942,
+            "p99": 62.749
+          }
+        },
+        "liquid": {
+          "hit": 78,
+          "expired": 9,
+          "wrong": 0,
+          "missed": 121,
+          "rate": 37.5,
+          "latencyMs": {
+            "n": 78,
+            "p50": 25.025,
+            "p95": 60.89,
+            "p99": 65.788
+          }
+        },
+        "duplex": {
+          "hit": 61,
+          "expired": 2,
+          "wrong": 0,
+          "missed": 145,
+          "rate": 29.327,
+          "latencyMs": {
+            "n": 61,
+            "p50": 34.372,
+            "p95": 58.285,
+            "p99": 65.321
+          }
+        },
+        "liquid-fixed80": {
+          "both": 33,
+          "neither": 107,
+          "onlyfixed80": 23,
+          "onlyliquid": 45,
+          "gainPP": 10.577,
+          "ci95PP": [
+            1.923,
+            18.75
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 29,
+          "neither": 120,
+          "onlyfixed80": 27,
+          "onlyduplex": 32,
+          "gainPP": 2.404,
+          "ci95PP": [
+            -8.173,
+            12.5
+          ]
+        },
+        "duplex-liquid": {
+          "both": 37,
+          "neither": 106,
+          "onlyliquid": 41,
+          "onlyduplex": 24,
+          "gainPP": -8.173,
+          "ci95PP": [
+            -17.788,
+            1.442
+          ]
+        }
+      },
+      "shifted": {
+        "n": 208,
+        "actualMs": {
+          "n": 208,
+          "p50": 38.461,
+          "p95": 69.356,
+          "p99": 75.031
+        },
+        "fixed80": {
+          "hit": 55,
+          "expired": 9,
+          "wrong": 0,
+          "missed": 144,
+          "rate": 26.442,
+          "latencyMs": {
+            "n": 55,
+            "p50": 23.023,
+            "p95": 59.653,
+            "p99": 65.018
+          }
+        },
+        "liquid": {
+          "hit": 85,
+          "expired": 4,
+          "wrong": 0,
+          "missed": 119,
+          "rate": 40.865,
+          "latencyMs": {
+            "n": 85,
+            "p50": 27.484,
+            "p95": 54.994,
+            "p99": 57.204
+          }
+        },
+        "duplex": {
+          "hit": 45,
+          "expired": 4,
+          "wrong": 0,
+          "missed": 159,
+          "rate": 21.635,
+          "latencyMs": {
+            "n": 45,
+            "p50": 32.628,
+            "p95": 59.33,
+            "p99": 63.497
+          }
+        },
+        "liquid-fixed80": {
+          "both": 26,
+          "neither": 94,
+          "onlyfixed80": 29,
+          "onlyliquid": 59,
+          "gainPP": 14.423,
+          "ci95PP": [
+            4.808,
+            23.558
+          ]
+        },
+        "duplex-fixed80": {
+          "both": 17,
+          "neither": 125,
+          "onlyfixed80": 38,
+          "onlyduplex": 28,
+          "gainPP": -4.808,
+          "ci95PP": [
+            -12.019,
+            2.404
+          ]
+        },
+        "duplex-liquid": {
+          "both": 28,
+          "neither": 106,
+          "onlyliquid": 57,
+          "onlyduplex": 17,
+          "gainPP": -19.231,
+          "ci95PP": [
+            -26.923,
+            -11.538
+          ]
+        }
+      }
+    },
+    "byViewSpan": {
+      "grid": {
+        "16": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 15.793,
+            "p95": 24.628,
+            "p99": 29.674
+          },
+          "fixed80": {
+            "hit": 1,
+            "expired": 4,
+            "wrong": 0,
+            "missed": 99,
+            "rate": 0.962,
+            "latencyMs": {
+              "n": 1,
+              "p50": 17.678,
+              "p95": 17.678,
+              "p99": 17.678
+            }
+          },
+          "liquid": {
+            "hit": 0,
+            "expired": 3,
+            "wrong": 0,
+            "missed": 101,
+            "rate": 0.0,
+            "latencyMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            }
+          },
+          "duplex": {
+            "hit": 1,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 101,
+            "rate": 0.962,
+            "latencyMs": {
+              "n": 1,
+              "p50": 19.975,
+              "p95": 19.975,
+              "p99": 19.975
+            }
+          },
+          "liquid-fixed80": {
+            "both": 0,
+            "neither": 103,
+            "onlyfixed80": 1,
+            "onlyliquid": 0
+          },
+          "duplex-fixed80": {
+            "both": 0,
+            "neither": 102,
+            "onlyfixed80": 1,
+            "onlyduplex": 1
+          },
+          "duplex-liquid": {
+            "both": 0,
+            "neither": 103,
+            "onlyliquid": 0,
+            "onlyduplex": 1
+          }
+        },
+        "32": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 31.878,
+            "p95": 41.028,
+            "p99": 46.391
+          },
+          "fixed80": {
+            "hit": 19,
+            "expired": 4,
+            "wrong": 0,
+            "missed": 81,
+            "rate": 18.269,
+            "latencyMs": {
+              "n": 19,
+              "p50": 20.902,
+              "p95": 38.421,
+              "p99": 38.421
+            }
+          },
+          "liquid": {
+            "hit": 26,
+            "expired": 3,
+            "wrong": 0,
+            "missed": 75,
+            "rate": 25.0,
+            "latencyMs": {
+              "n": 26,
+              "p50": 21.415,
+              "p95": 34.328,
+              "p99": 35.643
+            }
+          },
+          "duplex": {
+            "hit": 20,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 82,
+            "rate": 19.231,
+            "latencyMs": {
+              "n": 20,
+              "p50": 20.626,
+              "p95": 31.427,
+              "p99": 33.918
+            }
+          },
+          "liquid-fixed80": {
+            "both": 5,
+            "neither": 64,
+            "onlyfixed80": 14,
+            "onlyliquid": 21
+          },
+          "duplex-fixed80": {
+            "both": 2,
+            "neither": 67,
+            "onlyfixed80": 17,
+            "onlyduplex": 18
+          },
+          "duplex-liquid": {
+            "both": 8,
+            "neither": 66,
+            "onlyliquid": 18,
+            "onlyduplex": 12
+          }
+        },
+        "48": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 48.147,
+            "p95": 60.117,
+            "p99": 62.318
+          },
+          "fixed80": {
+            "hit": 37,
+            "expired": 1,
+            "wrong": 0,
+            "missed": 66,
+            "rate": 35.577,
+            "latencyMs": {
+              "n": 37,
+              "p50": 29.232,
+              "p95": 47.17,
+              "p99": 50.377
+            }
+          },
+          "liquid": {
+            "hit": 43,
+            "expired": 5,
+            "wrong": 0,
+            "missed": 56,
+            "rate": 41.346,
+            "latencyMs": {
+              "n": 43,
+              "p50": 24.937,
+              "p95": 47.272,
+              "p99": 51.541
+            }
+          },
+          "duplex": {
+            "hit": 41,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 63,
+            "rate": 39.423,
+            "latencyMs": {
+              "n": 41,
+              "p50": 31.306,
+              "p95": 43.356,
+              "p99": 54.79
+            }
+          },
+          "liquid-fixed80": {
+            "both": 14,
+            "neither": 38,
+            "onlyfixed80": 23,
+            "onlyliquid": 29
+          },
+          "duplex-fixed80": {
+            "both": 10,
+            "neither": 36,
+            "onlyfixed80": 27,
+            "onlyduplex": 31
+          },
+          "duplex-liquid": {
+            "both": 18,
+            "neither": 38,
+            "onlyliquid": 25,
+            "onlyduplex": 23
+          }
+        },
+        "64": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 64.008,
+            "p95": 73.454,
+            "p99": 76.841
+          },
+          "fixed80": {
+            "hit": 53,
+            "expired": 3,
+            "wrong": 0,
+            "missed": 48,
+            "rate": 50.962,
+            "latencyMs": {
+              "n": 53,
+              "p50": 37.046,
+              "p95": 58.77,
+              "p99": 59.514
+            }
+          },
+          "liquid": {
+            "hit": 69,
+            "expired": 3,
+            "wrong": 0,
+            "missed": 32,
+            "rate": 66.346,
+            "latencyMs": {
+              "n": 69,
+              "p50": 39.636,
+              "p95": 63.033,
+              "p99": 65.788
+            }
+          },
+          "duplex": {
+            "hit": 71,
+            "expired": 4,
+            "wrong": 0,
+            "missed": 29,
+            "rate": 68.269,
+            "latencyMs": {
+              "n": 71,
+              "p50": 34.509,
+              "p95": 61.474,
+              "p99": 67.836
+            }
+          },
+          "liquid-fixed80": {
+            "both": 37,
+            "neither": 19,
+            "onlyfixed80": 16,
+            "onlyliquid": 32
+          },
+          "duplex-fixed80": {
+            "both": 29,
+            "neither": 9,
+            "onlyfixed80": 24,
+            "onlyduplex": 42
+          },
+          "duplex-liquid": {
+            "both": 49,
+            "neither": 13,
+            "onlyliquid": 20,
+            "onlyduplex": 22
+          }
+        },
+        "80": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 82.684,
+            "p95": 91.495,
+            "p99": 94.025
+          },
+          "fixed80": {
+            "hit": 81,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 21,
+            "rate": 77.885,
+            "latencyMs": {
+              "n": 81,
+              "p50": 51.475,
+              "p95": 75.696,
+              "p99": 78.16
+            }
+          },
+          "liquid": {
+            "hit": 90,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 12,
+            "rate": 86.538,
+            "latencyMs": {
+              "n": 90,
+              "p50": 39.04,
+              "p95": 72.493,
+              "p99": 78.343
+            }
+          },
+          "duplex": {
+            "hit": 89,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 13,
+            "rate": 85.577,
+            "latencyMs": {
+              "n": 89,
+              "p50": 38.106,
+              "p95": 75.514,
+              "p99": 80.304
+            }
+          },
+          "liquid-fixed80": {
+            "both": 70,
+            "neither": 3,
+            "onlyfixed80": 11,
+            "onlyliquid": 20
+          },
+          "duplex-fixed80": {
+            "both": 66,
+            "neither": 0,
+            "onlyfixed80": 15,
+            "onlyduplex": 23
+          },
+          "duplex-liquid": {
+            "both": 77,
+            "neither": 2,
+            "onlyliquid": 13,
+            "onlyduplex": 12
+          }
+        },
+        "96": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 96.062,
+            "p95": 106.388,
+            "p99": 109.195
+          },
+          "fixed80": {
+            "hit": 98,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 4,
+            "rate": 94.231,
+            "latencyMs": {
+              "n": 98,
+              "p50": 58.743,
+              "p95": 89.21,
+              "p99": 99.805
+            }
+          },
+          "liquid": {
+            "hit": 100,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 4,
+            "rate": 96.154,
+            "latencyMs": {
+              "n": 100,
+              "p50": 43.251,
+              "p95": 87.413,
+              "p99": 92.682
+            }
+          },
+          "duplex": {
+            "hit": 101,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 3,
+            "rate": 97.115,
+            "latencyMs": {
+              "n": 101,
+              "p50": 50.008,
+              "p95": 80.695,
+              "p99": 86.354
+            }
+          },
+          "liquid-fixed80": {
+            "both": 94,
+            "neither": 0,
+            "onlyfixed80": 4,
+            "onlyliquid": 6
+          },
+          "duplex-fixed80": {
+            "both": 95,
+            "neither": 0,
+            "onlyfixed80": 3,
+            "onlyduplex": 6
+          },
+          "duplex-liquid": {
+            "both": 97,
+            "neither": 0,
+            "onlyliquid": 3,
+            "onlyduplex": 4
+          }
+        },
+        "128": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 127.908,
+            "p95": 140.042,
+            "p99": 143.775
+          },
+          "fixed80": {
+            "hit": 104,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 0,
+            "rate": 100.0,
+            "latencyMs": {
+              "n": 104,
+              "p50": 52.46,
+              "p95": 92.76,
+              "p99": 100.435
+            }
+          },
+          "liquid": {
+            "hit": 104,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 0,
+            "rate": 100.0,
+            "latencyMs": {
+              "n": 104,
+              "p50": 41.944,
+              "p95": 88.558,
+              "p99": 104.306
+            }
+          },
+          "duplex": {
+            "hit": 104,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 0,
+            "rate": 100.0,
+            "latencyMs": {
+              "n": 104,
+              "p50": 51.913,
+              "p95": 90.319,
+              "p99": 108.622
+            }
+          },
+          "liquid-fixed80": {
+            "both": 104,
+            "neither": 0,
+            "onlyfixed80": 0,
+            "onlyliquid": 0
+          },
+          "duplex-fixed80": {
+            "both": 104,
+            "neither": 0,
+            "onlyfixed80": 0,
+            "onlyduplex": 0
+          },
+          "duplex-liquid": {
+            "both": 104,
+            "neither": 0,
+            "onlyliquid": 0,
+            "onlyduplex": 0
+          }
+        }
+      },
+      "list": {
+        "16": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 15.767,
+            "p95": 23.841,
+            "p99": 33.808
+          },
+          "fixed80": {
+            "hit": 0,
+            "expired": 1,
+            "wrong": 0,
+            "missed": 103,
+            "rate": 0.0,
+            "latencyMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            }
+          },
+          "liquid": {
+            "hit": 0,
+            "expired": 4,
+            "wrong": 0,
+            "missed": 100,
+            "rate": 0.0,
+            "latencyMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            }
+          },
+          "duplex": {
+            "hit": 0,
+            "expired": 1,
+            "wrong": 0,
+            "missed": 103,
+            "rate": 0.0,
+            "latencyMs": {
+              "n": 0,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            }
+          },
+          "liquid-fixed80": {
+            "both": 0,
+            "neither": 104,
+            "onlyfixed80": 0,
+            "onlyliquid": 0
+          },
+          "duplex-fixed80": {
+            "both": 0,
+            "neither": 104,
+            "onlyfixed80": 0,
+            "onlyduplex": 0
+          },
+          "duplex-liquid": {
+            "both": 0,
+            "neither": 104,
+            "onlyliquid": 0,
+            "onlyduplex": 0
+          }
+        },
+        "32": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 31.754,
+            "p95": 43.786,
+            "p99": 50.746
+          },
+          "fixed80": {
+            "hit": 17,
+            "expired": 4,
+            "wrong": 0,
+            "missed": 83,
+            "rate": 16.346,
+            "latencyMs": {
+              "n": 17,
+              "p50": 23.023,
+              "p95": 31.102,
+              "p99": 31.102
+            }
+          },
+          "liquid": {
+            "hit": 27,
+            "expired": 3,
+            "wrong": 0,
+            "missed": 74,
+            "rate": 25.962,
+            "latencyMs": {
+              "n": 27,
+              "p50": 20.878,
+              "p95": 28.962,
+              "p99": 34.201
+            }
+          },
+          "duplex": {
+            "hit": 14,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 88,
+            "rate": 13.462,
+            "latencyMs": {
+              "n": 14,
+              "p50": 20.414,
+              "p95": 29.732,
+              "p99": 29.732
+            }
+          },
+          "liquid-fixed80": {
+            "both": 6,
+            "neither": 66,
+            "onlyfixed80": 11,
+            "onlyliquid": 21
+          },
+          "duplex-fixed80": {
+            "both": 8,
+            "neither": 81,
+            "onlyfixed80": 9,
+            "onlyduplex": 6
+          },
+          "duplex-liquid": {
+            "both": 3,
+            "neither": 66,
+            "onlyliquid": 24,
+            "onlyduplex": 11
+          }
+        },
+        "48": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 47.594,
+            "p95": 61.584,
+            "p99": 65.233
+          },
+          "fixed80": {
+            "hit": 33,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 69,
+            "rate": 31.731,
+            "latencyMs": {
+              "n": 33,
+              "p50": 25.78,
+              "p95": 44.776,
+              "p99": 50.745
+            }
+          },
+          "liquid": {
+            "hit": 48,
+            "expired": 3,
+            "wrong": 0,
+            "missed": 53,
+            "rate": 46.154,
+            "latencyMs": {
+              "n": 48,
+              "p50": 24.654,
+              "p95": 46.636,
+              "p99": 50.876
+            }
+          },
+          "duplex": {
+            "hit": 25,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 79,
+            "rate": 24.038,
+            "latencyMs": {
+              "n": 25,
+              "p50": 34.516,
+              "p95": 42.712,
+              "p99": 45.775
+            }
+          },
+          "liquid-fixed80": {
+            "both": 15,
+            "neither": 38,
+            "onlyfixed80": 18,
+            "onlyliquid": 33
+          },
+          "duplex-fixed80": {
+            "both": 13,
+            "neither": 59,
+            "onlyfixed80": 20,
+            "onlyduplex": 12
+          },
+          "duplex-liquid": {
+            "both": 11,
+            "neither": 42,
+            "onlyliquid": 37,
+            "onlyduplex": 14
+          }
+        },
+        "64": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 64.004,
+            "p95": 74.485,
+            "p99": 77.274
+          },
+          "fixed80": {
+            "hit": 50,
+            "expired": 1,
+            "wrong": 0,
+            "missed": 53,
+            "rate": 48.077,
+            "latencyMs": {
+              "n": 50,
+              "p50": 37.978,
+              "p95": 61.291,
+              "p99": 65.018
+            }
+          },
+          "liquid": {
+            "hit": 73,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 31,
+            "rate": 70.192,
+            "latencyMs": {
+              "n": 73,
+              "p50": 36.903,
+              "p95": 60.849,
+              "p99": 62.936
+            }
+          },
+          "duplex": {
+            "hit": 49,
+            "expired": 1,
+            "wrong": 0,
+            "missed": 54,
+            "rate": 47.115,
+            "latencyMs": {
+              "n": 49,
+              "p50": 42.473,
+              "p95": 59.515,
+              "p99": 63.497
+            }
+          },
+          "liquid-fixed80": {
+            "both": 36,
+            "neither": 17,
+            "onlyfixed80": 14,
+            "onlyliquid": 37
+          },
+          "duplex-fixed80": {
+            "both": 31,
+            "neither": 36,
+            "onlyfixed80": 19,
+            "onlyduplex": 18
+          },
+          "duplex-liquid": {
+            "both": 36,
+            "neither": 18,
+            "onlyliquid": 37,
+            "onlyduplex": 13
+          }
+        },
+        "80": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 80.218,
+            "p95": 90.251,
+            "p99": 101.233
+          },
+          "fixed80": {
+            "hit": 77,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 27,
+            "rate": 74.038,
+            "latencyMs": {
+              "n": 77,
+              "p50": 41.428,
+              "p95": 75.108,
+              "p99": 77.433
+            }
+          },
+          "liquid": {
+            "hit": 87,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 17,
+            "rate": 83.654,
+            "latencyMs": {
+              "n": 87,
+              "p50": 43.148,
+              "p95": 75.937,
+              "p99": 81.848
+            }
+          },
+          "duplex": {
+            "hit": 73,
+            "expired": 1,
+            "wrong": 0,
+            "missed": 30,
+            "rate": 70.192,
+            "latencyMs": {
+              "n": 73,
+              "p50": 45.272,
+              "p95": 73.198,
+              "p99": 76.809
+            }
+          },
+          "liquid-fixed80": {
+            "both": 65,
+            "neither": 5,
+            "onlyfixed80": 12,
+            "onlyliquid": 22
+          },
+          "duplex-fixed80": {
+            "both": 60,
+            "neither": 14,
+            "onlyfixed80": 17,
+            "onlyduplex": 13
+          },
+          "duplex-liquid": {
+            "both": 64,
+            "neither": 8,
+            "onlyliquid": 23,
+            "onlyduplex": 9
+          }
+        },
+        "96": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 98.776,
+            "p95": 108.838,
+            "p99": 111.439
+          },
+          "fixed80": {
+            "hit": 102,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 2,
+            "rate": 98.077,
+            "latencyMs": {
+              "n": 102,
+              "p50": 54.76,
+              "p95": 87.825,
+              "p99": 91.025
+            }
+          },
+          "liquid": {
+            "hit": 99,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 5,
+            "rate": 95.192,
+            "latencyMs": {
+              "n": 99,
+              "p50": 44.56,
+              "p95": 88.2,
+              "p99": 97.3
+            }
+          },
+          "duplex": {
+            "hit": 88,
+            "expired": 1,
+            "wrong": 0,
+            "missed": 15,
+            "rate": 84.615,
+            "latencyMs": {
+              "n": 88,
+              "p50": 53.188,
+              "p95": 90.242,
+              "p99": 100.589
+            }
+          },
+          "liquid-fixed80": {
+            "both": 97,
+            "neither": 0,
+            "onlyfixed80": 5,
+            "onlyliquid": 2
+          },
+          "duplex-fixed80": {
+            "both": 86,
+            "neither": 0,
+            "onlyfixed80": 16,
+            "onlyduplex": 2
+          },
+          "duplex-liquid": {
+            "both": 85,
+            "neither": 2,
+            "onlyliquid": 14,
+            "onlyduplex": 3
+          }
+        },
+        "128": {
+          "n": 104,
+          "actualMs": {
+            "n": 104,
+            "p50": 128.455,
+            "p95": 139.247,
+            "p99": 145.725
+          },
+          "fixed80": {
+            "hit": 104,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 0,
+            "rate": 100.0,
+            "latencyMs": {
+              "n": 104,
+              "p50": 62.393,
+              "p95": 91.122,
+              "p99": 98.827
+            }
+          },
+          "liquid": {
+            "hit": 104,
+            "expired": 0,
+            "wrong": 0,
+            "missed": 0,
+            "rate": 100.0,
+            "latencyMs": {
+              "n": 104,
+              "p50": 46.636,
+              "p95": 94.673,
+              "p99": 111.228
+            }
+          },
+          "duplex": {
+            "hit": 99,
+            "expired": 2,
+            "wrong": 0,
+            "missed": 3,
+            "rate": 95.192,
+            "latencyMs": {
+              "n": 99,
+              "p50": 55.53,
+              "p95": 106.614,
+              "p99": 127.487
+            }
+          },
+          "liquid-fixed80": {
+            "both": 104,
+            "neither": 0,
+            "onlyfixed80": 0,
+            "onlyliquid": 0
+          },
+          "duplex-fixed80": {
+            "both": 99,
+            "neither": 0,
+            "onlyfixed80": 5,
+            "onlyduplex": 0
+          },
+          "duplex-liquid": {
+            "both": 99,
+            "neither": 0,
+            "onlyliquid": 5,
+            "onlyduplex": 0
+          }
+        }
+      }
+    }
+  }
+}

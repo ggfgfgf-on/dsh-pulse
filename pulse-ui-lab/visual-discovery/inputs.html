@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Pulse 25 · 隔离输入回读</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>body{margin:0;background:#172032}canvas{display:block;outline:none}</style>
+<canvas id="fixture" width="640" height="400" tabindex="0" aria-label="本地无子控件画布"></canvas>
+<script>
+const canvas=document.querySelector("canvas"),g=canvas.getContext("2d");
+const left=()=>box.x-31,topY=()=>box.y-31;let box,kind,phase,rev,painted,events,ledger,accepted;
+function draw(){
+ g.fillStyle="#172032";g.fillRect(0,0,640,400);g.font="bold 21px Microsoft YaHei";g.fillStyle="#f6f9ff";g.fillText("输入回读  /  临时画布",26,41);
+ g.font="16px Microsoft YaHei";g.fillStyle="#c5d3e9";g.fillText("点击蓝方块 → 按 Enter → 向下滚动",26,74);
+ g.fillStyle="#2479ee";g.fillRect(left(),topY(),62,62);if(kind==="duplicate"&&rev>1)g.fillRect(512,252,62,62);
+ g.fillStyle="#ef4949";g.beginPath();g.arc(524,123,26,0,Math.PI*2);g.fill();
+ for(let j=0;j<3;j++){g.fillStyle=j<painted?"#33c36b":"#465368";g.fillRect(26+121*j,332,102,29)}
+}
+window.begin=(name,layout)=>{kind=name;box={x:122+layout*108,y:151+layout*26};rev=1;phase=painted=0;events=[];ledger=[];accepted=0;draw();canvas.blur()};
+window.advance=()=>{if(kind==="shift"||kind==="duplicate"||kind==="changed"){rev++;if(kind==="shift")box.x+=92;if(kind==="changed")box.x+=12;draw()}};
+window.ticket=()=>({revision:rev,record:kind==="changed"&&rev>1?"B":"A"});
+window.evidence=()=>({events:events.slice(),ledger:ledger.slice(),accepted,phase,painted,focused:document.activeElement===canvas});
+function handle(e){
+ e.preventDefault();const a=e.type,expected=["click","keydown","wheel"][phase];
+ const inside=a==="keydown"?e.key==="Enter"&&document.activeElement===canvas:Math.abs(e.offsetX-box.x)<=31&&Math.abs(e.offsetY-box.y)<=31;
+ const ok=e.isTrusted&&inside&&a===expected&&(a!=="wheel"||e.deltaY>0);events.push([a,e.isTrusted,inside,ok]);if(!ok)return;
+ if(a==="click")canvas.focus();accepted++;phase++;if(kind!=="frozen")painted=phase;
+ if(kind!=="unacknowledged")ledger.push({step:phase,type:a,record:window.ticket().record,revision:rev});draw();
+}
+for(const name of ["click","keydown","wheel"])canvas.addEventListener(name,handle,{passive:false});
+window.begin("ordinary",0);
+</script></html>

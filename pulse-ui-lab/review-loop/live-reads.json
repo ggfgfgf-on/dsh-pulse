@@ -1,0 +1,6481 @@
+{
+  "frozen": {
+    "pull.mjs": "69fca327424b80e0a0333450236f3a27ffb0718f9becfb129c5793fafffe241f",
+    "PullCheck.cs": "08037ddcfdbc7a85c2bf7d5473694db09c4225701efff756728e97c52b2e5ee8",
+    "ReviewBoard.cs": "9bf9daa3c6142fabf1f3bacb5d7db9a85f4bac74ba81b8edb2d6eab775ce8931",
+    "../../dsh-pulse/native/Window.cs": "168854de4c00bdbf12b8a969a7cd124ba26c308895e9ba9cbef3a49bfc23d1a7",
+    "seal.json": "1b3531e4cd84eb5b053bae3165c327465b479aa32f384f02fc48a6b41ef0629f"
+  },
+  "events": [
+    {
+      "seed": 21370091,
+      "condition": "ok",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 147.136,
+        "v": 134.76566400000002
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 147.136,
+            "v": 134.76566400000002
+          },
+          "key": "lane",
+          "atMs": 210.4529,
+          "frame": {
+            "atMs": 200.0004,
+            "readyMs": 210.4529,
+            "x": 154,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 40.9703,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 186
+          }
+        ],
+        "elapsedMs": 205,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 154,
+          "targetMs": 400,
+          "observedMs": 200.0004,
+          "receiptMs": 40.9703,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 229.77250000000004,
+      "outcome": {
+        "at": 403.1503,
+        "ready": 410.44100000000003,
+        "view": {
+          "token": 26744,
+          "x": 154
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.7075,
+        "report": "applied",
+        "Start": 30.7075,
+        "actual": 154.35339
+      }
+    },
+    {
+      "seed": 21370091,
+      "condition": "ok",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 147.136,
+        "v": 134.76566400000002
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 147.136,
+            "v": 134.76566400000002
+          },
+          "key": "lane",
+          "atMs": 214.711,
+          "frame": {
+            "atMs": 206.99380000000002,
+            "readyMs": 214.711,
+            "x": 154,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 50.2653,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 147.136,
+            "v": 134.76566400000002
+          },
+          "key": "lane",
+          "atMs": 327.97380000000004,
+          "frame": {
+            "atMs": 318.39500000000004,
+            "readyMs": 327.97380000000004,
+            "x": 154,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 50.2653,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 191,
+            "afterMs": 100
+          },
+          {
+            "atMs": 294,
+            "readyMs": 304
+          }
+        ],
+        "elapsedMs": 307,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 154,
+          "targetMs": 400,
+          "observedMs": 318.39500000000004,
+          "receiptMs": 50.2653,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 331.55060000000003,
+      "outcome": {
+        "at": 412.74710000000005,
+        "ready": 423.3998,
+        "view": {
+          "token": 26744,
+          "x": 154
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.3428,
+        "report": "applied",
+        "Start": 30.3428,
+        "actual": 154.3052496
+      }
+    },
+    {
+      "seed": 21370162,
+      "condition": "missing",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 156.992,
+        "v": -111.131328
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 156.992,
+            "v": -111.131328
+          },
+          "key": "lane",
+          "atMs": 216.9983,
+          "frame": {
+            "atMs": 207.3742,
+            "readyMs": 216.9983,
+            "x": 151,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 156.992,
+            "v": -111.131328
+          },
+          "key": "lane",
+          "atMs": 341.56980000000004,
+          "frame": {
+            "atMs": 333.4839,
+            "readyMs": 341.56980000000004,
+            "x": 151,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 194,
+            "afterMs": 100
+          },
+          {
+            "atMs": 310,
+            "readyMs": 318
+          }
+        ],
+        "elapsedMs": 322,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 151,
+          "targetMs": 400,
+          "observedMs": 333.4839,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 345.2058000000002,
+      "outcome": {
+        "at": 412.2036,
+        "ready": 420.31780000000003,
+        "view": {
+          "token": 36866,
+          "x": 151
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.39030000000000004,
+        "report": null,
+        "Start": 32.3903,
+        "actual": 150.51628639999998
+      }
+    },
+    {
+      "seed": 21370162,
+      "condition": "missing",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 156.992,
+        "v": -111.131328
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 156.992,
+            "v": -111.131328
+          },
+          "key": "lane",
+          "atMs": 219.835,
+          "frame": {
+            "atMs": 204.05790000000002,
+            "readyMs": 219.835,
+            "x": 150,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 194
+          }
+        ],
+        "elapsedMs": 213,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 150,
+          "targetMs": 400,
+          "observedMs": 204.05790000000002,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 238.2161000000001,
+      "outcome": {
+        "at": 411.4807,
+        "ready": 420.51460000000003,
+        "view": {
+          "token": 36866,
+          "x": 150
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.8237,
+        "report": null,
+        "Start": 32.8237,
+        "actual": 150.4677456
+      }
+    },
+    {
+      "seed": 21370233,
+      "condition": "refused",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 167.024,
+        "v": 91.268672
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 167.024,
+            "v": 91.268672
+          },
+          "key": "lane",
+          "atMs": 220.74200000000002,
+          "frame": {
+            "atMs": 210.93990000000002,
+            "readyMs": 220.74200000000002,
+            "x": 186,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 27.4787,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 194
+          }
+        ],
+        "elapsedMs": 213,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 203.531,
+          "targetMs": 400,
+          "observedMs": 210.93990000000002,
+          "receiptMs": 27.4787,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 239.73160000000007,
+      "outcome": {
+        "at": 402.23810000000003,
+        "ready": 414.2946,
+        "view": {
+          "token": 46987,
+          "x": 204
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.47700000000000004,
+        "report": "refused",
+        "Start": -1,
+        "actual": 204.0059052
+      }
+    },
+    {
+      "seed": 21370233,
+      "condition": "refused",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 167.024,
+        "v": 91.268672
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 167.024,
+            "v": 91.268672
+          },
+          "key": "lane",
+          "atMs": 221.56810000000002,
+          "frame": {
+            "atMs": 209.15120000000002,
+            "readyMs": 221.56810000000002,
+            "x": 186,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 27.315800000000003,
+            "value": "refused"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 167.024,
+            "v": 91.268672
+          },
+          "key": "lane",
+          "atMs": 344.18670000000003,
+          "frame": {
+            "atMs": 335.8195,
+            "readyMs": 344.18670000000003,
+            "x": 198,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 27.315800000000003,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 195,
+            "afterMs": 100
+          },
+          {
+            "atMs": 309,
+            "readyMs": 317
+          }
+        ],
+        "elapsedMs": 321,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 203.531,
+          "targetMs": 400,
+          "observedMs": 335.8195,
+          "receiptMs": 27.315800000000003,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 347.91010000000006,
+      "outcome": {
+        "at": 400.0004,
+        "ready": 407.0982,
+        "view": {
+          "token": 46987,
+          "x": 204
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.47200000000000003,
+        "report": "refused",
+        "Start": -1,
+        "actual": 203.8000368
+      }
+    },
+    {
+      "seed": 21370304,
+      "condition": "silent",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 177.05599999999998,
+        "v": 191.58867199999997
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 177.05599999999998,
+            "v": 191.58867199999997
+          },
+          "key": "lane",
+          "atMs": 215.6081,
+          "frame": {
+            "atMs": 207.91590000000002,
+            "readyMs": 215.6081,
+            "x": 217,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 177.05599999999998,
+            "v": 191.58867199999997
+          },
+          "key": "lane",
+          "atMs": 330.6298,
+          "frame": {
+            "atMs": 318.99530000000004,
+            "readyMs": 330.6298,
+            "x": 238,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 189,
+            "afterMs": 100
+          },
+          {
+            "atMs": 292,
+            "readyMs": 304
+          }
+        ],
+        "elapsedMs": 309,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 253.691,
+          "targetMs": 400,
+          "observedMs": 318.99530000000004,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 334.97440000000006,
+      "outcome": {
+        "at": 412.11510000000004,
+        "ready": 420.33770000000004,
+        "view": {
+          "token": 57109,
+          "x": 256
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.4227,
+        "report": null,
+        "Start": -1,
+        "actual": 255.7139841
+      }
+    },
+    {
+      "seed": 21370304,
+      "condition": "silent",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 177.05599999999998,
+        "v": 191.58867199999997
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 177.05599999999998,
+            "v": 191.58867199999997
+          },
+          "key": "lane",
+          "atMs": 220.7263,
+          "frame": {
+            "atMs": 213.14190000000002,
+            "readyMs": 220.7263,
+            "x": 218,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 177.05599999999998,
+            "v": 191.58867199999997
+          },
+          "key": "lane",
+          "atMs": 333.2858,
+          "frame": {
+            "atMs": 325.5919,
+            "readyMs": 333.2858,
+            "x": 239,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 195,
+            "afterMs": 100
+          },
+          {
+            "atMs": 300,
+            "readyMs": 308
+          }
+        ],
+        "elapsedMs": 312,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 253.691,
+          "targetMs": 400,
+          "observedMs": 325.5919,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 337.0546000000004,
+      "outcome": {
+        "at": 411.28000000000003,
+        "ready": 421.1021,
+        "view": {
+          "token": 57109,
+          "x": 256
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.3589,
+        "report": null,
+        "Start": -1,
+        "actual": 255.55448
+      }
+    },
+    {
+      "seed": 21370375,
+      "condition": "late",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 186.91199999999998,
+        "v": -171.223008
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 186.91199999999998,
+            "v": -171.223008
+          },
+          "key": "lane",
+          "atMs": 207.0436,
+          "frame": {
+            "atMs": 200.0002,
+            "readyMs": 207.0436,
+            "x": 154,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 182.2953,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 186.91199999999998,
+            "v": -171.223008
+          },
+          "key": "lane",
+          "atMs": 270.0837,
+          "frame": {
+            "atMs": 262.66630000000004,
+            "readyMs": 270.0837,
+            "x": 153,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 182.2953,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 184,
+            "afterMs": 50
+          },
+          {
+            "atMs": 240,
+            "readyMs": 247
+          }
+        ],
+        "elapsedMs": 251,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 153,
+          "targetMs": 400,
+          "observedMs": 262.66630000000004,
+          "receiptMs": 182.2953,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 273.8638000000001,
+      "outcome": {
+        "at": 402.4476,
+        "ready": 413.49190000000004,
+        "view": {
+          "token": 1696,
+          "x": 153
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.30460000000000004,
+        "report": "applied",
+        "Start": 172.3046,
+        "actual": 152.6624134
+      }
+    },
+    {
+      "seed": 21370375,
+      "condition": "late",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 186.91199999999998,
+        "v": -171.223008
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 186.91199999999998,
+            "v": -171.223008
+          },
+          "key": "lane",
+          "atMs": 211.48600000000002,
+          "frame": {
+            "atMs": 203.40220000000002,
+            "readyMs": 211.48600000000002,
+            "x": 153,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 187.72070000000002,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 186.91199999999998,
+            "v": -171.223008
+          },
+          "key": "lane",
+          "atMs": 331.91200000000003,
+          "frame": {
+            "atMs": 323.32910000000004,
+            "readyMs": 331.91200000000003,
+            "x": 153,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 187.72070000000002,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 188,
+            "afterMs": 100
+          },
+          {
+            "atMs": 299,
+            "readyMs": 308
+          }
+        ],
+        "elapsedMs": 312,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 153,
+          "targetMs": 400,
+          "observedMs": 323.32910000000004,
+          "receiptMs": 187.72070000000002,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 335.39779999999973,
+      "outcome": {
+        "at": 403.63390000000004,
+        "ready": 412.15200000000004,
+        "view": {
+          "token": 1696,
+          "x": 153
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.5933,
+        "report": "applied",
+        "Start": 172.5933,
+        "actual": 152.6130457
+      }
+    },
+    {
+      "seed": 21370446,
+      "condition": "lateMissing",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 197.11999999999998,
+        "v": 151.86300799999998
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 197.11999999999998,
+            "v": 151.86300799999998
+          },
+          "key": "lane",
+          "atMs": 225.0772,
+          "frame": {
+            "atMs": 214.9644,
+            "readyMs": 225.0772,
+            "x": 228,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 197.11999999999998,
+            "v": 151.86300799999998
+          },
+          "key": "lane",
+          "atMs": 341.5559,
+          "frame": {
+            "atMs": 333.8312,
+            "readyMs": 341.5559,
+            "x": 228,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 201,
+            "afterMs": 100
+          },
+          {
+            "atMs": 309,
+            "readyMs": 317
+          }
+        ],
+        "elapsedMs": 321,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 228,
+          "targetMs": 400,
+          "observedMs": 333.8312,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 344.83070000000043,
+      "outcome": {
+        "at": 411.2266,
+        "ready": 421.9759,
+        "view": {
+          "token": 11818,
+          "x": 228
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.2973,
+        "report": null,
+        "Start": 175.2973,
+        "actual": 227.8488923
+      }
+    },
+    {
+      "seed": 21370446,
+      "condition": "lateMissing",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 197.11999999999998,
+        "v": 151.86300799999998
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 197.11999999999998,
+            "v": 151.86300799999998
+          },
+          "key": "lane",
+          "atMs": 212.109,
+          "frame": {
+            "atMs": 203.99800000000002,
+            "readyMs": 212.109,
+            "x": 227,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 197.11999999999998,
+            "v": 151.86300799999998
+          },
+          "key": "lane",
+          "atMs": 327.79920000000004,
+          "frame": {
+            "atMs": 319.76230000000004,
+            "readyMs": 327.79920000000004,
+            "x": 228,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 187,
+            "afterMs": 100
+          },
+          {
+            "atMs": 294,
+            "readyMs": 302
+          }
+        ],
+        "elapsedMs": 306,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 228,
+          "targetMs": 400,
+          "observedMs": 319.76230000000004,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 331.1381000000001,
+      "outcome": {
+        "at": 410.34360000000004,
+        "ready": 421.6931,
+        "view": {
+          "token": 11818,
+          "x": 228
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.3301,
+        "report": null,
+        "Start": 175.3301,
+        "actual": 227.8538451
+      }
+    },
+    {
+      "seed": 21370517,
+      "condition": "ok",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 206.976,
+        "v": 131.245664
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 206.976,
+            "v": 131.245664
+          },
+          "key": "lane",
+          "atMs": 215.2553,
+          "frame": {
+            "atMs": 206.17010000000002,
+            "readyMs": 215.2553,
+            "x": 231,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 170.33010000000002,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 206.976,
+            "v": 131.245664
+          },
+          "key": "lane",
+          "atMs": 248.64620000000002,
+          "frame": {
+            "atMs": 238.096,
+            "readyMs": 248.64620000000002,
+            "x": 231,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 170.33010000000002,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 83,
+            "afterMs": 20
+          },
+          {
+            "atMs": 106,
+            "readyMs": 117
+          }
+        ],
+        "elapsedMs": 120,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 231,
+          "targetMs": 400,
+          "observedMs": 238.096,
+          "receiptMs": 170.33010000000002,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 144.26069999999982,
+      "outcome": {
+        "at": 416.411,
+        "ready": 423.67600000000004,
+        "view": {
+          "token": 21939,
+          "x": 231
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 108.2821,
+        "report": "applied",
+        "Start": 150.2821,
+        "actual": 230.6169551
+      }
+    },
+    {
+      "seed": 21370517,
+      "condition": "ok",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 206.976,
+        "v": 131.245664
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 206.976,
+            "v": 131.245664
+          },
+          "key": "lane",
+          "atMs": 216.1371,
+          "frame": {
+            "atMs": 207.0542,
+            "readyMs": 216.1371,
+            "x": 230,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 153.0899,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 206.976,
+            "v": 131.245664
+          },
+          "key": "lane",
+          "atMs": 328.48040000000003,
+          "frame": {
+            "atMs": 318.90790000000004,
+            "readyMs": 328.48040000000003,
+            "x": 230,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 153.0899,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 90,
+            "afterMs": 100
+          },
+          {
+            "atMs": 192,
+            "readyMs": 202
+          }
+        ],
+        "elapsedMs": 205,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 230,
+          "targetMs": 400,
+          "observedMs": 318.90790000000004,
+          "receiptMs": 153.0899,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 230.29200000000037,
+      "outcome": {
+        "at": 400.0016,
+        "ready": 407.4556,
+        "view": {
+          "token": 21939,
+          "x": 230
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 101.2787,
+        "report": "applied",
+        "Start": 143.27870000000001,
+        "actual": 229.6995097
+      }
+    },
+    {
+      "seed": 21370588,
+      "condition": "missing",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 217.00799999999998,
+        "v": -111.63433599999999
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 217.00799999999998,
+            "v": -111.63433599999999
+          },
+          "key": "lane",
+          "atMs": 226.69140000000002,
+          "frame": {
+            "atMs": 218.8047,
+            "readyMs": 226.69140000000002,
+            "x": 196,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 217.00799999999998,
+            "v": -111.63433599999999
+          },
+          "key": "lane",
+          "atMs": 352.0382,
+          "frame": {
+            "atMs": 342.2425,
+            "readyMs": 352.0382,
+            "x": 196,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 89,
+            "afterMs": 100
+          },
+          {
+            "atMs": 204,
+            "readyMs": 214
+          }
+        ],
+        "elapsedMs": 218,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 196,
+          "targetMs": 400,
+          "observedMs": 342.2425,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 241.59859999999935,
+      "outcome": {
+        "at": 400.00050000000005,
+        "ready": 410.59880000000004,
+        "view": {
+          "token": 32061,
+          "x": 196
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 114.1126,
+        "report": null,
+        "Start": 157.1126,
+        "actual": 195.9313888
+      }
+    },
+    {
+      "seed": 21370588,
+      "condition": "missing",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 217.00799999999998,
+        "v": -111.63433599999999
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 217.00799999999998,
+            "v": -111.63433599999999
+          },
+          "key": "lane",
+          "atMs": 216.38770000000002,
+          "frame": {
+            "atMs": 207.5085,
+            "readyMs": 216.38770000000002,
+            "x": 196,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 217.00799999999998,
+            "v": -111.63433599999999
+          },
+          "key": "lane",
+          "atMs": 253.4276,
+          "frame": {
+            "atMs": 244.85750000000002,
+            "readyMs": 253.4276,
+            "x": 196,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 82,
+            "afterMs": 20
+          },
+          {
+            "atMs": 110,
+            "readyMs": 119
+          }
+        ],
+        "elapsedMs": 122,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 196,
+          "targetMs": 400,
+          "observedMs": 244.85750000000002,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 144.51779999999962,
+      "outcome": {
+        "at": 403.9732,
+        "ready": 413.32660000000004,
+        "view": {
+          "token": 32061,
+          "x": 196
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 112.2129,
+        "report": null,
+        "Start": 155.2129,
+        "actual": 196.1441552
+      }
+    },
+    {
+      "seed": 21370659,
+      "condition": "refused",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 227.04,
+        "v": 91.52
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 227.04,
+            "v": 91.52
+          },
+          "key": "lane",
+          "atMs": 212.7855,
+          "frame": {
+            "atMs": 203.73770000000002,
+            "readyMs": 212.7855,
+            "x": 246,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 137.3074,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 76
+          }
+        ],
+        "elapsedMs": 88,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 263.648,
+          "targetMs": 400,
+          "observedMs": 203.73770000000002,
+          "receiptMs": 137.3074,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 112.19540000000052,
+      "outcome": {
+        "at": 400.2303,
+        "ready": 407.66400000000004,
+        "view": {
+          "token": 42183,
+          "x": 264
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 112.96000000000001,
+        "report": "refused",
+        "Start": -1,
+        "actual": 263.8211876
+      }
+    },
+    {
+      "seed": 21370659,
+      "condition": "refused",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 227.04,
+        "v": 91.52
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 227.04,
+            "v": 91.52
+          },
+          "key": "lane",
+          "atMs": 211.6073,
+          "frame": {
+            "atMs": 203.10600000000002,
+            "readyMs": 211.6073,
+            "x": 246,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 133.049,
+            "value": "refused"
+          }
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 227.04,
+            "v": 91.52
+          },
+          "key": "lane",
+          "atMs": 324.8344,
+          "frame": {
+            "atMs": 316.538,
+            "readyMs": 324.8344,
+            "x": 256,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 133.049,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 79,
+            "afterMs": 100
+          },
+          {
+            "atMs": 184,
+            "readyMs": 192
+          }
+        ],
+        "elapsedMs": 196,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 263.648,
+          "targetMs": 400,
+          "observedMs": 316.538,
+          "receiptMs": 133.049,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 219.56770000000142,
+      "outcome": {
+        "at": 412.4764,
+        "ready": 420.32390000000004,
+        "view": {
+          "token": 42183,
+          "x": 265
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 109.0197,
+        "report": "refused",
+        "Start": -1,
+        "actual": 264.9478288
+      }
+    },
+    {
+      "seed": 21370730,
+      "condition": "silent",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 128.128,
+        "v": -186.56
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 128.128,
+            "v": -186.56
+          },
+          "key": "lane",
+          "atMs": 221.0531,
+          "frame": {
+            "atMs": 211.7589,
+            "readyMs": 221.0531,
+            "x": 88,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 128.128,
+            "v": -186.56
+          },
+          "key": "lane",
+          "atMs": 348.8403,
+          "frame": {
+            "atMs": 335.0648,
+            "readyMs": 348.8403,
+            "x": 64,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 96,
+            "afterMs": 100
+          },
+          {
+            "atMs": 209,
+            "readyMs": 223
+          }
+        ],
+        "elapsedMs": 226,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 53.504,
+          "targetMs": 400,
+          "observedMs": 335.0648,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 250.0560999999998,
+      "outcome": {
+        "at": 400.0009,
+        "ready": 416.8267,
+        "view": {
+          "token": 52305,
+          "x": 52
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 101.9461,
+        "report": null,
+        "Start": -1,
+        "actual": 51.99982899999999
+      }
+    },
+    {
+      "seed": 21370730,
+      "condition": "silent",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 128.128,
+        "v": -186.56
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 128.128,
+            "v": -186.56
+          },
+          "key": "lane",
+          "atMs": 216.84650000000002,
+          "frame": {
+            "atMs": 208.8916,
+            "readyMs": 216.84650000000002,
+            "x": 88,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 128.128,
+            "v": -186.56
+          },
+          "key": "lane",
+          "atMs": 341.86150000000004,
+          "frame": {
+            "atMs": 332.9595,
+            "readyMs": 341.86150000000004,
+            "x": 65,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 93,
+            "afterMs": 100
+          },
+          {
+            "atMs": 209,
+            "readyMs": 218
+          }
+        ],
+        "elapsedMs": 221,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 53.504,
+          "targetMs": 400,
+          "observedMs": 332.9595,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 243.0607,
+      "outcome": {
+        "at": 402.9597,
+        "ready": 412.6349,
+        "view": {
+          "token": 52305,
+          "x": 51
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 102.05470000000001,
+        "report": null,
+        "Start": -1,
+        "actual": 51.437657
+      }
+    },
+    {
+      "seed": 21370801,
+      "condition": "late",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 137.98399999999998,
+        "v": -171.976992
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 137.98399999999998,
+            "v": -171.976992
+          },
+          "key": "lane",
+          "atMs": 220.2442,
+          "frame": {
+            "atMs": 212.16510000000002,
+            "readyMs": 220.2442,
+            "x": 102,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 137.98399999999998,
+            "v": -171.976992
+          },
+          "key": "lane",
+          "atMs": 332.0186,
+          "frame": {
+            "atMs": 323.8961,
+            "readyMs": 332.0186,
+            "x": 90,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 323.8949,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 84,
+            "afterMs": 100
+          },
+          {
+            "atMs": 187,
+            "readyMs": 196
+          }
+        ],
+        "elapsedMs": 199,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 90,
+          "targetMs": 400,
+          "observedMs": 323.8961,
+          "receiptMs": 323.8949,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 222.4969999999994,
+      "outcome": {
+        "at": 403.2919,
+        "ready": 410.4703,
+        "view": {
+          "token": 62426,
+          "x": 90
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 113.0965,
+        "report": "applied",
+        "Start": 247.0965,
+        "actual": 90.0179985
+      }
+    },
+    {
+      "seed": 21370801,
+      "condition": "late",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 137.98399999999998,
+        "v": -171.976992
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 137.98399999999998,
+            "v": -171.976992
+          },
+          "key": "lane",
+          "atMs": 216.3271,
+          "frame": {
+            "atMs": 204.0377,
+            "readyMs": 216.3271,
+            "x": 103,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 137.98399999999998,
+            "v": -171.976992
+          },
+          "key": "lane",
+          "atMs": 341.4202,
+          "frame": {
+            "atMs": 330.50280000000004,
+            "readyMs": 341.4202,
+            "x": 91,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 330.5013,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 81,
+            "afterMs": 100
+          },
+          {
+            "atMs": 195,
+            "readyMs": 206
+          }
+        ],
+        "elapsedMs": 210,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 91,
+          "targetMs": 400,
+          "observedMs": 330.50280000000004,
+          "receiptMs": 330.5013,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 237.505799999999,
+      "outcome": {
+        "at": 400.00030000000004,
+        "ready": 412.8788,
+        "view": {
+          "token": 62426,
+          "x": 91
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 107.51020000000001,
+        "report": "applied",
+        "Start": 241.5102,
+        "actual": 90.9732558
+      }
+    },
+    {
+      "seed": 21370872,
+      "condition": "lateMissing",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 148.016,
+        "v": 151.611328
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 148.016,
+            "v": 151.611328
+          },
+          "key": "lane",
+          "atMs": 224.833,
+          "frame": {
+            "atMs": 214.1438,
+            "readyMs": 224.833,
+            "x": 180,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 148.016,
+            "v": 151.611328
+          },
+          "key": "lane",
+          "atMs": 342.1969,
+          "frame": {
+            "atMs": 333.688,
+            "readyMs": 342.1969,
+            "x": 189,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 98,
+            "afterMs": 100
+          },
+          {
+            "atMs": 206,
+            "readyMs": 215
+          }
+        ],
+        "elapsedMs": 219,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 189,
+          "targetMs": 400,
+          "observedMs": 333.688,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 244.77520000000004,
+      "outcome": {
+        "at": 406.4103,
+        "ready": 420.4252,
+        "view": {
+          "token": 7013,
+          "x": 189
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 101.01830000000001,
+        "report": null,
+        "Start": 238.0183,
+        "actual": 189.1502633
+      }
+    },
+    {
+      "seed": 21370872,
+      "condition": "lateMissing",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 148.016,
+        "v": 151.611328
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 148.016,
+            "v": 151.611328
+          },
+          "key": "lane",
+          "atMs": 224.2118,
+          "frame": {
+            "atMs": 212.1518,
+            "readyMs": 224.2118,
+            "x": 180,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 148.016,
+            "v": 151.611328
+          },
+          "key": "lane",
+          "atMs": 340.483,
+          "frame": {
+            "atMs": 326.6685,
+            "readyMs": 340.483,
+            "x": 189,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 95,
+            "afterMs": 100
+          },
+          {
+            "atMs": 197,
+            "readyMs": 211
+          }
+        ],
+        "elapsedMs": 215,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 189,
+          "targetMs": 400,
+          "observedMs": 326.6685,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 241.28479999999945,
+      "outcome": {
+        "at": 400.0002,
+        "ready": 408.1026,
+        "view": {
+          "token": 7013,
+          "x": 189
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 102.867,
+        "report": null,
+        "Start": 239.86700000000002,
+        "actual": 189.429417
+      }
+    },
+    {
+      "seed": 21370943,
+      "condition": "ok",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 158.048,
+        "v": -131.748672
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 158.048,
+            "v": -131.748672
+          },
+          "key": "lane",
+          "atMs": 228.5916,
+          "frame": {
+            "atMs": 213.1352,
+            "readyMs": 228.5916,
+            "x": 171,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 49.7004,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 203
+          }
+        ],
+        "elapsedMs": 221,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 195.619,
+          "targetMs": 400,
+          "observedMs": 213.1352,
+          "receiptMs": 49.7004,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 245.92779999999948,
+      "outcome": {
+        "at": 400.0002,
+        "ready": 407.06010000000003,
+        "view": {
+          "token": 17135,
+          "x": 196
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.6576000000000001,
+        "report": "applied",
+        "Start": 19.6576,
+        "actual": 195.948735
+      }
+    },
+    {
+      "seed": 21370943,
+      "condition": "ok",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 158.048,
+        "v": -131.748672
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 158.048,
+            "v": -131.748672
+          },
+          "key": "lane",
+          "atMs": 214.53470000000002,
+          "frame": {
+            "atMs": 202.4897,
+            "readyMs": 214.53470000000002,
+            "x": 170,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 29.1768,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 158.048,
+            "v": -131.748672
+          },
+          "key": "lane",
+          "atMs": 343.7652,
+          "frame": {
+            "atMs": 331.7497,
+            "readyMs": 343.7652,
+            "x": 187,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 29.1768,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 186,
+            "afterMs": 100
+          },
+          {
+            "atMs": 303,
+            "readyMs": 315
+          }
+        ],
+        "elapsedMs": 318,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 195.992,
+          "targetMs": 400,
+          "observedMs": 331.7497,
+          "receiptMs": 29.1768,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 346.8152000000009,
+      "outcome": {
+        "at": 412.20570000000004,
+        "ready": 423.0777,
+        "view": {
+          "token": 17135,
+          "x": 198
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.7305,
+        "report": "applied",
+        "Start": 19.7305,
+        "actual": 197.5285557
+      }
+    },
+    {
+      "seed": 21371014,
+      "condition": "missing",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 167.904,
+        "v": 111.131328
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 167.904,
+            "v": 111.131328
+          },
+          "key": "lane",
+          "atMs": 217.2349,
+          "frame": {
+            "atMs": 204.73590000000002,
+            "readyMs": 217.2349,
+            "x": 158,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 167.904,
+            "v": 111.131328
+          },
+          "key": "lane",
+          "atMs": 341.36920000000003,
+          "frame": {
+            "atMs": 333.0631,
+            "readyMs": 341.36920000000003,
+            "x": 144,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 190,
+            "afterMs": 100
+          },
+          {
+            "atMs": 306,
+            "readyMs": 314
+          }
+        ],
+        "elapsedMs": 317,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 136.561,
+          "targetMs": 400,
+          "observedMs": 333.0631,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 343.9218000000001,
+      "outcome": {
+        "at": 412.75820000000004,
+        "ready": 425.32590000000005,
+        "view": {
+          "token": 27257,
+          "x": 135
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.7257,
+        "report": null,
+        "Start": 21.7257,
+        "actual": 135.1099452
+      }
+    },
+    {
+      "seed": 21371014,
+      "condition": "missing",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 167.904,
+        "v": 111.131328
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 167.904,
+            "v": 111.131328
+          },
+          "key": "lane",
+          "atMs": 211.0644,
+          "frame": {
+            "atMs": 202.5975,
+            "readyMs": 211.0644,
+            "x": 158,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 187
+          }
+        ],
+        "elapsedMs": 206,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 136.062,
+          "targetMs": 400,
+          "observedMs": 202.5975,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 230.09990000000107,
+      "outcome": {
+        "at": 410.33700000000005,
+        "ready": 419.4216,
+        "view": {
+          "token": 27257,
+          "x": 135
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.3488,
+        "report": null,
+        "Start": 21.3488,
+        "actual": 135.2950266
+      }
+    },
+    {
+      "seed": 21371085,
+      "condition": "refused",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 178.112,
+        "v": 94.28566400000001
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 178.112,
+            "v": 94.28566400000001
+          },
+          "key": "lane",
+          "atMs": 212.4208,
+          "frame": {
+            "atMs": 202.94410000000002,
+            "readyMs": 212.4208,
+            "x": 197,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 30.668100000000003,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 182
+          }
+        ],
+        "elapsedMs": 197,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 215.826,
+          "targetMs": 400,
+          "observedMs": 202.94410000000002,
+          "receiptMs": 30.668100000000003,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 226.84209999999985,
+      "outcome": {
+        "at": 404.53270000000003,
+        "ready": 411.80580000000003,
+        "view": {
+          "token": 37379,
+          "x": 215
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.40280000000000005,
+        "report": "refused",
+        "Start": -1,
+        "actual": 215.2170084
+      }
+    },
+    {
+      "seed": 21371085,
+      "condition": "refused",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 178.112,
+        "v": 94.28566400000001
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 178.112,
+            "v": 94.28566400000001
+          },
+          "key": "lane",
+          "atMs": 214.5354,
+          "frame": {
+            "atMs": 203.2879,
+            "readyMs": 214.5354,
+            "x": 197,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 27.3032,
+            "value": "refused"
+          }
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 178.112,
+            "v": 94.28566400000001
+          },
+          "key": "lane",
+          "atMs": 329.481,
+          "frame": {
+            "atMs": 319.0097,
+            "readyMs": 329.481,
+            "x": 207,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 27.3032,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 188,
+            "afterMs": 100
+          },
+          {
+            "atMs": 292,
+            "readyMs": 302
+          }
+        ],
+        "elapsedMs": 306,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 215.826,
+          "targetMs": 400,
+          "observedMs": 319.0097,
+          "receiptMs": 27.3032,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 332.78759999999966,
+      "outcome": {
+        "at": 411.1428,
+        "ready": 420.54900000000004,
+        "view": {
+          "token": 37379,
+          "x": 216
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.3019,
+        "report": "refused",
+        "Start": -1,
+        "actual": 215.8251376
+      }
+    },
+    {
+      "seed": 21371156,
+      "condition": "silent",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 187.968,
+        "v": -187.816992
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 187.968,
+            "v": -187.816992
+          },
+          "key": "lane",
+          "atMs": 212.5094,
+          "frame": {
+            "atMs": 202.0243,
+            "readyMs": 212.5094,
+            "x": 150,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 187.968,
+            "v": -187.816992
+          },
+          "key": "lane",
+          "atMs": 337.3535,
+          "frame": {
+            "atMs": 326.6222,
+            "readyMs": 337.3535,
+            "x": 126,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 188,
+            "afterMs": 100
+          },
+          {
+            "atMs": 302,
+            "readyMs": 313
+          }
+        ],
+        "elapsedMs": 316,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 112.841,
+          "targetMs": 400,
+          "observedMs": 326.6222,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 340.2654999999995,
+      "outcome": {
+        "at": 413.6521,
+        "ready": 429.79380000000003,
+        "view": {
+          "token": 47500,
+          "x": 109
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.6233000000000001,
+        "report": null,
+        "Start": -1,
+        "actual": 109.40610099999999
+      }
+    },
+    {
+      "seed": 21371156,
+      "condition": "silent",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 187.968,
+        "v": -187.816992
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 187.968,
+            "v": -187.816992
+          },
+          "key": "lane",
+          "atMs": 212.0372,
+          "frame": {
+            "atMs": 202.0012,
+            "readyMs": 212.0372,
+            "x": 150,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 187.968,
+            "v": -187.816992
+          },
+          "key": "lane",
+          "atMs": 328.445,
+          "frame": {
+            "atMs": 319.1668,
+            "readyMs": 328.445,
+            "x": 127,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 187,
+            "afterMs": 100
+          },
+          {
+            "atMs": 294,
+            "readyMs": 304
+          }
+        ],
+        "elapsedMs": 308,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 112.841,
+          "targetMs": 400,
+          "observedMs": 319.1668,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 332.4824000000008,
+      "outcome": {
+        "at": 403.1358,
+        "ready": 411.58610000000004,
+        "view": {
+          "token": 47500,
+          "x": 111
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.38020000000000004,
+        "report": null,
+        "Start": -1,
+        "actual": 111.40419800000001
+      }
+    },
+    {
+      "seed": 21371227,
+      "condition": "late",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 198,
+        "v": 172.228672
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 198,
+            "v": 172.228672
+          },
+          "key": "lane",
+          "atMs": 207.4225,
+          "frame": {
+            "atMs": 200.00070000000002,
+            "readyMs": 207.4225,
+            "x": 228,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 170.3075,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 198,
+            "v": 172.228672
+          },
+          "key": "lane",
+          "atMs": 278.9048,
+          "frame": {
+            "atMs": 267.3659,
+            "readyMs": 278.9048,
+            "x": 218,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 170.3075,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 182,
+            "afterMs": 50
+          },
+          {
+            "atMs": 241,
+            "readyMs": 253
+          }
+        ],
+        "elapsedMs": 256,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 195.157,
+          "targetMs": 400,
+          "observedMs": 267.3659,
+          "receiptMs": 170.3075,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 281.71949999999924,
+      "outcome": {
+        "at": 411.19750000000005,
+        "ready": 421.01980000000003,
+        "view": {
+          "token": 57622,
+          "x": 194
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.9380000000000001,
+        "report": "applied",
+        "Start": 153.938,
+        "actual": 193.69534499999997
+      }
+    },
+    {
+      "seed": 21371227,
+      "condition": "late",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 198,
+        "v": 172.228672
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 198,
+            "v": 172.228672
+          },
+          "key": "lane",
+          "atMs": 212.0413,
+          "frame": {
+            "atMs": 200.0002,
+            "readyMs": 212.0413,
+            "x": 228,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 168.0755,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 198,
+            "v": 172.228672
+          },
+          "key": "lane",
+          "atMs": 332.8542,
+          "frame": {
+            "atMs": 323.45660000000004,
+            "readyMs": 332.8542,
+            "x": 208,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 168.0755,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 186,
+            "afterMs": 100
+          },
+          {
+            "atMs": 297,
+            "readyMs": 307
+          }
+        ],
+        "elapsedMs": 310,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 194.817,
+          "targetMs": 400,
+          "observedMs": 323.45660000000004,
+          "receiptMs": 168.0755,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 335.8698000000004,
+      "outcome": {
+        "at": 407.8517,
+        "ready": 421.30620000000005,
+        "view": {
+          "token": 57622,
+          "x": 194
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.4187,
+        "report": "applied",
+        "Start": 153.4187,
+        "actual": 194.087569
+      }
+    },
+    {
+      "seed": 21371298,
+      "condition": "lateMissing",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 209.088,
+        "v": -152.365664
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 209.088,
+            "v": -152.365664
+          },
+          "key": "lane",
+          "atMs": 216.2793,
+          "frame": {
+            "atMs": 206.45170000000002,
+            "readyMs": 216.2793,
+            "x": 187,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 209.088,
+            "v": -152.365664
+          },
+          "key": "lane",
+          "atMs": 328.0527,
+          "frame": {
+            "atMs": 320.23670000000004,
+            "readyMs": 328.0527,
+            "x": 204,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 190,
+            "afterMs": 100
+          },
+          {
+            "atMs": 294,
+            "readyMs": 302
+          }
+        ],
+        "elapsedMs": 306,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 216.153,
+          "targetMs": 400,
+          "observedMs": 320.23670000000004,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 331.5555000000022,
+      "outcome": {
+        "at": 400.0022,
+        "ready": 415.45140000000004,
+        "view": {
+          "token": 2209,
+          "x": 216
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.6426000000000001,
+        "report": null,
+        "Start": 156.6426,
+        "actual": 215.70755
+      }
+    },
+    {
+      "seed": 21371298,
+      "condition": "lateMissing",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 209.088,
+        "v": -152.365664
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 209.088,
+            "v": -152.365664
+          },
+          "key": "lane",
+          "atMs": 211.7443,
+          "frame": {
+            "atMs": 202.6442,
+            "readyMs": 211.7443,
+            "x": 186,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 184
+          }
+        ],
+        "elapsedMs": 201,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 216.07,
+          "targetMs": 400,
+          "observedMs": 202.6442,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 228.5097999999998,
+      "outcome": {
+        "at": 404.2042,
+        "ready": 416.2898,
+        "view": {
+          "token": 2209,
+          "x": 216
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.4314,
+        "report": null,
+        "Start": 156.4314,
+        "actual": 216.40121
+      }
+    },
+    {
+      "seed": 21371369,
+      "condition": "ok",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 218.944,
+        "v": -131.748672
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 218.944,
+            "v": -131.748672
+          },
+          "key": "lane",
+          "atMs": 224.38060000000002,
+          "frame": {
+            "atMs": 213.61870000000002,
+            "readyMs": 224.38060000000002,
+            "x": 212,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 49.404900000000005,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 195
+          }
+        ],
+        "elapsedMs": 213,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 212,
+          "targetMs": 400,
+          "observedMs": 213.61870000000002,
+          "receiptMs": 49.404900000000005,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 241.51080000000002,
+      "outcome": {
+        "at": 400.7434,
+        "ready": 412.0742,
+        "view": {
+          "token": 12331,
+          "x": 212
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.8299000000000001,
+        "report": "applied",
+        "Start": 30.8299,
+        "actual": 212.0792831
+      }
+    },
+    {
+      "seed": 21371369,
+      "condition": "ok",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 218.944,
+        "v": -131.748672
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 218.944,
+            "v": -131.748672
+          },
+          "key": "lane",
+          "atMs": 219.7356,
+          "frame": {
+            "atMs": 211.0584,
+            "readyMs": 219.7356,
+            "x": 212,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 51.817,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 218.944,
+            "v": -131.748672
+          },
+          "key": "lane",
+          "atMs": 337.1298,
+          "frame": {
+            "atMs": 324.40340000000003,
+            "readyMs": 337.1298,
+            "x": 212,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 51.817,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 195,
+            "afterMs": 100
+          },
+          {
+            "atMs": 299,
+            "readyMs": 312
+          }
+        ],
+        "elapsedMs": 316,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 212,
+          "targetMs": 400,
+          "observedMs": 324.40340000000003,
+          "receiptMs": 51.817,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 339.988400000002,
+      "outcome": {
+        "at": 406.872,
+        "ready": 415.73670000000004,
+        "view": {
+          "token": 12331,
+          "x": 212
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.9766,
+        "report": "applied",
+        "Start": 30.9766,
+        "actual": 212.06006539999998
+      }
+    },
+    {
+      "seed": 21371440,
+      "condition": "missing",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 229.152,
+        "v": 112.388672
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 229.152,
+            "v": 112.388672
+          },
+          "key": "lane",
+          "atMs": 212.1438,
+          "frame": {
+            "atMs": 202.3725,
+            "readyMs": 212.1438,
+            "x": 235,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 229.152,
+            "v": 112.388672
+          },
+          "key": "lane",
+          "atMs": 348.7642,
+          "frame": {
+            "atMs": 337.2309,
+            "readyMs": 348.7642,
+            "x": 235,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 187,
+            "afterMs": 100
+          },
+          {
+            "atMs": 312,
+            "readyMs": 323
+          }
+        ],
+        "elapsedMs": 327,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 235,
+          "targetMs": 400,
+          "observedMs": 337.2309,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 351.6373999999996,
+      "outcome": {
+        "at": 400.6843,
+        "ready": 410.9599,
+        "view": {
+          "token": 22452,
+          "x": 235
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.5734,
+        "report": null,
+        "Start": 32.5734,
+        "actual": 235.1131474
+      }
+    },
+    {
+      "seed": 21371440,
+      "condition": "missing",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 229.152,
+        "v": 112.388672
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 229.152,
+            "v": 112.388672
+          },
+          "key": "lane",
+          "atMs": 215.97060000000002,
+          "frame": {
+            "atMs": 200.00060000000002,
+            "readyMs": 215.97060000000002,
+            "x": 235,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 188
+          }
+        ],
+        "elapsedMs": 206,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 235,
+          "targetMs": 400,
+          "observedMs": 200.00060000000002,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 233.75949999999648,
+      "outcome": {
+        "at": 410.918,
+        "ready": 420.1481,
+        "view": {
+          "token": 22452,
+          "x": 235
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.3708,
+        "report": null,
+        "Start": 32.3708,
+        "actual": 235.0906588
+      }
+    },
+    {
+      "seed": 21371511,
+      "condition": "refused",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 129.888,
+        "v": -92.27433599999999
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 129.888,
+            "v": -92.27433599999999
+          },
+          "key": "lane",
+          "atMs": 220.36440000000002,
+          "frame": {
+            "atMs": 207.74550000000002,
+            "readyMs": 220.36440000000002,
+            "x": 111,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 28.0102,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 193
+          }
+        ],
+        "elapsedMs": 208,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 92.978,
+          "targetMs": 400,
+          "observedMs": 207.74550000000002,
+          "receiptMs": 28.0102,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 235.04339999999866,
+      "outcome": {
+        "at": 407.85380000000004,
+        "ready": 417.7873,
+        "view": {
+          "token": 32574,
+          "x": 93
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.6487,
+        "report": "refused",
+        "Start": -1,
+        "actual": 92.88530420000001
+      }
+    },
+    {
+      "seed": 21371511,
+      "condition": "refused",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 129.888,
+        "v": -92.27433599999999
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 129.888,
+            "v": -92.27433599999999
+          },
+          "key": "lane",
+          "atMs": 216.2992,
+          "frame": {
+            "atMs": 206.9686,
+            "readyMs": 216.2992,
+            "x": 111,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 25.9362,
+            "value": "refused"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 129.888,
+            "v": -92.27433599999999
+          },
+          "key": "lane",
+          "atMs": 328.6823,
+          "frame": {
+            "atMs": 318.4114,
+            "readyMs": 328.6823,
+            "x": 101,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 25.9362,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 191,
+            "afterMs": 100
+          },
+          {
+            "atMs": 293,
+            "readyMs": 303
+          }
+        ],
+        "elapsedMs": 307,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 92.978,
+          "targetMs": 400,
+          "observedMs": 318.4114,
+          "receiptMs": 25.9362,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 332.05179999999746,
+      "outcome": {
+        "at": 409.4886,
+        "ready": 421.2606,
+        "view": {
+          "token": 32574,
+          "x": 93
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.434,
+        "report": "refused",
+        "Start": -1,
+        "actual": 92.7365374
+      }
+    },
+    {
+      "seed": 21371582,
+      "condition": "silent",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 140.096,
+        "v": 189.074336
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 140.096,
+            "v": 189.074336
+          },
+          "key": "lane",
+          "atMs": 216.2785,
+          "frame": {
+            "atMs": 208.013,
+            "readyMs": 216.2785,
+            "x": 179,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 140.096,
+            "v": 189.074336
+          },
+          "key": "lane",
+          "atMs": 341.833,
+          "frame": {
+            "atMs": 331.9676,
+            "readyMs": 341.833,
+            "x": 203,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 188,
+            "afterMs": 100
+          },
+          {
+            "atMs": 304,
+            "readyMs": 314
+          }
+        ],
+        "elapsedMs": 317,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 215.726,
+          "targetMs": 400,
+          "observedMs": 331.9676,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 345.02250000000276,
+      "outcome": {
+        "at": 411.2144,
+        "ready": 421.08180000000004,
+        "view": {
+          "token": 42696,
+          "x": 218
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.4781,
+        "report": null,
+        "Start": -1,
+        "actual": 217.7195216
+      }
+    },
+    {
+      "seed": 21371582,
+      "condition": "silent",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 140.096,
+        "v": 189.074336
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 140.096,
+            "v": 189.074336
+          },
+          "key": "lane",
+          "atMs": 223.4756,
+          "frame": {
+            "atMs": 212.61880000000002,
+            "readyMs": 223.4756,
+            "x": 180,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 140.096,
+            "v": 189.074336
+          },
+          "key": "lane",
+          "atMs": 348.30760000000004,
+          "frame": {
+            "atMs": 338.9835,
+            "readyMs": 348.30760000000004,
+            "x": 204,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 198,
+            "afterMs": 100
+          },
+          {
+            "atMs": 313,
+            "readyMs": 322
+          }
+        ],
+        "elapsedMs": 326,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 215.726,
+          "targetMs": 400,
+          "observedMs": 338.9835,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 351.77600000000166,
+      "outcome": {
+        "at": 407.3496,
+        "ready": 420.5421,
+        "view": {
+          "token": 42696,
+          "x": 217
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.39780000000000004,
+        "report": null,
+        "Start": -1,
+        "actual": 216.9890744
+      }
+    },
+    {
+      "seed": 21371653,
+      "condition": "late",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 149.952,
+        "v": 172.98300799999998
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 149.952,
+            "v": 172.98300799999998
+          },
+          "key": "lane",
+          "atMs": 215.36030000000002,
+          "frame": {
+            "atMs": 204.50320000000002,
+            "readyMs": 215.36030000000002,
+            "x": 183,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 188.73000000000002,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 149.952,
+            "v": 172.98300799999998
+          },
+          "key": "lane",
+          "atMs": 286.358,
+          "frame": {
+            "atMs": 274.0871,
+            "readyMs": 286.358,
+            "x": 184,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 188.73000000000002,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 190,
+            "afterMs": 50
+          },
+          {
+            "atMs": 248,
+            "readyMs": 261
+          }
+        ],
+        "elapsedMs": 264,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 184,
+          "targetMs": 400,
+          "observedMs": 274.0871,
+          "receiptMs": 188.73000000000002,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 289.65989999999874,
+      "outcome": {
+        "at": 408.93030000000005,
+        "ready": 419.8149,
+        "view": {
+          "token": 52818,
+          "x": 184
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.5261,
+        "report": "applied",
+        "Start": 172.5261,
+        "actual": 183.66443700000002
+      }
+    },
+    {
+      "seed": 21371653,
+      "condition": "late",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 149.952,
+        "v": 172.98300799999998
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 149.952,
+            "v": 172.98300799999998
+          },
+          "key": "lane",
+          "atMs": 211.93460000000002,
+          "frame": {
+            "atMs": 200.0012,
+            "readyMs": 211.93460000000002,
+            "x": 183,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 184.2845,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 149.952,
+            "v": 172.98300799999998
+          },
+          "key": "lane",
+          "atMs": 341.6716,
+          "frame": {
+            "atMs": 330.5958,
+            "readyMs": 341.6716,
+            "x": 184,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 184.2845,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 184,
+            "afterMs": 100
+          },
+          {
+            "atMs": 303,
+            "readyMs": 314
+          }
+        ],
+        "elapsedMs": 317,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 184,
+          "targetMs": 400,
+          "observedMs": 330.5958,
+          "receiptMs": 184.2845,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 344.64810000000216,
+      "outcome": {
+        "at": 400.11240000000004,
+        "ready": 412.6626,
+        "view": {
+          "token": 52818,
+          "x": 184
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.5919,
+        "report": "applied",
+        "Start": 172.5919,
+        "actual": 183.675623
+      }
+    },
+    {
+      "seed": 21371724,
+      "condition": "lateMissing",
+      "action": "brake",
+      "policy": "wait100",
+      "state": {
+        "x": 159.98399999999998,
+        "v": -147.085664
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 159.98399999999998,
+            "v": -147.085664
+          },
+          "key": "lane",
+          "atMs": 212.36180000000002,
+          "frame": {
+            "atMs": 202.39540000000002,
+            "readyMs": 212.36180000000002,
+            "x": 130,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 159.98399999999998,
+            "v": -147.085664
+          },
+          "key": "lane",
+          "atMs": 324.54630000000003,
+          "frame": {
+            "atMs": 313.7975,
+            "readyMs": 324.54630000000003,
+            "x": 130,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 187,
+            "afterMs": 100
+          },
+          {
+            "atMs": 288,
+            "readyMs": 299
+          }
+        ],
+        "elapsedMs": 303,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 130,
+          "targetMs": 400,
+          "observedMs": 313.7975,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 328.30379999999786,
+      "outcome": {
+        "at": 408.2962,
+        "ready": 416.5104,
+        "view": {
+          "token": 62939,
+          "x": 130
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.5311,
+        "report": null,
+        "Start": 175.5311,
+        "actual": 129.770335
+      }
+    },
+    {
+      "seed": 21371724,
+      "condition": "lateMissing",
+      "action": "brake",
+      "policy": "adaptive",
+      "state": {
+        "x": 159.98399999999998,
+        "v": -147.085664
+      },
+      "samples": [
+        {
+          "action": "brake",
+          "state": {
+            "x": 159.98399999999998,
+            "v": -147.085664
+          },
+          "key": "lane",
+          "atMs": 225.3607,
+          "frame": {
+            "atMs": 213.1073,
+            "readyMs": 225.3607,
+            "x": 130,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "brake",
+          "state": {
+            "x": 159.98399999999998,
+            "v": -147.085664
+          },
+          "key": "lane",
+          "atMs": 351.7724,
+          "frame": {
+            "atMs": 339.5894,
+            "readyMs": 351.7724,
+            "x": 130,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 200,
+            "afterMs": 100
+          },
+          {
+            "atMs": 314,
+            "readyMs": 326
+          }
+        ],
+        "elapsedMs": 329,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 130,
+          "targetMs": 400,
+          "observedMs": 339.5894,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 354.5707000000002,
+      "outcome": {
+        "at": 403.0797,
+        "ready": 412.02320000000003,
+        "view": {
+          "token": 62939,
+          "x": 130
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.6187,
+        "report": null,
+        "Start": 175.6187,
+        "actual": 129.757195
+      }
+    },
+    {
+      "seed": 21371795,
+      "condition": "ok",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 170.016,
+        "v": 133.256992
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 170.016,
+            "v": 133.256992
+          },
+          "key": "lane",
+          "atMs": 224.33100000000002,
+          "frame": {
+            "atMs": 212.9846,
+            "readyMs": 224.33100000000002,
+            "x": 192,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 164.88060000000002,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 93
+          }
+        ],
+        "elapsedMs": 111,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 192,
+          "targetMs": 400,
+          "observedMs": 212.9846,
+          "receiptMs": 164.88060000000002,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 138.9248000000007,
+      "outcome": {
+        "at": 401.9085,
+        "ready": 411.37030000000004,
+        "view": {
+          "token": 7526,
+          "x": 192
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 103.1717,
+        "report": "applied",
+        "Start": 144.1717,
+        "actual": 192.252321
+      }
+    },
+    {
+      "seed": 21371795,
+      "condition": "ok",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 170.016,
+        "v": 133.256992
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 170.016,
+            "v": 133.256992
+          },
+          "key": "lane",
+          "atMs": 220.98770000000002,
+          "frame": {
+            "atMs": 209.69140000000002,
+            "readyMs": 220.98770000000002,
+            "x": 192,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 161.786,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 170.016,
+            "v": 133.256992
+          },
+          "key": "lane",
+          "atMs": 333.3509,
+          "frame": {
+            "atMs": 322.55170000000004,
+            "readyMs": 333.3509,
+            "x": 192,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 161.786,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 95,
+            "afterMs": 100
+          },
+          {
+            "atMs": 196,
+            "readyMs": 207
+          }
+        ],
+        "elapsedMs": 211,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 192,
+          "targetMs": 400,
+          "observedMs": 322.55170000000004,
+          "receiptMs": 161.786,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 236.27379999999903,
+      "outcome": {
+        "at": 400.7067,
+        "ready": 413.1634,
+        "view": {
+          "token": 7526,
+          "x": 192
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 100.7569,
+        "report": "applied",
+        "Start": 141.7569,
+        "actual": 191.938397
+      }
+    },
+    {
+      "seed": 21371866,
+      "condition": "missing",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 179.87199999999999,
+        "v": -108.11433599999998
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 179.87199999999999,
+            "v": -108.11433599999998
+          },
+          "key": "lane",
+          "atMs": 211.8708,
+          "frame": {
+            "atMs": 201.2022,
+            "readyMs": 211.8708,
+            "x": 160,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 179.87199999999999,
+            "v": -108.11433599999998
+          },
+          "key": "lane",
+          "atMs": 328.08590000000004,
+          "frame": {
+            "atMs": 313.9959,
+            "readyMs": 328.08590000000004,
+            "x": 160,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 77,
+            "afterMs": 100
+          },
+          {
+            "atMs": 178,
+            "readyMs": 193
+          }
+        ],
+        "elapsedMs": 196,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 160,
+          "targetMs": 400,
+          "observedMs": 313.9959,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 225.3191999999981,
+      "outcome": {
+        "at": 407.62530000000004,
+        "ready": 415.71270000000004,
+        "view": {
+          "token": 17648,
+          "x": 160
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 106.599,
+        "report": null,
+        "Start": 149.599,
+        "actual": 160.46411
+      }
+    },
+    {
+      "seed": 21371866,
+      "condition": "missing",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 179.87199999999999,
+        "v": -108.11433599999998
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 179.87199999999999,
+            "v": -108.11433599999998
+          },
+          "key": "lane",
+          "atMs": 233.58700000000002,
+          "frame": {
+            "atMs": 211.78560000000002,
+            "readyMs": 233.58700000000002,
+            "x": 161,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 179.87199999999999,
+            "v": -108.11433599999998
+          },
+          "key": "lane",
+          "atMs": 272.5074,
+          "frame": {
+            "atMs": 259.88190000000003,
+            "readyMs": 272.5074,
+            "x": 161,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 107,
+            "afterMs": 20
+          },
+          {
+            "atMs": 133,
+            "readyMs": 146
+          }
+        ],
+        "elapsedMs": 149,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 161,
+          "targetMs": 400,
+          "observedMs": 259.88190000000003,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 174.73760000000038,
+      "outcome": {
+        "at": 405.0229,
+        "ready": 416.32910000000004,
+        "view": {
+          "token": 17648,
+          "x": 161
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 101.5198,
+        "report": null,
+        "Start": 144.5198,
+        "actual": 161.02282200000002
+      }
+    },
+    {
+      "seed": 21371937,
+      "condition": "refused",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 190.07999999999998,
+        "v": -90.765664
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 190.07999999999998,
+            "v": -90.765664
+          },
+          "key": "lane",
+          "atMs": 216.1524,
+          "frame": {
+            "atMs": 204.46550000000002,
+            "readyMs": 216.1524,
+            "x": 171,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 136.6502,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 80
+          }
+        ],
+        "elapsedMs": 97,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 153.774,
+          "targetMs": 400,
+          "observedMs": 204.46550000000002,
+          "receiptMs": 136.6502,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 123.00599999999758,
+      "outcome": {
+        "at": 414.70340000000004,
+        "ready": 424.208,
+        "view": {
+          "token": 27770,
+          "x": 152
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 110.78240000000001,
+        "report": "refused",
+        "Start": -1,
+        "actual": 152.2619906
+      }
+    },
+    {
+      "seed": 21371937,
+      "condition": "refused",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 190.07999999999998,
+        "v": -90.765664
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 190.07999999999998,
+            "v": -90.765664
+          },
+          "key": "lane",
+          "atMs": 212.7219,
+          "frame": {
+            "atMs": 200.00240000000002,
+            "readyMs": 212.7219,
+            "x": 172,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 128.37120000000002,
+            "value": "refused"
+          }
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 190.07999999999998,
+            "v": -90.765664
+          },
+          "key": "lane",
+          "atMs": 336.73810000000003,
+          "frame": {
+            "atMs": 326.4715,
+            "readyMs": 336.73810000000003,
+            "x": 160,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 128.37120000000002,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 85,
+            "afterMs": 100
+          },
+          {
+            "atMs": 198,
+            "readyMs": 209
+          }
+        ],
+        "elapsedMs": 212,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 153.774,
+          "targetMs": 400,
+          "observedMs": 326.4715,
+          "receiptMs": 128.37120000000002,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 235.8777000000009,
+      "outcome": {
+        "at": 405.6413,
+        "ready": 416.05600000000004,
+        "view": {
+          "token": 27770,
+          "x": 153
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 104.3901,
+        "report": "refused",
+        "Start": -1,
+        "actual": 153.0866417
+      }
+    },
+    {
+      "seed": 21372008,
+      "condition": "silent",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 199.93599999999998,
+        "v": 188.06867199999996
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 199.93599999999998,
+            "v": 188.06867199999996
+          },
+          "key": "lane",
+          "atMs": 212.2341,
+          "frame": {
+            "atMs": 200.09290000000001,
+            "readyMs": 212.2341,
+            "x": 238,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 199.93599999999998,
+            "v": 188.06867199999996
+          },
+          "key": "lane",
+          "atMs": 341.1254,
+          "frame": {
+            "atMs": 325.90930000000003,
+            "readyMs": 341.1254,
+            "x": 262,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 81,
+            "afterMs": 100
+          },
+          {
+            "atMs": 194,
+            "readyMs": 209
+          }
+        ],
+        "elapsedMs": 213,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 275.163,
+          "targetMs": 400,
+          "observedMs": 325.90930000000003,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 239.69430000000284,
+      "outcome": {
+        "at": 404.781,
+        "ready": 420.4599,
+        "view": {
+          "token": 37891,
+          "x": 277
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 104.9604,
+        "report": null,
+        "Start": -1,
+        "actual": 276.503609
+      }
+    },
+    {
+      "seed": 21372008,
+      "condition": "silent",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 199.93599999999998,
+        "v": 188.06867199999996
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 199.93599999999998,
+            "v": 188.06867199999996
+          },
+          "key": "lane",
+          "atMs": 220.6208,
+          "frame": {
+            "atMs": 206.99120000000002,
+            "readyMs": 220.6208,
+            "x": 239,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 199.93599999999998,
+            "v": 188.06867199999996
+          },
+          "key": "lane",
+          "atMs": 345.3363,
+          "frame": {
+            "atMs": 333.163,
+            "readyMs": 345.3363,
+            "x": 263,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 80,
+            "afterMs": 100
+          },
+          {
+            "atMs": 192,
+            "readyMs": 205
+          }
+        ],
+        "elapsedMs": 208,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 275.163,
+          "targetMs": 400,
+          "observedMs": 333.163,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 236.19590000000244,
+      "outcome": {
+        "at": 411.2624,
+        "ready": 423.0894,
+        "view": {
+          "token": 37891,
+          "x": 278
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 112.97420000000001,
+        "report": null,
+        "Start": -1,
+        "actual": 277.7285936
+      }
+    },
+    {
+      "seed": 21372079,
+      "condition": "late",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 210.14399999999998,
+        "v": -168.45699199999999
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 210.14399999999998,
+            "v": -168.45699199999999
+          },
+          "key": "lane",
+          "atMs": 209.5771,
+          "frame": {
+            "atMs": 200.0028,
+            "readyMs": 209.5771,
+            "x": 176,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 210.14399999999998,
+            "v": -168.45699199999999
+          },
+          "key": "lane",
+          "atMs": 320.4896,
+          "frame": {
+            "atMs": 311.0514,
+            "readyMs": 320.4896,
+            "x": 164,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 311.04990000000004,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 79,
+            "afterMs": 100
+          },
+          {
+            "atMs": 180,
+            "readyMs": 190
+          }
+        ],
+        "elapsedMs": 193,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 164,
+          "targetMs": 400,
+          "observedMs": 311.0514,
+          "receiptMs": 311.04990000000004,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 217.5685999999987,
+      "outcome": {
+        "at": 405.71110000000004,
+        "ready": 416.4167,
+        "view": {
+          "token": 48013,
+          "x": 164
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 106.2779,
+        "report": "applied",
+        "Start": 240.2779,
+        "actual": 164.2385349
+      }
+    },
+    {
+      "seed": 21372079,
+      "condition": "late",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 210.14399999999998,
+        "v": -168.45699199999999
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 210.14399999999998,
+            "v": -168.45699199999999
+          },
+          "key": "lane",
+          "atMs": 219.7555,
+          "frame": {
+            "atMs": 210.5746,
+            "readyMs": 219.7555,
+            "x": 174,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 210.14399999999998,
+            "v": -168.45699199999999
+          },
+          "key": "lane",
+          "atMs": 345.5754,
+          "frame": {
+            "atMs": 336.07550000000003,
+            "readyMs": 345.5754,
+            "x": 165,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 336.0744,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 95,
+            "afterMs": 100
+          },
+          {
+            "atMs": 211,
+            "readyMs": 221
+          }
+        ],
+        "elapsedMs": 225,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 165,
+          "targetMs": 400,
+          "observedMs": 336.07550000000003,
+          "receiptMs": 336.0744,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 248.9890000000014,
+      "outcome": {
+        "at": 400.0007,
+        "ready": 411.9397,
+        "view": {
+          "token": 48013,
+          "x": 165
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 100.8906,
+        "report": "applied",
+        "Start": 234.8906,
+        "actual": 165.1489886
+      }
+    },
+    {
+      "seed": 21372150,
+      "condition": "lateMissing",
+      "action": "wait100",
+      "policy": "wait100",
+      "state": {
+        "x": 220,
+        "v": 149.096992
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 220,
+            "v": 149.096992
+          },
+          "key": "lane",
+          "atMs": 224.62220000000002,
+          "frame": {
+            "atMs": 213.2786,
+            "readyMs": 224.62220000000002,
+            "x": 252,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 220,
+            "v": 149.096992
+          },
+          "key": "lane",
+          "atMs": 350.0545,
+          "frame": {
+            "atMs": 338.7459,
+            "readyMs": 350.0545,
+            "x": 261,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 95,
+            "afterMs": 100
+          },
+          {
+            "atMs": 209,
+            "readyMs": 221
+          }
+        ],
+        "elapsedMs": 224,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 261,
+          "targetMs": 400,
+          "observedMs": 338.7459,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 250.12000000000262,
+      "outcome": {
+        "at": 401.5444,
+        "ready": 412.6497,
+        "view": {
+          "token": 58135,
+          "x": 261
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 103.8009,
+        "report": null,
+        "Start": 240.8009,
+        "actual": 260.5728341
+      }
+    },
+    {
+      "seed": 21372150,
+      "condition": "lateMissing",
+      "action": "wait100",
+      "policy": "adaptive",
+      "state": {
+        "x": 220,
+        "v": 149.096992
+      },
+      "samples": [
+        {
+          "action": "wait100",
+          "state": {
+            "x": 220,
+            "v": 149.096992
+          },
+          "key": "lane",
+          "atMs": 224.4753,
+          "frame": {
+            "atMs": 209.6773,
+            "readyMs": 224.4753,
+            "x": 251,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "wait100",
+          "state": {
+            "x": 220,
+            "v": 149.096992
+          },
+          "key": "lane",
+          "atMs": 349.7363,
+          "frame": {
+            "atMs": 338.5346,
+            "readyMs": 349.7363,
+            "x": 260,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 95,
+            "afterMs": 100
+          },
+          {
+            "atMs": 209,
+            "readyMs": 221
+          }
+        ],
+        "elapsedMs": 224,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 260,
+          "targetMs": 400,
+          "observedMs": 338.5346,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 252.89909999999873,
+      "outcome": {
+        "at": 401.72110000000004,
+        "ready": 411.39750000000004,
+        "view": {
+          "token": 58135,
+          "x": 260
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 100.83590000000001,
+        "report": null,
+        "Start": 237.8359,
+        "actual": 260.1310491
+      }
+    },
+    {
+      "seed": 21372221,
+      "condition": "ok",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 229.856,
+        "v": 131.496992
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 229.856,
+            "v": 131.496992
+          },
+          "key": "lane",
+          "atMs": 208.86710000000002,
+          "frame": {
+            "atMs": 200.0009,
+            "readyMs": 208.86710000000002,
+            "x": 218,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 40.025200000000005,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 183
+          }
+        ],
+        "elapsedMs": 199,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 191.701,
+          "targetMs": 400,
+          "observedMs": 200.0009,
+          "receiptMs": 40.025200000000005,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 224.78429999999935,
+      "outcome": {
+        "at": 400.00050000000005,
+        "ready": 412.1094,
+        "view": {
+          "token": 2722,
+          "x": 192
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.4409,
+        "report": "applied",
+        "Start": 19.4409,
+        "actual": 191.504569
+      }
+    },
+    {
+      "seed": 21372221,
+      "condition": "ok",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 229.856,
+        "v": 131.496992
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 229.856,
+            "v": 131.496992
+          },
+          "key": "lane",
+          "atMs": 221.2409,
+          "frame": {
+            "atMs": 208.1928,
+            "readyMs": 221.2409,
+            "x": 216,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 30.2859,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 229.856,
+            "v": 131.496992
+          },
+          "key": "lane",
+          "atMs": 345.35130000000004,
+          "frame": {
+            "atMs": 336.5054,
+            "readyMs": 345.35130000000004,
+            "x": 200,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 30.2859,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 191,
+            "afterMs": 100
+          },
+          {
+            "atMs": 306,
+            "readyMs": 315
+          }
+        ],
+        "elapsedMs": 318,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 191.651,
+          "targetMs": 400,
+          "observedMs": 336.5054,
+          "receiptMs": 30.2859,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 348.1827999999987,
+      "outcome": {
+        "at": 400.0024,
+        "ready": 412.446,
+        "view": {
+          "token": 2722,
+          "x": 192
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.43820000000000003,
+        "report": "applied",
+        "Start": 19.4382,
+        "actual": 191.50362
+      }
+    },
+    {
+      "seed": 21372292,
+      "condition": "missing",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 130.944,
+        "v": -112.89132799999999
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 130.944,
+            "v": -112.89132799999999
+          },
+          "key": "lane",
+          "atMs": 208.3154,
+          "frame": {
+            "atMs": 200.0008,
+            "readyMs": 208.3154,
+            "x": 141,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 130.944,
+            "v": -112.89132799999999
+          },
+          "key": "lane",
+          "atMs": 329.6438,
+          "frame": {
+            "atMs": 317.37780000000004,
+            "readyMs": 329.6438,
+            "x": 154,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 181,
+            "afterMs": 100
+          },
+          {
+            "atMs": 289,
+            "readyMs": 302
+          }
+        ],
+        "elapsedMs": 305,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 163.327,
+          "targetMs": 400,
+          "observedMs": 317.37780000000004,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 332.140199999998,
+      "outcome": {
+        "at": 402.5548,
+        "ready": 411.2407,
+        "view": {
+          "token": 12843,
+          "x": 163
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.534,
+        "report": null,
+        "Start": 21.534,
+        "actual": 163.173548
+      }
+    },
+    {
+      "seed": 21372292,
+      "condition": "missing",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 130.944,
+        "v": -112.89132799999999
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 130.944,
+            "v": -112.89132799999999
+          },
+          "key": "lane",
+          "atMs": 213.6655,
+          "frame": {
+            "atMs": 205.7982,
+            "readyMs": 213.6655,
+            "x": 142,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 190
+          }
+        ],
+        "elapsedMs": 205,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 163.924,
+          "targetMs": 400,
+          "observedMs": 205.7982,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 228.4285000000018,
+      "outcome": {
+        "at": 412.9229,
+        "ready": 421.8926,
+        "view": {
+          "token": 12843,
+          "x": 164
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.31420000000000003,
+        "report": null,
+        "Start": 21.3142,
+        "actual": 164.362395
+      }
+    },
+    {
+      "seed": 21372363,
+      "condition": "refused",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 141.152,
+        "v": 87.49699199999999
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 141.152,
+            "v": 87.49699199999999
+          },
+          "key": "lane",
+          "atMs": 209.6404,
+          "frame": {
+            "atMs": 202.3278,
+            "readyMs": 209.6404,
+            "x": 159,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 23.332600000000003,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 187
+          }
+        ],
+        "elapsedMs": 201,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 176.151,
+          "targetMs": 400,
+          "observedMs": 202.3278,
+          "receiptMs": 23.332600000000003,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 223.6268999999993,
+      "outcome": {
+        "at": 400.51750000000004,
+        "ready": 409.62190000000004,
+        "view": {
+          "token": 22965,
+          "x": 177
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.3265,
+        "report": "refused",
+        "Start": -1,
+        "actual": 177.04657500000002
+      }
+    },
+    {
+      "seed": 21372363,
+      "condition": "refused",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 141.152,
+        "v": 87.49699199999999
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 141.152,
+            "v": 87.49699199999999
+          },
+          "key": "lane",
+          "atMs": 212.7204,
+          "frame": {
+            "atMs": 203.4409,
+            "readyMs": 212.7204,
+            "x": 159,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 22.7511,
+            "value": "refused"
+          }
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 141.152,
+            "v": 87.49699199999999
+          },
+          "key": "lane",
+          "atMs": 328.56210000000004,
+          "frame": {
+            "atMs": 321.8464,
+            "readyMs": 328.56210000000004,
+            "x": 170,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 22.7511,
+            "value": "refused"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 190,
+            "afterMs": 100
+          },
+          {
+            "atMs": 299,
+            "readyMs": 306
+          }
+        ],
+        "elapsedMs": 309,
+        "value": {
+          "outcome": "refused",
+          "visual": "unchanged",
+          "estimateX": 176.151,
+          "targetMs": 400,
+          "observedMs": 321.8464,
+          "receiptMs": 22.7511,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 331.1142000000036,
+      "outcome": {
+        "at": 400.3043,
+        "ready": 407.74060000000003,
+        "view": {
+          "token": 22965,
+          "x": 177
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.7024,
+        "report": "refused",
+        "Start": -1,
+        "actual": 177.027387
+      }
+    },
+    {
+      "seed": 21372434,
+      "condition": "silent",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 151.00799999999998,
+        "v": -188.57132800000002
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 151.00799999999998,
+            "v": -188.57132800000002
+          },
+          "key": "lane",
+          "atMs": 223.80710000000002,
+          "frame": {
+            "atMs": 214.4589,
+            "readyMs": 223.80710000000002,
+            "x": 110,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 151.00799999999998,
+            "v": -188.57132800000002
+          },
+          "key": "lane",
+          "atMs": 354.127,
+          "frame": {
+            "atMs": 337.3311,
+            "readyMs": 354.127,
+            "x": 87,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 199,
+            "afterMs": 100
+          },
+          {
+            "atMs": 313,
+            "readyMs": 330
+          }
+        ],
+        "elapsedMs": 333,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 75.579,
+          "targetMs": 400,
+          "observedMs": 337.3311,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 358.0627999999997,
+      "outcome": {
+        "at": 400.0002,
+        "ready": 407.3281,
+        "view": {
+          "token": 33087,
+          "x": 75
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.3039,
+        "report": null,
+        "Start": -1,
+        "actual": 75.39996219999999
+      }
+    },
+    {
+      "seed": 21372434,
+      "condition": "silent",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 151.00799999999998,
+        "v": -188.57132800000002
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 151.00799999999998,
+            "v": -188.57132800000002
+          },
+          "key": "lane",
+          "atMs": 211.5916,
+          "frame": {
+            "atMs": 202.83110000000002,
+            "readyMs": 211.5916,
+            "x": 113,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 151.00799999999998,
+            "v": -188.57132800000002
+          },
+          "key": "lane",
+          "atMs": 324.2998,
+          "frame": {
+            "atMs": 313.52090000000004,
+            "readyMs": 324.2998,
+            "x": 92,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 189,
+            "afterMs": 100
+          },
+          {
+            "atMs": 290,
+            "readyMs": 301
+          }
+        ],
+        "elapsedMs": 304,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "unchanged",
+          "estimateX": 75.579,
+          "targetMs": 400,
+          "observedMs": 313.52090000000004,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 327.2856999999931,
+      "outcome": {
+        "at": 413.91130000000004,
+        "ready": 424.34860000000003,
+        "view": {
+          "token": 33087,
+          "x": 73
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.30260000000000004,
+        "report": null,
+        "Start": -1,
+        "actual": 72.7707643
+      }
+    },
+    {
+      "seed": 21372505,
+      "condition": "late",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 160.864,
+        "v": -168.45699199999999
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 160.864,
+            "v": -168.45699199999999
+          },
+          "key": "lane",
+          "atMs": 215.8205,
+          "frame": {
+            "atMs": 206.51760000000002,
+            "readyMs": 215.8205,
+            "x": 132,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 169.56220000000002,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 192
+          }
+        ],
+        "elapsedMs": 207,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 164.593,
+          "targetMs": 400,
+          "observedMs": 206.51760000000002,
+          "receiptMs": 169.56220000000002,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 230.91139999999723,
+      "outcome": {
+        "at": 418.56710000000004,
+        "ready": 428.762,
+        "view": {
+          "token": 43209,
+          "x": 168
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.5582,
+        "report": "applied",
+        "Start": 153.5582,
+        "actual": 167.66716830000001
+      }
+    },
+    {
+      "seed": 21372505,
+      "condition": "late",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 160.864,
+        "v": -168.45699199999999
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 160.864,
+            "v": -168.45699199999999
+          },
+          "key": "lane",
+          "atMs": 220.1986,
+          "frame": {
+            "atMs": 212.35000000000002,
+            "readyMs": 220.1986,
+            "x": 133,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 180.3589,
+            "value": "applied"
+          }
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 160.864,
+            "v": -168.45699199999999
+          },
+          "key": "lane",
+          "atMs": 353.65270000000004,
+          "frame": {
+            "atMs": 338.7806,
+            "readyMs": 353.65270000000004,
+            "x": 154,
+            "key": "lane"
+          },
+          "ack": {
+            "key": "lane",
+            "receivedMs": 180.3589,
+            "value": "applied"
+          }
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 197,
+            "afterMs": 100
+          },
+          {
+            "atMs": 315,
+            "readyMs": 330
+          }
+        ],
+        "elapsedMs": 334,
+        "value": {
+          "outcome": "applied",
+          "visual": "change",
+          "estimateX": 164.313,
+          "targetMs": 400,
+          "observedMs": 338.7806,
+          "receiptMs": 180.3589,
+          "needsReview": false,
+          "verified": false
+        }
+      },
+      "elapsed": 357.24870000000374,
+      "outcome": {
+        "at": 402.21610000000004,
+        "ready": 413.5135,
+        "view": {
+          "token": 43209,
+          "x": 165
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.32220000000000004,
+        "report": "applied",
+        "Start": 153.3222,
+        "actual": 164.9836173
+      }
+    },
+    {
+      "seed": 21372576,
+      "condition": "lateMissing",
+      "action": "reverse",
+      "policy": "wait100",
+      "state": {
+        "x": 171.072,
+        "v": 149.348672
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 171.072,
+            "v": 149.348672
+          },
+          "key": "lane",
+          "atMs": 220.57950000000002,
+          "frame": {
+            "atMs": 211.18980000000002,
+            "readyMs": 220.57950000000002,
+            "x": 197,
+            "key": "lane"
+          },
+          "ack": null
+        },
+        {
+          "action": "reverse",
+          "state": {
+            "x": 171.072,
+            "v": 149.348672
+          },
+          "key": "lane",
+          "atMs": 329.11330000000004,
+          "frame": {
+            "atMs": 321.4689,
+            "readyMs": 329.11330000000004,
+            "x": 181,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 2,
+        "seen": 2,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 198,
+            "afterMs": 100
+          },
+          {
+            "atMs": 298,
+            "readyMs": 306
+          }
+        ],
+        "elapsedMs": 309,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 169.271,
+          "targetMs": 400,
+          "observedMs": 321.4689,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 332.29099999999744,
+      "outcome": {
+        "at": 401.3478,
+        "ready": 408.3684,
+        "view": {
+          "token": 53330,
+          "x": 169
+        },
+        "reads": 2,
+        "calls": 1,
+        "sent": 0.3054,
+        "report": null,
+        "Start": 156.3054,
+        "actual": 168.80418699999998
+      }
+    },
+    {
+      "seed": 21372576,
+      "condition": "lateMissing",
+      "action": "reverse",
+      "policy": "adaptive",
+      "state": {
+        "x": 171.072,
+        "v": 149.348672
+      },
+      "samples": [
+        {
+          "action": "reverse",
+          "state": {
+            "x": 171.072,
+            "v": 149.348672
+          },
+          "key": "lane",
+          "atMs": 216.8545,
+          "frame": {
+            "atMs": 207.54930000000002,
+            "readyMs": 216.8545,
+            "x": 197,
+            "key": "lane"
+          },
+          "ack": null
+        }
+      ],
+      "summary": {
+        "id": "evidence-review",
+        "rev": 1,
+        "label": "Own test window",
+        "mode": "pull",
+        "verified": false,
+        "status": "done",
+        "reason": "skill",
+        "checks": 1,
+        "seen": 1,
+        "trace": [
+          {
+            "atMs": 0,
+            "readyMs": 193
+          }
+        ],
+        "elapsedMs": 210,
+        "value": {
+          "outcome": "unresolved",
+          "visual": "change",
+          "estimateX": 168.258,
+          "targetMs": 400,
+          "observedMs": 207.54930000000002,
+          "receiptMs": null,
+          "needsReview": true,
+          "verified": false
+        }
+      },
+      "elapsed": 233.88940000000002,
+      "outcome": {
+        "at": 401.1952,
+        "ready": 411.6119,
+        "view": {
+          "token": 53330,
+          "x": 169
+        },
+        "reads": 1,
+        "calls": 1,
+        "sent": 0.317,
+        "report": null,
+        "Start": 156.317,
+        "actual": 168.8303812
+      }
+    }
+  ]
+}

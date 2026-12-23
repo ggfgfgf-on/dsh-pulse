@@ -1,0 +1,72 @@
+{
+  "name": "Pulse Value 06",
+  "seed": 9621516,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "modes": [
+    "normal",
+    "busy",
+    "mismatch",
+    "sham"
+  ],
+  "train": "Original Sync 04 train, 300 lanes/75 clusters, FSDD",
+  "validation": "Original Sync 04 val, 80 lanes/20 clusters; threshold selection only, reused during upstream training",
+  "dataSource": "https://storage.googleapis.com/download.tensorflow.org/data/mini_speech_commands.zip",
+  "corpusSha": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0",
+  "batchCount": 144,
+  "external": "New Google mini speech commands, 1 unique speaker ID per lane, 4 lanes per cluster, no test access until seal. Word annotations mapped to a dummy digit for input timing only, not ASR.",
+  "grid": "13 observations at ticks 0..63, fixed endpoints, 16ms tick, gap 2..8. Cost = ms from cue to usable observation, 300 if never observed/censored. Score all rows.",
+  "policies": [
+    "uniform",
+    "ewma",
+    "dual",
+    "vision",
+    "oldgate",
+    "residual",
+    "critic",
+    "uncertain"
+  ],
+  "update": "one non-default observation per episode; same frozen Dual2 prefix and continuation; one interval residual ±1 tick or first gap chosen by a different expert. Compare returns from actual frozen continuation. Only current features available at runtime. All expert weights frozen.",
+  "training": "3 seeds, GRU24, paired counterfactual deltas; 48 epochs; AdamW 0.002, gradient norm cap 1; per-seed one residual regressor plus 5 bootstrapped critic replicas with batch-level resampling. Uncertain and critic share ensemble.",
+  "epochs": 48,
+  "ensemble": 5,
+  "thresholds": [
+    0,
+    4,
+    8,
+    16,
+    32,
+    64,
+    1000
+  ],
+  "confidence": 1.5,
+  "selection": "Per method, a single threshold for all seeds: minimize validation mean cost under guardrail linked regression <= 5ms; break ties by lowest intervention rate then larger margin. 1000=always baseline. Do not refit. Lock validation-best method as exploratory candidate; include all methods.",
+  "primary": "uncertain minus dual, aggregate and independent. Require both upper bounds < 0, linked group upper bound <= 5 ms, and no higher observed overall misses. 4000 cluster bootstrap replicates, means over three fixed train seeds. Other comparisons exploratory.",
+  "bootstrap": 4000,
+  "oldGate": [
+    {
+      "epoch": 16,
+      "seed": 17,
+      "score": 52.25176424501425,
+      "path": "run/17/epoch-16.pt",
+      "sha": "3d4ac0c5c161542be798c8e46af947ca8c0fd6e825a774627663b416db7fdc2d"
+    },
+    {
+      "epoch": 40,
+      "seed": 73,
+      "score": 63.760801282051276,
+      "path": "run/73/epoch-40.pt",
+      "sha": "b167e21c8d018e9d825e6befe3844dabf9ada358810aa426ee4f95af7b7559ed"
+    },
+    {
+      "epoch": 8,
+      "seed": 211,
+      "score": 46.2594537037037,
+      "path": "run/211/epoch-08.pt",
+      "sha": "b9315ddeba57644c444827796eeadda4aacd06e0b454a776102b1739b009f2c8"
+    }
+  ]
+}

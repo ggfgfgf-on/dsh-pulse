@@ -1,0 +1,52 @@
+{
+  "id": "sync04-warm",
+  "splits": {
+    "train": 300,
+    "validation": 80,
+    "test": 100
+  },
+  "voiceLineage": "FSDD v1.0.10: train indices 5..49 from four speakers, val 5..49 from george, held-out 0..4 from lucas, repeated twice in same cluster. No live microphone or ASR.",
+  "arrival": "QPC / monotonic on Windows, local llama.cpp Qwen 0.5B stream via SSE, four concurrent lanes per batch. All neural approaches get identical 64 ticks 16ms, 13 observations including endpoints. 300ms penalty per missed or late cue.",
+  "modes": [
+    "normal",
+    "busy",
+    "mismatch"
+  ],
+  "architecture": "Pulse Duplex dual2 and dual1, previous checkpoints per seed, plus ablations and simple baselines. Slow updates every 2nd observation for dual2. Prior frozen snapshots for all seeds. No changes to Pulse 0.3.",
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "experiments": [
+    "dual1",
+    "dual2",
+    "dual2-notoken",
+    "dual2-noaudio",
+    "dual2-visual"
+  ],
+  "extra": [
+    "fixed",
+    "ewma",
+    "stream-rule",
+    "pre1",
+    "pre2"
+  ],
+  "selection": "checkpoint min event-weighted validation cost per seed, including epoch 0. Report seed average, paired cluster bootstrap (25 independent batches of 4 test windows) conditional on these speakers and seeds. Primary: dual2 vs pre2, dual2 vs fixed. Other contrasts exploratory.",
+  "steps": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36
+  ],
+  "epochs": 36,
+  "paths": 4,
+  "perBatch": 60,
+  "aug": "No shuffling across partitions. Real microphone and cloud not used. Missing token and/or audio via explicit zero masking. Evaluation only after model and code hashes locked.",
+  "minValid": 0.9,
+  "eligibility": "First visible target onset at tick 1..63. Missing cue in 1024ms counted as collector end censoring and separately reported with fixed penalty sensitivity. No filtering by policy outcome.",
+  "protocol": "SSE /completion, one warm server. Only a grammar-complete local verb + single digit cues a change in the synthetic panel (except mismatch). Ignore trailing status for UI trigger, retain final event for timing. Audio: prerecorded 16ms bins consumed on a monotonic clock. A VAD arrival plus 18–68ms programmed gap triggers a text request using known annotation, not speech recognition."
+}

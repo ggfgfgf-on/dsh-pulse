@@ -1,0 +1,94 @@
+{
+  "device": "RTX5070-Laptop",
+  "tickMs": 16,
+  "ticks": 64,
+  "picks": 13,
+  "minGap": 2,
+  "maxGap": 8,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "trainGroups": 768,
+  "validationGroups": 192,
+  "testGroups": 384,
+  "views": [
+    "original",
+    "recolor",
+    "relocated"
+  ],
+  "cadences": [
+    "steady",
+    "switch",
+    "ramp",
+    "jitter"
+  ],
+  "occlusion": "Training 0..20 ticks inclusive. Test: 0,5,10,20 ticks; deterministic masks independently sampled. At inference, model sees masked pixels only, never mask length or start.",
+  "models": [
+    "resnet-gated",
+    "resnet-gru",
+    "resnet-ltc",
+    "resnet-ltc-gdn",
+    "resnet-ltc-gdn-aux",
+    "resnet-ltc-no-memory"
+  ],
+  "epochs": 18,
+  "batch": 96,
+  "save": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "lr": 0.0015,
+  "weightDecay": 0.0003,
+  "bootstrap": 2000,
+  "missPenalty": 300,
+  "horizon": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "selection": "Validation only. Minimum mean first-hit delay with missing=300ms, tie earliest. Freeze before test. No per-duration threshold tuning.",
+  "world": "current+past frames, measured dt, capture age, validity; output phase sin/cos, period, aleatoric uncertainty, next-state image and event hazards. Future targets are supervision only; no capture labels or period type in inputs.",
+  "budget": "same 13 observations per 64 ticks for all controllers; one image/frame decision; endpoints fixed.",
+  "testLock": "Freeze selected weights, code hash and appearance transforms before creating test data.",
+  "external": {
+    "groups": 32,
+    "seed": 972211,
+    "source": "separate owned WinForms rendered viewport",
+    "usedForTraining": false,
+    "interpretation": "external renderer, not general desktop software"
+  },
+  "epochSummary": "validation capture gap fixed=4 ticks, then closed-loop replay all settings",
+  "splitSeeds": {
+    "train": 1019071,
+    "validation": 2019071,
+    "test": 3019071
+  },
+  "weights": [
+    {
+      "seed": 17,
+      "source": "runs/resnet-ltc-gdn-17/epoch-24.pt",
+      "sha": "d5772cbcbcf2e249a04312c723c885e91dc3201863792c044b79abf9042330f1"
+    },
+    {
+      "seed": 73,
+      "source": "runs/resnet-ltc-gdn-73/epoch-06.pt",
+      "sha": "7bfccb2f5aaaf7a3830da47ec58de466ce691a271f5aebd9b1cdd0f6ac825a8e"
+    },
+    {
+      "seed": 211,
+      "source": "runs/resnet-ltc-gdn-211/epoch-24.pt",
+      "sha": "c508ad9ccf781f5d261cbcaa44f8fdc1fea427f2e179a2f590203be3fb0e2a4c"
+    }
+  ],
+  "baseline": "Uniform, prior visual PLL, freeze at missing, PLL holdover estimated from past visible frames with pixel-only evidence. Fixed gap 4 probes for phase diagnostics only.",
+  "primary": "lowest validation score across 6 architecture means, checkpoints individually selected using validation discrete costs. Improvement if 95 percent upper limit is below zero for aggregate cost vs both uniform and prior PLL on independent WinForms. Inspect holdover comparator, report all views. No model installed.",
+  "maskDetail": "32 external groups x four durations. Shared underlying event times per group. Train random length 0..20 ticks and randomized onset. Validation/test full cross of four masks on every unique group. No true mask exposed to the learner. Separate diagnostic total blackout and dropout at 48/96/208/496ms.",
+  "latent": "Compare phase heads under six state models built on the same frozen ResNet08 embedding. RSSM-like prior/posterior; EMA target and variance terms in the auxiliary model; not full paper implementations."
+}

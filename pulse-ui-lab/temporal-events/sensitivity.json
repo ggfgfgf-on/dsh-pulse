@@ -1,0 +1,387 @@
+{
+ "N12": {
+  "id": "N12",
+  "input": "c4039a968c8e2807133066c8bfb3e3515fb7ef125ce9179474161a88f910fb52",
+  "candidate": "dual2",
+  "reference": "pre2",
+  "groups": 25,
+  "events": 100,
+  "seeds": 3,
+  "missDelta": 0.0,
+  "costs": [
+   {
+    "penalty": 100,
+    "delta": -1.5731,
+    "ci": [
+     -5.50203,
+     2.09222
+    ],
+    "leaveOne": [
+     -2.27666,
+     -0.6529
+    ],
+    "wins": 13,
+    "losses": 11
+   },
+   {
+    "penalty": 300,
+    "delta": -1.5731,
+    "ci": [
+     -12.06081,
+     9.2503
+    ],
+    "leaveOne": [
+     -4.14198,
+     0.427
+    ],
+    "wins": 13,
+    "losses": 11
+   },
+   {
+    "penalty": 600,
+    "delta": -1.5731,
+    "ci": [
+     -23.00077,
+     20.97275
+    ],
+    "leaveOne": [
+     -7.26698,
+     2.51033
+    ],
+    "wins": 13,
+    "losses": 11
+   }
+  ],
+  "robust": false
+ },
+ "N13": {
+  "id": "N13",
+  "input": "847a5a021472adb5c779cd4136a8c3dcecea91f83f58133fbc84d3f5a9fc4952",
+  "candidate": "gate",
+  "reference": "dual",
+  "groups": 80,
+  "events": 320,
+  "seeds": 3,
+  "missDelta": 3.0,
+  "costs": [
+   {
+    "penalty": 100,
+    "delta": 3.67226,
+    "ci": [
+     1.22001,
+     6.07204
+    ],
+    "leaveOne": [
+     3.23847,
+     3.97622
+    ],
+    "wins": 28,
+    "losses": 50
+   },
+   {
+    "penalty": 300,
+    "delta": 5.54726,
+    "ci": [
+     -1.53011,
+     12.61073
+    ],
+    "leaveOne": [
+     4.50429,
+     6.42836
+    ],
+    "wins": 27,
+    "losses": 51
+   },
+   {
+    "penalty": 600,
+    "delta": 8.35976,
+    "ci": [
+     -6.3472,
+     22.98904
+    ],
+    "leaveOne": [
+     6.09443,
+     10.22582
+    ],
+    "wins": 27,
+    "losses": 51
+   }
+  ],
+  "robust": false
+ },
+ "N14": {
+  "id": "N14",
+  "input": "107b7e647896f6d28052f07545a190836e69c9a02e189420af75f238e70b618d",
+  "candidate": "residual",
+  "reference": "fixedStep",
+  "groups": 120,
+  "events": 480,
+  "seeds": 3,
+  "missDelta": -0.6667,
+  "costs": [
+   {
+    "penalty": 100,
+    "delta": 0.01293,
+    "ci": [
+     -0.80752,
+     0.83603
+    ],
+    "leaveOne": [
+     -0.1072,
+     0.12067
+    ],
+    "wins": 63,
+    "losses": 33
+   },
+   {
+    "penalty": 300,
+    "delta": -0.26485,
+    "ci": [
+     -2.47437,
+     1.94177
+    ],
+    "leaveOne": [
+     -0.66742,
+     0.12067
+    ],
+    "wins": 63,
+    "losses": 33
+   },
+   {
+    "penalty": 600,
+    "delta": -0.68151,
+    "ci": [
+     -5.17553,
+     3.81686
+    ],
+    "leaveOne": [
+     -1.50776,
+     0.12067
+    ],
+    "wins": 63,
+    "losses": 33
+   }
+  ],
+  "robust": false
+ },
+ "N16": {
+  "id": "N16",
+  "input": "769a9c5caf3b9f9c60cc329b2bd3aa8839f605aa74ec4c8a931928777600244d",
+  "candidate": "resnet-ltc-gdn",
+  "reference": "pll",
+  "groups": 64,
+  "events": 1424,
+  "seeds": 3,
+  "missDelta": -181.0,
+  "costs": [
+   {
+    "penalty": 100,
+    "delta": -9.97904,
+    "ci": [
+     -12.13805,
+     -7.97591
+    ],
+    "leaveOne": [
+     -10.2639,
+     -9.59244
+    ],
+    "wins": 58,
+    "losses": 6
+   },
+   {
+    "penalty": 300,
+    "delta": -35.40039,
+    "ci": [
+     -42.64189,
+     -28.53354
+    ],
+    "leaveOne": [
+     -36.37289,
+     -34.18883
+    ],
+    "wins": 56,
+    "losses": 8
+   },
+   {
+    "penalty": 600,
+    "delta": -73.53241,
+    "ci": [
+     -88.70224,
+     -59.05189
+    ],
+    "leaveOne": [
+     -75.62791,
+     -71.08342
+    ],
+    "wins": 56,
+    "losses": 8
+   }
+  ],
+  "robust": true
+ },
+ "N17": {
+  "id": "N17",
+  "input": "ea4fe88b9d7f2a320b49815f3523aa5c3baa45293b7f419000bf82f1e5348246",
+  "candidate": "resnet-gru",
+  "reference": "prior08",
+  "groups": 32,
+  "events": 724,
+  "seeds": 3,
+  "missDelta": -14.3333,
+  "costs": [
+   {
+    "penalty": 100,
+    "delta": -2.37189,
+    "ci": [
+     -4.90561,
+     0.21782
+    ],
+    "leaveOne": [
+     -2.99154,
+     -1.82151
+    ],
+    "wins": 18,
+    "losses": 14
+   },
+   {
+    "penalty": 300,
+    "delta": -6.33137,
+    "ci": [
+     -14.10621,
+     1.9166
+    ],
+    "leaveOne": [
+     -8.48397,
+     -4.67865
+    ],
+    "wins": 20,
+    "losses": 12
+   },
+   {
+    "penalty": 600,
+    "delta": -12.2706,
+    "ci": [
+     -28.32616,
+     4.66878
+    ],
+    "leaveOne": [
+     -16.7226,
+     -8.96437
+    ],
+    "wins": 20,
+    "losses": 12
+   }
+  ],
+  "robust": false
+ },
+ "N20": {
+  "id": "N20",
+  "input": "6a98a5ab279ee1e45ffd33bd5c19a1cf808f44222e4d47ee03526ffe43a7cf23",
+  "candidate": "neural-kalman-gdn",
+  "reference": "gru",
+  "groups": 32,
+  "events": 748,
+  "seeds": 3,
+  "missDelta": 40.0,
+  "costs": [
+   {
+    "penalty": 100,
+    "delta": 4.15409,
+    "ci": [
+     1.75852,
+     6.67198
+    ],
+    "leaveOne": [
+     3.43499,
+     4.8023
+    ],
+    "wins": 9,
+    "losses": 23
+   },
+   {
+    "penalty": 300,
+    "delta": 14.84928,
+    "ci": [
+     5.84128,
+     23.86191
+    ],
+    "leaveOne": [
+     12.40935,
+     17.34809
+    ],
+    "wins": 8,
+    "losses": 24
+   },
+   {
+    "penalty": 600,
+    "delta": 30.89206,
+    "ci": [
+     11.679,
+     50.15367
+    ],
+    "leaveOne": [
+     25.87089,
+     36.16677
+    ],
+    "wins": 8,
+    "losses": 24
+   }
+  ],
+  "robust": false
+ },
+ "N21": {
+  "id": "N21",
+  "input": "c7da45ccf8ce2b5da0f39ea923afe6055f7b023b389d388b80b4a65ff44a5d29",
+  "candidate": "hybrid",
+  "reference": "gru",
+  "groups": 24,
+  "events": 572,
+  "seeds": 1,
+  "missDelta": 50.0,
+  "costs": [
+   {
+    "penalty": 100,
+    "delta": 6.85883,
+    "ci": [
+     0.87169,
+     13.11443
+    ],
+    "leaveOne": [
+     5.16427,
+     8.25092
+    ],
+    "wins": 9,
+    "losses": 15
+   },
+   {
+    "penalty": 300,
+    "delta": 24.34134,
+    "ci": [
+     3.72605,
+     45.96537
+    ],
+    "leaveOne": [
+     18.66792,
+     28.48247
+    ],
+    "wins": 9,
+    "losses": 15
+   },
+   {
+    "penalty": 600,
+    "delta": 50.56512,
+    "ci": [
+     7.86996,
+     94.85393
+    ],
+    "leaveOne": [
+     38.92339,
+     59.68685
+    ],
+    "wins": 9,
+    "losses": 15
+   }
+  ],
+  "robust": false
+ }
+}

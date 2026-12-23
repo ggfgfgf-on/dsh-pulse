@@ -1,0 +1,95 @@
+{
+ "version": 37,
+ "source": "26c8d3639d32a374ce60fc4df6a3420984d5f5fed643e3f7bb85f2648e95c13b",
+ "sizes": [
+  [
+   960,
+   540
+  ],
+  [
+   2560,
+   1440
+  ],
+  [
+   3840,
+   2160
+  ]
+ ],
+ "seconds": 6,
+ "radius": 6,
+ "spans": [
+  16,
+  33,
+  66,
+  100
+ ],
+ "shifts": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "methods": [
+  "legacy",
+  "ordered",
+  "variants",
+  "memory"
+ ],
+ "labels": {
+  "legacy": "上版 16 ms",
+  "ordered": "顺序示范",
+  "variants": "双终态",
+  "memory": "双终态＋短遮挡"
+ },
+ "phases": {
+  "first": "单终态长前奏",
+  "second": "双终态长前奏",
+  "covered": "中途短遮挡"
+ },
+ "negatives": [
+  "缺少开头",
+  "阶段倒序",
+  "终态换色",
+  "只出现前奏",
+  "异位替换",
+  "参照中途失效",
+  "未示范图案",
+  "同位同貌替换"
+ ],
+ "seeds": {
+  "pilot": 37000,
+  "first": 37100,
+  "second": 37200,
+  "covered": 37300,
+  "guard": 37400,
+  "check": 37500
+ },
+ "settings": {
+  "legacy": {
+   "budgetMs": 16,
+   "withinMs": 72,
+   "maxUncertain": 4
+  },
+  "ordered": {
+   "withinMs": 170,
+   "hideMs": 0
+  },
+  "variants": {
+   "withinMs": 170,
+   "hideMs": 0
+  },
+  "memory": {
+   "withinMs": 170,
+   "hideMs": 48
+  }
+ },
+ "preludes": [
+  50,
+  62,
+  75,
+  88
+ ],
+ "cover": 14,
+ "capMs": 40,
+ "projectionMs": 0.35
+}

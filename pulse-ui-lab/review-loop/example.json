@@ -1,0 +1,18 @@
+{
+  "action": "review",
+  "source": "({observation:x})=>x?{status:\"done\",value:x}:{status:\"again\",afterMs:20,memory:null}",
+  "stream": {
+    "limit": 2,
+    "durationMs": 150,
+    "frames": [
+      {
+        "atMs": 0,
+        "observation": null
+      },
+      {
+        "atMs": 20,
+        "observation": 1
+      }
+    ]
+  }
+}

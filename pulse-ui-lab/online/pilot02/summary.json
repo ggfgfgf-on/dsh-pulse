@@ -1,0 +1,4469 @@
+{
+  "manifest": "9488a627cfa55d547ea318867f39d462b82193e67b04c9a59b4659eb920da91d",
+  "scorer": "488b1a81e80bd7f6ba81261938ff67a7d4177b8a7766c8503777ecb4fbadbba0",
+  "oracle": "ddba8bab950ff012e34ffd3026f79fd75e2a9f7bd56c99d3d5677c24109d5c4a",
+  "all": {
+    "direct": {
+      "n": 11,
+      "positions": 69,
+      "needed": 58,
+      "visible": 4089.599,
+      "good": 2236.563,
+      "bad": 676.473,
+      "empty": 1176.563,
+      "riskHeld": 20.611,
+      "cpu": 750.0,
+      "callbacks": 117,
+      "replaced": 23,
+      "pending": 4,
+      "ignored": 0,
+      "reads": 90,
+      "unknown": 0,
+      "shown": 85,
+      "wrong": 0,
+      "stale": 7,
+      "riskBox": 0,
+      "latePublish": 0,
+      "newer": 2,
+      "duringCompute": 0,
+      "rejected": 0,
+      "oldShown": 1,
+      "expired": 1,
+      "earlyLoss": 1,
+      "invalid": 0,
+      "veto": 2,
+      "stopBusy": 1,
+      "clear": 0,
+      "expiryCleanup": {
+        "n": 4,
+        "p50": 3.446,
+        "p95": 7.819,
+        "p99": 7.819
+      },
+      "matched": {
+        "n": 90,
+        "p50": 6.895,
+        "p95": 8.396,
+        "p99": 9.382
+      },
+      "first": {
+        "n": 11,
+        "p50": 11.734,
+        "p95": 12.948,
+        "p99": 12.948
+      },
+      "changes": {
+        "n": 42,
+        "p50": 11.601,
+        "p95": 15.749,
+        "p99": 29.173
+      },
+      "age": {
+        "n": 85,
+        "p50": 7.279,
+        "p95": 9.214,
+        "p99": 59.302
+      },
+      "wake": {
+        "n": 90,
+        "p50": 0.025,
+        "p95": 0.052,
+        "p99": 22.518
+      },
+      "stopDelay": {
+        "n": 1,
+        "p50": 0.01,
+        "p95": 0.01,
+        "p99": 0.01
+      },
+      "hazardDelay": {
+        "n": 2,
+        "p50": 9.448,
+        "p95": 11.163,
+        "p99": 11.163
+      },
+      "injected": 3,
+      "injectedNewer": 2,
+      "injectedOld": 1,
+      "blockLatest": 1,
+      "blockJump": 1,
+      "staticUnverified": 1,
+      "postStop": 0,
+      "by50": 42,
+      "covered": 8,
+      "missing": 16,
+      "passed": 8,
+      "issues": {
+        "miss": 3,
+        "stale": 2,
+        "early-loss": 1,
+        "superseded-box": 1
+      },
+      "goodPct": 54.689,
+      "badPct": 16.541,
+      "emptyPct": 28.77
+    },
+    "fence": {
+      "n": 11,
+      "positions": 69,
+      "needed": 58,
+      "visible": 4089.642,
+      "good": 2243.526,
+      "bad": 669.788,
+      "empty": 1176.327,
+      "riskHeld": 21.148,
+      "cpu": 968.75,
+      "callbacks": 117,
+      "replaced": 23,
+      "pending": 4,
+      "ignored": 0,
+      "reads": 90,
+      "unknown": 0,
+      "shown": 84,
+      "wrong": 0,
+      "stale": 11,
+      "riskBox": 0,
+      "latePublish": 0,
+      "newer": 2,
+      "duringCompute": 0,
+      "rejected": 1,
+      "oldShown": 0,
+      "expired": 1,
+      "earlyLoss": 1,
+      "invalid": 0,
+      "veto": 2,
+      "stopBusy": 1,
+      "clear": 0,
+      "expiryCleanup": {
+        "n": 5,
+        "p50": 3.2,
+        "p95": 3.8,
+        "p99": 3.8
+      },
+      "matched": {
+        "n": 90,
+        "p50": 6.732,
+        "p95": 8.596,
+        "p99": 9.57
+      },
+      "first": {
+        "n": 11,
+        "p50": 11.571,
+        "p95": 14.132,
+        "p99": 14.132
+      },
+      "changes": {
+        "n": 37,
+        "p50": 10.913,
+        "p95": 15.84,
+        "p99": 31.436
+      },
+      "age": {
+        "n": 84,
+        "p50": 7.11,
+        "p95": 9.231,
+        "p99": 29.727
+      },
+      "wake": {
+        "n": 90,
+        "p50": 0.025,
+        "p95": 0.062,
+        "p99": 22.463
+      },
+      "stopDelay": {
+        "n": 1,
+        "p50": 0.004,
+        "p95": 0.004,
+        "p99": 0.004
+      },
+      "hazardDelay": {
+        "n": 2,
+        "p50": 10.011,
+        "p95": 11.137,
+        "p99": 11.137
+      },
+      "injected": 3,
+      "injectedNewer": 2,
+      "injectedOld": 0,
+      "blockLatest": 1,
+      "blockJump": 1,
+      "staticUnverified": 1,
+      "postStop": 0,
+      "by50": 37,
+      "covered": 8,
+      "missing": 21,
+      "passed": 8,
+      "issues": {
+        "miss": 3,
+        "stale": 1,
+        "early-loss": 1
+      },
+      "goodPct": 54.859,
+      "badPct": 16.378,
+      "emptyPct": 28.764
+    },
+    "clear": {
+      "n": 11,
+      "positions": 69,
+      "needed": 58,
+      "visible": 4089.559,
+      "good": 2249.025,
+      "bad": 304.404,
+      "empty": 1536.13,
+      "riskHeld": 14.795,
+      "cpu": 781.25,
+      "callbacks": 117,
+      "replaced": 23,
+      "pending": 4,
+      "ignored": 0,
+      "reads": 90,
+      "unknown": 0,
+      "shown": 84,
+      "wrong": 0,
+      "stale": 7,
+      "riskBox": 0,
+      "latePublish": 0,
+      "newer": 2,
+      "duringCompute": 0,
+      "rejected": 1,
+      "oldShown": 0,
+      "expired": 1,
+      "earlyLoss": 1,
+      "invalid": 0,
+      "veto": 2,
+      "stopBusy": 1,
+      "clear": 49,
+      "expiryCleanup": {
+        "n": 3,
+        "p50": 3.737,
+        "p95": 3.764,
+        "p99": 3.764
+      },
+      "matched": {
+        "n": 90,
+        "p50": 6.81,
+        "p95": 8.126,
+        "p99": 10.02
+      },
+      "first": {
+        "n": 11,
+        "p50": 10.486,
+        "p95": 12.856,
+        "p99": 12.856
+      },
+      "changes": {
+        "n": 41,
+        "p50": 11.821,
+        "p95": 15.297,
+        "p99": 34.112
+      },
+      "age": {
+        "n": 84,
+        "p50": 7.213,
+        "p95": 8.983,
+        "p99": 31.729
+      },
+      "wake": {
+        "n": 90,
+        "p50": 0.025,
+        "p95": 0.059,
+        "p99": 23.255
+      },
+      "stopDelay": {
+        "n": 1,
+        "p50": 0.009,
+        "p95": 0.009,
+        "p99": 0.009
+      },
+      "hazardDelay": {
+        "n": 2,
+        "p50": 5.353,
+        "p95": 9.442,
+        "p99": 9.442
+      },
+      "injected": 3,
+      "injectedNewer": 2,
+      "injectedOld": 0,
+      "blockLatest": 1,
+      "blockJump": 1,
+      "staticUnverified": 1,
+      "postStop": 0,
+      "by50": 41,
+      "covered": 8,
+      "missing": 17,
+      "passed": 8,
+      "issues": {
+        "miss": 3,
+        "stale": 1,
+        "early-loss": 1
+      },
+      "goodPct": 54.994,
+      "badPct": 7.443,
+      "emptyPct": 37.562
+    },
+    "fence-direct": {
+      "good": [
+        0.36,
+        0.36,
+        0.36
+      ],
+      "bad": [
+        -0.264,
+        -0.264,
+        -0.264
+      ],
+      "empty": [
+        -0.096,
+        -0.096,
+        -0.096
+      ],
+      "passed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "covered": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpu": [
+        19.886,
+        19.886,
+        19.886
+      ],
+      "riskHeld": [
+        0.049,
+        0.049,
+        0.049
+      ]
+    },
+    "clear-fence": {
+      "good": [
+        0.305,
+        0.305,
+        0.305
+      ],
+      "bad": [
+        -7.973,
+        -7.973,
+        -7.973
+      ],
+      "empty": [
+        7.668,
+        7.668,
+        7.668
+      ],
+      "passed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "covered": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpu": [
+        -17.045,
+        -17.045,
+        -17.045
+      ],
+      "riskHeld": [
+        -0.578,
+        -0.578,
+        -0.578
+      ]
+    }
+  },
+  "scenes": {
+    "static": {
+      "direct": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 67.371,
+        "bad": 0.0,
+        "empty": 388.629,
+        "riskHeld": 0.0,
+        "cpu": 0.0,
+        "callbacks": 1,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 1,
+        "unknown": 0,
+        "shown": 1,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.118,
+          "p95": 3.118,
+          "p99": 3.118
+        },
+        "matched": {
+          "n": 1,
+          "p50": 7.313,
+          "p95": 7.313,
+          "p99": 7.313
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.62,
+          "p95": 12.62,
+          "p99": 12.62
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 1,
+          "p50": 7.629,
+          "p95": 7.629,
+          "p99": 7.629
+        },
+        "wake": {
+          "n": 1,
+          "p50": 0.028,
+          "p95": 0.028,
+          "p99": 0.028
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 1,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 14.774,
+        "badPct": 0.0,
+        "emptyPct": 85.226
+      },
+      "fence": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 67.767,
+        "bad": 0.0,
+        "empty": 388.233,
+        "riskHeld": 0.0,
+        "cpu": 15.625,
+        "callbacks": 1,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 1,
+        "unknown": 0,
+        "shown": 1,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 2.978,
+          "p95": 2.978,
+          "p99": 2.978
+        },
+        "matched": {
+          "n": 1,
+          "p50": 6.897,
+          "p95": 6.897,
+          "p99": 6.897
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.571,
+          "p95": 11.571,
+          "p99": 11.571
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 1,
+          "p50": 7.233,
+          "p95": 7.233,
+          "p99": 7.233
+        },
+        "wake": {
+          "n": 1,
+          "p50": 0.026,
+          "p95": 0.026,
+          "p99": 0.026
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 1,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 14.861,
+        "badPct": 0.0,
+        "emptyPct": 85.139
+      },
+      "clear": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 67.602,
+        "bad": 0.0,
+        "empty": 388.398,
+        "riskHeld": 0.0,
+        "cpu": 0.0,
+        "callbacks": 1,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 1,
+        "unknown": 0,
+        "shown": 1,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.764,
+          "p95": 3.764,
+          "p99": 3.764
+        },
+        "matched": {
+          "n": 1,
+          "p50": 7.075,
+          "p95": 7.075,
+          "p99": 7.075
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.804,
+          "p95": 9.804,
+          "p99": 9.804
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 1,
+          "p50": 7.398,
+          "p95": 7.398,
+          "p99": 7.398
+        },
+        "wake": {
+          "n": 1,
+          "p50": 0.026,
+          "p95": 0.026,
+          "p99": 0.026
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 1,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 14.825,
+        "badPct": 0.0,
+        "emptyPct": 85.175
+      },
+      "fence-direct": {
+        "good": [
+          0.087,
+          0.087,
+          0.087
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          -0.087,
+          -0.087,
+          -0.087
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          15.625,
+          15.625,
+          15.625
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          -0.036,
+          -0.036,
+          -0.036
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          0.036,
+          0.036,
+          0.036
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -15.625,
+          -15.625,
+          -15.625
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "redraw": {
+      "direct": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 444.624,
+        "bad": 0.0,
+        "empty": 11.376,
+        "riskHeld": 0.0,
+        "cpu": 62.5,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.771,
+          "p95": 9.382,
+          "p99": 9.382
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.049,
+          "p95": 11.049,
+          "p99": 11.049
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.132,
+          "p95": 9.803,
+          "p99": 9.803
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 0.059,
+          "p99": 0.059
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 97.505,
+        "badPct": 0.0,
+        "emptyPct": 2.495
+      },
+      "fence": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 444.317,
+        "bad": 0.0,
+        "empty": 11.683,
+        "riskHeld": 0.0,
+        "cpu": 109.375,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.558,
+          "p95": 8.481,
+          "p99": 8.481
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.19,
+          "p95": 11.19,
+          "p99": 11.19
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 6.882,
+          "p95": 8.792,
+          "p99": 8.792
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.024,
+          "p95": 0.029,
+          "p99": 0.029
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 97.438,
+        "badPct": 0.0,
+        "emptyPct": 2.562
+      },
+      "clear": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 445.827,
+        "bad": 0.0,
+        "empty": 10.173,
+        "riskHeld": 0.0,
+        "cpu": 93.75,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.582,
+          "p95": 7.088,
+          "p99": 7.088
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.205,
+          "p95": 9.205,
+          "p99": 9.205
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 6.862,
+          "p95": 7.457,
+          "p99": 7.457
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.022,
+          "p95": 0.052,
+          "p99": 0.052
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 97.769,
+        "badPct": 0.0,
+        "emptyPct": 2.231
+      },
+      "fence-direct": {
+        "good": [
+          -0.067,
+          -0.067,
+          -0.067
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          0.067,
+          0.067,
+          0.067
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          46.875,
+          46.875,
+          46.875
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          0.331,
+          0.331,
+          0.331
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          -0.331,
+          -0.331,
+          -0.331
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -15.625,
+          -15.625,
+          -15.625
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "corner": {
+      "direct": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 443.939,
+        "bad": 0.0,
+        "empty": 12.061,
+        "riskHeld": 0.0,
+        "cpu": 125.0,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.67,
+          "p95": 7.519,
+          "p99": 7.519
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.385,
+          "p95": 11.385,
+          "p99": 11.385
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.031,
+          "p95": 7.865,
+          "p99": 7.865
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.026,
+          "p95": 0.043,
+          "p99": 0.043
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 97.355,
+        "badPct": 0.0,
+        "emptyPct": 2.645
+      },
+      "fence": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 446.721,
+        "bad": 0.0,
+        "empty": 9.279,
+        "riskHeld": 0.0,
+        "cpu": 125.0,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.754,
+          "p95": 9.223,
+          "p99": 9.223
+        },
+        "first": {
+          "n": 1,
+          "p50": 8.849,
+          "p95": 8.849,
+          "p99": 8.849
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.137,
+          "p95": 9.744,
+          "p99": 9.744
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 0.067,
+          "p99": 0.067
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 97.965,
+        "badPct": 0.0,
+        "emptyPct": 2.035
+      },
+      "clear": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 445.998,
+        "bad": 0.0,
+        "empty": 10.002,
+        "riskHeld": 0.0,
+        "cpu": 62.5,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.782,
+          "p95": 7.378,
+          "p99": 7.378
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.584,
+          "p95": 9.584,
+          "p99": 9.584
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.128,
+          "p95": 7.714,
+          "p99": 7.714
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 0.044,
+          "p99": 0.044
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 97.807,
+        "badPct": 0.0,
+        "emptyPct": 2.193
+      },
+      "fence-direct": {
+        "good": [
+          0.61,
+          0.61,
+          0.61
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          -0.61,
+          -0.61,
+          -0.61
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          -0.159,
+          -0.159,
+          -0.159
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          0.159,
+          0.159,
+          0.159
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -62.5,
+          -62.5,
+          -62.5
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "move": {
+      "direct": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 328.137,
+        "bad": 114.532,
+        "empty": 13.332,
+        "riskHeld": 0.0,
+        "cpu": 93.75,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.942,
+          "p95": 8.736,
+          "p99": 8.736
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.061,
+          "p95": 12.061,
+          "p99": 12.061
+        },
+        "changes": {
+          "n": 10,
+          "p50": 11.557,
+          "p95": 13.169,
+          "p99": 13.169
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.354,
+          "p95": 9.214,
+          "p99": 9.214
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.027,
+          "p95": 0.048,
+          "p99": 0.048
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 10,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 71.96,
+        "badPct": 25.117,
+        "emptyPct": 2.924
+      },
+      "fence": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 338.833,
+        "bad": 104.183,
+        "empty": 12.984,
+        "riskHeld": 0.0,
+        "cpu": 125.0,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.68,
+          "p95": 8.496,
+          "p99": 8.496
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.604,
+          "p95": 12.604,
+          "p99": 12.604
+        },
+        "changes": {
+          "n": 10,
+          "p50": 10.026,
+          "p95": 12.606,
+          "p99": 12.606
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.084,
+          "p95": 8.852,
+          "p99": 8.852
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.027,
+          "p95": 0.051,
+          "p99": 0.051
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 10,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 74.305,
+        "badPct": 22.847,
+        "emptyPct": 2.847
+      },
+      "clear": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 332.571,
+        "bad": 43.302,
+        "empty": 80.127,
+        "riskHeld": 0.0,
+        "cpu": 93.75,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 10,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.595,
+          "p95": 7.667,
+          "p99": 7.667
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.178,
+          "p95": 11.178,
+          "p99": 11.178
+        },
+        "changes": {
+          "n": 10,
+          "p50": 11.623,
+          "p95": 12.206,
+          "p99": 12.206
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.003,
+          "p95": 8.099,
+          "p99": 8.099
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.026,
+          "p95": 0.059,
+          "p99": 0.059
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 10,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 72.932,
+        "badPct": 9.496,
+        "emptyPct": 17.572
+      },
+      "fence-direct": {
+        "good": [
+          2.346,
+          2.346,
+          2.346
+        ],
+        "bad": [
+          -2.269,
+          -2.269,
+          -2.269
+        ],
+        "empty": [
+          -0.076,
+          -0.076,
+          -0.076
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          31.25,
+          31.25,
+          31.25
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          -1.373,
+          -1.373,
+          -1.373
+        ],
+        "bad": [
+          -13.351,
+          -13.351,
+          -13.351
+        ],
+        "empty": [
+          14.724,
+          14.724,
+          14.724
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -31.25,
+          -31.25,
+          -31.25
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "burst": {
+      "direct": {
+        "n": 1,
+        "positions": 26,
+        "needed": 25,
+        "visible": 456.0,
+        "good": 97.955,
+        "bad": 348.173,
+        "empty": 9.872,
+        "riskHeld": 0.0,
+        "cpu": 171.875,
+        "callbacks": 25,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 25,
+        "unknown": 0,
+        "shown": 25,
+        "wrong": 0,
+        "stale": 6,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 25,
+          "p50": 6.835,
+          "p95": 8.193,
+          "p99": 9.07
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.459,
+          "p95": 9.459,
+          "p99": 9.459
+        },
+        "changes": {
+          "n": 18,
+          "p50": 12.794,
+          "p95": 19.114,
+          "p99": 19.114
+        },
+        "age": {
+          "n": 25,
+          "p50": 7.216,
+          "p95": 8.616,
+          "p99": 9.502
+        },
+        "wake": {
+          "n": 25,
+          "p50": 0.035,
+          "p95": 0.051,
+          "p99": 0.052
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 18,
+        "covered": 0,
+        "missing": 7,
+        "passed": 0,
+        "issues": {
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 21.481,
+        "badPct": 76.354,
+        "emptyPct": 2.165
+      },
+      "fence": {
+        "n": 1,
+        "positions": 26,
+        "needed": 25,
+        "visible": 456.0,
+        "good": 78.576,
+        "bad": 362.743,
+        "empty": 14.681,
+        "riskHeld": 0.0,
+        "cpu": 265.625,
+        "callbacks": 25,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 25,
+        "unknown": 0,
+        "shown": 25,
+        "wrong": 0,
+        "stale": 11,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 25,
+          "p50": 6.886,
+          "p95": 9.42,
+          "p99": 9.57
+        },
+        "first": {
+          "n": 1,
+          "p50": 14.132,
+          "p95": 14.132,
+          "p99": 14.132
+        },
+        "changes": {
+          "n": 13,
+          "p50": 13.618,
+          "p95": 15.84,
+          "p99": 15.84
+        },
+        "age": {
+          "n": 25,
+          "p50": 7.125,
+          "p95": 9.854,
+          "p99": 9.902
+        },
+        "wake": {
+          "n": 25,
+          "p50": 0.033,
+          "p95": 0.056,
+          "p99": 0.064
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 13,
+        "covered": 0,
+        "missing": 12,
+        "passed": 0,
+        "issues": {
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 17.232,
+        "badPct": 79.549,
+        "emptyPct": 3.22
+      },
+      "clear": {
+        "n": 1,
+        "positions": 26,
+        "needed": 25,
+        "visible": 456.0,
+        "good": 103.735,
+        "bad": 166.272,
+        "empty": 185.994,
+        "riskHeld": 0.0,
+        "cpu": 265.625,
+        "callbacks": 25,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 25,
+        "unknown": 0,
+        "shown": 25,
+        "wrong": 0,
+        "stale": 7,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 24,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 25,
+          "p50": 6.926,
+          "p95": 8.699,
+          "p99": 10.02
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.545,
+          "p95": 11.545,
+          "p99": 11.545
+        },
+        "changes": {
+          "n": 17,
+          "p50": 12.385,
+          "p95": 15.407,
+          "p99": 15.407
+        },
+        "age": {
+          "n": 25,
+          "p50": 7.304,
+          "p95": 9.112,
+          "p99": 10.432
+        },
+        "wake": {
+          "n": 25,
+          "p50": 0.027,
+          "p95": 0.066,
+          "p99": 0.07
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 17,
+        "covered": 0,
+        "missing": 8,
+        "passed": 0,
+        "issues": {
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 22.749,
+        "badPct": 36.463,
+        "emptyPct": 40.788
+      },
+      "fence-direct": {
+        "good": [
+          -4.25,
+          -4.25,
+          -4.25
+        ],
+        "bad": [
+          3.195,
+          3.195,
+          3.195
+        ],
+        "empty": [
+          1.055,
+          1.055,
+          1.055
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          93.75,
+          93.75,
+          93.75
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          5.517,
+          5.517,
+          5.517
+        ],
+        "bad": [
+          -43.086,
+          -43.086,
+          -43.086
+        ],
+        "empty": [
+          37.569,
+          37.569,
+          37.569
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "cover": {
+      "direct": {
+        "n": 1,
+        "positions": 4,
+        "needed": 3,
+        "visible": 160.557,
+        "good": 113.851,
+        "bad": 33.312,
+        "empty": 13.394,
+        "riskHeld": 11.163,
+        "cpu": 31.25,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 8.189,
+          "p95": 8.704,
+          "p99": 8.704
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.948,
+          "p95": 12.948,
+          "p99": 12.948
+        },
+        "changes": {
+          "n": 3,
+          "p50": 11.069,
+          "p95": 12.396,
+          "p99": 12.396
+        },
+        "age": {
+          "n": 4,
+          "p50": 8.469,
+          "p95": 8.708,
+          "p99": 8.708
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.024,
+          "p95": 0.029,
+          "p99": 0.029
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 11.163,
+          "p95": 11.163,
+          "p99": 11.163
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 3,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 70.91,
+        "badPct": 20.748,
+        "emptyPct": 8.342
+      },
+      "fence": {
+        "n": 1,
+        "positions": 4,
+        "needed": 3,
+        "visible": 160.43,
+        "good": 117.499,
+        "bad": 29.711,
+        "empty": 13.22,
+        "riskHeld": 10.011,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 6.814,
+          "p95": 7.174,
+          "p99": 7.174
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.571,
+          "p95": 12.571,
+          "p99": 12.571
+        },
+        "changes": {
+          "n": 3,
+          "p50": 10.133,
+          "p95": 10.864,
+          "p99": 10.864
+        },
+        "age": {
+          "n": 4,
+          "p50": 7.11,
+          "p95": 7.59,
+          "p99": 7.59
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.025,
+          "p95": 0.028,
+          "p99": 0.028
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 10.011,
+          "p95": 10.011,
+          "p99": 10.011
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 3,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 73.24,
+        "badPct": 18.52,
+        "emptyPct": 8.24
+      },
+      "clear": {
+        "n": 1,
+        "positions": 4,
+        "needed": 3,
+        "visible": 160.746,
+        "good": 119.657,
+        "bad": 10.99,
+        "empty": 30.099,
+        "riskHeld": 5.353,
+        "cpu": 31.25,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 4,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 6.507,
+          "p95": 8.042,
+          "p99": 8.042
+        },
+        "first": {
+          "n": 1,
+          "p50": 10.486,
+          "p95": 10.486,
+          "p99": 10.486
+        },
+        "changes": {
+          "n": 3,
+          "p50": 10.422,
+          "p95": 11.25,
+          "p99": 11.25
+        },
+        "age": {
+          "n": 4,
+          "p50": 6.715,
+          "p95": 7.522,
+          "p99": 7.522
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.025,
+          "p95": 0.029,
+          "p99": 0.029
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 5.353,
+          "p95": 5.353,
+          "p99": 5.353
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 3,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 74.439,
+        "badPct": 6.837,
+        "emptyPct": 18.725
+      },
+      "fence-direct": {
+        "good": [
+          2.33,
+          2.33,
+          2.33
+        ],
+        "bad": [
+          -2.228,
+          -2.228,
+          -2.228
+        ],
+        "empty": [
+          -0.101,
+          -0.101,
+          -0.101
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          15.625,
+          15.625,
+          15.625
+        ],
+        "riskHeld": [
+          -1.152,
+          -1.152,
+          -1.152
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          1.199,
+          1.199,
+          1.199
+        ],
+        "bad": [
+          -11.682,
+          -11.682,
+          -11.682
+        ],
+        "empty": [
+          10.484,
+          10.484,
+          10.484
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -15.625,
+          -15.625,
+          -15.625
+        ],
+        "riskHeld": [
+          -4.658,
+          -4.658,
+          -4.658
+        ]
+      }
+    },
+    "twin": {
+      "direct": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 160.455,
+        "good": 147.23,
+        "bad": 0.0,
+        "empty": 13.225,
+        "riskHeld": 9.448,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 6.643,
+          "p95": 7.554,
+          "p99": 7.554
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.854,
+          "p95": 12.854,
+          "p99": 12.854
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 4,
+          "p50": 6.819,
+          "p95": 7.948,
+          "p99": 7.948
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.023,
+          "p95": 0.03,
+          "p99": 0.03
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 9.448,
+          "p95": 9.448,
+          "p99": 9.448
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 91.758,
+        "badPct": 0.0,
+        "emptyPct": 8.242
+      },
+      "fence": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 160.691,
+        "good": 151.141,
+        "bad": 0.0,
+        "empty": 9.551,
+        "riskHeld": 11.137,
+        "cpu": 62.5,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 6.56,
+          "p95": 6.937,
+          "p99": 6.937
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.171,
+          "p95": 9.171,
+          "p99": 9.171
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 4,
+          "p50": 6.784,
+          "p95": 7.313,
+          "p99": 7.313
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.025,
+          "p95": 0.049,
+          "p99": 0.049
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 11.137,
+          "p95": 11.137,
+          "p99": 11.137
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 94.057,
+        "badPct": 0.0,
+        "emptyPct": 5.944
+      },
+      "clear": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 160.52,
+        "good": 147.168,
+        "bad": 0.0,
+        "empty": 13.352,
+        "riskHeld": 9.442,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 6.951,
+          "p95": 7.942,
+          "p99": 7.942
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.856,
+          "p95": 12.856,
+          "p99": 12.856
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 4,
+          "p50": 7.368,
+          "p95": 8.341,
+          "p99": 8.341
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.026,
+          "p95": 0.031,
+          "p99": 0.031
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 9.442,
+          "p95": 9.442,
+          "p99": 9.442
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 91.682,
+        "badPct": 0.0,
+        "emptyPct": 8.318
+      },
+      "fence-direct": {
+        "good": [
+          2.299,
+          2.299,
+          2.299
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          -2.299,
+          -2.299,
+          -2.299
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          15.625,
+          15.625,
+          15.625
+        ],
+        "riskHeld": [
+          1.689,
+          1.689,
+          1.689
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          -2.374,
+          -2.374,
+          -2.374
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          2.374,
+          2.374,
+          2.374
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -15.625,
+          -15.625,
+          -15.625
+        ],
+        "riskHeld": [
+          -1.695,
+          -1.695,
+          -1.695
+        ]
+      }
+    },
+    "race": {
+      "direct": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 295.165,
+        "bad": 123.525,
+        "empty": 37.31,
+        "riskHeld": 0.0,
+        "cpu": 93.75,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 1,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 7.656,
+          "p95": 7.656,
+          "p99": 7.656
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.957,
+          "p95": 8.226,
+          "p99": 8.226
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.131,
+          "p95": 11.131,
+          "p99": 11.131
+        },
+        "changes": {
+          "n": 9,
+          "p50": 10.252,
+          "p95": 29.173,
+          "p99": 29.173
+        },
+        "age": {
+          "n": 11,
+          "p50": 7.469,
+          "p95": 59.302,
+          "p99": 59.302
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.024,
+          "p95": 17.586,
+          "p99": 17.586
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 1,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 9,
+        "covered": 0,
+        "missing": 1,
+        "passed": 0,
+        "issues": {
+          "miss": 1,
+          "stale": 1,
+          "superseded-box": 1
+        },
+        "goodPct": 64.729,
+        "badPct": 27.089,
+        "emptyPct": 8.182
+      },
+      "fence": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 299.729,
+        "bad": 113.395,
+        "empty": 42.876,
+        "riskHeld": 0.0,
+        "cpu": 109.375,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 10,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 1,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.626,
+          "p95": 3.626,
+          "p99": 3.626
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.537,
+          "p95": 7.894,
+          "p99": 7.894
+        },
+        "first": {
+          "n": 1,
+          "p50": 8.457,
+          "p95": 8.457,
+          "p99": 8.457
+        },
+        "changes": {
+          "n": 9,
+          "p50": 9.478,
+          "p95": 31.436,
+          "p99": 31.436
+        },
+        "age": {
+          "n": 10,
+          "p50": 6.867,
+          "p95": 29.727,
+          "p99": 29.727
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.024,
+          "p95": 21.557,
+          "p99": 21.557
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 9,
+        "covered": 0,
+        "missing": 1,
+        "passed": 0,
+        "issues": {
+          "miss": 1
+        },
+        "goodPct": 65.73,
+        "badPct": 24.867,
+        "emptyPct": 9.403
+      },
+      "clear": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 288.233,
+        "bad": 34.075,
+        "empty": 133.692,
+        "riskHeld": 0.0,
+        "cpu": 109.375,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 10,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 1,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 9,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 7.25,
+          "p95": 8.126,
+          "p99": 8.126
+        },
+        "first": {
+          "n": 1,
+          "p50": 8.71,
+          "p95": 8.71,
+          "p99": 8.71
+        },
+        "changes": {
+          "n": 9,
+          "p50": 10.142,
+          "p95": 34.112,
+          "p99": 34.112
+        },
+        "age": {
+          "n": 10,
+          "p50": 7.174,
+          "p95": 31.729,
+          "p99": 31.729
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 23.255,
+          "p99": 23.255
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 9,
+        "covered": 0,
+        "missing": 1,
+        "passed": 0,
+        "issues": {
+          "miss": 1
+        },
+        "goodPct": 63.209,
+        "badPct": 7.473,
+        "emptyPct": 29.318
+      },
+      "fence-direct": {
+        "good": [
+          1.001,
+          1.001,
+          1.001
+        ],
+        "bad": [
+          -2.222,
+          -2.222,
+          -2.222
+        ],
+        "empty": [
+          1.221,
+          1.221,
+          1.221
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          15.625,
+          15.625,
+          15.625
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          -2.521,
+          -2.521,
+          -2.521
+        ],
+        "bad": [
+          -17.395,
+          -17.395,
+          -17.395
+        ],
+        "empty": [
+          19.916,
+          19.916,
+          19.916
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "block": {
+      "direct": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 89.311,
+        "bad": 56.931,
+        "empty": 309.758,
+        "riskHeld": 0.0,
+        "cpu": 62.5,
+        "callbacks": 11,
+        "replaced": 6,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 4,
+        "unknown": 0,
+        "shown": 3,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 1,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.446,
+          "p95": 3.446,
+          "p99": 3.446
+        },
+        "matched": {
+          "n": 4,
+          "p50": 7.125,
+          "p95": 7.496,
+          "p99": 7.496
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.734,
+          "p95": 11.734,
+          "p99": 11.734
+        },
+        "changes": {
+          "n": 2,
+          "p50": 8.581,
+          "p95": 10.251,
+          "p99": 10.251
+        },
+        "age": {
+          "n": 3,
+          "p50": 7.445,
+          "p95": 7.931,
+          "p99": 7.931
+        },
+        "wake": {
+          "n": 4,
+          "p50": 0.024,
+          "p95": 22.518,
+          "p99": 22.518
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 1,
+        "blockJump": 1,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 2,
+        "covered": 0,
+        "missing": 8,
+        "passed": 0,
+        "issues": {
+          "early-loss": 1,
+          "miss": 1
+        },
+        "goodPct": 19.586,
+        "badPct": 12.485,
+        "emptyPct": 67.929
+      },
+      "fence": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 85.69,
+        "bad": 59.757,
+        "empty": 310.553,
+        "riskHeld": 0.0,
+        "cpu": 15.625,
+        "callbacks": 11,
+        "replaced": 6,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 4,
+        "unknown": 0,
+        "shown": 3,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 1,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.2,
+          "p95": 3.2,
+          "p99": 3.2
+        },
+        "matched": {
+          "n": 4,
+          "p50": 7.78,
+          "p95": 8.262,
+          "p99": 8.262
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.703,
+          "p95": 12.703,
+          "p99": 12.703
+        },
+        "changes": {
+          "n": 2,
+          "p50": 9.624,
+          "p95": 11.658,
+          "p99": 11.658
+        },
+        "age": {
+          "n": 3,
+          "p50": 8.518,
+          "p95": 8.594,
+          "p99": 8.594
+        },
+        "wake": {
+          "n": 4,
+          "p50": 0.022,
+          "p95": 22.463,
+          "p99": 22.463
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 1,
+        "blockJump": 1,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 2,
+        "covered": 0,
+        "missing": 8,
+        "passed": 0,
+        "issues": {
+          "early-loss": 1,
+          "miss": 1
+        },
+        "goodPct": 18.792,
+        "badPct": 13.105,
+        "emptyPct": 68.104
+      },
+      "clear": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 85.721,
+        "bad": 49.765,
+        "empty": 320.513,
+        "riskHeld": 0.0,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 6,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 4,
+        "unknown": 0,
+        "shown": 3,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 1,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 2,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.292,
+          "p95": 3.292,
+          "p99": 3.292
+        },
+        "matched": {
+          "n": 4,
+          "p50": 7.005,
+          "p95": 7.959,
+          "p99": 7.959
+        },
+        "first": {
+          "n": 1,
+          "p50": 10.127,
+          "p95": 10.127,
+          "p99": 10.127
+        },
+        "changes": {
+          "n": 2,
+          "p50": 10.839,
+          "p95": 12.89,
+          "p99": 12.89
+        },
+        "age": {
+          "n": 3,
+          "p50": 7.714,
+          "p95": 8.316,
+          "p99": 8.316
+        },
+        "wake": {
+          "n": 4,
+          "p50": 0.025,
+          "p95": 20.8,
+          "p99": 20.8
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 1,
+        "blockJump": 1,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 2,
+        "covered": 0,
+        "missing": 8,
+        "passed": 0,
+        "issues": {
+          "early-loss": 1,
+          "miss": 1
+        },
+        "goodPct": 18.798,
+        "badPct": 10.913,
+        "emptyPct": 70.288
+      },
+      "fence-direct": {
+        "good": [
+          -0.794,
+          -0.794,
+          -0.794
+        ],
+        "bad": [
+          0.62,
+          0.62,
+          0.62
+        ],
+        "empty": [
+          0.174,
+          0.174,
+          0.174
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -46.875,
+          -46.875,
+          -46.875
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          0.007,
+          0.007,
+          0.007
+        ],
+        "bad": [
+          -2.191,
+          -2.191,
+          -2.191
+        ],
+        "empty": [
+          2.184,
+          2.184,
+          2.184
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          31.25,
+          31.25,
+          31.25
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lag": {
+      "direct": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 104.137,
+        "bad": 0.0,
+        "empty": 351.863,
+        "riskHeld": 0.0,
+        "cpu": 31.25,
+        "callbacks": 11,
+        "replaced": 7,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 1,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 7.819,
+          "p95": 7.819,
+          "p99": 7.819
+        },
+        "matched": {
+          "n": 3,
+          "p50": 7.42,
+          "p95": 7.612,
+          "p99": 7.612
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.788,
+          "p95": 12.788,
+          "p99": 12.788
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 6.834,
+          "p95": 7.783,
+          "p99": 7.783
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.027,
+          "p95": 0.027,
+          "p99": 0.027
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 22.837,
+        "badPct": 0.0,
+        "emptyPct": 77.163
+      },
+      "fence": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 109.368,
+        "bad": 0.0,
+        "empty": 346.632,
+        "riskHeld": 0.0,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 7,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 1,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.8,
+          "p95": 3.8,
+          "p99": 3.8
+        },
+        "matched": {
+          "n": 3,
+          "p50": 7.161,
+          "p95": 7.625,
+          "p99": 7.625
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.568,
+          "p95": 9.568,
+          "p99": 9.568
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 7.509,
+          "p95": 7.908,
+          "p99": 7.908
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.026,
+          "p95": 0.046,
+          "p99": 0.046
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 23.984,
+        "badPct": 0.0,
+        "emptyPct": 76.016
+      },
+      "clear": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 104.114,
+        "bad": 0.0,
+        "empty": 351.887,
+        "riskHeld": 0.0,
+        "cpu": 15.625,
+        "callbacks": 11,
+        "replaced": 7,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 1,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.737,
+          "p95": 3.737,
+          "p99": 3.737
+        },
+        "matched": {
+          "n": 3,
+          "p50": 7.156,
+          "p95": 7.399,
+          "p99": 7.399
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.656,
+          "p95": 12.656,
+          "p99": 12.656
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 7.512,
+          "p95": 7.811,
+          "p99": 7.811
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.027,
+          "p95": 0.048,
+          "p99": 0.048
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 22.832,
+        "badPct": 0.0,
+        "emptyPct": 77.168
+      },
+      "fence-direct": {
+        "good": [
+          1.147,
+          1.147,
+          1.147
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          -1.147,
+          -1.147,
+          -1.147
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          15.625,
+          15.625,
+          15.625
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          -1.152,
+          -1.152,
+          -1.152
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          1.152,
+          1.152,
+          1.152
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -31.25,
+          -31.25,
+          -31.25
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "stop": {
+      "direct": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 120.587,
+        "good": 104.844,
+        "bad": 0.0,
+        "empty": 15.743,
+        "riskHeld": 0.0,
+        "cpu": 31.25,
+        "callbacks": 3,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 1,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 3,
+          "p50": 6.713,
+          "p95": 7.437,
+          "p99": 7.437
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.499,
+          "p95": 11.499,
+          "p99": 11.499
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 6.794,
+          "p95": 7.833,
+          "p99": 7.833
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.024,
+          "p95": 0.028,
+          "p99": 0.028
+        },
+        "stopDelay": {
+          "n": 1,
+          "p50": 0.01,
+          "p95": 0.01,
+          "p99": 0.01
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 86.945,
+        "badPct": 0.0,
+        "emptyPct": 13.055
+      },
+      "fence": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 120.52,
+        "good": 103.885,
+        "bad": 0.0,
+        "empty": 16.635,
+        "riskHeld": 0.0,
+        "cpu": 46.875,
+        "callbacks": 3,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 1,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.081,
+          "p95": 3.081,
+          "p99": 3.081
+        },
+        "matched": {
+          "n": 3,
+          "p50": 7.564,
+          "p95": 8.182,
+          "p99": 8.182
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.465,
+          "p95": 12.465,
+          "p99": 12.465
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 7.941,
+          "p95": 8.517,
+          "p99": 8.517
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.027,
+          "p95": 0.035,
+          "p99": 0.035
+        },
+        "stopDelay": {
+          "n": 1,
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 86.197,
+        "badPct": 0.0,
+        "emptyPct": 13.803
+      },
+      "clear": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 120.292,
+        "good": 108.399,
+        "bad": 0.0,
+        "empty": 11.894,
+        "riskHeld": 0.0,
+        "cpu": 15.625,
+        "callbacks": 3,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 1,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 3,
+          "p50": 6.693,
+          "p95": 7.04,
+          "p99": 7.04
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.585,
+          "p95": 11.585,
+          "p99": 11.585
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 7.058,
+          "p95": 7.401,
+          "p99": 7.401
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.031,
+          "p95": 0.037,
+          "p99": 0.037
+        },
+        "stopDelay": {
+          "n": 1,
+          "p50": 0.009,
+          "p95": 0.009,
+          "p99": 0.009
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "issues": {},
+        "goodPct": 90.113,
+        "badPct": 0.0,
+        "emptyPct": 9.888
+      },
+      "fence-direct": {
+        "good": [
+          -0.747,
+          -0.747,
+          -0.747
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          0.747,
+          0.747,
+          0.747
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          15.625,
+          15.625,
+          15.625
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clear-fence": {
+        "good": [
+          3.915,
+          3.915,
+          3.915
+        ],
+        "bad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "empty": [
+          -3.915,
+          -3.915,
+          -3.915
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -31.25,
+          -31.25,
+          -31.25
+        ],
+        "riskHeld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "failures": [
+    {
+      "scene": "burst",
+      "epoch": 1,
+      "seed": 836310,
+      "policy": "fence",
+      "issues": [
+        "miss",
+        "stale"
+      ]
+    },
+    {
+      "scene": "burst",
+      "epoch": 2,
+      "seed": 836310,
+      "policy": "clear",
+      "issues": [
+        "miss",
+        "stale"
+      ]
+    },
+    {
+      "scene": "burst",
+      "epoch": 3,
+      "seed": 836310,
+      "policy": "direct",
+      "issues": [
+        "miss",
+        "stale"
+      ]
+    },
+    {
+      "scene": "block",
+      "epoch": 4,
+      "seed": 5632725,
+      "policy": "fence",
+      "issues": [
+        "early-loss",
+        "miss"
+      ]
+    },
+    {
+      "scene": "block",
+      "epoch": 5,
+      "seed": 5632725,
+      "policy": "clear",
+      "issues": [
+        "early-loss",
+        "miss"
+      ]
+    },
+    {
+      "scene": "block",
+      "epoch": 6,
+      "seed": 5632725,
+      "policy": "direct",
+      "issues": [
+        "early-loss",
+        "miss"
+      ]
+    },
+    {
+      "scene": "race",
+      "epoch": 10,
+      "seed": 2574354,
+      "policy": "clear",
+      "issues": [
+        "miss"
+      ]
+    },
+    {
+      "scene": "race",
+      "epoch": 11,
+      "seed": 2574354,
+      "policy": "direct",
+      "issues": [
+        "miss",
+        "stale",
+        "superseded-box"
+      ]
+    },
+    {
+      "scene": "race",
+      "epoch": 12,
+      "seed": 2574354,
+      "policy": "fence",
+      "issues": [
+        "miss"
+      ]
+    }
+  ]
+}

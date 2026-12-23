@@ -1,0 +1,40 @@
+"""Verify the previous releases on copied code, never rewrite frozen manifests."""
+from pathlib import Path
+import sys,json,hashlib,subprocess,tempfile,shutil
+base=Path(__file__).resolve().parent;workspace=base.parents[1]
+def read(file):return json.loads(file.read_bytes())
+def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
+previous=read(base/"previous.json");old=read(base.parent/"live-advisors/release.json")
+with tempfile.TemporaryDirectory(prefix=".pulse19-archive-",dir=workspace/"dsh-pulse") as tmp:
+    tmp=Path(tmp);plugin=tmp/"dsh-pulse";lab=tmp/"pulse-ui-lab";restored=0
+    def copy(path,digest=None):
+        global restored
+        path=path.resolve();entry=path.relative_to(workspace);target=tmp/entry
+        if not target.exists():
+            target.parent.mkdir(exist_ok=True,parents=True)
+            if entry.parts[0]=="dsh-pulse" and entry.relative_to("dsh-pulse").as_posix() in previous:
+                data=previous[entry.relative_to("dsh-pulse").as_posix()]
+                target.write_bytes(("\n".join(data)+"\n").encode());restored+=1
+            else:shutil.copyfile(path,target)
+        if digest:assert sha(target)==digest,entry
+    for name,want in old["files"].items():copy(workspace/"dsh-pulse"/name,want)
+    for name in ["native/Window.cs","native/Vision.cs","visual/bench.js","visual/score.js","test/train-sensor.js"]:copy(workspace/"dsh-pulse"/name)
+    for n in ("live-advisors","skill-chains","candidate-review","review-loop","outcome-memory","experience-check","field-integration"):
+        shutil.copytree(base.parent/n,lab/n,ignore=shutil.ignore_patterns("__pycache__"))
+    for name in ["world-simple/plan.json","world-simple/model.json","authoring/host.mjs","p0/eval-features.npz","p0/sound04.npz","p0/corpus.py","p0/extract.py"]:copy(base.parent/name)
+    for n in ("ledger","combo","sim_form"):copy(workspace/"pulse-motor-memory"/(n+".py"))
+    for name in ("window-lock.json","sound-lock.json","duplex-lock.json"):
+        for p,want in read(base.parent/"candidate-review"/name)["files"].items():copy(base.parent/"candidate-review"/p,want)
+    for name,field in [("prefix-lock.json","stamp"),("prefill.json","source")]:
+        for p,h in read(base.parent/"candidate-review"/name)[field].items():copy(base.parent/"candidate-review"/p,h)
+    ref=lab/"live-advisors"
+    for cmd in (["node","release.mjs"],["node","decision-check.mjs"],*[ [sys.executable,"-I","-B",n] for n in ("recheck.py","compatibility.py","event-score.py")],
+                [sys.executable,"-I","-B","voice.py","retained","fresh"]):
+        subprocess.run(cmd,cwd=ref,check=True,timeout=100)
+    result=dict(previous=sha(ref/"release.json"),legacy=read(ref/"legacy.json"),moduleCount=len(old["files"]),restored=restored,
+                decisions=read(ref/"replayed.json")["checked"],previousFiles=len(old["evidence"]))
+    target=base/"legacy.json"
+    if target.exists():assert read(target)==result
+    else:
+        with target.open("x") as f:json.dump(result,f,indent=2)
+    print("Previous modules:",result["moduleCount"],"restored:",restored,"decisions:",result["decisions"])

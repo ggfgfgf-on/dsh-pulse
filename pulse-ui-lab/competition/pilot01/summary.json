@@ -1,0 +1,6055 @@
+{
+  "hashes": [
+    "b70c6f92d3d9ae329e6dbbf0dd9534acff98a11dfcbb3496e313278958cf09a7",
+    "03c04fd6b1fb7242c565f4678d049535a797c78d9dad39c4889ca435bbca208c",
+    "55d565ea8621c7b502293525b47eb8f133742b333e8466685f42c6692f029d04"
+  ],
+  "meta": {
+    "freq": 10000000,
+    "trials": 36,
+    "peak": [
+      77701120,
+      30904320,
+      35475456
+    ],
+    "python": "3.12.10",
+    "opencv": "4.10.0",
+    "threads": 1,
+    "numpy": "1.26.4",
+    "psutil": "7.2.2"
+  },
+  "all": {
+    "local": {
+      "n": 9,
+      "pass": 5,
+      "covered": 8,
+      "cycles": 98,
+      "grabs": 202,
+      "matches": 108,
+      "retries": 12,
+      "skips": 9,
+      "vetoes": 12,
+      "samePixels": 0,
+      "reviews": 0,
+      "competitorVeto": 0,
+      "agedOut": 0,
+      "timers": 0,
+      "unknown": 0,
+      "published": 92,
+      "wrong": 0,
+      "stale": 5,
+      "riskBox": 1,
+      "postCut": 0,
+      "early": 1,
+      "hadMarker": 1,
+      "visible": 3177.691,
+      "good": 2100.442,
+      "bad": 385.981,
+      "empty": 691.269,
+      "riskHeld": 36.864,
+      "cpu": 984.375,
+      "appCpu": 296.875,
+      "positions": 43,
+      "miss": 1,
+      "work": {
+        "n": 96,
+        "p50": 18.681,
+        "p95": 31.35,
+        "p99": 34.358,
+        "max": 34.358
+      },
+      "age": {
+        "n": 92,
+        "p50": 38.939,
+        "p95": 77.976,
+        "p99": 96.002,
+        "max": 96.002
+      },
+      "reviewMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "first": {
+        "n": 9,
+        "p50": 18.965,
+        "p95": 23.931,
+        "p99": 23.931,
+        "max": 23.931
+      },
+      "changes": {
+        "n": 33,
+        "p50": 22.203,
+        "p95": 34.5,
+        "p99": 34.608,
+        "max": 34.608
+      },
+      "stop": {
+        "n": 1,
+        "p50": 0.008,
+        "p95": 0.008,
+        "p99": 0.008,
+        "max": 0.008
+      },
+      "expiry": {
+        "n": 1,
+        "p50": 77.228,
+        "p95": 77.228,
+        "p99": 77.228,
+        "max": 77.228
+      },
+      "overshoot": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "hazardDelay": {
+        "n": 3,
+        "p50": 13.303,
+        "p95": 18.455,
+        "p99": 18.455,
+        "max": 18.455
+      },
+      "by50": 33,
+      "opportunities": 34,
+      "goodPct": 66.1,
+      "badPct": 12.147,
+      "emptyPct": 21.754,
+      "issues": {
+        "stale": 4,
+        "miss": 1,
+        "early-end": 1,
+        "risk-box": 1
+      }
+    },
+    "global": {
+      "n": 9,
+      "pass": 7,
+      "covered": 8,
+      "cycles": 97,
+      "grabs": 205,
+      "matches": 112,
+      "retries": 17,
+      "skips": 7,
+      "vetoes": 17,
+      "samePixels": 84,
+      "reviews": 7,
+      "competitorVeto": 0,
+      "agedOut": 0,
+      "timers": 0,
+      "unknown": 0,
+      "published": 91,
+      "wrong": 0,
+      "stale": 2,
+      "riskBox": 0,
+      "postCut": 0,
+      "early": 1,
+      "hadMarker": 1,
+      "visible": 3178.123,
+      "good": 2059.289,
+      "bad": 401.32,
+      "empty": 717.514,
+      "riskHeld": 24.046,
+      "cpu": 1203.125,
+      "appCpu": 125,
+      "positions": 43,
+      "miss": 2,
+      "work": {
+        "n": 95,
+        "p50": 18.507,
+        "p95": 31.131,
+        "p99": 32.604,
+        "max": 32.604
+      },
+      "age": {
+        "n": 91,
+        "p50": 41.194,
+        "p95": 80.395,
+        "p99": 113.432,
+        "max": 113.432
+      },
+      "reviewMs": {
+        "n": 7,
+        "p50": 7.598,
+        "p95": 8.805,
+        "p99": 8.805,
+        "max": 8.805
+      },
+      "first": {
+        "n": 9,
+        "p50": 19.694,
+        "p95": 21.019,
+        "p99": 21.019,
+        "max": 21.019
+      },
+      "changes": {
+        "n": 32,
+        "p50": 25.868,
+        "p95": 30.616,
+        "p99": 34.33,
+        "max": 34.33
+      },
+      "stop": {
+        "n": 1,
+        "p50": 0.006,
+        "p95": 0.006,
+        "p99": 0.006,
+        "max": 0.006
+      },
+      "expiry": {
+        "n": 1,
+        "p50": 78.65,
+        "p95": 78.65,
+        "p99": 78.65,
+        "max": 78.65
+      },
+      "overshoot": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "hazardDelay": {
+        "n": 3,
+        "p50": 5.263,
+        "p95": 13.676,
+        "p99": 13.676,
+        "max": 13.676
+      },
+      "by50": 32,
+      "opportunities": 34,
+      "goodPct": 64.796,
+      "badPct": 12.628,
+      "emptyPct": 22.577,
+      "issues": {
+        "stale": 2,
+        "miss": 1,
+        "early-end": 1
+      }
+    },
+    "memory": {
+      "n": 9,
+      "pass": 4,
+      "covered": 9,
+      "cycles": 105,
+      "grabs": 220,
+      "matches": 118,
+      "retries": 15,
+      "skips": 7,
+      "vetoes": 15,
+      "samePixels": 96,
+      "reviews": 4,
+      "competitorVeto": 0,
+      "agedOut": 0,
+      "timers": 0,
+      "unknown": 0,
+      "published": 100,
+      "wrong": 0,
+      "stale": 5,
+      "riskBox": 3,
+      "postCut": 0,
+      "early": 0,
+      "hadMarker": 1,
+      "visible": 3196.024,
+      "good": 2200.846,
+      "bad": 389.425,
+      "empty": 605.754,
+      "riskHeld": 66.482,
+      "cpu": 1312.5,
+      "appCpu": 140.625,
+      "positions": 43,
+      "miss": 0,
+      "work": {
+        "n": 103,
+        "p50": 18.506,
+        "p95": 30.098,
+        "p99": 31.59,
+        "max": 34.232
+      },
+      "age": {
+        "n": 100,
+        "p50": 38.754,
+        "p95": 78.182,
+        "p99": 88.024,
+        "max": 97.641
+      },
+      "reviewMs": {
+        "n": 4,
+        "p50": 7.614,
+        "p95": 8.507,
+        "p99": 8.507,
+        "max": 8.507
+      },
+      "first": {
+        "n": 9,
+        "p50": 19.223,
+        "p95": 23.749,
+        "p99": 23.749,
+        "max": 23.749
+      },
+      "changes": {
+        "n": 34,
+        "p50": 25.289,
+        "p95": 34.214,
+        "p99": 34.971,
+        "max": 34.971
+      },
+      "stop": {
+        "n": 1,
+        "p50": 0.007,
+        "p95": 0.007,
+        "p99": 0.007,
+        "max": 0.007
+      },
+      "expiry": {
+        "n": 1,
+        "p50": 80.505,
+        "p95": 80.505,
+        "p99": 80.505,
+        "max": 80.505
+      },
+      "overshoot": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "hazardDelay": {
+        "n": 3,
+        "p50": 22.12,
+        "p95": 22.333,
+        "p99": 22.333,
+        "max": 22.333
+      },
+      "by50": 34,
+      "opportunities": 34,
+      "goodPct": 68.862,
+      "badPct": 12.185,
+      "emptyPct": 18.953,
+      "issues": {
+        "stale": 3,
+        "risk-box": 3
+      }
+    },
+    "lease": {
+      "n": 9,
+      "pass": 7,
+      "covered": 9,
+      "cycles": 103,
+      "grabs": 219,
+      "matches": 119,
+      "retries": 18,
+      "skips": 8,
+      "vetoes": 18,
+      "samePixels": 93,
+      "reviews": 5,
+      "competitorVeto": 0,
+      "agedOut": 5,
+      "timers": 33,
+      "unknown": 0,
+      "published": 93,
+      "wrong": 0,
+      "stale": 3,
+      "riskBox": 1,
+      "postCut": 0,
+      "early": 0,
+      "hadMarker": 0,
+      "visible": 3207.842,
+      "good": 1887.696,
+      "bad": 240.315,
+      "empty": 1079.831,
+      "riskHeld": 30.732,
+      "cpu": 1234.375,
+      "appCpu": 156.25,
+      "positions": 43,
+      "miss": 0,
+      "work": {
+        "n": 101,
+        "p50": 18.432,
+        "p95": 31.071,
+        "p99": 32.051,
+        "max": 33.095
+      },
+      "age": {
+        "n": 93,
+        "p50": 34.916,
+        "p95": 76.242,
+        "p99": 83.946,
+        "max": 83.946
+      },
+      "reviewMs": {
+        "n": 5,
+        "p50": 8.327,
+        "p95": 9.006,
+        "p99": 9.006,
+        "max": 9.006
+      },
+      "first": {
+        "n": 9,
+        "p50": 18.451,
+        "p95": 21.77,
+        "p99": 21.77,
+        "max": 21.77
+      },
+      "changes": {
+        "n": 34,
+        "p50": 22.218,
+        "p95": 30.922,
+        "p99": 34.916,
+        "max": 34.916
+      },
+      "stop": {
+        "n": 1,
+        "p50": 0.005,
+        "p95": 0.005,
+        "p99": 0.005,
+        "max": 0.005
+      },
+      "expiry": {
+        "n": 1,
+        "p50": 75.647,
+        "p95": 75.647,
+        "p99": 75.647,
+        "max": 75.647
+      },
+      "overshoot": {
+        "n": 33,
+        "p50": 2.683,
+        "p95": 11.06,
+        "p99": 19.396,
+        "max": 19.396
+      },
+      "hazardDelay": {
+        "n": 3,
+        "p50": 9.13,
+        "p95": 21.602,
+        "p99": 21.602,
+        "max": 21.602
+      },
+      "by50": 34,
+      "opportunities": 34,
+      "goodPct": 58.846,
+      "badPct": 7.491,
+      "emptyPct": 33.662,
+      "issues": {
+        "stale": 1,
+        "risk-box": 1
+      }
+    },
+    "contrasts": {
+      "global": {
+        "pass": {
+          "mean": 22.222,
+          "ci95": [
+            22.222,
+            22.222
+          ]
+        },
+        "covered": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "bad": {
+          "mean": 0.321,
+          "ci95": [
+            0.321,
+            0.321
+          ]
+        },
+        "empty": {
+          "mean": 0.15,
+          "ci95": [
+            0.15,
+            0.15
+          ]
+        },
+        "good": {
+          "mean": -0.471,
+          "ci95": [
+            -0.471,
+            -0.471
+          ]
+        },
+        "riskHeld": {
+          "mean": -1.424,
+          "ci95": [
+            -1.424,
+            -1.424
+          ]
+        },
+        "cpu": {
+          "mean": 24.306,
+          "ci95": [
+            24.306,
+            24.306
+          ]
+        },
+        "grabs": {
+          "mean": 0.333,
+          "ci95": [
+            0.333,
+            0.333
+          ]
+        }
+      },
+      "memory": {
+        "pass": {
+          "mean": -33.333,
+          "ci95": [
+            -33.333,
+            -33.333
+          ]
+        },
+        "covered": {
+          "mean": 11.111,
+          "ci95": [
+            11.111,
+            11.111
+          ]
+        },
+        "bad": {
+          "mean": -1.215,
+          "ci95": [
+            -1.215,
+            -1.215
+          ]
+        },
+        "empty": {
+          "mean": -2.127,
+          "ci95": [
+            -2.127,
+            -2.127
+          ]
+        },
+        "good": {
+          "mean": 3.342,
+          "ci95": [
+            3.342,
+            3.342
+          ]
+        },
+        "riskHeld": {
+          "mean": 4.715,
+          "ci95": [
+            4.715,
+            4.715
+          ]
+        },
+        "cpu": {
+          "mean": 12.153,
+          "ci95": [
+            12.153,
+            12.153
+          ]
+        },
+        "grabs": {
+          "mean": 1.667,
+          "ci95": [
+            1.667,
+            1.667
+          ]
+        }
+      },
+      "lease": {
+        "pass": {
+          "mean": 33.333,
+          "ci95": [
+            33.333,
+            33.333
+          ]
+        },
+        "covered": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "bad": {
+          "mean": -4.211,
+          "ci95": [
+            -4.211,
+            -4.211
+          ]
+        },
+        "empty": {
+          "mean": 17.422,
+          "ci95": [
+            17.422,
+            17.422
+          ]
+        },
+        "good": {
+          "mean": -13.212,
+          "ci95": [
+            -13.212,
+            -13.212
+          ]
+        },
+        "riskHeld": {
+          "mean": -3.972,
+          "ci95": [
+            -3.972,
+            -3.972
+          ]
+        },
+        "cpu": {
+          "mean": -8.681,
+          "ci95": [
+            -8.681,
+            -8.681
+          ]
+        },
+        "grabs": {
+          "mean": -0.111,
+          "ci95": [
+            -0.111,
+            -0.111
+          ]
+        }
+      }
+    }
+  },
+  "scenes": {
+    "idle": {
+      "local": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 38,
+        "matches": 19,
+        "retries": 0,
+        "skips": 0,
+        "vetoes": 0,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 563.116,
+        "bad": 0,
+        "empty": 21.884,
+        "riskHeld": 0,
+        "cpu": 203.125,
+        "appCpu": 46.875,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.864,
+          "p95": 23.854,
+          "p99": 23.854,
+          "max": 23.854
+        },
+        "age": {
+          "n": 19,
+          "p50": 43.025,
+          "p95": 96.002,
+          "p99": 96.002,
+          "max": 96.002
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 21.884,
+          "p95": 21.884,
+          "p99": 21.884,
+          "max": 21.884
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 96.259,
+        "badPct": 0,
+        "emptyPct": 3.741,
+        "issues": {}
+      },
+      "global": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 38,
+        "matches": 19,
+        "retries": 0,
+        "skips": 0,
+        "vetoes": 0,
+        "samePixels": 16,
+        "reviews": 3,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 568.161,
+        "bad": 0,
+        "empty": 16.839,
+        "riskHeld": 0,
+        "cpu": 203.125,
+        "appCpu": 15.625,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.384,
+          "p95": 27.395,
+          "p99": 27.395,
+          "max": 27.395
+        },
+        "age": {
+          "n": 19,
+          "p50": 41.194,
+          "p95": 96.892,
+          "p99": 96.892,
+          "max": 96.892
+        },
+        "reviewMs": {
+          "n": 3,
+          "p50": 8.783,
+          "p95": 8.805,
+          "p99": 8.805,
+          "max": 8.805
+        },
+        "first": {
+          "n": 1,
+          "p50": 16.839,
+          "p95": 16.839,
+          "p99": 16.839,
+          "max": 16.839
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 97.122,
+        "badPct": 0,
+        "emptyPct": 2.878,
+        "issues": {}
+      },
+      "memory": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 38,
+        "matches": 19,
+        "retries": 0,
+        "skips": 0,
+        "vetoes": 0,
+        "samePixels": 16,
+        "reviews": 3,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 566.153,
+        "bad": 0,
+        "empty": 18.847,
+        "riskHeld": 0,
+        "cpu": 187.5,
+        "appCpu": 15.625,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.731,
+          "p95": 28.721,
+          "p99": 28.721,
+          "max": 28.721
+        },
+        "age": {
+          "n": 19,
+          "p50": 46.507,
+          "p95": 97.641,
+          "p99": 97.641,
+          "max": 97.641
+        },
+        "reviewMs": {
+          "n": 3,
+          "p50": 7.905,
+          "p95": 8.507,
+          "p99": 8.507,
+          "max": 8.507
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.847,
+          "p95": 18.847,
+          "p99": 18.847,
+          "max": 18.847
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 96.778,
+        "badPct": 0,
+        "emptyPct": 3.222,
+        "issues": {}
+      },
+      "lease": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 38,
+        "matches": 19,
+        "retries": 0,
+        "skips": 0,
+        "vetoes": 0,
+        "samePixels": 14,
+        "reviews": 5,
+        "competitorVeto": 0,
+        "agedOut": 1,
+        "timers": 9,
+        "unknown": 0,
+        "published": 18,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 458.754,
+        "bad": 0,
+        "empty": 126.246,
+        "riskHeld": 0,
+        "cpu": 218.75,
+        "appCpu": 46.875,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.101,
+          "p95": 28.203,
+          "p99": 28.203,
+          "max": 28.203
+        },
+        "age": {
+          "n": 18,
+          "p50": 46.667,
+          "p95": 83.946,
+          "p99": 83.946,
+          "max": 83.946
+        },
+        "reviewMs": {
+          "n": 5,
+          "p50": 8.327,
+          "p95": 9.006,
+          "p99": 9.006,
+          "max": 9.006
+        },
+        "first": {
+          "n": 1,
+          "p50": 16.098,
+          "p95": 16.098,
+          "p99": 16.098,
+          "max": 16.098
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 9,
+          "p50": 2.697,
+          "p95": 6.761,
+          "p99": 6.761,
+          "max": 6.761
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 78.419,
+        "badPct": 0,
+        "emptyPct": 21.581,
+        "issues": {}
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": -0.863,
+            "ci95": [
+              -0.863,
+              -0.863
+            ]
+          },
+          "good": {
+            "mean": 0.863,
+            "ci95": [
+              0.863,
+              0.863
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": 0.343,
+            "ci95": [
+              0.343,
+              0.343
+            ]
+          },
+          "good": {
+            "mean": -0.343,
+            "ci95": [
+              -0.343,
+              -0.343
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": -15.625,
+            "ci95": [
+              -15.625,
+              -15.625
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": 18.359,
+            "ci95": [
+              18.359,
+              18.359
+            ]
+          },
+          "good": {
+            "mean": -18.359,
+            "ci95": [
+              -18.359,
+              -18.359
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 31.25,
+            "ci95": [
+              31.25,
+              31.25
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "flow": {
+      "local": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 17,
+        "grabs": 37,
+        "matches": 20,
+        "retries": 3,
+        "skips": 2,
+        "vetoes": 3,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 17,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 318.454,
+        "bad": 117.377,
+        "empty": 149.169,
+        "riskHeld": 0,
+        "cpu": 171.875,
+        "appCpu": 62.5,
+        "positions": 11,
+        "miss": 0,
+        "work": {
+          "n": 17,
+          "p50": 18.75,
+          "p95": 33.151,
+          "p99": 33.151,
+          "max": 33.151
+        },
+        "age": {
+          "n": 17,
+          "p50": 30.225,
+          "p95": 88.334,
+          "p99": 88.334,
+          "max": 88.334
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 23.931,
+          "p95": 23.931,
+          "p99": 23.931,
+          "max": 23.931
+        },
+        "changes": {
+          "n": 10,
+          "p50": 21.877,
+          "p95": 34.156,
+          "p99": 34.156,
+          "max": 34.156
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 10,
+        "opportunities": 10,
+        "goodPct": 54.437,
+        "badPct": 20.064,
+        "emptyPct": 25.499,
+        "issues": {
+          "stale": 1
+        }
+      },
+      "global": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 42,
+        "matches": 23,
+        "retries": 4,
+        "skips": 0,
+        "vetoes": 4,
+        "samePixels": 19,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 305.099,
+        "bad": 137.631,
+        "empty": 142.27,
+        "riskHeld": 0,
+        "cpu": 218.75,
+        "appCpu": 46.875,
+        "positions": 11,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.441,
+          "p95": 31.131,
+          "p99": 31.131,
+          "max": 31.131
+        },
+        "age": {
+          "n": 19,
+          "p50": 30.616,
+          "p95": 92.698,
+          "p99": 92.698,
+          "max": 92.698
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.711,
+          "p95": 19.711,
+          "p99": 19.711,
+          "max": 19.711
+        },
+        "changes": {
+          "n": 10,
+          "p50": 26.224,
+          "p95": 30.616,
+          "p99": 30.616,
+          "max": 30.616
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 10,
+        "opportunities": 10,
+        "goodPct": 52.154,
+        "badPct": 23.527,
+        "emptyPct": 24.32,
+        "issues": {}
+      },
+      "memory": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 43,
+        "matches": 24,
+        "retries": 5,
+        "skips": 0,
+        "vetoes": 5,
+        "samePixels": 19,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 355.785,
+        "bad": 86.54,
+        "empty": 142.674,
+        "riskHeld": 0,
+        "cpu": 250,
+        "appCpu": 46.875,
+        "positions": 11,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.431,
+          "p95": 31.09,
+          "p99": 31.09,
+          "max": 31.09
+        },
+        "age": {
+          "n": 19,
+          "p50": 30.328,
+          "p95": 76.734,
+          "p99": 76.734,
+          "max": 76.734
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.953,
+          "p95": 18.953,
+          "p99": 18.953,
+          "max": 18.953
+        },
+        "changes": {
+          "n": 10,
+          "p50": 18.065,
+          "p95": 30.328,
+          "p99": 30.328,
+          "max": 30.328
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 10,
+        "opportunities": 10,
+        "goodPct": 60.818,
+        "badPct": 14.793,
+        "emptyPct": 24.389,
+        "issues": {}
+      },
+      "lease": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 18,
+        "grabs": 41,
+        "matches": 23,
+        "retries": 5,
+        "skips": 1,
+        "vetoes": 5,
+        "samePixels": 18,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 1,
+        "timers": 6,
+        "unknown": 0,
+        "published": 17,
+        "wrong": 0,
+        "stale": 3,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 280.861,
+        "bad": 77.544,
+        "empty": 226.595,
+        "riskHeld": 0,
+        "cpu": 171.875,
+        "appCpu": 15.625,
+        "positions": 11,
+        "miss": 0,
+        "work": {
+          "n": 18,
+          "p50": 18.432,
+          "p95": 32.051,
+          "p99": 32.051,
+          "max": 32.051
+        },
+        "age": {
+          "n": 17,
+          "p50": 30.43,
+          "p95": 75.346,
+          "p99": 75.346,
+          "max": 75.346
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 21.42,
+          "p95": 21.42,
+          "p99": 21.42,
+          "max": 21.42
+        },
+        "changes": {
+          "n": 10,
+          "p50": 25.92,
+          "p95": 34.916,
+          "p99": 34.916,
+          "max": 34.916
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 6,
+          "p50": 2.258,
+          "p95": 6.495,
+          "p99": 6.495,
+          "max": 6.495
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 10,
+        "opportunities": 10,
+        "goodPct": 48.01,
+        "badPct": 13.255,
+        "emptyPct": 38.734,
+        "issues": {
+          "stale": 1
+        }
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 3.462,
+            "ci95": [
+              3.462,
+              3.462
+            ]
+          },
+          "empty": {
+            "mean": -1.179,
+            "ci95": [
+              -1.179,
+              -1.179
+            ]
+          },
+          "good": {
+            "mean": -2.283,
+            "ci95": [
+              -2.283,
+              -2.283
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 46.875,
+            "ci95": [
+              46.875,
+              46.875
+            ]
+          },
+          "grabs": {
+            "mean": 5,
+            "ci95": [
+              5,
+              5
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -8.733,
+            "ci95": [
+              -8.733,
+              -8.733
+            ]
+          },
+          "empty": {
+            "mean": 0.069,
+            "ci95": [
+              0.069,
+              0.069
+            ]
+          },
+          "good": {
+            "mean": 8.664,
+            "ci95": [
+              8.664,
+              8.664
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 31.25,
+            "ci95": [
+              31.25,
+              31.25
+            ]
+          },
+          "grabs": {
+            "mean": 1,
+            "ci95": [
+              1,
+              1
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": -100,
+            "ci95": [
+              -100,
+              -100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -1.538,
+            "ci95": [
+              -1.538,
+              -1.538
+            ]
+          },
+          "empty": {
+            "mean": 14.345,
+            "ci95": [
+              14.345,
+              14.345
+            ]
+          },
+          "good": {
+            "mean": -12.808,
+            "ci95": [
+              -12.808,
+              -12.808
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": -78.125,
+            "ci95": [
+              -78.125,
+              -78.125
+            ]
+          },
+          "grabs": {
+            "mean": -2,
+            "ci95": [
+              -2,
+              -2
+            ]
+          }
+        }
+      }
+    },
+    "wake": {
+      "local": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 38,
+        "matches": 19,
+        "retries": 0,
+        "skips": 0,
+        "vetoes": 0,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 448.884,
+        "bad": 54.121,
+        "empty": 81.995,
+        "riskHeld": 0,
+        "cpu": 171.875,
+        "appCpu": 46.875,
+        "positions": 6,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 17.68,
+          "p95": 20.015,
+          "p99": 20.015,
+          "max": 20.015
+        },
+        "age": {
+          "n": 19,
+          "p50": 42.815,
+          "p95": 92.513,
+          "p99": 92.513,
+          "max": 92.513
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.526,
+          "p95": 18.526,
+          "p99": 18.526,
+          "max": 18.526
+        },
+        "changes": {
+          "n": 5,
+          "p50": 22.058,
+          "p95": 30.613,
+          "p99": 30.613,
+          "max": 30.613
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 5,
+        "opportunities": 5,
+        "goodPct": 76.732,
+        "badPct": 9.251,
+        "emptyPct": 14.016,
+        "issues": {
+          "stale": 1
+        }
+      },
+      "global": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 40,
+        "matches": 21,
+        "retries": 2,
+        "skips": 0,
+        "vetoes": 2,
+        "samePixels": 15,
+        "reviews": 4,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 448.749,
+        "bad": 55.93,
+        "empty": 80.321,
+        "riskHeld": 0,
+        "cpu": 218.75,
+        "appCpu": 0,
+        "positions": 6,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.362,
+          "p95": 31.362,
+          "p99": 31.362,
+          "max": 31.362
+        },
+        "age": {
+          "n": 19,
+          "p50": 43.338,
+          "p95": 113.432,
+          "p99": 113.432,
+          "max": 113.432
+        },
+        "reviewMs": {
+          "n": 4,
+          "p50": 7.275,
+          "p95": 7.598,
+          "p99": 7.598,
+          "max": 7.598
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.265,
+          "p95": 18.265,
+          "p99": 18.265,
+          "max": 18.265
+        },
+        "changes": {
+          "n": 5,
+          "p50": 22.101,
+          "p95": 26.103,
+          "p99": 26.103,
+          "max": 26.103
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 5,
+        "opportunities": 5,
+        "goodPct": 76.709,
+        "badPct": 9.561,
+        "emptyPct": 13.73,
+        "issues": {}
+      },
+      "memory": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 41,
+        "matches": 22,
+        "retries": 3,
+        "skips": 0,
+        "vetoes": 3,
+        "samePixels": 18,
+        "reviews": 1,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 423.148,
+        "bad": 81.365,
+        "empty": 80.487,
+        "riskHeld": 0,
+        "cpu": 218.75,
+        "appCpu": 0,
+        "positions": 6,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.579,
+          "p95": 31.59,
+          "p99": 31.59,
+          "max": 31.59
+        },
+        "age": {
+          "n": 19,
+          "p50": 42.553,
+          "p95": 80.474,
+          "p99": 80.474,
+          "max": 80.474
+        },
+        "reviewMs": {
+          "n": 1,
+          "p50": 7.313,
+          "p95": 7.313,
+          "p99": 7.313,
+          "max": 7.313
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.911,
+          "p95": 18.911,
+          "p99": 18.911,
+          "max": 18.911
+        },
+        "changes": {
+          "n": 5,
+          "p50": 26.547,
+          "p95": 34.214,
+          "p99": 34.214,
+          "max": 34.214
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 5,
+        "opportunities": 5,
+        "goodPct": 72.333,
+        "badPct": 13.909,
+        "emptyPct": 13.758,
+        "issues": {
+          "stale": 1
+        }
+      },
+      "lease": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 41,
+        "matches": 22,
+        "retries": 3,
+        "skips": 0,
+        "vetoes": 3,
+        "samePixels": 19,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 1,
+        "timers": 7,
+        "unknown": 0,
+        "published": 18,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 369.181,
+        "bad": 34.016,
+        "empty": 181.803,
+        "riskHeld": 0,
+        "cpu": 234.375,
+        "appCpu": 15.625,
+        "positions": 6,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 18.657,
+          "p95": 31.331,
+          "p99": 31.331,
+          "max": 31.331
+        },
+        "age": {
+          "n": 18,
+          "p50": 34.526,
+          "p95": 77.57,
+          "p99": 77.57,
+          "max": 77.57
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.645,
+          "p95": 19.645,
+          "p99": 19.645,
+          "max": 19.645
+        },
+        "changes": {
+          "n": 5,
+          "p50": 25.608,
+          "p95": 26.576,
+          "p99": 26.576,
+          "max": 26.576
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 7,
+          "p50": 2.501,
+          "p95": 6.763,
+          "p99": 6.763,
+          "max": 6.763
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 5,
+        "opportunities": 5,
+        "goodPct": 63.108,
+        "badPct": 5.815,
+        "emptyPct": 31.077,
+        "issues": {}
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0.309,
+            "ci95": [
+              0.309,
+              0.309
+            ]
+          },
+          "empty": {
+            "mean": -0.286,
+            "ci95": [
+              -0.286,
+              -0.286
+            ]
+          },
+          "good": {
+            "mean": -0.023,
+            "ci95": [
+              -0.023,
+              -0.023
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 46.875,
+            "ci95": [
+              46.875,
+              46.875
+            ]
+          },
+          "grabs": {
+            "mean": 2,
+            "ci95": [
+              2,
+              2
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": -100,
+            "ci95": [
+              -100,
+              -100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 4.348,
+            "ci95": [
+              4.348,
+              4.348
+            ]
+          },
+          "empty": {
+            "mean": 0.028,
+            "ci95": [
+              0.028,
+              0.028
+            ]
+          },
+          "good": {
+            "mean": -4.376,
+            "ci95": [
+              -4.376,
+              -4.376
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "grabs": {
+            "mean": 1,
+            "ci95": [
+              1,
+              1
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -8.094,
+            "ci95": [
+              -8.094,
+              -8.094
+            ]
+          },
+          "empty": {
+            "mean": 17.319,
+            "ci95": [
+              17.319,
+              17.319
+            ]
+          },
+          "good": {
+            "mean": -9.225,
+            "ci95": [
+              -9.225,
+              -9.225
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 15.625,
+            "ci95": [
+              15.625,
+              15.625
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "zoom": {
+      "local": {
+        "n": 1,
+        "pass": 0,
+        "covered": 0,
+        "cycles": 16,
+        "grabs": 36,
+        "matches": 21,
+        "retries": 5,
+        "skips": 0,
+        "vetoes": 5,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 15,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 1,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 272.123,
+        "bad": 94.565,
+        "empty": 218.313,
+        "riskHeld": 0,
+        "cpu": 234.375,
+        "appCpu": 46.875,
+        "positions": 11,
+        "miss": 1,
+        "work": {
+          "n": 16,
+          "p50": 18.485,
+          "p95": 31.389,
+          "p99": 31.389,
+          "max": 31.389
+        },
+        "age": {
+          "n": 15,
+          "p50": 26.335,
+          "p95": 76.53,
+          "p99": 76.53,
+          "max": 76.53
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 17.944,
+          "p95": 17.944,
+          "p99": 17.944,
+          "max": 17.944
+        },
+        "changes": {
+          "n": 9,
+          "p50": 21.863,
+          "p95": 34.608,
+          "p99": 34.608,
+          "max": 34.608
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 9,
+        "opportunities": 10,
+        "goodPct": 46.517,
+        "badPct": 16.165,
+        "emptyPct": 37.318,
+        "issues": {
+          "stale": 1,
+          "miss": 1,
+          "early-end": 1
+        }
+      },
+      "global": {
+        "n": 1,
+        "pass": 0,
+        "covered": 0,
+        "cycles": 14,
+        "grabs": 31,
+        "matches": 18,
+        "retries": 4,
+        "skips": 0,
+        "vetoes": 4,
+        "samePixels": 13,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 13,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 1,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 226.151,
+        "bad": 87.668,
+        "empty": 271.182,
+        "riskHeld": 0,
+        "cpu": 171.875,
+        "appCpu": 0,
+        "positions": 11,
+        "miss": 2,
+        "work": {
+          "n": 14,
+          "p50": 18.496,
+          "p95": 31.831,
+          "p99": 31.831,
+          "max": 31.831
+        },
+        "age": {
+          "n": 13,
+          "p50": 29.833,
+          "p95": 78.022,
+          "p99": 78.022,
+          "max": 78.022
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.714,
+          "p95": 19.714,
+          "p99": 19.714,
+          "max": 19.714
+        },
+        "changes": {
+          "n": 8,
+          "p50": 22.124,
+          "p95": 30.358,
+          "p99": 30.358,
+          "max": 30.358
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 8,
+        "opportunities": 10,
+        "goodPct": 38.658,
+        "badPct": 14.986,
+        "emptyPct": 46.356,
+        "issues": {
+          "stale": 1,
+          "miss": 1,
+          "early-end": 1
+        }
+      },
+      "memory": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 19,
+        "grabs": 42,
+        "matches": 23,
+        "retries": 4,
+        "skips": 0,
+        "vetoes": 4,
+        "samePixels": 19,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 19,
+        "wrong": 0,
+        "stale": 3,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 311.353,
+        "bad": 127.378,
+        "empty": 146.269,
+        "riskHeld": 0,
+        "cpu": 281.25,
+        "appCpu": 31.25,
+        "positions": 11,
+        "miss": 0,
+        "work": {
+          "n": 19,
+          "p50": 19.04,
+          "p95": 30.841,
+          "p99": 30.841,
+          "max": 30.841
+        },
+        "age": {
+          "n": 19,
+          "p50": 34.971,
+          "p95": 88.024,
+          "p99": 88.024,
+          "max": 88.024
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 20.133,
+          "p95": 20.133,
+          "p99": 20.133,
+          "max": 20.133
+        },
+        "changes": {
+          "n": 10,
+          "p50": 25.43,
+          "p95": 34.971,
+          "p99": 34.971,
+          "max": 34.971
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 10,
+        "opportunities": 10,
+        "goodPct": 53.223,
+        "badPct": 21.774,
+        "emptyPct": 25.003,
+        "issues": {
+          "stale": 1
+        }
+      },
+      "lease": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 18,
+        "grabs": 40,
+        "matches": 22,
+        "retries": 4,
+        "skips": 1,
+        "vetoes": 4,
+        "samePixels": 18,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 1,
+        "timers": 4,
+        "unknown": 0,
+        "published": 17,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 585,
+        "good": 333.921,
+        "bad": 72.989,
+        "empty": 178.091,
+        "riskHeld": 0,
+        "cpu": 250,
+        "appCpu": 0,
+        "positions": 11,
+        "miss": 0,
+        "work": {
+          "n": 18,
+          "p50": 18.26,
+          "p95": 33.095,
+          "p99": 33.095,
+          "max": 33.095
+        },
+        "age": {
+          "n": 17,
+          "p50": 22.582,
+          "p95": 76.242,
+          "p99": 76.242,
+          "max": 76.242
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 17.925,
+          "p95": 17.925,
+          "p99": 17.925,
+          "max": 17.925
+        },
+        "changes": {
+          "n": 10,
+          "p50": 21.778,
+          "p95": 30.922,
+          "p99": 30.922,
+          "max": 30.922
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 4,
+          "p50": 2.712,
+          "p95": 11.06,
+          "p99": 11.06,
+          "max": 11.06
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 10,
+        "opportunities": 10,
+        "goodPct": 57.081,
+        "badPct": 12.477,
+        "emptyPct": 30.443,
+        "issues": {}
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -1.179,
+            "ci95": [
+              -1.179,
+              -1.179
+            ]
+          },
+          "empty": {
+            "mean": 9.037,
+            "ci95": [
+              9.037,
+              9.037
+            ]
+          },
+          "good": {
+            "mean": -7.858,
+            "ci95": [
+              -7.858,
+              -7.858
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": -62.5,
+            "ci95": [
+              -62.5,
+              -62.5
+            ]
+          },
+          "grabs": {
+            "mean": -5,
+            "ci95": [
+              -5,
+              -5
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "bad": {
+            "mean": 6.788,
+            "ci95": [
+              6.788,
+              6.788
+            ]
+          },
+          "empty": {
+            "mean": -21.353,
+            "ci95": [
+              -21.353,
+              -21.353
+            ]
+          },
+          "good": {
+            "mean": 14.564,
+            "ci95": [
+              14.564,
+              14.564
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 109.375,
+            "ci95": [
+              109.375,
+              109.375
+            ]
+          },
+          "grabs": {
+            "mean": 11,
+            "ci95": [
+              11,
+              11
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -9.297,
+            "ci95": [
+              -9.297,
+              -9.297
+            ]
+          },
+          "empty": {
+            "mean": 5.44,
+            "ci95": [
+              5.44,
+              5.44
+            ]
+          },
+          "good": {
+            "mean": 3.858,
+            "ci95": [
+              3.858,
+              3.858
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": -31.25,
+            "ci95": [
+              -31.25,
+              -31.25
+            ]
+          },
+          "grabs": {
+            "mean": -2,
+            "ci95": [
+              -2,
+              -2
+            ]
+          }
+        }
+      }
+    },
+    "cross": {
+      "local": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 8,
+        "grabs": 15,
+        "matches": 8,
+        "retries": 0,
+        "skips": 0,
+        "vetoes": 0,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 7,
+        "wrong": 0,
+        "stale": 2,
+        "riskBox": 1,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 213.519,
+        "good": 103.432,
+        "bad": 53.525,
+        "empty": 56.562,
+        "riskHeld": 18.455,
+        "cpu": 31.25,
+        "appCpu": 31.25,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 8,
+          "p50": 17.946,
+          "p95": 19.978,
+          "p99": 19.978,
+          "max": 19.978
+        },
+        "age": {
+          "n": 7,
+          "p50": 43.791,
+          "p95": 77.504,
+          "p99": 77.504,
+          "max": 77.504
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.965,
+          "p95": 18.965,
+          "p99": 18.965,
+          "max": 18.965
+        },
+        "changes": {
+          "n": 3,
+          "p50": 34.419,
+          "p95": 34.5,
+          "p99": 34.5,
+          "max": 34.5
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 18.455,
+          "p95": 18.455,
+          "p99": 18.455,
+          "max": 18.455
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 48.442,
+        "badPct": 25.068,
+        "emptyPct": 26.49,
+        "issues": {
+          "stale": 1,
+          "risk-box": 1
+        }
+      },
+      "global": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 6,
+        "grabs": 14,
+        "matches": 9,
+        "retries": 3,
+        "skips": 1,
+        "vetoes": 3,
+        "samePixels": 5,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 5,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 200.844,
+        "good": 116.586,
+        "bad": 29.236,
+        "empty": 55.022,
+        "riskHeld": 13.676,
+        "cpu": 140.625,
+        "appCpu": 31.25,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 6,
+          "p50": 17.858,
+          "p95": 32.604,
+          "p99": 32.604,
+          "max": 32.604
+        },
+        "age": {
+          "n": 5,
+          "p50": 26.697,
+          "p95": 76.216,
+          "p99": 76.216,
+          "max": 76.216
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.404,
+          "p95": 18.404,
+          "p99": 18.404,
+          "max": 18.404
+        },
+        "changes": {
+          "n": 3,
+          "p50": 21.631,
+          "p95": 26.697,
+          "p99": 26.697,
+          "max": 26.697
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 13.676,
+          "p95": 13.676,
+          "p99": 13.676,
+          "max": 13.676
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 58.048,
+        "badPct": 14.557,
+        "emptyPct": 27.395,
+        "issues": {}
+      },
+      "memory": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 8,
+        "grabs": 16,
+        "matches": 9,
+        "retries": 1,
+        "skips": 0,
+        "vetoes": 1,
+        "samePixels": 7,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 7,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 1,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 210.65,
+        "good": 120.091,
+        "bad": 34.245,
+        "empty": 56.314,
+        "riskHeld": 22.12,
+        "cpu": 109.375,
+        "appCpu": 15.625,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 8,
+          "p50": 17.102,
+          "p95": 31.352,
+          "p99": 31.352,
+          "max": 31.352
+        },
+        "age": {
+          "n": 7,
+          "p50": 45.404,
+          "p95": 74.42,
+          "p99": 74.42,
+          "max": 74.42
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 20.779,
+          "p95": 20.779,
+          "p99": 20.779,
+          "max": 20.779
+        },
+        "changes": {
+          "n": 3,
+          "p50": 25.788,
+          "p95": 26.019,
+          "p99": 26.019,
+          "max": 26.019
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 22.12,
+          "p95": 22.12,
+          "p99": 22.12,
+          "max": 22.12
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 57.01,
+        "badPct": 16.257,
+        "emptyPct": 26.733,
+        "issues": {
+          "risk-box": 1
+        }
+      },
+      "lease": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 7,
+        "grabs": 15,
+        "matches": 9,
+        "retries": 2,
+        "skips": 0,
+        "vetoes": 2,
+        "samePixels": 6,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 2,
+        "unknown": 0,
+        "published": 6,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 205.118,
+        "good": 111.852,
+        "bad": 20.809,
+        "empty": 72.456,
+        "riskHeld": 9.13,
+        "cpu": 78.125,
+        "appCpu": 0,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 7,
+          "p50": 18.688,
+          "p95": 28.908,
+          "p99": 28.908,
+          "max": 28.908
+        },
+        "age": {
+          "n": 6,
+          "p50": 25.347,
+          "p95": 76.999,
+          "p99": 76.999,
+          "max": 76.999
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.451,
+          "p95": 18.451,
+          "p99": 18.451,
+          "max": 18.451
+        },
+        "changes": {
+          "n": 3,
+          "p50": 22.354,
+          "p95": 25.347,
+          "p99": 25.347,
+          "max": 25.347
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 2,
+          "p50": 1.875,
+          "p95": 2.586,
+          "p99": 2.586,
+          "max": 2.586
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 9.13,
+          "p95": 9.13,
+          "p99": 9.13,
+          "max": 9.13
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 54.531,
+        "badPct": 10.145,
+        "emptyPct": 35.324,
+        "issues": {}
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -10.512,
+            "ci95": [
+              -10.512,
+              -10.512
+            ]
+          },
+          "empty": {
+            "mean": 0.905,
+            "ci95": [
+              0.905,
+              0.905
+            ]
+          },
+          "good": {
+            "mean": 9.607,
+            "ci95": [
+              9.607,
+              9.607
+            ]
+          },
+          "riskHeld": {
+            "mean": -4.779,
+            "ci95": [
+              -4.779,
+              -4.779
+            ]
+          },
+          "cpu": {
+            "mean": 109.375,
+            "ci95": [
+              109.375,
+              109.375
+            ]
+          },
+          "grabs": {
+            "mean": -1,
+            "ci95": [
+              -1,
+              -1
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": -100,
+            "ci95": [
+              -100,
+              -100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 1.7,
+            "ci95": [
+              1.7,
+              1.7
+            ]
+          },
+          "empty": {
+            "mean": -0.662,
+            "ci95": [
+              -0.662,
+              -0.662
+            ]
+          },
+          "good": {
+            "mean": -1.038,
+            "ci95": [
+              -1.038,
+              -1.038
+            ]
+          },
+          "riskHeld": {
+            "mean": 8.445,
+            "ci95": [
+              8.445,
+              8.445
+            ]
+          },
+          "cpu": {
+            "mean": -31.25,
+            "ci95": [
+              -31.25,
+              -31.25
+            ]
+          },
+          "grabs": {
+            "mean": 2,
+            "ci95": [
+              2,
+              2
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -6.112,
+            "ci95": [
+              -6.112,
+              -6.112
+            ]
+          },
+          "empty": {
+            "mean": 8.591,
+            "ci95": [
+              8.591,
+              8.591
+            ]
+          },
+          "good": {
+            "mean": -2.479,
+            "ci95": [
+              -2.479,
+              -2.479
+            ]
+          },
+          "riskHeld": {
+            "mean": -12.99,
+            "ci95": [
+              -12.99,
+              -12.99
+            ]
+          },
+          "cpu": {
+            "mean": -31.25,
+            "ci95": [
+              -31.25,
+              -31.25
+            ]
+          },
+          "grabs": {
+            "mean": -1,
+            "ci95": [
+              -1,
+              -1
+            ]
+          }
+        }
+      }
+    },
+    "cover": {
+      "local": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 7,
+        "grabs": 15,
+        "matches": 9,
+        "retries": 2,
+        "skips": 0,
+        "vetoes": 2,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 6,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 200.873,
+        "good": 103.042,
+        "bad": 42.136,
+        "empty": 55.695,
+        "riskHeld": 13.303,
+        "cpu": 93.75,
+        "appCpu": 15.625,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 7,
+          "p50": 19.262,
+          "p95": 29.172,
+          "p99": 29.172,
+          "max": 29.172
+        },
+        "age": {
+          "n": 6,
+          "p50": 30.729,
+          "p95": 77.976,
+          "p99": 77.976,
+          "max": 77.976
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.5,
+          "p95": 18.5,
+          "p99": 18.5,
+          "max": 18.5
+        },
+        "changes": {
+          "n": 3,
+          "p50": 30.27,
+          "p95": 30.729,
+          "p99": 30.729,
+          "max": 30.729
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 13.303,
+          "p95": 13.303,
+          "p99": 13.303,
+          "max": 13.303
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 51.297,
+        "badPct": 20.976,
+        "emptyPct": 27.726,
+        "issues": {}
+      },
+      "global": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 7,
+        "grabs": 15,
+        "matches": 9,
+        "retries": 2,
+        "skips": 0,
+        "vetoes": 2,
+        "samePixels": 6,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 6,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 210.242,
+        "good": 107.83,
+        "bad": 44.981,
+        "empty": 57.431,
+        "riskHeld": 5.263,
+        "cpu": 78.125,
+        "appCpu": 15.625,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 7,
+          "p50": 18.9,
+          "p95": 28.56,
+          "p99": 28.56,
+          "max": 28.56
+        },
+        "age": {
+          "n": 6,
+          "p50": 34.33,
+          "p95": 77.909,
+          "p99": 77.909,
+          "max": 77.909
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.694,
+          "p95": 19.694,
+          "p99": 19.694,
+          "max": 19.694
+        },
+        "changes": {
+          "n": 3,
+          "p50": 26.511,
+          "p95": 34.33,
+          "p99": 34.33,
+          "max": 34.33
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 5.263,
+          "p95": 5.263,
+          "p99": 5.263,
+          "max": 5.263
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 51.289,
+        "badPct": 21.395,
+        "emptyPct": 27.317,
+        "issues": {
+          "stale": 1
+        }
+      },
+      "memory": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 8,
+        "grabs": 16,
+        "matches": 9,
+        "retries": 1,
+        "skips": 0,
+        "vetoes": 1,
+        "samePixels": 7,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 7,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 1,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 210.355,
+        "good": 124.956,
+        "bad": 28.053,
+        "empty": 57.346,
+        "riskHeld": 22.028,
+        "cpu": 93.75,
+        "appCpu": 15.625,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 8,
+          "p50": 17.367,
+          "p95": 30.093,
+          "p99": 30.093,
+          "max": 30.093
+        },
+        "age": {
+          "n": 7,
+          "p50": 38.754,
+          "p95": 78.122,
+          "p99": 78.122,
+          "max": 78.122
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.576,
+          "p95": 19.576,
+          "p99": 19.576,
+          "max": 19.576
+        },
+        "changes": {
+          "n": 3,
+          "p50": 17.729,
+          "p95": 30.886,
+          "p99": 30.886,
+          "max": 30.886
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 22.028,
+          "p95": 22.028,
+          "p99": 22.028,
+          "max": 22.028
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 59.402,
+        "badPct": 13.336,
+        "emptyPct": 27.262,
+        "issues": {
+          "stale": 1,
+          "risk-box": 1
+        }
+      },
+      "lease": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 8,
+        "grabs": 17,
+        "matches": 10,
+        "retries": 2,
+        "skips": 0,
+        "vetoes": 2,
+        "samePixels": 7,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 2,
+        "unknown": 0,
+        "published": 7,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 1,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 209.043,
+        "good": 112.659,
+        "bad": 16.068,
+        "empty": 80.316,
+        "riskHeld": 21.602,
+        "cpu": 156.25,
+        "appCpu": 31.25,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 8,
+          "p50": 17.73,
+          "p95": 30.885,
+          "p99": 30.885,
+          "max": 30.885
+        },
+        "age": {
+          "n": 7,
+          "p50": 42.391,
+          "p95": 76.864,
+          "p99": 76.864,
+          "max": 76.864
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 18.505,
+          "p95": 18.505,
+          "p99": 18.505,
+          "max": 18.505
+        },
+        "changes": {
+          "n": 3,
+          "p50": 25.459,
+          "p95": 30.064,
+          "p99": 30.064,
+          "max": 30.064
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 2,
+          "p50": 2.817,
+          "p95": 6.458,
+          "p99": 6.458,
+          "max": 6.458
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 21.602,
+          "p95": 21.602,
+          "p99": 21.602,
+          "max": 21.602
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 53.893,
+        "badPct": 7.686,
+        "emptyPct": 38.421,
+        "issues": {
+          "risk-box": 1
+        }
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": -100,
+            "ci95": [
+              -100,
+              -100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0.418,
+            "ci95": [
+              0.418,
+              0.418
+            ]
+          },
+          "empty": {
+            "mean": -0.41,
+            "ci95": [
+              -0.41,
+              -0.41
+            ]
+          },
+          "good": {
+            "mean": -0.009,
+            "ci95": [
+              -0.009,
+              -0.009
+            ]
+          },
+          "riskHeld": {
+            "mean": -8.04,
+            "ci95": [
+              -8.04,
+              -8.04
+            ]
+          },
+          "cpu": {
+            "mean": -15.625,
+            "ci95": [
+              -15.625,
+              -15.625
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -8.059,
+            "ci95": [
+              -8.059,
+              -8.059
+            ]
+          },
+          "empty": {
+            "mean": -0.055,
+            "ci95": [
+              -0.055,
+              -0.055
+            ]
+          },
+          "good": {
+            "mean": 8.114,
+            "ci95": [
+              8.114,
+              8.114
+            ]
+          },
+          "riskHeld": {
+            "mean": 16.765,
+            "ci95": [
+              16.765,
+              16.765
+            ]
+          },
+          "cpu": {
+            "mean": 15.625,
+            "ci95": [
+              15.625,
+              15.625
+            ]
+          },
+          "grabs": {
+            "mean": 1,
+            "ci95": [
+              1,
+              1
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -5.65,
+            "ci95": [
+              -5.65,
+              -5.65
+            ]
+          },
+          "empty": {
+            "mean": 11.159,
+            "ci95": [
+              11.159,
+              11.159
+            ]
+          },
+          "good": {
+            "mean": -5.51,
+            "ci95": [
+              -5.51,
+              -5.51
+            ]
+          },
+          "riskHeld": {
+            "mean": -0.426,
+            "ci95": [
+              -0.426,
+              -0.426
+            ]
+          },
+          "cpu": {
+            "mean": 62.5,
+            "ci95": [
+              62.5,
+              62.5
+            ]
+          },
+          "grabs": {
+            "mean": 1,
+            "ci95": [
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "decoy": {
+      "local": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 6,
+        "grabs": 13,
+        "matches": 8,
+        "retries": 2,
+        "skips": 1,
+        "vetoes": 2,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 5,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 205.536,
+        "good": 111.357,
+        "bad": 24.256,
+        "empty": 69.922,
+        "riskHeld": 5.106,
+        "cpu": 46.875,
+        "appCpu": 0,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 6,
+          "p50": 22.386,
+          "p95": 34.358,
+          "p99": 34.358,
+          "max": 34.358
+        },
+        "age": {
+          "n": 5,
+          "p50": 26.042,
+          "p95": 77.272,
+          "p99": 77.272,
+          "max": 77.272
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 23.343,
+          "p95": 23.343,
+          "p99": 23.343,
+          "max": 23.343
+        },
+        "changes": {
+          "n": 3,
+          "p50": 22.716,
+          "p95": 26.042,
+          "p99": 26.042,
+          "max": 26.042
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 5.106,
+          "p95": 5.106,
+          "p99": 5.106,
+          "max": 5.106
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 54.179,
+        "badPct": 11.801,
+        "emptyPct": 34.019,
+        "issues": {}
+      },
+      "global": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 7,
+        "grabs": 15,
+        "matches": 9,
+        "retries": 2,
+        "skips": 0,
+        "vetoes": 2,
+        "samePixels": 6,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 6,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 206.726,
+        "good": 103.723,
+        "bad": 45.875,
+        "empty": 57.128,
+        "riskHeld": 5.107,
+        "cpu": 125,
+        "appCpu": 0,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 7,
+          "p50": 18.507,
+          "p95": 30.407,
+          "p99": 30.407,
+          "max": 30.407
+        },
+        "age": {
+          "n": 6,
+          "p50": 30.385,
+          "p95": 74.351,
+          "p99": 74.351,
+          "max": 74.351
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 21.019,
+          "p95": 21.019,
+          "p99": 21.019,
+          "max": 21.019
+        },
+        "changes": {
+          "n": 3,
+          "p50": 25.868,
+          "p95": 30.385,
+          "p99": 30.385,
+          "max": 30.385
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 5.107,
+          "p95": 5.107,
+          "p99": 5.107,
+          "max": 5.107
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 50.174,
+        "badPct": 22.191,
+        "emptyPct": 27.635,
+        "issues": {}
+      },
+      "memory": {
+        "n": 1,
+        "pass": 0,
+        "covered": 1,
+        "cycles": 7,
+        "grabs": 14,
+        "matches": 8,
+        "retries": 1,
+        "skips": 1,
+        "vetoes": 1,
+        "samePixels": 6,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 6,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 1,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 209.264,
+        "good": 111.861,
+        "bad": 31.842,
+        "empty": 65.561,
+        "riskHeld": 22.333,
+        "cpu": 125,
+        "appCpu": 15.625,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 7,
+          "p50": 18.671,
+          "p95": 34.232,
+          "p99": 34.232,
+          "max": 34.232
+        },
+        "age": {
+          "n": 6,
+          "p50": 26.548,
+          "p95": 76.997,
+          "p99": 76.997,
+          "max": 76.997
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 23.749,
+          "p95": 23.749,
+          "p99": 23.749,
+          "max": 23.749
+        },
+        "changes": {
+          "n": 3,
+          "p50": 26.147,
+          "p95": 26.548,
+          "p99": 26.548,
+          "max": 26.548
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 22.333,
+          "p95": 22.333,
+          "p99": 22.333,
+          "max": 22.333
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 53.454,
+        "badPct": 15.216,
+        "emptyPct": 31.329,
+        "issues": {
+          "risk-box": 1
+        }
+      },
+      "lease": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 8,
+        "grabs": 17,
+        "matches": 10,
+        "retries": 2,
+        "skips": 0,
+        "vetoes": 2,
+        "samePixels": 7,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 1,
+        "timers": 1,
+        "unknown": 0,
+        "published": 6,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 235.805,
+        "good": 141.136,
+        "bad": 18.89,
+        "empty": 75.779,
+        "riskHeld": 0,
+        "cpu": 62.5,
+        "appCpu": 0,
+        "positions": 4,
+        "miss": 0,
+        "work": {
+          "n": 8,
+          "p50": 19.153,
+          "p95": 30.913,
+          "p99": 30.913,
+          "max": 30.913
+        },
+        "age": {
+          "n": 6,
+          "p50": 26.248,
+          "p95": 51.553,
+          "p99": 51.553,
+          "max": 51.553
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 16.051,
+          "p95": 16.051,
+          "p99": 16.051,
+          "max": 16.051
+        },
+        "changes": {
+          "n": 3,
+          "p50": 22.184,
+          "p95": 26.248,
+          "p99": 26.248,
+          "max": 26.248
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 1,
+          "p50": 19.396,
+          "p95": 19.396,
+          "p99": 19.396,
+          "max": 19.396
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "by50": 3,
+        "opportunities": 3,
+        "goodPct": 59.853,
+        "badPct": 8.011,
+        "emptyPct": 32.136,
+        "issues": {}
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 10.39,
+            "ci95": [
+              10.39,
+              10.39
+            ]
+          },
+          "empty": {
+            "mean": -6.385,
+            "ci95": [
+              -6.385,
+              -6.385
+            ]
+          },
+          "good": {
+            "mean": -4.005,
+            "ci95": [
+              -4.005,
+              -4.005
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 78.125,
+            "ci95": [
+              78.125,
+              78.125
+            ]
+          },
+          "grabs": {
+            "mean": 2,
+            "ci95": [
+              2,
+              2
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": -100,
+            "ci95": [
+              -100,
+              -100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -6.975,
+            "ci95": [
+              -6.975,
+              -6.975
+            ]
+          },
+          "empty": {
+            "mean": 3.694,
+            "ci95": [
+              3.694,
+              3.694
+            ]
+          },
+          "good": {
+            "mean": 3.281,
+            "ci95": [
+              3.281,
+              3.281
+            ]
+          },
+          "riskHeld": {
+            "mean": 17.227,
+            "ci95": [
+              17.227,
+              17.227
+            ]
+          },
+          "cpu": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "grabs": {
+            "mean": -1,
+            "ci95": [
+              -1,
+              -1
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 100,
+            "ci95": [
+              100,
+              100
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": -7.206,
+            "ci95": [
+              -7.206,
+              -7.206
+            ]
+          },
+          "empty": {
+            "mean": 0.807,
+            "ci95": [
+              0.807,
+              0.807
+            ]
+          },
+          "good": {
+            "mean": 6.398,
+            "ci95": [
+              6.398,
+              6.398
+            ]
+          },
+          "riskHeld": {
+            "mean": -22.333,
+            "ci95": [
+              -22.333,
+              -22.333
+            ]
+          },
+          "cpu": {
+            "mean": -62.5,
+            "ci95": [
+              -62.5,
+              -62.5
+            ]
+          },
+          "grabs": {
+            "mean": 3,
+            "ci95": [
+              3,
+              3
+            ]
+          }
+        }
+      }
+    },
+    "lag": {
+      "local": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 142.848,
+        "good": 123.1,
+        "bad": 0,
+        "empty": 19.748,
+        "riskHeld": 0,
+        "cpu": 0,
+        "appCpu": 31.25,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 16.024,
+          "p95": 18.975,
+          "p99": 18.975,
+          "max": 18.975
+        },
+        "age": {
+          "n": 2,
+          "p50": 44.464,
+          "p95": 73.975,
+          "p99": 73.975,
+          "max": 73.975
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.748,
+          "p95": 19.748,
+          "p99": 19.748,
+          "max": 19.748
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 1,
+          "p50": 77.228,
+          "p95": 77.228,
+          "p99": 77.228,
+          "max": 77.228
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 86.176,
+        "badPct": 0,
+        "emptyPct": 13.824,
+        "issues": {}
+      },
+      "global": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 2,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 143.786,
+        "good": 126.752,
+        "bad": 0,
+        "empty": 17.034,
+        "riskHeld": 0,
+        "cpu": 15.625,
+        "appCpu": 0,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 16.416,
+          "p95": 17.02,
+          "p99": 17.02,
+          "max": 17.02
+        },
+        "age": {
+          "n": 2,
+          "p50": 41.714,
+          "p95": 74.746,
+          "p99": 74.746,
+          "max": 74.746
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 17.034,
+          "p95": 17.034,
+          "p99": 17.034,
+          "max": 17.034
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 1,
+          "p50": 78.65,
+          "p95": 78.65,
+          "p99": 78.65,
+          "max": 78.65
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 88.153,
+        "badPct": 0,
+        "emptyPct": 11.847,
+        "issues": {}
+      },
+      "memory": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 2,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 146.546,
+        "good": 127.323,
+        "bad": 0,
+        "empty": 19.223,
+        "riskHeld": 0,
+        "cpu": 31.25,
+        "appCpu": 0,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 18.131,
+          "p95": 19.679,
+          "p99": 19.679,
+          "max": 19.679
+        },
+        "age": {
+          "n": 2,
+          "p50": 43.828,
+          "p95": 77.866,
+          "p99": 77.866,
+          "max": 77.866
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.223,
+          "p95": 19.223,
+          "p99": 19.223,
+          "max": 19.223
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 1,
+          "p50": 80.505,
+          "p95": 80.505,
+          "p99": 80.505,
+          "max": 80.505
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 86.883,
+        "badPct": 0,
+        "emptyPct": 13.117,
+        "issues": {}
+      },
+      "lease": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 2,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 1,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 140.828,
+        "good": 35.538,
+        "bad": 0,
+        "empty": 105.29,
+        "riskHeld": 0,
+        "cpu": 46.875,
+        "appCpu": 15.625,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 17.654,
+          "p95": 21.144,
+          "p99": 21.144,
+          "max": 21.144
+        },
+        "age": {
+          "n": 2,
+          "p50": 46.189,
+          "p95": 75.14,
+          "p99": 75.14,
+          "max": 75.14
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 21.77,
+          "p95": 21.77,
+          "p99": 21.77,
+          "max": 21.77
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "expiry": {
+          "n": 1,
+          "p50": 75.647,
+          "p95": 75.647,
+          "p99": 75.647,
+          "max": 75.647
+        },
+        "overshoot": {
+          "n": 1,
+          "p50": 2.016,
+          "p95": 2.016,
+          "p99": 2.016,
+          "max": 2.016
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 25.235,
+        "badPct": 0,
+        "emptyPct": 74.765,
+        "issues": {}
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": -1.978,
+            "ci95": [
+              -1.978,
+              -1.978
+            ]
+          },
+          "good": {
+            "mean": 1.978,
+            "ci95": [
+              1.978,
+              1.978
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 15.625,
+            "ci95": [
+              15.625,
+              15.625
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": 1.271,
+            "ci95": [
+              1.271,
+              1.271
+            ]
+          },
+          "good": {
+            "mean": -1.271,
+            "ci95": [
+              -1.271,
+              -1.271
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 15.625,
+            "ci95": [
+              15.625,
+              15.625
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": 61.647,
+            "ci95": [
+              61.647,
+              61.647
+            ]
+          },
+          "good": {
+            "mean": -61.647,
+            "ci95": [
+              -61.647,
+              -61.647
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 15.625,
+            "ci95": [
+              15.625,
+              15.625
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "stop": {
+      "local": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 0,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 1,
+        "visible": 74.917,
+        "good": 56.936,
+        "bad": 0,
+        "empty": 17.981,
+        "riskHeld": 0,
+        "cpu": 31.25,
+        "appCpu": 15.625,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 17.177,
+          "p95": 18.468,
+          "p99": 18.468,
+          "max": 18.468
+        },
+        "age": {
+          "n": 2,
+          "p50": 43.045,
+          "p95": 76.493,
+          "p99": 76.493,
+          "max": 76.493
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 17.981,
+          "p95": 17.981,
+          "p99": 17.981,
+          "max": 17.981
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 1,
+          "p50": 0.008,
+          "p95": 0.008,
+          "p99": 0.008,
+          "max": 0.008
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 75.999,
+        "badPct": 0,
+        "emptyPct": 24.001,
+        "issues": {}
+      },
+      "global": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 2,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 1,
+        "visible": 76.525,
+        "good": 56.237,
+        "bad": 0,
+        "empty": 20.288,
+        "riskHeld": 0,
+        "cpu": 31.25,
+        "appCpu": 15.625,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 19.36,
+          "p95": 19.988,
+          "p99": 19.988,
+          "max": 19.988
+        },
+        "age": {
+          "n": 2,
+          "p50": 44.844,
+          "p95": 77.973,
+          "p99": 77.973,
+          "max": 77.973
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 20.288,
+          "p95": 20.288,
+          "p99": 20.288,
+          "max": 20.288
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 1,
+          "p50": 0.006,
+          "p95": 0.006,
+          "p99": 0.006,
+          "max": 0.006
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 73.488,
+        "badPct": 0,
+        "emptyPct": 26.512,
+        "issues": {}
+      },
+      "memory": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 2,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 0,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 1,
+        "visible": 79.209,
+        "good": 60.176,
+        "bad": 0,
+        "empty": 19.033,
+        "riskHeld": 0,
+        "cpu": 15.625,
+        "appCpu": 0,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 18.02,
+          "p95": 18.471,
+          "p99": 18.471,
+          "max": 18.471
+        },
+        "age": {
+          "n": 2,
+          "p50": 43.684,
+          "p95": 76.206,
+          "p99": 76.206,
+          "max": 76.206
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 19.033,
+          "p95": 19.033,
+          "p99": 19.033,
+          "max": 19.033
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 1,
+          "p50": 0.007,
+          "p95": 0.007,
+          "p99": 0.007,
+          "max": 0.007
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 75.971,
+        "badPct": 0,
+        "emptyPct": 24.029,
+        "issues": {}
+      },
+      "lease": {
+        "n": 1,
+        "pass": 1,
+        "covered": 1,
+        "cycles": 3,
+        "grabs": 5,
+        "matches": 2,
+        "retries": 0,
+        "skips": 3,
+        "vetoes": 0,
+        "samePixels": 2,
+        "reviews": 0,
+        "competitorVeto": 0,
+        "agedOut": 0,
+        "timers": 1,
+        "unknown": 0,
+        "published": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "early": 0,
+        "hadMarker": 0,
+        "visible": 77.049,
+        "good": 43.793,
+        "bad": 0,
+        "empty": 33.255,
+        "riskHeld": 0,
+        "cpu": 15.625,
+        "appCpu": 31.25,
+        "positions": 1,
+        "miss": 0,
+        "work": {
+          "n": 2,
+          "p50": 15.738,
+          "p95": 16.971,
+          "p99": 16.971,
+          "max": 16.971
+        },
+        "age": {
+          "n": 2,
+          "p50": 41.459,
+          "p95": 75.013,
+          "p99": 75.013,
+          "max": 75.013
+        },
+        "reviewMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "first": {
+          "n": 1,
+          "p50": 16.381,
+          "p95": 16.381,
+          "p99": 16.381,
+          "max": 16.381
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "stop": {
+          "n": 1,
+          "p50": 0.005,
+          "p95": 0.005,
+          "p99": 0.005,
+          "max": 0.005
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "overshoot": {
+          "n": 1,
+          "p50": 6.741,
+          "p95": 6.741,
+          "p99": 6.741,
+          "max": 6.741
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "by50": 0,
+        "opportunities": 0,
+        "goodPct": 56.838,
+        "badPct": 0,
+        "emptyPct": 43.161,
+        "issues": {}
+      },
+      "contrasts": {
+        "global": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": 2.51,
+            "ci95": [
+              2.51,
+              2.51
+            ]
+          },
+          "good": {
+            "mean": -2.51,
+            "ci95": [
+              -2.51,
+              -2.51
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        },
+        "memory": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": -2.482,
+            "ci95": [
+              -2.482,
+              -2.482
+            ]
+          },
+          "good": {
+            "mean": 2.482,
+            "ci95": [
+              2.482,
+              2.482
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": -15.625,
+            "ci95": [
+              -15.625,
+              -15.625
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        },
+        "lease": {
+          "pass": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "covered": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "bad": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "empty": {
+            "mean": 19.133,
+            "ci95": [
+              19.133,
+              19.133
+            ]
+          },
+          "good": {
+            "mean": -19.133,
+            "ci95": [
+              -19.133,
+              -19.133
+            ]
+          },
+          "riskHeld": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "cpu": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          },
+          "grabs": {
+            "mean": 0,
+            "ci95": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "index": 4,
+      "seed": 22492548,
+      "scene": "wake",
+      "policy": "memory",
+      "issues": [
+        "stale"
+      ]
+    },
+    {
+      "index": 7,
+      "seed": 22492548,
+      "scene": "wake",
+      "policy": "local",
+      "issues": [
+        "stale"
+      ]
+    },
+    {
+      "index": 8,
+      "seed": 9813105,
+      "scene": "zoom",
+      "policy": "memory",
+      "issues": [
+        "stale"
+      ]
+    },
+    {
+      "index": 10,
+      "seed": 9813105,
+      "scene": "zoom",
+      "policy": "global",
+      "issues": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 11,
+      "seed": 9813105,
+      "scene": "zoom",
+      "policy": "local",
+      "issues": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 14,
+      "seed": 2382678,
+      "scene": "decoy",
+      "policy": "memory",
+      "issues": [
+        "risk-box"
+      ]
+    },
+    {
+      "index": 16,
+      "seed": 22063257,
+      "scene": "cross",
+      "policy": "memory",
+      "issues": [
+        "risk-box"
+      ]
+    },
+    {
+      "index": 17,
+      "seed": 22063257,
+      "scene": "cross",
+      "policy": "local",
+      "issues": [
+        "stale",
+        "risk-box"
+      ]
+    },
+    {
+      "index": 20,
+      "seed": 26793339,
+      "scene": "flow",
+      "policy": "local",
+      "issues": [
+        "stale"
+      ]
+    },
+    {
+      "index": 21,
+      "seed": 26793339,
+      "scene": "flow",
+      "policy": "lease",
+      "issues": [
+        "stale"
+      ]
+    },
+    {
+      "index": 24,
+      "seed": 28989117,
+      "scene": "cover",
+      "policy": "lease",
+      "issues": [
+        "risk-box"
+      ]
+    },
+    {
+      "index": 25,
+      "seed": 28989117,
+      "scene": "cover",
+      "policy": "global",
+      "issues": [
+        "stale"
+      ]
+    },
+    {
+      "index": 26,
+      "seed": 28989117,
+      "scene": "cover",
+      "policy": "memory",
+      "issues": [
+        "stale",
+        "risk-box"
+      ]
+    }
+  ]
+}

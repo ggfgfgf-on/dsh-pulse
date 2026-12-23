@@ -1,0 +1,411 @@
+{
+  "split": "first",
+  "source": "e70a0d01ce0d2800ec1f312ac1a4cdd6ff0cc94c13b90dcbe5da23ab2aad6f27",
+  "seal": "d66de9c4e7f3fd4de6ec88b3f1cb034c7e8b150665ffbbf5c70afec26353d434",
+  "n": 12,
+  "evidence": {
+    "fixed80": {
+      "frames": 347,
+      "accepted": 347,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "standard": 343
+      },
+      "endMs": [
+        13.6509,
+        25.20775
+      ],
+      "pacingErrorMs": [
+        0.1499,
+        1.77095
+      ]
+    },
+    "duplex": {
+      "frames": 325,
+      "accepted": 325,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "standard": 320
+      },
+      "endMs": [
+        14.0467,
+        26.03227
+      ],
+      "pacingErrorMs": [
+        0.27785,
+        6.16022
+      ]
+    },
+    "event": {
+      "frames": 323,
+      "accepted": 323,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "regular": 306,
+        "event": 14
+      },
+      "endMs": [
+        12.52025,
+        25.376385
+      ],
+      "pacingErrorMs": [
+        0.26225,
+        6.113865
+      ]
+    },
+    "periodic": {
+      "frames": 327,
+      "accepted": 327,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "acquiring": 64,
+        "phase": 18,
+        "locked": 239
+      },
+      "endMs": [
+        13.7601,
+        24.8946
+      ],
+      "pacingErrorMs": [
+        0.2861,
+        5.67278
+      ]
+    }
+  },
+  "native": {
+    "arms": {
+      "fixed80": {
+        "events": 128,
+        "ok": 63,
+        "timely": 52,
+        "invalid": 0,
+        "late": 8,
+        "boundary": 35,
+        "reads": 343,
+        "by50": 0.40625,
+        "miss": 65,
+        "cost": 169.959382,
+        "p50": 36.4701,
+        "p95": 59.62524,
+        "readsPerSecond": 12.647493
+      },
+      "duplex": {
+        "events": 128,
+        "ok": 73,
+        "timely": 59,
+        "invalid": 0,
+        "late": 2,
+        "boundary": 28,
+        "reads": 320,
+        "by50": 0.460938,
+        "miss": 55,
+        "cost": 149.964559,
+        "p50": 35.9709,
+        "p95": 57.68794,
+        "readsPerSecond": 11.79941
+      },
+      "event": {
+        "events": 128,
+        "ok": 66,
+        "timely": 52,
+        "invalid": 0,
+        "late": 6,
+        "boundary": 26,
+        "reads": 320,
+        "by50": 0.40625,
+        "miss": 62,
+        "cost": 164.06168,
+        "p50": 35.98725,
+        "p95": 59.560675,
+        "readsPerSecond": 11.79941
+      },
+      "periodic": {
+        "events": 128,
+        "ok": 81,
+        "timely": 73,
+        "invalid": 0,
+        "late": 0,
+        "boundary": 31,
+        "reads": 321,
+        "by50": 0.570312,
+        "miss": 47,
+        "cost": 130.385837,
+        "p50": 27.9669,
+        "p95": 51.8473,
+        "readsPerSecond": 11.836283
+      }
+    },
+    "comparisons": {
+      "periodic-fixed80": {
+        "timelyPP": {
+          "delta": 16.40625,
+          "ci95": [
+            0.0,
+            32.500508
+          ]
+        },
+        "cost": {
+          "delta": -39.573545,
+          "ci95": [
+            -79.496909,
+            -2.898397
+          ]
+        },
+        "okPP": {
+          "delta": 14.0625,
+          "ci95": [
+            0.769231,
+            28.802222
+          ]
+        },
+        "gain": 49,
+        "loss": 28
+      },
+      "periodic-duplex": {
+        "timelyPP": {
+          "delta": 10.9375,
+          "ci95": [
+            3.225806,
+            19.200769
+          ]
+        },
+        "cost": {
+          "delta": -19.578722,
+          "ci95": [
+            -43.641959,
+            2.860316
+          ]
+        },
+        "okPP": {
+          "delta": 6.25,
+          "ci95": [
+            -2.290076,
+            15.151515
+          ]
+        },
+        "gain": 41,
+        "loss": 27
+      },
+      "event-fixed80": {
+        "timelyPP": {
+          "delta": 0.0,
+          "ci95": [
+            -15.0,
+            16.666667
+          ]
+        },
+        "cost": {
+          "delta": -5.897702,
+          "ci95": [
+            -48.662731,
+            30.324931
+          ]
+        },
+        "okPP": {
+          "delta": 2.34375,
+          "ci95": [
+            -10.950918,
+            17.96875
+          ]
+        },
+        "gain": 33,
+        "loss": 33
+      },
+      "event-duplex": {
+        "timelyPP": {
+          "delta": -5.46875,
+          "ci95": [
+            -17.293973,
+            6.87155
+          ]
+        },
+        "cost": {
+          "delta": 14.09712,
+          "ci95": [
+            -16.85346,
+            44.228443
+          ]
+        },
+        "okPP": {
+          "delta": -5.46875,
+          "ci95": [
+            -16.40948,
+            5.6
+          ]
+        },
+        "gain": 26,
+        "loss": 33
+      }
+    }
+  },
+  "equalPrefix": {
+    "arms": {
+      "fixed80": {
+        "events": 128,
+        "ok": 59,
+        "timely": 48,
+        "invalid": 0,
+        "late": 8,
+        "boundary": 33,
+        "reads": 314,
+        "by50": 0.375,
+        "miss": 69,
+        "cost": 178.100331,
+        "p50": 36.4701,
+        "p95": 59.78668,
+        "readsPerSecond": 11.578171
+      },
+      "duplex": {
+        "events": 128,
+        "ok": 73,
+        "timely": 59,
+        "invalid": 0,
+        "late": 2,
+        "boundary": 28,
+        "reads": 314,
+        "by50": 0.460938,
+        "miss": 55,
+        "cost": 149.964559,
+        "p50": 35.9709,
+        "p95": 57.68794,
+        "readsPerSecond": 11.578171
+      },
+      "event": {
+        "events": 128,
+        "ok": 66,
+        "timely": 52,
+        "invalid": 0,
+        "late": 6,
+        "boundary": 26,
+        "reads": 314,
+        "by50": 0.40625,
+        "miss": 62,
+        "cost": 164.06168,
+        "p50": 35.98725,
+        "p95": 59.560675,
+        "readsPerSecond": 11.578171
+      },
+      "periodic": {
+        "events": 128,
+        "ok": 81,
+        "timely": 73,
+        "invalid": 0,
+        "late": 0,
+        "boundary": 31,
+        "reads": 314,
+        "by50": 0.570312,
+        "miss": 47,
+        "cost": 130.385837,
+        "p50": 27.9669,
+        "p95": 51.8473,
+        "readsPerSecond": 11.578171
+      }
+    },
+    "comparisons": {
+      "periodic-fixed80": {
+        "timelyPP": {
+          "delta": 19.53125,
+          "ci95": [
+            3.278689,
+            35.157344
+          ]
+        },
+        "cost": {
+          "delta": -47.714494,
+          "ci95": [
+            -85.895177,
+            -11.901759
+          ]
+        },
+        "okPP": {
+          "delta": 17.1875,
+          "ci95": [
+            4.0,
+            31.306863
+          ]
+        },
+        "gain": 52,
+        "loss": 27
+      },
+      "periodic-duplex": {
+        "timelyPP": {
+          "delta": 10.9375,
+          "ci95": [
+            3.225806,
+            19.200769
+          ]
+        },
+        "cost": {
+          "delta": -19.578722,
+          "ci95": [
+            -43.641959,
+            2.860316
+          ]
+        },
+        "okPP": {
+          "delta": 6.25,
+          "ci95": [
+            -2.290076,
+            15.151515
+          ]
+        },
+        "gain": 41,
+        "loss": 27
+      },
+      "event-fixed80": {
+        "timelyPP": {
+          "delta": 3.125,
+          "ci95": [
+            -11.023622,
+            19.2
+          ]
+        },
+        "cost": {
+          "delta": -14.038652,
+          "ci95": [
+            -56.147452,
+            21.412452
+          ]
+        },
+        "okPP": {
+          "delta": 5.46875,
+          "ci95": [
+            -7.462687,
+            20.803256
+          ]
+        },
+        "gain": 33,
+        "loss": 29
+      },
+      "event-duplex": {
+        "timelyPP": {
+          "delta": -5.46875,
+          "ci95": [
+            -17.293973,
+            6.87155
+          ]
+        },
+        "cost": {
+          "delta": 14.09712,
+          "ci95": [
+            -16.85346,
+            44.228443
+          ]
+        },
+        "okPP": {
+          "delta": -5.46875,
+          "ci95": [
+            -16.40948,
+            5.6
+          ]
+        },
+        "gain": 26,
+        "loss": 33
+      }
+    }
+  }
+}

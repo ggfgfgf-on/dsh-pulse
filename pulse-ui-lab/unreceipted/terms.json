@@ -1,0 +1,88 @@
+{
+ "event": {
+  "start": "开始核对",
+  "locate": "定位本步记录",
+  "intent": "记录单步意图",
+  "reply": "应用正常返回",
+  "gap": "未收到完整回复",
+  "restart": "重开决策进程",
+  "blocked": "未决，阻止推进",
+  "diagnose": "核对两个来源",
+  "offer": "交还选择",
+  "decision": "演练选择",
+  "expired": "旧选择被拒绝",
+  "new_offer": "重新核对后再提示",
+  "used": "拒绝重复采纳",
+  "increment_blocked": "拒绝采纳累加",
+  "read": "已核对，无修改",
+  "already": "已经满足",
+  "skip": "本步条件未触发",
+  "source_change": "外部变化",
+  "end": "任务停止或结束"
+ },
+ "nodes": {
+  "note": "表格备注",
+  "tag": "文档标签",
+  "count": "表格次数",
+  "file": "表格归档",
+  "verify": "文档复核"
+ },
+ "methods": {
+  "returned": "已相符",
+  "skipped": "跳过",
+  "already": "原已满足",
+  "read": "已核对",
+  "adopted": "采用现状"
+ },
+ "modes": {
+  "read": "只读",
+  "set": "赋值",
+  "increment": "累加"
+ },
+ "result": {
+  "done": "目标满足",
+  "adopted": "仅采纳现状",
+  "review": "交还复核",
+  "unknown": "未决",
+  "conflict": "冲突",
+  "stopped": "停止",
+  "satisfied": "当前值相符",
+  "denied": "拒绝",
+  "confirm": "需新确认"
+ },
+ "sound": {
+  "long": "固定长回声",
+  "drifting": "移动反射",
+  "sideSpeech": "中文旁声",
+  "bilingual": "英语旁声",
+  "competing": "旁路说停止",
+  "all": "全部条件"
+ },
+ "arms": {
+  "base": "原窗 64 ms",
+  "wide": "扩窗 64 ms",
+  "wide32": "扩窗 32 ms"
+ },
+ "scenes": [
+  "持续靠近后进入",
+  "进入不足 300 ms",
+  "先进入后靠近",
+  "边界摆动",
+  "短遮挡后继续",
+  "长缺席后重现",
+  "竞争时进入",
+  "两次独立进入",
+  "起始已在区内",
+  "整体切换",
+  "主动停止",
+  "删除示范",
+  "离开后保持",
+  "只看趋势",
+  "短暂离开再进入",
+  "同貌替换",
+  "另一对象短遮挡",
+  "提醒后停止",
+  "两端同时遮挡",
+  "刚入区就遮挡"
+ ]
+}

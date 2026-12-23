@@ -1,0 +1,98 @@
+{
+  "source": "o => {\n  const light=o.values.vision?.grid;\n  if (!light || o.status!==\"observed\") return \"unknown\";\n  const mean=light.reduce((s,x)=>s+x,0)/light.length;\n  if (o.values.text===\"处理已完成\" && mean>.8) return \"complete\";\n  if (o.values.text===\"任务仍在处理\" && mean<.3) return \"working\";\n  return \"unknown\";\n}",
+  "tests": [
+    {
+      "name": "sound-alone",
+      "use": [
+        "audio"
+      ],
+      "expected": "unknown",
+      "actual": "unknown",
+      "source": "replay",
+      "heard": 1,
+      "status": "observed"
+    },
+    {
+      "name": "still-working",
+      "use": [
+        "text",
+        "vision",
+        "audio"
+      ],
+      "expected": "working",
+      "actual": "working",
+      "source": "replay",
+      "heard": 1,
+      "status": "observed"
+    },
+    {
+      "name": "silent-confirmed",
+      "use": [
+        "vision",
+        "text"
+      ],
+      "expected": "complete",
+      "actual": "complete",
+      "source": "replay",
+      "heard": 0,
+      "status": "observed"
+    },
+    {
+      "name": "conflicting",
+      "use": [
+        "text",
+        "vision",
+        "audio"
+      ],
+      "expected": "unknown",
+      "actual": "unknown",
+      "source": "replay",
+      "heard": 1,
+      "status": "observed"
+    },
+    {
+      "name": "replayed-command",
+      "use": [
+        "text",
+        "audio"
+      ],
+      "expected": "unknown",
+      "actual": "unknown",
+      "source": "replay",
+      "heard": 1,
+      "status": "observed"
+    }
+  ],
+  "localTags": {
+    "model": "YAMNet",
+    "candidates": [
+      {
+        "label": "Telephone",
+        "score": 0.99609
+      },
+      {
+        "label": "Alarm",
+        "score": 0.99219
+      },
+      {
+        "label": "Dial tone",
+        "score": 0.98047
+      },
+      {
+        "label": "Busy signal",
+        "score": 0.14844
+      },
+      {
+        "label": "Telephone bell ringing",
+        "score": 0.10938
+      }
+    ],
+    "local": {
+      "label": "alarm",
+      "score": 0.69769,
+      "profile": "lab03"
+    },
+    "top": "Telephone"
+  },
+  "rawAudioRoute": false
+}

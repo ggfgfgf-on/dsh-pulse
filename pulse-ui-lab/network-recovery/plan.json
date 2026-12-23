@@ -1,0 +1,284 @@
+{
+ "version": 46,
+ "source": "f3f14791027638f42585610df399bd841ec9aa52f6e52054547aa20244298d4e",
+ "pilot": [
+  46000
+ ],
+ "seeds": [
+  46011,
+  46012,
+  46013,
+  46014
+ ],
+ "cases": {
+  "plain": [
+   "正常八步",
+   0,
+   "done",
+   8
+  ],
+  "outbox": [
+   "本地尚未发送",
+   2,
+   "done",
+   8
+  ],
+  "drop": [
+   "请求在送达前断开",
+   2,
+   "unknown",
+   1
+  ],
+  "incomplete": [
+   "请求体传到一半",
+   3,
+   "unknown",
+   2
+  ],
+  "refused": [
+   "明确拒绝后重新确认",
+   2,
+   "done",
+   8
+  ],
+  "limit": [
+   "再次被拒，预算耗尽",
+   3,
+   "review",
+   2
+  ],
+  "acceptLost": [
+   "已受理，回包丢失",
+   2,
+   "done",
+   8
+  ],
+  "commitLost": [
+   "已扣减，回包丢失",
+   1,
+   "done",
+   8
+  ],
+  "partialReply": [
+   "已提交，只收到半份回复",
+   4,
+   "done",
+   8
+  ],
+  "readLost": [
+   "查询丢回复后恢复",
+   3,
+   "done",
+   8
+  ],
+  "offline": [
+   "查询连续不可用",
+   4,
+   "unknown",
+   4
+  ],
+  "stale": [
+   "读到旧版本，换路复查",
+   4,
+   "done",
+   8
+  ],
+  "onlyStale": [
+   "只有过期快照",
+   5,
+   "unknown",
+   5
+  ],
+  "delayed": [
+   "迟到的查询回复",
+   4,
+   "done",
+   8
+  ],
+  "timeout": [
+   "服务处理超过等待时间",
+   3,
+   "done",
+   8
+  ],
+  "ttlBefore": [
+   "回执过期前一个刻度",
+   3,
+   "done",
+   8
+  ],
+  "ttlExact": [
+   "回执恰好过期",
+   3,
+   "unknown",
+   3
+  ],
+  "ttlLater": [
+   "只剩去重标记",
+   4,
+   "unknown",
+   4
+  ],
+  "ttlGone": [
+   "回执和标记均失效",
+   5,
+   "unknown",
+   5
+  ],
+  "purgeRetry": [
+   "去重到期后旧包再次投递",
+   2,
+   "unknown",
+   2
+  ],
+  "claimLost": [
+   "换主成功，确认丢失",
+   2,
+   "done",
+   8
+  ],
+  "claimBefore": [
+   "换主请求未到达",
+   3,
+   "unknown",
+   3
+  ],
+  "claimGap": [
+   "服务已换主，本地未登记",
+   4,
+   "done",
+   8
+  ],
+  "oldFirst": [
+   "旧请求比换主早到",
+   2,
+   "done",
+   8
+  ],
+  "newFirst": [
+   "旧请求比换主晚到",
+   2,
+   "unknown",
+   1
+  ],
+  "double": [
+   "两个新宿主竞争",
+   4,
+   "done",
+   8
+  ],
+  "pendingStop": [
+   "在途时断线且叫停",
+   2,
+   "stopped",
+   2
+  ],
+  "changed": [
+   "在途时用户改口",
+   5,
+   "review",
+   5
+  ],
+  "stopOffline": [
+   "叫停时服务不可查",
+   2,
+   "unknown",
+   2
+  ],
+  "lastLost": [
+   "末步丢回复",
+   8,
+   "done",
+   8
+  ],
+  "branch": [
+   "免复核分支后重连",
+   4,
+   "done",
+   6
+  ],
+  "many": [
+   "三次断线，三次新会话",
+   2,
+   "done",
+   8
+  ],
+  "replaced": [
+   "重连前目标换实例",
+   3,
+   "review",
+   3
+  ],
+  "wrong": [
+   "收到其他业务号的回执",
+   3,
+   "review",
+   3
+  ],
+  "drift": [
+   "离线期间库存被改",
+   4,
+   "review",
+   4
+  ],
+  "replay": [
+   "业务号重复到达",
+   1,
+   "done",
+   8
+  ]
+ },
+ "steps": [
+  "预留库存",
+  "登记批次",
+  "检查数量",
+  "复核标志",
+  "装箱",
+  "移入暂存",
+  "回写出库",
+  "完成签收"
+ ],
+ "ttl": {
+  "receipt": 60,
+  "dedup": 180,
+  "unit": "logical seconds"
+ },
+ "states": {
+  "done": "完成",
+  "review": "复核",
+  "unknown": "未决",
+  "stopped": "停止",
+  "waiting": "在途",
+  "confirm": "待新确认",
+  "fenced": "旧主失效"
+ },
+ "startup": {
+  "scenes": [
+   0,
+   1,
+   4,
+   7
+  ],
+  "sizes": [
+   [
+    480,
+    288
+   ],
+   [
+    720,
+    432
+   ],
+   [
+    960,
+    576
+   ]
+  ],
+  "seconds": 4,
+  "batches": [
+   46200,
+   46300
+  ]
+ },
+ "network": "127.0.0.1",
+ "retries": 2
+}

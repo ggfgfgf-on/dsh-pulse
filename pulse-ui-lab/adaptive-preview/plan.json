@@ -1,0 +1,74 @@
+{
+ "version": 27,
+ "base": "fast-preview",
+ "sizes": [
+  [
+   1280,
+   720
+  ],
+  [
+   1920,
+   1080
+  ],
+  [
+   2560,
+   1440
+  ],
+  [
+   3840,
+   2160
+  ]
+ ],
+ "methods": [
+  "fixed30",
+  "fixed60",
+  "auto"
+ ],
+ "cases": [
+  "wake",
+  "bursts",
+  "hide",
+  "continuous",
+  "load",
+  "scene",
+  "missing",
+  "cancel",
+  "stall"
+ ],
+ "groups": {
+  "pilot": 270110,
+  "first": 271020,
+  "second": 272030,
+  "guard": 273040,
+  "long": 274050
+ },
+ "seconds": 6,
+ "longSeconds": 60,
+ "order": [
+  [
+   0,
+   2,
+   1
+  ],
+  [
+   2,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   2
+  ],
+  [
+   0,
+   1,
+   2
+  ]
+ ],
+ "maxError": 9,
+ "firstMs": 100,
+ "p95Move": 50,
+ "p95Wake": 110,
+ "saveFraction": 0.25
+}

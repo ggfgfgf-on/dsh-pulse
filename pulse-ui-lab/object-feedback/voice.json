@@ -1,0 +1,453 @@
+{
+  "sha": "05788d4ac0e57e40af9d17390fd1816509997d503292fbc303f4d6a16e5f955f",
+  "lock": "c145a3d469a38ac4e4958ee1dbec73559fd7bfe607b6cb2613b2febb496d1c61",
+  "params": {
+    "cut": 0.34,
+    "votes": 2,
+    "guard": 0
+  },
+  "first": {
+    "clean": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 32,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5714285714285714,
+        "fpr": 0.0,
+        "correct": 88
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 38,
+        "fp": 3,
+        "precision": 0.926829268292683,
+        "recall": 0.6785714285714286,
+        "fpr": 0.05357142857142857,
+        "correct": 91
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 38,
+        "fp": 3,
+        "precision": 0.926829268292683,
+        "recall": 0.6785714285714286,
+        "fpr": 0.05357142857142857,
+        "correct": 91
+      },
+      "vsBase": {
+        "win": 6,
+        "loss": 3,
+        "net": 3,
+        "ci": [
+          -3.0,
+          9.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "steady": 2,
+        "bursty": 37,
+        "varying": 73
+      }
+    },
+    "white": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 19,
+        "fp": 1,
+        "precision": 0.95,
+        "recall": 0.3392857142857143,
+        "fpr": 0.017857142857142856,
+        "correct": 74
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 26,
+        "fp": 1,
+        "precision": 0.9629629629629629,
+        "recall": 0.4642857142857143,
+        "fpr": 0.017857142857142856,
+        "correct": 81
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 26,
+        "fp": 1,
+        "precision": 0.9629629629629629,
+        "recall": 0.4642857142857143,
+        "fpr": 0.017857142857142856,
+        "correct": 81
+      },
+      "vsBase": {
+        "win": 7,
+        "loss": 0,
+        "net": 7,
+        "ci": [
+          3.0,
+          12.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "steady": 56,
+        "bursty": 28,
+        "varying": 28
+      }
+    },
+    "colored": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 22,
+        "fp": 1,
+        "precision": 0.9565217391304348,
+        "recall": 0.39285714285714285,
+        "fpr": 0.017857142857142856,
+        "correct": 77
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 31,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 0.5535714285714286,
+        "fpr": 0.03571428571428571,
+        "correct": 85
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 31,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 0.5535714285714286,
+        "fpr": 0.03571428571428571,
+        "correct": 85
+      },
+      "vsBase": {
+        "win": 9,
+        "loss": 1,
+        "net": 8,
+        "ci": [
+          3.0,
+          14.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "steady": 2,
+        "bursty": 28,
+        "varying": 82
+      }
+    },
+    "bursts": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 26,
+        "fp": 1,
+        "precision": 0.9629629629629629,
+        "recall": 0.4642857142857143,
+        "fpr": 0.017857142857142856,
+        "correct": 81
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 27,
+        "fp": 3,
+        "precision": 0.9,
+        "recall": 0.48214285714285715,
+        "fpr": 0.05357142857142857,
+        "correct": 80
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 27,
+        "fp": 3,
+        "precision": 0.9,
+        "recall": 0.48214285714285715,
+        "fpr": 0.05357142857142857,
+        "correct": 80
+      },
+      "vsBase": {
+        "win": 1,
+        "loss": 2,
+        "net": -1,
+        "ci": [
+          -4.0,
+          2.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "steady": 7,
+        "bursty": 24,
+        "varying": 81
+      }
+    }
+  },
+  "second": {
+    "clean": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 28,
+        "fp": 2,
+        "precision": 0.9333333333333333,
+        "recall": 0.5,
+        "fpr": 0.03571428571428571,
+        "correct": 82
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 33,
+        "fp": 3,
+        "precision": 0.9166666666666666,
+        "recall": 0.5892857142857143,
+        "fpr": 0.05357142857142857,
+        "correct": 86
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 33,
+        "fp": 3,
+        "precision": 0.9166666666666666,
+        "recall": 0.5892857142857143,
+        "fpr": 0.05357142857142857,
+        "correct": 86
+      },
+      "vsBase": {
+        "win": 5,
+        "loss": 1,
+        "net": 4,
+        "ci": [
+          0.0,
+          9.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "varying": 85,
+        "bursty": 23,
+        "steady": 4
+      }
+    },
+    "white": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 18,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.32142857142857145,
+        "fpr": 0.0,
+        "correct": 74
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 22,
+        "fp": 4,
+        "precision": 0.8461538461538461,
+        "recall": 0.39285714285714285,
+        "fpr": 0.07142857142857142,
+        "correct": 74
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 22,
+        "fp": 4,
+        "precision": 0.8461538461538461,
+        "recall": 0.39285714285714285,
+        "fpr": 0.07142857142857142,
+        "correct": 74
+      },
+      "vsBase": {
+        "win": 4,
+        "loss": 4,
+        "net": 0,
+        "ci": [
+          -5.0,
+          5.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "varying": 35,
+        "steady": 60,
+        "bursty": 17
+      }
+    },
+    "colored": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 21,
+        "fp": 1,
+        "precision": 0.9545454545454546,
+        "recall": 0.375,
+        "fpr": 0.017857142857142856,
+        "correct": 76
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 30,
+        "fp": 4,
+        "precision": 0.8823529411764706,
+        "recall": 0.5357142857142857,
+        "fpr": 0.07142857142857142,
+        "correct": 82
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 30,
+        "fp": 4,
+        "precision": 0.8823529411764706,
+        "recall": 0.5357142857142857,
+        "fpr": 0.07142857142857142,
+        "correct": 82
+      },
+      "vsBase": {
+        "win": 9,
+        "loss": 3,
+        "net": 6,
+        "ci": [
+          0.0,
+          13.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "varying": 91,
+        "bursty": 17,
+        "steady": 4
+      }
+    },
+    "bursts": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 22,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.39285714285714285,
+        "fpr": 0.0,
+        "correct": 78
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 28,
+        "fp": 5,
+        "precision": 0.8484848484848485,
+        "recall": 0.5,
+        "fpr": 0.08928571428571429,
+        "correct": 79
+      },
+      "adaptive": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 28,
+        "fp": 5,
+        "precision": 0.8484848484848485,
+        "recall": 0.5,
+        "fpr": 0.08928571428571429,
+        "correct": 79
+      },
+      "vsBase": {
+        "win": 6,
+        "loss": 5,
+        "net": 1,
+        "ci": [
+          -5.0,
+          7.0
+        ]
+      },
+      "vsUnion": {
+        "win": 0,
+        "loss": 0,
+        "net": 0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "kinds": {
+        "varying": 91,
+        "bursty": 12,
+        "steady": 9
+      }
+    }
+  }
+}

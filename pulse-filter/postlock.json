@@ -1,0 +1,61 @@
+{
+  "reason": "Weights, epochs, validation risk thresholds, synthetic test scenes and 32-group native external window captures remain frozen from before heldout scoring. Post-lock changes repair evaluation/diagnostic code only. No training or raw capture was changed.",
+  "changes": [
+    {
+      "file": "score.py",
+      "change": "Add fixed uniform cadence as a genuinely separate baseline at rounded linspace(0,63,13); retain the legacy adaptive zero-phase path under its historical key so the original score remains reproducible."
+    },
+    {
+      "file": "subgroups.py",
+      "change": "Add the true fixed-cadence baseline to condition-level comparisons."
+    },
+    {
+      "file": "audit_raw.py",
+      "change": "Make expected counts dynamic; verify the true-uniform path has the documented 5/6-tick spacing and independently replay all paths."
+    },
+    {
+      "file": "score.py",
+      "change": "Include simulator cues fully hidden by blackout/dropout; retain external onset in milliseconds; flatten per-seed path/cost/miss arrays."
+    },
+    {
+      "file": "external_data.py",
+      "change": "Detect each pane’s cue from its own RGB pixels after BGRA downsampling."
+    },
+    {
+      "file": "controller.py",
+      "change": "Advance the comparison PLL on actual sampler wall-clock ticks during acquisition dropout."
+    },
+    {
+      "file": "phase_diagnostics.py",
+      "change": "Use Gaussian-tail probability from variance; correct tied-rank AUC; include unavailable state predictions; select matched rows by mechanism/duration; separately calculate first-hit and sustained recovery."
+    },
+    {
+      "file": "stress.py",
+      "change": "Use Gaussian-tail risk probabilities and 16-ms blackened-pane diagnostic probes, separate from closed-loop deployment scoring."
+    },
+    {
+      "file": "validation_audit.py",
+      "change": "Recompute all 75 validation checkpoints across four thresholds on CPU; report five miss-count differences on unselected GRU snapshots and verify all 15 lock selections."
+    },
+    {
+      "file": "seal.py",
+      "change": "Clarify replay semantics. The freeze artifact is unchanged; validation-audit.json reports differences rather than claiming that all CPU/GPU miss counts are identical."
+    },
+    {
+      "file": "protocol.json",
+      "change": "Document the luminance gate and inactive selected risk thresholds. The historical uniform key’s actual fixed tick path is audited in the final report; a separate true-cadence control is rescored after the lock."
+    },
+    {
+      "file": "REPORT.zh.md",
+      "change": "Report the new true-uniform comparison, failure of the no-extra-miss promotion check, corrected recovery/sample denominators and probability-vs-variance distinction."
+    },
+    {
+      "file": "README.md",
+      "change": "Document the legacy pseudo-uniform and the corrected fixed-cadence control plus offline replay commands."
+    },
+    {
+      "file": "release.py",
+      "change": "Create the final pulse-filter-1.0.2 archive while leaving the earlier 1.0.1 interim archive intact."
+    }
+  ]
+}

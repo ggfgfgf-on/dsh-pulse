@@ -1,0 +1,898 @@
+{
+  "driver": {
+    "id": "pulse_stream_columns",
+    "kind": "driver",
+    "action": "draft",
+    "base": "new",
+    "source": "({observation, memory}) => {\n  const {width, height, rgb} = observation;\n  if (!Number.isInteger(width) || width<1 || !Number.isInteger(height) || height<1 || rgb.length !== width*height) throw Error(\"grid size\");\n  const columns=new Set();\n  for(let i=0;i<rgb.length;i++){\n    const n=rgb[i], r=n>>16&255, g=n>>8&255, b=n&255;\n    if(g>=120 && g-r>70 && b-r>28 && b<g+15) columns.add(i%width);\n  }\n  const xs=[...columns].sort((a,b)=>a-b);\n  if(!xs.length || xs.some((x,i)=>i && x-xs[i-1]>2)) return {x:null,memory};\n  return {x:(xs[0]+xs[xs.length-1])/2,memory};\n}",
+    "description": "合成色块网格演示：找唯一青色列区间的中心；断开或消失时拒绝。",
+    "examples": [
+      {
+        "name": "center",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": null,
+          "meta": {
+            "seq": 1,
+            "elapsedMs": 0,
+            "deltaMs": null
+          }
+        },
+        "expected": {
+          "x": 2,
+          "memory": null
+        }
+      },
+      {
+        "name": "two",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384
+            ]
+          },
+          "memory": null,
+          "meta": {
+            "seq": 1,
+            "elapsedMs": 0,
+            "deltaMs": null
+          }
+        },
+        "expected": {
+          "x": null,
+          "memory": null
+        }
+      }
+    ]
+  },
+  "initial": {
+    "id": "pulse_stream_direction",
+    "kind": "skill",
+    "description": "演示：对输入的网格判断运动方向、静止或中途折返。",
+    "action": "draft",
+    "base": "new",
+    "driver": {
+      "id": "pulse_stream_columns",
+      "rev": 1
+    },
+    "source": "({x,memory})=>{\n  if(x===null) return {status:\"pause\",memory:null,value:null};\n  const m=memory??{first:x,min:x,max:x,n:0};\n  const next={first:m.first,min:Math.min(m.min,x),max:Math.max(m.max,x),n:m.n+1};\n  const kind=x>m.first+1?\"right\":x<m.first-1?\"left\":\"still\";\n  return {status:\"running\",memory:next,value:{kind,n:next.n}};\n}",
+    "examples": [
+      {
+        "name": "start",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": null,
+          "meta": {
+            "seq": 1,
+            "elapsedMs": 0,
+            "deltaMs": null
+          }
+        },
+        "expected": {
+          "status": "running",
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 2,
+            "n": 1
+          },
+          "value": {
+            "kind": "still",
+            "n": 1
+          }
+        }
+      },
+      {
+        "name": "shift",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 2,
+            "n": 1
+          },
+          "meta": {
+            "seq": 2,
+            "elapsedMs": 50,
+            "deltaMs": 50
+          }
+        },
+        "expected": {
+          "status": "running",
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 4,
+            "n": 2
+          },
+          "value": {
+            "kind": "right",
+            "n": 2
+          }
+        }
+      },
+      {
+        "name": "two",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": null,
+          "meta": {
+            "seq": 1,
+            "elapsedMs": 0,
+            "deltaMs": null
+          }
+        },
+        "expected": {
+          "status": "pause",
+          "memory": null,
+          "value": null
+        }
+      }
+    ]
+  },
+  "negative": {
+    "name": "round-trip",
+    "input": {
+      "observation": {
+        "width": 12,
+        "height": 1,
+        "rgb": [
+          1582384,
+          2545307,
+          2545307,
+          2545307,
+          1582384,
+          1582384,
+          1582384,
+          1582384,
+          1582384,
+          1582384,
+          1582384,
+          1582384
+        ]
+      },
+      "memory": {
+        "first": 2,
+        "min": 2,
+        "max": 9,
+        "n": 4
+      },
+      "meta": {
+        "seq": 5,
+        "elapsedMs": 200,
+        "deltaMs": 50
+      }
+    },
+    "expected": {
+      "status": "running",
+      "memory": {
+        "first": 2,
+        "min": 2,
+        "max": 9,
+        "n": 5
+      },
+      "value": {
+        "kind": "return",
+        "n": 5
+      }
+    }
+  },
+  "revision": {
+    "id": "pulse_stream_direction",
+    "kind": "skill",
+    "description": "演示：对输入的网格判断运动方向、静止或中途折返。",
+    "action": "draft",
+    "base": "<from-test>",
+    "driver": {
+      "id": "pulse_stream_columns",
+      "rev": 1
+    },
+    "source": "({x,memory})=>{\n  if(x===null) return {status:\"pause\",memory:null,value:null};\n  const m=memory??{first:x,min:x,max:x,n:0};\n  const next={first:m.first,min:Math.min(m.min,x),max:Math.max(m.max,x),n:m.n+1};\n  const kind=x>m.first+1?\"right\":x<m.first-1?\"left\":next.max-next.min>=3?\"return\":\"still\";\n  return {status:\"running\",memory:next,value:{kind,n:next.n}};\n}",
+    "examples": [
+      {
+        "name": "start",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": null,
+          "meta": {
+            "seq": 1,
+            "elapsedMs": 0,
+            "deltaMs": null
+          }
+        },
+        "expected": {
+          "status": "running",
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 2,
+            "n": 1
+          },
+          "value": {
+            "kind": "still",
+            "n": 1
+          }
+        }
+      },
+      {
+        "name": "shift",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 2,
+            "n": 1
+          },
+          "meta": {
+            "seq": 2,
+            "elapsedMs": 50,
+            "deltaMs": 50
+          }
+        },
+        "expected": {
+          "status": "running",
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 4,
+            "n": 2
+          },
+          "value": {
+            "kind": "right",
+            "n": 2
+          }
+        }
+      },
+      {
+        "name": "two",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": null,
+          "meta": {
+            "seq": 1,
+            "elapsedMs": 0,
+            "deltaMs": null
+          }
+        },
+        "expected": {
+          "status": "pause",
+          "memory": null,
+          "value": null
+        }
+      },
+      {
+        "name": "round-trip",
+        "input": {
+          "observation": {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 9,
+            "n": 4
+          },
+          "meta": {
+            "seq": 5,
+            "elapsedMs": 200,
+            "deltaMs": 50
+          }
+        },
+        "expected": {
+          "status": "running",
+          "memory": {
+            "first": 2,
+            "min": 2,
+            "max": 9,
+            "n": 5
+          },
+          "value": {
+            "kind": "return",
+            "n": 5
+          }
+        }
+      }
+    ]
+  },
+  "observedFailure": {
+    "index": 3,
+    "name": "round-trip",
+    "expected": {
+      "status": "running",
+      "memory": {
+        "first": 2,
+        "min": 2,
+        "max": 9,
+        "n": 5
+      },
+      "value": {
+        "kind": "return",
+        "n": 5
+      }
+    },
+    "actual": {
+      "status": "running",
+      "memory": {
+        "first": 2,
+        "min": 2,
+        "max": 9,
+        "n": 5
+      },
+      "value": {
+        "kind": "still",
+        "n": 5
+      }
+    }
+  },
+  "replays": [
+    {
+      "name": "reverse",
+      "stream": {
+        "frames": [
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          }
+        ],
+        "periodMs": 45,
+        "durationMs": 1400
+      },
+      "result": {
+        "id": "pulse_stream_direction",
+        "rev": 2,
+        "source": "replay",
+        "label": "explicit JSON replay",
+        "status": "done",
+        "reason": "limit",
+        "seen": 7,
+        "processed": 7,
+        "value": {
+          "kind": "return",
+          "n": 7
+        },
+        "elapsedMs": 294,
+        "seq": 7,
+        "ageMs": 5,
+        "remainingMs": 95
+      }
+    },
+    {
+      "name": "still",
+      "stream": {
+        "frames": [
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          }
+        ],
+        "periodMs": 45,
+        "durationMs": 1400
+      },
+      "result": {
+        "id": "pulse_stream_direction",
+        "rev": 2,
+        "source": "replay",
+        "label": "explicit JSON replay",
+        "status": "done",
+        "reason": "limit",
+        "seen": 7,
+        "processed": 7,
+        "value": {
+          "kind": "still",
+          "n": 7
+        },
+        "elapsedMs": 293,
+        "seq": 7,
+        "ageMs": 5,
+        "remainingMs": 95
+      }
+    },
+    {
+      "name": "ambiguous",
+      "stream": {
+        "frames": [
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              1582384,
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          },
+          {
+            "width": 12,
+            "height": 1,
+            "rgb": [
+              1582384,
+              2545307,
+              2545307,
+              2545307,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384,
+              1582384
+            ]
+          }
+        ],
+        "periodMs": 45,
+        "durationMs": 1400
+      },
+      "result": {
+        "id": "pulse_stream_direction",
+        "rev": 2,
+        "source": "replay",
+        "label": "explicit JSON replay",
+        "status": "pause",
+        "reason": "skill",
+        "seen": 3,
+        "processed": 3,
+        "value": null,
+        "elapsedMs": 99,
+        "seq": 3,
+        "ageMs": 4,
+        "remainingMs": 0
+      }
+    }
+  ]
+}

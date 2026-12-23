@@ -1,0 +1,119 @@
+{
+ "version": 36,
+ "sizes": [
+  [
+   960,
+   540
+  ],
+  [
+   2560,
+   1440
+  ],
+  [
+   3840,
+   2160
+  ]
+ ],
+ "seconds": 6,
+ "radius": 6,
+ "spans": [
+  16,
+  33,
+  66,
+  100
+ ],
+ "shifts": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "negatives": [
+  "仅换色",
+  "细线缺口",
+  "镜像",
+  "第一参照缺失",
+  "第二参照缺失",
+  "参照延后失效",
+  "短暂伪目标",
+  "远处遮挡"
+ ],
+ "seeds": {
+  "pilot": 36000,
+  "first": 36100,
+  "second": 36200,
+  "drift": 36300,
+  "guard": 36400,
+  "check": 36500
+ },
+ "profiles": {
+  "speed": {
+   "name": "优先少漏",
+   "miss": 5,
+   "false": 1,
+   "latency": 0.6
+  },
+  "balanced": {
+   "name": "均衡",
+   "miss": 2,
+   "false": 2,
+   "latency": 0.5
+  },
+  "quiet": {
+   "name": "优先少扰",
+   "miss": 1,
+   "false": 5,
+   "latency": 0.25
+  }
+ },
+ "projectionMs": 0.35,
+ "capMs": 40,
+ "baselines": {
+  "speed": 16,
+  "balanced": 22,
+  "quiet": 22
+ },
+ "budgets": [
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24
+ ],
+ "thresholds": {
+  "count": 13,
+  "spacing": [
+   10,
+   14.5,
+   18.75
+  ],
+  "native": [
+   0.45,
+   1.6,
+   3.15,
+   6
+  ],
+  "mad": 4.5,
+  "minSeeds": 3,
+  "margin": 1
+ },
+ "anchors": {
+  "fast": 14,
+  "legacy": 16,
+  "careful": 22
+ },
+ "labels": {
+  "fast": "固定 14 ms",
+  "legacy": "上版 16 ms",
+  "careful": "上版 22 ms",
+  "speed": "情境少漏",
+  "balanced": "情境均衡",
+  "quiet": "情境少扰"
+ },
+ "history": {
+  "adaptive-review": "070a1f14d29a75a1f285ab4b065b3be16a061b006e3ad9947354664c7ae01668",
+  "policy-learning": "a55019565db64ed91ade46c7e45250d85ef8ddf6152fdbadef72c225cba15fd2"
+ }
+}

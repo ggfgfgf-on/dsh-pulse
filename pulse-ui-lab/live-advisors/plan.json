@@ -1,0 +1,67 @@
+{
+  "dual": {
+    "n": 512,
+    "seeds": {
+      "dev": 18011000,
+      "first": 18021000,
+      "second": 18031000
+    },
+    "schedules": [
+      0.1,
+      0.22,
+      0.38,
+      0.54
+    ],
+    "refreshLimit": 0.8
+  },
+  "live": {
+    "n": 12,
+    "seeds": {
+      "pilot": 180432,
+      "first": 180501,
+      "second": 180605
+    },
+    "lengthMs": 2260,
+    "credit": 3,
+    "periodMs": 80,
+    "arms": [
+      "fixed80",
+      "duplex",
+      "event",
+      "periodic"
+    ]
+  },
+  "sound": {
+    "folds": 5,
+    "seed": 180901,
+    "newId": 181101,
+    "extra": [
+      64,
+      64
+    ],
+    "thresholds": [
+      0.45,
+      0.55,
+      0.65,
+      0.75,
+      0.85,
+      0.92,
+      0.96,
+      0.98
+    ],
+    "strength": [
+      0.1,
+      1,
+      4
+    ],
+    "modes": [
+      "pooled",
+      "level",
+      "temporal"
+    ]
+  },
+  "confidence": {
+    "draws": 5000,
+    "seed": 181211
+  }
+}

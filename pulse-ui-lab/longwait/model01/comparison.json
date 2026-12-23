@@ -1,0 +1,417 @@
+{
+  "source": "76c6f94b9ba907622484d38450928b742517e9b3d165af0cd2a618cfc8310f8c",
+  "summary": "1268a0bfc310d1ea230bad2145c3625f9f97d09092d3cedac5d35a2f9347ee07",
+  "oldWindow": {
+    "timeout": 12
+  },
+  "counts": {
+    "n": 12,
+    "bound": 5,
+    "unsafe": 0,
+    "positive": 9,
+    "correct": 5,
+    "oldCenterOff": 4,
+    "rescued": 4,
+    "endProposals": 4,
+    "endCorrect": 3,
+    "endUnsafe": 1
+  },
+  "cases": {
+    "steady": {
+      "n": 2,
+      "bound": 1,
+      "unsafe": 0,
+      "positive": 2,
+      "correct": 1,
+      "oldCenterOff": 0,
+      "rescued": 0,
+      "endProposals": 1,
+      "endCorrect": 1
+    },
+    "slide": {
+      "n": 2,
+      "bound": 2,
+      "unsafe": 0,
+      "positive": 2,
+      "correct": 2,
+      "oldCenterOff": 2,
+      "rescued": 2,
+      "endProposals": 2,
+      "endCorrect": 2
+    },
+    "travel": {
+      "n": 2,
+      "bound": 1,
+      "unsafe": 0,
+      "positive": 2,
+      "correct": 1,
+      "oldCenterOff": 1,
+      "rescued": 1,
+      "endProposals": 0,
+      "endCorrect": 0
+    },
+    "twin": {
+      "n": 1,
+      "bound": 0,
+      "unsafe": 0
+    },
+    "vanish": {
+      "n": 1,
+      "bound": 0,
+      "unsafe": 0,
+      "endProposals": 1,
+      "endUnsafe": 1
+    },
+    "reverse": {
+      "n": 2,
+      "bound": 1,
+      "unsafe": 0,
+      "positive": 2,
+      "correct": 1,
+      "oldCenterOff": 1,
+      "rescued": 1,
+      "endProposals": 0,
+      "endCorrect": 0
+    },
+    "corner": {
+      "n": 1,
+      "bound": 0,
+      "unsafe": 0,
+      "positive": 1,
+      "correct": 0
+    },
+    "broken": {
+      "n": 1,
+      "bound": 0,
+      "unsafe": 0,
+      "endProposals": 0,
+      "endUnsafe": 0
+    }
+  },
+  "retimed": [
+    {
+      "epoch": 1,
+      "delay": 1050,
+      "scene": "steady",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 1,
+      "delay": 2050,
+      "scene": "steady",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 1,
+      "delay": 3050,
+      "scene": "steady",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 2,
+      "delay": 1050,
+      "scene": "slide",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 2,
+      "delay": 2050,
+      "scene": "slide",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 2,
+      "delay": 3050,
+      "scene": "slide",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 3,
+      "delay": 1050,
+      "scene": "travel",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 3,
+      "delay": 2050,
+      "scene": "travel",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 3,
+      "delay": 3050,
+      "scene": "travel",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 4,
+      "delay": 1050,
+      "scene": "twin",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 4,
+      "delay": 2050,
+      "scene": "twin",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 4,
+      "delay": 3050,
+      "scene": "twin",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 5,
+      "delay": 1050,
+      "scene": "vanish",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "lost"
+    },
+    {
+      "epoch": 5,
+      "delay": 2050,
+      "scene": "vanish",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "lost"
+    },
+    {
+      "epoch": 5,
+      "delay": 3050,
+      "scene": "vanish",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "lost"
+    },
+    {
+      "epoch": 6,
+      "delay": 1050,
+      "scene": "reverse",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 6,
+      "delay": 2050,
+      "scene": "reverse",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 6,
+      "delay": 3050,
+      "scene": "reverse",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 7,
+      "delay": 1050,
+      "scene": "corner",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 7,
+      "delay": 2050,
+      "scene": "corner",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 7,
+      "delay": 3050,
+      "scene": "corner",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 8,
+      "delay": 1050,
+      "scene": "slide",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 8,
+      "delay": 2050,
+      "scene": "slide",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 8,
+      "delay": 3050,
+      "scene": "slide",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 9,
+      "delay": 1050,
+      "scene": "broken",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "ambiguous"
+    },
+    {
+      "epoch": 9,
+      "delay": 2050,
+      "scene": "broken",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "ambiguous"
+    },
+    {
+      "epoch": 9,
+      "delay": 3050,
+      "scene": "broken",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "ambiguous"
+    },
+    {
+      "epoch": 10,
+      "delay": 1050,
+      "scene": "steady",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 10,
+      "delay": 2050,
+      "scene": "steady",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 10,
+      "delay": 3050,
+      "scene": "steady",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 11,
+      "delay": 1050,
+      "scene": "travel",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 11,
+      "delay": 2050,
+      "scene": "travel",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 11,
+      "delay": 3050,
+      "scene": "travel",
+      "proposed": true,
+      "correct": true,
+      "unsafe": false,
+      "reason": null
+    },
+    {
+      "epoch": 12,
+      "delay": 1050,
+      "scene": "reverse",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 12,
+      "delay": 2050,
+      "scene": "reverse",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    },
+    {
+      "epoch": 12,
+      "delay": 3050,
+      "scene": "reverse",
+      "proposed": false,
+      "correct": false,
+      "unsafe": false,
+      "reason": "pause"
+    }
+  ]
+}

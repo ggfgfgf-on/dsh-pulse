@@ -1,0 +1,779 @@
+{
+ "pilot": {
+  "pairs": 12,
+  "arms": 24,
+  "twins": 2,
+  "saved": 10,
+  "summary": {}
+ },
+ "formal": {
+  "pairs": 72,
+  "arms": 144,
+  "twins": 12,
+  "saved": 60,
+  "summary": {
+   "excel-all": {
+    "reopen": {
+     "n": 36,
+     "times": [
+      213.427,
+      255.248,
+      290.445
+     ],
+     "counts": {
+      "missing": 6,
+      "unknown": 18,
+      "identity": 6,
+      "counter": 6
+     },
+     "events": {
+      "app": 60,
+      "file": 30
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 36,
+     "times": [
+      196.779,
+      257.67,
+      268.7
+     ],
+     "counts": {
+      "missing": 6,
+      "unknown": 18,
+      "identity": 6,
+      "counter": 6
+     },
+     "events": {
+      "begin": 36,
+      "app": 60,
+      "file": 30,
+      "end": 36
+     },
+     "faster": 16,
+     "mean": 9.34,
+     "ci": [
+      0.305,
+      18.554
+     ]
+    }
+   },
+   "excel-double": {
+    "reopen": {
+     "n": 24,
+     "times": [
+      224.143,
+      255.248,
+      290.445
+     ],
+     "counts": {
+      "unknown": 18,
+      "counter": 6
+     },
+     "events": {
+      "app": 48,
+      "file": 24
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 24,
+     "times": [
+      217.034,
+      257.67,
+      268.7
+     ],
+     "counts": {
+      "unknown": 18,
+      "counter": 6
+     },
+     "events": {
+      "begin": 24,
+      "app": 48,
+      "file": 24,
+      "end": 24
+     },
+     "faster": 16,
+     "mean": -6.138,
+     "ci": [
+      -13.31,
+      0.945
+     ]
+    }
+   },
+   "excel-early": {
+    "reopen": {
+     "n": 12,
+     "times": [
+      114.834,
+      129.425,
+      129.425
+     ],
+     "counts": {
+      "missing": 6,
+      "identity": 6
+     },
+     "events": {
+      "app": 12,
+      "file": 6
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 12,
+     "times": [
+      157.998,
+      185.586,
+      185.586
+     ],
+     "counts": {
+      "missing": 6,
+      "identity": 6
+     },
+     "events": {
+      "begin": 12,
+      "app": 12,
+      "file": 6,
+      "end": 12
+     },
+     "faster": 0,
+     "mean": 40.297,
+     "ci": [
+      29.882,
+      49.915
+     ]
+    }
+   },
+   "word-all": {
+    "reopen": {
+     "n": 36,
+     "times": [
+      350.151,
+      391.166,
+      408.052
+     ],
+     "counts": {
+      "stale": 18,
+      "identity": 6,
+      "unknown": 6,
+      "missing": 6
+     },
+     "events": {
+      "app": 60,
+      "file": 30
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 36,
+     "times": [
+      294.211,
+      366.457,
+      399.76
+     ],
+     "counts": {
+      "unknown": 16,
+      "identity": 6,
+      "missing": 6,
+      "counter": 5,
+      "stale": 3
+     },
+     "events": {
+      "begin": 36,
+      "app": 60,
+      "file": 30,
+      "end": 36
+     },
+     "faster": 22,
+     "mean": -18.342,
+     "ci": [
+      -35.844,
+      -0.385
+     ]
+    }
+   },
+   "word-double": {
+    "reopen": {
+     "n": 24,
+     "times": [
+      361.311,
+      391.166,
+      408.052
+     ],
+     "counts": {
+      "stale": 18,
+      "unknown": 6
+     },
+     "events": {
+      "app": 48,
+      "file": 24
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 24,
+     "times": [
+      311.079,
+      366.457,
+      399.76
+     ],
+     "counts": {
+      "unknown": 16,
+      "counter": 5,
+      "stale": 3
+     },
+     "events": {
+      "begin": 24,
+      "app": 48,
+      "file": 24,
+      "end": 24
+     },
+     "faster": 22,
+     "mean": -49.729,
+     "ci": [
+      -62.169,
+      -35.825
+     ]
+    }
+   },
+   "word-early": {
+    "reopen": {
+     "n": 12,
+     "times": [
+      182.442,
+      204.153,
+      204.153
+     ],
+     "counts": {
+      "identity": 6,
+      "missing": 6
+     },
+     "events": {
+      "app": 12,
+      "file": 6
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 12,
+     "times": [
+      214.455,
+      287.238,
+      287.238
+     ],
+     "counts": {
+      "identity": 6,
+      "missing": 6
+     },
+     "events": {
+      "begin": 12,
+      "app": 12,
+      "end": 12,
+      "file": 6
+     },
+     "faster": 0,
+     "mean": 44.433,
+     "ci": [
+      29.178,
+      60.571
+     ]
+    }
+   }
+  }
+ },
+ "bulk-pilot": {
+  "pairs": 12,
+  "arms": 36,
+  "twins": 2,
+  "saved": 10,
+  "summary": {}
+ },
+ "bulk-formal": {
+  "pairs": 72,
+  "arms": 216,
+  "twins": 12,
+  "saved": 60,
+  "summary": {
+   "excel-all": {
+    "bulk": {
+     "n": 36,
+     "times": [
+      95.216,
+      141.999,
+      158.249
+     ],
+     "counts": {
+      "missing": 6,
+      "unknown": 18,
+      "identity": 6,
+      "counter": 6
+     },
+     "events": {
+      "begin": 36,
+      "app": 60,
+      "file": 30,
+      "end": 36
+     },
+     "faster": 33,
+     "mean": -89.155,
+     "ci": [
+      -105.438,
+      -71.826
+     ]
+    },
+    "reopen": {
+     "n": 36,
+     "times": [
+      210.138,
+      261.963,
+      281.525
+     ],
+     "counts": {
+      "missing": 6,
+      "unknown": 18,
+      "identity": 6,
+      "counter": 6
+     },
+     "events": {
+      "app": 60,
+      "file": 30
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 36,
+     "times": [
+      199.32,
+      254.913,
+      266.056
+     ],
+     "counts": {
+      "missing": 6,
+      "unknown": 18,
+      "identity": 6,
+      "counter": 6
+     },
+     "events": {
+      "begin": 36,
+      "app": 60,
+      "file": 30,
+      "end": 36
+     },
+     "faster": 18,
+     "mean": 7.335,
+     "ci": [
+      -1.108,
+      16.035
+     ]
+    }
+   },
+   "excel-double": {
+    "bulk": {
+     "n": 24,
+     "times": [
+      90.656,
+      141.999,
+      158.249
+     ],
+     "counts": {
+      "unknown": 18,
+      "counter": 6
+     },
+     "events": {
+      "begin": 24,
+      "app": 48,
+      "file": 24,
+      "end": 24
+     },
+     "faster": 24,
+     "mean": -123.609,
+     "ci": [
+      -129.348,
+      -117.577
+     ]
+    },
+    "reopen": {
+     "n": 24,
+     "times": [
+      220.413,
+      261.963,
+      281.525
+     ],
+     "counts": {
+      "unknown": 18,
+      "counter": 6
+     },
+     "events": {
+      "app": 48,
+      "file": 24
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 24,
+     "times": [
+      204.301,
+      254.913,
+      266.056
+     ],
+     "counts": {
+      "unknown": 18,
+      "counter": 6
+     },
+     "events": {
+      "begin": 24,
+      "app": 48,
+      "file": 24,
+      "end": 24
+     },
+     "faster": 18,
+     "mean": -7.596,
+     "ci": [
+      -13.109,
+      -1.943
+     ]
+    }
+   },
+   "excel-early": {
+    "bulk": {
+     "n": 12,
+     "times": [
+      99.145,
+      136.28,
+      136.28
+     ],
+     "counts": {
+      "missing": 6,
+      "identity": 6
+     },
+     "events": {
+      "begin": 12,
+      "app": 12,
+      "file": 6,
+      "end": 12
+     },
+     "faster": 9,
+     "mean": -20.248,
+     "ci": [
+      -33.649,
+      -6.922
+     ]
+    },
+    "reopen": {
+     "n": 12,
+     "times": [
+      114.898,
+      129.968,
+      129.968
+     ],
+     "counts": {
+      "missing": 6,
+      "identity": 6
+     },
+     "events": {
+      "app": 12,
+      "file": 6
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 12,
+     "times": [
+      153.58,
+      187.051,
+      187.051
+     ],
+     "counts": {
+      "missing": 6,
+      "identity": 6
+     },
+     "events": {
+      "begin": 12,
+      "app": 12,
+      "file": 6,
+      "end": 12
+     },
+     "faster": 0,
+     "mean": 37.197,
+     "ci": [
+      26.523,
+      47.339
+     ]
+    }
+   },
+   "word-all": {
+    "bulk": {
+     "n": 36,
+     "times": [
+      163.302,
+      200.758,
+      203.561
+     ],
+     "counts": {
+      "unknown": 18,
+      "identity": 6,
+      "missing": 6,
+      "counter": 6
+     },
+     "events": {
+      "begin": 36,
+      "app": 60,
+      "file": 30,
+      "end": 36
+     },
+     "faster": 34,
+     "mean": -133.278,
+     "ci": [
+      -157.457,
+      -107.427
+     ]
+    },
+    "reopen": {
+     "n": 36,
+     "times": [
+      341.374,
+      379.857,
+      390.858
+     ],
+     "counts": {
+      "stale": 16,
+      "identity": 6,
+      "unknown": 5,
+      "missing": 6,
+      "counter": 3
+     },
+     "events": {
+      "app": 60,
+      "file": 30
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 36,
+     "times": [
+      282.426,
+      338.944,
+      351.618
+     ],
+     "counts": {
+      "unknown": 17,
+      "identity": 6,
+      "missing": 6,
+      "counter": 6,
+      "stale": 1
+     },
+     "events": {
+      "begin": 36,
+      "app": 60,
+      "file": 30,
+      "end": 36
+     },
+     "faster": 24,
+     "mean": -20.66,
+     "ci": [
+      -36.046,
+      -4.526
+     ]
+    }
+   },
+   "word-double": {
+    "bulk": {
+     "n": 24,
+     "times": [
+      170.201,
+      200.758,
+      203.561
+     ],
+     "counts": {
+      "unknown": 18,
+      "counter": 6
+     },
+     "events": {
+      "begin": 24,
+      "app": 48,
+      "file": 24,
+      "end": 24
+     },
+     "faster": 24,
+     "mean": -184.688,
+     "ci": [
+      -193.503,
+      -175.327
+     ]
+    },
+    "reopen": {
+     "n": 24,
+     "times": [
+      355.251,
+      379.857,
+      390.858
+     ],
+     "counts": {
+      "stale": 16,
+      "unknown": 5,
+      "counter": 3
+     },
+     "events": {
+      "app": 48,
+      "file": 24
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 24,
+     "times": [
+      305.399,
+      338.944,
+      351.618
+     ],
+     "counts": {
+      "unknown": 17,
+      "counter": 6,
+      "stale": 1
+     },
+     "events": {
+      "begin": 24,
+      "app": 48,
+      "file": 24,
+      "end": 24
+     },
+     "faster": 23,
+     "mean": -50.018,
+     "ci": [
+      -60.397,
+      -39.524
+     ]
+    }
+   },
+   "word-early": {
+    "bulk": {
+     "n": 12,
+     "times": [
+      143.747,
+      186.46,
+      186.46
+     ],
+     "counts": {
+      "identity": 6,
+      "missing": 6
+     },
+     "events": {
+      "begin": 12,
+      "app": 12,
+      "end": 12,
+      "file": 6
+     },
+     "faster": 10,
+     "mean": -30.456,
+     "ci": [
+      -45.055,
+      -15.539
+     ]
+    },
+    "reopen": {
+     "n": 12,
+     "times": [
+      169.611,
+      202.437,
+      202.437
+     ],
+     "counts": {
+      "identity": 6,
+      "missing": 6
+     },
+     "events": {
+      "app": 12,
+      "file": 6
+     },
+     "faster": 0,
+     "mean": 0.0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "window": {
+     "n": 12,
+     "times": [
+      214.806,
+      241.267,
+      241.267
+     ],
+     "counts": {
+      "identity": 6,
+      "missing": 6
+     },
+     "events": {
+      "begin": 12,
+      "app": 12,
+      "end": 12,
+      "file": 6
+     },
+     "faster": 1,
+     "mean": 38.056,
+     "ci": [
+      23.353,
+      52.346
+     ]
+    }
+   }
+  }
+ },
+ "rejected": 58
+}

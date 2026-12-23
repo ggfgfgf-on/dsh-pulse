@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Pulse 28 · 进度与实测速览</title>
+<style>
+:root{color-scheme:light;--bg:#eef3f5;--ink:#102f45;--muted:#506a7c;--line:#d9e4e8;--brand:#086a60;--accent:#13776b;--tint:#daf2eb;--paper:#fff;--stripe:#f5f8fa;--navy:#15384f;--link:#105a94;--warn:#8c4f10;--amber:#fff2dc}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101f2b;--ink:#e5eff4;--muted:#abc3d1;--line:#365162;--brand:#8be1cd;--accent:#75d5c2;--tint:#143f3e;--paper:#172f40;--stripe:#1a3546;--navy:#20455e;--link:#8bc8f5;--warn:#ffc780;--amber:#503820}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1230px;padding:21px 25px 30px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,32px);line-height:1.4;margin:10px 0 4px}h2{font-size:19px;color:var(--ink)}p,small,footer{color:var(--muted)}header,.title,.actions,.toolbar,nav,.tools,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.title,.toolbar{justify-content:space-between}header b{font-size:14px;letter-spacing:3px;color:var(--brand)}header span{color:var(--muted);font-size:14px}
+button,select,input{background:var(--paper);color:var(--ink);font:inherit;border:1px solid var(--line);padding:8px 13px;border-radius:9px;max-width:100%}button,select,a{cursor:pointer}button:hover,select:hover{border-color:var(--brand)}button[aria-pressed=true],button.solid{background:var(--brand);color:var(--paper);border-color:var(--brand);font-weight:700}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{margin-top:20px;gap:7px}nav button{font-size:14px;padding:7px 12px}nav select{font-size:14px;margin-left:auto}.actions a,.actions button{color:var(--brand);font-weight:650;text-decoration:none;font-size:14px}a{color:var(--link)}.toolbar{margin:18px 0 12px}.toolbar p{font-size:14px;margin-top:2px}.tools{gap:6px}input{width:202px}#count{font-size:13px;color:var(--muted)}.tools input,.tools button,.tools select{font-size:14px}#subtitle{max-width:720px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}.box h3{padding:15px 18px 11px;font-size:16px}.box p{font-size:14px;padding:12px 18px}.scroll{width:100%;overflow:auto;max-height:64vh;overscroll-behavior:contain}table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:14px}th,td{padding:10px 13px;vertical-align:middle;line-height:1.5;border-bottom:1px solid var(--line)}th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}tr:nth-child(even){background:var(--stripe)}tr:hover{background:var(--tint)}td:first-child{font-weight:650}td{overflow-wrap:anywhere}.numeric{white-space:nowrap;text-align:right}.label{white-space:nowrap}.highlight{color:var(--brand);font-weight:700}tr.highlight{background:var(--tint)}.wide{min-width:1020px}.wide td:nth-child(2){min-width:132px;font-weight:600}.wide td:first-child{min-width:65px}.wide td:nth-last-child(3){min-width:185px}.mini{padding:1px 5px;font-size:14px;text-decoration:underline;background:none;border:none;color:var(--link);white-space:nowrap;font-weight:600}
+.tag{padding:3px 7px;font-size:13px;white-space:nowrap;border-radius:6px;font-weight:650;background:var(--stripe);display:inline-block}.ok{color:var(--brand);background:var(--tint)}.partial{color:var(--warn);background:var(--amber)}.info{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.metric{border-radius:12px;padding:12px 15px;background:var(--paper);border:1px solid var(--line)}.metric b{font-size:25px;display:block;color:var(--ink)}.metric span{font-size:13px;color:var(--muted)}.metric:last-child b{color:var(--brand)}footer{font-size:13px;margin-top:17px}[hidden]{display:none!important}
+@media(max-width:800px){main{padding:14px}.info{grid-template-columns:repeat(2,1fr)}nav select{margin-left:0}.box h3{padding:12px}.box p{padding:10px 12px}th,td{padding:8px 10px}.scroll{max-height:62vh}.scroll table{min-width:760px}.scroll table.wide{min-width:1030px}td:first-child,th:first-child{position:sticky;left:0}td:first-child{background:var(--paper);z-index:1;max-width:145px;white-space:normal}tr.highlight td:first-child{background:var(--tint)}th:first-child{z-index:3}.actions{margin-top:8px}nav button{padding:6px 9px}.tools{width:100%}.tools input{min-width:120px;flex:1}.metric{padding:10px 12px}.metric b{font-size:21px}}
+@media print{body,main{background:white;color:black;margin:0;padding:0}.actions,nav,.tools,footer{display:none}.scroll{overflow:visible;max-height:none}th,td{position:static;font-size:9pt;padding:6px}th{color:black}table.wide{min-width:0}.box{border-radius:0;overflow:visible}tr{break-inside:avoid}}
+.inspector{margin:10px 0 18px;padding:13px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px}.inspector label{font-weight:650;color:var(--ink)}.inspector select{font-size:14px;margin-left:12px;padding:6px 10px}.inspector p{margin-top:6px;font-size:14px}.inspector strong{color:var(--brand);margin-left:14px;white-space:normal}.inspector .sample{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.sample span{font-size:13px;border-radius:5px;padding:4px 9px;color:var(--brand);background:var(--tint)}
+@media(max-width:600px){.inspector strong{display:block;margin:9px 0 0}.inspector{padding:12px}.inspector select{max-width:62%}}@media print{.inspector{display:none}}
+.advisor{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:15px}.advisor .inputs{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--stripe);padding:12px 18px}.inputs label{font-size:14px;font-weight:600}.inputs select{margin-left:8px;max-width:360px;font-weight:600;font-size:14px}.advisor article{padding:16px 19px}.advisor h3{font-size:18px}.advisor .action{font-size:14px;color:var(--brand);font-weight:700}.duo{display:grid;grid-template-columns:repeat(3,1fr);gap:21px;margin:13px 0 4px}.duo h4{font-size:14px;margin:0 0 4px;color:var(--brand)}.duo p{color:var(--ink);font-size:14px}.advisor .range{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.advisor input{padding:0;accent-color:var(--brand);width:170px}.value{font-size:14px;color:var(--brand);font-weight:bold}.advisor .bar{display:flex;gap:10px;align-items:center;margin-top:10px}.bar label{min-width:90px;font-size:14px}.bar .rail{flex:1;height:11px;border-radius:4px;background:var(--stripe)}.rail b{display:block;background:var(--brand);height:100%;border-radius:4px}.bar.loss b{background:#d17c38}.bar .val{width:68px;text-align:right}.subtle{font-size:13px;margin-top:9px}.advice .ver{border-radius:6px;background:var(--tint);color:var(--brand);padding:3px 7px;font-size:13px;white-space:nowrap}.advice td:nth-child(2){width:14%}.advice td:nth-child(3){width:10%;white-space:nowrap}.advice td:nth-last-child(1){min-width:70px}.advice td:nth-child(5){width:25%} .advice td{font-size:14px}.advice td:nth-child(4){width:23%}
+@media(max-width:810px){.duo{grid-template-columns:1fr;gap:11px}.inputs select{display:block;margin:4px 0 0;max-width:100%;width:100%;min-width:0}.inputs label{min-width:0;max-width:100%}.advisor .inputs{padding:10px 13px}.advisor article{padding:14px}.advice td{font-size:13px}.bar .val{width:51px}.advisor .range input{width:154px}}
+@media print{.advisor .inputs{display:none}.advisor article{padding:4px}.duo p{font-size:10pt}}
+.live-panel{margin:15px 0 21px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}.pickers{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;padding:13px 18px;background:var(--stripe)}.pickers label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px}.pickers select{font-size:14px;padding:5px 9px}.comp{display:grid;grid-template-columns:1.16fr 1fr;gap:0;align-items:center}.comp section{min-width:0;padding:17px 23px}.comp section+section{border-left:1px solid var(--line)}.compare-title{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:12px}.compare-title b{font-size:16px}.compare-title em{font-style:normal;font-size:13px;color:var(--muted)}.track18{height:10px;border-radius:3px;overflow:hidden;background:var(--stripe)}.track18 span{display:block;height:100%;background:#12917e}.track18.reference span{background:#627e99}.track18+.compare-title{margin-top:13px}.delta18{font-size:23px;font-weight:700;line-height:1.3;color:var(--brand)}.delta18[data-negative=true]{color:var(--warn)}.comp p{font-size:14px;line-height:1.5;color:var(--ink);margin-top:8px}.extra18{background:var(--stripe);font-size:13px;padding:9px 18px;color:var(--muted)}.extra18 a{color:var(--link);font-weight:650;margin-left:5px;white-space:nowrap}.pickers input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}.selected-path td{background:var(--tint)}.selected-path td:first-child{color:var(--brand);font-weight:bold}td.numeric{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.comp{grid-template-columns:1fr}.comp section{padding:14px}.comp section+section{border:0;border-top:1px solid var(--line)}.pickers{padding:13px;gap:9px}.pickers label{font-size:13px;min-width:0;flex-wrap:wrap;gap:5px}.pickers select{font-size:13px;max-width:100%;padding:6px}.delta18{font-size:20px}.compare-title{flex-wrap:wrap;gap:2px 12px}.extra18{padding:10px 14px}.compare-title b{font-size:15px}}
+@media print{.pickers{display:none}.live-panel{break-inside:avoid}.comp section{padding:8px}.delta18{font-size:14pt}.extra18 a{display:none}}
+.timeline19{padding:16px 20px 10px}.audio-line{display:grid;grid-template-columns:75px minmax(0,1fr) 180px;align-items:center;gap:14px;margin:10px 0}.audio-line span{font-weight:600}.strip19{height:18px;position:relative;border-radius:4px;background:repeating-linear-gradient(to right,var(--line) 0px,var(--line) 1px,transparent 1px,transparent calc(100% / 6)),var(--stripe)}.strip19 i{height:100%;display:block;position:absolute;border-radius:4px;background:#617f9a}.strip19.window i{background:#ca8344}.strip19.fine i{background:#12917e}.strip19 em{font-size:12px;color:var(--muted);padding-left:10px}.audio-line small{font-size:13px;text-align:right}.axis19{display:flex;justify-content:space-between;font-size:12px;margin:0 194px 0 89px;color:var(--muted)}.timeline19 p{color:var(--ink);margin:12px 0 4px}.comp .meter-caption{font-size:12px;color:var(--muted);margin-top:9px}.live-panel select{max-width:100%}.live-panel h3{margin:0 0 10px;font-size:17px}.live-panel h3 span{font-size:14px;font-weight:500;color:var(--muted)}
+@media(max-width:680px){.audio-line{grid-template-columns:65px 1fr;gap:3px 7px;margin:7px 0}.audio-line small{grid-column:2;text-align:left;font-size:12px;color:var(--muted)}.axis19{margin:0 0 0 72px}.timeline19{padding:12px}.audio-line span{font-size:13px}.live-panel .pickers label{max-width:100%}}
+.witness{padding:15px 18px;display:grid;grid-template-columns:186px 1fr;gap:14px 27px;align-items:center}.map20{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:186px}.map20 span{border-radius:6px;background:var(--stripe);border:1px solid var(--line);font-size:14px;height:36px;display:flex;align-items:center;justify-content:center}.map20 .found{box-shadow:inset 0 0 0 3px #c48130}.map20 .actual{background:var(--brand);color:var(--paper);font-weight:bold}.map20 .match{box-shadow:inset 0 0 0 3px #e3a350}.witness h3{margin:0 0 6px;font-size:18px}.witness p{font-size:14px;margin:4px 0}.legend20{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px}.legend20 span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px;background:var(--brand)}.legend20 span:nth-child(2):before{background:transparent;box-shadow:inset 0 0 0 2px #c48130}.witness input{width:100%;accent-color:var(--brand);display:block;padding:0;margin:12px 0}.witness article{min-width:0}.witness strong{color:var(--brand)}.compact20{font-size:14px;padding:5px 12px}.strip19.boost i{background:#108f86}.strip19.baseline i{background:#d18a42}.witness .tiny20{font-size:13px;color:var(--muted)}.sp20{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.sp20 .compact20{margin-left:auto}
+@media(max-width:680px){.witness{grid-template-columns:1fr;gap:8px;padding:12px}.map20{width:154px;justify-self:center}.map20 span{height:29px}.sp20 .compact20{margin:0}.witness h3{font-size:16px}}
+.lab21{margin:12px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}.texture21{display:grid;grid-template-columns:minmax(400px,1.08fr) 1fr;gap:24px;padding:18px 20px;align-items:center}.texture21 h3{font-size:18px;margin:0 0 8px}.texture21 p{margin:6px 0;font-size:14px;color:var(--ink)}.cells21{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}.cells21 figure{margin:0}.cells21 canvas{background:#18202a;image-rendering:pixelated;display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:6px}.cells21 figcaption{text-align:center;font-size:13px;margin-top:5px;color:var(--muted)}.code21{color:var(--brand);font-weight:650}.alt21{font-size:13px;color:var(--muted);padding:10px 20px;background:var(--stripe)}.alt21 a{margin-left:8px}.lab21 .pickers{gap:9px 15px}.lab21 .pickers label{min-width:0;max-width:100%}.lab21 .pickers select{min-width:0;max-width:100%}.lab21 .pickers button{padding:6px 10px}.track18.caution span{background:#cf8037}.lab21 .compare-title{margin-bottom:5px}
+@media(max-width:850px){.texture21{grid-template-columns:1fr;padding:12px;gap:10px}.cells21{max-width:600px;gap:6px}.cells21 figcaption{font-size:12px}.texture21 h3{font-size:16px}.alt21{padding:10px 12px}.lab21 .pickers select{padding:5px}.lab21 .pickers label{flex-wrap:wrap}}
+.m22{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 20px}.m22 .pickers{gap:12px 16px;flex-wrap:wrap}.m22 .pickers label{max-width:100%}.m22 select{max-width:100%;min-width:0}.desk22{display:grid;grid-template-columns:minmax(360px,1fr) minmax(310px,1fr);gap:26px;padding:18px 22px 13px;align-items:center}.desk22 h3{margin:0 0 8px;font-size:19px}.desk22 p{margin:6px 0;line-height:1.6;font-size:14px}.stage22{background:#18202e;position:relative;width:100%;max-width:508px;aspect-ratio:448/280;overflow:hidden;border-radius:8px}.stage22 img,.stage22 svg{width:100%;height:100%;position:absolute;inset:0;display:block}.stage22 img{object-fit:fill}.m22 aside{margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#4d6074}.m22 aside span:before{display:inline-block;content:"";width:17px;height:3px;background:#0e9386;vertical-align:middle;margin-right:5px}.m22 aside span+span:before{background:#dd9f1c}.m22 .line22{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.line22 button{padding:6px 10px}.line22 [aria-pressed="true"]{background:#116b62;color:#fff}.m22 .k22{font-size:12px;color:var(--muted);letter-spacing:.07em;margin-bottom:8px}.m22 .flag22{border-left:3px solid #109584;padding-left:10px;color:#0a645b}.m22 .flag22.warn{color:#823b14;border-color:#c97c24}.m22 .alt21{border-top:1px solid var(--line);font-size:13px;line-height:1.6}.strip22{position:relative;background:#edf2f6;height:14px;border-radius:4px;margin:5px 0 10px;overflow:hidden}.strip22 i{position:absolute;background:#12786d;top:0;bottom:0}.strip22.silent i{background:#b67838}.strip22.gold i{background:#2f6daf}.timeline22{padding:0 22px 16px}.m22 .scale22{display:flex;justify-content:space-between;color:#64778b;font-size:12px}
+.m22 .short22{margin-top:10px;color:#496479;font-size:13px}.m22 .neutral22{display:flex;justify-content:space-between;gap:8px;color:#244363;font-size:13px}.m22 .neutral22 b{font-variant-numeric:tabular-nums}.m22 .major22{font-size:22px;line-height:1.25;font-weight:700;color:#0a645b}.m22 .ref22{padding:12px;background:#f2f6fa;border-radius:8px;font-size:13px;margin-top:10px}.m22 .legend22{font-size:12px;color:#576b80}
+@media(max-width:850px){.desk22{grid-template-columns:1fr;padding:13px;gap:16px}.m22 .pickers label{flex-wrap:wrap;gap:4px}.m22 .pickers{gap:7px 10px;padding:11px}.m22 .pickers select{padding:5px 9px}.desk22 h3{font-size:17px}.m22 .line22{gap:5px}.line22 button{padding:5px 7px;font-size:12px}.m22 .legend22{font-size:12px}.timeline22{padding:0 13px 10px}}
+.lab23{margin:12px 0 21px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.lab23 .pickers label,.lab23 .pickers select{max-width:100%;min-width:0}.lab23 .pickers button{padding:6px 12px;font-size:14px}.scene23{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:18px 22px;gap:26px}.scene23 article,.scene23 section{min-width:0}.scene23 h3{font-size:19px;line-height:1.35;margin-bottom:8px}.scene23 p{font-size:14px;line-height:1.65;margin:6px 0;color:var(--ink)}.box23{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:9px;background:#18202e}.box23 svg,.box23 img{position:absolute;inset:0;width:100%;height:100%}.sample23{display:flex;align-items:center;gap:9px;margin-top:11px}.sample23 input{padding:0;accent-color:var(--brand);flex:1;min-width:0}.sample23 button{padding:4px 10px;font-size:14px}.sample23 output{font-weight:650;font-size:13px}.lab23 .axis23{font-size:12px;color:var(--muted);margin:5px 0 9px;letter-spacing:.03em}.rail23{display:flex;gap:2px;width:100%;margin:11px 0 3px}.rail23 i{height:13px;border-radius:2px;flex:1;background:#127e71}.rail23 i[data-c="suspended"]{background:var(--line)}.rail23 i[data-c="resumed"]{background:#3770b5}.rail23 i.cross{background:#c58127}.rail23 i.now{outline:2px solid var(--ink);outline-offset:2px}.lab23 .call23{background:var(--tint);color:var(--brand);font-weight:600;border-radius:7px;padding:10px 12px;margin-top:12px;font-size:14px}.lab23 .call23.warn{color:var(--warn);background:var(--amber)}
+.lab23 .band23{margin:8px 0 13px;height:15px;background:var(--stripe);overflow:hidden;position:relative;border-radius:4px}.band23 i{position:absolute;top:0;bottom:0;background:var(--accent)}.band23 .ref23{background:#4285c0}.band23 .bad23{background:#bd752e}.lab23 .line23{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}.lab23 .line23 b{color:var(--ink)}.lab23 .line23 span{color:var(--muted)}.lab23 .extra18{padding:10px 20px}.badge23{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);background:var(--tint);border-radius:5px;padding:3px 9px}.key23{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);margin-top:10px}.key23 span:before{content:"";display:inline-block;vertical-align:middle;background:#209d87;width:15px;height:3px;margin-right:6px}.key23 span:nth-child(2):before{background:#dc9934}.key23 span:nth-child(3):before{background:#4285c0}.aux23{display:flex;gap:6px 8px;flex-wrap:wrap}.aux23 button{padding:5px 9px;font-size:13px}.lab23 .rail23 + small{display:block;margin:6px 0}.lab23 .status23{font-size:14px;margin:6px 0 10px;color:var(--muted)}
+@media(max-width:860px){.scene23{grid-template-columns:1fr;padding:13px;gap:13px}.lab23 .pickers{gap:9px;padding:10px 12px}.scene23 h3{font-size:17px}.scene23 .box23{max-width:560px}.sample23 button{padding:5px 7px}.lab23 .extra18{padding:10px 12px}}@media(prefers-color-scheme:dark){.m22{background:var(--paper)}.m22 aside,.m22 .short22,.m22 .neutral22,.m22 .legend22,.m22 .scale22{color:var(--muted)}.m22 .flag22,.m22 .major22{color:var(--brand)}.m22 .flag22.warn{color:var(--warn)}.m22 .ref22,.m22 .strip22{background:var(--stripe)}}
+.pixel24{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:15px 0 22px}.pixel24 .pickers{gap:12px 20px}.pixel24 label,.pixel24 select{max-width:100%;min-width:0}.pixel24 .pickers button{font-size:14px;padding:6px 10px}.stage24{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:26px;padding:18px 22px}.stage24 section,.stage24 article{min-width:0}.img24{position:relative;background:#162133;aspect-ratio:5/3;border-radius:10px;overflow:hidden}.img24 svg,.img24 img{display:block;width:100%;height:100%;position:absolute;inset:0}.stage24 h3{font-size:19px;line-height:1.4;margin:8px 0 10px}.stage24 p{color:var(--ink);font-size:14px;margin:7px 0;line-height:1.6}.pixel24 .note24{color:var(--muted);font-size:13px}.line24{display:flex;gap:9px;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums;margin:10px 0;flex-wrap:wrap}.line24 b{font-size:14px}.line24 em{font-style:normal;font-size:13px;color:var(--muted)}.pixel24 .stripe24{padding:10px 18px;background:var(--stripe);font-size:13px;color:var(--muted);border-top:1px solid var(--line)}.pixel24 .badge23.warn{color:var(--warn);background:var(--amber)}.pixel24 .sample23 input{width:auto}.pixel24 .sample23 button{white-space:nowrap}.pixel24 .key23 span:nth-child(2):before{background:#f5ba42}.pixel24 .key23 span:nth-child(3):before{background:var(--line)}.pixel24 .sample23 output{white-space:nowrap}
+.pixel24 .track24{display:flex;gap:1px;height:16px;margin:12px 0 8px}.track24 i{flex:1;border-radius:2px;background:var(--accent)}.track24 i.wait{background:var(--line)}.track24 i.resume{background:#ce8b29}.track24 i.cross{background:#d6503a}.track24 i.on{outline:2px solid var(--ink);outline-offset:1px}.pixel24 .rail24{height:16px;background:var(--stripe);border-radius:4px;overflow:hidden;position:relative}.pixel24 .rail24 i{position:absolute;top:0;bottom:0;left:0;background:var(--brand)}.pixel24 .rail24 i.warn{background:#cf8b28}.pixel24 .stage24 .call23{margin:12px 0;padding:12px 14px;background:var(--tint);font-size:14px;color:var(--brand);border-radius:8px}.pixel24 .stage24 .call23.warn{background:var(--amber);color:var(--warn)}.pixel24 button:disabled{opacity:.52;cursor:default}.pixel24 .jump24{background:var(--tint);color:var(--brand);font-weight:600}
+@media(max-width:850px){.stage24{grid-template-columns:1fr;padding:13px;gap:14px}.pixel24 .pickers{padding:11px 13px;gap:9px 12px}.pixel24 .pickers label{flex-wrap:wrap;gap:5px}.pixel24 .pickers button{padding:5px 8px}.pixel24 .sample23{gap:5px}.pixel24 .sample23 button{font-size:12px;padding:5px}.pixel24 .stripe24{padding:9px 13px}.stage24 h3{font-size:17px}}
+.bench25{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0 22px}.bench25 .pickers{gap:9px 16px}.bench25 select,.bench25 label{min-width:0;max-width:100%}.bench25 button{font-size:14px;padding:6px 11px}.bench25 [hidden]{display:none!important}.bench25 .pickers label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bench25 .split25{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;padding:22px;align-items:center}.bench25 h3{font-size:19px;line-height:1.45;margin:5px 0 11px}.bench25 p{font-size:14px;line-height:1.65;color:var(--ink)}.bench25 .sub25{color:var(--muted);font-size:13px}.bench25 .why25{border-radius:10px;background:var(--tint);padding:12px 15px;color:var(--brand);margin-top:13px;line-height:1.6;font-size:14px}.bench25 .warn25{color:var(--warn);background:var(--amber)}.bench25 footer{margin:0;border-top:1px solid var(--line);padding:11px 21px;background:var(--stripe);font-size:13px}.bench25 button:disabled{opacity:.55;cursor:default}
+.bar25{display:grid;grid-template-columns:130px 1fr 106px;align-items:center;gap:12px;font-size:14px;margin:13px 0}.bar25 i{background:var(--stripe);height:16px;border-radius:4px;overflow:hidden}.bar25 i span{display:block;height:100%;background:#5288b0;border-radius:4px;min-width:2px}.bar25 .best25 span{background:#15987b}.bar25 .slow25 span{background:#ce882b}.bar25 b{text-align:right}.stat25{padding:7px 12px;border-left:3px solid var(--accent);margin:11px 0;background:var(--stripe);border-radius:0 6px 6px 0;font-size:14px}.stat25.lost{border-color:#9aadb7}.stat25.new{border-color:#c98825}.bench25 .act25{background:#142c41;padding:18px 22px;border-radius:13px;color:#eff8ff}.act25 b{font-size:16px}.act25 ul{padding:0;margin:14px 0 7px;list-style:none}.act25 li{padding:11px 0;border-top:1px solid #3f5970;font-size:14px;display:flex;gap:10px;justify-content:space-between}.act25 strong{color:#80ead2}.act25 strong.pending{color:#f7c875}.bench25 .img24{width:100%}.bench25 .sample23{display:flex;align-items:center;gap:8px;margin:11px 0 0}.bench25 .sample23 input{min-width:0;width:100%;flex:1}.bench25 .sample23 button,.bench25 .sample23 output{white-space:nowrap}.bench25 .sample23 output{font-size:13px}.bench25 .split25>div{min-width:0}
+@media(max-width:850px){.bench25 .split25{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}.bench25 .pickers{padding:11px 13px}.bench25 .pickers label{gap:5px}.bench25 button{font-size:13px;padding:5px 8px}.bench25 h3{font-size:17px}.bar25{grid-template-columns:105px 1fr 90px;gap:6px;font-size:12px}.bench25 .sample23{gap:4px}.bench25 footer{padding:11px 13px}.bench25 .act25{padding:12px}.bench25 .split25>*{min-width:0}}
+.r26{margin:16px 0 20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.r26 .pickers{gap:12px 16px}.r26 label,.r26 select{min-width:0;max-width:100%}.r26 button{padding:6px 11px;font-size:14px}.r26 label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.r26 .body26{padding:18px 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:30px}.r26 h3{font-size:19px;margin:5px 0 10px}.r26 p{font-size:14px;color:var(--ink);line-height:1.68}.r26 footer{padding:10px 20px;background:var(--stripe);font-size:13px;margin:0;border-top:1px solid var(--line)}.r26 .note{font-size:13px;color:var(--muted)}.tip26{font-size:14px;padding:11px 14px;background:var(--tint);color:var(--brand);border-radius:9px;margin-top:12px;line-height:1.65}.r26 .warn{background:var(--amber);color:var(--warn)}
+.trace26{display:grid;grid-template-columns:77px 1fr 72px;align-items:center;gap:10px;font-size:13px;margin:12px 0}.trace26 svg{display:block;width:100%;height:32px;border-radius:4px;background:var(--stripe)}.trace26 b{text-align:right}.trace26 i{font-style:normal}.r26 .range26{display:flex;align-items:center;gap:12px}.r26 .range26 input{flex:1;min-width:60px;accent-color:var(--brand)}.r26 .range26 output{min-width:65px;text-align:right}.r26 .key26{font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);margin:9px 0 0}.key26 span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:#13877b;margin-right:6px}.key26 span:nth-child(2):before{background:#d18c26}.key26 span:nth-child(3):before{background:#527dbe}.r26 .stat25{font-size:13px}.compact26{display:flex;flex-wrap:wrap;gap:7px}.r26 .cards26{min-width:0}
+@media(max-width:860px){.r26 .body26{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}.r26 .pickers{padding:10px 13px;gap:8px 14px}.r26 h3{font-size:17px}.trace26{grid-template-columns:60px 1fr 57px;gap:6px;font-size:12px}.r26 button,.r26 label{font-size:13px}.r26 footer{padding:10px 13px}.r26 .range26{gap:6px}}
+.r27 .body26{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:32px}.r27 .swatches{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0 12px}.swatches span:before{content:"";display:inline-block;vertical-align:0;width:9px;height:9px;margin-right:5px;background:var(--sw);border-radius:2px}.r27 .timeline{display:grid;grid-template-columns:64px minmax(0,1fr) 70px;align-items:center;gap:10px;font-size:14px;margin:13px 0}.r27 .timeline svg{display:block;background:var(--stripe);width:100%;height:40px;border-radius:6px}.r27 .timeline b{text-align:right;font-size:13px;font-weight:650}.r27 .row27{font-size:14px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}.r27 .row27 span{color:var(--muted)}.r27 button:disabled{opacity:.48;cursor:default}.r27 .badge27{font-weight:600;font-size:13px;color:var(--brand);letter-spacing:.5px}.r27 .call27{color:var(--brand);font-size:14px;font-weight:650}.r27 .bars27 .bar25{grid-template-columns:94px minmax(0,1fr) 99px}.r27 .bars27 .bar25 b{font-size:13px}.r27 .trend27{display:flex;gap:7px;height:148px;border-bottom:1px solid var(--line);align-items:end;padding:0 6px}.r27 .trend27 i{background:#167e73;flex:1;border-radius:5px 5px 0 0;position:relative}.r27 .trend27 i:nth-child(4n){background:#4b78ad}.r27 .trend27 span{position:absolute;text-align:center;top:-24px;left:0;width:100%;font-size:12px;font-style:normal;color:var(--ink)}
+@media(max-width:880px){.r27 .body26{grid-template-columns:minmax(0,1fr);gap:17px}.r27 .timeline{grid-template-columns:57px minmax(0,1fr) 55px;gap:5px;font-size:13px}.r27 .timeline b{font-size:12px}.r27 .bars27 .bar25{grid-template-columns:73px minmax(0,1fr) 83px}.r27 .bars27 .bar25 b{font-size:12px}.r27 .trend27{gap:3px;padding:0}.r27 .trend27 span{font-size:10px}}
+.wake28 .body26{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:29px}.wake28 .chart28{display:grid;gap:18px;margin:17px 0 11px}.wake28 .bar28{display:grid;grid-template-columns:78px minmax(0,1fr) 57px;gap:10px;align-items:center;font-size:14px}.bar28 .stack28{display:flex;overflow:hidden;border-radius:5px;height:24px;gap:0;background:var(--stripe)}.stack28 i{display:block;min-width:0}.bar28 b{text-align:right}.legend28{display:flex;gap:15px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px;margin:10px 0}.legend28 span:before{display:inline-block;content:"";width:9px;height:9px;border-radius:2px;background:var(--sw);margin-right:6px}.wake28 .stamps28{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:12px}.wake28 .stamps28 button{min-width:0;padding:6px 0;color:#fff;font-size:13px;font-weight:650;border-radius:5px;border:2px solid transparent;background:#16796b}.wake28 .stamps28 .late28{background:#a6641d}.wake28 .stamps28 .miss28{background:#5a6d7a}.wake28 .stamps28 [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}.wake28 .row27 b{font-size:14px}.wake28 .cards26,.wake28 .body26>div{min-width:0}.wake28 .pickers label{display:flex;gap:9px;min-width:0;flex-wrap:wrap}.wake28 .toggle28 button{font-size:14px}.wake28 .trend27 i:nth-child(4n){background:#167e73}
+@media(max-width:880px){.wake28 .body26{grid-template-columns:minmax(0,1fr);gap:15px}.wake28 .bar28{grid-template-columns:65px minmax(0,1fr) 52px;gap:7px;font-size:12px}.wake28 .pickers{gap:10px 12px}.wake28 .stamps28{gap:4px}.wake28 .stamps28 button{font-size:11px}.wake28 .trend27{gap:3px}.wake28 .legend28{gap:8px 12px}}
+</style></head><body><main>
+<header><b>PULSE　/　28</b><span>2026-12-22　·　55 张表　·　离线可查</span></header>
+<div class="title"><div><h1>短闪能看到，反馈赶得上吗？</h1><p>比较三种观察方式。先看图案消失前的反馈，再查迟到、漏读和资源开销。</p></div>
+<div class="actions"><a href="Pulse_实施进度总表_28.xlsx">打开 Excel ↗</a><button id="print">打印本表</button></div></div>
+<nav aria-label="重点表格" id="nav"></nav><div id="stats" class="info"></div>
+<section id="flash28" class="r26 r27 wake28" hidden aria-label="短闪的捕获和及时发布"><div class="pickers"><label>目标时长<select id="duration28"><option>8 ms</option><option>16 ms</option><option>33 ms</option><option>50 ms</option><option>100 ms</option></select></label><label>逐次回看<select id="route28"><option>自动轮询</option><option>固定 60</option><option selected>帧事件</option></select></label><button id="findLate28">下一次晚到</button><button id="findMiss28">下一次漏读</button></div>
+<div class="body26"><div><div class="badge27">每项 30 次 · 右列为消失前已反馈</div><h3 id="mainTitle28"></h3><div id="coverage28" class="chart28"></div>
+<div class="legend28"><span style="--sw:#16796b">及时</span><span style="--sw:#a6641d">晚到</span><span style="--sw:#5a6d7a">漏读</span></div><p class="note" id="hint28"></p></div>
+<div aria-live="polite"><p class="note">选择任意一次实测 · 编号按批次和时间排列</p><div id="dots28" class="stamps28"></div><div id="eventText28" class="tip26"></div></div></div>
+<footer>时长来自程序提交画面的时间区间。晚到表示有历史记录，但反馈发出时图案已消失。漏读也计入分母。<a href="../pulse-ui-lab/event-wake/README.zh.md">查看实测报告 ↗</a></footer></section>
+<section id="use28" class="r26 r27 wake28" hidden aria-label="窗口唤醒的代价"><div class="pickers toggle28" id="metric28"><button data-id="0">处理帧数</button><button data-id="1">首次准备</button><button data-id="2">面板 CPU</button><button data-id="3">私有内存</button></div><div class="body26"><div><div id="units28" class="badge27"></div><h3 id="costTitle28"></h3><div class="bars27" id="bars28"></div></div><div aria-live="polite"><h3 id="resource28"></h3><p id="compare28"></p><div id="costNote28" class="tip26"></div></div></div><footer>仅所选窗口。分开测首次准备和观察期负载，面板 CPU 不能代表 GPU、电量或系统总开销。</footer></section>
+<section id="long28" class="r26 r27 wake28" hidden aria-label="连续十轮与独立回读"><div class="pickers"><label>每轮 60 秒<select id="stress28"><option>及时报告次数</option><option>私有内存 MiB</option><option>句柄数</option><option>CPU 毫秒</option></select></label><label>独立浏览器<select id="proof28"></select></label></div><div class="body26"><div><div class="badge27">十轮观察 · 同一面板进程</div><h3 id="trendTitle28"></h3><div id="trend28" class="trend27"></div><div class="row27"><span>第 1 轮</span><span>第 10 轮</span></div></div><div aria-live="polite"><p class="note">单独授权的本地画布 · 2 种布局</p><h3 id="actionTitle28"></h3><div id="actionRows28"></div><div id="actionNote28" class="tip26"></div></div></div><footer>短闪观察不提供点击授权。右侧是独立的浏览器画布试验，回看不会派发输入。</footer></section>
+<section id="cadence27" class="r26 r27" hidden aria-label="自动与固定档时间轴">
+<div class="pickers"><label>运动场景<select id="pattern27"><option>从静止起动</option><option>反复启停</option><option>短时遮挡</option><option>持续运动</option></select></label><label>布局<select id="batch27"><option>首批</option><option>复验</option></select></label><button id="nextWake27">下个起动点</button><button id="hide27">查看遮挡</button></div>
+<div class="body26"><div><p class="note">每条短线是一次真实反馈 · 按绘制时间对齐</p><h3>静止时少取图，运动时提速</h3><div id="strips27"></div>
+<div class="swatches"><span style="--sw:#7593ab">15 档</span><span style="--sw:#4e77b3">30 档</span><span style="--sw:#0a8978">60 档</span><span style="--sw:#cc8529">有目标暂停</span></div>
+<div class="range26"><input type="range" id="slider27" min="0" max="6000" step="1" value="1300" aria-label="观察开始后的毫秒数"><output id="ms27"></output></div></div>
+<div aria-live="polite"><div id="mode27" class="badge27"></div><h3 id="saving27"></h3><div id="state27"></div><div class="tip26" id="delay27"></div></div></div>
+<footer>时间线从每段独立观察开始计时。颜色是下一次的建议档位，右列数字是 6 秒内实际发布的状态次数。<a href="../pulse-ui-lab/adaptive-preview/README.zh.md">核对测试口径 ↗</a></footer></section>
+<section id="capture27" class="r26 r27" hidden aria-label="同一分辨率的三种采集接口">
+<div class="pickers"><label>画面尺寸<select id="pixels27"><option>1280 × 720</option><option>1920 × 1080</option><option>2560 × 1440</option><option selected>3840 × 2160</option></select></label><label>绘制方式<select id="draw27"><option>普通 GDI</option><option selected>全缓冲合成</option></select></label><label>测量<select id="metric27"><option>有效新帧 P50</option><option>有效新帧 P95</option><option>接口设置</option></select></label></div>
+<div class="body26"><div><p class="note">毫秒 · 数值越小越快 · 缺失不会计成 0</p><h3 id="titleCap27"></h3><div class="bars27" id="barsCap27"></div></div>
+<div aria-live="polite"><div class="badge27">对应帧序号、目标位置和远端角标</div><div id="countCap27"></div><div id="warnCap27" class="tip26"></div></div></div>
+<footer>仅测试自建窗口。Windows Graphics Capture（WGC）另有设备和会话初始化开销。总计从本次绘制返回到确认新的可读画面，含等待、读取与缩样，不含绘制。</footer></section>
+<section id="long27" class="r26 r27" hidden aria-label="连续观察与临时标记读回">
+<div class="pickers"><label>连续观察<select id="trendChoice27"><option>每段发布次数</option><option>60 档建议次数</option><option>单帧 P95（毫秒）</option></select></label><label>动作条件<select id="act27"></select></label></div>
+<div class="body26"><div><div class="badge27">一次 60 秒观察 · 每列 6 秒</div><h3 id="trendTitle27"></h3><div id="trend27" class="trend27"></div>
+<div class="row27"><span>起点 0 秒</span><span>蓝色为持续运动</span><span>60 秒</span></div></div>
+<div aria-live="polite"><p class="note">独立试验 · 仅临时画布内存</p><h3 id="markTitle27"></h3><div id="actRows27"></div><div id="actNote27" class="tip26"></div></div></div>
+<footer>左侧为连续实测时间窗，右侧为单独的 120 次原生标记试验。两者没有共享操作许可，查看本页不会向应用发出输入。</footer></section>
+<section class="r26" id="preview26" hidden aria-label="四档真实时间线"><div class="pickers"><label>场景<select id="scene26"><option>三目标交叉</option><option>短时遮挡</option><option>出现副本</option></select></label><label>批次<select id="batch26"><option>首批</option><option>复验</option></select></label><button id="start26">首个反馈</button><button id="pause26">查看暂停</button></div>
+<div class="body26"><div><p class="note">每条短线是一次实际反馈 · 同一起点为发出命令</p><h3>四秒内，什么时候拿到位置？</h3><div id="lines26"></div><div class="range26"><input id="ms26" type="range" min="0" max="4300" step="1" value="150" aria-label="发出命令后的毫秒数"><output id="time26"></output></div><div class="key26"><span>全部可见</span><span>有目标暂停</span><span>含新候选</span></div></div>
+<div class="cards26" aria-live="polite"><span class="tag ok">这一时刻 · 最近一条反馈</span><div id="status26"></div><div class="tip26" id="note26"></div></div></div>
+<footer>右侧数字为本段发布频率；游标只查历史，已失效的位置不显示。高频路径不传图片，本页展示实测时序。 <a href="../pulse-ui-lab/fast-preview/README.zh.md">核对判据 ↗</a></footer></section>
+<section class="r26" id="impl26" hidden aria-label="进程与计算比较"><div class="pickers" id="measure26"><button data-test="start">启动成本</button><button data-test="wire">同帧传输</button><button data-test="kernel">原生算法</button><button data-test="cpu">面板负载</button></div><div class="body26"><div><p id="units26" class="note"></p><h3 id="costHead26"></h3><div id="cost26"></div></div><div aria-live="polite"><h3 id="costTitle26"></h3><p id="desc26"></p><div class="tip26" id="extra26"></div></div></div><footer>原始图像与 JPEG 使用相同画面；共享缓冲和进程复用是研究对照，快速入口直接在面板内计算。</footer></section>
+<section class="r26" id="guards26" hidden aria-label="反例与停止路径"><div class="pickers"><label>测试条件<select id="guard26"><option>场景变化</option><option>同形目标</option><option>目标缺失</option><option>用户停止</option><option>窗口延迟</option></select></label></div><div class="body26"><div><p class="note">实际响应 · 自本段开始计时</p><h3 id="endTitle26"></h3><div id="end26"></div></div><div aria-live="polite"><h3 id="cause26"></h3><p id="explain26"></p><div id="result26" class="tip26"></div></div></div><footer>结束时刻是观察段长度。用户停止在第 4 次反馈触发；断流测试加入窗口故意延迟。</footer></section>
+<section class="bench25" id="perf25" hidden aria-label="性能实测对照">
+ <div class="pickers" id="mode25"><button data-mode="live">现场反馈</button><button data-mode="cold">首次调用</button><button data-mode="warm">稳定计算</button><button data-mode="frame">整帧重放</button></div>
+ <div class="split25"><div><div id="unit25" class="sub25"></div><h3 id="barHead25"></h3><div id="bars25"></div><div class="sub25" id="scale25"></div></div>
+ <div aria-live="polite"><span class="tag ok" id="caption25"></span><h3 id="message25"></h3><p id="context25"></p><div class="why25" id="why25"></div></div></div>
+ <footer>同一台 Windows 主机 · CPU 与 OpenCL 在独立进程中比较。一次调用的节省量不能直接换算成整帧提速。 <a href="../pulse-ui-lab/visual-discovery/README.zh.md">查试验口径 ↗</a></footer></section>
+<section class="bench25" id="see25" hidden aria-label="多目标逐帧复盘">
+ <div class="pickers"><label>片段 <select id="run25"></select></label><button id="lost25">下次撤框</button><button id="new25">下次重现</button><button id="twin25">同色交叉</button><button id="ocr25">两处文字</button></div>
+ <div class="split25"><div><div class="img24"><img id="pic25" alt="实际窗口采样"><svg id="svg25" viewBox="0 0 480 288" aria-hidden="true"></svg></div><div class="sample23"><button id="prev25">上一帧</button><input type="range" id="seek25" min="0" value="0" aria-label="采样位置"><output id="count25"></output><button id="next25">下一帧</button></div></div>
+ <div aria-live="polite"><span class="tag ok" id="phase25"></span><h3 id="asked25"></h3><p class="sub25" id="stamp25"></p><div id="targets25"></div><div id="hint25" class="why25"></div></div></div>
+ <footer>实线为持续跟随，虚线为重新找到的相似候选。编号按用户描述顺序排列，不代表业务身份。无反馈的片段仅展示首张输入。</footer></section>
+<section class="bench25" id="ops25" hidden aria-label="隔离画布事件和回执">
+ <div class="pickers"><label>输入条件 <select id="opCase25"></select></label><label>布局 <select id="layout25"><option>第一组</option><option>第二组</option></select></label></div>
+ <div class="split25"><div class="act25"><b>记录的受控浏览器事件</b><ul id="steps25"></ul></div><div aria-live="polite"><div id="rule25" class="sub25"></div><h3 id="answer25"></h3><p id="receipt25"></p><div class="why25" id="decision25"></div></div></div>
+ <footer>仅回看本地临时画布的事件记录。不连接应用，也不会发送输入。另见本页同窗复查与重复文字对照。</footer></section>
+<section class="pixel24" id="pixels24" hidden aria-label="无控件窗口逐帧复盘">
+ <div class="pickers"><label>场景<select id="scene24"><option value="repeat">反复遮挡</option><option value="hide">短暂遮挡</option><option value="move">连续移动</option><option value="resize">缩放和位移</option><option value="clone">同形副本</option><option value="replacement">另一纹理</option><option value="far">在远处重现</option><option value="same">像素不变，身份替换</option></select></label>
+  <label>片段<select id="case24"></select></label><button id="loss24">失联帧</button><button id="found24" class="jump24">重找候选</button><button id="pending24">在途帧</button></div>
+ <div class="stage24"><section><div class="img24"><img id="image24" alt="来自无子控件窗口的实采图像"><svg id="draw24" viewBox="0 0 480 288" aria-hidden="true"></svg></div>
+  <div class="sample23"><button id="back24">上一帧</button><input id="slider24" type="range" min="0" value="0" aria-label="选择实录反馈帧"><output id="frame24"></output><button id="next24">下一帧</button></div>
+  <div class="key23"><span>首段外观</span><span>重找的相似候选</span><span>暂不给位置</span></div></section>
+  <article aria-live="polite"><span class="badge23" id="flag24"></span><h3 id="title24"></h3><div class="note24" id="latency24"></div><p id="meaning24"></p><div class="track24" id="timeline24"></div><div class="note24" id="scale24"></div><div id="verdict24" class="call23"></div></article></div>
+ <div class="stripe24">全部目标直接绘制到窗口上。图中位置只来自视觉算法，不从控件树或测试答案取坐标。身份无迹替换的片段单列为不可辨。 <a href="../pulse-ui-lab/screen-first/README.zh.md">查看判据 ↗</a></div></section>
+<section class="pixel24" id="timing24" hidden aria-label="复核时间预算与丢失后的重找"><div class="pickers"><label>长时窗口<select id="timeCase24"><option>反复遮挡</option><option>移动缩放</option></select></label><label>恢复条件<select id="check24"></select></label></div>
+ <div class="stage24"><section id="cover24"></section><article aria-live="polite"><div class="note24">8 个真实遮挡片段 · 同帧反例</div><h3 id="safe24"></h3><p id="condition24"></p><div class="call23" id="edge24"></div></article></div><div class="stripe24">两组 30 秒试验使用不同种子，帧预算均为 360。时间条表示最后一次采集，右侧空白是未覆盖的尾段。</div></section>
+<section class="pixel24" id="proof24" hidden aria-label="临时应用标记和双路声音对照"><div class="pickers"><label>测试画布<select id="op24"></select></label><label>混合条件<select id="sound24"></select></label></div>
+ <div class="stage24"><article><div class="note24">只改独立测试画布</div><h3 id="app24"></h3><p id="read24"></p><div class="call23" id="guard24"></div></article><section id="decibel24"></section></div><div class="stripe24">声音为 56 对公开录音的模拟混合，复用已登记语料。相同输入不能提供独立空间线索，未接入实时语音。</div></section>
+<section id="follow23" class="lab23" hidden aria-label="逐帧核对实时观察">
+ <div class="pickers"><label>场景<select id="event23"><option value="occlusion">遮挡后重认</option><option value="move">平移</option><option value="scale">缩放</option><option value="reorder">列表重排</option><option value="clone">同形竞争</option><option value="replace">控件重建</option><option value="recycle">原控件换绑</option><option value="loss">记录消失</option></select></label>
+  <label>实际片段<select id="clip23"></select></label><button id="before23">变化前</button><button id="pause23">变化时</button><button id="after23">恢复后</button><button id="cross23">查在途帧</button></div>
+ <div class="scene23"><section><div class="box23"><img id="frame23" alt="窗口的实际采样帧"><svg id="area23" viewBox="0 0 480 288" aria-hidden="true"></svg></div>
+  <div class="sample23"><button id="prev23" aria-label="上一帧">上一帧</button><input aria-label="选择实际反馈帧" id="position23" type="range" min="0" value="0"><output id="counter23"></output><button id="next23" aria-label="下一帧">下一帧</button></div>
+  <div class="key23"><span>视觉候选</span><span>UIA 记录框</span><span>重认后新段</span></div></section>
+  <article aria-live="polite"><div id="highlight23" class="badge23"></div><p id="details23" class="axis23"></p><h3 id="step23"></h3><p id="observation23"></p><div id="statebar23" class="rail23"></div><small>每格一次反馈，空白为暂停，橙色为在途帧。</small><div id="reason23" class="call23"></div><p class="axis23" id="ready23"></p></article></div>
+ <div class="extra18">绿色和蓝色来自两段独立轨迹，暂停区间不补点。图像来自自绘测试窗，异常停机后不补录。<a href="../pulse-ui-lab/live-continuity/README.zh.md">查看判据 ↗</a></div>
+</section>
+<section id="speech23" class="lab23" hidden aria-label="背景抑制与活动判定对照">
+ <div class="pickers"><label>信噪比<select id="ratio23"><option>18</option><option selected>6</option><option>0</option></select> dB</label><label>合成输入<select id="word23"></select></label><button id="nextWord23">下一条</button></div>
+ <div class="scene23"><section id="voiceBands23"></section><article aria-live="polite"><h3 id="speaker23"></h3><p id="time23"></p><div class="call23" id="noise23"></div><p class="axis23">仅比较区间，不包含声音。原活动和抑噪分支使用不同门槛，下表另列同门槛对照。</p></article></div>
+</section>
+<section id="options23" class="lab23" hidden aria-label="重认和经验选路复盘">
+ <div class="pickers"><label>重认条件<select id="stress23"></select></label><label>模拟历史<select id="memory23"></select></label></div>
+ <div class="scene23"><article><div class="axis23">用六段实际遮挡重放</div><h3 id="resumed23"></h3><p id="decision23"></p><div class="call23" id="advice23"></div></article><section id="history23"></section></div>
+ <div class="extra18">历史代价越低越好。上版动态窗口与长短组合按同一模拟时间线比较，不改变实际面板策略。</div>
+</section>
+<section id="motion22" class="m22" aria-label="同一历史片段的轨迹和应用日志" hidden>
+ <div class="pickers"><label>场景<select id="event22"><option value="scale">缩放移动</option><option value="rotate">转动</option><option value="partial">局部遮挡</option><option value="swap">原位换实例</option><option value="clone">相同副本</option><option value="hidden">完全遮挡</option><option value="reorder">列表重排</option><option value="slide">平移</option></select></label>
+  <label>片段<select id="clip22"></select></label><label>核对方式<select id="method22"><option value="2">连续外观＋应用日志</option><option value="1">仅连续外观</option><option value="0">原轨迹</option></select></label><button id="next22">下一段</button></div>
+ <div class="desk22"><div><div class="stage22"><img alt="实际自绘窗口采样" id="still22"><svg id="boxes22" viewBox="0 0 448 280" aria-hidden="true"></svg></div>
+  <aside><span>历史候选轨迹和位置</span><span>应用布局参考框</span></aside></div>
+  <article aria-live="polite"><div id="when22" class="k22"></div><h3 id="reason22"></h3><div id="frames22" class="line22"></div><p id="meaning22"></p><p class="flag22" id="detail22"></p><div id="timing22" class="short22"></div></article></div>
+ <div class="alt21">图像与框均来自同一段实采。黄色虚线表示应用记录的布局位置，即使被遮挡也可能存在；绿色轨迹只连接已核对的采样点。<a href="../pulse-ui-lab/continuous-evidence/README.zh.md">查看判据 ↗</a></div>
+</section>
+<section id="acoustic22" class="m22" aria-label="人声区间比较" hidden><div class="pickers"><label>信噪比<select id="snr22"><option>18</option><option selected>6</option><option>0</option></select> dB</label><label>合成片段<select id="phrase22"></select></label><button id="nextVoice22">下一条</button></div>
+ <div class="desk22"><div id="bands22"></div><article aria-live="polite"><h3 id="saying22"></h3><p id="acousticClaim22"></p><div class="ref22" id="hit22"></div></article></div><div class="alt21">蓝色是真实插入范围，棕色是检测器报告的活动，绿色为其他方法的输出。只含时间证据，不含音频。</div></section>
+<section id="operations22" class="m22" aria-label="回读条件和动态窗口" hidden><div class="pickers"><label>事务情形<select id="stop22"></select></label><label>历史环境<select id="window22"></select></label></div>
+ <div class="desk22"><article aria-live="polite"><div id="opName22" class="k22"></div><h3 id="opResult22"></h3><p id="opSteps22"></p><p class="flag22" id="whyOp22"></p></article><div id="windows22"></div></div>
+ <div class="alt21">左侧为临时数据库回读，右侧是独立时间线模拟。两者分别验收，模拟结果不会切换现有策略。</div></section>
+<section id="inspect21" class="lab21" hidden aria-label="查看同一分镜的三种真实局部">
+ <div class="pickers"><label>场景<select id="scenario21"><option value="near">微小纹理差异</option><option value="replace">同位换图</option><option value="twin">相同副本</option><option value="occlusion">遮挡</option><option value="relocate">换格</option><option value="steady">原位</option></select></label>
+  <label>片段<select id="sample21"></select></label><label>分辨率<select id="scale21"><option value="fine">48 × 36 原纹理</option><option value="coarse">8 × 6 粗图</option></select></label><button id="next21">下一段</button></div>
+ <div class="texture21"><div id="tiles21" class="cells21"></div><article aria-live="polite"><h3 id="why21"></h3><p id="outcome21"></p><p id="stamp21"></p><p id="scope21"></p></article></div>
+ <div class="alt21">放大的是自绘窗口实际录到的灰度像素。比较的是历史外观，不能据此确认业务身份。<a href="../pulse-ui-lab/object-feedback/README.zh.md">查看判据 ↗</a></div>
+</section>
+<section id="voicePanel21" class="lab21" hidden aria-label="声音条件下的误报与漏检">
+ <div class="pickers"><label>批次<select id="noiseBatch21"><option value="first">首批</option><option value="second">复验</option></select></label><label>背景<select id="noiseMode21"><option value="clean">原声</option><option value="white" selected>6 dB 白噪</option><option value="colored">6 dB 变噪</option><option value="bursts">6 dB 突发声</option></select></label></div>
+ <div class="comp" aria-live="polite"><section id="audioMeters21"></section><section><div class="delta18" id="audioNet21"></div><p id="audioCause21"></p><p id="audioLimit21"></p></section></div>
+ <div class="alt21">补充试验另选 224 条录音。每组语音 56 条、未知 56 条，原声与叠噪共用素材。</div>
+</section>
+<section id="actPanel21" class="lab21" hidden aria-label="逐组查看模拟事务结果"><div class="pickers"><label>故障条件<select id="failure21"></select></label></div><div class="comp"><section><div id="summaryTx21" class="delta18"></div><p id="countsTx21"></p></section><section aria-live="polite"><p id="responseTx21"></p><p id="boundTx21"></p></section></div></section>
+<section class="live-panel" id="sample20" hidden aria-label="跟随建议逐帧复盘">
+ <div class="pickers"><label>批次<select id="split20"><option value="first">首批</option><option value="second">复验</option></select></label>
+ <label>场景<select id="scene20"><option value="edge">边缘反馈</option><option value="reverse">反向填充</option><option value="move" selected>目标换位</option><option value="distractor">无关动画</option></select></label>
+ <label>试验组<select id="run20"></select></label><button id="prev20" class="compact20">上一帧</button><button id="next20" class="compact20">下一帧</button></div>
+ <div class="witness"><div class="map20" id="grid20" aria-label="位置真值与估计反馈格"></div>
+ <article aria-live="polite"><div class="sp20"><h3 id="summary20"></h3><button class="compact20" id="jump20">跳到换位</button></div>
+ <div class="legend20"><span>测试窗目标位置</span><span>本帧建议跟随格</span></div>
+ <input id="frame20" type="range" aria-label="选择观察帧" min="0" step="1" value="0"><p id="record20"></p><p class="tiny20" id="explain20"></p></article></div>
+ <div class="extra18">编号来自 4×4 预览格。填色标出目标所在位置，不代表灯亮。空白候选表示退回固定采样。<a href="../pulse-ui-lab/feedback-loop/README.zh.md">核对原始测量 ↗</a></div>
+</section>
+<section class="live-panel" hidden id="noise20" aria-label="不同噪声下的局部人声定位">
+ <div class="pickers"><label>合成样本<select id="word20"></select></label><label>信噪比<select id="level20"><option value="18">18 dB</option><option value="6" selected>6 dB</option><option value="0">0 dB</option></select></label><button class="compact20" id="more20">下一个样本</button></div>
+ <div class="timeline19" aria-live="polite"><div id="bands20"></div><div class="axis19"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div><p id="outcome20"></p></div>
+ <div class="extra18">下方表格中的公开录音与上面的合成词实验分开计分。缺少时间区间不等于没有人声。</div></section>
+<section class="live-panel" id="r19" hidden aria-label="自动与对照策略比较">
+  <div class="pickers"><label>批次<select id="split19"><option value="0">首批</option><option value="1">复验</option></select></label>
+    <label>场景<select id="condition19"><option value="all">全部场景</option><option value="colored">改色</option><option value="reverse">反向移位</option><option value="jump">换速与短暂遮挡</option><option value="unrelated">无关动画</option></select></label>
+    <label>对照<select id="against19"><option value="fixed80">固定 80 ms</option><option value="periodic">第 18 版周期</option></select></label>
+    <label><input type="checkbox" id="strict19">查看三次确认复验</label>
+  </div>
+  <div class="comp" aria-live="polite"><section id="meter19"></section><section><div class="delta18" id="delta19"></div><p id="gain19"></p><p id="scope19"></p></section></div>
+  <div class="extra18"><span id="tip19"></span><a href="../pulse-ui-lab/auto-observe/README.zh.md">看验收条件 ↗</a></div>
+</section>
+<section class="live-panel" id="voice19" hidden aria-label="语音定位对比">
+  <div class="pickers"><label>合成词样本<select id="word19"></select></label><label>信噪比<select id="snr19"><option value="18">18 dB</option><option value="6">6 dB</option></select></label><button id="next19">下一个样本</button></div>
+  <div class="timeline19" aria-live="polite"><div id="lines19"></div><div class="axis19"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div><p id="summary19"></p></div>
+  <div class="extra18">同一词在两档噪声下的区间对照。重合度＝时间交集 ÷ 并集，未检测到记零。只含时间位置，不含录音。</div>
+</section>
+<section class="live-panel" id="readout18" aria-label="实时策略配对比较" hidden>
+ <div class="pickers">
+  <label>批次<select id="batch18"><option value="0">首批 · 128 个</option><option value="1" selected>复验 · 137 个</option></select></label>
+  <label>候选<select id="arm18"><option value="periodic">周期预测</option><option value="event">事件双速</option></select></label>
+  <label>对照<select id="ref18"><option value="fixed80">固定 80 ms</option><option value="duplex">单速 Dual1</option></select></label>
+  <label><input id="same18" type="checkbox">截到同样帧数</label>
+ </div>
+ <div class="comp" aria-live="polite"><section id="meters18" aria-label="50 毫秒内命中率"></section>
+  <section><div class="delta18" id="diff18"></div><p id="why18"></p><p id="ci18"></p></section>
+ </div>
+ <div class="extra18"><span id="caption18"></span><a href="../pulse-ui-lab/live-advisors/README.zh.md">查看计分说明 ↗</a></div>
+</section>
+<section id="opportunity" class="advisor" hidden>
+<div class="inputs"><label><span id="candidateLabel">候选方案</span><select id="choice" aria-label="选择候选或配对"></select></label>
+<div id="penaltyBox" hidden><label class="range">漏检代价<input type="range" id="penalty" min="50" max="600" value="300" step="10" aria-label="每个漏检的代价（毫秒）"><output class="value" id="penaltyValue">300 ms</output></label></div>
+<button id="restore" hidden>恢复 300 ms</button></div>
+<article aria-live="polite"><div class="title"><h3 id="choiceHeading"></h3><span class="action" id="suggest"></span></div>
+<div class="duo" id="explain"></div><div id="bars"></div><p id="note17" class="subtle"></p></article></section>
+<section id="walk" class="inspector" hidden><label for="scenario">按场景复盘</label><select id="scenario"></select><strong id="verdict"></strong><p id="detail" aria-live="polite"></p><div class="sample" id="sample"></div></section>
+<div class="toolbar"><div><h2 id="heading"></h2><p id="subtitle"></p></div>
+<div class="tools"><input id="search" type="search" aria-label="在当前表中搜索" placeholder="在当前表中搜索"><select id="filter" aria-label="按状态筛选"></select><button id="clear">清除</button></div></div>
+<div id="count" aria-live="polite"></div><div id="content"></div>
+<footer>实测来自独立宿主、测试应用或明确标注的回放。进度表的 B、A、N、M 是不同视角，数量不能相加。浏览本页无需安装软件；外部资料链接使用同目录的项目文件。</footer>
+</main><script>
+const all=/* TABLE_DATA */null
+const $=id=>document.getElementById(id)
+function make(tag,txt,parent,cls=""){const e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e}
+const main=[52,53,54,49,46,0,2,7];let active=52
+const selected=new Map();for(const id of main){const b=make("button",all[id].name.slice(3),$("nav"));b.onclick=()=>go(id);selected.set(id,b)}
+const choices=make("select","",$("nav"));choices.setAttribute("aria-label","全部工作表");choices.id="pages"
+all.forEach((item,i)=>choices.add(new Option(item.name,i)));choices.onchange=()=>go(+choices.value)
+const statuses=["已实测","已接入","部分实现","仅实验","待实现","受条件限制"]
+const format=(n,f)=>n==="—"?n:f==="c"&&typeof n==="number"?neat(n):f==="d"?n.toFixed(4):f==="p"?(n*100).toFixed(1)+"%":f==="i"?n.toLocaleString("en-US"):n
+const reasonLabel={skill:"读数通过",identity:"身份不符",unavailable:"来源不完整",conflict:"状态不符",deadline:"超过时限",stale:"版本或读数过期",limit:"检查次数用尽"}
+function showTrace(index){
+  const detail=all[active].trace[index],area=$("sample");area.replaceChildren()
+  if(active===16){
+    const [name,n,falsePass,stopped,calls,total,reason]=detail
+    $("verdict").textContent=reasonLabel[reason]
+    $("detail").textContent=`${name}：共 ${n} 条。只看末帧时误放 ${falsePass} 条；整链通过 ${n-stopped} 条，交还 ${stopped} 条。`
+    for(const txt of [`逐步调用 ${calls} 次`,`整链调用 ${total} 次`,"只读，不执行写入"])make("span",txt,area)
+  }else{
+    const rows=detail.slice(1);$("verdict").textContent=reasonLabel[rows[0].reason]
+    $("detail").textContent=`${detail[0]}：${rows.length} 次。以下为每次复查实际读数次数和工具内耗时，包含等待。`
+    for(const r of rows)make("span",`${r.repeat} · ${r.checks} 读 / ${r.elapsedMs} ms`,area)
+  }
+}
+function inspectGroup(spec){
+  $("walk").hidden=!spec.trace;if(!spec.trace)return
+  const pick=$("scenario");pick.replaceChildren();spec.trace.forEach(([label],i)=>pick.add(new Option(label,i)))
+  pick.selectedIndex=active===16?3:1;pick.onchange=()=>showTrace(pick.selectedIndex);showTrace(pick.selectedIndex)
+}
+const neat=n=>Number(n.toFixed(2)).toLocaleString("zh-CN",{maximumFractionDigits:2})
+function showChoice(){
+  if(active!==19&&active!==20)return
+  const i=$("choice").selectedIndex,detail=$("explain"),bars=$("bars");detail.replaceChildren();bars.replaceChildren()
+  function item(k,v){const a=make("div","",detail);make("h4",k,a);make("p",v,a)}
+  if(active===19){
+    const [id,name,op,advantage,limit,next,ref]=all[19].sections[0].rows[i]
+    $("choiceHeading").textContent=`${id} · ${name}`;$("suggest").textContent=op
+    item("有何优势",advantage);item("为何未全面替换",limit);item("差距怎么补",next)
+    $("note17").textContent="";const jump=make("button",ref+" · 查看核验依据",$("note17"),"mini");jump.onclick=()=>go(8,ref)
+    const best={N15:"N15 新复验 · 优化 / PLL",N16:"N16b · hybrid / learned",N14:"N14b · residual / fixedStep",N17:"N17b · resnet-gru / prior08",N08:"N08 新复验 · Dual2 / Dual1",N12:"N12 · dual1 / pre1"}
+    const k=all[20].compare.findIndex(v=>best[id]?v.label===best[id]:v.label.startsWith(id))
+    if(k>=0){
+      const button=make("button","试算漏检代价 →",$("note17"),"mini")
+      button.onclick=()=>{go(20);$("choice").selectedIndex=k;showChoice()}
+    }
+    return
+  }
+  const s=all[20].compare[i],fee=Number($("penalty").value)
+  $("penaltyValue").textContent=fee+" ms"
+  const cost=s.delta+(fee-300)*(s.price["500"]-s.price["100"])/400
+  const both=s.sharedLag,eq=s.breakEven
+  $("choiceHeading").textContent=s.label;$("suggest").textContent=Math.abs(cost)<.005?"基本相同":`候选平均代价${cost>0?"高":"低"} ${Math.abs(cost).toFixed(2)} ms`
+  item("相对指定基线",`${s.n} 个事件，每种子平均净${s.net>=0?"增":"失"} ${neat(Math.abs(s.net))} 个。`)
+  item("共同命中的代价",`两者都命中时，候选平均${both>0?"晚":"早"} ${neat(Math.abs(both))} ms。`)
+  item("盈亏平衡点",eq!=null&&eq>0?`每漏一次折价约 ${neat(eq)} ms 时两法平均代价相同。`:"在正的漏检罚值下没有反转点。")
+  for(const [name,val,cls] of [["候选补回",s.win,""],["反向丢失",s.loss,"loss"]]){
+    const bar=make("div","",bars,"bar "+cls);make("label",name,bar);const b=make("b","",make("div","",bar,"rail"));b.style.width=(100*val/Math.max(1,s.win,s.loss))+"%";make("span",neat(val),bar,"val")
+  }
+  const amount=s.uniqueInSet===undefined?"新批次只做指定基线对照。":`本组所有同预算策略中，仅该候选命中 ${neat(s.uniqueInSet)} 个。`
+  $("note17").textContent=amount+` 300 ms 时的 95% 区间为 [${s.ci95[0].toFixed(2)}, ${s.ci95[1].toFixed(2)}] ms。滑块只重算均值，表内区间不变。`
+}
+function setupAdvisor(){
+  const on=active===19||active===20;$("opportunity").hidden=!on;if(!on)return
+  const paired=active===20;$("candidateLabel").textContent=paired?"候选 / 对照":"候选方案"
+  const box=$("choice");box.replaceChildren();$("penaltyBox").hidden=!paired;$("restore").hidden=!paired
+  const names=paired?all[20].compare.map(r=>r.label):all[19].sections[0].rows.map(r=>r[0]+" · "+r[1])
+  names.forEach((name,j)=>box.add(new Option(name,j)));box.selectedIndex=paired?names.findIndex(n=>n.startsWith("N15 · residual")):0
+  box.onchange=showChoice;$("penalty").oninput=showChoice;$("restore").onclick=()=>{$("penalty").value="300";showChoice()};showChoice()
+}
+const liveNames={periodic:"周期预测",event:"事件双速",fixed80:"固定 80 ms",duplex:"单速 Dual1"}
+function select18(){
+  if(active!==22)return
+  const idx=+$("batch18").value,mode=$("same18").checked?"equalPrefix":"native"
+  const row=all[22].measurements[idx][mode],a=$("arm18").value,b=$("ref18").value
+  const compare=row.comparisons[a+"-"+b],ci=compare.timelyPP,box=$("meters18")
+  box.replaceChildren()
+  for(const id of [a,b]){
+    const entry=row.arms[id],rate=100*entry.timely/entry.events,head=make("div","",box,"compare-title")
+    make("b",liveNames[id]+" · "+rate.toFixed(1)+"%",head)
+    make("em",`${entry.timely}/${entry.events} 个及时 · ${entry.reads} 帧`,head)
+    const fill=make("div","",box,"track18"+(id===b?" reference":""));make("span","",fill).style.width=rate+"%"
+  }
+  $("diff18").textContent=ci.delta===0?"50 ms 内命中率相同":`及时率${ci.delta>0?"高":"低"} ${Math.abs(ci.delta).toFixed(2)} 个百分点`
+  $("diff18").dataset.negative=String(ci.delta<0)
+  const diff=compare.gain-compare.loss
+  $("why18").textContent=`补回 ${compare.gain} 个，反向丢失 ${compare.loss} 个，${diff===0?"净增为零":(diff>0?"净增 ":"净少 ")+Math.abs(diff)+" 个"}。`
+  const [lo,hi]=ci.ci95
+  $("ci18").textContent=`95% 区间 [${lo.toFixed(2)}, ${hi.toFixed(2)}] 个百分点。`+(lo>0?"本批支持改善。":hi<0?"本批支持下降。":"区间包含零，差异仍不确定。")
+  $("caption18").textContent=mode==="native"?"每组分别实采，四种方案共用相同取帧额度。及时指 50 ms 内发布且提示灯尚未熄灭。":"等帧诊断：保留同组最少的读数个数，末帧可能被截去，仍按全部信号计分。"
+  for(const tr of document.querySelectorAll(".selected-path"))tr.classList.remove("selected-path")
+  const label=(idx?"复验":"首批")+" · "+liveNames[a]
+  for(const tr of document.querySelectorAll("#content tbody tr")){
+    if(tr.cells[0].textContent===label&&tr.closest("section").querySelector("h3").textContent.startsWith(mode==="native"?"实际运行":"等帧诊断"))tr.classList.add("selected-path")
+  }
+}
+for(const id of ["batch18","arm18","ref18","same18"])$(id).onchange=select18
+const formatRate19=(a,b)=>(100*a/b).toFixed(1)+"%"
+function update19(){
+  const current=active===25,voice=active===27;$("r19").hidden=!current;$("voice19").hidden=!voice
+  if(voice){drawVoice19();return}if(!current)return
+  const strict=$("strict19").checked,k=$("condition19").value,idx=+$("split19").value
+  const sel=$("against19");sel.parentElement.hidden=strict
+  const a=strict?"guard":"auto",b=strict?"auto":sel.value,labels={guard:"三次确认",auto:"自动采样",periodic:"第 18 版周期",fixed80:"固定 80 ms"}
+  const dataset=all[25][strict?"guard":"main"][idx],slice=k==="all"?dataset.native:dataset.conditions[k]
+  const panel=$("meter19");panel.replaceChildren()
+  for(const key of [a,b]){
+    const v=slice.arms[key],rate=formatRate19(v.timely,v.events),header=make("div","",panel,"compare-title")
+    make("b",labels[key]+" · "+rate,header);make("em",`${v.timely}/${v.events} 个及时 · ${v.reads} 帧`,header)
+    const rail=make("div","",panel,"track18"+(key===b?" reference":""));make("span","",rail).style.width=rate
+  }
+  const left=slice.arms[a],right=slice.arms[b],n=left.timely-right.timely
+  const gap=100*n/left.events;$("delta19").dataset.negative=String(gap<0)
+  $("delta19").textContent=n?`及时率${n>0?"高":"低"} ${Math.abs(gap).toFixed(2)} 个百分点`:"两种方案及时率相同"
+  if(k==="all"){
+    const d=slice.comparisons[a+"-"+b],interval=d.timelyPP.ci95
+    $("gain19").textContent=`补回 ${d.gain} 个，反向丢失 ${d.loss} 个，净${n>=0?"增":"少"} ${Math.abs(n)} 个。`
+    $("scope19").textContent=`整组配对 95% 区间 [${interval[0].toFixed(2)}, ${interval[1].toFixed(2)}] 个百分点。`
+  }else{
+    const v=strict?`三次确认跟随 ${left.tracked}/${left.reads} 次，原法 ${right.tracked}/${right.reads} 次。`:`自动跟随 ${slice.tracked}/${slice.decisions} 次，失去关联 ${slice.drops} 次。`
+    $("gain19").textContent=v
+    $("scope19").textContent=k==="unrelated"?"此处亮条与目标无关，跟随次数越少越好。与误读分别计数。":`单类只有 ${strict?3:4} 组，不能据此判断总体优劣。`
+  }
+  $("tip19").textContent=strict?"补充试验另用 48 次实采。三次确认减少误跟随，但复验损失 22 个及时目标，未采用。":"主试验 96 次实采。目标格与周期指示分开。50 ms 内发布且信号仍有效才算及时。"
+}
+function drawVoice19(){
+  const field=$("word19"),noise=+$("snr19").value,rows=all[27].examples.filter(r=>r.snr===noise)
+  if(!field.options.length)rows.forEach((r,i)=>field.add(new Option(`词 ${String(r.word+1).padStart(2,"0")} · 语速 ${r.rate}`,i)))
+  const r=rows[field.selectedIndex],slot=$("lines19");slot.replaceChildren()
+  for(const [name,values,cls] of [["插入真值",[{startMs:r.start,endMs:r.end}],"truth"],["检测窗",r.coarse,"window"],["能量细化",r.intervals,"fine"]]){
+    const row=make("div","",slot,"audio-line");make("span",name,row);const track=make("div","",row,"strip19 "+cls)
+    for(const segment of values){const bar=make("i","",track);bar.style.left=segment.startMs/30+"%";bar.style.width=(segment.endMs-segment.startMs)/30+"%"}
+    const txt=values.map(s=>`${Math.round(s.startMs)}–${Math.round(s.endMs)} ms`).join("，")
+    make("small",txt||"无支持区间",row)
+  }
+  $("summary19").textContent=`时间重合度 ${formatRate19(r.raw.iou,1)} → ${formatRate19(r.refined.iou,1)}。`+(!r.raw.detected?"这个样本没有检测到与插入位置重叠的语音。":"同背景空白"+(r.negative?"被误报。":"未被误报。"))
+}
+for(const id of ["split19","condition19","against19","strict19","word19","snr19"])$(id).onchange=update19
+$("next19").onclick=()=>{const f=$("word19");f.selectedIndex=(f.selectedIndex+1)%f.options.length;drawVoice19()}
+function route20(){
+  $("sample20").hidden=active!==28;$("noise20").hidden=active!==30
+  if(active===28)selectTrial20();if(active===30)voice20()
+}
+function options20(){return all[28].cases[$("split20").value].filter(v=>v.style===$("scene20").value)}
+function selectTrial20(){
+  const choices=options20(),select=$("run20"),old=select.selectedIndex;select.replaceChildren()
+  choices.forEach((v,i)=>select.add(new Option(`第 ${i+1} 组 · ${v.frames.length} 帧`,i)))
+  select.selectedIndex=Math.max(0,Math.min(old,choices.length-1));initialize20()
+}
+function initialize20(){
+  const trace=options20()[$("run20").selectedIndex],range=$("frame20")
+  range.max=trace.frames.length-1;range.value=Math.max(0,trace.frames.findIndex(f=>f[1]!=null));frame20()
+}
+function frame20(){
+  const trace=options20()[$("run20").selectedIndex],i=+$("frame20").value,[ms,cell,reason,count,next]=trace.frames[i]
+  const moved=trace.move!==null&&ms>=trace.move,actual=moved?trace.last:trace.target
+  const grid=$("grid20");grid.replaceChildren()
+  for(let j=1;j<=16;j++){const item=make("span",String(j),grid);item.classList.toggle("actual",j===actual);item.classList.toggle("found",j===cell);item.classList.toggle("match",j===cell&&j===actual)}
+  const status={discovered:"试跟随",cooldown:"近期落空，暂停跟随",scene:"场景变化",timing:"读数过期",lost:"关联中断",checking:"自动等待第 3 次反馈",acquiring:"等待更多画面",ambiguous:"多个候选",searching:"没有稳定关联",gap:"帧序中断"}
+  $("summary20").textContent=`第 ${i+1} / ${trace.frames.length} 帧 · ${ms.toFixed(1)} ms · ${status[reason]??reason}`
+  $("prev20").disabled=i===0;$("next20").disabled=i===trace.frames.length-1;$("jump20").hidden=trace.move===null
+  $("record20").textContent=`目标第 ${actual} 格，`+(cell===null?"暂无跟随格":`候选第 ${cell} 格，`+(cell===actual?"位置相同":"位置已不符"))+`。下次间隔建议 ${next} ms。`
+  $("explain20").textContent=trace.move!==null?`约 ${trace.move} ms 时从第 ${trace.target} 格移到第 ${trace.last} 格；${moved?"当前为换位后":"当前为换位前"}。`:trace.style==="distractor"?"亮条与目标独立，此处任何跟随都算误跟随，即使格子相同。":"测试真值仅供事后评分。自动策略不读取目标编号。"
+}
+for(const id of ["split20","scene20"])$(id).onchange=selectTrial20
+$("run20").onchange=initialize20;$("frame20").oninput=frame20
+for(const [k,delta] of [["prev20",-1],["next20",1]])$(k).onclick=()=>{$("frame20").value=+$("frame20").value+delta;frame20()}
+$("jump20").onclick=()=>{const r=options20()[$("run20").selectedIndex];$("frame20").value=r.frames.findIndex(x=>x[0]>=r.move);frame20()}
+function voice20(){
+  const field=$("word20"),data=all[30].examples.filter(r=>r.snr===+$("level20").value)
+  if(!field.options.length)data.forEach((r,j)=>field.add(new Option(`词 ${String(r.word+1).padStart(2,"0")} · 语速 ${r.rate}`,j)))
+  const demo=data[field.selectedIndex],panel=$("bands20");panel.replaceChildren()
+  for(const [name,cls,segments] of [["插入真值","truth",[{startMs:demo.start,endMs:demo.end}]],["原版","baseline",demo.intervals],["增强","boost",demo.filtered]]){
+    const line=make("div","",panel,"audio-line");make("span",name,line);const band=make("div","",line,"strip19 "+cls)
+    for(const r of segments){const mark=make("i","",band);mark.style.left=r.startMs/30+"%";mark.style.width=(r.endMs-r.startMs)/30+"%"}
+    make("small",segments.map(p=>`${Math.round(p.startMs)}–${Math.round(p.endMs)} ms`).join("，")||"无支持区间",line)
+  }
+  $("outcome20").textContent=`时间重合度：原版 ${(100*demo.refined.iou).toFixed(1)}%，增强 ${(100*demo.enhanced.iou).toFixed(1)}%。`+(demo.negativeNew?"同背景的空白被误报。":"同背景的空白未被增强分支误报。")
+}
+$("word20").onchange=voice20;$("level20").onchange=voice20;$("more20").onclick=()=>{const box=$("word20");box.selectedIndex=(box.selectedIndex+1)%box.options.length;voice20()}
+function list21(){return all[31].cases.filter(v=>v.style===$("scenario21").value)}
+function pick21(){
+  const field=$("sample21"),old=field.selectedIndex;field.replaceChildren()
+  list21().forEach((r,i)=>field.add(new Option((r.split==="first"?"首批":"复验")+" · 第 "+(i%4+1)+" 段",i)))
+  field.selectedIndex=Math.max(0,Math.min(old,field.options.length-1));draw21()
+}
+function draw21(){
+  const item=list21()[$("sample21").selectedIndex],coarse=$("scale21").value==="coarse",wrap=$("tiles21")
+  const size=coarse?6:1,w=48/size,h=36/size;wrap.replaceChildren()
+  for(const [part,title] of [["before",`首帧 · 第 ${item.first} 格`],["same",`变化后 · 第 ${item.first} 格`],["second",`对照 · 第 ${item.other} 格`]]){
+    const data=atob(item[part].join("")),figure=make("figure","",wrap),canvas=make("canvas","",figure);canvas.width=w;canvas.height=h
+    canvas.setAttribute("aria-label",title);canvas.setAttribute("role","img")
+    const ctx=canvas.getContext("2d"),plain=ctx.createImageData(w,h)
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      let value=0;for(let b=0;b<size;b++)for(let a=0;a<size;a++)value+=data.charCodeAt((j*size+b)*48+i*size+a)
+      const pos=4*(j*w+i);plain.data.fill(Math.round(value/(size*size)),pos,pos+3);plain.data[pos+3]=255
+    }
+    ctx.putImageData(plain,0,0);make("figcaption",title,figure)
+  }
+  const reason=x=>({ambiguous:"多个相似候选，停止",appearance:"原外观不再匹配，停止",end:"外观连续至末帧",gap:"采集缺口，停止"}[x]??x)
+  $("why21").textContent=(coarse?"粗图：":"原纹理：")+reason(coarse?item.coarse:item.detail)
+  $("outcome21").textContent=({steady:"原图案保持在同一格，两种尺度都应继续。",relocate:`图案移到第 ${item.other} 格。旧格变空后，细节核对只找到一个候选。`,near:"两个图案缩小后相同。细节仍能区分纹理，原目标保持不变。",replace:"位置没变，但图案已经换掉。粗图错误地继续了原轨迹。",occlusion:"图案被遮挡。即使稍后重现，本次核对也不会跨过断点。",twin:"两个候选具有相同纹理。原尺寸信息也不能区分它们。"})[item.style]
+  $("stamp21").textContent=`变化后取样：+${item.observed.toFixed(1)} ms。`+(item.stop==null?`自动起点后持续至 +${item.until.toFixed(1)} ms。`:`中断帧取完：+${item.breakReady.toFixed(1)} ms。`)
+  $("scope21").textContent=`自动起点首帧为 +${item.start.toFixed(1)} ms；更早画面未计入该次外观复核。`
+}
+function drawNoise21(){
+  const d=all[32].group[$("noiseBatch21").value].metrics[$("noiseMode21").value],wrap=$("audioMeters21");wrap.replaceChildren()
+  for(const [k,name] of [["original","原局部窗"],["union","固定并集"],["confirmed","局部支持"]]){
+    const z=d[k],row=make("div","",wrap,"compare-title");make("b",name,row);make("em",`检出 ${z.hit}/${z.voice} · 误报 ${z.fp}/${z.unknown}`,row)
+    make("span","",make("div","",wrap,"track18"+(k==="original"?" reference":k==="union"?" caution":""))).style.width=(z.recall*100)+"%"
+  }
+  const n=d.vsUnion.net;$("audioNet21").textContent=n?`相对并集，判对数${n>0?"增加":"减少"} ${Math.abs(n)} 条`:"相对并集，判对数相同"
+  $("audioNet21").dataset.negative=String(n<0);$("audioCause21").textContent=`少报 ${d.union.fp-d.confirmed.fp} 条未知，也少检出 ${d.union.hit-d.confirmed.hit} 条语音。`
+  $("audioLimit21").textContent="局部支持只作为复查线索。原分支和增强分支仍分别显示。"
+}
+function drawTx21(){
+  const rows=all[33].sections[2].rows,control=$("failure21")
+  if(!control.options.length){rows.slice(0,-1).forEach((r,i)=>control.add(new Option(r[0],i)));control.selectedIndex=7}
+  const [name,n,done,stop,rejected,unknown,forecast,checked,writes]=rows[control.selectedIndex]
+  $("summaryTx21").textContent=`${name} · ${n} 组`
+  $("countsTx21").textContent=`完成 ${done}，停止或交还 ${stop}，拒绝 ${rejected}，仍未决 ${unknown}。`
+  $("responseTx21").textContent=`给出 ${forecast} 个预期状态，独立核实 ${checked} 步，实际写入 ${writes} 次。`
+  $("boundTx21").textContent=all[33].notes[control.selectedIndex]
+}
+function view21(){
+  $("inspect21").hidden=active!==31;$("voicePanel21").hidden=active!==32;$("actPanel21").hidden=active!==33
+  if(active===31)pick21();if(active===32)drawNoise21();if(active===33)drawTx21()
+}
+$("scenario21").onchange=pick21;$("sample21").onchange=draw21;$("scale21").onchange=draw21
+$("next21").onclick=()=>{const f=$("sample21");f.selectedIndex=(f.selectedIndex+1)%f.options.length;draw21()}
+$("failure21").onchange=drawTx21;$("noiseMode21").onchange=drawNoise21;$("noiseBatch21").onchange=drawNoise21
+const labels22={first:"初测 A",second:"初测 B",third:"补充 A",fourth:"补充 B"}
+const cause22={end:"跟至末帧",binding:"应用实例改变",appearance:"外观发生变化",motion:"运动不连续",flat:"纹理不足",lost:"丢失目标",ambiguous:"多个相似目标",gap:"采样缺口",evidence:"日志不足",alignment:"记录位置不符",clipped:"移出画面",jump:"位置突变"}
+const selected22=()=>all[34].tapes.filter(r=>r.kind===$("event22").value)
+function choose22(){
+  const s=$("clip22"),old=s.selectedIndex;s.replaceChildren()
+  selected22().forEach((item,k)=>s.add(new Option(labels22[item.split]+" · "+(k%3+1),String(k))))
+  s.selectedIndex=old>=0?old:6;scene22()
+}
+function scene22(index){
+  const t=selected22()[$("clip22").selectedIndex],arm=Number($("method22").value),n=t.ends[arm],reason=t.reasons[arm]
+  const at=index??t.snapshots.find(([i])=>t.records[i][1]>=t.transition+170)?.[0]??(t.n-1)
+  const [i,encoded]=t.snapshots.find(([i])=>i===at)??t.snapshots[0],values=t.records[i],rgb=values[arm+3]
+  const card=$("frames22");card.dataset.frame=String(i);card.replaceChildren()
+  for(const [k] of t.snapshots){const button=make("button",k===0?"首帧":k===t.n-1?"末帧":`+${Math.round(t.records[k][1])} ms`,card);button.setAttribute("aria-pressed",String(k===i));button.onclick=()=>scene22(k)}
+  $("still22").src="data:image/jpeg;base64,"+encoded.join("");const svg=$("boxes22");svg.replaceChildren()
+  const shape=(tag,attrs)=>{const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);svg.append(el)}
+  const rect=(r,c,p,style)=>{if(!r)return;shape("rect",{x:r[0]*.448-p,y:r[1]*.28-p,width:(r[2]-r[0])*.448+2*p,height:(r[3]-r[1])*.28+2*p,fill:"none",stroke:c,"stroke-width":2,"stroke-dasharray":style})}
+  const route=t.records.slice(0,i+1).map(r=>r[arm+3]).filter(Boolean)
+  shape("polyline",{points:route.map(([l,top,r,b])=>`${(l+r)*.224},${(top+b)*.14}`).join(" "),fill:"none",stroke:"#41f5cf","stroke-width":2.6,"stroke-linecap":"round"})
+  rect(values[2],"#ffd165",4,"5 3");rect(rgb,"#45ffce",0,"none")
+  $("when22").textContent=`第 ${i+1} / ${t.n} 帧　·　完成 +${values[1].toFixed(1)} ms　·　${values[6]}°　·　${values[7].toFixed(2)} 倍`
+  $("reason22").textContent=`${cause22[reason]??reason} · ${n} / ${t.n} 帧`
+  $("meaning22").textContent=({slide:"对象沿曲线移动，观察旧算法在何处失去候选。",scale:"目标移动的同时先放大再缩小；虚线框只给出应用中的布局位置。",rotate:"旋转会改变图案朝向。绿色矩形框住转动后的外缘，不是精确轮廓。",partial:"遮挡只覆盖部分图案。剩下的纹理不足时可能提前中止。",clone:"另一处出现完全相同的图案。靠近原位置的一份也不能被默认认作原对象。",hidden:"完整遮挡后图案还会出现。此处不会跨过失联区间重新连接。",swap:"画面未改变，应用实例已替换。切换到仅连续外观可见它为什么没有停下。",reorder:"列表位置改变，记录键和实例不变。运动区域由程序按每帧内容重新估计。"})[t.kind]
+  $("detail22").textContent=`所选帧：${rgb?"仍有外观候选":"未提供位置"}。同窗应用记录：实例 ${values[8]}。`
+  $("detail22").classList.toggle("warn",!rgb||values[8]!==1)
+  const held=arm===2?t.held:0;$("timing22").textContent=n===t.n?"完整回看不证明当前业务身份。":`首个未给出候选的帧取完于 +${t.records[n][1].toFixed(1)} ms。`+(held?`检测到中断：+${t.records[n+held][1].toFixed(1)} ms。`:"")
+}
+function drawVoice22(){
+  const data=all[35].segments.filter(r=>r.snr===Number($("snr22").value)),f=$("phrase22")
+  if(!f.options.length)data.forEach((r,i)=>f.add(new Option(`词 ${r.word+1} · 语速 ${r.rate}`,i)))
+  const row=data[f.selectedIndex],wrap=$("bands22");wrap.replaceChildren()
+  for(const [name,spans,cls] of [["真实插入",[{startMs:row.start,endMs:row.end}],"gold"],["独立活动",row.segments,"silent"],["收窄后的弱支持",row.short,""],["原增强补报",row.added,""]]){
+    const head=make("div","",wrap,"neutral22");make("b",name,head);make("span",spans.length?spans.map(s=>`${Math.round(s.startMs)}–${Math.round(s.endMs)}`).join(" · ")+" ms":"无区间",head)
+    const strip=make("div","",wrap,"strip22 "+cls);for(const s of spans){const i=make("i","",strip);i.style.left=(s.startMs/30)+"%";i.style.width=(s.endMs-s.startMs)/30+"%"}
+  }
+  const base=make("div","",wrap,"scale22");for(const label of ["0 s","1 s","2 s","3 s"])make("span",label,base)
+  $("saying22").textContent=`${row.snr} dB · 合成词 ${row.word+1}，语速 ${row.rate}`
+  $("acousticClaim22").textContent="整段活动也可能是持续噪声。将它与原声弱支持相交，再在相交区内核对实际能量。"
+  $("hit22").textContent=`原增强补报的时间交并比 ${row.combined.iou.toFixed(3)}，增强优先再补缺为 ${row.fallback.iou.toFixed(3)}。后者仅供对照。`
+}
+function showOp22(){
+  const controls=$("stop22"),timeline=$("window22"),scenes=all[36].sections,tx=scenes[1].rows,windows=scenes[0].rows
+  if(!controls.options.length){tx.slice(0,-1).forEach((r,i)=>controls.add(new Option(r[0],i)));windows.forEach((r,i)=>timeline.add(new Option(r[0],i)));controls.selectedIndex=3}
+  const [name,n,done,returned,loss,stopped,unknown,verified,writes]=tx[controls.selectedIndex]
+  $("opName22").textContent=`临时双库 · ${name}`;$("opResult22").textContent=`完成 ${done}/${n} 组，核对 ${verified} 步`
+  $("opSteps22").textContent=`结构交还 ${returned}，外观中断 ${loss}，撤销 ${stopped}，未决 ${unknown}。`
+  $("whyOp22").textContent=`实际写入 ${writes} 次。`+all[36].messages[controls.selectedIndex]
+  $("whyOp22").classList.toggle("warn",done!==n);const z=windows[timeline.selectedIndex],el=$("windows22");el.replaceChildren()
+  make("div",z[0]+" · 模拟平均代价（越低越好）",el,"k22")
+  for(const [i,label] of ["固定","按上一次","原窗口","动态窗口"].entries()){const d=make("div","",el,"neutral22");make("b",label,d);make("span",z[3+i].toFixed(2)+" ms",d);make("i","",make("div","",el,"strip22 "+(i===3?"":"gold"))).style.width=(z[i+3]*90/Math.max(...z.slice(3,7)))+"%"}
+  make("p",`动态减上一次的 95% 区间：[${z[7].toFixed(2)}, ${z[8].toFixed(2)}] ms。`,el,"legend22")
+}
+function render22(){
+  for(const [page,el] of [[34,"motion22"],[35,"acoustic22"],[36,"operations22"]])$(el).hidden=active!==page
+  if(active===34)choose22();if(active===35)drawVoice22();if(active===36)showOp22()
+}
+$("event22").onchange=choose22;$("clip22").onchange=()=>scene22();$("method22").onchange=()=>scene22(Number($("frames22").dataset.frame))
+$("next22").onclick=()=>{const e=$("clip22");e.selectedIndex=(e.selectedIndex+1)%e.options.length;scene22()}
+$("snr22").onchange=drawVoice22;$("phrase22").onchange=drawVoice22;$("nextVoice22").onclick=()=>{const e=$("phrase22");e.selectedIndex=(e.selectedIndex+1)%e.options.length;drawVoice22()}
+$("stop22").onchange=showOp22;$("window22").onchange=showOp22
+const selectClips23=()=>all[37].runs.filter(x=>x.scene===$("event23").value)
+const inflight23=(r,p)=>["occlusion","clone","replace","recycle","loss"].includes(r.scene)&&p.candidate&&p.t<r.transition&&p.result>=r.transition
+const scaleName23={small:"缩图 75%",full:"原尺寸"}
+let job23=0,images23=[],current23=null
+function listClips23(){
+ const select=$("clip23"),old=select.selectedIndex;select.replaceChildren()
+ selectClips23().forEach((r,i)=>select.add(new Option(`${r.group==="first"?"首批":"复验"} · 第 ${i%3+1} 段`,i)))
+ select.selectedIndex=Math.max(0,old);return fetchImages23()
+}
+async function fetchImages23(){
+ const id=++job23,clip=selectClips23()[$("clip23").selectedIndex];current23=null;images23=[]
+ $("frame23").removeAttribute("src");$("area23").replaceChildren();$("step23").textContent="正在打开本地片段…"
+ try{
+  const buf=Uint8Array.from(atob(clip.blob.join("")),c=>c.charCodeAt(0)),data=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))
+  const images=await new Response(data).json();if(id!==job23)return
+  images23=images;current23=clip;const slider=$("position23");slider.max=String(clip.path.length-1)
+  $("after23").disabled=!clip.reentry;$("cross23").disabled=!clip.straddle
+  const resumed=clip.path.findIndex(x=>x.state==="resumed");place23(resumed>=0?Math.min(resumed+3,clip.path.length-1):Math.floor(clip.path.length*.73))
+ }catch{if(id===job23)$("step23").textContent="无法解压本地帧，请用新版 Edge 或 Chrome 查看。表格仍可用。"}
+}
+function place23(i){if(!current23)return;$("position23").value=String(Math.max(0,Math.min(current23.path.length-1,i)));paint23()}
+function paint23(){
+ const clip=current23;if(!clip)return;const i=Number($("position23").value),p=clip.path[i],cross=inflight23(clip,p),svg=$("area23")
+ $("frame23").src="data:image/jpeg;base64,"+images23[i];svg.replaceChildren()
+ const mark=(tag,attrs)=>{const node=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v]of Object.entries(attrs))node.setAttribute(k,v);svg.append(node)}
+ const outline=(b,color,dotted)=>{if(!b)return;const pad=dotted?4:0;mark("rect",{x:b[0]*.48-pad,y:b[1]*.288-pad,width:(b[2]-b[0])*.48+2*pad,height:(b[3]-b[1])*.288+2*pad,stroke:color,"stroke-width":2.3,"stroke-dasharray":dotted?"6 3":"none",fill:"none"})}
+ for(let k=1;k<=clip.segments;k++){
+  const pts=clip.path.slice(0,i+1).filter(s=>s.segment===k&&s.candidate).map(s=>`${(s.candidate[0]+s.candidate[2])*.24},${(s.candidate[1]+s.candidate[3])*.144}`)
+  if(pts.length)mark("polyline",{points:pts.join(" "),stroke:k===1?"#57f1ce":"#75baff","stroke-linecap":"round","stroke-width":3,fill:"none"})
+ }
+ outline(p.app,"#efb440",true);outline(p.candidate,p.segment===1?"#57f1ce":"#75baff",false)
+ $("counter23").textContent=`${i+1} / ${clip.path.length}`;$("prev23").disabled=i===0;$("next23").disabled=i===clip.path.length-1
+ $("highlight23").textContent=(cross?"变化时仍在传输":p.state==="suspended"?"暂停 · 无位置":p.state==="resumed"?"重新对应":"跟随中")+" · 第 "+p.segment+" 段"
+ $("details23").textContent=`${scaleName23[clip.scale]}　·　采集 +${p.t.toFixed(1)} ms　·　返回 +${p.result.toFixed(1)} ms`
+ $("step23").textContent=cross?"上一刻的候选刚刚到达":!p.candidate?"记录仍在，图案暂时看不清":p.segment>1?"新轨迹从重新出现的位置开始":`本帧处理 ${(p.result-p.t).toFixed(1)} ms`
+ $("observation23").textContent=cross?`本帧采集时还没有变化，但结果比变化晚了 ${(p.result-clip.transition).toFixed(2)} ms。`:!p.candidate?"暂停帧不提供图案位置。UIA 的布局框不能代替图案可见性。":`相对应用布局，候选中心偏差 ${p.error.toFixed(2)} px。${p.segment>1?"中间的遮挡时段没有补点。":"只显示当时已测得的区域。"}`
+ const meter=$("statebar23");meter.replaceChildren();clip.path.forEach((point,index)=>{const e=make("i","",meter);e.dataset.c=point.state;e.classList.toggle("cross",!!inflight23(clip,point));e.classList.toggle("now",index===i)})
+ const explanation={end:clip.reentry?`本段暂停后重新对应，图案恢复到新候选用时 ${clip.reentry.toFixed(1)} ms。`:"观察到达预算，全程未重接。",binding:"UIA 记录或控件实例不再一致，已停止。",ambiguous:"出现两个一样的候选，已停止。"}
+ $("reason23").textContent="整段结果："+(explanation[clip.reason]??clip.reason);$("reason23").classList.toggle("warn",clip.reason!=="end")
+ $("ready23").textContent=`整段在 +${clip.ended.toFixed(1)} ms 结束。`+(clip.straddle?`其中 ${clip.straddle} 帧在变化前采集、变化后到达。`:"没有跨过变化时刻的在途位置。")
+}
+$("event23").onchange=listClips23;$("clip23").onchange=fetchImages23;$("position23").oninput=paint23
+$("prev23").onclick=()=>place23(Number($("position23").value)-1);$("next23").onclick=()=>place23(Number($("position23").value)+1)
+$("before23").onclick=()=>{const c=current23;if(c)place23(c.path.findLastIndex(p=>p.result<c.transition))}
+$("pause23").onclick=()=>{const c=current23;if(!c)return;const j=c.path.findIndex(p=>p.state==="suspended"||p.t>=c.transition);place23(j<0?c.path.length-1:j)}
+$("after23").onclick=()=>{if(current23)place23(current23.path.findIndex(p=>p.state==="resumed"))}
+$("cross23").onclick=()=>{if(current23)place23(current23.path.findIndex(p=>inflight23(current23,p)))}
+function drawBands23(){
+ const el=$("word23"),data=all[38].examples.filter(x=>x.snr===Number($("ratio23").value));if(!el.options.length)data.forEach((v,i)=>el.add(new Option(`词 ${v.word+1} · 语速 ${v.rate}`,i)))
+ const row=data[el.selectedIndex],wrap=$("voiceBands23");wrap.replaceChildren()
+ for(const [label,spans,style] of [["真实插入",[{startMs:row.start,endMs:row.end}],"ref23"],["原活动",row.segments,"bad23"],["抑噪活动",row.steady,""],["弱支持收窄",row.limited,""]]){
+  const g=make("div","",wrap,"line23");make("b",label,g);make("span",spans.length?spans.map(r=>`${Math.round(r.startMs)}–${Math.round(r.endMs)}`).join(" · ")+" ms":"无区间",g)
+  const band=make("div","",wrap,"band23");for(const r of spans){const piece=make("i","",band,style);piece.style.left=(r.startMs/30)+"%";piece.style.width=(r.endMs-r.startMs)/30+"%"}
+ }
+ $("speaker23").textContent=`${row.snr} dB · 第 ${row.word+1} 个词，语速 ${row.rate}`
+ $("time23").textContent=`时间交并比：原活动 ${row.vad.iou.toFixed(3)}，抑噪后 ${row.suppressed.iou.toFixed(3)}。覆盖整段不等于准确定位。`
+ $("noise23").textContent="同底无词的对照：原活动"+(row.negativeVAD?"误触发":"无触发")+"，抑噪后"+(row.negativeSteady?"误触发":"无触发")+"。";$("noise23").classList.toggle("warn",row.negativeSteady)
+}
+$("ratio23").onchange=drawBands23;$("word23").onchange=drawBands23;$("nextWord23").onclick=()=>{const e=$("word23");e.selectedIndex=(e.selectedIndex+1)%e.options.length;drawBands23()}
+function drawChoice23(){
+ const c=all[39].sections,e=$("stress23"),t=$("memory23")
+ if(!e.options.length){c[1].rows.forEach((r,i)=>e.add(new Option(r[0],i)));c[2].rows.forEach((r,i)=>t.add(new Option(r[0],i)));e.selectedIndex=3}
+ const item=c[1].rows[e.selectedIndex];$("resumed23").textContent=`${item[0]} · ${item[3]} / ${item[1]} 重新对应`
+ $("decision23").textContent=["原有记录和纹理都回来了。","纯视觉丢失后不接回。","一个中间帧缺少标记，不能继续。","同一控件内图案已换，原纹理始终不匹配。","采样间隔超过上限，旧轨迹失效。","画面出现第二个相同候选，无法唯一确认。"][e.selectedIndex]
+ $("advice23").textContent=`误接 ${item[5]}，漏接 ${item[6]}。重认只能另起一段。`
+ const r=c[2].rows[t.selectedIndex],wrap=$("history23");wrap.replaceChildren();make("div",r[0]+" · 平均模拟代价（ms）",wrap,"axis23")
+ for(const [k,label] of ["上次较快项","前版动态窗口","长短期组合"].entries()){const row=make("div","",wrap,"line23");make("b",label,row);make("span",r[k+2].toFixed(2),row);make("i","",make("div","",wrap,"band23"),k===2?"":"ref23").style.width=(90*r[k+2]/Math.max(...r.slice(2,5)))+"%"}
+ make("p",`联合减动态的 95% 区间：[${r[7].toFixed(2)}, ${r[8].toFixed(2)}] ms。`,wrap,"axis23")
+}
+$("stress23").onchange=drawChoice23;$("memory23").onchange=drawChoice23
+function turn23(){
+ for(const [n,key] of [[37,"follow23"],[38,"speech23"],[39,"options23"]])$(key).hidden=active!==n
+ if(active===37){if(!current23)listClips23()}else if(active===38)drawBands23();else if(active===39)drawChoice23()
+}
+const labels24={first:"首批",second:"复验",short:"短时补测",long:"长时初测",paced:"长时修订"}
+const imagesFor24=()=>all[40].samples.filter(r=>r.scene===$("scene24").value)
+const why24={ambiguous:"出现同形竞争，停止",jump:"图案离预测位置太远，停止",timeout:"限定时间内未能找回",end:"达到本次预算",gap:"采集出现缺口"}
+let parts24=[],observed24=null,version24=0
+function cases24(){
+ const s=$("case24");s.replaceChildren();const seen={}
+ for(const [i,r] of imagesFor24().entries()){seen[r.group]=(seen[r.group]??0)+1;s.add(new Option(`${labels24[r.group]} · ${seen[r.group]} (${r.seconds} 秒)`,i))}
+ return load24()
+}
+async function load24(){
+ const serial=++version24,example=imagesFor24()[$("case24").selectedIndex];observed24=null;parts24=[]
+ $("draw24").replaceChildren();$("image24").removeAttribute("src");$("title24").textContent="正在读取本地画面…"
+ for(const id of ["loss24","found24","pending24","back24","next24","slider24"])$(id).disabled=true
+ for(const id of ["flag24","latency24","meaning24","scale24","verdict24","frame24","timeline24"])$(id).replaceChildren()
+ try{
+  const data=Uint8Array.from(atob(example.blob.join("")),v=>v.charCodeAt(0)),unpacked=new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))
+  const pictures=await new Response(unpacked).json();if(serial!==version24)return
+  observed24=example;parts24=pictures;const steps=example.steps;
+  $("slider24").max=String(steps.length-1);$("slider24").disabled=false;$("loss24").disabled=!steps.some(r=>r.status==="searching")
+  $("found24").disabled=!steps.some(r=>r.status==="candidate");$("pending24").disabled=!steps.some(r=>r.cross)
+  const c=steps.findIndex(r=>r.status==="candidate");move24(c<0?Math.floor(.8*steps.length):c+3)
+ }catch{if(serial===version24)$("title24").textContent="本地图片解压失败，请在新版 Edge 或 Chrome 中查看。表格仍可用。"}
+}
+function move24(i){if(!observed24)return;$("slider24").value=String(Math.max(0,Math.min(observed24.steps.length-1,i)));paint24()}
+function jump24(test){const r=observed24;if(!r)return;const n=Number($("slider24").value);const points=r.steps.flatMap((p,i)=>test(p,i,r.steps)?[i]:[]);if(points.length)move24(points.find(i=>i>n)??points[0])}
+function paint24(){
+ const row=observed24;if(!row)return;const i=Number($("slider24").value),p=row.steps[i],svg=$("draw24"),fresh=p.segment>1
+ $("image24").src="data:image/jpeg;base64,"+parts24[i];$("frame24").textContent=`${i+1} / ${row.steps.length}`;svg.replaceChildren()
+ $("back24").disabled=i===0;$("next24").disabled=i===row.steps.length-1
+ const addShape=(tag,attrs)=>{const s=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v]of Object.entries(attrs))s.setAttribute(k,v);svg.append(s)}
+ const paths=new Map();for(const s of row.steps.slice(0,i+1)){if(!s.box)continue;if(!paths.has(s.segment))paths.set(s.segment,[]);const [l,t,r,b]=s.box;paths.get(s.segment).push(`${(l+r)*.24},${(t+b)*.144}`)}
+ for(const [n,path] of paths)addShape("polyline",{points:path.join(" "),stroke:n===1?"#4fe2bc":"#ecb850",fill:"none","stroke-width":2.5,"stroke-linecap":"round"})
+ if(p.box){const [l,t,r,b]=p.box;addShape("rect",{x:l*.48,y:t*.288,width:(r-l)*.48,height:(b-t)*.288,fill:"none",stroke:fresh?"#ffd563":"#59ecc9","stroke-width":2.5,"stroke-dasharray":fresh?"5 3":"none"})}
+ $("flag24").textContent=`纯视觉 · 第 ${p.segment} 段 · ${p.scale==="full"?"原尺寸":"75% 缩图"}`;$("flag24").classList.toggle("warn",fresh||!p.box||p.cross)
+ $("title24").textContent=p.cross?"变化前采集的结果刚刚到达":!p.box?(p.reason==="confirming"?"需要再看一帧，暂不给位置":"画面不确定，暂停给出位置"):p.swapped?"后台已换对象，画面却没有变":fresh?"找回相似图案，身份未确认":"跟随选中的图案"
+ $("latency24").textContent=`采集 +${p.start.toFixed(1)} ms　·　返回 +${p.at.toFixed(1)} ms　·　用时 ${(p.at-p.start).toFixed(1)} ms`
+ $("meaning24").textContent=p.cross?"这个结果跨越了变化点，新画面到来时需撤销旧位置。":row.blind?"测试窗口内部替换了记录，前后图案完全一样。纯视觉只能说明外观相似。":!p.box?"失联期间不补轨迹。只有当原图案在预测位置附近唯一出现并连续两帧匹配，才会另起一段。":fresh?"金色虚线为新段候选。它与旧段不相连，不能凭此确认还是之前的业务对象。":`本帧中心与测试参考位置相差 ${p.error.toFixed(2)} px。参考位置只参与事后评分。`
+ const rail=$("timeline24");rail.replaceChildren();const size=Math.max(1,Math.ceil(row.steps.length/85));
+ for(let j=0;j<row.steps.length;j+=size){const bucket=row.steps.slice(j,j+size),b=make("i","",rail);b.className=bucket.some(q=>q.cross)?"cross":bucket.some(q=>!q.box)?"wait":bucket.some(q=>q.segment>1)?"resume":"";b.classList.toggle("on",i>=j&&i<j+size)}
+ $("scale24").textContent=`反馈时间线 · ${size===1?"每格一帧":`每格最多 ${size} 帧`} · 红色为在途位置 · 切换尺度 ${row.switches} 次`
+ $("verdict24").textContent=(row.blind?"身份不可辨，单独列出。":row.passed?"本段符合预期。":"初测尾段未覆盖，见第 41 页。")+` ${why24[row.reason]??row.reason}，约 ${(row.ended/1000).toFixed(2)} 秒。`+(row.reentry.length?` 另起候选 ${row.reentry.length} 次。`:"")
+ $("verdict24").classList.toggle("warn",!row.passed||row.reason!=="end")
+}
+$("scene24").onchange=cases24;$("case24").onchange=load24;$("slider24").oninput=paint24
+$("back24").onclick=()=>move24(Number($("slider24").value)-1);$("next24").onclick=()=>move24(Number($("slider24").value)+1)
+$("loss24").onclick=()=>jump24((p,i,a)=>!p.box&&(!i||a[i-1].box));$("found24").onclick=()=>jump24(p=>p.status==="candidate");$("pending24").onclick=()=>jump24(p=>p.cross)
+function scaleBar24(p,label,number,ratio,warn){const pair=make("div","",p,"line24");make("b",label,pair);make("em",number,pair);const bar=make("div","",p,"rail24");make("i","",bar,warn?"warn":"").style.width=Math.min(100,Math.max(0,ratio*100))+"%"}
+function showTime24(){
+ const element=$("check24"),set=all[41].sections,lines=set[0].rows,checks=set[2].rows,i=$("timeCase24").selectedIndex,wrap=$("cover24")
+ if(!element.options.length){checks.forEach((x,j)=>element.add(new Option(x[0],j)));element.selectedIndex=1}
+ wrap.replaceChildren();make("h3","同一帧数，重新分配观察时长",wrap)
+ for(const key of [i,i+2]){const r=lines[key];scaleBar24(wrap,key<2?"初测":"修订",`末次采集 ${(r[4]/1000).toFixed(3)} s`,r[4]/r[1],key<2)}
+ make("p",`尾段缺口：${lines[i][5].toFixed(1)} → ${lines[i+2][5].toFixed(1)} ms。每次输入均为 ${lines[i][2]} 帧。`,wrap,"note24")
+ const v=checks[element.selectedIndex];$("safe24").textContent=`${v[0]} · ${v[3]} / ${v[1]} 找回`
+ $("condition24").textContent=["真实图案在附近连续两次匹配。","仅一帧不足以建立新的候选段。","相同副本导致匹配不唯一。","外观改变后不再接受原位置。","采集断流不能凭预测补轨迹。","没有纹理时不给位置。"][element.selectedIndex]
+ $("edge24").textContent=`误接 ${v[5]}，漏接 ${v[6]}。同一来源的反例不计作独立实测。`
+}
+$("timeCase24").onchange=showTime24;$("check24").onchange=showTime24
+function showProof24(){
+ const el=$("op24"),sound=$("sound24"),p=all[42].sections,ops=p[1].rows,ss=p[2].rows,view=$("decibel24")
+ if(!el.options.length){ops.slice(0,-1).forEach((r,i)=>el.add(new Option(r[0],i)));el.selectedIndex=4;ss.slice(0,4).forEach((r,i)=>sound.add(new Option(r[0].split(" · ")[1],i)));sound.selectedIndex=2}
+ const r=ops[el.selectedIndex];$("app24").textContent=`${r[0]} · ${r[1]} 组`
+ $("read24").textContent=`临时画布标记 ${r[2]} 次，检测到画面变化 ${r[3]} 次，独立回执 ${r[4]} 份。`
+ $("guard24").textContent=`已核实 ${r[5]}，未决 ${r[6]}，未派发 ${r[7]}。`+["核对预期位置、版本和终值。","撤销后不得派发。","实例变更，原目标失效。","过期的观察无法作为当前状态。","即使像素变化，缺回执也不重发。","重复请求只读取上一条回执。","外观失联后需重新确认。","丢通知时核对画面和记录。","版本变化后拒绝旧请求。"][el.selectedIndex]
+ $("guard24").classList.toggle("warn",r[6]>0);view.replaceChildren();make("h3","两路语音混合 · 模拟分离",view)
+ const id=sound.selectedIndex;for(const k of [id,id+4]){const s=ss[k];scaleBar24(view,s[0],s[2]?`${s[6].toFixed(2)} dB · ${s[4]} 对变差`:`${s[3]} 对拒绝`,s[2]?s[6]/25:0,!!s[4])}
+ make("p",id===3?"两路输入完全相同，没有足够的信息进行盲分离。":"中位增益相对原输入；反射会显著减弱分离效果。",view,"note24")
+}
+$("op24").onchange=showProof24;$("sound24").onchange=showProof24
+function render24(){
+ for(const [i,k] of [[40,"pixels24"],[41,"timing24"],[42,"proof24"]])$(k).hidden=active!==i
+ if(active===40){if(!observed24)cases24()}else if(active===41)showTime24();else if(active===42)showProof24()
+}
+function benchShow25(mode){
+ const sets=all[44].sections,[kernels,frames,live]=sets.map(s=>s.rows);let bars,unit="ms",precision=3
+ for(const b of $("mode25").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode))
+ const views={
+  live:["两批共 800 次反馈","采集到反馈，时间花在哪？","现场 · P50","取帧和准备画面占时最多","开始采集到结果发布中位 8.96 ms，P95 为 11.58 ms。这里包括宿主处理和传输；不含模型响应、启动和等待下一次采样。","相邻采样间隔中位 80.03 ms。图案查找从命令到首次有效反馈中位 256.33 ms，更影响第一次使用。"],
+  cold:["8 轮独立进程 · 冷调","同一小块，首次调用差多少？","12 × 12 像素","慢在首次启用 OpenCL","默认范数和仅查询 OpenCL 的首调都超过 80 ms。仅关 IPP 仍有开销；禁用 OpenCL 后，同一函数首次计算降至约 0.066 ms。","查找工作进程局部使用 CPU，设置中位 0.013 ms。图块小且已在内存中，无需让其他任务也关闭 GPU。"],
+  warm:["303 对实采图块 · 稳定计算","C# 循环省了多少时间？","单位是微秒","少约 1.8 微秒，不是 1.8 毫秒","编译后的 C# 循环在已有字节数组上运行，CPU 版 OpenCV 还包括 Python 调用开销。两者输出与参考值一致到 0.0001。","即使一次省下 1.8 微秒，也只相当于约 0.002 毫秒。若要迁移，应连同解码、调用边界和整帧一起测。"],
+  frame:["143 帧 × 7 遍 · 同图对照","整帧解码和多目标查找","相同位置和编号","整帧中位数相差约 0.011 ms","各运行 1,001 帧次，先预热再轮换顺序。两条处理路径的状态、编号和位置一致。C# 只做了小块对照，未测整帧 C#。","两条实现的中位数很接近。先优化真实取帧和启动成本，再根据端到端收益判断是否值得迁移。"]}
+ if(mode==="live")bars=live.slice(0,4).map((r,i)=>[r[0],r[2],i===0?"slow25":""])
+ if(mode==="cold")bars=kernels.map((r,i)=>[r[0],r[2],i===4?"best25":i===0?"slow25":""])
+ if(mode==="warm"){unit="μs";precision=4;bars=kernels.filter((_,i)=>i>=3).map(r=>[r[0],r[5],r[0].startsWith("C#")?"best25":""])}
+ if(mode==="frame"){precision=4;bars=frames.flatMap((r,i)=>[[i?"NumPy P50":"CPU P50",r[6],"best25"],[i?"NumPy P95":"CPU P95",r[7],""]])}
+ const el=$("bars25");el.replaceChildren();const max=Math.max(...bars.map(b=>b[1]))
+ for(const [label,value,cls]of bars){const line=make("div","",el,"bar25");make("span",label,line);const bar=make("i","",line,cls);make("span","",bar).style.width=value/max*100+"%";make("b",value.toFixed(precision)+" "+unit,line)}
+ const ids=["unit25","barHead25","caption25","message25","context25","why25"];ids.forEach((id,k)=>$(id).textContent=views[mode][k]);$("scale25").textContent=mode==="live"?"各阶段单独取中位数，不能直接相加。":mode==="cold"?"条长按本组最大值等比，极小值保留 2 像素。":"同组、同单位、同样本。"
+}
+for(const b of $("mode25").querySelectorAll("button"))b.onclick=()=>benchShow25(b.dataset.mode)
+let activeClip25=null,seq25=0,busy25=false
+const groups25={first:"首批",second:"复验",echo:"跨段",final:"终版"}
+const reasons25={missing:"没有识别出匹配目标",ambiguous:"多处符合，拒绝猜测",scene:"场景变化，已停止",different:"目标外观变化，未继续",cancelled:"用户撤销，位置已清空",textTwin:"文字有两处匹配，未给位置",end:"观察已结束，以下是回放"}
+const names25=["三目标交叉","单项遮挡","同形副本","场景切换","相对定位","最左图案","两个同形","未出现","单处文字","重复文字","无迹替换","同色交叉","同窗换位","同窗换页","同窗换纹理","撤销","同色单项遮挡"]
+const display25={candidate:"外观候选",following:"持续跟随",ambiguous:"同形冲突",confirming:"等下一帧",expired:"重找超时",different:"外观不确定",missing:"暂时消失"}
+async function clipLoad25(num){
+ const run=all[43].trials[num],version=++seq25;busy25=true;activeClip25=null;$("run25").selectedIndex=num
+ for(const id of ["lost25","new25","next25","prev25","seek25"])$(id).disabled=true
+ for(const id of ["svg25","stamp25","phase25","hint25","count25","targets25"])$(id).replaceChildren()
+ $("asked25").textContent="正在读取本地实采图…";$("pic25").removeAttribute("src")
+ try{const bytes=Uint8Array.from(atob(run.blob.join("")),c=>c.charCodeAt(0));const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
+  if(seq25!==version)return;activeClip25={...run,steps:data};$("seek25").max=data.length-1;$("seek25").disabled=false
+  const start=data.findIndex(s=>s.targets.some(q=>q[1]==="candidate"));$("lost25").disabled=!data.some(s=>s.targets.some(t=>!t[3]));$("new25").disabled=start<0
+  paint25(start<0?Math.floor(data.length*.76):Math.min(start+3,data.length-1))
+ }catch(err){if(version===seq25)$("asked25").textContent="无法解压本地实录，请使用新版 Edge 或 Chrome。"}finally{if(version===seq25)busy25=false}
+}
+function paint25(frame){const r=activeClip25;if(!r)return;const i=Math.max(0,Math.min(r.steps.length-1,frame)),s=r.steps[i],root=$("svg25"),list=$("targets25")
+ root.replaceChildren();list.replaceChildren();$("seek25").value=i;$("pic25").src="data:image/jpeg;base64,"+s.jpeg
+ $("count25").textContent=`${i+1} / ${r.steps.length}`;$("prev25").disabled=!i;$("next25").disabled=i===r.steps.length-1
+ $("asked25").textContent=r.label;$("phase25").className="tag "+(r.passed?"ok":"partial");$("phase25").textContent=groups25[r.batch]+" · "+(r.passed?"符合预期":r.passed===null?"身份不可辨":"漏读")
+ $("stamp25").textContent=`采集 +${s.start.toFixed(1)} ms · `+(s.ms==null?"无位置反馈，展示首张输入":`处理 ${s.ms.toFixed(2)} ms · 输入帧 ${s.n}`)
+ const shape=(tag,attrs,text="")=>{const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [key,v] of Object.entries(attrs))el.setAttribute(key,v);el.textContent=text;root.append(el)}
+ for(const [number,state,segment,box,error,late]of s.targets){const candidate=state==="candidate",color=candidate?"#ffce62":"#67f1e2"
+  make("div",`${number} 号　${display25[state]} · 第 ${segment} 段`+(late?" · 在途":box?` · 偏差 ${error.toFixed(1)} px`:" · 无位置"),list,"stat25 "+(!box?"lost":candidate?"new":""));if(!box)continue
+  const [l,t,x,y]=box,left=l*.48,top=t*.288;shape("rect",{x:left-2,y:top-2,width:(x-l)*.48+4,height:(y-t)*.288+4,stroke:color,fill:"none","stroke-width":2,"stroke-dasharray":candidate?"6 3":"none","data-slot":number})
+  shape("rect",{x:left-2,y:top-20,width:19,height:18,fill:color,rx:3});shape("text",{x:left+7,y:top-6,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#0c273b"},number)
+ }
+ const hint=$("hint25");hint.classList.toggle("warn25",!r.passed||s.targets.some(t=>t[5]));hint.textContent=r.index===10?"像素相同的后台替换无法识别。"+(s.swapped?"此帧已发生替换。":""):r.index===9&&r.batch!=="final"?"两处文字均漏读。没有输出坐标，但仍属识别失败。":s.targets.some(t=>t[5])?"本帧在变化前开始采集、变化后发布。":s.targets.some(t=>!t[3])?"不确定的目标暂不给位置，其他编号独立复查。":s.targets.some(t=>t[1]==="candidate")?"金色虚线是新段候选，不能证明身份。":reasons25[r.reason]
+}
+function event25(name){const r=activeClip25;if(!r)return;const hits=r.steps.flatMap((s,i)=>s.targets.some((q,j)=>name==="new"?q[1]==="candidate"&&r.steps[i-1]?.targets[j]?.[1]!=="candidate":!q[3]&&(!i||r.steps[i-1].targets[j]?.[3]))?[i]:[]);if(hits.length)paint25(hits.find(n=>n>Number($("seek25").value))??hits[0])}
+$("lost25").onclick=()=>event25("lost");$("new25").onclick=()=>event25("new");$("seek25").oninput=()=>paint25(+$("seek25").value)
+$("next25").onclick=()=>paint25(+$("seek25").value+1);$("prev25").onclick=()=>paint25(+$("seek25").value-1)
+$("run25").onchange=()=>clipLoad25($("run25").selectedIndex);$("twin25").onclick=()=>clipLoad25(all[43].trials.findIndex(t=>t.index===11&&t.batch==="final"));$("ocr25").onclick=()=>clipLoad25(all[43].trials.findIndex(t=>t.index===9&&t.batch==="final"))
+function read25(){const i=$("opCase25").selectedIndex,j=$("layout25").selectedIndex,r=all[45].events[j*8+i],list=$("steps25");list.replaceChildren()
+ for(const [k,v]of ["指针点击","Enter 键","滚轮下移"].entries()){const item=make("li","",list);make("span",`${k+1} · ${v}`,item);const ack=r.app.ledger[k],draw=r.evidence[k+2]?.green>r.evidence[k+1]?.green,ok=ack&&draw;make("strong",!r.actions[k]?"未发送":ok?"回执与画面相符":ack?"画面未变":"缺回执",item,ok?"":"pending")}
+ $("rule25").textContent="当前条件 · "+all[45].sections[0].rows[i][0];$("answer25").textContent=r.state==="verified"?"三步已核实":r.actions.length?"未决，停止后续操作":"在发送前停止"
+ $("receipt25").textContent=`受信事件 ${r.app.accepted} 次，独立回执 ${r.app.ledger.length} 份。画面绿色像素从 0 变为 ${r.evidence.at(-1).green}。`
+ $("decision25").textContent=["每次操作前后重新取证。","位置已变，重新按颜色定位。","出现两个相同蓝色方块，无法唯一选中。","目标记录已经变化。","只有像素变化，不能视为核实完成。","窗口动作开始前模拟了撤销。","只有回执、画面没变，不继续。","零时限模拟过期，不使用旧坐标。"][i];$("decision25").classList.toggle("warn25",r.state!=="verified")
+}
+$("opCase25").onchange=read25;$("layout25").onchange=read25
+function render25(){
+ for(const [id,name]of [[43,"see25"],[44,"perf25"],[45,"ops25"]])$(name).hidden=active!==id
+ if(active===43&&!$("run25").options.length){all[43].trials.forEach((r,i)=>$("run25").add(new Option(groups25[r.batch]+" · "+names25[r.index]+(r.index>=12&&r.index<15?` · 第 ${r.passId} 段`:""),i)));clipLoad25(0)}
+ if(active===44&&!$("bars25").childElementCount)benchShow25("live")
+ if(active===45&&!$("opCase25").options.length){all[45].sections[0].rows.slice(0,-1).forEach((s,i)=>$("opCase25").add(new Option(s[0],i)));read25()}
+}
+const names26=["普通 12","原生 12","原生 30","原生 60"]
+function series26(){const batch=$("batch26").selectedIndex,scene=$("scene26").selectedIndex;return all[46].signals.filter(x=>x.batch===batch&&x.scene===scene).sort((a,b)=>a.mode-b.mode)}
+function time26(){
+ const now=Number($("ms26").value),tracks=series26(),status=$("status26"),list=$("lines26");status.replaceChildren();list.replaceChildren();$("time26").textContent=`${now} ms`
+ for(const r of tracks){
+  const row=make("div","",list,"trace26");make("i",names26[r.mode],row);const chart=document.createElementNS("http://www.w3.org/2000/svg","svg");chart.setAttribute("viewBox","0 0 860 32");chart.setAttribute("preserveAspectRatio","none");chart.setAttribute("aria-hidden","true");row.append(chart)
+  const line=(x,c,a,b,w)=>{const e=document.createElementNS(chart.namespaceURI,"line");for(const [k,v]of Object.entries({x1:x,x2:x,y1:a,y2:b,stroke:c,"stroke-width":w}))e.setAttribute(k,v);chart.append(e)}
+  for(const p of r.events)line(p[0]/5,p[2]?"#d18c26":p[3]?"#527dbe":"#13877b",4,28,2.3)
+  line(now/5,"var(--ink)",0,32,3.8);make("b",r.hz.toFixed(2)+" Hz",row)
+  const pos=r.events.findLast(p=>p[0]<=now),again=r.replace.findLast(v=>v<=now);let text=
+    now>=r.end?"已结束":!pos?"等待首次反馈":now-pos[1]>=120||again>pos[1]+.01?"核对新画面，暂无位置":`${r.count-pos[2]} / ${r.count} 个可见${pos[3]?"，含候选":""}`
+  make("div",`${names26[r.mode]}　${text}　·　首回 ${r.events[0][0].toFixed(1)} ms`,status,"stat25"+(pos?.[2]?" lost":""))
+ }
+ $("note26").textContent=`本段原生 60 档发布 ${tracks[3].events.length} 次；其中每秒约 ${tracks[3].changes.toFixed(1)} 次对应目标布局变化。反馈可能包含暂停和重复位置。`
+}
+$("scene26").onchange=time26;$("batch26").onchange=time26;$("ms26").oninput=time26
+$("start26").onclick=()=>{$("ms26").value=Math.ceil(Math.min(...series26().map(r=>r.events[0][0])))+1;time26()}
+$("pause26").onclick=()=>{if(!$("scene26").selectedIndex)$("scene26").selectedIndex=1;const p=series26()[2].events.find(v=>v[2]);$("ms26").value=Math.ceil(p[0])+1;time26()}
+function plot26(which){
+ for(const el of $("measure26").querySelectorAll("button"))el.setAttribute("aria-pressed",String(el.dataset.test===which))
+ const [wire,cpu,kernel]=all[47].sections.map(s=>s.rows),cost=all[47].bench;let rows,precision=2,unit="ms"
+ if(which==="start")rows=all[46].sections[1].rows.map(r=>[r[0],r[1]])
+ if(which==="wire"){precision=3;rows=wire.map(r=>[r[0].replace(" + Base64"," 文本"),r[3]])}
+ if(which==="kernel"){unit="个";precision=0;rows=["OpenCV","原生初测","分区平均"].map((name,i)=>[name,kernel[i][2]+kernel[i+3][2]+kernel[i+6][2]])}
+ if(which==="cpu")rows=cpu.map(r=>[r[0],r[6]])
+ const notes={start:["正式四档 · 各 6 段","命令到首次反馈的中位时间","省下了工作进程启动等待",`独立进程准备中位 ${cost.launch.toFixed(2)} ms。快速路径把识别放入已有的 Windows 面板，不需为每个短任务另启 Python。`,"普通模式支持文字、同色多目标、相对方位和跨段复查。快速模式只处理不同颜色的图案。"],
+ wire:["相同 144 帧 · 8 轮","单帧往返耗时中位数","共享缓冲减少复制和解码","四种路径均返回相同的编号、位置和状态。原始 BGR 比 JPEG 占更多管道带宽。","共享内存每帧仍需写入 414,720 字节像素。12 字节只是管道控制消息。"],
+ kernel:["固定的三段实采画面","算法给出的位置数","修复小图案边缘抖动",`单点签名丢了 13 个位置，分区平均后恢复。C# 计算中位 ${cost.kernel.toFixed(3)} ms，输入已解码。`,"只覆盖三个小窗口片段。多给一个位置不代表在所有目标上更准。"],
+ cpu:["每段 4 秒 · 面板进程 CPU 中位用时","提高采样率的代价","先用 30 档，移动快时再选 60 档","60 档能更快获得位置变化，但面板 CPU 用时也更高。每档只有六段，且进程计时有粒度限制。","只统计面板进程。普通路径的 Python、宿主和目标自身用量不在这里，不能据此比较整机资源占用。"]}
+ const ids=["units26","costHead26","costTitle26","desc26","extra26"];ids.forEach((n,k)=>$(n).textContent=notes[which][k]);const p=$("cost26");p.replaceChildren();const max=Math.max(...rows.map(x=>x[1]))
+ for(const [label,value]of rows){const line=make("div","",p,"bar25");make("span",label,line);const bar=make("i","",line,value===max?"slow25":"best25");make("span","",bar).style.width=(value/max*100)+"%";make("b",value.toFixed(precision)+" "+unit,line)}
+}
+for(const el of $("measure26").querySelectorAll("button"))el.onclick=()=>plot26(el.dataset.test)
+function guard26(){const i=$("guard26").selectedIndex,rows=all[48].sections[1].rows.slice(2*i,2*i+2),p=$("end26");p.replaceChildren()
+ $("endTitle26").textContent=$("guard26").selectedOptions[0].text+" · "+rows[0][7]
+ for(const r of rows)make("div",`${r[0]}　${r[2]} 条反馈　·　${r[6].toFixed(1)} ms 结束`,p,"stat25")
+ $("cause26").textContent=["新场景中不再复用位置","不能唯一选中","没有符合条件的目标","撤销后不再继续发布","窗口未及时提供新画面"][i]
+ $("explain26").textContent=["整体背景变化触发停止，变化前已经开始采集的图像可能稍后返回。","两个同色同形图案不应由算法猜测。普通查找可用方位进一步限定。","不返回上次看见的位置，也不从其他窗口取图。","重新观察前要在面板点「仅预览所选窗口」。","超过时效不再提供旧位置，断流后停止。检查预览并调低频率再试。"][i]
+ $("result26").textContent=`两档合计 ${rows[0][4]+rows[1][4]} 个错误框，${rows[0][5]+rows[1][5]} 个跨变化在途框。`
+}
+$("guard26").onchange=guard26
+function render26(){for(const [i,k]of [[46,"preview26"],[47,"impl26"],[48,"guards26"]])$(k).hidden=active!==i;
+ if(active===46)time26();if(active===47&&!$("cost26").childElementCount)plot26("start");if(active===48)guard26()}
+function row27(p,label,value){const e=make("div","",p,"row27");make("span",label,e);make("b",value,e)}
+function selected27(){const s=all[49].data;return s[$("batch27").selectedIndex][$("pattern27").selectedIndex]}
+function scrollTime27(){
+ const t=+$("slider27").value,group=selected27(),auto=group[2],info=$("state27"),tracks=$("strips27");tracks.replaceChildren();info.replaceChildren();$("ms27").textContent=t+" ms"
+ const scheme={15:"#7593ab",30:"#4e77b3",60:"#0a8978"},names=["固定 30","固定 60","自动"],why={motion:"近期变化",idle:"静止",settle:"过渡",search:"重找",load:"负载限速"}
+ for(const [i,run]of group.entries()){
+   const line=make("div","",tracks,"timeline");make("span",names[i],line);const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 1200 40");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");line.append(svg)
+   const tick=(x,color,stroke,height)=>{const e=document.createElementNS(svg.namespaceURI,"line");for(const [k,v]of Object.entries({x1:x,x2:x,y1:40-height,y2:40,stroke:color,"stroke-width":stroke}))e.setAttribute(k,v);svg.append(e)}
+   for(const p of run.frames)tick(p[0]/5,p[2]?"#cc8529":scheme[p[1]],2.4,p[1]===60?38:p[1]===30?29:20)
+   tick(t/5,"var(--ink)",4,40);make("b",`${run.frames.length} 次`,line)
+ }
+ const q=auto.frames.findLast(p=>p[0]<=t),events=auto.wakes,stamp=events.findLastIndex(e=>e[0]<=t),k=Math.max(0,stamp)
+ $("nextWake27").disabled=!events.length;$("mode27").textContent=t>=6000?"本段已结束":q?`最近反馈 · ${q[2]?"有目标暂停":why[q[3]]} · 建议 ${q[1]} 档`:"等待首次反馈"
+ $("saving27").textContent=`自动档比固定 60 少取 ${((1-auto.starts/group[1].starts)*100).toFixed(1)}%`
+ row27(info,"取图次数 · 自动 / 固定 60",`${auto.starts} / ${group[1].starts}`);row27(info,"自动档实际发布",`${(auto.frames.length/6).toFixed(2)} 次/秒`);row27(info,"建议切换档位",auto.switches+" 次")
+ const alert=$("delay27");alert.classList.toggle("warn",!!events.length);alert.textContent=events.length?`第 ${k+1} 次从静止起动，固定 60 档等了 ${group[1].wakes[k][1].toFixed(1)} ms，自动档等了 ${events[k][1].toFixed(1)} ms。各自从实际绘制时刻计时。`:"这一段持续运动，没有从静止起动的事件。自动档大部分时间使用 60 档。"
+}
+$("pattern27").onchange=scrollTime27;$("batch27").onchange=scrollTime27;$("slider27").oninput=scrollTime27
+$("nextWake27").onclick=()=>{const s=selected27()[2].wakes;const hit=s.find(q=>q[0]>+$("slider27").value)??s[0];if(hit){$("slider27").value=Math.ceil(hit[0]);scrollTime27()}}
+$("hide27").onclick=()=>{$("pattern27").selectedIndex=2;const p=selected27()[2].frames.find(q=>q[2]);if(p)$("slider27").value=Math.ceil(p[0]);scrollTime27()}
+function compareCap27(){
+ const draw=$("draw27").selectedIndex,res=$("pixels27").selectedIndex,metric=$("metric27").selectedIndex,idx=[7,8,4][metric],p=$("barsCap27"),c=$("countCap27"),note=$("warnCap27")
+ const rows=all[50].sections[draw].rows.slice(res*3,res*3+3).sort((a,b)=>a[0].localeCompare(b[0])),max=Math.max(...rows.map(r=>typeof r[idx]==="number"?r[idx]:0))
+ p.replaceChildren();c.replaceChildren();$("titleCap27").textContent=$("pixels27").selectedOptions[0].text+" · "+$("metric27").selectedOptions[0].text
+ for(const r of rows){const name=r[0].split(" · ")[1],value=r[idx],line=make("div","",p,"bar25");make("span",name,line);const bar=make("i","",line,"best25");if(value!=="—")make("span","",bar).style.width=(100*value/max)+"%";make("b",value==="—"?"无有效帧":value.toFixed(2)+" ms",line);row27(c,name+" · 有效 / 尝试",`${r[2]} / ${r[1]}`)}
+ const incomplete=rows.some(r=>r[3]||r[1]<24);note.classList.toggle("warn",incomplete);note.textContent=incomplete?"窗口超过显示区域。WGC 未通过完整性检查并提前停止，完整内容路径也有一次未通过。":metric===2?"WGC 需要建立采集设备和会话。此项只在开始时计一次，不能当成每帧耗时。":"这组的三条路径均通过画面核对。客户区模式依赖应用响应绘制请求，不能据此替换所有应用的取帧方式。"
+}
+for(const n of ["pixels27","draw27","metric27"])$(n).onchange=compareCap27
+function showLong27(){
+ const [periods,memory,actions]=all[51].sections.map(s=>s.rows),selector=$("act27"),metric=$("trendChoice27").selectedIndex,k=[1,5,7][metric],bars=$("trend27")
+ if(!selector.options.length){actions.slice(0,-1).forEach((r,i)=>selector.add(new Option(r[0],i)));selector.selectedIndex=7}
+ $("trendTitle27").textContent=$("trendChoice27").selectedOptions[0].text;bars.replaceChildren();const m=Math.max(...periods.map(t=>t[k]))
+ for(const x of periods){const a=make("i","",bars);a.style.height=(x[k]/m*82)+"%";a.title=x[0]+" · "+x[k];make("span",x[k].toFixed(metric===2?1:0),a)}
+ const item=actions[selector.selectedIndex],answer=$("actRows27"),note=$("actNote27");answer.replaceChildren();$("markTitle27").textContent=item[0]+" · "+item[1]+" 组"
+ row27(answer,"标记 / 画面变化 / 回执",`${item[2]} / ${item[3]} / ${item[4]}`);row27(answer,"核实 / 未决 / 拦截",`${item[5]} / ${item[6]} / ${item[7]}`)
+ note.classList.toggle("warn",!!item[6]);note.textContent=item[6]?"画面和回执只有一个可核对。保持未决，不发第二次。":item[7]?"操作依据失效，标记没有派发。仅凭相似外观不恢复授权。":"每个意图只标记一次，重新检查像素和独立回执后计为核实。"
+}
+$("trendChoice27").onchange=showLong27;$("act27").onchange=showLong27
+function render27(){for(const [i,id]of [[49,"cadence27"],[50,"capture27"],[51,"long27"]])$(id).hidden=active!==i;
+ if(active===49)scrollTime27();else if(active===50)compareCap27();else if(active===51)showLong27()}
+const modes28=["自动轮询","固定 60","帧事件"],widths28=[8,16,33,50,100],colors28=["#16796b","#a6641d","#5a6d7a"]
+const details28=()=>all[52].traces[$("duration28").selectedIndex][$("route28").selectedIndex]
+let focus28=0
+function choose28(n){
+ const pool=details28(),e=pool[n];focus28=n;Array.from($("dots28").children).forEach((b,k)=>b.setAttribute("aria-pressed",String(k===n)))
+ const v=$("eventText28");v.classList.toggle("warn",!e.timely);const label=e.timely?"消失前已反馈":e.hit?"发布时已经消失":"没有形成报告"
+ v.textContent=`${modes28[$("route28").selectedIndex]} · 第 ${n+1} 次，实际持续 ${e.actual.toFixed(2)} ms。${e.hit?`出现后 ${e.delay.toFixed(2)} ms 发出反馈，`:e.captured?"有画面，但":"没有采到对应帧，"}${label}。`
+}
+function redraw28(){
+ const k=$("duration28").selectedIndex,src=$("route28").selectedIndex,list=$("coverage28"),dots=$("dots28");list.replaceChildren();dots.replaceChildren()
+ $("mainTitle28").textContent=`${widths28[k]} 毫秒的提示，来得及吗？`
+ const pts=all[52].traces[k];for(const [i,data]of pts.entries()){
+  const item=make("div","",list,"bar28");make("span",modes28[i],item);const group=make("div","",item,"stack28");const counts=[data.filter(p=>p.timely).length,data.filter(p=>p.late).length,data.filter(p=>!p.hit).length]
+  for(const [j,count]of counts.entries()){const cell=make("i","",group);cell.style.width=(count/data.length*100)+"%";cell.style.background=colors28[j];cell.title=["及时","晚到","漏读"][j]+" "+count}
+  group.setAttribute("role","img");group.setAttribute("aria-label",`及时 ${counts[0]}、晚到 ${counts[1]}、漏读 ${counts[2]}`);make("b",`${counts[0]} / ${data.length}`,item)
+ }
+ const data=pts[src],reported=data.filter(p=>p.hit).length,late=data.filter(p=>p.late).length
+ $("hint28").textContent=`${modes28[src]}：有记录 ${reported} 次，其中 ${late} 次晚到，另有 ${data.length-reported} 次未报告。`
+ for(const [i,p]of data.entries()){const b=make("button",String(i+1),dots,p.timely?"":p.late?"late28":"miss28");b.title=b.ariaLabel=`第 ${i+1} 次 · ${p.timely?"及时":p.late?"晚到":"漏读"}`;b.onclick=()=>choose28(i)}
+ $("findLate28").disabled=!late;$("findMiss28").disabled=reported===data.length;choose28(0)
+}
+function jump28(which){const v=details28();for(let d=1;d<=v.length;d++){const n=(focus28+d)%v.length;if(which(v[n])){choose28(n);return}}}
+$("duration28").onchange=redraw28;$("route28").onchange=redraw28;$("findLate28").onclick=()=>jump28(e=>e.late);$("findMiss28").onclick=()=>jump28(e=>!e.hit)
+function costs28(j){const columns=[2,4,6,8],rows=all[53].sections[0].rows,chart=$("bars28");chart.replaceChildren()
+ for(const b of $("metric28").children)b.setAttribute("aria-pressed",String(+b.dataset.id===j))
+ const notes=[["6 个 9 秒窗口 · 合计","采样帧数","少检查不代表少漏读","帧事件只在有新帧到达时识别。静止负例仅有首帧；重绘相同图案也可能触发回调。","本次事件路径检查 401 帧，固定 60 检查 3,240 帧。两者均有 90 个 33–100 ms 提示及时通过。"],
+ ["首帧准备 · 中位数","从命令到基准就绪","帧事件需要额外准备","首次建立窗口采集和图形设备有成本。请先等待就绪，再让目标出现。","任务很短或只能在最后一刻开始时，固定 60 档首次准备更快。"],
+ ["每个 9 秒观察段 · 中位数","面板进程 CPU 时间","静止时减少重复处理","没有检测到目标也会检查窗口和期限。面板计时只涵盖当前进程，不含 GPU 与合成器。","任务负载取决于重绘次数；大面积持续动画未必能节约同样比例。"],
+ ["每轮末 · 中位数","面板进程私有内存","更低 CPU 伴随内存开销","WGC 的缓冲区、捕获会话与设备还需要额外内存。","不能仅用单项指标判定是否应更换默认路径。"]][j]
+ ;["units28","costTitle28","resource28","compare28","costNote28"].forEach((k,i)=>$(k).textContent=notes[i])
+ const max=Math.max(...rows.map(r=>r[columns[j]]));for(const r of rows){const v=r[columns[j]],line=make("div","",chart,"bar25");make("span",r[0],line);const b=make("i","",line,v===max?"slow25":"best25");make("span","",b).style.width=(100*v/max)+"%";make("b",v.toFixed(j?2:0)+[" 帧"," ms"," ms"," MiB"][j],line)}
+}
+for(const b of $("metric28").children)b.onclick=()=>costs28(+b.dataset.id)
+function trial28View(){const [runs,guard,ops]=all[54].sections.map(s=>s.rows),field=$("proof28"),trend=$("stress28").selectedIndex,col=[3,7,8,6][trend],bars=$("trend28");bars.replaceChildren()
+ if(!field.options.length){ops.slice(0,-1).forEach((v,j)=>field.add(new Option(v[0],j)));field.selectedIndex=8}
+ const max=Math.max(...runs.map(t=>t[col]));$("trendTitle28").textContent=$("stress28").selectedOptions[0].text
+ for(const r of runs){const b=make("i","",bars);b.style.height=(82*r[col]/max)+"%";b.title=r[0]+" · "+r[col];make("span",r[col].toFixed(trend===1?1:0),b)}
+ const selected=ops[field.selectedIndex],list=$("actionRows28");list.replaceChildren();$("actionTitle28").textContent=selected[0]
+ row27(list,"点击 / 回执",`${selected[2]} / ${selected[4]}`);row27(list,"核实 / 未决 / 拦截",`${selected[5]} / ${selected[6]} / ${selected[7]}`)
+ const n=$("actionNote28");n.classList.toggle("warn",!!selected[6]);n.textContent=selected[7]?"当前条件不支持提交，已在点击前停止。":selected[6]?"画面和独立回执不一致，保留未决，没有重复点击。":selected[8]?"回执延迟时只重新读取，不重复点击。":"操作前重新定位，再核对像素和应用回执。"
+}
+$("proof28").onchange=trial28View;$("stress28").onchange=trial28View
+function render28(){for(const [i,id]of [[52,"flash28"],[53,"use28"],[54,"long28"]])$(id).hidden=i!==active;
+ if(active===52&&!$("dots28").childElementCount)redraw28();if(active===53&&!$("bars28").childElementCount)costs28(0);if(active===54)trial28View()}
+function go(id,query=""){
+  active=id;choices.value=String(id);const spec=all[id]
+  inspectGroup(spec)
+  setupAdvisor()
+  $("readout18").hidden=id!==22
+  selected.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===id)))
+  $("heading").textContent=spec.name;$("subtitle").textContent=spec.description;$("search").value=query
+  const filter=$("filter");filter.replaceChildren(new Option(id===19?"全部建议":"全部状态",""));filter.hidden=id!==19&&!spec.sections.some(s=>s.header.includes("状态"))
+  filter.setAttribute("aria-label",id===19?"按建议筛选":"按状态筛选")
+  if(!filter.hidden)for(const v of id===19?new Set(spec.sections[0].rows.map(row=>row[2])):statuses)filter.add(new Option(v,v))
+  const panel=$("stats");panel.replaceChildren();panel.hidden=!spec.metrics
+  for(const [title,val] of spec.metrics??[]){const tile=make("div","",panel,"metric");make("span",title,tile);make("b",val,tile)}
+  refresh()
+}
+function refresh(){
+  const content=$("content"),filter=$("filter").value,q=$("search").value.trim().toLowerCase();content.replaceChildren();let total=0,shown=0
+  for(const section of all[active].sections){
+    const {title,header,formats,rows,note,highlight}=section,idx=active===19?2:header.indexOf("状态")
+    const valid=rows.map((row,index)=>({row,index})).filter(({row})=>(!filter||idx<0||row[idx]===filter)&&(!q||[title,...row,...row.map((v,k)=>format(v,formats[k]))].join(" ").toLowerCase().includes(q)))
+    total+=rows.length;shown+=valid.length;if(!valid.length)continue
+    const box=make("section","",content,"box");make("h3",title,box)
+    const view=make("div","",box,"scroll");view.tabIndex=0;view.setAttribute("aria-label",title)
+    const table=make("table","",view,(active>=1&&active<=9)||active===13?"wide":active===19?"wide advice":active===20||active>=22?"wide":"");table.setAttribute("aria-label",title)
+    const tr=table.createTHead().insertRow();header.forEach((h,k)=>{const th=make("th",h,tr,formats[k]!=="s"?"numeric":"");th.scope="col"})
+    const body=table.createTBody()
+    for(const {row,index} of valid){
+      const line=body.insertRow();if(index===highlight)line.className="highlight"
+      row.forEach((v,k)=>{const cell=line.insertCell();cell.className=formats[k]!=="s"?"numeric":""
+        if((active===13||active===19)&&k===0){const jump=make("button",v,cell,"mini");jump.onclick=()=>{go(({A:1,N:2,B:4,M:5})[v[0]],v);$("heading").scrollIntoView()}} else if((header[k]==="计划"||header[k]==="证据")&&/^[RE][0-9]{2,3}$/.test(v)){const jump=make("button",v,cell,"mini");jump.onclick=()=>{go(v[0]==="R"?6:8,v);$("heading").scrollIntoView()}}
+        else if(active===19&&k===2){make("span",v,cell,"ver")} else if(header[k]==="相对路径"){const link=make("a",v,cell);link.href=v}
+        else if(header[k]==="状态"||statuses.includes(v)){make("span",v,cell,"tag "+(v==="已实测"||v==="已接入"?"ok":"partial"))}
+        else cell.textContent=format(v,formats[k])
+      })
+    }if(note)make("p",note,box)
+  }
+  $("count").textContent=shown?`显示 ${shown} / ${total} 行` : "当前没有符合条件的记录，请调整关键词或清除筛选。"
+  select18()
+  update19()
+  route20()
+  view21()
+  render22()
+  turn23()
+  render24()
+  render25()
+  render26()
+  render27()
+  render28()
+}
+$("search").oninput=refresh;$("filter").onchange=refresh;$("clear").onclick=()=>go(active);$("print").onclick=()=>window.print();go(52)
+</script></body></html>

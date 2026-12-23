@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Pulse 21 · 进度与实测速览</title>
+<style>
+:root{color-scheme:light;--bg:#eef3f5;--ink:#102f45;--muted:#506a7c;--line:#d9e4e8;--brand:#086a60;--accent:#13776b;--tint:#daf2eb;--paper:#fff;--stripe:#f5f8fa;--navy:#15384f;--link:#105a94;--warn:#8c4f10;--amber:#fff2dc}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101f2b;--ink:#e5eff4;--muted:#abc3d1;--line:#365162;--brand:#8be1cd;--accent:#75d5c2;--tint:#143f3e;--paper:#172f40;--stripe:#1a3546;--navy:#20455e;--link:#8bc8f5;--warn:#ffc780;--amber:#503820}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1230px;padding:21px 25px 30px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,32px);line-height:1.4;margin:10px 0 4px}h2{font-size:19px;color:var(--ink)}p,small,footer{color:var(--muted)}header,.title,.actions,.toolbar,nav,.tools,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.title,.toolbar{justify-content:space-between}header b{font-size:14px;letter-spacing:3px;color:var(--brand)}header span{color:var(--muted);font-size:14px}
+button,select,input{background:var(--paper);color:var(--ink);font:inherit;border:1px solid var(--line);padding:8px 13px;border-radius:9px;max-width:100%}button,select,a{cursor:pointer}button:hover,select:hover{border-color:var(--brand)}button[aria-pressed=true],button.solid{background:var(--brand);color:var(--paper);border-color:var(--brand);font-weight:700}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{margin-top:20px;gap:7px}nav button{font-size:14px;padding:7px 12px}nav select{font-size:14px;margin-left:auto}.actions a,.actions button{color:var(--brand);font-weight:650;text-decoration:none;font-size:14px}a{color:var(--link)}.toolbar{margin:18px 0 12px}.toolbar p{font-size:14px;margin-top:2px}.tools{gap:6px}input{width:202px}#count{font-size:13px;color:var(--muted)}.tools input,.tools button,.tools select{font-size:14px}#subtitle{max-width:720px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}.box h3{padding:15px 18px 11px;font-size:16px}.box p{font-size:14px;padding:12px 18px}.scroll{width:100%;overflow:auto;max-height:64vh;overscroll-behavior:contain}table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:14px}th,td{padding:10px 13px;vertical-align:middle;line-height:1.5;border-bottom:1px solid var(--line)}th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}tr:nth-child(even){background:var(--stripe)}tr:hover{background:var(--tint)}td:first-child{font-weight:650}td{overflow-wrap:anywhere}.numeric{white-space:nowrap;text-align:right}.label{white-space:nowrap}.highlight{color:var(--brand);font-weight:700}tr.highlight{background:var(--tint)}.wide{min-width:1020px}.wide td:nth-child(2){min-width:132px;font-weight:600}.wide td:first-child{min-width:65px}.wide td:nth-last-child(3){min-width:185px}.mini{padding:1px 5px;font-size:14px;text-decoration:underline;background:none;border:none;color:var(--link);white-space:nowrap;font-weight:600}
+.tag{padding:3px 7px;font-size:13px;white-space:nowrap;border-radius:6px;font-weight:650;background:var(--stripe);display:inline-block}.ok{color:var(--brand);background:var(--tint)}.partial{color:var(--warn);background:var(--amber)}.info{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.metric{border-radius:12px;padding:12px 15px;background:var(--paper);border:1px solid var(--line)}.metric b{font-size:25px;display:block;color:var(--ink)}.metric span{font-size:13px;color:var(--muted)}.metric:last-child b{color:var(--brand)}footer{font-size:13px;margin-top:17px}[hidden]{display:none!important}
+@media(max-width:800px){main{padding:14px}.info{grid-template-columns:repeat(2,1fr)}nav select{margin-left:0}.box h3{padding:12px}.box p{padding:10px 12px}th,td{padding:8px 10px}.scroll{max-height:62vh}.scroll table{min-width:760px}.scroll table.wide{min-width:1030px}td:first-child,th:first-child{position:sticky;left:0}td:first-child{background:var(--paper);z-index:1;max-width:145px;white-space:normal}tr.highlight td:first-child{background:var(--tint)}th:first-child{z-index:3}.actions{margin-top:8px}nav button{padding:6px 9px}.tools{width:100%}.tools input{min-width:120px;flex:1}.metric{padding:10px 12px}.metric b{font-size:21px}}
+@media print{body,main{background:white;color:black;margin:0;padding:0}.actions,nav,.tools,footer{display:none}.scroll{overflow:visible;max-height:none}th,td{position:static;font-size:9pt;padding:6px}th{color:black}table.wide{min-width:0}.box{border-radius:0;overflow:visible}tr{break-inside:avoid}}
+.inspector{margin:10px 0 18px;padding:13px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px}.inspector label{font-weight:650;color:var(--ink)}.inspector select{font-size:14px;margin-left:12px;padding:6px 10px}.inspector p{margin-top:6px;font-size:14px}.inspector strong{color:var(--brand);margin-left:14px;white-space:normal}.inspector .sample{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.sample span{font-size:13px;border-radius:5px;padding:4px 9px;color:var(--brand);background:var(--tint)}
+@media(max-width:600px){.inspector strong{display:block;margin:9px 0 0}.inspector{padding:12px}.inspector select{max-width:62%}}@media print{.inspector{display:none}}
+.advisor{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:15px}.advisor .inputs{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--stripe);padding:12px 18px}.inputs label{font-size:14px;font-weight:600}.inputs select{margin-left:8px;max-width:360px;font-weight:600;font-size:14px}.advisor article{padding:16px 19px}.advisor h3{font-size:18px}.advisor .action{font-size:14px;color:var(--brand);font-weight:700}.duo{display:grid;grid-template-columns:repeat(3,1fr);gap:21px;margin:13px 0 4px}.duo h4{font-size:14px;margin:0 0 4px;color:var(--brand)}.duo p{color:var(--ink);font-size:14px}.advisor .range{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.advisor input{padding:0;accent-color:var(--brand);width:170px}.value{font-size:14px;color:var(--brand);font-weight:bold}.advisor .bar{display:flex;gap:10px;align-items:center;margin-top:10px}.bar label{min-width:90px;font-size:14px}.bar .rail{flex:1;height:11px;border-radius:4px;background:var(--stripe)}.rail b{display:block;background:var(--brand);height:100%;border-radius:4px}.bar.loss b{background:#d17c38}.bar .val{width:68px;text-align:right}.subtle{font-size:13px;margin-top:9px}.advice .ver{border-radius:6px;background:var(--tint);color:var(--brand);padding:3px 7px;font-size:13px;white-space:nowrap}.advice td:nth-child(2){width:14%}.advice td:nth-child(3){width:10%;white-space:nowrap}.advice td:nth-last-child(1){min-width:70px}.advice td:nth-child(5){width:25%} .advice td{font-size:14px}.advice td:nth-child(4){width:23%}
+@media(max-width:810px){.duo{grid-template-columns:1fr;gap:11px}.inputs select{display:block;margin:4px 0 0;max-width:100%;width:100%;min-width:0}.inputs label{min-width:0;max-width:100%}.advisor .inputs{padding:10px 13px}.advisor article{padding:14px}.advice td{font-size:13px}.bar .val{width:51px}.advisor .range input{width:154px}}
+@media print{.advisor .inputs{display:none}.advisor article{padding:4px}.duo p{font-size:10pt}}
+.live-panel{margin:15px 0 21px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}.pickers{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;padding:13px 18px;background:var(--stripe)}.pickers label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px}.pickers select{font-size:14px;padding:5px 9px}.comp{display:grid;grid-template-columns:1.16fr 1fr;gap:0;align-items:center}.comp section{min-width:0;padding:17px 23px}.comp section+section{border-left:1px solid var(--line)}.compare-title{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:12px}.compare-title b{font-size:16px}.compare-title em{font-style:normal;font-size:13px;color:var(--muted)}.track18{height:10px;border-radius:3px;overflow:hidden;background:var(--stripe)}.track18 span{display:block;height:100%;background:#12917e}.track18.reference span{background:#627e99}.track18+.compare-title{margin-top:13px}.delta18{font-size:23px;font-weight:700;line-height:1.3;color:var(--brand)}.delta18[data-negative=true]{color:var(--warn)}.comp p{font-size:14px;line-height:1.5;color:var(--ink);margin-top:8px}.extra18{background:var(--stripe);font-size:13px;padding:9px 18px;color:var(--muted)}.extra18 a{color:var(--link);font-weight:650;margin-left:5px;white-space:nowrap}.pickers input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}.selected-path td{background:var(--tint)}.selected-path td:first-child{color:var(--brand);font-weight:bold}td.numeric{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.comp{grid-template-columns:1fr}.comp section{padding:14px}.comp section+section{border:0;border-top:1px solid var(--line)}.pickers{padding:13px;gap:9px}.pickers label{font-size:13px;min-width:0;flex-wrap:wrap;gap:5px}.pickers select{font-size:13px;max-width:100%;padding:6px}.delta18{font-size:20px}.compare-title{flex-wrap:wrap;gap:2px 12px}.extra18{padding:10px 14px}.compare-title b{font-size:15px}}
+@media print{.pickers{display:none}.live-panel{break-inside:avoid}.comp section{padding:8px}.delta18{font-size:14pt}.extra18 a{display:none}}
+.timeline19{padding:16px 20px 10px}.audio-line{display:grid;grid-template-columns:75px minmax(0,1fr) 180px;align-items:center;gap:14px;margin:10px 0}.audio-line span{font-weight:600}.strip19{height:18px;position:relative;border-radius:4px;background:repeating-linear-gradient(to right,var(--line) 0px,var(--line) 1px,transparent 1px,transparent calc(100% / 6)),var(--stripe)}.strip19 i{height:100%;display:block;position:absolute;border-radius:4px;background:#617f9a}.strip19.window i{background:#ca8344}.strip19.fine i{background:#12917e}.strip19 em{font-size:12px;color:var(--muted);padding-left:10px}.audio-line small{font-size:13px;text-align:right}.axis19{display:flex;justify-content:space-between;font-size:12px;margin:0 194px 0 89px;color:var(--muted)}.timeline19 p{color:var(--ink);margin:12px 0 4px}.comp .meter-caption{font-size:12px;color:var(--muted);margin-top:9px}.live-panel select{max-width:100%}.live-panel h3{margin:0 0 10px;font-size:17px}.live-panel h3 span{font-size:14px;font-weight:500;color:var(--muted)}
+@media(max-width:680px){.audio-line{grid-template-columns:65px 1fr;gap:3px 7px;margin:7px 0}.audio-line small{grid-column:2;text-align:left;font-size:12px;color:var(--muted)}.axis19{margin:0 0 0 72px}.timeline19{padding:12px}.audio-line span{font-size:13px}.live-panel .pickers label{max-width:100%}}
+.witness{padding:15px 18px;display:grid;grid-template-columns:186px 1fr;gap:14px 27px;align-items:center}.map20{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:186px}.map20 span{border-radius:6px;background:var(--stripe);border:1px solid var(--line);font-size:14px;height:36px;display:flex;align-items:center;justify-content:center}.map20 .found{box-shadow:inset 0 0 0 3px #c48130}.map20 .actual{background:var(--brand);color:var(--paper);font-weight:bold}.map20 .match{box-shadow:inset 0 0 0 3px #e3a350}.witness h3{margin:0 0 6px;font-size:18px}.witness p{font-size:14px;margin:4px 0}.legend20{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px}.legend20 span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px;background:var(--brand)}.legend20 span:nth-child(2):before{background:transparent;box-shadow:inset 0 0 0 2px #c48130}.witness input{width:100%;accent-color:var(--brand);display:block;padding:0;margin:12px 0}.witness article{min-width:0}.witness strong{color:var(--brand)}.compact20{font-size:14px;padding:5px 12px}.strip19.boost i{background:#108f86}.strip19.baseline i{background:#d18a42}.witness .tiny20{font-size:13px;color:var(--muted)}.sp20{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.sp20 .compact20{margin-left:auto}
+@media(max-width:680px){.witness{grid-template-columns:1fr;gap:8px;padding:12px}.map20{width:154px;justify-self:center}.map20 span{height:29px}.sp20 .compact20{margin:0}.witness h3{font-size:16px}}
+.lab21{margin:12px 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}.texture21{display:grid;grid-template-columns:minmax(400px,1.08fr) 1fr;gap:24px;padding:18px 20px;align-items:center}.texture21 h3{font-size:18px;margin:0 0 8px}.texture21 p{margin:6px 0;font-size:14px;color:var(--ink)}.cells21{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}.cells21 figure{margin:0}.cells21 canvas{background:#18202a;image-rendering:pixelated;display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:6px}.cells21 figcaption{text-align:center;font-size:13px;margin-top:5px;color:var(--muted)}.code21{color:var(--brand);font-weight:650}.alt21{font-size:13px;color:var(--muted);padding:10px 20px;background:var(--stripe)}.alt21 a{margin-left:8px}.lab21 .pickers{gap:9px 15px}.lab21 .pickers label{min-width:0;max-width:100%}.lab21 .pickers select{min-width:0;max-width:100%}.lab21 .pickers button{padding:6px 10px}.track18.caution span{background:#cf8037}.lab21 .compare-title{margin-bottom:5px}
+@media(max-width:850px){.texture21{grid-template-columns:1fr;padding:12px;gap:10px}.cells21{max-width:600px;gap:6px}.cells21 figcaption{font-size:12px}.texture21 h3{font-size:16px}.alt21{padding:10px 12px}.lab21 .pickers select{padding:5px}.lab21 .pickers label{flex-wrap:wrap}}
+</style></head><body><main>
+<header><b>PULSE　/　21</b><span>2026-12-21　·　34 张表　·　离线可查</span></header>
+<div class="title"><div><h1>跨帧外观复核与操作回读</h1><p>切换图案和分辨率，看哪些细节能区分目标，哪些情况必须停止。</p></div>
+<div class="actions"><a href="Pulse_实施进度总表_21.xlsx">打开 Excel ↗</a><button id="print">打印本表</button></div></div>
+<nav aria-label="重点表格" id="nav"></nav><div id="stats" class="info"></div>
+<section id="inspect21" class="lab21" hidden aria-label="查看同一分镜的三种真实局部">
+ <div class="pickers"><label>场景<select id="scenario21"><option value="near">微小纹理差异</option><option value="replace">同位换图</option><option value="twin">相同副本</option><option value="occlusion">遮挡</option><option value="relocate">换格</option><option value="steady">原位</option></select></label>
+  <label>片段<select id="sample21"></select></label><label>分辨率<select id="scale21"><option value="fine">48 × 36 原纹理</option><option value="coarse">8 × 6 粗图</option></select></label><button id="next21">下一段</button></div>
+ <div class="texture21"><div id="tiles21" class="cells21"></div><article aria-live="polite"><h3 id="why21"></h3><p id="outcome21"></p><p id="stamp21"></p><p id="scope21"></p></article></div>
+ <div class="alt21">放大的是自绘窗口实际录到的灰度像素。比较的是历史外观，不能据此确认业务身份。<a href="../pulse-ui-lab/object-feedback/README.zh.md">查看判据 ↗</a></div>
+</section>
+<section id="voicePanel21" class="lab21" hidden aria-label="声音条件下的误报与漏检">
+ <div class="pickers"><label>批次<select id="noiseBatch21"><option value="first">首批</option><option value="second">复验</option></select></label><label>背景<select id="noiseMode21"><option value="clean">原声</option><option value="white" selected>6 dB 白噪</option><option value="colored">6 dB 变噪</option><option value="bursts">6 dB 突发声</option></select></label></div>
+ <div class="comp" aria-live="polite"><section id="audioMeters21"></section><section><div class="delta18" id="audioNet21"></div><p id="audioCause21"></p><p id="audioLimit21"></p></section></div>
+ <div class="alt21">补充试验另选 224 条录音。每组语音 56 条、未知 56 条，原声与叠噪共用素材。</div>
+</section>
+<section id="actPanel21" class="lab21" hidden aria-label="逐组查看模拟事务结果"><div class="pickers"><label>故障条件<select id="failure21"></select></label></div><div class="comp"><section><div id="summaryTx21" class="delta18"></div><p id="countsTx21"></p></section><section aria-live="polite"><p id="responseTx21"></p><p id="boundTx21"></p></section></div></section>
+<section class="live-panel" id="sample20" hidden aria-label="跟随建议逐帧复盘">
+ <div class="pickers"><label>批次<select id="split20"><option value="first">首批</option><option value="second">复验</option></select></label>
+ <label>场景<select id="scene20"><option value="edge">边缘反馈</option><option value="reverse">反向填充</option><option value="move" selected>目标换位</option><option value="distractor">无关动画</option></select></label>
+ <label>试验组<select id="run20"></select></label><button id="prev20" class="compact20">上一帧</button><button id="next20" class="compact20">下一帧</button></div>
+ <div class="witness"><div class="map20" id="grid20" aria-label="位置真值与估计反馈格"></div>
+ <article aria-live="polite"><div class="sp20"><h3 id="summary20"></h3><button class="compact20" id="jump20">跳到换位</button></div>
+ <div class="legend20"><span>测试窗目标位置</span><span>本帧建议跟随格</span></div>
+ <input id="frame20" type="range" aria-label="选择观察帧" min="0" step="1" value="0"><p id="record20"></p><p class="tiny20" id="explain20"></p></article></div>
+ <div class="extra18">编号来自 4×4 预览格。填色标出目标所在位置，不代表灯亮。空白候选表示退回固定采样。<a href="../pulse-ui-lab/feedback-loop/README.zh.md">核对原始测量 ↗</a></div>
+</section>
+<section class="live-panel" hidden id="noise20" aria-label="不同噪声下的局部人声定位">
+ <div class="pickers"><label>合成样本<select id="word20"></select></label><label>信噪比<select id="level20"><option value="18">18 dB</option><option value="6" selected>6 dB</option><option value="0">0 dB</option></select></label><button class="compact20" id="more20">下一个样本</button></div>
+ <div class="timeline19" aria-live="polite"><div id="bands20"></div><div class="axis19"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div><p id="outcome20"></p></div>
+ <div class="extra18">下方表格中的公开录音与上面的合成词实验分开计分。缺少时间区间不等于没有人声。</div></section>
+<section class="live-panel" id="r19" hidden aria-label="自动与对照策略比较">
+  <div class="pickers"><label>批次<select id="split19"><option value="0">首批</option><option value="1">复验</option></select></label>
+    <label>场景<select id="condition19"><option value="all">全部场景</option><option value="colored">改色</option><option value="reverse">反向移位</option><option value="jump">换速与短暂遮挡</option><option value="unrelated">无关动画</option></select></label>
+    <label>对照<select id="against19"><option value="fixed80">固定 80 ms</option><option value="periodic">第 18 版周期</option></select></label>
+    <label><input type="checkbox" id="strict19">查看三次确认复验</label>
+  </div>
+  <div class="comp" aria-live="polite"><section id="meter19"></section><section><div class="delta18" id="delta19"></div><p id="gain19"></p><p id="scope19"></p></section></div>
+  <div class="extra18"><span id="tip19"></span><a href="../pulse-ui-lab/auto-observe/README.zh.md">看验收条件 ↗</a></div>
+</section>
+<section class="live-panel" id="voice19" hidden aria-label="语音定位对比">
+  <div class="pickers"><label>合成词样本<select id="word19"></select></label><label>信噪比<select id="snr19"><option value="18">18 dB</option><option value="6">6 dB</option></select></label><button id="next19">下一个样本</button></div>
+  <div class="timeline19" aria-live="polite"><div id="lines19"></div><div class="axis19"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div><p id="summary19"></p></div>
+  <div class="extra18">同一词在两档噪声下的区间对照。重合度＝时间交集 ÷ 并集，未检测到记零。只含时间位置，不含录音。</div>
+</section>
+<section class="live-panel" id="readout18" aria-label="实时策略配对比较" hidden>
+ <div class="pickers">
+  <label>批次<select id="batch18"><option value="0">首批 · 128 个</option><option value="1" selected>复验 · 137 个</option></select></label>
+  <label>候选<select id="arm18"><option value="periodic">周期预测</option><option value="event">事件双速</option></select></label>
+  <label>对照<select id="ref18"><option value="fixed80">固定 80 ms</option><option value="duplex">单速 Dual1</option></select></label>
+  <label><input id="same18" type="checkbox">截到同样帧数</label>
+ </div>
+ <div class="comp" aria-live="polite"><section id="meters18" aria-label="50 毫秒内命中率"></section>
+  <section><div class="delta18" id="diff18"></div><p id="why18"></p><p id="ci18"></p></section>
+ </div>
+ <div class="extra18"><span id="caption18"></span><a href="../pulse-ui-lab/live-advisors/README.zh.md">查看计分说明 ↗</a></div>
+</section>
+<section id="opportunity" class="advisor" hidden>
+<div class="inputs"><label><span id="candidateLabel">候选方案</span><select id="choice" aria-label="选择候选或配对"></select></label>
+<div id="penaltyBox" hidden><label class="range">漏检代价<input type="range" id="penalty" min="50" max="600" value="300" step="10" aria-label="每个漏检的代价（毫秒）"><output class="value" id="penaltyValue">300 ms</output></label></div>
+<button id="restore" hidden>恢复 300 ms</button></div>
+<article aria-live="polite"><div class="title"><h3 id="choiceHeading"></h3><span class="action" id="suggest"></span></div>
+<div class="duo" id="explain"></div><div id="bars"></div><p id="note17" class="subtle"></p></article></section>
+<section id="walk" class="inspector" hidden><label for="scenario">按场景复盘</label><select id="scenario"></select><strong id="verdict"></strong><p id="detail" aria-live="polite"></p><div class="sample" id="sample"></div></section>
+<div class="toolbar"><div><h2 id="heading"></h2><p id="subtitle"></p></div>
+<div class="tools"><input id="search" type="search" aria-label="在当前表中搜索" placeholder="在当前表中搜索"><select id="filter" aria-label="按状态筛选"></select><button id="clear">清除</button></div></div>
+<div id="count" aria-live="polite"></div><div id="content"></div>
+<footer>实测来自独立宿主、测试应用或明确标注的回放。进度表的 B、A、N、M 是不同视角，数量不能相加。浏览本页无需安装软件；外部资料链接使用同目录的项目文件。</footer>
+</main><script>
+const all=/* TABLE_DATA */null
+const $=id=>document.getElementById(id)
+function make(tag,txt,parent,cls=""){const e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e}
+const main=[31,32,33,28,25,0,2,7];let active=31
+const selected=new Map();for(const id of main){const b=make("button",all[id].name.slice(3),$("nav"));b.onclick=()=>go(id);selected.set(id,b)}
+const choices=make("select","",$("nav"));choices.setAttribute("aria-label","全部工作表");choices.id="pages"
+all.forEach((item,i)=>choices.add(new Option(item.name,i)));choices.onchange=()=>go(+choices.value)
+const statuses=["已实测","已接入","部分实现","仅实验","待实现","受条件限制"]
+const format=(n,f)=>f==="c"&&typeof n==="number"?neat(n):f==="d"?n.toFixed(4):f==="p"?(n*100).toFixed(1)+"%":f==="i"?n.toLocaleString("en-US"):n
+const reasonLabel={skill:"读数通过",identity:"身份不符",unavailable:"来源不完整",conflict:"状态不符",deadline:"超过时限",stale:"版本或读数过期",limit:"检查次数用尽"}
+function showTrace(index){
+  const detail=all[active].trace[index],area=$("sample");area.replaceChildren()
+  if(active===16){
+    const [name,n,falsePass,stopped,calls,total,reason]=detail
+    $("verdict").textContent=reasonLabel[reason]
+    $("detail").textContent=`${name}：共 ${n} 条。只看末帧时误放 ${falsePass} 条；整链通过 ${n-stopped} 条，交还 ${stopped} 条。`
+    for(const txt of [`逐步调用 ${calls} 次`,`整链调用 ${total} 次`,"只读，不执行写入"])make("span",txt,area)
+  }else{
+    const rows=detail.slice(1);$("verdict").textContent=reasonLabel[rows[0].reason]
+    $("detail").textContent=`${detail[0]}：${rows.length} 次。以下为每次复查实际读数次数和工具内耗时，包含等待。`
+    for(const r of rows)make("span",`${r.repeat} · ${r.checks} 读 / ${r.elapsedMs} ms`,area)
+  }
+}
+function inspectGroup(spec){
+  $("walk").hidden=!spec.trace;if(!spec.trace)return
+  const pick=$("scenario");pick.replaceChildren();spec.trace.forEach(([label],i)=>pick.add(new Option(label,i)))
+  pick.selectedIndex=active===16?3:1;pick.onchange=()=>showTrace(pick.selectedIndex);showTrace(pick.selectedIndex)
+}
+const neat=n=>Number(n.toFixed(2)).toLocaleString("zh-CN",{maximumFractionDigits:2})
+function showChoice(){
+  if(active!==19&&active!==20)return
+  const i=$("choice").selectedIndex,detail=$("explain"),bars=$("bars");detail.replaceChildren();bars.replaceChildren()
+  function item(k,v){const a=make("div","",detail);make("h4",k,a);make("p",v,a)}
+  if(active===19){
+    const [id,name,op,advantage,limit,next,ref]=all[19].sections[0].rows[i]
+    $("choiceHeading").textContent=`${id} · ${name}`;$("suggest").textContent=op
+    item("有何优势",advantage);item("为何未全面替换",limit);item("差距怎么补",next)
+    $("note17").textContent="";const jump=make("button",ref+" · 查看核验依据",$("note17"),"mini");jump.onclick=()=>go(8,ref)
+    const best={N15:"N15 新复验 · 优化 / PLL",N16:"N16b · hybrid / learned",N14:"N14b · residual / fixedStep",N17:"N17b · resnet-gru / prior08",N08:"N08 新复验 · Dual2 / Dual1",N12:"N12 · dual1 / pre1"}
+    const k=all[20].compare.findIndex(v=>best[id]?v.label===best[id]:v.label.startsWith(id))
+    if(k>=0){
+      const button=make("button","试算漏检代价 →",$("note17"),"mini")
+      button.onclick=()=>{go(20);$("choice").selectedIndex=k;showChoice()}
+    }
+    return
+  }
+  const s=all[20].compare[i],fee=Number($("penalty").value)
+  $("penaltyValue").textContent=fee+" ms"
+  const cost=s.delta+(fee-300)*(s.price["500"]-s.price["100"])/400
+  const both=s.sharedLag,eq=s.breakEven
+  $("choiceHeading").textContent=s.label;$("suggest").textContent=Math.abs(cost)<.005?"基本相同":`候选平均代价${cost>0?"高":"低"} ${Math.abs(cost).toFixed(2)} ms`
+  item("相对指定基线",`${s.n} 个事件，每种子平均净${s.net>=0?"增":"失"} ${neat(Math.abs(s.net))} 个。`)
+  item("共同命中的代价",`两者都命中时，候选平均${both>0?"晚":"早"} ${neat(Math.abs(both))} ms。`)
+  item("盈亏平衡点",eq!=null&&eq>0?`每漏一次折价约 ${neat(eq)} ms 时两法平均代价相同。`:"在正的漏检罚值下没有反转点。")
+  for(const [name,val,cls] of [["候选补回",s.win,""],["反向丢失",s.loss,"loss"]]){
+    const bar=make("div","",bars,"bar "+cls);make("label",name,bar);const b=make("b","",make("div","",bar,"rail"));b.style.width=(100*val/Math.max(1,s.win,s.loss))+"%";make("span",neat(val),bar,"val")
+  }
+  const amount=s.uniqueInSet===undefined?"新批次只做指定基线对照。":`本组所有同预算策略中，仅该候选命中 ${neat(s.uniqueInSet)} 个。`
+  $("note17").textContent=amount+` 300 ms 时的 95% 区间为 [${s.ci95[0].toFixed(2)}, ${s.ci95[1].toFixed(2)}] ms。滑块只重算均值，表内区间不变。`
+}
+function setupAdvisor(){
+  const on=active===19||active===20;$("opportunity").hidden=!on;if(!on)return
+  const paired=active===20;$("candidateLabel").textContent=paired?"候选 / 对照":"候选方案"
+  const box=$("choice");box.replaceChildren();$("penaltyBox").hidden=!paired;$("restore").hidden=!paired
+  const names=paired?all[20].compare.map(r=>r.label):all[19].sections[0].rows.map(r=>r[0]+" · "+r[1])
+  names.forEach((name,j)=>box.add(new Option(name,j)));box.selectedIndex=paired?names.findIndex(n=>n.startsWith("N15 · residual")):0
+  box.onchange=showChoice;$("penalty").oninput=showChoice;$("restore").onclick=()=>{$("penalty").value="300";showChoice()};showChoice()
+}
+const liveNames={periodic:"周期预测",event:"事件双速",fixed80:"固定 80 ms",duplex:"单速 Dual1"}
+function select18(){
+  if(active!==22)return
+  const idx=+$("batch18").value,mode=$("same18").checked?"equalPrefix":"native"
+  const row=all[22].measurements[idx][mode],a=$("arm18").value,b=$("ref18").value
+  const compare=row.comparisons[a+"-"+b],ci=compare.timelyPP,box=$("meters18")
+  box.replaceChildren()
+  for(const id of [a,b]){
+    const entry=row.arms[id],rate=100*entry.timely/entry.events,head=make("div","",box,"compare-title")
+    make("b",liveNames[id]+" · "+rate.toFixed(1)+"%",head)
+    make("em",`${entry.timely}/${entry.events} 个及时 · ${entry.reads} 帧`,head)
+    const fill=make("div","",box,"track18"+(id===b?" reference":""));make("span","",fill).style.width=rate+"%"
+  }
+  $("diff18").textContent=ci.delta===0?"50 ms 内命中率相同":`及时率${ci.delta>0?"高":"低"} ${Math.abs(ci.delta).toFixed(2)} 个百分点`
+  $("diff18").dataset.negative=String(ci.delta<0)
+  const diff=compare.gain-compare.loss
+  $("why18").textContent=`补回 ${compare.gain} 个，反向丢失 ${compare.loss} 个，${diff===0?"净增为零":(diff>0?"净增 ":"净少 ")+Math.abs(diff)+" 个"}。`
+  const [lo,hi]=ci.ci95
+  $("ci18").textContent=`95% 区间 [${lo.toFixed(2)}, ${hi.toFixed(2)}] 个百分点。`+(lo>0?"本批支持改善。":hi<0?"本批支持下降。":"区间包含零，差异仍不确定。")
+  $("caption18").textContent=mode==="native"?"每组分别实采，四种方案共用相同取帧额度。及时指 50 ms 内发布且提示灯尚未熄灭。":"等帧诊断：保留同组最少的读数个数，末帧可能被截去，仍按全部信号计分。"
+  for(const tr of document.querySelectorAll(".selected-path"))tr.classList.remove("selected-path")
+  const label=(idx?"复验":"首批")+" · "+liveNames[a]
+  for(const tr of document.querySelectorAll("#content tbody tr")){
+    if(tr.cells[0].textContent===label&&tr.closest("section").querySelector("h3").textContent.startsWith(mode==="native"?"实际运行":"等帧诊断"))tr.classList.add("selected-path")
+  }
+}
+for(const id of ["batch18","arm18","ref18","same18"])$(id).onchange=select18
+const formatRate19=(a,b)=>(100*a/b).toFixed(1)+"%"
+function update19(){
+  const current=active===25,voice=active===27;$("r19").hidden=!current;$("voice19").hidden=!voice
+  if(voice){drawVoice19();return}if(!current)return
+  const strict=$("strict19").checked,k=$("condition19").value,idx=+$("split19").value
+  const sel=$("against19");sel.parentElement.hidden=strict
+  const a=strict?"guard":"auto",b=strict?"auto":sel.value,labels={guard:"三次确认",auto:"自动采样",periodic:"第 18 版周期",fixed80:"固定 80 ms"}
+  const dataset=all[25][strict?"guard":"main"][idx],slice=k==="all"?dataset.native:dataset.conditions[k]
+  const panel=$("meter19");panel.replaceChildren()
+  for(const key of [a,b]){
+    const v=slice.arms[key],rate=formatRate19(v.timely,v.events),header=make("div","",panel,"compare-title")
+    make("b",labels[key]+" · "+rate,header);make("em",`${v.timely}/${v.events} 个及时 · ${v.reads} 帧`,header)
+    const rail=make("div","",panel,"track18"+(key===b?" reference":""));make("span","",rail).style.width=rate
+  }
+  const left=slice.arms[a],right=slice.arms[b],n=left.timely-right.timely
+  const gap=100*n/left.events;$("delta19").dataset.negative=String(gap<0)
+  $("delta19").textContent=n?`及时率${n>0?"高":"低"} ${Math.abs(gap).toFixed(2)} 个百分点`:"两种方案及时率相同"
+  if(k==="all"){
+    const d=slice.comparisons[a+"-"+b],interval=d.timelyPP.ci95
+    $("gain19").textContent=`补回 ${d.gain} 个，反向丢失 ${d.loss} 个，净${n>=0?"增":"少"} ${Math.abs(n)} 个。`
+    $("scope19").textContent=`整组配对 95% 区间 [${interval[0].toFixed(2)}, ${interval[1].toFixed(2)}] 个百分点。`
+  }else{
+    const v=strict?`三次确认跟随 ${left.tracked}/${left.reads} 次，原法 ${right.tracked}/${right.reads} 次。`:`自动跟随 ${slice.tracked}/${slice.decisions} 次，失去关联 ${slice.drops} 次。`
+    $("gain19").textContent=v
+    $("scope19").textContent=k==="unrelated"?"此处亮条与目标无关，跟随次数越少越好。与误读分别计数。":`单类只有 ${strict?3:4} 组，不能据此判断总体优劣。`
+  }
+  $("tip19").textContent=strict?"补充试验另用 48 次实采。三次确认减少误跟随，但复验损失 22 个及时目标，未采用。":"主试验 96 次实采。目标格与周期指示分开。50 ms 内发布且信号仍有效才算及时。"
+}
+function drawVoice19(){
+  const field=$("word19"),noise=+$("snr19").value,rows=all[27].examples.filter(r=>r.snr===noise)
+  if(!field.options.length)rows.forEach((r,i)=>field.add(new Option(`词 ${String(r.word+1).padStart(2,"0")} · 语速 ${r.rate}`,i)))
+  const r=rows[field.selectedIndex],slot=$("lines19");slot.replaceChildren()
+  for(const [name,values,cls] of [["插入真值",[{startMs:r.start,endMs:r.end}],"truth"],["检测窗",r.coarse,"window"],["能量细化",r.intervals,"fine"]]){
+    const row=make("div","",slot,"audio-line");make("span",name,row);const track=make("div","",row,"strip19 "+cls)
+    for(const segment of values){const bar=make("i","",track);bar.style.left=segment.startMs/30+"%";bar.style.width=(segment.endMs-segment.startMs)/30+"%"}
+    const txt=values.map(s=>`${Math.round(s.startMs)}–${Math.round(s.endMs)} ms`).join("，")
+    make("small",txt||"无支持区间",row)
+  }
+  $("summary19").textContent=`时间重合度 ${formatRate19(r.raw.iou,1)} → ${formatRate19(r.refined.iou,1)}。`+(!r.raw.detected?"这个样本没有检测到与插入位置重叠的语音。":"同背景空白"+(r.negative?"被误报。":"未被误报。"))
+}
+for(const id of ["split19","condition19","against19","strict19","word19","snr19"])$(id).onchange=update19
+$("next19").onclick=()=>{const f=$("word19");f.selectedIndex=(f.selectedIndex+1)%f.options.length;drawVoice19()}
+function route20(){
+  $("sample20").hidden=active!==28;$("noise20").hidden=active!==30
+  if(active===28)selectTrial20();if(active===30)voice20()
+}
+function options20(){return all[28].cases[$("split20").value].filter(v=>v.style===$("scene20").value)}
+function selectTrial20(){
+  const choices=options20(),select=$("run20"),old=select.selectedIndex;select.replaceChildren()
+  choices.forEach((v,i)=>select.add(new Option(`第 ${i+1} 组 · ${v.frames.length} 帧`,i)))
+  select.selectedIndex=Math.max(0,Math.min(old,choices.length-1));initialize20()
+}
+function initialize20(){
+  const trace=options20()[$("run20").selectedIndex],range=$("frame20")
+  range.max=trace.frames.length-1;range.value=Math.max(0,trace.frames.findIndex(f=>f[1]!=null));frame20()
+}
+function frame20(){
+  const trace=options20()[$("run20").selectedIndex],i=+$("frame20").value,[ms,cell,reason,count,next]=trace.frames[i]
+  const moved=trace.move!==null&&ms>=trace.move,actual=moved?trace.last:trace.target
+  const grid=$("grid20");grid.replaceChildren()
+  for(let j=1;j<=16;j++){const item=make("span",String(j),grid);item.classList.toggle("actual",j===actual);item.classList.toggle("found",j===cell);item.classList.toggle("match",j===cell&&j===actual)}
+  const status={discovered:"试跟随",cooldown:"近期落空，暂停跟随",scene:"场景变化",timing:"读数过期",lost:"关联中断",checking:"自动等待第 3 次反馈",acquiring:"等待更多画面",ambiguous:"多个候选",searching:"没有稳定关联",gap:"帧序中断"}
+  $("summary20").textContent=`第 ${i+1} / ${trace.frames.length} 帧 · ${ms.toFixed(1)} ms · ${status[reason]??reason}`
+  $("prev20").disabled=i===0;$("next20").disabled=i===trace.frames.length-1;$("jump20").hidden=trace.move===null
+  $("record20").textContent=`目标第 ${actual} 格，`+(cell===null?"暂无跟随格":`候选第 ${cell} 格，`+(cell===actual?"位置相同":"位置已不符"))+`。下次间隔建议 ${next} ms。`
+  $("explain20").textContent=trace.move!==null?`约 ${trace.move} ms 时从第 ${trace.target} 格移到第 ${trace.last} 格；${moved?"当前为换位后":"当前为换位前"}。`:trace.style==="distractor"?"亮条与目标独立，此处任何跟随都算误跟随，即使格子相同。":"测试真值仅供事后评分。自动策略不读取目标编号。"
+}
+for(const id of ["split20","scene20"])$(id).onchange=selectTrial20
+$("run20").onchange=initialize20;$("frame20").oninput=frame20
+for(const [k,delta] of [["prev20",-1],["next20",1]])$(k).onclick=()=>{$("frame20").value=+$("frame20").value+delta;frame20()}
+$("jump20").onclick=()=>{const r=options20()[$("run20").selectedIndex];$("frame20").value=r.frames.findIndex(x=>x[0]>=r.move);frame20()}
+function voice20(){
+  const field=$("word20"),data=all[30].examples.filter(r=>r.snr===+$("level20").value)
+  if(!field.options.length)data.forEach((r,j)=>field.add(new Option(`词 ${String(r.word+1).padStart(2,"0")} · 语速 ${r.rate}`,j)))
+  const demo=data[field.selectedIndex],panel=$("bands20");panel.replaceChildren()
+  for(const [name,cls,segments] of [["插入真值","truth",[{startMs:demo.start,endMs:demo.end}]],["原版","baseline",demo.intervals],["增强","boost",demo.filtered]]){
+    const line=make("div","",panel,"audio-line");make("span",name,line);const band=make("div","",line,"strip19 "+cls)
+    for(const r of segments){const mark=make("i","",band);mark.style.left=r.startMs/30+"%";mark.style.width=(r.endMs-r.startMs)/30+"%"}
+    make("small",segments.map(p=>`${Math.round(p.startMs)}–${Math.round(p.endMs)} ms`).join("，")||"无支持区间",line)
+  }
+  $("outcome20").textContent=`时间重合度：原版 ${(100*demo.refined.iou).toFixed(1)}%，增强 ${(100*demo.enhanced.iou).toFixed(1)}%。`+(demo.negativeNew?"同背景的空白被误报。":"同背景的空白未被增强分支误报。")
+}
+$("word20").onchange=voice20;$("level20").onchange=voice20;$("more20").onclick=()=>{const box=$("word20");box.selectedIndex=(box.selectedIndex+1)%box.options.length;voice20()}
+function list21(){return all[31].cases.filter(v=>v.style===$("scenario21").value)}
+function pick21(){
+  const field=$("sample21"),old=field.selectedIndex;field.replaceChildren()
+  list21().forEach((r,i)=>field.add(new Option((r.split==="first"?"首批":"复验")+" · 第 "+(i%4+1)+" 段",i)))
+  field.selectedIndex=Math.max(0,Math.min(old,field.options.length-1));draw21()
+}
+function draw21(){
+  const item=list21()[$("sample21").selectedIndex],coarse=$("scale21").value==="coarse",wrap=$("tiles21")
+  const size=coarse?6:1,w=48/size,h=36/size;wrap.replaceChildren()
+  for(const [part,title] of [["before",`首帧 · 第 ${item.first} 格`],["same",`变化后 · 第 ${item.first} 格`],["second",`对照 · 第 ${item.other} 格`]]){
+    const data=atob(item[part].join("")),figure=make("figure","",wrap),canvas=make("canvas","",figure);canvas.width=w;canvas.height=h
+    canvas.setAttribute("aria-label",title);canvas.setAttribute("role","img")
+    const ctx=canvas.getContext("2d"),plain=ctx.createImageData(w,h)
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      let value=0;for(let b=0;b<size;b++)for(let a=0;a<size;a++)value+=data.charCodeAt((j*size+b)*48+i*size+a)
+      const pos=4*(j*w+i);plain.data.fill(Math.round(value/(size*size)),pos,pos+3);plain.data[pos+3]=255
+    }
+    ctx.putImageData(plain,0,0);make("figcaption",title,figure)
+  }
+  const reason=x=>({ambiguous:"多个相似候选，停止",appearance:"原外观不再匹配，停止",end:"外观连续至末帧",gap:"采集缺口，停止"}[x]??x)
+  $("why21").textContent=(coarse?"粗图：":"原纹理：")+reason(coarse?item.coarse:item.detail)
+  $("outcome21").textContent=({steady:"原图案保持在同一格，两种尺度都应继续。",relocate:`图案移到第 ${item.other} 格。旧格变空后，细节核对只找到一个候选。`,near:"两个图案缩小后相同。细节仍能区分纹理，原目标保持不变。",replace:"位置没变，但图案已经换掉。粗图错误地继续了原轨迹。",occlusion:"图案被遮挡。即使稍后重现，本次核对也不会跨过断点。",twin:"两个候选具有相同纹理。原尺寸信息也不能区分它们。"})[item.style]
+  $("stamp21").textContent=`变化后取样：+${item.observed.toFixed(1)} ms。`+(item.stop==null?`自动起点后持续至 +${item.until.toFixed(1)} ms。`:`中断帧取完：+${item.breakReady.toFixed(1)} ms。`)
+  $("scope21").textContent=`自动起点首帧为 +${item.start.toFixed(1)} ms；更早画面未计入该次外观复核。`
+}
+function drawNoise21(){
+  const d=all[32].group[$("noiseBatch21").value].metrics[$("noiseMode21").value],wrap=$("audioMeters21");wrap.replaceChildren()
+  for(const [k,name] of [["original","原局部窗"],["union","固定并集"],["confirmed","局部支持"]]){
+    const z=d[k],row=make("div","",wrap,"compare-title");make("b",name,row);make("em",`检出 ${z.hit}/${z.voice} · 误报 ${z.fp}/${z.unknown}`,row)
+    make("span","",make("div","",wrap,"track18"+(k==="original"?" reference":k==="union"?" caution":""))).style.width=(z.recall*100)+"%"
+  }
+  const n=d.vsUnion.net;$("audioNet21").textContent=n?`相对并集，判对数${n>0?"增加":"减少"} ${Math.abs(n)} 条`:"相对并集，判对数相同"
+  $("audioNet21").dataset.negative=String(n<0);$("audioCause21").textContent=`少报 ${d.union.fp-d.confirmed.fp} 条未知，也少检出 ${d.union.hit-d.confirmed.hit} 条语音。`
+  $("audioLimit21").textContent="局部支持只作为复查线索。原分支和增强分支仍分别显示。"
+}
+function drawTx21(){
+  const rows=all[33].sections[2].rows,control=$("failure21")
+  if(!control.options.length){rows.slice(0,-1).forEach((r,i)=>control.add(new Option(r[0],i)));control.selectedIndex=7}
+  const [name,n,done,stop,rejected,unknown,forecast,checked,writes]=rows[control.selectedIndex]
+  $("summaryTx21").textContent=`${name} · ${n} 组`
+  $("countsTx21").textContent=`完成 ${done}，停止或交还 ${stop}，拒绝 ${rejected}，仍未决 ${unknown}。`
+  $("responseTx21").textContent=`给出 ${forecast} 个预期状态，独立核实 ${checked} 步，实际写入 ${writes} 次。`
+  $("boundTx21").textContent=all[33].notes[control.selectedIndex]
+}
+function view21(){
+  $("inspect21").hidden=active!==31;$("voicePanel21").hidden=active!==32;$("actPanel21").hidden=active!==33
+  if(active===31)pick21();if(active===32)drawNoise21();if(active===33)drawTx21()
+}
+$("scenario21").onchange=pick21;$("sample21").onchange=draw21;$("scale21").onchange=draw21
+$("next21").onclick=()=>{const f=$("sample21");f.selectedIndex=(f.selectedIndex+1)%f.options.length;draw21()}
+$("failure21").onchange=drawTx21;$("noiseMode21").onchange=drawNoise21;$("noiseBatch21").onchange=drawNoise21
+function go(id,query=""){
+  active=id;choices.value=String(id);const spec=all[id]
+  inspectGroup(spec)
+  setupAdvisor()
+  $("readout18").hidden=id!==22
+  selected.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===id)))
+  $("heading").textContent=spec.name;$("subtitle").textContent=spec.description;$("search").value=query
+  const filter=$("filter");filter.replaceChildren(new Option(id===19?"全部建议":"全部状态",""));filter.hidden=id!==19&&!spec.sections.some(s=>s.header.includes("状态"))
+  filter.setAttribute("aria-label",id===19?"按建议筛选":"按状态筛选")
+  if(!filter.hidden)for(const v of id===19?new Set(spec.sections[0].rows.map(row=>row[2])):statuses)filter.add(new Option(v,v))
+  const panel=$("stats");panel.replaceChildren();panel.hidden=!spec.metrics
+  for(const [title,val] of spec.metrics??[]){const tile=make("div","",panel,"metric");make("span",title,tile);make("b",val,tile)}
+  refresh()
+}
+function refresh(){
+  const content=$("content"),filter=$("filter").value,q=$("search").value.trim().toLowerCase();content.replaceChildren();let total=0,shown=0
+  for(const section of all[active].sections){
+    const {title,header,formats,rows,note,highlight}=section,idx=active===19?2:header.indexOf("状态")
+    const valid=rows.map((row,index)=>({row,index})).filter(({row})=>(!filter||idx<0||row[idx]===filter)&&(!q||[title,...row,...row.map((v,k)=>format(v,formats[k]))].join(" ").toLowerCase().includes(q)))
+    total+=rows.length;shown+=valid.length;if(!valid.length)continue
+    const box=make("section","",content,"box");make("h3",title,box)
+    const view=make("div","",box,"scroll");view.tabIndex=0;view.setAttribute("aria-label",title)
+    const table=make("table","",view,(active>=1&&active<=9)||active===13?"wide":active===19?"wide advice":active===20||active>=22?"wide":"");table.setAttribute("aria-label",title)
+    const tr=table.createTHead().insertRow();header.forEach((h,k)=>{const th=make("th",h,tr,formats[k]!=="s"?"numeric":"");th.scope="col"})
+    const body=table.createTBody()
+    for(const {row,index} of valid){
+      const line=body.insertRow();if(index===highlight)line.className="highlight"
+      row.forEach((v,k)=>{const cell=line.insertCell();cell.className=formats[k]!=="s"?"numeric":""
+        if((active===13||active===19)&&k===0){const jump=make("button",v,cell,"mini");jump.onclick=()=>{go(({A:1,N:2,B:4,M:5})[v[0]],v);$("heading").scrollIntoView()}} else if((header[k]==="计划"||header[k]==="证据")&&/^[RE][0-9]{2,3}$/.test(v)){const jump=make("button",v,cell,"mini");jump.onclick=()=>{go(v[0]==="R"?6:8,v);$("heading").scrollIntoView()}}
+        else if(active===19&&k===2){make("span",v,cell,"ver")} else if(header[k]==="相对路径"){const link=make("a",v,cell);link.href=v}
+        else if(header[k]==="状态"||statuses.includes(v)){make("span",v,cell,"tag "+(v==="已实测"||v==="已接入"?"ok":"partial"))}
+        else cell.textContent=format(v,formats[k])
+      })
+    }if(note)make("p",note,box)
+  }
+  $("count").textContent=shown?`显示 ${shown} / ${total} 行` : "当前没有符合条件的记录，请调整关键词或清除筛选。"
+  select18()
+  update19()
+  route20()
+  view21()
+}
+$("search").oninput=refresh;$("filter").onchange=refresh;$("clear").onclick=()=>go(active);$("print").onclick=()=>window.print();go(31)
+</script></body></html>

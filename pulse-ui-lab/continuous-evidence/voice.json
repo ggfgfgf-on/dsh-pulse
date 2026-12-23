@@ -1,0 +1,493 @@
+{
+  "source": "ab66c95557ee63228e6c0c0748aca84b609c0d0a7f3659f3984b26f857b7acec",
+  "params": {
+    "mode": 1,
+    "run": 15,
+    "weak": 0.34
+  },
+  "n": 224,
+  "first": {
+    "clean": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 35,
+        "fp": 1,
+        "precision": 0.9722222222222222,
+        "recall": 0.625,
+        "fpr": 0.017857142857142856,
+        "correct": 90
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 37,
+        "fp": 2,
+        "precision": 0.9487179487179487,
+        "recall": 0.6607142857142857,
+        "fpr": 0.03571428571428571,
+        "correct": 91
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 52,
+        "fp": 53,
+        "precision": 0.49523809523809526,
+        "recall": 0.9285714285714286,
+        "fpr": 0.9464285714285714,
+        "correct": 55
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 37,
+        "fp": 2,
+        "precision": 0.9487179487179487,
+        "recall": 0.6607142857142857,
+        "fpr": 0.03571428571428571,
+        "correct": 91
+      },
+      "vsoriginal": {
+        "win": 2,
+        "loss": 1,
+        "net": 1,
+        "ci": [
+          -2.0,
+          4.0
+        ]
+      },
+      "vsunion": {
+        "win": 2,
+        "loss": 2,
+        "net": 0,
+        "ci": [
+          -4.0,
+          4.0
+        ]
+      }
+    },
+    "white": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 18,
+        "fp": 1,
+        "precision": 0.9473684210526315,
+        "recall": 0.32142857142857145,
+        "fpr": 0.017857142857142856,
+        "correct": 73
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 26,
+        "fp": 3,
+        "precision": 0.896551724137931,
+        "recall": 0.4642857142857143,
+        "fpr": 0.05357142857142857,
+        "correct": 79
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 50,
+        "fp": 48,
+        "precision": 0.5102040816326531,
+        "recall": 0.8928571428571429,
+        "fpr": 0.8571428571428571,
+        "correct": 58
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 33,
+        "fp": 3,
+        "precision": 0.9166666666666666,
+        "recall": 0.5892857142857143,
+        "fpr": 0.05357142857142857,
+        "correct": 86
+      },
+      "vsoriginal": {
+        "win": 15,
+        "loss": 2,
+        "net": 13,
+        "ci": [
+          7.0,
+          20.0
+        ]
+      },
+      "vsunion": {
+        "win": 8,
+        "loss": 1,
+        "net": 7,
+        "ci": [
+          2.0,
+          13.0
+        ]
+      }
+    },
+    "colored": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 24,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "fpr": 0.0,
+        "correct": 80
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 35,
+        "fp": 2,
+        "precision": 0.9459459459459459,
+        "recall": 0.625,
+        "fpr": 0.03571428571428571,
+        "correct": 89
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 51,
+        "fp": 48,
+        "precision": 0.5151515151515151,
+        "recall": 0.9107142857142857,
+        "fpr": 0.8571428571428571,
+        "correct": 59
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 35,
+        "fp": 2,
+        "precision": 0.9459459459459459,
+        "recall": 0.625,
+        "fpr": 0.03571428571428571,
+        "correct": 89
+      },
+      "vsoriginal": {
+        "win": 11,
+        "loss": 2,
+        "net": 9,
+        "ci": [
+          3.0,
+          16.0
+        ]
+      },
+      "vsunion": {
+        "win": 1,
+        "loss": 1,
+        "net": 0,
+        "ci": [
+          -3.0,
+          3.0
+        ]
+      }
+    },
+    "bursts": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 24,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "fpr": 0.0,
+        "correct": 80
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 30,
+        "fp": 3,
+        "precision": 0.9090909090909091,
+        "recall": 0.5357142857142857,
+        "fpr": 0.05357142857142857,
+        "correct": 83
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 53,
+        "fp": 51,
+        "precision": 0.5096153846153846,
+        "recall": 0.9464285714285714,
+        "fpr": 0.9107142857142857,
+        "correct": 58
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 32,
+        "fp": 3,
+        "precision": 0.9142857142857143,
+        "recall": 0.5714285714285714,
+        "fpr": 0.05357142857142857,
+        "correct": 85
+      },
+      "vsoriginal": {
+        "win": 8,
+        "loss": 3,
+        "net": 5,
+        "ci": [
+          -1.0,
+          11.0
+        ]
+      },
+      "vsunion": {
+        "win": 5,
+        "loss": 3,
+        "net": 2,
+        "ci": [
+          -3.0,
+          7.0
+        ]
+      }
+    }
+  },
+  "second": {
+    "clean": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 27,
+        "fp": 1,
+        "precision": 0.9642857142857143,
+        "recall": 0.48214285714285715,
+        "fpr": 0.017857142857142856,
+        "correct": 82
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 33,
+        "fp": 3,
+        "precision": 0.9166666666666666,
+        "recall": 0.5892857142857143,
+        "fpr": 0.05357142857142857,
+        "correct": 86
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 55,
+        "fp": 54,
+        "precision": 0.5045871559633027,
+        "recall": 0.9821428571428571,
+        "fpr": 0.9642857142857143,
+        "correct": 57
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 33,
+        "fp": 2,
+        "precision": 0.9428571428571428,
+        "recall": 0.5892857142857143,
+        "fpr": 0.03571428571428571,
+        "correct": 87
+      },
+      "vsoriginal": {
+        "win": 6,
+        "loss": 1,
+        "net": 5,
+        "ci": [
+          0.0,
+          10.0
+        ]
+      },
+      "vsunion": {
+        "win": 4,
+        "loss": 3,
+        "net": 1,
+        "ci": [
+          -4.0,
+          6.0
+        ]
+      }
+    },
+    "white": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 12,
+        "fp": 1,
+        "precision": 0.9230769230769231,
+        "recall": 0.21428571428571427,
+        "fpr": 0.017857142857142856,
+        "correct": 67
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 20,
+        "fp": 2,
+        "precision": 0.9090909090909091,
+        "recall": 0.35714285714285715,
+        "fpr": 0.03571428571428571,
+        "correct": 74
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 50,
+        "fp": 46,
+        "precision": 0.5208333333333334,
+        "recall": 0.8928571428571429,
+        "fpr": 0.8214285714285714,
+        "correct": 60
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 24,
+        "fp": 6,
+        "precision": 0.8,
+        "recall": 0.42857142857142855,
+        "fpr": 0.10714285714285714,
+        "correct": 74
+      },
+      "vsoriginal": {
+        "win": 12,
+        "loss": 5,
+        "net": 7,
+        "ci": [
+          0.0,
+          14.0
+        ]
+      },
+      "vsunion": {
+        "win": 7,
+        "loss": 7,
+        "net": 0,
+        "ci": [
+          -7.0,
+          7.0
+        ]
+      }
+    },
+    "colored": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 17,
+        "fp": 1,
+        "precision": 0.9444444444444444,
+        "recall": 0.30357142857142855,
+        "fpr": 0.017857142857142856,
+        "correct": 72
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 29,
+        "fp": 5,
+        "precision": 0.8529411764705882,
+        "recall": 0.5178571428571429,
+        "fpr": 0.08928571428571429,
+        "correct": 80
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 53,
+        "fp": 51,
+        "precision": 0.5096153846153846,
+        "recall": 0.9464285714285714,
+        "fpr": 0.9107142857142857,
+        "correct": 58
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 26,
+        "fp": 4,
+        "precision": 0.8666666666666667,
+        "recall": 0.4642857142857143,
+        "fpr": 0.07142857142857142,
+        "correct": 78
+      },
+      "vsoriginal": {
+        "win": 9,
+        "loss": 3,
+        "net": 6,
+        "ci": [
+          0.0,
+          13.0
+        ]
+      },
+      "vsunion": {
+        "win": 4,
+        "loss": 6,
+        "net": -2,
+        "ci": [
+          -8.0,
+          4.0
+        ]
+      }
+    },
+    "bursts": {
+      "original": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 18,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.32142857142857145,
+        "fpr": 0.05357142857142857,
+        "correct": 71
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 24,
+        "fp": 7,
+        "precision": 0.7741935483870968,
+        "recall": 0.42857142857142855,
+        "fpr": 0.125,
+        "correct": 73
+      },
+      "detector": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 53,
+        "fp": 52,
+        "precision": 0.5047619047619047,
+        "recall": 0.9464285714285714,
+        "fpr": 0.9285714285714286,
+        "correct": 57
+      },
+      "paired": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 30,
+        "fp": 6,
+        "precision": 0.8333333333333334,
+        "recall": 0.5357142857142857,
+        "fpr": 0.10714285714285714,
+        "correct": 80
+      },
+      "vsoriginal": {
+        "win": 12,
+        "loss": 3,
+        "net": 9,
+        "ci": [
+          2.0,
+          16.0
+        ]
+      },
+      "vsunion": {
+        "win": 8,
+        "loss": 1,
+        "net": 7,
+        "ci": [
+          2.0,
+          13.0
+        ]
+      }
+    }
+  }
+}

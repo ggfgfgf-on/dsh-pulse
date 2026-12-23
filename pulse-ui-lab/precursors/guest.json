@@ -1,0 +1,130 @@
+{
+  "before": {
+    "source": "x => {\n  const {now, nextMs, previousMs, plan, channels} = x;\n  if (!Number.isFinite(now) || !Number.isFinite(plan) || !channels) return {choice:\"base\"};\n  const {text, audio} = channels;\n  if (!Number.isFinite(text)||!Number.isFinite(audio)||text>now||audio>now) return {choice:\"base\"};\n  if (text-audio<8||text-audio>64||now-text>112) return {choice:\"base\"};\n  const want=text+128;\n  if (want<previousMs+32 || want>previousMs+160 || want>nextMs+48) return {choice:\"base\"};\n  return {choice:\"reserve\",at:Math.max(want,nextMs-48)};\n}",
+    "input": {
+      "now": 300,
+      "previousMs": 288,
+      "nextMs": 368,
+      "plan": 80,
+      "channels": {
+        "text": 208,
+        "audio": 176
+      },
+      "lastVisible": 172
+    },
+    "actual": {
+      "choice": "reserve",
+      "at": 336
+    }
+  },
+  "source": "x => {\n  const {now,previousMs,nextMs,channels,lastVisible}=x;\n  if(!channels || ![now,previousMs,nextMs].every(Number.isFinite)) return {choice:\"base\"};\n  const {text,audio}=channels;\n  if(!Number.isFinite(text)||!Number.isFinite(audio)||text>now||audio>now) return {choice:\"base\"};\n  if(text-audio<8 || text-audio>64 || now-text>112) return {choice:\"base\"};\n  if(Number.isFinite(lastVisible) && lastVisible<=now && lastVisible>=text-176) return {choice:\"veto\"};\n  const want=text+128;\n  if(want<previousMs+32 || want>previousMs+160 || want>nextMs+48) return {choice:\"base\"};\n  return {choice:\"reserve\",at:Math.max(want,nextMs-48)};\n}",
+  "checks": [
+    {
+      "id": "seen",
+      "input": {
+        "now": 300,
+        "previousMs": 288,
+        "nextMs": 368,
+        "plan": 80,
+        "channels": {
+          "text": 208,
+          "audio": 176
+        },
+        "lastVisible": 172
+      },
+      "expected": "veto",
+      "actual": {
+        "choice": "veto"
+      }
+    },
+    {
+      "id": "paired",
+      "input": {
+        "now": 300,
+        "previousMs": 288,
+        "nextMs": 368,
+        "plan": 80,
+        "channels": {
+          "text": 208,
+          "audio": 176
+        },
+        "lastVisible": null
+      },
+      "expected": "reserve",
+      "actual": {
+        "choice": "reserve",
+        "at": 336
+      }
+    },
+    {
+      "id": "old",
+      "input": {
+        "now": 300,
+        "previousMs": 288,
+        "nextMs": 368,
+        "plan": 80,
+        "channels": {
+          "text": 208,
+          "audio": 176
+        },
+        "lastVisible": 15
+      },
+      "expected": "reserve",
+      "actual": {
+        "choice": "reserve",
+        "at": 336
+      }
+    },
+    {
+      "id": "conflict",
+      "input": {
+        "now": 300,
+        "previousMs": 288,
+        "nextMs": 368,
+        "plan": 80,
+        "channels": {
+          "text": 208,
+          "audio": 30
+        },
+        "lastVisible": 172
+      },
+      "expected": "base",
+      "actual": {
+        "choice": "base"
+      }
+    },
+    {
+      "id": "future",
+      "input": {
+        "now": 300,
+        "previousMs": 288,
+        "nextMs": 368,
+        "plan": 80,
+        "channels": {
+          "text": 316,
+          "audio": 284
+        },
+        "lastVisible": 172
+      },
+      "expected": "base",
+      "actual": {
+        "choice": "base"
+      }
+    },
+    {
+      "id": "missing",
+      "input": {
+        "now": 300,
+        "previousMs": 288,
+        "nextMs": 368,
+        "plan": 80,
+        "channels": null,
+        "lastVisible": 172
+      },
+      "expected": "base",
+      "actual": {
+        "choice": "base"
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "action": "review",
+  "source": "function belief({observation:o,memory:m,meta}){\n  const stop=reason=>({status:\"handoff\",reason})\n  const exact=(obj,fields)=>obj && typeof obj===\"object\" && Object.keys(obj).sort().join(\",\")===fields\n  const id=s=>typeof s===\"string\" && s.trim().length>0 && s.length<=96\n  const states=[\"queued\",\"effectLate\",\"effectSilent\",\"refused\"]\n  const signals=[\"absent\",\"beforeBusy\",\"beforeIdle\",\"after\"]\n  const grid=m?.model?.grid\n  if(m?.model?.domain!==\"pulse-queue-v1\" || !Array.isArray(grid) || grid.length!==32 ||\n    JSON.stringify(m.model.order)!==JSON.stringify(states) || JSON.stringify(m.model.symbol)!==JSON.stringify(signals))return stop(\"unavailable\")\n  if(!exact(o,\"at,generation,receipt,request,seq,symbol,target\") || !id(m.request) || !id(m.target) ||\n    !Number.isSafeInteger(m.generation) || m.generation<1 || o.request!==m.request || o.target!==m.target ||\n    o.generation!==m.generation)return stop(\"identity\")\n  const n=meta.seq\n  if(n===1 && !exact(m,\"generation,model,request,target\"))return stop(\"identity\")\n  if(n>1 && (!Array.isArray(m.history) || m.history.length!==n-1))return stop(\"stale\")\n  if(!Number.isInteger(n)||n<1||n>4||o.seq!==n||o.at!==80+(n-1)*100 || (n>1 && m.seq!==n-1))return stop(\"stale\")\n  if(meta.elapsedMs!==undefined && meta.elapsedMs!==o.at)return stop(\"stale\")\n  const s=signals.indexOf(o.symbol);if(s<0)return stop(\"unavailable\")\n  const key=m.request,receipt=o.receipt\n  const known={request:key,target:m.target,generation:m.generation,at:o.at,verified:false}\n  if(receipt!==null){\n    if(!exact(receipt,\"request,result,target\") || receipt.request!==key || receipt.target!==m.target)return stop(\"identity\")\n    if(![\"applied\",\"refused\"].includes(receipt.result))return stop(\"conflict\")\n    return {status:\"done\",value:{...known,status:\"reported\",reported:receipt.result,order:states,needsAudit:true,history:m.history??[]}}\n  }\n  const row=grid[(n-1)*8+2*s+Number(m.matched===true)]\n  if(!Array.isArray(row)||row.length!==4||!row.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||\n    Math.abs(row.reduce((a,b)=>a+b,0)-1)>.00001)return stop(\"unavailable\")\n  const history=[...(m.history??[]),{at:o.at,symbol:o.symbol,p:row}]\n  if(n===4 || meta.checksLeft===0 || meta.remainingMs<=100){\n    return {status:\"done\",value:{...known,status:\"unresolved\",needsAudit:true,order:states,history}}\n  }\n  return {status:\"again\",afterMs:100,memory:{...m,history,seq:n,matched:m.matched===true||s===3}}\n}",
+  "stream": {
+    "initial": {
+      "request": "req-395eec4b81d02da8f8c8",
+      "target": "slot-2",
+      "generation": 5,
+      "model": {
+        "domain": "pulse-queue-v1",
+        "order": [
+          "queued",
+          "effectLate",
+          "effectSilent",
+          "refused"
+        ],
+        "symbol": [
+          "absent",
+          "beforeBusy",
+          "beforeIdle",
+          "after"
+        ],
+        "temperature": 0.9,
+        "grid": [
+          [
+            0.8994328,
+            0.0441721,
+            0.0052987,
+            0.0510965
+          ],
+          [
+            0.8948831,
+            0.0459072,
+            0.0071771,
+            0.0520326
+          ],
+          [
+            0.9336056,
+            0.0274448,
+            0.0081284,
+            0.0308212
+          ],
+          [
+            0.929645,
+            0.0290854,
+            0.0090849,
+            0.0321847
+          ],
+          [
+            0.5642426,
+            0.1639823,
+            0.0982877,
+            0.1734874
+          ],
+          [
+            0.5900223,
+            0.1548809,
+            0.0919932,
+            0.1631036
+          ],
+          [
+            0.7465698,
+            0.1408486,
+            0.1076679,
+            0.0049137
+          ],
+          [
+            0.7676121,
+            0.1251913,
+            0.0913212,
+            0.0158754
+          ],
+          [
+            0.5176377,
+            0.1607388,
+            0.1607753,
+            0.1608483
+          ],
+          [
+            0.6680475,
+            0.1103992,
+            0.1105879,
+            0.1109654
+          ],
+          [
+            0.9032013,
+            0.0008219,
+            0.006142,
+            0.0898349
+          ],
+          [
+            0.8245447,
+            0.0063512,
+            0.0102977,
+            0.1588064
+          ],
+          [
+            0.3430687,
+            0.1276098,
+            0.1276562,
+            0.4016653
+          ],
+          [
+            0.3369587,
+            0.1198317,
+            0.1201102,
+            0.4230994
+          ],
+          [
+            0.1909938,
+            0.4034534,
+            0.40351,
+            0.0020428
+          ],
+          [
+            0.3424071,
+            0.3255832,
+            0.3257354,
+            0.0062743
+          ],
+          [
+            0.5191541,
+            0.0846227,
+            0.1693417,
+            0.2268816
+          ],
+          [
+            0.2489729,
+            0.268105,
+            0.3404425,
+            0.1424796
+          ],
+          [
+            0.8177213,
+            0.0017078,
+            0.0026035,
+            0.1779673
+          ],
+          [
+            0.8949235,
+            0.0071664,
+            0.0109251,
+            0.0869849
+          ],
+          [
+            0.4905237,
+            0.0028008,
+            0.1236075,
+            0.383068
+          ],
+          [
+            0.4967235,
+            0.0123261,
+            0.1429839,
+            0.3479665
+          ],
+          [
+            0.0976609,
+            0.361489,
+            0.5391703,
+            0.0016798
+          ],
+          [
+            0.074617,
+            0.4360972,
+            0.4875866,
+            0.0016992
+          ],
+          [
+            0.5066362,
+            0.0459945,
+            0.2168313,
+            0.230538
+          ],
+          [
+            0.2025937,
+            0.1583115,
+            0.5782165,
+            0.0608783
+          ],
+          [
+            0.8253598,
+            0.0012596,
+            0.0494548,
+            0.1239258
+          ],
+          [
+            0.7780761,
+            0.005324,
+            0.0484277,
+            0.1681722
+          ],
+          [
+            0.3150251,
+            0.0019369,
+            0.0356289,
+            0.6474091
+          ],
+          [
+            0.5036467,
+            0.0074372,
+            0.0498756,
+            0.4390405
+          ],
+          [
+            0.1023194,
+            0.0556044,
+            0.8394221,
+            0.0026541
+          ],
+          [
+            0.062639,
+            0.2385611,
+            0.6974055,
+            0.0013944
+          ]
+        ]
+      }
+    },
+    "limit": 4,
+    "durationMs": 500,
+    "frames": [
+      {
+        "atMs": 80,
+        "observation": {
+          "request": "req-395eec4b81d02da8f8c8",
+          "target": "slot-2",
+          "generation": 5,
+          "at": 80,
+          "seq": 1,
+          "symbol": "beforeIdle",
+          "receipt": null
+        }
+      },
+      {
+        "atMs": 180,
+        "observation": {
+          "request": "req-395eec4b81d02da8f8c8",
+          "target": "slot-2",
+          "generation": 5,
+          "at": 180,
+          "seq": 2,
+          "symbol": "after",
+          "receipt": null
+        }
+      },
+      {
+        "atMs": 280,
+        "observation": {
+          "request": "req-395eec4b81d02da8f8c8",
+          "target": "slot-2",
+          "generation": 5,
+          "at": 280,
+          "seq": 3,
+          "symbol": "after",
+          "receipt": null
+        }
+      },
+      {
+        "atMs": 380,
+        "observation": {
+          "request": "req-395eec4b81d02da8f8c8",
+          "target": "slot-2",
+          "generation": 5,
+          "at": 380,
+          "seq": 4,
+          "symbol": "after",
+          "receipt": {
+            "request": "req-395eec4b81d02da8f8c8",
+            "target": "slot-2",
+            "result": "applied"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "experiment": "Pulse Filter 1.0",
+  "inputHz": 62.5,
+  "ticks": 64,
+  "tickMs": 16,
+  "observationBudget": 13,
+  "gaps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "groups": {
+    "train": 512,
+    "validation": 128,
+    "test": 192,
+    "external": 32
+  },
+  "seeds": {
+    "train": 1100157,
+    "validation": 2100221,
+    "test": 3100311,
+    "external": 421039
+  },
+  "modelSeeds": [
+    17,
+    73,
+    211
+  ],
+  "mechanisms": [
+    "clear",
+    "stripe",
+    "blackout",
+    "dropout"
+  ],
+  "maskLengthsTicks": [
+    0,
+    5,
+    10,
+    20,
+    31
+  ],
+  "modes": [
+    "steady",
+    "switch",
+    "ramp",
+    "jitter"
+  ],
+  "views": [
+    "native",
+    "recolor",
+    "relocate"
+  ],
+  "models": [
+    "gru",
+    "ltc",
+    "ltc-gdn",
+    "neural-ekf",
+    "neural-ekf-gdn"
+  ],
+  "epochs": 16,
+  "batch": 96,
+  "checkpoints": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0012,
+    "weightDecay": 0.0002,
+    "gradClip": 1
+  },
+  "missPenalty": 300,
+  "bootstrapExternal": 3000,
+  "bootstrapSynthetic": 2000,
+  "forecastTicks": [
+    0,
+    2,
+    4,
+    8,
+    16,
+    31
+  ],
+  "noMaskMetadata": true,
+  "finiteGap": "hidden duration and onset never enter controller; dropout valid=false is acquisition status only; black is valid=true low-information image",
+  "testSelection": "lowest validation mean closed-loop cost; one snapshot per seed. Test/external splits generated only after lock.json.",
+  "primaryRule": "lower 95% group bootstrap CI upper <0 vs both previous vision PLL and uniform, and total missing count is no greater than previous vision PLL.",
+  "workstation": {
+    "framework": "PyTorch 2.11 CUDA",
+    "device": "NVIDIA GeForce RTX 5070 Laptop"
+  },
+  "scope": "controlled generated progress cue and single blink signal, not a general desktop or application benchmark.",
+  "riskThresholds": [
+    1,
+    0.5,
+    0.35,
+    0.2
+  ],
+  "riskResponse": "For the neural policies only: if predicted probability(|phase error| > 1/8 cycle) exceeds the chosen global validation threshold, cap the next gap at 4 ticks. The same thresholds are evaluated for all mechanisms and durations. No per-duration policy.",
+  "inputContrast": "luminance spatial variation (RGB channel tint cannot masquerade as evidence)"
+}

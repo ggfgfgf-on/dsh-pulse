@@ -1,0 +1,787 @@
+{
+  "model": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "fold": "4",
+  "implementation": "339972e3825bf37e672f6337bfbf1969b73f267fdf6f17a9d1d64f80444da582",
+  "protocol": "2a8ef96954ad2387fabb8fdc81cd94b5b7a136d16a367ff1ac2afb3473aab75f",
+  "matrix": {
+    "speech": {
+      "speech": 6,
+      "alarm": 0,
+      "knock": 0,
+      "beep": 0,
+      "unknown": 0
+    },
+    "alarm": {
+      "speech": 0,
+      "alarm": 4,
+      "knock": 0,
+      "beep": 0,
+      "unknown": 2
+    },
+    "knock": {
+      "speech": 0,
+      "alarm": 0,
+      "knock": 1,
+      "beep": 0,
+      "unknown": 7
+    },
+    "beep": {
+      "speech": 0,
+      "alarm": 0,
+      "knock": 0,
+      "beep": 6,
+      "unknown": 6
+    },
+    "unknown": {
+      "speech": 0,
+      "alarm": 0,
+      "knock": 0,
+      "beep": 0,
+      "unknown": 21
+    }
+  },
+  "results": [
+    {
+      "name": "4-102871-A-42.wav",
+      "sha": "9a878cd25210431095353908fc5c4229c4622bef29b7151db7106baed4f218f4",
+      "target": "alarm",
+      "actual": "unknown",
+      "top": {
+        "label": "Emergency vehicle",
+        "score": 0.85156
+      },
+      "original": {
+        "label": "Emergency vehicle",
+        "score": 0.85156
+      }
+    },
+    {
+      "name": "4-111671-A-42.wav",
+      "sha": "fd1ef285becaac5d6ae954a470de628243d03f34ca481d5f24be089d27f0642e",
+      "target": "alarm",
+      "actual": "alarm",
+      "top": {
+        "label": "Police car (siren)",
+        "score": 0.85156
+      },
+      "original": {
+        "label": "Police car (siren)",
+        "score": 0.85156
+      }
+    },
+    {
+      "name": "4-121532-A-42.wav",
+      "sha": "c2b0b3c1420b264790b0dd46c1865de67ce79d3dca4dde9226814f366a3c5848",
+      "target": "alarm",
+      "actual": "alarm",
+      "top": {
+        "label": "Alarm",
+        "score": 0.99609
+      },
+      "original": {
+        "label": "Alarm",
+        "score": 0.99609
+      }
+    },
+    {
+      "name": "4-160999-A-10.wav",
+      "sha": "21142ac8e98630630e9bd4a527cca9bf71a5be2a5ab3da0d0396f2a4695347f0",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Vehicle",
+        "score": 0.33203
+      },
+      "original": {
+        "label": "Vehicle",
+        "score": 0.33203
+      }
+    },
+    {
+      "name": "4-161127-A-10.wav",
+      "sha": "c2d609173498b47b8ed5730f1f220007bc90c2a41407135dee679ec510165df6",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Water",
+        "score": 0.80078
+      },
+      "original": {
+        "label": "Water",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "4-163264-A-10.wav",
+      "sha": "c0bea60a0faa96f53e1d630296d727227c16f793dc11b42712f45858f2d8896d",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Water",
+        "score": 0.89062
+      },
+      "original": {
+        "label": "Water",
+        "score": 0.89062
+      }
+    },
+    {
+      "name": "4-164206-A-10.wav",
+      "sha": "832fa8d8fcc23f019545ef39c42a294a44c6572e57b1753cb6f361a12676c6bc",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Water",
+        "score": 0.91797
+      },
+      "original": {
+        "label": "Water",
+        "score": 0.91797
+      }
+    },
+    {
+      "name": "4-166661-A-10.wav",
+      "sha": "9a64b8646fa662384467c90c2408cc0124617db5863a40345918e2f0ad4f22a5",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Rain",
+        "score": 0.91797
+      },
+      "original": {
+        "label": "Rain",
+        "score": 0.91797
+      }
+    },
+    {
+      "name": "4-167063-A-11.wav",
+      "sha": "84b6cf220ab85b878591eaf3ea5a580575d83f3920723bdaae751e1f5e733f59",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Water",
+        "score": 0.73828
+      },
+      "original": {
+        "label": "Water",
+        "score": 0.73828
+      }
+    },
+    {
+      "name": "4-177250-A-10.wav",
+      "sha": "fb06f2b41d10aa8a42035b1bd6366f68c1b530cb9e4d819753c0b32a457b734e",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Waterfall",
+        "score": 0.85156
+      },
+      "original": {
+        "label": "Waterfall",
+        "score": 0.85156
+      }
+    },
+    {
+      "name": "4-180380-A-10.wav",
+      "sha": "f1434ce8c85a84a77f2f56b2475dc8bf638691d5b294303c417bd993758a069f",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Rain",
+        "score": 0.95703
+      },
+      "original": {
+        "label": "Rain",
+        "score": 0.95703
+      }
+    },
+    {
+      "name": "4-181286-A-10.wav",
+      "sha": "10713a6728ea646a40d186e3c22a11e7956c0c315e02db70bfbd45881f554064",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Rain",
+        "score": 0.95703
+      },
+      "original": {
+        "label": "Rain",
+        "score": 0.95703
+      }
+    },
+    {
+      "name": "4-182034-A-30.wav",
+      "sha": "66cfdd5efc23ec65007c8390c1b1333643bf599c2d01d3ac1863f43b6ea1d249",
+      "target": "knock",
+      "actual": "knock",
+      "top": {
+        "label": "Knock",
+        "score": 0.73828
+      },
+      "original": {
+        "label": "Knock",
+        "score": 0.73828
+      }
+    },
+    {
+      "name": "4-182039-A-30.wav",
+      "sha": "249c49f9bbd4e5a64af660b4184122186a6e3a92b2ebb5929c8fcce6e5c2f9e3",
+      "target": "knock",
+      "actual": "unknown",
+      "top": {
+        "label": "Silence",
+        "score": 0.19922
+      },
+      "original": {
+        "label": "Silence",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "4-182041-A-30.wav",
+      "sha": "211f3db2c1014e14a29ff2f7e1cd175673c319a59ee224153a49c6b85714a6a8",
+      "target": "knock",
+      "actual": "unknown",
+      "top": {
+        "label": "Speech",
+        "score": 0.10938
+      },
+      "original": {
+        "label": "Silence",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "4-182395-A-0.wav",
+      "sha": "9afcf92f45aac2eb1ef5f3f38e8ee5bfa9157e9ff00e958fea32b69473fa4be6",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.26172
+      },
+      "original": {
+        "label": "Silence",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "4-182613-A-11.wav",
+      "sha": "fe145f8d31268805be67754e2378dc9f72a2e6c77f9e2ad80a049f546ee3308d",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Ocean",
+        "score": 0.89062
+      },
+      "original": {
+        "label": "Ocean",
+        "score": 0.89062
+      }
+    },
+    {
+      "name": "4-183992-A-0.wav",
+      "sha": "36a4f35e4ba18ce82f44c0bbaee7a99672bdc5c9d657c6bb954490e5174b921b",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.98047
+      },
+      "original": {
+        "label": "Animal",
+        "score": 0.98047
+      }
+    },
+    {
+      "name": "4-184575-A-0.wav",
+      "sha": "b37f27b90997e0f8294dbc642eca8de189177fce151e40c55c2723d8ecd7bf00",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.96875
+      },
+      "original": {
+        "label": "Animal",
+        "score": 0.96875
+      }
+    },
+    {
+      "name": "4-186518-A-30.wav",
+      "sha": "d03e5a3569cf3b55bb76ce614c9aa6588e2894d71a45468a15d21b342dbb4737",
+      "target": "knock",
+      "actual": "unknown",
+      "top": {
+        "label": "Percussion",
+        "score": 0.41406
+      },
+      "original": {
+        "label": "Silence",
+        "score": 0.58594
+      }
+    },
+    {
+      "name": "4-187284-A-30.wav",
+      "sha": "b4cccf20e039c220df7ec20679dea960c5d4fb37dc04a2461b515138e8a65518",
+      "target": "knock",
+      "actual": "unknown",
+      "top": {
+        "label": "Explosion",
+        "score": 0.80078
+      },
+      "original": {
+        "label": "Explosion",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "4-188878-A-30.wav",
+      "sha": "b847aaeb22998204aec53866aadf4d8b1b3116efcfaad96bdb9e4d8f27d887f5",
+      "target": "knock",
+      "actual": "unknown",
+      "top": {
+        "label": "Speech",
+        "score": 0.26172
+      },
+      "original": {
+        "label": "Silence",
+        "score": 0.5
+      }
+    },
+    {
+      "name": "4-191687-A-0.wav",
+      "sha": "78a8f9408cafb85389d6ba7723efb5114adcbeb8ab4d1b8dc5b84ccf404761ab",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.98438
+      },
+      "original": {
+        "label": "Animal",
+        "score": 0.98438
+      }
+    },
+    {
+      "name": "4-192236-A-0.wav",
+      "sha": "d7c501f082a877a573bd125869c33918ce7eeb3ba717daff90e2c10184cb9409",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.98828
+      },
+      "original": {
+        "label": "Animal",
+        "score": 0.98828
+      }
+    },
+    {
+      "name": "4-194754-A-0.wav",
+      "sha": "215feb9d100c82d2a0a8816e75fbfdf24e676815833f1c3547b56c197edd9882",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.89062
+      },
+      "original": {
+        "label": "Animal",
+        "score": 0.89062
+      }
+    },
+    {
+      "name": "4-195497-A-11.wav",
+      "sha": "6df19e3d248241a7cee208dddea02cd49203845596d081ace6a99ccd8e455c70",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Water",
+        "score": 0.80078
+      },
+      "original": {
+        "label": "Water",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "4-199261-A-0.wav",
+      "sha": "8d207fbea6b028527e4ce5641082a417c7e908b6e8e31e655e0cf3a2b056adf1",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.89062
+      },
+      "original": {
+        "label": "Animal",
+        "score": 0.89062
+      }
+    },
+    {
+      "name": "4-204618-A-11.wav",
+      "sha": "e333b370313875b8e2350b207d7ea0ca3d549b045321259574f3b63f8e49eaa8",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Waves, surf",
+        "score": 0.5
+      },
+      "original": {
+        "label": "Waves, surf",
+        "score": 0.5
+      }
+    },
+    {
+      "name": "4-207124-A-0.wav",
+      "sha": "5396364d2a223b8e63b72d4508e23d10e7805c20210c4476dc8e4dd1f13b0652",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Animal",
+        "score": 0.99609
+      },
+      "original": {
+        "label": "Animal",
+        "score": 0.99609
+      }
+    },
+    {
+      "name": "4-211502-A-30.wav",
+      "sha": "8c008b0b63cf77fc92d907a235971c1c0bc3213df8060761e723f1accd5aae94",
+      "target": "knock",
+      "actual": "unknown",
+      "top": {
+        "label": "Music",
+        "score": 0.33203
+      },
+      "original": {
+        "label": "Silence",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "4-261068-A-30.wav",
+      "sha": "c14b22e700c55eaccc763f93fb93b638c34b607f59235638ca815c5a67580fd7",
+      "target": "knock",
+      "actual": "unknown",
+      "top": {
+        "label": "Music",
+        "score": 0.91797
+      },
+      "original": {
+        "label": "Music",
+        "score": 0.91797
+      }
+    },
+    {
+      "name": "4-67358-A-42.wav",
+      "sha": "7bff13cf149f94ab2becb6009d70512e4cfee2022bdcbbf531017a37c8b2b1f6",
+      "target": "alarm",
+      "actual": "alarm",
+      "top": {
+        "label": "Alarm",
+        "score": 0.94141
+      },
+      "original": {
+        "label": "Alarm",
+        "score": 0.94141
+      }
+    },
+    {
+      "name": "4-80761-A-42.wav",
+      "sha": "e383315dad5325159de91e899470db5cbdb57cad70bdb5507806d29465050634",
+      "target": "alarm",
+      "actual": "alarm",
+      "top": {
+        "label": "Alarm",
+        "score": 0.99609
+      },
+      "original": {
+        "label": "Alarm",
+        "score": 0.99609
+      }
+    },
+    {
+      "name": "4-90014-A-42.wav",
+      "sha": "df190e475517718a675b7fa9249cf89d09f6eca361a780caeaab31f385d69404",
+      "target": "alarm",
+      "actual": "unknown",
+      "top": {
+        "label": "Music",
+        "score": 0.66797
+      },
+      "original": {
+        "label": "Music",
+        "score": 0.66797
+      }
+    },
+    {
+      "name": "12-3.wav",
+      "sha": "6187113f14b140e1a9beffdb52b23163aade51b01f48b3f50177775c493369df",
+      "target": "speech",
+      "actual": "speech",
+      "top": {
+        "label": "Speech",
+        "score": 0.96875
+      },
+      "original": {
+        "label": "Speech",
+        "score": 0.96875
+      }
+    },
+    {
+      "name": "13-3.wav",
+      "sha": "00826cae2645a4e101d2bbcef79d1ac480bf4d63c2dd9b9c12322f0419ded638",
+      "target": "speech",
+      "actual": "speech",
+      "top": {
+        "label": "Speech",
+        "score": 0.98828
+      },
+      "original": {
+        "label": "Speech",
+        "score": 0.98828
+      }
+    },
+    {
+      "name": "14-3.wav",
+      "sha": "e936488ad9626b904fa243f39e185e9c99348580ced2917b85255448e02853ae",
+      "target": "speech",
+      "actual": "speech",
+      "top": {
+        "label": "Speech",
+        "score": 0.99219
+      },
+      "original": {
+        "label": "Speech",
+        "score": 0.99219
+      }
+    },
+    {
+      "name": "15-3.wav",
+      "sha": "c1513c566441f7dddb3da41e47ba4820ae61a69ef24f6916824776b90edff9aa",
+      "target": "speech",
+      "actual": "speech",
+      "top": {
+        "label": "Speech",
+        "score": 0.98438
+      },
+      "original": {
+        "label": "Speech",
+        "score": 0.98438
+      }
+    },
+    {
+      "name": "16-3.wav",
+      "sha": "a8b0c14185d66f081724dca4da8b5ccb2d183ac20c3d07b6af6a9955317cb6cf",
+      "target": "speech",
+      "actual": "speech",
+      "top": {
+        "label": "Speech",
+        "score": 0.98047
+      },
+      "original": {
+        "label": "Speech",
+        "score": 0.98047
+      }
+    },
+    {
+      "name": "17-3.wav",
+      "sha": "72031799543bab9b977de5298d557f40ffc4dbe1629f8d2b1f486e62dc5164da",
+      "target": "speech",
+      "actual": "speech",
+      "top": {
+        "label": "Speech",
+        "score": 0.98438
+      },
+      "original": {
+        "label": "Speech",
+        "score": 0.98438
+      }
+    },
+    {
+      "name": "beep-0",
+      "sha": "54225f5ef6d565fb3d293bb65ce7777f6cd65eb3c3430b45768db120fd0a4591",
+      "target": "beep",
+      "actual": "unknown",
+      "top": {
+        "label": "Telephone",
+        "score": 0.66797
+      },
+      "original": {
+        "label": "Telephone",
+        "score": 0.66797
+      }
+    },
+    {
+      "name": "beep-1",
+      "sha": "c1ecbbdb1e8014bfade417c8de02ec2738255e5091ab232a0dccd13a5b51dbfb",
+      "target": "beep",
+      "actual": "unknown",
+      "top": {
+        "label": "Telephone",
+        "score": 0.66797
+      },
+      "original": {
+        "label": "Telephone",
+        "score": 0.66797
+      }
+    },
+    {
+      "name": "beep-2",
+      "sha": "7d85f87abb515dff49318c1945c44f5181fe021fbcaccc287fd81462f2b6b3ec",
+      "target": "beep",
+      "actual": "unknown",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.33203
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.33203
+      }
+    },
+    {
+      "name": "beep-3",
+      "sha": "364ad1fe378b15e7fb83f8e075adaf8134f28cb051876643528c127d4f92c75c",
+      "target": "beep",
+      "actual": "beep",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.80078
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.80078
+      }
+    },
+    {
+      "name": "beep-4",
+      "sha": "1b380d51fd24e0cb6fb022be130026d385e8e834623a9f898024afb3667e16ff",
+      "target": "beep",
+      "actual": "unknown",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.33203
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.33203
+      }
+    },
+    {
+      "name": "beep-5",
+      "sha": "f5bc906f5f7386622a7b8b9e0ed1da58004b2133ec550a6e58a7fcb29fbb4a8e",
+      "target": "beep",
+      "actual": "beep",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.89062
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.89062
+      }
+    },
+    {
+      "name": "beep-6",
+      "sha": "31b3b3a1a4aecc07bd1851a33e1aea533a58a65ed349aa04aaef1f4a50a9fdd6",
+      "target": "beep",
+      "actual": "unknown",
+      "top": {
+        "label": "Telephone dialing, DTMF",
+        "score": 0.73828
+      },
+      "original": {
+        "label": "Telephone dialing, DTMF",
+        "score": 0.73828
+      }
+    },
+    {
+      "name": "beep-7",
+      "sha": "397a5478e6dfda1a4234e7f454839cefcf847c91abe3d99a3599125ba2713d3f",
+      "target": "beep",
+      "actual": "beep",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.85156
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.85156
+      }
+    },
+    {
+      "name": "beep-8",
+      "sha": "def72aee1a9d3fd2374e6fe1c2e88418831cbe6a8fadff4f882c0963ba7bcaa2",
+      "target": "beep",
+      "actual": "unknown",
+      "top": {
+        "label": "Telephone",
+        "score": 0.41406
+      },
+      "original": {
+        "label": "Telephone",
+        "score": 0.41406
+      }
+    },
+    {
+      "name": "beep-9",
+      "sha": "7da3b3044fc301ef8c1e5e9247f7cc3d9b61e1bed223b0bc4e1b4aefb0d7bb5b",
+      "target": "beep",
+      "actual": "beep",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.85156
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.85156
+      }
+    },
+    {
+      "name": "beep-10",
+      "sha": "a8f5569f1a166a3d316c63e006788a20695c495eed8b42e2b1e897774a07337f",
+      "target": "beep",
+      "actual": "beep",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.66797
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.66797
+      }
+    },
+    {
+      "name": "beep-11",
+      "sha": "fbd17ad8927dbf77f9bd83310b1ed2ad2cf02a0cdc945f879f95355b99667653",
+      "target": "beep",
+      "actual": "beep",
+      "top": {
+        "label": "Beep, bleep",
+        "score": 0.85156
+      },
+      "original": {
+        "label": "Beep, bleep",
+        "score": 0.85156
+      }
+    },
+    {
+      "name": "silence",
+      "sha": "55873fecc61a79e87ca550c7072e38ccdd7ecb600ace286fe4717952a97c42b0",
+      "target": "unknown",
+      "actual": "unknown",
+      "top": {
+        "label": "Silence",
+        "score": 0.80078
+      },
+      "original": {
+        "label": "Silence",
+        "score": 0.80078
+      }
+    }
+  ]
+}

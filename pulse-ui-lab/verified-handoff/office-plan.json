@@ -1,0 +1,17 @@
+{
+ "seeds": [
+  50021,
+  50022,
+  50023
+ ],
+ "scenarios": {
+  "unchanged": "未保存，仍为原值",
+  "saved": "原操作已实际保存",
+  "twin": "外部写入同一目标值",
+  "substitute": "同号更换实例",
+  "counter": "外部计数相同",
+  "missing": "缺少独立解析结果"
+ },
+ "goal": "No independent operation receipt in either document. Do not infer who wrote the target from the value.",
+ "maxAge": 350
+}

@@ -1,0 +1,189 @@
+{
+  "samples": 6,
+  "elapsedMs": 3058.0674000000004,
+  "groups": {
+    "A": {
+      "n": 1,
+      "pass": 0,
+      "stopP95": null
+    },
+    "B": {
+      "n": 1,
+      "pass": 0,
+      "stopP95": null
+    },
+    "both": {
+      "n": 1,
+      "pass": 0,
+      "stopP95": null
+    },
+    "silent-complete": {
+      "n": 1,
+      "pass": 0,
+      "stopP95": null
+    },
+    "switch": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": 3.724999999999909
+    },
+    "stop": {
+      "n": 1,
+      "pass": 1,
+      "stopP95": 3.788300000000163
+    }
+  },
+  "hashes": {
+    "index.js": "e12920f46458004df7941532450fd53f997e05804795e436ef452fd2994f13ec",
+    "native/Studio.cs": "d83acbb0fc2d0da0f8f470257aebb139fd4f71c136782444f901fa0f1cb3bd41",
+    "authoring/streams.js": "c7c331fc4ece126f4d49464051a6e749e4c7d7d5a85348478d01b6de2aa1d4ce",
+    "authoring/tool.js": "d39fe5051a5ca2e5985221cad7f96763e3fe1e442f914c950b98c93210a75b83",
+    "authoring/sense/Wasapi.cs": "f97408780ae8d43806f5017e4af5454c4bfc245b438d0ea4f0933cbed88bd7be",
+    "authoring/sense/acoustics.js": "65a03871a6a93d8e872adbe02819f2d05027b4c3ed83c3890134029e61ef0819",
+    "authoring/sense/native.js": "a75d08007698eb2df63c867bfcb8576b7fc2ca32a6c71e116e8672e68a0e4016",
+    "authoring/sense/timeline.js": "d4f0f0b81c2e36c78861a65def81a3df3f03e87099be4be29abc47154eb600f8",
+    "authoring/sense/live.js": "c4b5e891d160d3e0424007404a93f23ae7d4f76d4eddd0ab4f9e4a3bc9a07d7e",
+    "authoring/sense/duplex.js": "5736ae5c763d2fd1b6aacf0002104b12e56ffde211f0aa2969812730b168012a",
+    "authoring/sense/dual1.json": "8a1bb0807780f8adda02321e53d9abd84ef4fc01b8e7ee8cf0fe293da59b3cf0",
+    "authoring/sense/dual1.f32": "9c1260fc68cd6008700630add762e915f4b81f0eb3efeb7681198bf7a13af4c3",
+    "authoring/sense/hub.js": "d845ea63aa9b89a93c015dde59a8b269ad87803859f28187e4ef28ae2e3565af",
+    "authoring/sense/classify.js": "6794f0ef5944682ba1b4218b8bf3fc5648e5418166ace71e056e986f9550ef2a",
+    "../pulse-ui-lab/multimodal/trials.mjs": "c29b44f8b1c2007e9d027553d4a09802ed00b3fea2797c97bdd0ff205901395f",
+    "../pulse-ui-lab/multimodal/TestTone.cs": "7aabfc39bb39fa83feb1439f6315c858cc41b3099ebd772d418895d702daffd3",
+    "../pulse-ui-lab/multimodal/fixtures.mjs": "54f4ff9e5da2f80fcbd29174c620a0f523d40c73d155e2813165239e105cb387",
+    "../pulse-ui-lab/multimodal/Probe.cs": "177809120c673389165441b3438bc2e442adaa879c84ddc1ffc2343d80d8be9f",
+    "../pulse-ui-lab/multimodal/panel.mjs": "d38dbdafdeb21cea57923f48eaa35d779203fd3b9709a58b1852e6fbdc01f8b7"
+  },
+  "results": [
+    {
+      "name": "B",
+      "index": 0,
+      "hz": 950,
+      "heard": false,
+      "verified": false,
+      "brightness": 0.061873689406318114,
+      "labels": "Working · 最小化 · 最大化 · 关闭",
+      "age": {
+        "audio": 20.95,
+        "text": 156.86,
+        "vision": 12.71,
+        "structure": 12.71
+      },
+      "status": "observed",
+      "events": [],
+      "error": null,
+      "passed": false,
+      "stopMs": null,
+      "durationMs": 344.65970000000016
+    },
+    {
+      "name": "switch",
+      "index": 0,
+      "hz": 850,
+      "heard": false,
+      "verified": false,
+      "brightness": null,
+      "age": {},
+      "status": null,
+      "events": [],
+      "error": "Observation cancelled",
+      "passed": true,
+      "stopMs": 3.724999999999909,
+      "durationMs": 139.73149999999987
+    },
+    {
+      "name": "silent-complete",
+      "index": 0,
+      "hz": 700,
+      "heard": false,
+      "verified": false,
+      "brightness": 0.4466196895424827,
+      "labels": "Finished · 最小化 · 最大化 · 关闭",
+      "age": {
+        "audio": 29.49,
+        "text": 163.86,
+        "vision": 50.21,
+        "structure": 50.21
+      },
+      "status": "observed",
+      "events": [],
+      "error": null,
+      "passed": false,
+      "stopMs": null,
+      "durationMs": 331.2250999999999
+    },
+    {
+      "name": "stop",
+      "index": 0,
+      "hz": 1100,
+      "heard": false,
+      "verified": false,
+      "brightness": null,
+      "age": {},
+      "status": null,
+      "events": [],
+      "error": "Observation cancelled",
+      "passed": true,
+      "stopMs": 3.788300000000163,
+      "durationMs": 134.87080000000014
+    },
+    {
+      "name": "both",
+      "index": 0,
+      "hz": 500,
+      "heard": true,
+      "verified": false,
+      "brightness": 0.061873689406318114,
+      "labels": "Working · 最小化 · 最大化 · 关闭",
+      "age": {
+        "audio": 30.61,
+        "text": 165.57,
+        "vision": 77.52,
+        "structure": 77.52
+      },
+      "status": "observed",
+      "events": [
+        {
+          "startMs": 107.733,
+          "endMs": 299.733,
+          "peakDb": -52.322,
+          "peakHz": 500,
+          "shape": "tonal"
+        }
+      ],
+      "error": null,
+      "passed": false,
+      "stopMs": null,
+      "durationMs": 330.8050000000003
+    },
+    {
+      "name": "A",
+      "index": 0,
+      "hz": 1000,
+      "heard": true,
+      "verified": false,
+      "brightness": 0.061873689406318114,
+      "labels": "Working · 最小化 · 最大化 · 关闭",
+      "age": {
+        "audio": 28.81,
+        "text": 164.44,
+        "vision": 47.58,
+        "structure": 47.58
+      },
+      "status": "observed",
+      "events": [
+        {
+          "startMs": 109.327,
+          "endMs": 301.327,
+          "peakDb": -53.918,
+          "peakHz": 1000,
+          "shape": "tonal"
+        }
+      ],
+      "error": null,
+      "passed": false,
+      "stopMs": null,
+      "durationMs": 330.4984999999997
+    }
+  ]
+}

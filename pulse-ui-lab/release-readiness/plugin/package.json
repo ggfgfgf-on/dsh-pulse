@@ -1,0 +1,59 @@
+{
+ "name": "dsh-pulse",
+ "version": "0.3.0-preview.48",
+ "private": true,
+ "description": "Interruptible local voice and vision controls for Windows",
+ "type": "module",
+ "engines": {
+  "dsh": "^0.3.0-rc.2",
+  "node": ">=22"
+ },
+ "exports": {
+  ".": "./index.js",
+  "./chat-audio": "./authoring/sense/chat-audio.js",
+  "./icon": "./icon.svg",
+  "./locale/*.json": "./locale/*.json",
+  "./package.json": "./package.json"
+ },
+ "files": [
+  "index.js",
+  "planner.js",
+  "authoring",
+  "bridge.js",
+  "native",
+  "visual",
+  "locale",
+  "cordis.patch.yml",
+  "icon.svg",
+  "README.md",
+  "test",
+  "sensor.js",
+  "sensor-model.json",
+  "results/canvas-v3/events.json",
+  "servo.js",
+  "servo-model.json",
+  "GUIDE.zh.md",
+  "SECURITY.md",
+  "THIRD_PARTY_NOTICES.md",
+  "MODEL_SOURCES.md"
+ ],
+ "dependencies": {
+  "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+  "quickjs-emscripten-core": "0.32.0",
+  "zod": "4.6.7"
+ },
+ "scripts": {
+  "test": "node --test --test-concurrency=1 test/*.test.js",
+  "start": "node bridge.js",
+  "bench": "node bridge.js --bench",
+  "compare": "node test/train-sensor.js",
+  "reaction": "node bridge.js --reaction",
+  "servo": "node test/run-servo.js"
+ },
+ "dsh": {
+  "bundle": {
+   "patch": "./cordis.patch.yml"
+  }
+ },
+ "license": "UNLICENSED"
+}

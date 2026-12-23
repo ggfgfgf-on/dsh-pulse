@@ -1,0 +1,216 @@
+"""Read-only experiment: confirmation-wide uniqueness, pose history and marker lifetime."""
+from copy import copy
+import math
+import threading
+
+import numpy as np
+
+from freshness import CheckedTrack, FrameGate, unchanged
+from motion import MotionTracker
+
+
+class PoseMotion(MotionTracker):
+    """Observe every image globally, but only advance velocity on a new measured pose."""
+
+    def __init__(self, image, selection, timestamp):
+        super().__init__(image, selection, timestamp)
+        self.seen = None
+        self.pose = None
+
+    def observe(self, image, timestamp):
+        if self.failure:
+            return "needs_selection", None
+        if not math.isfinite(timestamp) or (self.seen is not None and timestamp <= self.seen):
+            return self._stop("stale")
+        if self.seen is not None and timestamp-self.seen > .750:
+            return self._stop("stale")
+        # Spatial matching always checks the full image, including after stillness.
+        # Never use the velocity extrapolation to reject an unchanged pose.
+        probe = copy(self)
+        if self.pose is not None:
+            probe.previous = self.center, 0
+            probe.timestamp = self.seen
+        status, box = MotionTracker.observe(probe, image, timestamp)
+        if box is None:
+            return self._stop(status)
+        self.seen = timestamp
+        if self.pose == box:
+            return status, box
+        dt = timestamp - self.timestamp
+        if self.previous is not None:
+            prior, duration = self.previous
+            # The old trend is evidence only briefly after a real displacement.
+            if 0 < duration <= .100 and dt <= .100:
+                ratio = min(1.5, dt/duration)
+                forecast = tuple(a+(a-b)*ratio for a,b in zip(self.center, prior))
+                if math.dist(forecast, probe.center) > .85*max(self.crop[2:])*self.scale:
+                    return self._stop("motion")
+        self.previous = self.center, dt
+        self.timestamp, self.center, self.scale = timestamp, probe.center, probe.scale
+        self.pose = box
+        return status, box
+
+
+def competitor(tracker, pixels, at, expected):
+    """Detached full-frame check: no velocity update and no history mutation."""
+    probe = copy(tracker)
+    probe.previous = probe.center, 0
+    probe.timestamp = getattr(tracker, "seen", tracker.timestamp)
+    # Bypass only the velocity term. Keep scale, distance, second peak and colour gates.
+    status, box = MotionTracker.observe(probe, pixels, at)
+    if status != "match":
+        return status
+    return "unique" if box == expected else "displaced"
+
+
+class ReviewGate(FrameGate):
+    """The current box can expire while an unrelated request is in flight."""
+    def __init__(self, clock, freq, leased, timers=True):
+        super().__init__(clock, freq//1000)
+        self.lifetime = freq*50//1000 if leased else None
+        self.freq, self.timers = freq, timers
+        self.timer = None
+        self.version = 0
+        self.until = None
+        self.timeouts = []
+
+    def _disarm(self):
+        self.version += 1
+        if self.timer is not None:
+            self.timer.cancel()
+            self.timer = None
+        self.until = None
+
+    def _arm(self):
+        if self.timers:
+            wait = max(0, (self.until-self.clock())/self.freq)
+            self.timer = threading.Timer(wait, self.check, args=(self.version,))
+            self.timer.daemon = True
+            self.timer.start()
+
+    def check(self, version):
+        with self.guard:
+            if version != self.version or self.marker is None or self.until is None:
+                return
+            now = self.clock()
+            if now < self.until:
+                self._arm()
+                return
+            self.timeouts.append(dict(due=self.until, cleared=now))
+            self.marker = None
+            self._disarm()
+
+    def close(self):
+        with self.guard:
+            self._disarm()
+            self.marker = None
+            self.stopped.set()
+
+    def publish(self, ticket, box, origin):
+        with self.guard:
+            now = self.clock()
+            if self.pending is not ticket or self.stopped.is_set():
+                return now, "expired" if self.expired is not None else "cancelled", None
+            if not 0 <= now-ticket[1] < self.limit:
+                self._expire_locked()
+                return now, "expired", None
+            self.pending = None
+            self._disarm()
+            if self.lifetime is not None:
+                if now >= origin+self.lifetime:
+                    self.marker = None
+                    return now, "old-evidence", None
+                self.until = origin+self.lifetime
+                self._arm()
+            self.marker = box
+            return now, "match", box
+
+
+class GlobalReview:
+    """A confirmed match may be vetoed; no new location is generated by this gate."""
+    def __init__(self, policy, selection, clock, freq, timers=True):
+        if policy not in ("global", "memory", "lease"):
+            raise ValueError(policy)
+        self.policy, self.selection, self.freq = policy, selection, freq
+        self.gate = ReviewGate(clock, freq, policy == "lease", timers)
+        self.tracker = None
+        self.frame, self.origin, self.stamp, self.last = None, None, None, None
+
+    def observe(self, ticket, read):
+        gate = self.gate
+        attempts, clears = [], []
+
+        def get():
+            pixels, stamp = read()
+            # Some camera adapters reuse their backing buffer on the next read.
+            pixels = pixels.copy()
+            if self.stamp is not None and stamp <= self.stamp:
+                return None
+            if self.frame is None or not np.array_equal(self.frame,pixels):
+                self.origin = stamp
+            self.frame, self.stamp = pixels, stamp
+            return pixels
+
+        def remove():
+            at = gate.remove(ticket)
+            if at is not None:
+                clears.append(at)
+
+        def end(reason):
+            return gate.finish(ticket,reason,None)
+
+        def process():
+            if not gate.active(ticket):
+                return end("cancelled")
+            frame = get()
+            if frame is None:
+                return end("stale")
+            if not gate.active(ticket):
+                return end("cancelled")
+            if self.last is not None and not unchanged(self.last[0],frame,self.last[1]):
+                remove()
+            if self.tracker is None:
+                model = MotionTracker if self.policy=="global" else PoseMotion
+                self.tracker = model(frame,self.selection,self.stamp/self.freq)
+            for turn in range(2):
+                if not gate.active(ticket):
+                    return end("cancelled")
+                status, box = self.tracker.observe(frame,self.stamp/self.freq)
+                rec = dict(status=status,box=box,done=gate.clock())
+                attempts.append(rec)
+                if box is None or not gate.active(ticket):
+                    return end(status)
+                check = get()
+                if check is None or check.shape!=frame.shape or check.dtype!=frame.dtype:
+                    return end("invalid")
+                if not gate.active(ticket):
+                    return end("cancelled")
+                rec["stable"] = unchanged(frame,check,box)
+                if not rec["stable"]:
+                    remove()
+                    if turn:
+                        return gate.defer(ticket)
+                    frame = check
+                    continue
+                # Identical full pixels imply the same deterministic global result.
+                # Every other confirmation requires a fresh competitor search.
+                proof = ("identical" if np.array_equal(frame,check) else
+                         competitor(self.tracker,check,self.stamp/self.freq,box))
+                rec.update(proof=proof, checked=gate.clock(), origin=self.origin)
+                if proof not in ("identical", "unique"):
+                    return end(proof)
+                return gate.publish(ticket,box,self.origin)
+
+        try:
+            at, status, box = process()
+        except Exception:
+            gate.stop()
+            raise
+        self.last = (self.frame,box) if box else None
+        return dict(attempts=attempts,clears=clears,published=at,reason=status,marker=box)
+
+
+def reviewer(policy, selection, clock, freq, timers=True):
+    if policy=="local":
+        return CheckedTrack("refresh", selection, clock, freq)
+    return GlobalReview(policy, selection, clock, freq, timers)

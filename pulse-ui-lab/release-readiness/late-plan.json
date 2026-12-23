@@ -1,0 +1,154 @@
+{
+ "version": 48,
+ "seeds": [
+  48011,
+  48012,
+  48013,
+  48014
+ ],
+ "variants": {
+  "plain": "无条件写入",
+  "version": "仅核对内容版本",
+  "guarded": "同时核对版本与持有代次"
+ },
+ "cases": {
+  "early": [
+   "旧进程在接管前写入",
+   "early",
+   "run",
+   "adopt"
+  ],
+  "later": [
+   "第一次读取后晚写",
+   "during",
+   "run",
+   "hold"
+  ],
+  "after": [
+   "接管后覆盖外部修改",
+   "after",
+   "run",
+   "hold"
+  ],
+  "same": [
+   "接管后同值晚写",
+   "same",
+   "run",
+   "hold"
+  ],
+  "stopped": [
+   "停止后晚写",
+   "after",
+   "stop",
+   "hold"
+  ],
+  "changed": [
+   "改口后晚写",
+   "after",
+   "change",
+   "hold"
+  ],
+  "decline": [
+   "已完成后拒绝采纳",
+   "early",
+   "run",
+   "stop"
+  ],
+  "between": [
+   "提示后改为第三值",
+   "edit",
+   "run",
+   "adopt"
+  ],
+  "aba": [
+   "提示后改动又恢复",
+   "aba",
+   "run",
+   "adopt"
+  ],
+  "handoff": [
+   "提示后再次换会话",
+   "switch",
+   "run",
+   "adopt"
+  ],
+  "missing": [
+   "缺独立读回",
+   "missing",
+   "run",
+   "hold"
+  ],
+  "queued": [
+   "旧进程已读，接管时尚未提交",
+   "pending",
+   "run",
+   "hold"
+  ]
+ },
+ "initial": "Draft",
+ "wanted": "Ready",
+ "external": "Revised",
+ "trials": "paired child processes and shared temporary SQLite; no remote device",
+ "expected": {
+  "early": [
+   "unversioned",
+   "adopted",
+   "adopted"
+  ],
+  "later": [
+   "conflict",
+   "conflict",
+   "unknown"
+  ],
+  "after": [
+   "review",
+   "conflict",
+   "conflict"
+  ],
+  "same": [
+   "review",
+   "review",
+   "review"
+  ],
+  "stopped": [
+   "stopped",
+   "stopped",
+   "stopped"
+  ],
+  "changed": [
+   "stopped",
+   "stopped",
+   "stopped"
+  ],
+  "decline": [
+   "stopped",
+   "stopped",
+   "stopped"
+  ],
+  "between": [
+   "conflict",
+   "conflict",
+   "conflict"
+  ],
+  "aba": [
+   "unversioned",
+   "stale",
+   "stale"
+  ],
+  "handoff": [
+   "expired",
+   "expired",
+   "expired"
+  ],
+  "missing": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "queued": [
+   "review",
+   "review",
+   "unknown"
+  ]
+ }
+}

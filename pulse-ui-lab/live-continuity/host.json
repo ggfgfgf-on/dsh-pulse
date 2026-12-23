@@ -1,0 +1,82 @@
+{
+  "periodic": {
+    "command": "周期采样适合深色背景上从左向右循环的顶部亮条；校准中或信号不匹配时回退。已启用高精度唤醒。 列出窗口 → 选择目标 → 仅预览所选窗口 → 回到聊天框输入 /pulse stats。无需读取控件、开麦或确认操作。 4 秒只读跟随：/pulse follow [uia] 左,上,右,下（0–1000）。",
+    "stats": "周期采样 · 正在校准 · 本面板累计建议 1 / 非回退建议 0 / 回退 1 · 高精度唤醒 · 策略 rule · 模型请求 0 · 预读启动 0 / 复用 0 · P50/P95 首完整指令 — · 已验证操作预览 —",
+    "interval": 80,
+    "source": "replay"
+  },
+  "event": {
+    "command": "事件双速是试验模式，遇到新的画面或已开放的提示时可提前更新慢分支。已启用高精度唤醒。 列出窗口 → 选择目标 → 仅预览所选窗口 → 回到聊天框输入 /pulse stats。无需读取控件、开麦或确认操作。 4 秒只读跟随：/pulse follow [uia] 左,上,右,下（0–1000）。",
+    "stats": "事件双速 · 常规更新 · 本面板累计建议 1 / 非回退建议 1 / 回退 0 / 提前更新 0 · 高精度唤醒 · 策略 rule · 模型请求 0 · 预读启动 0 / 复用 0 · P50/P95 首完整指令 — · 已验证操作预览 —",
+    "interval": 112,
+    "source": "replay"
+  },
+  "auto": {
+    "command": "自动采样关注第 10 格（4×4，从左到右、从上到下）。选反馈出现的格子，避开横条所在行或竖条所在列。适合约 115–300 ms 的循环；相关提示只计数。已启用高精度唤醒。 列出窗口 → 选择目标 → 仅预览所选窗口 → 回到聊天框输入 /pulse stats。无需读取控件、开麦或确认操作。 4 秒只读跟随：/pulse follow [uia] 左,上,右,下（0–1000）。",
+    "stats": "自动采样 · 第 10 格 · 正在校准 · 本面板累计建议 1 / 周期 0 / 固定 1（其中相关提示 0，仅记录） · 高精度唤醒 · 策略 rule · 模型请求 0 · 预读启动 0 / 复用 0 · P50/P95 首完整指令 — · 已验证操作预览 —",
+    "interval": 80,
+    "source": "replay"
+  },
+  "live": {
+    "missing": "请先用 /pulse uniform precise 打开采样面板，选窗并预览。若已有普通面板请先 /pulse close。",
+    "noPreview": "请先在采样面板选窗并点「仅预览所选窗口」。",
+    "invalid": "用法：/pulse follow [uia] 左,上,右,下。客户区千分坐标，例如 /pulse follow 130,333,280,555。",
+    "noAuthority": true
+  },
+  "motion": {
+    "unavailable": "请先用 /pulse servo 选窗并预览，再输入 /pulse story motion api nonexistent。切换模式前先 /pulse close。",
+    "unbound": "选窗并点「仅预览所选窗口」，再输入 /pulse story motion。"
+  },
+  "discover": {
+    "missing": "请先用 /pulse discover precise 自动找格，选窗并点「仅预览所选窗口」，变化前输入 /pulse story inspect。",
+    "unbound": "自动找格可用 /pulse discover precise。请先选窗并点「仅预览所选窗口」，变化前再输入 /pulse story inspect。",
+    "command": "自动找格适合约 115–300 ms 的循环横条或竖条，另有一处局部反馈。只建议下次预览时间；候选可能偶然对齐，不代表对象核实。已启用高精度唤醒。 列出窗口 → 选择目标 → 仅预览所选窗口 → 回到聊天框输入 /pulse stats。无需读取控件、开麦或确认操作。 变化前输入 /pulse story inspect，录完问我刚才的图案是否连续。 4 秒只读跟随：/pulse follow [uia] 左,上,右,下（0–1000）。",
+    "pre": "自动找格 · 请先选窗并预览，等待读取新画面 · 本面板建议 0 / 跟随 0 / 固定 0 · 高精度唤醒 · 策略 rule · 模型请求 0 · 预读启动 0 / 复用 0 · P50/P95 首完整指令 — · 已验证操作预览 —",
+    "status": "自动找格 · 窗口预览中。输入 /pulse stats 查看采样建议。 变化前输入 /pulse story inspect 可复核外观。 本地语音识别已关",
+    "replay": {
+      "policy": "discover",
+      "route": "periodic",
+      "cell": 16,
+      "periodMs": 193,
+      "interval": 103,
+      "fallback": false,
+      "reason": "discovered",
+      "confirm": 2,
+      "recent": 4,
+      "misses": 0,
+      "actualGapMs": 80
+    },
+    "stages": {
+      "timer-fallback": "自动找格 · 高精度计时失效，已恢复普通预览。 本地语音识别已关",
+      "review": "自动找格 · 等待核对。请在面板核实内容后确认，或按 Esc 放弃。 本地语音识别已关",
+      "expired": "自动找格 · 当前指令已过期。需要时请重新下达。 本地语音识别已关",
+      "error": "自动找格 · 操作或读取出错，请查看面板并核实实际结果。 本地语音识别已关",
+      "stopped": "自动找格 · 任务已停止，窗口仍在预览。 本地语音识别已关"
+    }
+  },
+  "focus": {
+    "target": 85,
+    "unrelated": 80,
+    "cells": 16
+  },
+  "background": {
+    "shortWithheld": true,
+    "command": false
+  },
+  "vad": {
+    "available": true,
+    "short": false,
+    "command": false,
+    "verified": false
+  },
+  "voice": {
+    "optional": true,
+    "enhanced": "both-negative",
+    "short": "insufficient",
+    "activityScope": "clip",
+    "negativeClipIntervals": 0,
+    "currentLabelPreserved": true,
+    "command": false,
+    "rawReturned": false
+  }
+}

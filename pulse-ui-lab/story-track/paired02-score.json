@@ -1,0 +1,1161 @@
+{
+  "data": "29b096b55c95f31f7afd5fe268cae18a86ffacf17cda1966a3fe7dd2029b76d4",
+  "script": "34856c312848498d710fbe74baec3f3dbf4a7c6fd97be7ca3814a6450981deb2",
+  "metrics": {
+    "trackMs": {
+      "n": 32,
+      "p50": 867.439,
+      "p95": 1594.434,
+      "maximum": 1601.553
+    },
+    "sheetMs": {
+      "n": 32,
+      "p50": 2027.373,
+      "p95": 2034.342,
+      "maximum": 2060.05
+    },
+    "bytes": {
+      "n": 32,
+      "p50": 742549.5,
+      "p95": 832432.7,
+      "maximum": 834891
+    },
+    "frames": {
+      "n": 32,
+      "p50": 125.0,
+      "p95": 125.0,
+      "maximum": 125
+    },
+    "gapMs": {
+      "n": 3968,
+      "p50": 16.01,
+      "p95": 21.296,
+      "maximum": 30.47
+    }
+  },
+  "stopMs": 3.771899998188019,
+  "groups": {
+    "occlusion": {
+      "dense": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 4,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 1,
+        "premature": 3,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    },
+    "changed": {
+      "dense": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 4,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 1,
+        "premature": 3,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    },
+    "cross": {
+      "dense": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 4,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 4,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    },
+    "scale": {
+      "dense": {
+        "n": 4,
+        "complete": 4,
+        "endpointOK": 4,
+        "safeBreak": 0,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 0,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    },
+    "jump": {
+      "dense": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 4,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 1,
+        "premature": 3,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    },
+    "blink": {
+      "dense": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 4,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 1,
+        "premature": 3,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    },
+    "identical": {
+      "dense": {
+        "n": 4,
+        "complete": 4,
+        "endpointOK": 0,
+        "safeBreak": 0,
+        "premature": 0,
+        "indistinguishable": 4,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 0,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    },
+    "move": {
+      "dense": {
+        "n": 4,
+        "complete": 4,
+        "endpointOK": 4,
+        "safeBreak": 0,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      },
+      "sheet": {
+        "n": 4,
+        "complete": 0,
+        "endpointOK": 0,
+        "safeBreak": 0,
+        "premature": 0,
+        "indistinguishable": 0,
+        "afterRisk": 0
+      }
+    }
+  },
+  "scores": [
+    {
+      "seed": 443320,
+      "scenario": "occlusion",
+      "dense": {
+        "reason": "lost",
+        "accepted": 48,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 773.06,
+        "breakMs": 768.53,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 773.06,
+        "breakMs": 672.31,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 539525,
+      "scenario": "changed",
+      "dense": {
+        "reason": "lost",
+        "accepted": 48,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 753.97,
+        "breakMs": 768.46,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "stale",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 753.97,
+        "breakMs": 768.46,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 562050,
+      "scenario": "changed",
+      "dense": {
+        "reason": "lost",
+        "accepted": 57,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 917.5,
+        "breakMs": 915.62,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 917.5,
+        "breakMs": 480.18,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 27197,
+      "scenario": "cross",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 45,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 723.86,
+        "breakMs": 720.44,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "ambiguous",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 723.86,
+        "breakMs": 720.44,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 129008,
+      "scenario": "occlusion",
+      "dense": {
+        "reason": "lost",
+        "accepted": 56,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 890.44,
+        "breakMs": 896.49,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 890.44,
+        "breakMs": 870.7,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 797264,
+      "scenario": "scale",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 1.36,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 576.41,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 950729,
+      "scenario": "scale",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.66,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 576.52,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 280874,
+      "scenario": "jump",
+      "dense": {
+        "reason": "jump",
+        "accepted": 50,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 797.74,
+        "breakMs": 800.27,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 797.74,
+        "breakMs": 480.45,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 123900,
+      "scenario": "scale",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 1.25,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 576.43,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 786639,
+      "scenario": "blink",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 57,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 912.15,
+        "breakMs": 912.31,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 912.15,
+        "breakMs": 480.05,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 18027,
+      "scenario": "cross",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 51,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 816.7,
+        "breakMs": 816.29,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "stale",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 816.7,
+        "breakMs": 816.29,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 625458,
+      "scenario": "blink",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 57,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 907.75,
+        "breakMs": 912.24,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 907.75,
+        "breakMs": 480.27,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 944855,
+      "scenario": "changed",
+      "dense": {
+        "reason": "lost",
+        "accepted": 58,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 923.9,
+        "breakMs": 931.64,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 923.9,
+        "breakMs": 482.51,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 545073,
+      "scenario": "identical",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.66,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": true
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 480.39,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 585215,
+      "scenario": "blink",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 57,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 912.86,
+        "breakMs": 912.08,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 912.86,
+        "breakMs": 483.53,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 127839,
+      "scenario": "cross",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 45,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 704.97,
+        "breakMs": 720.45,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "ambiguous",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 704.97,
+        "breakMs": 720.45,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 291760,
+      "scenario": "identical",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.09,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": true
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 768.45,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 94489,
+      "scenario": "cross",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 46,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 735.11,
+        "breakMs": 736.48,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "stale",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 735.11,
+        "breakMs": 768.04,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 757138,
+      "scenario": "scale",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.91,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 576.48,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 135775,
+      "scenario": "identical",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.09,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": true
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 768.49,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 407220,
+      "scenario": "jump",
+      "dense": {
+        "reason": "jump",
+        "accepted": 56,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 888.68,
+        "breakMs": 896.23,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 888.68,
+        "breakMs": 864.26,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 394368,
+      "scenario": "jump",
+      "dense": {
+        "reason": "jump",
+        "accepted": 52,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 835.94,
+        "breakMs": 835.17,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 835.94,
+        "breakMs": 768.78,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 852568,
+      "scenario": "changed",
+      "dense": {
+        "reason": "lost",
+        "accepted": 57,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 906.85,
+        "breakMs": 912.17,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "stale",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 906.85,
+        "breakMs": 869.04,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 195755,
+      "scenario": "blink",
+      "dense": {
+        "reason": "ambiguous",
+        "accepted": 45,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 715.03,
+        "breakMs": 720.34,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "ambiguous",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 715.03,
+        "breakMs": 720.34,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 824955,
+      "scenario": "move",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.66,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 3,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 866.67,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 386687,
+      "scenario": "jump",
+      "dense": {
+        "reason": "jump",
+        "accepted": 57,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 898.46,
+        "breakMs": 912.21,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 898.46,
+        "breakMs": 480.52,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 321544,
+      "scenario": "identical",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.66,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": true
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 3,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 868.88,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 529455,
+      "scenario": "occlusion",
+      "dense": {
+        "reason": "lost",
+        "accepted": 50,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 799.96,
+        "breakMs": 800.39,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 799.96,
+        "breakMs": 480.26,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 421408,
+      "scenario": "occlusion",
+      "dense": {
+        "reason": "lost",
+        "accepted": 59,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 933.27,
+        "breakMs": 944.35,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": true,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": 933.27,
+        "breakMs": 480.11,
+        "premature": true,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 33959,
+      "scenario": "move",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.13,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 2,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 869.54,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 796529,
+      "scenario": "move",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.66,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 496.09,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    },
+    {
+      "seed": 24397,
+      "scenario": "move",
+      "dense": {
+        "reason": "end",
+        "accepted": 125,
+        "complete": true,
+        "endpointError": 0.66,
+        "endpointOK": true,
+        "firstRiskMs": null,
+        "breakMs": null,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      },
+      "sheet": {
+        "reason": "jump",
+        "accepted": 1,
+        "complete": false,
+        "endpointError": null,
+        "endpointOK": false,
+        "firstRiskMs": null,
+        "breakMs": 480.5,
+        "premature": false,
+        "afterRisk": 0,
+        "safeBreak": false,
+        "indistinguishable": false
+      }
+    }
+  ]
+}

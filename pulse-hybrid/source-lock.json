@@ -1,0 +1,91 @@
+{
+  "source": "Pulse Filter 1.0.2 / Pulse Vision 08",
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "models": {
+    "gru": [
+      {
+        "seed": 17,
+        "epoch": 8,
+        "threshold": 1,
+        "cost": 60.647172331898474,
+        "miss": 1802,
+        "path": "runs/gru-17/epoch-08.pt",
+        "sha": "a3f58d4a8a1ad3eb5ee5ee703bebd9f3504d6dd08b18edd4aee8203cc7923350",
+        "params": 28805
+      },
+      {
+        "seed": 73,
+        "epoch": 4,
+        "threshold": 1,
+        "cost": 63.01885112067686,
+        "miss": 1949,
+        "path": "runs/gru-73/epoch-04.pt",
+        "sha": "a0976ae31dc37fd20fcde934a65c82091554ad11b559502a4aee9aac840bbc27",
+        "params": 28805
+      },
+      {
+        "seed": 211,
+        "epoch": 16,
+        "threshold": 1,
+        "cost": 64.11607540448271,
+        "miss": 1981,
+        "path": "runs/gru-211/epoch-16.pt",
+        "sha": "391748b6e21a33e28f10a399eb559314213b1a5433cb1632ab7964125ca18ce6",
+        "params": 28805
+      }
+    ],
+    "neural-kalman-gdn": [
+      {
+        "seed": 17,
+        "epoch": 4,
+        "threshold": 1,
+        "cost": 59.13166097669586,
+        "miss": 1787,
+        "path": "runs/neural-kalman-gdn-17/epoch-04.pt",
+        "sha": "53a26c6518d04790bb1730d849ec935d078da6639a10a257fb2eeb327a9e9569",
+        "params": 72665
+      },
+      {
+        "seed": 73,
+        "epoch": 4,
+        "threshold": 1,
+        "cost": 58.50111325515808,
+        "miss": 1795,
+        "path": "runs/neural-kalman-gdn-73/epoch-04.pt",
+        "sha": "b6ccd0b89b828b5a2ad33a4f27df0ad5f8a68f97e23b977cbb28965de403aa9f",
+        "params": 72665
+      },
+      {
+        "seed": 211,
+        "epoch": 12,
+        "threshold": 1,
+        "cost": 59.340656078373165,
+        "miss": 1775,
+        "path": "runs/neural-kalman-gdn-211/epoch-12.pt",
+        "sha": "80ac3a34ec993b4e088eace7ab0a788e2c30b054c3b361a2f6789800aa02ba17",
+        "params": 72665
+      }
+    ]
+  },
+  "hashes": {
+    "runs/gru-17/epoch-08.pt": "a3f58d4a8a1ad3eb5ee5ee703bebd9f3504d6dd08b18edd4aee8203cc7923350",
+    "runs/gru-73/epoch-04.pt": "a0976ae31dc37fd20fcde934a65c82091554ad11b559502a4aee9aac840bbc27",
+    "runs/gru-211/epoch-16.pt": "391748b6e21a33e28f10a399eb559314213b1a5433cb1632ab7964125ca18ce6",
+    "runs/neural-kalman-gdn-17/epoch-04.pt": "53a26c6518d04790bb1730d849ec935d078da6639a10a257fb2eeb327a9e9569",
+    "runs/neural-kalman-gdn-73/epoch-04.pt": "b6ccd0b89b828b5a2ad33a4f27df0ad5f8a68f97e23b977cbb28965de403aa9f",
+    "runs/neural-kalman-gdn-211/epoch-12.pt": "80ac3a34ec993b4e088eace7ab0a788e2c30b054c3b361a2f6789800aa02ba17",
+    "vision.py": "c3aa58eff73192cedb60e5d8f667dac9fa2e3f378007a0a3dbee67d0124c97aa",
+    "weights/encoder-17.pt": "d5772cbcbcf2e249a04312c723c885e91dc3201863792c044b79abf9042330f1",
+    "weights/encoder-73.pt": "7bfccb2f5aaaf7a3830da47ec58de466ce691a271f5aebd9b1cdd0f6ac825a8e",
+    "weights/encoder-211.pt": "c508ad9ccf781f5d261cbcaa44f8fdc1fea427f2e179a2f590203be3fb0e2a4c",
+    "filter_original.py": "598f2cad38db59a7db4749abeb25675a982ff9f27670046dac97c6684845edbf",
+    "filter_data.py": "a7de2fff4484653671ed09b7b5db8870e999d1583339f9c789982346dc0fd216",
+    "protocol.json": "7ee1e1017037edb0c8b50c1ab74b790d01e474daddaef6f2b721ed72c4e820a3",
+    "make_data.py": "d7ab07124378d6e0f272587ac8d85f04f6063b3702848691552b5da153de0ae5"
+  },
+  "onlineProtocol": "Upstream files pinned here. Experiment code and assignments are independently sealed before online collection in runs/main/lock.json."
+}

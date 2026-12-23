@@ -1,0 +1,233 @@
+{
+  "note": "Exploratory. Control: force one tick earlier/later at step zero, or most common step/direction from validation. Same frozen dual continuation. No retraining.",
+  "raw": [
+    {
+      "seed": 17,
+      "modal_from_validation": [
+        [
+          2,
+          1
+        ],
+        42
+      ],
+      "actions": [
+        [
+          [
+            2,
+            1
+          ],
+          354
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          170
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          22
+        ],
+        [
+          [
+            5,
+            -1
+          ],
+          6
+        ]
+      ],
+      "checks": {
+        "first_early": {
+          "move": [
+            0,
+            -1
+          ],
+          "cost": 73.87817881944444,
+          "missed": 77,
+          "rate": 1.0
+        },
+        "first_late": {
+          "move": [
+            0,
+            1
+          ],
+          "cost": 61.09017361111111,
+          "missed": 50,
+          "rate": 1.0
+        },
+        "modal_from_validation": {
+          "move": [
+            2,
+            1
+          ],
+          "cost": 59.23523090277778,
+          "missed": 46,
+          "rate": 1.0
+        }
+      },
+      "jointHit": 483,
+      "jointP50": 16.0,
+      "jointMean": 0.39751552795031053
+    },
+    {
+      "seed": 73,
+      "modal_from_validation": [
+        [
+          1,
+          1
+        ],
+        80
+      ],
+      "actions": [
+        [
+          [
+            1,
+            1
+          ],
+          576
+        ]
+      ],
+      "checks": {
+        "first_early": {
+          "move": [
+            0,
+            -1
+          ],
+          "cost": 68.19182118055556,
+          "missed": 62,
+          "rate": 1.0
+        },
+        "first_late": {
+          "move": [
+            0,
+            1
+          ],
+          "cost": 59.63592361111111,
+          "missed": 47,
+          "rate": 1.0
+        },
+        "modal_from_validation": {
+          "move": [
+            1,
+            1
+          ],
+          "cost": 58.57403645833334,
+          "missed": 45,
+          "rate": 1.0
+        }
+      },
+      "jointHit": 485,
+      "jointP50": 16.0,
+      "jointMean": 0.16494845360824742
+    },
+    {
+      "seed": 211,
+      "modal_from_validation": [
+        [
+          2,
+          1
+        ],
+        26
+      ],
+      "actions": [
+        [
+          [
+            2,
+            1
+          ],
+          131
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          105
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          104
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          54
+        ]
+      ],
+      "checks": {
+        "first_early": {
+          "move": [
+            0,
+            -1
+          ],
+          "cost": 66.71259201388888,
+          "missed": 60,
+          "rate": 1.0
+        },
+        "first_late": {
+          "move": [
+            0,
+            1
+          ],
+          "cost": 59.151223958333325,
+          "missed": 46,
+          "rate": 1.0
+        },
+        "modal_from_validation": {
+          "move": [
+            2,
+            1
+          ],
+          "cost": 56.74821875000001,
+          "missed": 41,
+          "rate": 1.0
+        }
+      },
+      "jointHit": 502,
+      "jointP50": 0.0,
+      "jointMean": 0.2868525896414343
+    }
+  ],
+  "bothHitMeanCount": 490.0,
+  "bothHitMedianDiff": 16.0,
+  "bothHitMeanDiff": 0.2829931972789116,
+  "bothFaster": 111.33333333333333,
+  "bothSlower": 300.0,
+  "bothSame": 78.66666666666667,
+  "missPenaltySensitivity": {
+    "100": -2.4005995370370377,
+    "150": -3.5290717592592595,
+    "200": -4.657543981481482,
+    "300": -6.914488425925926,
+    "500": -11.428377314814814
+  },
+  "firstIntervention": 0.0,
+  "beforeOnset": 0.9987515605493134,
+  "cpuResidualOnly": [
+    0.222,
+    0.23
+  ],
+  "simple": {
+    "first_early": {
+      "cost": 69.59419733796295,
+      "miss": 66.33333333333333
+    },
+    "first_late": {
+      "cost": 59.95910706018518,
+      "miss": 47.666666666666664
+    },
+    "modal_from_validation": {
+      "cost": 58.18582870370371,
+      "miss": 44.0
+    }
+  }
+}

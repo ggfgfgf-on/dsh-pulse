@@ -1,0 +1,50 @@
+{
+  "version": 24,
+  "seed": 241585,
+  "live": {
+    "seeds": {
+      "pilot": 241000,
+      "first": 242000,
+      "second": 244000
+    },
+    "n": 16,
+    "cases": [
+      "move",
+      "resize",
+      "hide",
+      "repeat",
+      "clone",
+      "replacement",
+      "far",
+      "same"
+    ],
+    "duration": 5,
+    "span": 60,
+    "period": 80,
+    "expiry": 120,
+    "gap": 240,
+    "hold": 1300,
+    "maxCenterPx": 9
+  },
+  "long": {
+    "seconds": 30,
+    "seeds": [
+      246200,
+      246201
+    ]
+  },
+  "control": {
+    "scenarios": [
+      "normal",
+      "stop",
+      "changed",
+      "expired",
+      "missing",
+      "duplicate",
+      "after-gap",
+      "lost-ack",
+      "wrong-frame"
+    ],
+    "groups": 10
+  }
+}

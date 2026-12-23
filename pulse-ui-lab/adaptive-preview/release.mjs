@@ -1,0 +1,110 @@
+import {readFile,writeFile} from "node:fs/promises"
+import {createHash} from "node:crypto"
+import assert from "node:assert/strict"
+const here=n=>new URL(n,import.meta.url)
+const read=async n=>JSON.parse(await readFile(here(n)))
+const hash=data=>createHash("sha256").update(data).digest("hex")
+const old=await read("../fast-preview/release.json"),snapshot=await read("previous.json")
+const files={},previous={},evidence={},added=["native/PreviewPace.cs","test/PaceTrial.cs"]
+for(const name of [...Object.keys(old.files),...added]){
+  files[name]=hash(await readFile(here("../../dsh-pulse/"+name)))
+  if(old.files[name]&&old.files[name]!==files[name]){
+    assert.ok(snapshot[name],name);previous[name]=hash(snapshot[name].join("\n")+"\n");assert.equal(previous[name],old.files[name])
+  }
+}
+const inputs=[
+  "MarkTrial.cs",
+  "PACING.zh.md",
+  "PROTOCOL.zh.md",
+  "README.zh.md",
+  "actions.json",
+  "actions.py",
+  "api-preflight.json",
+  "build-view.py",
+  "capture-api.cpp",
+  "capture-api.json",
+  "capture-api.py",
+  "capture-version.json",
+  "capture.mjs",
+  "compatibility.py",
+  "first-0-auto.run.gz",
+  "first-0-fixed30.run.gz",
+  "first-0-fixed60.run.gz",
+  "first-1-auto.run.gz",
+  "first-1-fixed30.run.gz",
+  "first-1-fixed60.run.gz",
+  "first-2-auto.run.gz",
+  "first-2-fixed30.run.gz",
+  "first-2-fixed60.run.gz",
+  "first-3-auto.run.gz",
+  "first-3-fixed30.run.gz",
+  "first-3-fixed60.run.gz",
+  "first-capture.json",
+  "guard-4-auto.run.gz",
+  "guard-4-fixed60.run.gz",
+  "guard-5-auto.run.gz",
+  "guard-6-auto.run.gz",
+  "guard-7-auto.run.gz",
+  "guard-8-auto.run.gz",
+  "guard-capture.json",
+  "host-final.json",
+  "host-final.mjs",
+  "host.json",
+  "host.mjs",
+  "legacy.json",
+  "live-lock.json",
+  "long-0-auto.run.gz",
+  "long-capture.json",
+  "partial-preview.json",
+  "pilot-0-auto.run.gz",
+  "pilot-1-auto.run.gz",
+  "pilot-2-auto.run.gz",
+  "pilot-4-auto.run.gz",
+  "pilot-capture.json",
+  "pilot-version.json",
+  "pilotB-4-auto.run.gz",
+  "pilotB-4-fixed60.run.gz",
+  "pilotB-8-auto.run.gz",
+  "pilotB-capture.json",
+  "pilotC-1-auto.run.gz",
+  "pilotC-4-auto.run.gz",
+  "pilotC-capture.json",
+  "plan.json",
+  "pre-score.json",
+  "previous.json",
+  "recheck.py",
+  "release.mjs",
+  "replay.json",
+  "results.json",
+  "score.py",
+  "second-0-auto.run.gz",
+  "second-0-fixed30.run.gz",
+  "second-0-fixed60.run.gz",
+  "second-1-auto.run.gz",
+  "second-1-fixed30.run.gz",
+  "second-1-fixed60.run.gz",
+  "second-2-auto.run.gz",
+  "second-2-fixed30.run.gz",
+  "second-2-fixed60.run.gz",
+  "second-3-auto.run.gz",
+  "second-3-fixed30.run.gz",
+  "second-3-fixed60.run.gz",
+  "second-capture.json",
+  "summary.json",
+  "tables.json",
+  "tables.py",
+  "tables.template.html",
+  "tests.json",
+  "verify-0-auto.run.gz",
+  "verify-2-auto.run.gz",
+  "verify-4-auto.run.gz",
+  "verify-7-auto.run.gz",
+  "verify-capture.json",
+  "verify-live.mjs",
+  "verify-lock.json",
+]
+for(const n of inputs)evidence[n]=hash(await readFile(here(n)))
+const release={version:27,files,previous,added,evidence,regression:await read("tests.json")}
+if(process.argv[2]==="record")await writeFile(here("release.json"),JSON.stringify(release,null,2)+"\n",{flag:"wx"})
+else assert.deepEqual(await read("release.json"),release)
+console.log(Object.keys(files).length,"plugin entries",Object.keys(previous).length,"prior hashes",Object.keys(evidence).length,"evidence files")

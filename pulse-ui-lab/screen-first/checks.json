@@ -1,0 +1,471 @@
+{
+ "summaries": {
+  "first": {
+   "inputs": 744,
+   "output": 738,
+   "correct": 653,
+   "visible": 653,
+   "wrong": 0,
+   "cross": 1,
+   "unknown": 88,
+   "switches": 43,
+   "uiaCalls": 0,
+   "targetControls": 0,
+   "inputsSent": 0,
+   "n": 16,
+   "passed": 14,
+   "untestable": 2,
+   "latency": [
+    13.328,
+    19.308,
+    25.379
+   ],
+   "gaps": 6,
+   "found": 6,
+   "delay": [
+    150.307,
+    160.502,
+    162.618
+   ]
+  },
+  "second": {
+   "inputs": 751,
+   "output": 745,
+   "correct": 650,
+   "visible": 650,
+   "wrong": 0,
+   "cross": 1,
+   "unknown": 88,
+   "switches": 34,
+   "uiaCalls": 0,
+   "targetControls": 0,
+   "inputsSent": 0,
+   "n": 16,
+   "passed": 14,
+   "untestable": 2,
+   "latency": [
+    13.395,
+    19.14,
+    24.281
+   ],
+   "gaps": 6,
+   "found": 6,
+   "delay": [
+    134.672,
+    146.575,
+    148.817
+   ]
+  },
+  "long": {
+   "inputs": 720,
+   "output": 720,
+   "correct": 627,
+   "visible": 627,
+   "wrong": 0,
+   "cross": 3,
+   "unknown": 0,
+   "switches": 40,
+   "uiaCalls": 0,
+   "targetControls": 0,
+   "inputsSent": 0,
+   "n": 2,
+   "passed": 0,
+   "untestable": 0,
+   "latency": [
+    13.555,
+    19.138,
+    25.886
+   ],
+   "gaps": 12,
+   "found": 12,
+   "delay": [
+    144.605,
+    160.247,
+    163.519
+   ]
+  },
+  "paced": {
+   "inputs": 720,
+   "output": 720,
+   "correct": 628,
+   "visible": 628,
+   "wrong": 0,
+   "cross": 2,
+   "unknown": 0,
+   "switches": 19,
+   "uiaCalls": 0,
+   "targetControls": 0,
+   "inputsSent": 0,
+   "n": 2,
+   "passed": 2,
+   "untestable": 0,
+   "latency": [
+    13.746,
+    17.333,
+    23.739
+   ],
+   "gaps": 12,
+   "found": 12,
+   "delay": [
+    153.77,
+    196.168,
+    223.266
+   ]
+  },
+  "short": {
+   "inputs": 374,
+   "output": 370,
+   "correct": 323,
+   "visible": 323,
+   "wrong": 0,
+   "cross": 0,
+   "unknown": 45,
+   "switches": 19,
+   "uiaCalls": 0,
+   "targetControls": 0,
+   "inputsSent": 0,
+   "n": 8,
+   "passed": 7,
+   "untestable": 1,
+   "latency": [
+    13.187,
+    18.192,
+    24.787
+   ],
+   "gaps": 3,
+   "found": 3,
+   "delay": [
+    138.516,
+    167.329,
+    170.53
+   ]
+  },
+  "main": {
+   "visible": 1303,
+   "correct": 1303,
+   "cross": 2,
+   "inputs": 1495,
+   "output": 1483,
+   "wrong": 0,
+   "unknown": 176,
+   "switches": 77,
+   "uiaCalls": 0,
+   "inputsSent": 0,
+   "latency": [
+    13.352,
+    19.266,
+    25.379
+   ],
+   "reentry": [
+    143.402,
+    157.963,
+    162.618
+   ],
+   "samples": 32,
+   "passed": 28,
+   "blind": 4
+  }
+ },
+ "cases": {
+  "single": [
+   {
+    "seed": 242002,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242003,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242010,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242011,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244002,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244003,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244010,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244011,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   }
+  ],
+  "duplicate": [
+   {
+    "seed": 242002,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   },
+   {
+    "seed": 242003,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   },
+   {
+    "seed": 242010,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   },
+   {
+    "seed": 242011,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   },
+   {
+    "seed": 244002,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   },
+   {
+    "seed": 244003,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   },
+   {
+    "seed": 244010,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   },
+   {
+    "seed": 244011,
+    "detected": false,
+    "expected": false,
+    "reason": "ambiguous"
+   }
+  ],
+  "wrong": [
+   {
+    "seed": 242002,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242003,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242010,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242011,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244002,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244003,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244010,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244011,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   }
+  ],
+  "delay": [
+   {
+    "seed": 242002,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   },
+   {
+    "seed": 242003,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   },
+   {
+    "seed": 242010,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   },
+   {
+    "seed": 242011,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   },
+   {
+    "seed": 244002,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   },
+   {
+    "seed": 244003,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   },
+   {
+    "seed": 244010,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   },
+   {
+    "seed": 244011,
+    "detected": false,
+    "expected": false,
+    "reason": "gap"
+   }
+  ],
+  "empty": [
+   {
+    "seed": 242002,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242003,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242010,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 242011,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244002,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244003,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244010,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   },
+   {
+    "seed": 244011,
+    "detected": false,
+    "expected": false,
+    "reason": "timeout"
+   }
+  ],
+  "original": [
+   {
+    "seed": 242002,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   },
+   {
+    "seed": 242003,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   },
+   {
+    "seed": 242010,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   },
+   {
+    "seed": 242011,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   },
+   {
+    "seed": 244002,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   },
+   {
+    "seed": 244003,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   },
+   {
+    "seed": 244010,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   },
+   {
+    "seed": 244011,
+    "detected": true,
+    "expected": true,
+    "reason": "match"
+   }
+  ]
+ }
+}

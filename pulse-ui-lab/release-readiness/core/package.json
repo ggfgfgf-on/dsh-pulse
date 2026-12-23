@@ -1,0 +1,30 @@
+{
+ "name": "pulse-diagnostics",
+ "version": "0.1.0-preview.1",
+ "private": true,
+ "license": "UNLICENSED",
+ "description": "Read-only diagnostics for replaying uncertain automation outcomes",
+ "type": "module",
+ "engines": {
+  "node": ">=22"
+ },
+ "exports": {
+  ".": "./index.js"
+ },
+ "files": [
+  "index.js",
+  "authoring",
+  "examples",
+  "test",
+  "README.md",
+  "THIRD_PARTY_NOTICES.md",
+  "SECURITY.md"
+ ],
+ "dependencies": {
+  "zod": "4.6.7"
+ },
+ "scripts": {
+  "test": "node --test --test-concurrency=1 test/*.test.js",
+  "demo": "node examples/lost-reply.js"
+ }
+}

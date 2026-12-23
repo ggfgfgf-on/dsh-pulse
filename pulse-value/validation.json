@@ -1,0 +1,741 @@
+{
+  "base": [
+    {
+      "normal": {
+        "n": 27,
+        "cost": 57.30174074074074,
+        "miss": 2,
+        "p50p95": [
+          30.165,
+          68.861
+        ]
+      },
+      "busy": {
+        "n": 27,
+        "cost": 61.02562962962963,
+        "miss": 3,
+        "p50p95": [
+          30.009,
+          58.407
+        ]
+      },
+      "mismatch": {
+        "n": 26,
+        "cost": 41.77384615384615,
+        "miss": 1,
+        "p50p95": [
+          25.516,
+          62.753
+        ]
+      },
+      "all": {
+        "n": 80,
+        "cost": 53.51198750000001,
+        "miss": 6,
+        "p50p95": [
+          27.644,
+          67.683
+        ]
+      },
+      "linked": {
+        "n": 54,
+        "cost": 59.16368518518519,
+        "miss": 5,
+        "p50p95": [
+          30.165,
+          68.337
+        ]
+      },
+      "independent": {
+        "n": 26,
+        "cost": 41.77384615384615,
+        "miss": 1,
+        "p50p95": [
+          25.516,
+          62.753
+        ]
+      }
+    },
+    {
+      "normal": {
+        "n": 27,
+        "cost": 56.709148148148145,
+        "miss": 2,
+        "p50p95": [
+          30.165,
+          68.861
+        ]
+      },
+      "busy": {
+        "n": 27,
+        "cost": 62.21081481481482,
+        "miss": 3,
+        "p50p95": [
+          31.83,
+          63.684
+        ]
+      },
+      "mismatch": {
+        "n": 26,
+        "cost": 34.643269230769235,
+        "miss": 0,
+        "p50p95": [
+          27.373,
+          73.547
+        ]
+      },
+      "all": {
+        "n": 80,
+        "cost": 51.39455,
+        "miss": 5,
+        "p50p95": [
+          30.165,
+          69.39
+        ]
+      },
+      "linked": {
+        "n": 54,
+        "cost": 59.45998148148148,
+        "miss": 5,
+        "p50p95": [
+          30.886,
+          68.337
+        ]
+      },
+      "independent": {
+        "n": 26,
+        "cost": 34.643269230769235,
+        "miss": 0,
+        "p50p95": [
+          27.373,
+          73.547
+        ]
+      }
+    },
+    {
+      "normal": {
+        "n": 27,
+        "cost": 57.30174074074074,
+        "miss": 2,
+        "p50p95": [
+          30.165,
+          68.861
+        ]
+      },
+      "busy": {
+        "n": 27,
+        "cost": 53.507444444444445,
+        "miss": 2,
+        "p50p95": [
+          33.145,
+          63.454
+        ]
+      },
+      "mismatch": {
+        "n": 26,
+        "cost": 40.201846153846155,
+        "miss": 1,
+        "p50p95": [
+          25.516,
+          65.429
+        ]
+      },
+      "all": {
+        "n": 80,
+        "cost": 50.4637,
+        "miss": 5,
+        "p50p95": [
+          29.133,
+          66.653
+        ]
+      },
+      "linked": {
+        "n": 54,
+        "cost": 55.40459259259259,
+        "miss": 4,
+        "p50p95": [
+          32.959,
+          68.206
+        ]
+      },
+      "independent": {
+        "n": 26,
+        "cost": 40.201846153846155,
+        "miss": 1,
+        "p50p95": [
+          25.516,
+          65.429
+        ]
+      }
+    }
+  ],
+  "details": [
+    {
+      "seed": 17,
+      "method": "residual",
+      "guard": 0,
+      "cost": 47.493387500000004,
+      "miss": 3,
+      "linked": -12.093222222222217,
+      "rate": 1.0
+    },
+    {
+      "seed": 17,
+      "method": "residual",
+      "guard": 4,
+      "cost": 42.7480375,
+      "miss": 2,
+      "linked": -18.827074074074076,
+      "rate": 0.9625
+    },
+    {
+      "seed": 17,
+      "method": "residual",
+      "guard": 8,
+      "cost": 40.967937500000005,
+      "miss": 2,
+      "linked": -19.0938888888889,
+      "rate": 0.6875
+    },
+    {
+      "seed": 17,
+      "method": "residual",
+      "guard": 16,
+      "cost": 51.0639125,
+      "miss": 5,
+      "linked": -3.6267777777777823,
+      "rate": 0.1875
+    },
+    {
+      "seed": 17,
+      "method": "residual",
+      "guard": 32,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "residual",
+      "guard": 64,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "residual",
+      "guard": 1000,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "critic",
+      "guard": 0,
+      "cost": 54.3638375,
+      "miss": 5,
+      "linked": -23.20805555555556,
+      "rate": 0.975
+    },
+    {
+      "seed": 17,
+      "method": "critic",
+      "guard": 4,
+      "cost": 52.16645000000001,
+      "miss": 5,
+      "linked": -8.35040740740741,
+      "rate": 0.825
+    },
+    {
+      "seed": 17,
+      "method": "critic",
+      "guard": 8,
+      "cost": 48.52652500000001,
+      "miss": 4,
+      "linked": -7.682166666666667,
+      "rate": 0.6
+    },
+    {
+      "seed": 17,
+      "method": "critic",
+      "guard": 16,
+      "cost": 54.51198750000001,
+      "miss": 6,
+      "linked": 1.481481481481481,
+      "rate": 0.1625
+    },
+    {
+      "seed": 17,
+      "method": "critic",
+      "guard": 32,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "critic",
+      "guard": 64,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "critic",
+      "guard": 1000,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "uncertain",
+      "guard": 0,
+      "cost": 51.174600000000005,
+      "miss": 5,
+      "linked": -3.462796296296297,
+      "rate": 0.4
+    },
+    {
+      "seed": 17,
+      "method": "uncertain",
+      "guard": 4,
+      "cost": 51.77460000000001,
+      "miss": 5,
+      "linked": -2.573907407407411,
+      "rate": 0.2875
+    },
+    {
+      "seed": 17,
+      "method": "uncertain",
+      "guard": 8,
+      "cost": 52.37460000000001,
+      "miss": 5,
+      "linked": -1.6850185185185182,
+      "rate": 0.1625
+    },
+    {
+      "seed": 17,
+      "method": "uncertain",
+      "guard": 16,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "uncertain",
+      "guard": 32,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "uncertain",
+      "guard": 64,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 17,
+      "method": "uncertain",
+      "guard": 1000,
+      "cost": 53.51198750000001,
+      "miss": 6,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "residual",
+      "guard": 0,
+      "cost": 52.6354625,
+      "miss": 4,
+      "linked": -12.169814814814814,
+      "rate": 1.0
+    },
+    {
+      "seed": 73,
+      "method": "residual",
+      "guard": 4,
+      "cost": 51.835462500000006,
+      "miss": 4,
+      "linked": -13.354999999999997,
+      "rate": 1.0
+    },
+    {
+      "seed": 73,
+      "method": "residual",
+      "guard": 8,
+      "cost": 52.3785875,
+      "miss": 5,
+      "linked": -14.416611111111102,
+      "rate": 0.725
+    },
+    {
+      "seed": 73,
+      "method": "residual",
+      "guard": 16,
+      "cost": 47.6954125,
+      "miss": 4,
+      "linked": -5.480203703703701,
+      "rate": 0.1625
+    },
+    {
+      "seed": 73,
+      "method": "residual",
+      "guard": 32,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "residual",
+      "guard": 64,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "residual",
+      "guard": 1000,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "critic",
+      "guard": 0,
+      "cost": 52.078337499999996,
+      "miss": 4,
+      "linked": -22.319166666666668,
+      "rate": 1.0
+    },
+    {
+      "seed": 73,
+      "method": "critic",
+      "guard": 4,
+      "cost": 61.015125,
+      "miss": 7,
+      "linked": -6.662777777777777,
+      "rate": 0.925
+    },
+    {
+      "seed": 73,
+      "method": "critic",
+      "guard": 8,
+      "cost": 59.613462500000004,
+      "miss": 7,
+      "linked": -8.736851851851846,
+      "rate": 0.8125
+    },
+    {
+      "seed": 73,
+      "method": "critic",
+      "guard": 16,
+      "cost": 56.57062499999999,
+      "miss": 6,
+      "linked": 2.500018518518523,
+      "rate": 0.475
+    },
+    {
+      "seed": 73,
+      "method": "critic",
+      "guard": 32,
+      "cost": 56.4249375,
+      "miss": 6,
+      "linked": 7.748722222222227,
+      "rate": 0.2
+    },
+    {
+      "seed": 73,
+      "method": "critic",
+      "guard": 64,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "critic",
+      "guard": 1000,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "uncertain",
+      "guard": 0,
+      "cost": 59.613462500000004,
+      "miss": 7,
+      "linked": -8.736851851851846,
+      "rate": 0.8
+    },
+    {
+      "seed": 73,
+      "method": "uncertain",
+      "guard": 4,
+      "cost": 60.41869999999999,
+      "miss": 7,
+      "linked": 8.200870370370367,
+      "rate": 0.5375
+    },
+    {
+      "seed": 73,
+      "method": "uncertain",
+      "guard": 8,
+      "cost": 57.57062499999999,
+      "miss": 6,
+      "linked": 3.981500000000004,
+      "rate": 0.45
+    },
+    {
+      "seed": 73,
+      "method": "uncertain",
+      "guard": 16,
+      "cost": 56.8143625,
+      "miss": 6,
+      "linked": 2.8611111111111143,
+      "rate": 0.2375
+    },
+    {
+      "seed": 73,
+      "method": "uncertain",
+      "guard": 32,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "uncertain",
+      "guard": 64,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 73,
+      "method": "uncertain",
+      "guard": 1000,
+      "cost": 51.39455,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "residual",
+      "guard": 0,
+      "cost": 47.6865875,
+      "miss": 3,
+      "linked": -14.179092592592589,
+      "rate": 1.0
+    },
+    {
+      "seed": 211,
+      "method": "residual",
+      "guard": 4,
+      "cost": 45.4865875,
+      "miss": 3,
+      "linked": -14.475388888888887,
+      "rate": 0.9125
+    },
+    {
+      "seed": 211,
+      "method": "residual",
+      "guard": 8,
+      "cost": 46.86365,
+      "miss": 4,
+      "linked": -10.361222222222217,
+      "rate": 0.65
+    },
+    {
+      "seed": 211,
+      "method": "residual",
+      "guard": 16,
+      "cost": 47.615625,
+      "miss": 4,
+      "linked": -4.21937037037037,
+      "rate": 0.175
+    },
+    {
+      "seed": 211,
+      "method": "residual",
+      "guard": 32,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "residual",
+      "guard": 64,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "residual",
+      "guard": 1000,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "critic",
+      "guard": 0,
+      "cost": 50.0313125,
+      "miss": 3,
+      "linked": -13.451814814814817,
+      "rate": 1.0
+    },
+    {
+      "seed": 211,
+      "method": "critic",
+      "guard": 4,
+      "cost": 46.5832375,
+      "miss": 2,
+      "linked": -18.56007407407408,
+      "rate": 1.0
+    },
+    {
+      "seed": 211,
+      "method": "critic",
+      "guard": 8,
+      "cost": 44.29995,
+      "miss": 2,
+      "linked": -12.668129629629632,
+      "rate": 0.65
+    },
+    {
+      "seed": 211,
+      "method": "critic",
+      "guard": 16,
+      "cost": 48.415625,
+      "miss": 4,
+      "linked": -3.6267777777777823,
+      "rate": 0.275
+    },
+    {
+      "seed": 211,
+      "method": "critic",
+      "guard": 32,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "critic",
+      "guard": 64,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "critic",
+      "guard": 1000,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "uncertain",
+      "guard": 0,
+      "cost": 51.063700000000004,
+      "miss": 5,
+      "linked": 0.2962962962962976,
+      "rate": 0.4125
+    },
+    {
+      "seed": 211,
+      "method": "uncertain",
+      "guard": 4,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.1625
+    },
+    {
+      "seed": 211,
+      "method": "uncertain",
+      "guard": 8,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0625
+    },
+    {
+      "seed": 211,
+      "method": "uncertain",
+      "guard": 16,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0125
+    },
+    {
+      "seed": 211,
+      "method": "uncertain",
+      "guard": 32,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "uncertain",
+      "guard": 64,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    },
+    {
+      "seed": 211,
+      "method": "uncertain",
+      "guard": 1000,
+      "cost": 50.4637,
+      "miss": 5,
+      "linked": 0.0,
+      "rate": 0.0
+    }
+  ]
+}

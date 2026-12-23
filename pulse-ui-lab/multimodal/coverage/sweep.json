@@ -1,0 +1,437 @@
+{
+  "frozen": {
+    "PROTOCOL.zh.md": "f848aa54d0b49fd0f8f65df68c6859967cadeb9f6c7d493e75665106f73f29af",
+    "sweep.mjs": "7d5ba078cd83a9435d1462b17421522ef5e5cf7124652652f5c91dd238792a25",
+    "../../../dsh-pulse/servo.js": "0c34e7fdd1d2c3e317250e26753c5f09ae44c3c94e7e1a4acbdcd41780b7bcd6",
+    "../../../dsh-pulse/authoring/sense/duplex.js": "5736ae5c763d2fd1b6aacf0002104b12e56ffde211f0aa2969812730b168012a",
+    "../../../dsh-pulse/authoring/sense/dual1.f32": "9c1260fc68cd6008700630add762e915f4b81f0eb3efeb7681198bf7a13af4c3",
+    "../../../dsh-pulse/authoring/sense/dual1.json": "8a1bb0807780f8adda02321e53d9abd84ef4fc01b8e7ee8cf0fe293da59b3cf0",
+    "../../../dsh-pulse/authoring/sense/acoustics.js": "354918452da1be33f0b556b43aea11a61d0cca1dff144cc043b230b1088bd1f3"
+  },
+  "trace": "9637ef6b89f0e93b495fd48a78ffd069b34a5338b3bcd13a41f9d13d1af0f9b0",
+  "reads": 13,
+  "work": 6,
+  "total": {
+    "n": 7840,
+    "both": 4664,
+    "onlyFixed": 936,
+    "onlyDuplex": 988,
+    "neither": 1252,
+    "fixed": {
+      "hit": 5600,
+      "absent": 2240,
+      "wrong": 0,
+      "expired": 0,
+      "hitP50": 30,
+      "hitP95": 78
+    },
+    "duplex": {
+      "hit": 5652,
+      "absent": 2188,
+      "wrong": 0,
+      "expired": 0,
+      "hitP50": 30,
+      "hitP95": 62
+    }
+  },
+  "negative": {
+    "n": 1960,
+    "falseFixed": 0,
+    "falseDuplex": 0
+  },
+  "shorterThan80": {
+    "n": 4480,
+    "both": 1448,
+    "onlyFixed": 792,
+    "onlyDuplex": 988,
+    "neither": 1252,
+    "fixed": {
+      "hit": 2240,
+      "absent": 2240,
+      "wrong": 0,
+      "expired": 0,
+      "hitP50": 22,
+      "hitP95": 54
+    },
+    "duplex": {
+      "hit": 2436,
+      "absent": 2044,
+      "wrong": 0,
+      "expired": 0,
+      "hitP50": 22,
+      "hitP95": 54
+    }
+  },
+  "atLeast80": {
+    "n": 3360,
+    "both": 3216,
+    "onlyFixed": 144,
+    "onlyDuplex": 0,
+    "neither": 0,
+    "fixed": {
+      "hit": 3360,
+      "absent": 0,
+      "wrong": 0,
+      "expired": 0,
+      "hitP50": 38,
+      "hitP95": 78
+    },
+    "duplex": {
+      "hit": 3216,
+      "absent": 144,
+      "wrong": 0,
+      "expired": 0,
+      "hitP50": 38,
+      "hitP95": 78
+    }
+  },
+  "bySpan": {
+    "16": {
+      "n": 1120,
+      "both": 48,
+      "onlyFixed": 176,
+      "onlyDuplex": 208,
+      "neither": 688,
+      "fixed": {
+        "hit": 224,
+        "absent": 896,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 6,
+        "hitP95": 14
+      },
+      "duplex": {
+        "hit": 256,
+        "absent": 864,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 6,
+        "hitP95": 14
+      }
+    },
+    "32": {
+      "n": 1120,
+      "both": 168,
+      "onlyFixed": 280,
+      "onlyDuplex": 300,
+      "neither": 372,
+      "fixed": {
+        "hit": 448,
+        "absent": 672,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 14,
+        "hitP95": 30
+      },
+      "duplex": {
+        "hit": 468,
+        "absent": 652,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 14,
+        "hitP95": 30
+      }
+    },
+    "48": {
+      "n": 1120,
+      "both": 444,
+      "onlyFixed": 228,
+      "onlyDuplex": 288,
+      "neither": 160,
+      "fixed": {
+        "hit": 672,
+        "absent": 448,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 22,
+        "hitP95": 46
+      },
+      "duplex": {
+        "hit": 732,
+        "absent": 388,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 46
+      }
+    },
+    "64": {
+      "n": 1120,
+      "both": 788,
+      "onlyFixed": 108,
+      "onlyDuplex": 192,
+      "neither": 32,
+      "fixed": {
+        "hit": 896,
+        "absent": 224,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 62
+      },
+      "duplex": {
+        "hit": 980,
+        "absent": 140,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 38,
+        "hitP95": 62
+      }
+    },
+    "80": {
+      "n": 1120,
+      "both": 1024,
+      "onlyFixed": 96,
+      "onlyDuplex": 0,
+      "neither": 0,
+      "fixed": {
+        "hit": 1120,
+        "absent": 0,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 38,
+        "hitP95": 78
+      },
+      "duplex": {
+        "hit": 1024,
+        "absent": 96,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 38,
+        "hitP95": 62
+      }
+    },
+    "96": {
+      "n": 1120,
+      "both": 1072,
+      "onlyFixed": 48,
+      "onlyDuplex": 0,
+      "neither": 0,
+      "fixed": {
+        "hit": 1120,
+        "absent": 0,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 38,
+        "hitP95": 78
+      },
+      "duplex": {
+        "hit": 1072,
+        "absent": 48,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 38,
+        "hitP95": 78
+      }
+    },
+    "128": {
+      "n": 1120,
+      "both": 1120,
+      "onlyFixed": 0,
+      "onlyDuplex": 0,
+      "neither": 0,
+      "fixed": {
+        "hit": 1120,
+        "absent": 0,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 38,
+        "hitP95": 78
+      },
+      "duplex": {
+        "hit": 1120,
+        "absent": 0,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 38,
+        "hitP95": 94
+      }
+    }
+  },
+  "byCue": {
+    "aligned": {
+      "n": 1960,
+      "both": 1256,
+      "onlyFixed": 144,
+      "onlyDuplex": 264,
+      "neither": 296,
+      "fixed": {
+        "hit": 1400,
+        "absent": 560,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 78
+      },
+      "duplex": {
+        "hit": 1520,
+        "absent": 440,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 62
+      }
+    },
+    "vision": {
+      "n": 1960,
+      "both": 1256,
+      "onlyFixed": 144,
+      "onlyDuplex": 264,
+      "neither": 296,
+      "fixed": {
+        "hit": 1400,
+        "absent": 560,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 78
+      },
+      "duplex": {
+        "hit": 1520,
+        "absent": 440,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 62
+      }
+    },
+    "none": {
+      "n": 1960,
+      "both": 1080,
+      "onlyFixed": 320,
+      "onlyDuplex": 216,
+      "neither": 344,
+      "fixed": {
+        "hit": 1400,
+        "absent": 560,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 78
+      },
+      "duplex": {
+        "hit": 1296,
+        "absent": 664,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 86
+      }
+    },
+    "mismatch": {
+      "n": 1960,
+      "both": 1072,
+      "onlyFixed": 328,
+      "onlyDuplex": 244,
+      "neither": 316,
+      "fixed": {
+        "hit": 1400,
+        "absent": 560,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 78
+      },
+      "duplex": {
+        "hit": 1316,
+        "absent": 644,
+        "wrong": 0,
+        "expired": 0,
+        "hitP50": 30,
+        "hitP95": 86
+      }
+    }
+  },
+  "examples": [
+    {
+      "scene": "aligned",
+      "start": 280,
+      "span": 32,
+      "symbol": 0,
+      "fixed": {
+        "status": "absent",
+        "path": [
+          0,
+          80,
+          160,
+          240,
+          320,
+          400,
+          480,
+          560,
+          640,
+          720,
+          800,
+          880,
+          960
+        ]
+      },
+      "duplex": {
+        "status": "hit",
+        "at": 288,
+        "ready": 294,
+        "code": 0,
+        "path": [
+          0,
+          112,
+          224,
+          288,
+          400,
+          512,
+          624,
+          736,
+          800,
+          864,
+          928,
+          976,
+          1008
+        ]
+      }
+    },
+    {
+      "scene": "aligned",
+      "start": 296,
+      "span": 32,
+      "symbol": 0,
+      "fixed": {
+        "status": "hit",
+        "at": 320,
+        "ready": 326,
+        "code": 0,
+        "path": [
+          0,
+          80,
+          160,
+          240,
+          320,
+          400,
+          480,
+          560,
+          640,
+          720,
+          800,
+          880,
+          960
+        ]
+      },
+      "duplex": {
+        "status": "absent",
+        "path": [
+          0,
+          112,
+          224,
+          288,
+          352,
+          416,
+          528,
+          640,
+          752,
+          816,
+          880,
+          944,
+          1008
+        ]
+      }
+    }
+  ]
+}

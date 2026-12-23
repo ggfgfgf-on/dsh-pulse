@@ -1,0 +1,1616 @@
+{
+  "seed": 644888,
+  "author": "current-session model via live pulse_skill",
+  "humanInterventionsDuringTrial": 0,
+  "coreEditsDuringTrial": 0,
+  "heldOut": 36,
+  "passes": 36,
+  "initialFailure": {
+    "index": 2,
+    "name": "scaled-group",
+    "expected": [
+      {
+        "shape": "lamp",
+        "x": 202,
+        "y": 37,
+        "color": "green"
+      },
+      {
+        "shape": "pin",
+        "x": 120,
+        "y": 37
+      },
+      {
+        "shape": "lamp",
+        "x": 51,
+        "y": 15,
+        "color": "amber"
+      }
+    ],
+    "step": 1,
+    "error": "Return synchronous finite JSON only"
+  },
+  "core": {
+    "package.json": "65d2d8fbc8f2847089e8bf750afd9a322bf848ef37ee00c3d6f82ae1c754e7ca",
+    "package-lock.json": "cbbd89c755e0e9ed227931243e0c2903ed88e97fef65a94fd54169278ab70a3c",
+    "index.js": "8920bc1df75519fca5c1dee12f6889378d5228d000478568967c22cf5f7d3f0f",
+    "authoring/isolate.js": "ecd4b68df41b410724ddbd4fe07c4810935de4f003637c9368c7a2d9939c55cc",
+    "authoring/library.js": "744c767cf2e99fdfcf9a197bea33246c8bc52624861e03eb34c5c8475b8040a1",
+    "authoring/worker.js": "94dab9dc7b10a9c44c265b16fdfbadbb172a21812b1d75af78630bc875926633",
+    "authoring/tool.js": "5468d279d2ef1f3f87a1e5f579845ae32777f12d1466960ec521cf67bdfde1c5"
+  },
+  "attempts": [
+    {
+      "phase": "discover",
+      "request": {
+        "action": "list"
+      },
+      "expected": {
+        "abi": "pulse-json/1",
+        "total": 0
+      }
+    },
+    {
+      "phase": "init-driver",
+      "request": {
+        "id": "pulse_demo_centers",
+        "kind": "driver",
+        "action": "draft",
+        "description": "演示：将可见矩形转换为画面中心点，保留图形和颜色。",
+        "source": "view => view.nodes.filter(n => !n.hidden).map(n => ({\n  shape:n.shape, x:n.x+n.w/2, y:n.y+n.h/2,\n  ...(n.color ? {color:n.color} : {})\n}))",
+        "examples": [
+          {
+            "name": "flat",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "pin",
+                  "x": 16,
+                  "y": 22,
+                  "w": 8,
+                  "h": 6
+                },
+                {
+                  "shape": "lamp",
+                  "x": 60,
+                  "y": 21,
+                  "w": 10,
+                  "h": 8,
+                  "color": "amber"
+                },
+                {
+                  "shape": "lamp",
+                  "x": 64,
+                  "y": 54,
+                  "w": 10,
+                  "h": 8,
+                  "color": "green"
+                }
+              ]
+            },
+            "expected": [
+              {
+                "shape": "pin",
+                "x": 20,
+                "y": 25
+              },
+              {
+                "shape": "lamp",
+                "x": 65,
+                "y": 25,
+                "color": "amber"
+              },
+              {
+                "shape": "lamp",
+                "x": 69,
+                "y": 58,
+                "color": "green"
+              }
+            ]
+          },
+          {
+            "name": "hidden",
+            "input": {
+              "nodes": [
+                {
+                  "hidden": true
+                }
+              ]
+            },
+            "expected": []
+          }
+        ]
+      },
+      "expected": {
+        "head": 1,
+        "active": null
+      }
+    },
+    {
+      "phase": "test-driver",
+      "request": {
+        "action": "test",
+        "id": "pulse_demo_centers",
+        "rev": 1
+      },
+      "expected": {
+        "active": null,
+        "head": 1,
+        "lastCheck": {
+          "passed": 2,
+          "total": 2,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "adopt-driver",
+      "request": {
+        "action": "activate",
+        "id": "pulse_demo_centers",
+        "rev": 1
+      },
+      "expected": {
+        "active": 1,
+        "head": 1,
+        "lastCheck": {
+          "passed": 2,
+          "total": 2,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "init-skill",
+      "request": {
+        "id": "pulse_demo_light",
+        "kind": "skill",
+        "description": "演示：读取与唯一标记同一行的唯一状态灯，歧义、缺失或颜色未知时暂停。",
+        "action": "draft",
+        "driver": {
+          "id": "pulse_demo_centers",
+          "rev": 1
+        },
+        "source": "points => {\n  const pins = points.filter(p => p.shape === \"pin\");\n  if (pins.length !== 1) return null;\n  const lights = points.filter(p => p.shape === \"lamp\" && Math.abs(p.y-pins[0].y) <= 2);\n  if (lights.length !== 1) return null;\n  const lamp = lights[0];\n  return [\"red\",\"green\",\"amber\"].includes(lamp.color) ? {color:lamp.color,center:[lamp.x,lamp.y]} : null;\n}",
+        "examples": [
+          {
+            "name": "one",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "pin",
+                  "x": 16,
+                  "y": 22,
+                  "w": 8,
+                  "h": 6
+                },
+                {
+                  "shape": "lamp",
+                  "x": 60,
+                  "y": 21,
+                  "w": 10,
+                  "h": 8,
+                  "color": "amber"
+                },
+                {
+                  "shape": "lamp",
+                  "x": 64,
+                  "y": 54,
+                  "w": 10,
+                  "h": 8,
+                  "color": "green"
+                }
+              ]
+            },
+            "expected": {
+              "color": "amber",
+              "center": [
+                65,
+                25
+              ]
+            }
+          },
+          {
+            "name": "ambiguous",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "pin",
+                  "x": 16,
+                  "y": 22,
+                  "w": 8,
+                  "h": 6
+                },
+                {
+                  "shape": "lamp",
+                  "x": 60,
+                  "y": 21,
+                  "w": 10,
+                  "h": 8,
+                  "color": "amber"
+                },
+                {
+                  "shape": "lamp",
+                  "x": 64,
+                  "y": 54,
+                  "w": 10,
+                  "h": 8,
+                  "color": "green"
+                },
+                {
+                  "shape": "lamp",
+                  "x": 43,
+                  "y": 24,
+                  "w": 4,
+                  "h": 4,
+                  "color": "red"
+                }
+              ]
+            },
+            "expected": null
+          },
+          {
+            "name": "no-pin",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "lamp",
+                  "x": 60,
+                  "y": 21,
+                  "w": 10,
+                  "h": 8,
+                  "color": "amber"
+                },
+                {
+                  "shape": "lamp",
+                  "x": 64,
+                  "y": 54,
+                  "w": 10,
+                  "h": 8,
+                  "color": "green"
+                }
+              ]
+            },
+            "expected": null
+          }
+        ]
+      },
+      "expected": {
+        "head": 1,
+        "active": null
+      }
+    },
+    {
+      "phase": "test-skill",
+      "request": {
+        "action": "test",
+        "id": "pulse_demo_light",
+        "rev": 1
+      },
+      "expected": {
+        "active": null,
+        "head": 1,
+        "lastCheck": {
+          "passed": 3,
+          "total": 3,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "adopt-skill",
+      "request": {
+        "action": "activate",
+        "id": "pulse_demo_light",
+        "rev": 1
+      },
+      "expected": {
+        "active": 1,
+        "head": 1,
+        "lastCheck": {
+          "passed": 3,
+          "total": 3,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "original",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 1,
+        "input": {
+          "nodes": [
+            {
+              "shape": "pin",
+              "x": 16,
+              "y": 22,
+              "w": 8,
+              "h": 6
+            },
+            {
+              "shape": "lamp",
+              "x": 60,
+              "y": 21,
+              "w": 10,
+              "h": 8,
+              "color": "amber"
+            },
+            {
+              "shape": "lamp",
+              "x": 64,
+              "y": 54,
+              "w": 10,
+              "h": 8,
+              "color": "green"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": {
+          "color": "amber",
+          "center": [
+            65,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "phase": "layout-change",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 1,
+        "input": {
+          "nodes": [
+            {
+              "shape": "group",
+              "x": 100,
+              "y": 7,
+              "scale": 2,
+              "nodes": [
+                {
+                  "shape": "lamp",
+                  "x": 45,
+                  "y": 10,
+                  "w": 12,
+                  "h": 10,
+                  "color": "green"
+                },
+                {
+                  "shape": "pin",
+                  "x": 6,
+                  "y": 11,
+                  "w": 8,
+                  "h": 8
+                }
+              ]
+            },
+            {
+              "shape": "lamp",
+              "x": 46,
+              "y": 12,
+              "w": 10,
+              "h": 6,
+              "color": "amber"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "error": "Return synchronous finite JSON only",
+        "step": 1
+      }
+    },
+    {
+      "phase": "inspect-driver",
+      "request": {
+        "action": "read",
+        "id": "pulse_demo_centers"
+      },
+      "expected": {
+        "active": 1,
+        "head": 1,
+        "lastCheck": {
+          "passed": 2,
+          "total": 2,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "isolate-failure",
+      "request": {
+        "id": "pulse_demo_centers",
+        "kind": "driver",
+        "action": "draft",
+        "description": "演示：将可见矩形转换为画面中心点，保留图形和颜色。",
+        "source": "view => view.nodes.filter(n => !n.hidden).map(n => ({\n  shape:n.shape, x:n.x+n.w/2, y:n.y+n.h/2,\n  ...(n.color ? {color:n.color} : {})\n}))",
+        "examples": [
+          {
+            "name": "scaled-group",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "group",
+                  "x": 100,
+                  "y": 7,
+                  "scale": 2,
+                  "nodes": [
+                    {
+                      "shape": "lamp",
+                      "x": 45,
+                      "y": 10,
+                      "w": 12,
+                      "h": 10,
+                      "color": "green"
+                    },
+                    {
+                      "shape": "pin",
+                      "x": 6,
+                      "y": 11,
+                      "w": 8,
+                      "h": 8
+                    }
+                  ]
+                },
+                {
+                  "shape": "lamp",
+                  "x": 46,
+                  "y": 12,
+                  "w": 10,
+                  "h": 6,
+                  "color": "amber"
+                }
+              ]
+            },
+            "expected": [
+              {
+                "shape": "lamp",
+                "x": 202,
+                "y": 37,
+                "color": "green"
+              },
+              {
+                "shape": "pin",
+                "x": 120,
+                "y": 37
+              },
+              {
+                "shape": "lamp",
+                "x": 51,
+                "y": 15,
+                "color": "amber"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "head": 2,
+        "active": 1
+      }
+    },
+    {
+      "phase": "feedback",
+      "request": {
+        "action": "test",
+        "id": "pulse_demo_centers",
+        "rev": 2
+      },
+      "expected": {
+        "active": 1,
+        "head": 2,
+        "lastCheck": {
+          "passed": 2,
+          "total": 3,
+          "abi": "pulse-json/1",
+          "failed": "scaled-group"
+        },
+        "feedback": {
+          "index": 2,
+          "name": "scaled-group",
+          "expected": [
+            {
+              "shape": "lamp",
+              "x": 202,
+              "y": 37,
+              "color": "green"
+            },
+            {
+              "shape": "pin",
+              "x": 120,
+              "y": 37
+            },
+            {
+              "shape": "lamp",
+              "x": 51,
+              "y": 15,
+              "color": "amber"
+            }
+          ],
+          "step": 1,
+          "error": "Return synchronous finite JSON only"
+        }
+      }
+    },
+    {
+      "phase": "revise-driver",
+      "request": {
+        "id": "pulse_demo_centers",
+        "kind": "driver",
+        "action": "draft",
+        "description": "演示：展开嵌套分组并换算画面中心，忽略隐藏子树。",
+        "source": "view => {\n  const points = [];\n  function scan(nodes, ox, oy, k) {\n    for (const n of nodes) {\n      if (n.hidden) continue;\n      const left = ox + n.x*k, top = oy + n.y*k;\n      if (n.shape === \"group\") {\n        if (!Array.isArray(n.nodes) || !Number.isFinite(n.scale) || n.scale<=0) throw Error(\"group geometry\");\n        scan(n.nodes, left, top, k*n.scale);\n      } else {\n        if (!(n.w>0 && n.h>0)) throw Error(\"missing size\");\n        points.push({shape:n.shape, x:left+k*n.w/2, y:top+k*n.h/2, ...(n.color ? {color:n.color} : {})});\n      }\n    }\n  }\n  scan(view.nodes,0,0,1);\n  return points;\n}",
+        "examples": [
+          {
+            "name": "scaled-group",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "group",
+                  "x": 100,
+                  "y": 7,
+                  "scale": 2,
+                  "nodes": [
+                    {
+                      "shape": "lamp",
+                      "x": 45,
+                      "y": 10,
+                      "w": 12,
+                      "h": 10,
+                      "color": "green"
+                    },
+                    {
+                      "shape": "pin",
+                      "x": 6,
+                      "y": 11,
+                      "w": 8,
+                      "h": 8
+                    }
+                  ]
+                },
+                {
+                  "shape": "lamp",
+                  "x": 46,
+                  "y": 12,
+                  "w": 10,
+                  "h": 6,
+                  "color": "amber"
+                }
+              ]
+            },
+            "expected": [
+              {
+                "shape": "lamp",
+                "x": 202,
+                "y": 37,
+                "color": "green"
+              },
+              {
+                "shape": "pin",
+                "x": 120,
+                "y": 37
+              },
+              {
+                "shape": "lamp",
+                "x": 51,
+                "y": 15,
+                "color": "amber"
+              }
+            ]
+          },
+          {
+            "name": "invisible-subtree",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "group",
+                  "hidden": true,
+                  "nodes": [
+                    {
+                      "shape": "pin",
+                      "x": 16,
+                      "y": 22,
+                      "w": 8,
+                      "h": 6
+                    },
+                    {
+                      "shape": "lamp",
+                      "x": 60,
+                      "y": 21,
+                      "w": 10,
+                      "h": 8,
+                      "color": "amber"
+                    },
+                    {
+                      "shape": "lamp",
+                      "x": 64,
+                      "y": 54,
+                      "w": 10,
+                      "h": 8,
+                      "color": "green"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected": []
+          }
+        ]
+      },
+      "expected": {
+        "head": 3,
+        "active": 1
+      }
+    },
+    {
+      "phase": "regression-driver",
+      "request": {
+        "action": "test",
+        "id": "pulse_demo_centers",
+        "rev": 3
+      },
+      "expected": {
+        "active": 1,
+        "head": 3,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "adopt-fix",
+      "request": {
+        "action": "activate",
+        "id": "pulse_demo_centers",
+        "rev": 3
+      },
+      "expected": {
+        "active": 3,
+        "head": 3,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "block-dependency-drift",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 1,
+        "input": {
+          "nodes": [
+            {
+              "shape": "pin",
+              "x": 16,
+              "y": 22,
+              "w": 8,
+              "h": 6
+            },
+            {
+              "shape": "lamp",
+              "x": 60,
+              "y": 21,
+              "w": 10,
+              "h": 8,
+              "color": "amber"
+            },
+            {
+              "shape": "lamp",
+              "x": 64,
+              "y": 54,
+              "w": 10,
+              "h": 8,
+              "color": "green"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "error": "Driver is inactive or changed"
+      }
+    },
+    {
+      "phase": "inspect-skill",
+      "request": {
+        "action": "read",
+        "id": "pulse_demo_light"
+      },
+      "expected": {
+        "active": 1,
+        "head": 1,
+        "lastCheck": {
+          "passed": 3,
+          "total": 3,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "pin-fix",
+      "request": {
+        "id": "pulse_demo_light",
+        "kind": "skill",
+        "description": "演示：读取与唯一标记同一行的唯一状态灯，歧义、缺失或颜色未知时暂停。",
+        "action": "draft",
+        "driver": {
+          "id": "pulse_demo_centers",
+          "rev": 3
+        },
+        "source": "points => {\n  const pins = points.filter(p => p.shape === \"pin\");\n  if (pins.length !== 1) return null;\n  const lights = points.filter(p => p.shape === \"lamp\" && Math.abs(p.y-pins[0].y) <= 2);\n  if (lights.length !== 1) return null;\n  const lamp = lights[0];\n  return [\"red\",\"green\",\"amber\"].includes(lamp.color) ? {color:lamp.color,center:[lamp.x,lamp.y]} : null;\n}",
+        "examples": [
+          {
+            "name": "group",
+            "input": {
+              "nodes": [
+                {
+                  "shape": "group",
+                  "x": 100,
+                  "y": 7,
+                  "scale": 2,
+                  "nodes": [
+                    {
+                      "shape": "lamp",
+                      "x": 45,
+                      "y": 10,
+                      "w": 12,
+                      "h": 10,
+                      "color": "green"
+                    },
+                    {
+                      "shape": "pin",
+                      "x": 6,
+                      "y": 11,
+                      "w": 8,
+                      "h": 8
+                    }
+                  ]
+                },
+                {
+                  "shape": "lamp",
+                  "x": 46,
+                  "y": 12,
+                  "w": 10,
+                  "h": 6,
+                  "color": "amber"
+                }
+              ]
+            },
+            "expected": {
+              "center": [
+                202,
+                37
+              ],
+              "color": "green"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "head": 2,
+        "active": 1
+      }
+    },
+    {
+      "phase": "regression-skill",
+      "request": {
+        "action": "test",
+        "id": "pulse_demo_light",
+        "rev": 2
+      },
+      "expected": {
+        "active": 1,
+        "head": 2,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "activate-pin",
+      "request": {
+        "action": "activate",
+        "id": "pulse_demo_light",
+        "rev": 2
+      },
+      "expected": {
+        "active": 2,
+        "head": 2,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "fixed-layout",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": {
+          "nodes": [
+            {
+              "shape": "group",
+              "x": 100,
+              "y": 7,
+              "scale": 2,
+              "nodes": [
+                {
+                  "shape": "lamp",
+                  "x": 45,
+                  "y": 10,
+                  "w": 12,
+                  "h": 10,
+                  "color": "green"
+                },
+                {
+                  "shape": "pin",
+                  "x": 6,
+                  "y": 11,
+                  "w": 8,
+                  "h": 8
+                }
+              ]
+            },
+            {
+              "shape": "lamp",
+              "x": 46,
+              "y": 12,
+              "w": 10,
+              "h": 6,
+              "color": "amber"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": {
+          "color": "green",
+          "center": [
+            202,
+            37
+          ]
+        }
+      }
+    },
+    {
+      "phase": "old-layout",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": {
+          "nodes": [
+            {
+              "shape": "pin",
+              "x": 16,
+              "y": 22,
+              "w": 8,
+              "h": 6
+            },
+            {
+              "shape": "lamp",
+              "x": 60,
+              "y": 21,
+              "w": 10,
+              "h": 8,
+              "color": "amber"
+            },
+            {
+              "shape": "lamp",
+              "x": 64,
+              "y": 54,
+              "w": 10,
+              "h": 8,
+              "color": "green"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": {
+          "color": "amber",
+          "center": [
+            65,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644888",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644889",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644890",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644891",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "green",
+          "center": [
+            478,
+            135
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644892",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "red",
+          "center": [
+            363,
+            238
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644893",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644894",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644895",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644896",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644897",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "red",
+          "center": [
+            148,
+            165
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644898",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "amber",
+          "center": [
+            393,
+            68
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644899",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644900",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644901",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644902",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644903",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "amber",
+          "center": [
+            178,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644904",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "green",
+          "center": [
+            423,
+            202
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644905",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644906",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644907",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644908",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644909",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "green",
+          "center": [
+            208,
+            129
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644910",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "amber",
+          "center": [
+            453,
+            136
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644911",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644912",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644913",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644914",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644915",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "red",
+          "center": [
+            238,
+            63
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644916",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "green",
+          "center": [
+            123,
+            166
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644917",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644918",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644919",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644920",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "heldout:case-644921",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "amber",
+          "center": [
+            268,
+            197
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644922",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": {
+          "color": "red",
+          "center": [
+            153,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "phase": "heldout:case-644923",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": null
+      },
+      "expected": {
+        "value": null
+      }
+    },
+    {
+      "phase": "rollback-driver",
+      "request": {
+        "action": "rollback",
+        "id": "pulse_demo_centers",
+        "rev": 1
+      },
+      "expected": {
+        "active": 1,
+        "head": 3,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "rollback-skill",
+      "request": {
+        "action": "rollback",
+        "id": "pulse_demo_light",
+        "rev": 1
+      },
+      "expected": {
+        "active": 1,
+        "head": 2,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "recheck-recovery",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 1,
+        "input": {
+          "nodes": [
+            {
+              "shape": "pin",
+              "x": 16,
+              "y": 22,
+              "w": 8,
+              "h": 6
+            },
+            {
+              "shape": "lamp",
+              "x": 60,
+              "y": 21,
+              "w": 10,
+              "h": 8,
+              "color": "amber"
+            },
+            {
+              "shape": "lamp",
+              "x": 64,
+              "y": 54,
+              "w": 10,
+              "h": 8,
+              "color": "green"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": {
+          "color": "amber",
+          "center": [
+            65,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "phase": "restore-driver",
+      "request": {
+        "action": "rollback",
+        "id": "pulse_demo_centers",
+        "rev": 3
+      },
+      "expected": {
+        "active": 3,
+        "head": 3,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "restore-skill",
+      "request": {
+        "action": "rollback",
+        "id": "pulse_demo_light",
+        "rev": 2
+      },
+      "expected": {
+        "active": 2,
+        "head": 2,
+        "lastCheck": {
+          "passed": 4,
+          "total": 4,
+          "abi": "pulse-json/1",
+          "failed": null
+        }
+      }
+    },
+    {
+      "phase": "recheck-revision",
+      "request": {
+        "action": "run",
+        "id": "pulse_demo_light",
+        "rev": 2,
+        "input": {
+          "nodes": [
+            {
+              "shape": "group",
+              "x": 100,
+              "y": 7,
+              "scale": 2,
+              "nodes": [
+                {
+                  "shape": "lamp",
+                  "x": 45,
+                  "y": 10,
+                  "w": 12,
+                  "h": 10,
+                  "color": "green"
+                },
+                {
+                  "shape": "pin",
+                  "x": 6,
+                  "y": 11,
+                  "w": 8,
+                  "h": 8
+                }
+              ]
+            },
+            {
+              "shape": "lamp",
+              "x": 46,
+              "y": 12,
+              "w": 10,
+              "h": 6,
+              "color": "amber"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": {
+          "color": "green",
+          "center": [
+            202,
+            37
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "version": 19,
+  "seed": 190762,
+  "bootstrap": 5000,
+  "panel": {
+    "seeds": {
+      "pilot": 195000,
+      "first": 195100,
+      "second": 196000
+    },
+    "groups": 16,
+    "lengthMs": 2490,
+    "arms": [
+      "fixed80",
+      "periodic",
+      "auto"
+    ],
+    "styles": [
+      "colored",
+      "reverse",
+      "jump",
+      "unrelated"
+    ],
+    "periodMs": 80
+  },
+  "timing": {
+    "seeds": {
+      "dev": 192710,
+      "first": 193990,
+      "second": 194710
+    },
+    "n": 360,
+    "groups": [
+      "aligned",
+      "late",
+      "wrong",
+      "silent",
+      "clutter",
+      "flash"
+    ]
+  },
+  "audio": {
+    "newSeed": 190412,
+    "perLabel": 64,
+    "scoreCuts": [
+      0.12,
+      0.18,
+      0.24,
+      0.32,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "strides": [
+      1,
+      2,
+      3
+    ],
+    "windows": [
+      0.48,
+      0.88
+    ],
+    "stressSnr": [
+      18,
+      6
+    ],
+    "hopMs": 160
+  }
+}

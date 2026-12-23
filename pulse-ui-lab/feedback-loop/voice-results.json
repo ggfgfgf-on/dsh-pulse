@@ -1,0 +1,312 @@
+{
+  "source": "b1e62062e05d22bd52e0f2cb0ee3635b4a980b869dd4a5bee0cfc15871288278",
+  "lock": "f8c1d1d8a5c7d66bdca7e8078fe77974f3ed13dc1e761be8a14bcef8d682c1f1",
+  "params": {
+    "cut": 0.34,
+    "votes": 2
+  },
+  "first": {
+    "clean": {
+      "prior": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 31,
+        "falsePositive": 0,
+        "precision": 1.0,
+        "recall": 0.5535714285714286,
+        "fpr": 0.0,
+        "correct": 87
+      },
+      "filtered": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 34,
+        "falsePositive": 0,
+        "precision": 1.0,
+        "recall": 0.6071428571428571,
+        "fpr": 0.0,
+        "correct": 90
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 36,
+        "falsePositive": 0,
+        "precision": 1.0,
+        "recall": 0.6428571428571429,
+        "fpr": 0.0,
+        "correct": 92
+      },
+      "pair": {
+        "win": 5,
+        "loss": 0,
+        "net": 5,
+        "ci": [
+          1.0,
+          9.0
+        ]
+      },
+      "onlyFiltered": {
+        "win": 5,
+        "loss": 2,
+        "net": 3,
+        "ci": [
+          -2.0,
+          8.0
+        ]
+      }
+    },
+    "white": {
+      "prior": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 23,
+        "falsePositive": 1,
+        "precision": 0.9583333333333334,
+        "recall": 0.4107142857142857,
+        "fpr": 0.017857142857142856,
+        "correct": 78
+      },
+      "filtered": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 25,
+        "falsePositive": 1,
+        "precision": 0.9615384615384616,
+        "recall": 0.44642857142857145,
+        "fpr": 0.017857142857142856,
+        "correct": 80
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 28,
+        "falsePositive": 2,
+        "precision": 0.9333333333333333,
+        "recall": 0.5,
+        "fpr": 0.03571428571428571,
+        "correct": 82
+      },
+      "pair": {
+        "win": 5,
+        "loss": 1,
+        "net": 4,
+        "ci": [
+          0.0,
+          9.0
+        ]
+      },
+      "onlyFiltered": {
+        "win": 6,
+        "loss": 4,
+        "net": 2,
+        "ci": [
+          -4.0,
+          8.0
+        ]
+      }
+    },
+    "colored": {
+      "prior": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 24,
+        "falsePositive": 1,
+        "precision": 0.96,
+        "recall": 0.42857142857142855,
+        "fpr": 0.017857142857142856,
+        "correct": 79
+      },
+      "filtered": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 28,
+        "falsePositive": 4,
+        "precision": 0.875,
+        "recall": 0.5,
+        "fpr": 0.07142857142857142,
+        "correct": 80
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 29,
+        "falsePositive": 5,
+        "precision": 0.8529411764705882,
+        "recall": 0.5178571428571429,
+        "fpr": 0.08928571428571429,
+        "correct": 80
+      },
+      "pair": {
+        "win": 5,
+        "loss": 4,
+        "net": 1,
+        "ci": [
+          -5.0,
+          6.0
+        ]
+      },
+      "onlyFiltered": {
+        "win": 6,
+        "loss": 5,
+        "net": 1,
+        "ci": [
+          -5.0,
+          7.0
+        ]
+      }
+    }
+  },
+  "second": {
+    "clean": {
+      "prior": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 32,
+        "falsePositive": 1,
+        "precision": 0.9696969696969697,
+        "recall": 0.5714285714285714,
+        "fpr": 0.017857142857142856,
+        "correct": 87
+      },
+      "filtered": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 33,
+        "falsePositive": 1,
+        "precision": 0.9705882352941176,
+        "recall": 0.5892857142857143,
+        "fpr": 0.017857142857142856,
+        "correct": 88
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 35,
+        "falsePositive": 1,
+        "precision": 0.9722222222222222,
+        "recall": 0.625,
+        "fpr": 0.017857142857142856,
+        "correct": 90
+      },
+      "pair": {
+        "win": 3,
+        "loss": 0,
+        "net": 3,
+        "ci": [
+          0.0,
+          7.0
+        ]
+      },
+      "onlyFiltered": {
+        "win": 3,
+        "loss": 2,
+        "net": 1,
+        "ci": [
+          -3.0,
+          5.0
+        ]
+      }
+    },
+    "white": {
+      "prior": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 16,
+        "falsePositive": 0,
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "fpr": 0.0,
+        "correct": 72
+      },
+      "filtered": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 24,
+        "falsePositive": 2,
+        "precision": 0.9230769230769231,
+        "recall": 0.42857142857142855,
+        "fpr": 0.03571428571428571,
+        "correct": 78
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 27,
+        "falsePositive": 2,
+        "precision": 0.9310344827586207,
+        "recall": 0.48214285714285715,
+        "fpr": 0.03571428571428571,
+        "correct": 81
+      },
+      "pair": {
+        "win": 11,
+        "loss": 2,
+        "net": 9,
+        "ci": [
+          3.0,
+          15.0
+        ]
+      },
+      "onlyFiltered": {
+        "win": 11,
+        "loss": 5,
+        "net": 6,
+        "ci": [
+          -2.0,
+          13.0
+        ]
+      }
+    },
+    "colored": {
+      "prior": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 26,
+        "falsePositive": 0,
+        "precision": 1.0,
+        "recall": 0.4642857142857143,
+        "fpr": 0.0,
+        "correct": 82
+      },
+      "filtered": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 34,
+        "falsePositive": 2,
+        "precision": 0.9444444444444444,
+        "recall": 0.6071428571428571,
+        "fpr": 0.03571428571428571,
+        "correct": 88
+      },
+      "union": {
+        "voice": 56,
+        "unknown": 56,
+        "hit": 35,
+        "falsePositive": 2,
+        "precision": 0.9459459459459459,
+        "recall": 0.625,
+        "fpr": 0.03571428571428571,
+        "correct": 89
+      },
+      "pair": {
+        "win": 9,
+        "loss": 2,
+        "net": 7,
+        "ci": [
+          1.0,
+          13.0
+        ]
+      },
+      "onlyFiltered": {
+        "win": 9,
+        "loss": 3,
+        "net": 6,
+        "ci": [
+          0.0,
+          13.0
+        ]
+      }
+    }
+  }
+}

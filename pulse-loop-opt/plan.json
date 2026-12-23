@@ -1,0 +1,63 @@
+{
+  "experiment": "pulse-loop-02",
+  "scenarios": [
+    "standard",
+    "shifted",
+    "unannounced"
+  ],
+  "split": {
+    "train": [
+      5100011,
+      512
+    ],
+    "validation": [
+      6200011,
+      128
+    ],
+    "test": [
+      7300011,
+      256
+    ]
+  },
+  "stride": 10000,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "methods": [
+    "constant",
+    "liquid"
+  ],
+  "source": "Pulse CT01 (validation-selected for every seed)",
+  "steps": 96,
+  "saveEvery": 12,
+  "directions": 24,
+  "batchPerScenario": 16,
+  "algorithm": "mirrored ES; standardized pair differences, Adam steps. Only read sampled features. Perturb all network parameters. Same seeded tapes across all models within each step.",
+  "sigma": [
+    0.095,
+    0.026
+  ],
+  "lr": [
+    0.037,
+    0.004
+  ],
+  "budget": "same Cadence and frame processing floor; 1 unit per 80ms, bucket of 3, 16ms tick",
+  "loss": "Average among 3 equally weighted scenarios. In each, mean ms from cue to first returned observation. Late or missed=300ms. Simulator counts first observation only.",
+  "select": "per family and seed: minimum validation macro cost of init plus 8 checkpoints, resolve ties with earliest; no post-test editing. Main comparison averages over three seeds. Compare to these same networks before direct optimization.",
+  "heldout": "256 new traces per scenario, only run after locking. Additional Windows measurements for replay only, no training or selection.",
+  "window": {
+    "count": 24,
+    "duration": 6000,
+    "types": [
+      "lead",
+      "jitter",
+      "static"
+    ],
+    "firstSeed": 81421,
+    "protocol": "Only capture the process-owned generated surface; timing, categorical cue and tiny grayscale grids only. Identical tape for all policies, pending=false. Late/missed=300ms."
+  },
+  "ci": "2000 paired bootstrap samples of entire tapes within each condition, conditional on training seeds; average seeds, do not count seeds as independent traces.",
+  "adoption": "Research only. Never switch the installed default."
+}

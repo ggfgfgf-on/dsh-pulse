@@ -1,0 +1,79 @@
+{
+  "input": "synthetic text-delta, 2000 streams each; read=30ms, TTL=80ms; no live API",
+  "standard": {
+    "off": {
+      "n": 1461,
+      "hints": 0,
+      "used": 0,
+      "extra": 0,
+      "meanMs": 30,
+      "p50Ms": 30,
+      "p95Ms": 30
+    },
+    "early": {
+      "n": 1461,
+      "hints": 1701,
+      "used": 437,
+      "extra": 1264,
+      "meanMs": 21.68,
+      "p50Ms": 30,
+      "p95Ms": 30
+    },
+    "rule": {
+      "n": 1461,
+      "hints": 1361,
+      "used": 912,
+      "extra": 449,
+      "meanMs": 14.66,
+      "p50Ms": 12.512,
+      "p95Ms": 30
+    },
+    "net": {
+      "n": 1461,
+      "hints": 1074,
+      "used": 801,
+      "extra": 273,
+      "meanMs": 15.386,
+      "p50Ms": 13.594,
+      "p95Ms": 30
+    }
+  },
+  "shifted": {
+    "off": {
+      "n": 1481,
+      "hints": 0,
+      "used": 0,
+      "extra": 0,
+      "meanMs": 30,
+      "p50Ms": 30,
+      "p95Ms": 30
+    },
+    "early": {
+      "n": 1481,
+      "hints": 1701,
+      "used": 126,
+      "extra": 1575,
+      "meanMs": 27.577,
+      "p50Ms": 30,
+      "p95Ms": 30
+    },
+    "rule": {
+      "n": 1481,
+      "hints": 1332,
+      "used": 322,
+      "extra": 1010,
+      "meanMs": 23.799,
+      "p50Ms": 30,
+      "p95Ms": 30
+    },
+    "net": {
+      "n": 1481,
+      "hints": 890,
+      "used": 348,
+      "extra": 542,
+      "meanMs": 23.299,
+      "p50Ms": 30,
+      "p95Ms": 30
+    }
+  }
+}

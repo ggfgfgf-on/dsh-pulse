@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Pulse 11 · 操作后，画面告诉了我们什么？</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#eff3f5;color:#142f42;font:16px/1.6 "Segoe UI","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:26px 24px}header{display:flex;align-items:center;justify-content:space-between;color:#466475}
+header b{letter-spacing:2px;color:#00685d;font-weight:750}header span{font-size:14px}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.28;margin:18px 0 8px;letter-spacing:-.5px}p{margin:4px 0;color:#436073}
+.paper{margin-top:22px;border-radius:16px;background:#fff;overflow:hidden;border:1px solid #dbe4e8}
+.top{display:flex;align-items:end;gap:18px;padding:22px 28px;border-bottom:1px solid #dbe4e8;flex-wrap:wrap}
+label,.caption{font-size:14px;color:#476375;display:block}select,button{border:1px solid #b8cbd2;color:#19374a;font:inherit;font-weight:600;border-radius:8px;background:#fff;cursor:pointer;padding:8px 13px}
+select{display:block;margin-top:5px;min-width:143px}button:hover,select:hover{border-color:#007b6f}button:focus-visible,select:focus-visible{outline:3px solid #5bbeae;outline-offset:3px}
+.time{margin-left:auto}.time div{display:flex;gap:5px;margin-top:5px}.time button{padding:8px 16px}button[aria-pressed=true],#show{background:#00695e;border-color:#00695e;color:white}
+.body{padding:24px 28px 12px}h2{margin:0 0 3px;font-size:23px;color:#103750}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 16px}.facts>div{padding:14px;background:#f3f7f8;border-radius:10px}
+strong{display:block;font-size:23px;font-weight:700;line-height:1.4}#estimate{color:#99461a}
+.line{height:34px;background:#f2f6f8;border-radius:6px;position:relative;flex:1;min-width:0}.row{display:flex;gap:16px;align-items:center;font-size:14px;margin:9px 0}
+.row>span{width:98px}.row>b{width:72px;text-align:right}.pin{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);background:#265578}
+.row:nth-child(2) .pin{border-radius:3px;transform:translateX(-50%) rotate(45deg);background:#b05a24}.row:nth-child(3) .pin{background:#00776a}.line:before{content:"";position:absolute;top:17px;left:0;right:0;height:1px;background:#c3d3dc}
+.axis{display:flex;justify-content:space-between;margin:0 88px 2px 114px;font-size:12px;color:#597181}.dots{padding:8px 0}
+#compare{display:flex;align-items:center;gap:18px;background:#eef8f5;padding:18px 28px;flex-wrap:wrap}#show{min-width:150px}#show:hover{background:#005046}
+#result{flex:1;min-width:250px;color:#18584f}footer{margin:16px 0;font-size:13px;color:#576d7c}#evidence{min-height:26px}
+@media(max-width:760px){main{padding:16px}.top,.body,#compare{padding:16px}.time{margin-left:0}.facts{grid-template-columns:1fr;gap:6px}.facts>div{display:flex;align-items:center;justify-content:space-between;padding:9px}.facts strong{font-size:18px}.row{gap:8px}.row>span{width:83px}.row>b{width:61px}.axis{margin:0 69px 0 91px}select{min-width:110px}#result{min-width:180px}}
+@media(max-width:425px){.top{gap:10px}select{padding:8px 6px}.time button{font-size:14px;padding:8px 11px}.row>span{width:77px}.axis{margin-left:85px}}
+</style></head><body><main>
+<header><b>PULSE / 11</b><span>动作回放　·　只读</span></header>
+<h1>没有收到回执，操作生效了吗？</h1>
+<p>先看当时拿到的证据，再揭晓结果。每一次估计都指向同一个时刻：第 300 毫秒。</p>
+<section class="paper"><div class="top">
+<label>复验样例<select id="case" aria-label="复验样例"><option>样例 1</option><option selected>样例 2</option><option>样例 3</option><option>样例 4</option><option>样例 5</option><option>样例 6</option></select></label>
+<label>候选动作<select id="action" aria-label="候选动作"><option>立即制动</option><option>等 100 ms 再制动</option><option>立即反向</option></select></label>
+<div class="time"><span class="caption">截至何时的证据</span><div role="group" aria-label="时间"><button>0 ms</button><button>100 ms</button><button>200 ms</button></div></div></div>
+<div class="body" aria-live="polite"><h2 id="summary"></h2><p id="evidence"></p>
+<div class="facts"><div><span class="caption">初始速度</span><strong id="velocity"></strong></div><div><span class="caption">已见的最近位置</span><strong id="pos"></strong></div><div><span class="caption">第 300 ms 的估计</span><strong id="estimate"></strong></div></div>
+<div class="dots" role="group" aria-label="横向位置对照"><div class="row"><span>最近观测</span><div class="line"><i class="pin"></i></div><b></b></div><div class="row"><span>估计位置</span><div class="line"><i class="pin"></i></div><b></b></div><div class="row"><span>末帧实测</span><div class="line"><i class="pin"></i></div><b></b></div></div>
+<div class="axis"><span>40</span><span>横坐标（px）</span><span>310</span></div></div>
+<div id="compare"><button id="show" aria-expanded="false" aria-controls="result">揭晓实测结果</button><div id="result" aria-live="polite"></div></div></section>
+<footer>第二批复验前六组 · 数据来自自绘测试窗。动作和不同时间点的记录已嵌入本页，切换选项不会发送请求或操作桌面。</footer>
+</main><script>
+const records = [[205.04,-168.998,304.36,[[[["pending",193.934,null,null,null],["reported-effect",193.934,69,194,52.1],["reported-effect",191,178.8,191,52.1]],191,true,"applied"],[[["pending",177.034,null,null,null],["pending",177.034,69,193,null],["reported-effect",174.822,178.8,175,178.8]],172,true,"applied"],[[["pending",233.527,null,null,null],["reported-effect",233.527,69,194,52.1],["reported-effect",227.481,178.8,207,52.1]],228,true,"applied"]]],[170.896,-117.4057,305.48,[[[["pending",163.18,null,null,null],["pending",163.18,69,163,null],["motion-change",161,178.4,161,null]],161,true,null],[[["pending",151.44,null,null,null],["pending",151.44,69,163,null],["pending",151.44,178.4,151,null]],150,true,null],[[["pending",190.686,null,null,null],["pending",190.686,69,164,null],["motion-change",185.281,178.4,171,null]],186,true,null]]],[137.104,-177.2324,300,[[[["pending",125.457,null,null,null],["reported-refusal",83.934,77.5,123,31.3],["reported-refusal",83.934,171.7,106,31.3]],83,false,"refused"],[[["pending",107.733,null,null,null],["pending",107.733,77.5,123,null],["reported-refusal",83.934,171.7,106,140.8]],83,false,"refused"],[[["pending",166.979,null,null,null],["reported-refusal",83.934,77.5,123,31.3],["reported-refusal",83.934,171.7,106,31.3]],83,false,"refused"]]],[212.08,-123.4531,307.67,[[[["pending",203.967,null,null,null],["pending",203.967,72,203,null],["no-change-yet",175.044,168,191,null]],173,false,null],[[["pending",191.622,null,null,null],["pending",191.622,72,203,null],["pending",191.622,168,191,null]],173,false,null],[[["pending",232.89,null,null,null],["pending",232.89,72,203,null],["no-change-yet",175.044,168,191,null]],173,false,null]]],[178.992,192.7996,304.12,[[[["pending",191.662,null,null,null],["pending",191.662,80,194,null],["reported-effect",212.966,176.2,212,176.2]],217,true,"applied"],[[["pending",210.942,null,null,null],["pending",210.942,80,194,null],["pending",210.942,176.2,213,null]],236,true,"applied"],[[["pending",146.493,null,null,null],["pending",146.493,80,194,null],["reported-effect",189.099,176.2,212,176.2]],197,true,"applied"]]],[144.848,136.0381,300,[[[["pending",153.788,null,null,null],["pending",153.788,77.5,156,null],["no-change-yet",185.659,172.5,168,null]],170,true,null],[[["pending",167.392,null,null,null],["pending",167.392,77.5,156,null],["pending",167.392,172.5,169,null]],185,true,null],[[["pending",121.917,null,null,null],["pending",121.917,77.5,156,null],["no-change-yet",185.659,172.5,168,null]],154,true,null]]]]
+const el = id => document.getElementById(id)
+const names={pending:"还在等待有效证据", "motion-change":"运动轨迹改变，尚未收到回执", "no-change-yet":"尚未看见动作效果，也没有回执", "reported-effect":"已收到生效回执", "reported-refusal":"应用明确拒绝了请求"}
+const buttons=[...document.querySelectorAll(".time button")]
+let step=2, shown=false
+function draw(){
+  const [x,v,t,options]=records[el("case").selectedIndex]
+  const [events,last,applied,reply]=options[el("action").selectedIndex]
+  const [status,pred,at,seen,arrival]=events[step]
+  const current=seen??x
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(step===i)))
+  el("summary").textContent=names[status]
+  el("evidence").textContent=`起点 x = ${x.toFixed(1)} px。${at===null?"只看到初始画面。":`最近一帧拍于 +${at} ms。`}${arrival===null?"":"回执到达：+"+arrival+" ms。"}`
+  el("velocity").textContent=`向${v<0?"左":"右"} ${Math.abs(v).toFixed(1)} px/s`
+  el("pos").textContent=current.toFixed(2)+" px"
+  el("estimate").textContent=pred.toFixed(2)+" px"
+  document.querySelectorAll(".row").forEach((row,i)=>{
+    const n=[current,pred,last][i], pin=row.querySelector(".pin"),visible=shown||i<2
+    pin.hidden=!visible;pin.style.left=visible?((n-40)/270*100)+"%":"0"
+    row.querySelector("b").textContent=visible?n.toFixed(2):"未揭晓"
+  })
+  el("show").textContent=shown?"收起实测结果":"揭晓实测结果"
+  el("show").setAttribute("aria-expanded",String(shown))
+  el("result").textContent=shown?`测试记录：${applied?"已生效":"被拒绝"}${reply?"":"，但回执缺失"}。+${t.toFixed(2)} ms 实测 x = ${last} px，偏差 ${Math.abs(pred-last).toFixed(2)} px。`:"尚未用末帧核对。没有回执时，单靠画面不能确认执行结果。"
+}
+for(const id of ["case","action"])el(id).onchange=()=>{shown=false;draw()}
+buttons.forEach((b,i)=>b.onclick=()=>{step=i;shown=false;draw()})
+el("show").onclick=()=>{shown=!shown;draw()}
+draw()
+</script></body></html>

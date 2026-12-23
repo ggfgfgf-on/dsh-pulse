@@ -1,0 +1,4759 @@
+{
+  "source": "002a5124168cb7cce181f8220a9da9449f350726ad426245d897f325e8951ab7",
+  "manifest": "2e40aeb5147e2ba7e32df5efa8451473bfa0a8b0443c8b0742fc7ef4f8ca7fee",
+  "all": {
+    "full2x": {
+      "n": 11,
+      "positions": 69,
+      "needed": 58,
+      "visible": 4090.28,
+      "good": 894.854,
+      "bad": 31.992,
+      "empty": 3163.433,
+      "riskHeld": 2.997,
+      "cpu": 2484.375,
+      "callbacks": 117,
+      "replaced": 47,
+      "pending": 6,
+      "ignored": 0,
+      "reads": 64,
+      "unknown": 0,
+      "shown": 38,
+      "wrong": 0,
+      "stale": 6,
+      "riskBox": 0,
+      "latePublish": 0,
+      "newer": 24,
+      "duringCompute": 22,
+      "rejected": 19,
+      "oldShown": 0,
+      "expired": 2,
+      "earlyLoss": 2,
+      "invalid": 0,
+      "veto": 2,
+      "stopBusy": 1,
+      "clear": 13,
+      "expiryCleanup": {
+        "n": 7,
+        "p50": 3.386,
+        "p95": 3.703,
+        "p99": 3.703
+      },
+      "matched": {
+        "n": 64,
+        "p50": 37.733,
+        "p95": 40.593,
+        "p99": 43.877
+      },
+      "first": {
+        "n": 9,
+        "p50": 38.44,
+        "p95": 39.72,
+        "p99": 39.72
+      },
+      "changes": {
+        "n": 5,
+        "p50": 39.271,
+        "p95": 43.831,
+        "p99": 43.831
+      },
+      "age": {
+        "n": 38,
+        "p50": 35.686,
+        "p95": 41.132,
+        "p99": 42.063
+      },
+      "wake": {
+        "n": 64,
+        "p50": 0.029,
+        "p95": 8.835,
+        "p99": 20.642
+      },
+      "stopDelay": {
+        "n": 1,
+        "p50": 0.01,
+        "p95": 0.01,
+        "p99": 0.01
+      },
+      "hazardDelay": {
+        "n": 2,
+        "p50": 0.0,
+        "p95": 2.997,
+        "p99": 2.997
+      },
+      "injected": 3,
+      "injectedNewer": 2,
+      "injectedOld": 0,
+      "blockLatest": 1,
+      "blockJump": 1,
+      "staticUnverified": 1,
+      "postStop": 0,
+      "by50": 5,
+      "covered": 7,
+      "missing": 55,
+      "passed": 7,
+      "anyShown": 10,
+      "overlapWithCandidate": 19,
+      "overlapRejected": 19,
+      "unseenAtCommit": 0,
+      "riskAfterNewFrame": 0,
+      "twinQuiet": 1,
+      "issues": {
+        "expired": 1,
+        "miss": 4,
+        "stale": 3,
+        "early-loss": 2
+      },
+      "goodPct": 21.878,
+      "badPct": 0.782,
+      "emptyPct": 77.34,
+      "maxConsecutiveRejections": 6
+    },
+    "native": {
+      "n": 11,
+      "positions": 69,
+      "needed": 58,
+      "visible": 4090.153,
+      "good": 2222.292,
+      "bad": 314.522,
+      "empty": 1553.339,
+      "riskHeld": 15.302,
+      "cpu": 703.125,
+      "callbacks": 117,
+      "replaced": 23,
+      "pending": 4,
+      "ignored": 0,
+      "reads": 90,
+      "unknown": 0,
+      "shown": 84,
+      "wrong": 0,
+      "stale": 12,
+      "riskBox": 0,
+      "latePublish": 0,
+      "newer": 2,
+      "duringCompute": 0,
+      "rejected": 1,
+      "oldShown": 0,
+      "expired": 1,
+      "earlyLoss": 1,
+      "invalid": 0,
+      "veto": 2,
+      "stopBusy": 1,
+      "clear": 49,
+      "expiryCleanup": {
+        "n": 3,
+        "p50": 3.696,
+        "p95": 7.695,
+        "p99": 7.695
+      },
+      "matched": {
+        "n": 90,
+        "p50": 7.053,
+        "p95": 9.37,
+        "p99": 10.073
+      },
+      "first": {
+        "n": 11,
+        "p50": 10.706,
+        "p95": 13.454,
+        "p99": 13.454
+      },
+      "changes": {
+        "n": 36,
+        "p50": 11.784,
+        "p95": 14.994,
+        "p99": 30.972
+      },
+      "age": {
+        "n": 84,
+        "p50": 7.519,
+        "p95": 9.97,
+        "p99": 26.523
+      },
+      "wake": {
+        "n": 90,
+        "p50": 0.025,
+        "p95": 0.053,
+        "p99": 20.254
+      },
+      "stopDelay": {
+        "n": 1,
+        "p50": 0.079,
+        "p95": 0.079,
+        "p99": 0.079
+      },
+      "hazardDelay": {
+        "n": 2,
+        "p50": 5.166,
+        "p95": 10.137,
+        "p99": 10.137
+      },
+      "injected": 3,
+      "injectedNewer": 2,
+      "injectedOld": 0,
+      "blockLatest": 1,
+      "blockJump": 1,
+      "staticUnverified": 1,
+      "postStop": 0,
+      "by50": 36,
+      "covered": 8,
+      "missing": 22,
+      "passed": 8,
+      "anyShown": 11,
+      "overlapWithCandidate": 0,
+      "overlapRejected": 0,
+      "unseenAtCommit": 0,
+      "riskAfterNewFrame": 0,
+      "twinQuiet": 1,
+      "issues": {
+        "miss": 3,
+        "early-loss": 1,
+        "stale": 1
+      },
+      "goodPct": 54.333,
+      "badPct": 7.69,
+      "emptyPct": 37.978,
+      "maxConsecutiveRejections": 1
+    },
+    "split": {
+      "n": 11,
+      "positions": 69,
+      "needed": 58,
+      "visible": 4089.68,
+      "good": 2459.94,
+      "bad": 314.921,
+      "empty": 1314.819,
+      "riskHeld": 8.718,
+      "cpu": 437.5,
+      "callbacks": 117,
+      "replaced": 23,
+      "pending": 4,
+      "ignored": 0,
+      "reads": 90,
+      "unknown": 0,
+      "shown": 84,
+      "wrong": 0,
+      "stale": 2,
+      "riskBox": 0,
+      "latePublish": 0,
+      "newer": 2,
+      "duringCompute": 0,
+      "rejected": 1,
+      "oldShown": 0,
+      "expired": 1,
+      "earlyLoss": 1,
+      "invalid": 0,
+      "veto": 2,
+      "stopBusy": 1,
+      "clear": 49,
+      "expiryCleanup": {
+        "n": 4,
+        "p50": 3.45,
+        "p95": 3.766,
+        "p99": 3.766
+      },
+      "matched": {
+        "n": 90,
+        "p50": 3.187,
+        "p95": 4.101,
+        "p99": 5.421
+      },
+      "first": {
+        "n": 11,
+        "p50": 7.611,
+        "p95": 8.606,
+        "p99": 8.606
+      },
+      "changes": {
+        "n": 46,
+        "p50": 8.076,
+        "p95": 13.86,
+        "p99": 22.106
+      },
+      "age": {
+        "n": 84,
+        "p50": 3.554,
+        "p95": 4.389,
+        "p99": 17.267
+      },
+      "wake": {
+        "n": 90,
+        "p50": 0.025,
+        "p95": 0.062,
+        "p99": 22.398
+      },
+      "stopDelay": {
+        "n": 1,
+        "p50": 0.006,
+        "p95": 0.006,
+        "p99": 0.006
+      },
+      "hazardDelay": {
+        "n": 2,
+        "p50": 3.049,
+        "p95": 5.669,
+        "p99": 5.669
+      },
+      "injected": 3,
+      "injectedNewer": 2,
+      "injectedOld": 0,
+      "blockLatest": 1,
+      "blockJump": 0,
+      "staticUnverified": 1,
+      "postStop": 0,
+      "by50": 46,
+      "covered": 8,
+      "missing": 12,
+      "passed": 8,
+      "anyShown": 11,
+      "overlapWithCandidate": 0,
+      "overlapRejected": 0,
+      "unseenAtCommit": 0,
+      "riskAfterNewFrame": 0,
+      "twinQuiet": 1,
+      "issues": {
+        "miss": 3,
+        "early-loss": 1,
+        "stale": 1
+      },
+      "goodPct": 60.15,
+      "badPct": 7.7,
+      "emptyPct": 32.15,
+      "maxConsecutiveRejections": 1
+    },
+    "paired": {
+      "full2x": {
+        "good": [
+          41.871,
+          41.871,
+          41.871
+        ],
+        "bad": [
+          5.6,
+          5.6,
+          5.6
+        ],
+        "empty": [
+          -47.47,
+          -47.47,
+          -47.47
+        ],
+        "passed": [
+          9.091,
+          9.091,
+          9.091
+        ],
+        "covered": [
+          9.091,
+          9.091,
+          9.091
+        ],
+        "cpu": [
+          -186.08,
+          -186.08,
+          -186.08
+        ],
+        "riskHeld": [
+          0.52,
+          0.52,
+          0.52
+        ]
+      },
+      "native": {
+        "good": [
+          5.309,
+          5.309,
+          5.309
+        ],
+        "bad": [
+          0.027,
+          0.027,
+          0.027
+        ],
+        "empty": [
+          -5.336,
+          -5.336,
+          -5.336
+        ],
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "covered": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          -24.148,
+          -24.148,
+          -24.148
+        ],
+        "riskHeld": [
+          -0.599,
+          -0.599,
+          -0.599
+        ]
+      }
+    }
+  },
+  "scenes": {
+    "static": {
+      "full2x": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 41.461,
+        "bad": 0.0,
+        "empty": 414.539,
+        "riskHeld": 0.0,
+        "cpu": 31.25,
+        "callbacks": 1,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 1,
+        "unknown": 0,
+        "shown": 1,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.305,
+          "p95": 3.305,
+          "p99": 3.305
+        },
+        "matched": {
+          "n": 1,
+          "p50": 33.169,
+          "p95": 33.169,
+          "p99": 33.169
+        },
+        "first": {
+          "n": 1,
+          "p50": 38.577,
+          "p95": 38.577,
+          "p99": 38.577
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 1,
+          "p50": 33.539,
+          "p95": 33.539,
+          "p99": 33.539
+        },
+        "wake": {
+          "n": 1,
+          "p50": 0.027,
+          "p95": 0.027,
+          "p99": 0.027
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 1,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 9.092,
+        "badPct": 0.0,
+        "emptyPct": 90.908,
+        "maxConsecutiveRejections": 0
+      },
+      "native": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 66.886,
+        "bad": 0.0,
+        "empty": 389.114,
+        "riskHeld": 0.0,
+        "cpu": 0.0,
+        "callbacks": 1,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 1,
+        "unknown": 0,
+        "shown": 1,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.294,
+          "p95": 3.294,
+          "p99": 3.294
+        },
+        "matched": {
+          "n": 1,
+          "p50": 7.86,
+          "p95": 7.86,
+          "p99": 7.86
+        },
+        "first": {
+          "n": 1,
+          "p50": 10.454,
+          "p95": 10.454,
+          "p99": 10.454
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 1,
+          "p50": 8.114,
+          "p95": 8.114,
+          "p99": 8.114
+        },
+        "wake": {
+          "n": 1,
+          "p50": 0.023,
+          "p95": 0.023,
+          "p99": 0.023
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 1,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 14.668,
+        "badPct": 0.0,
+        "emptyPct": 85.332,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 71.46,
+        "bad": 0.0,
+        "empty": 384.54,
+        "riskHeld": 0.0,
+        "cpu": 0.0,
+        "callbacks": 1,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 1,
+        "unknown": 0,
+        "shown": 1,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.115,
+          "p95": 3.115,
+          "p99": 3.115
+        },
+        "matched": {
+          "n": 1,
+          "p50": 3.217,
+          "p95": 3.217,
+          "p99": 3.217
+        },
+        "first": {
+          "n": 1,
+          "p50": 6.444,
+          "p95": 6.444,
+          "p99": 6.444
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 1,
+          "p50": 3.54,
+          "p95": 3.54,
+          "p99": 3.54
+        },
+        "wake": {
+          "n": 1,
+          "p50": 0.036,
+          "p95": 0.036,
+          "p99": 0.036
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 1,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 15.671,
+        "badPct": 0.0,
+        "emptyPct": 84.329,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            6.579,
+            6.579,
+            6.579
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -6.579,
+            -6.579,
+            -6.579
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -31.25,
+            -31.25,
+            -31.25
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            1.003,
+            1.003,
+            1.003
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -1.003,
+            -1.003,
+            -1.003
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "redraw": {
+      "full2x": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 224.916,
+        "bad": 0.0,
+        "empty": 231.084,
+        "riskHeld": 0.0,
+        "cpu": 421.875,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 7,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 4,
+        "duringCompute": 4,
+        "rejected": 4,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 4,
+          "p50": 3.386,
+          "p95": 3.703,
+          "p99": 3.703
+        },
+        "matched": {
+          "n": 11,
+          "p50": 38.884,
+          "p95": 39.921,
+          "p99": 39.921
+        },
+        "first": {
+          "n": 1,
+          "p50": 36.486,
+          "p95": 36.486,
+          "p99": 36.486
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 7,
+          "p50": 40.764,
+          "p95": 42.063,
+          "p99": 42.063
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.043,
+          "p95": 2.745,
+          "p99": 2.745
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 4,
+        "overlapRejected": 4,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 49.324,
+        "badPct": 0.0,
+        "emptyPct": 50.676,
+        "maxConsecutiveRejections": 1
+      },
+      "native": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 446.376,
+        "bad": 0.0,
+        "empty": 9.624,
+        "riskHeld": 0.0,
+        "cpu": 109.375,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 7.907,
+          "p95": 9.835,
+          "p99": 9.835
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.444,
+          "p95": 9.444,
+          "p99": 9.444
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 8.299,
+          "p95": 10.205,
+          "p99": 10.205
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.028,
+          "p95": 0.051,
+          "p99": 0.051
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 97.889,
+        "badPct": 0.0,
+        "emptyPct": 2.111,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 448.125,
+        "bad": 0.0,
+        "empty": 7.875,
+        "riskHeld": 0.0,
+        "cpu": 78.125,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 3.274,
+          "p95": 3.709,
+          "p99": 3.709
+        },
+        "first": {
+          "n": 1,
+          "p50": 7.509,
+          "p95": 7.509,
+          "p99": 7.509
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 3.643,
+          "p95": 4.106,
+          "p99": 4.106
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.024,
+          "p95": 0.058,
+          "p99": 0.058
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 98.273,
+        "badPct": 0.0,
+        "emptyPct": 1.727,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            48.949,
+            48.949,
+            48.949
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -48.949,
+            -48.949,
+            -48.949
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -343.75,
+            -343.75,
+            -343.75
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            0.384,
+            0.384,
+            0.384
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -0.384,
+            -0.384,
+            -0.384
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -31.25,
+            -31.25,
+            -31.25
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "corner": {
+      "full2x": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 410.956,
+        "bad": 0.0,
+        "empty": 45.044,
+        "riskHeld": 0.0,
+        "cpu": 390.625,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 34.513,
+          "p95": 35.616,
+          "p99": 35.616
+        },
+        "first": {
+          "n": 1,
+          "p50": 38.531,
+          "p95": 38.531,
+          "p99": 38.531
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 35.009,
+          "p95": 36.008,
+          "p99": 36.008
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 0.036,
+          "p99": 0.036
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 90.122,
+        "badPct": 0.0,
+        "emptyPct": 9.878,
+        "maxConsecutiveRejections": 0
+      },
+      "native": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 444.912,
+        "bad": 0.0,
+        "empty": 11.088,
+        "riskHeld": 0.0,
+        "cpu": 78.125,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 6.379,
+          "p95": 7.246,
+          "p99": 7.246
+        },
+        "first": {
+          "n": 1,
+          "p50": 10.706,
+          "p95": 10.706,
+          "p99": 10.706
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 6.749,
+          "p95": 7.649,
+          "p99": 7.649
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 0.052,
+          "p99": 0.052
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 97.568,
+        "badPct": 0.0,
+        "emptyPct": 2.432,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 450.329,
+        "bad": 0.0,
+        "empty": 5.671,
+        "riskHeld": 0.0,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 3.192,
+          "p95": 4.101,
+          "p99": 4.101
+        },
+        "first": {
+          "n": 1,
+          "p50": 4.982,
+          "p95": 4.982,
+          "p99": 4.982
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 11,
+          "p50": 3.514,
+          "p95": 4.427,
+          "p99": 4.427
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.026,
+          "p95": 0.062,
+          "p99": 0.062
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 98.756,
+        "badPct": 0.0,
+        "emptyPct": 1.244,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            8.634,
+            8.634,
+            8.634
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -8.634,
+            -8.634,
+            -8.634
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -343.75,
+            -343.75,
+            -343.75
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            1.188,
+            1.188,
+            1.188
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -1.188,
+            -1.188,
+            -1.188
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -31.25,
+            -31.25,
+            -31.25
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "move": {
+      "full2x": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 12.841,
+        "bad": 10.304,
+        "empty": 432.855,
+        "riskHeld": 0.0,
+        "cpu": 437.5,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 6,
+        "wrong": 0,
+        "stale": 4,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 5,
+        "duringCompute": 5,
+        "rejected": 5,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 5,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 38.532,
+          "p95": 40.721,
+          "p99": 40.721
+        },
+        "first": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "changes": {
+          "n": 2,
+          "p50": 39.062,
+          "p95": 43.831,
+          "p99": 43.831
+        },
+        "age": {
+          "n": 6,
+          "p50": 40.024,
+          "p95": 41.014,
+          "p99": 41.014
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.034,
+          "p95": 3.208,
+          "p99": 3.208
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 2,
+        "covered": 0,
+        "missing": 9,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 5,
+        "overlapRejected": 5,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 2.816,
+        "badPct": 2.26,
+        "emptyPct": 94.924,
+        "maxConsecutiveRejections": 3
+      },
+      "native": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 333.546,
+        "bad": 30.1,
+        "empty": 92.354,
+        "riskHeld": 0.0,
+        "cpu": 109.375,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 10,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 8.218,
+          "p95": 10.073,
+          "p99": 10.073
+        },
+        "first": {
+          "n": 1,
+          "p50": 10.073,
+          "p95": 10.073,
+          "p99": 10.073
+        },
+        "changes": {
+          "n": 10,
+          "p50": 11.192,
+          "p95": 12.928,
+          "p99": 12.928
+        },
+        "age": {
+          "n": 11,
+          "p50": 8.514,
+          "p95": 10.44,
+          "p99": 10.44
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 0.051,
+          "p99": 0.051
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 10,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 73.146,
+        "badPct": 6.601,
+        "emptyPct": 20.253,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 380.195,
+        "bad": 36.171,
+        "empty": 39.634,
+        "riskHeld": 0.0,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 11,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 10,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 3.238,
+          "p95": 3.673,
+          "p99": 3.673
+        },
+        "first": {
+          "n": 1,
+          "p50": 6.416,
+          "p95": 6.416,
+          "p99": 6.416
+        },
+        "changes": {
+          "n": 10,
+          "p50": 7.038,
+          "p95": 8.225,
+          "p99": 8.225
+        },
+        "age": {
+          "n": 11,
+          "p50": 3.616,
+          "p95": 4.096,
+          "p99": 4.096
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 0.055,
+          "p99": 0.055
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 10,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 83.376,
+        "badPct": 7.932,
+        "emptyPct": 8.692,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            80.56,
+            80.56,
+            80.56
+          ],
+          "bad": [
+            5.673,
+            5.673,
+            5.673
+          ],
+          "empty": [
+            -86.233,
+            -86.233,
+            -86.233
+          ],
+          "passed": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "covered": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "cpu": [
+            -390.625,
+            -390.625,
+            -390.625
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            10.23,
+            10.23,
+            10.23
+          ],
+          "bad": [
+            1.332,
+            1.332,
+            1.332
+          ],
+          "empty": [
+            -11.562,
+            -11.562,
+            -11.562
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -62.5,
+            -62.5,
+            -62.5
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "burst": {
+      "full2x": {
+        "n": 1,
+        "positions": 26,
+        "needed": 25,
+        "visible": 456.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 456.0,
+        "riskHeld": 0.0,
+        "cpu": 281.25,
+        "callbacks": 25,
+        "replaced": 17,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 7,
+        "unknown": 0,
+        "shown": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 7,
+        "duringCompute": 7,
+        "rejected": 6,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 1,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 7,
+          "p50": 39.987,
+          "p95": 40.429,
+          "p99": 40.429
+        },
+        "first": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "wake": {
+          "n": 7,
+          "p50": 7.812,
+          "p95": 16.198,
+          "p99": 16.198
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 0,
+        "missing": 26,
+        "passed": 0,
+        "anyShown": 0,
+        "overlapWithCandidate": 6,
+        "overlapRejected": 6,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "early-loss": 1,
+          "miss": 1
+        },
+        "goodPct": 0.0,
+        "badPct": 0.0,
+        "emptyPct": 100.0,
+        "maxConsecutiveRejections": 6
+      },
+      "native": {
+        "n": 1,
+        "positions": 26,
+        "needed": 25,
+        "visible": 456.0,
+        "good": 75.936,
+        "bad": 200.109,
+        "empty": 179.955,
+        "riskHeld": 0.0,
+        "cpu": 218.75,
+        "callbacks": 25,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 25,
+        "unknown": 0,
+        "shown": 25,
+        "wrong": 0,
+        "stale": 12,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 24,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 25,
+          "p50": 6.915,
+          "p95": 7.951,
+          "p99": 8.262
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.334,
+          "p95": 11.334,
+          "p99": 11.334
+        },
+        "changes": {
+          "n": 12,
+          "p50": 13.38,
+          "p95": 14.994,
+          "p99": 14.994
+        },
+        "age": {
+          "n": 25,
+          "p50": 7.245,
+          "p95": 8.219,
+          "p99": 8.621
+        },
+        "wake": {
+          "n": 25,
+          "p50": 0.025,
+          "p95": 0.054,
+          "p99": 0.055
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 12,
+        "covered": 0,
+        "missing": 13,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 16.653,
+        "badPct": 43.884,
+        "emptyPct": 39.464,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 26,
+        "needed": 25,
+        "visible": 456.0,
+        "good": 182.856,
+        "bad": 188.884,
+        "empty": 84.26,
+        "riskHeld": 0.0,
+        "cpu": 125.0,
+        "callbacks": 25,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 25,
+        "unknown": 0,
+        "shown": 25,
+        "wrong": 0,
+        "stale": 2,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 24,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 25,
+          "p50": 2.921,
+          "p95": 3.878,
+          "p99": 4.035
+        },
+        "first": {
+          "n": 1,
+          "p50": 8.5,
+          "p95": 8.5,
+          "p99": 8.5
+        },
+        "changes": {
+          "n": 22,
+          "p50": 9.773,
+          "p95": 13.666,
+          "p99": 14.536
+        },
+        "age": {
+          "n": 25,
+          "p50": 3.324,
+          "p95": 4.315,
+          "p99": 4.389
+        },
+        "wake": {
+          "n": 25,
+          "p50": 0.026,
+          "p95": 0.055,
+          "p99": 0.063
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 22,
+        "covered": 0,
+        "missing": 3,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 40.1,
+        "badPct": 41.422,
+        "emptyPct": 18.478,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            40.1,
+            40.1,
+            40.1
+          ],
+          "bad": [
+            41.422,
+            41.422,
+            41.422
+          ],
+          "empty": [
+            -81.522,
+            -81.522,
+            -81.522
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -156.25,
+            -156.25,
+            -156.25
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            23.447,
+            23.447,
+            23.447
+          ],
+          "bad": [
+            -2.462,
+            -2.462,
+            -2.462
+          ],
+          "empty": [
+            -20.986,
+            -20.986,
+            -20.986
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -93.75,
+            -93.75,
+            -93.75
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "cover": {
+      "full2x": {
+        "n": 1,
+        "positions": 4,
+        "needed": 3,
+        "visible": 160.55,
+        "good": 4.848,
+        "bad": 11.676,
+        "empty": 144.026,
+        "riskHeld": 2.997,
+        "cpu": 187.5,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 4,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 34.45,
+          "p95": 35.31,
+          "p99": 35.31
+        },
+        "first": {
+          "n": 1,
+          "p50": 39.72,
+          "p95": 39.72,
+          "p99": 39.72
+        },
+        "changes": {
+          "n": 3,
+          "p50": 39.271,
+          "p95": 39.424,
+          "p99": 39.424
+        },
+        "age": {
+          "n": 4,
+          "p50": 34.813,
+          "p95": 35.686,
+          "p99": 35.686
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.027,
+          "p95": 0.03,
+          "p99": 0.03
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 2.997,
+          "p95": 2.997,
+          "p99": 2.997
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 3,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 3.02,
+        "badPct": 7.273,
+        "emptyPct": 89.708,
+        "maxConsecutiveRejections": 0
+      },
+      "native": {
+        "n": 1,
+        "positions": 4,
+        "needed": 3,
+        "visible": 160.55,
+        "good": 121.169,
+        "bad": 10.041,
+        "empty": 29.34,
+        "riskHeld": 5.166,
+        "cpu": 15.625,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 4,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 6.536,
+          "p95": 6.865,
+          "p99": 6.865
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.564,
+          "p95": 9.564,
+          "p99": 9.564
+        },
+        "changes": {
+          "n": 3,
+          "p50": 10.329,
+          "p95": 10.697,
+          "p99": 10.697
+        },
+        "age": {
+          "n": 4,
+          "p50": 6.743,
+          "p95": 7.226,
+          "p99": 7.226
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.025,
+          "p95": 0.043,
+          "p99": 0.043
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 5.166,
+          "p95": 5.166,
+          "p99": 5.166
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 3,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 75.471,
+        "badPct": 6.254,
+        "emptyPct": 18.275,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 4,
+        "needed": 3,
+        "visible": 160.49,
+        "good": 131.718,
+        "bad": 10.553,
+        "empty": 18.22,
+        "riskHeld": 3.049,
+        "cpu": 0.0,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 4,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 3.256,
+          "p95": 5.421,
+          "p99": 5.421
+        },
+        "first": {
+          "n": 1,
+          "p50": 7.939,
+          "p95": 7.939,
+          "p99": 7.939
+        },
+        "changes": {
+          "n": 3,
+          "p50": 6.651,
+          "p95": 8.471,
+          "p99": 8.471
+        },
+        "age": {
+          "n": 4,
+          "p50": 3.593,
+          "p95": 3.765,
+          "p99": 3.765
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.024,
+          "p95": 0.044,
+          "p99": 0.044
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 3.049,
+          "p95": 3.049,
+          "p99": 3.049
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 3,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 82.072,
+        "badPct": 6.575,
+        "emptyPct": 11.353,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            79.053,
+            79.053,
+            79.053
+          ],
+          "bad": [
+            -0.697,
+            -0.697,
+            -0.697
+          ],
+          "empty": [
+            -78.356,
+            -78.356,
+            -78.356
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -187.5,
+            -187.5,
+            -187.5
+          ],
+          "riskHeld": [
+            0.051,
+            0.051,
+            0.051
+          ]
+        },
+        "native": {
+          "good": [
+            6.601,
+            6.601,
+            6.601
+          ],
+          "bad": [
+            0.321,
+            0.321,
+            0.321
+          ],
+          "empty": [
+            -6.922,
+            -6.922,
+            -6.922
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -15.625,
+            -15.625,
+            -15.625
+          ],
+          "riskHeld": [
+            -2.117,
+            -2.117,
+            -2.117
+          ]
+        }
+      }
+    },
+    "twin": {
+      "full2x": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 160.321,
+        "good": 38.335,
+        "bad": 0.0,
+        "empty": 121.987,
+        "riskHeld": 0.0,
+        "cpu": 218.75,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 1,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 4,
+        "duringCompute": 4,
+        "rejected": 3,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.686,
+          "p95": 3.686,
+          "p99": 3.686
+        },
+        "matched": {
+          "n": 5,
+          "p50": 39.658,
+          "p95": 43.877,
+          "p99": 43.877
+        },
+        "first": {
+          "n": 1,
+          "p50": 38.44,
+          "p95": 38.44,
+          "p99": 38.44
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 1,
+          "p50": 36.665,
+          "p95": 36.665,
+          "p99": 36.665
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.585,
+          "p95": 2.638,
+          "p99": 2.638
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 3,
+        "overlapRejected": 3,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 1,
+        "issues": {},
+        "goodPct": 23.911,
+        "badPct": 0.0,
+        "emptyPct": 76.089,
+        "maxConsecutiveRejections": 3
+      },
+      "native": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 160.629,
+        "good": 148.555,
+        "bad": 0.0,
+        "empty": 12.074,
+        "riskHeld": 10.137,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 7.354,
+          "p95": 7.747,
+          "p99": 7.747
+        },
+        "first": {
+          "n": 1,
+          "p50": 11.735,
+          "p95": 11.735,
+          "p99": 11.735
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 4,
+          "p50": 7.511,
+          "p95": 8.098,
+          "p99": 8.098
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.023,
+          "p95": 0.025,
+          "p99": 0.025
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 10.137,
+          "p95": 10.137,
+          "p99": 10.137
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 1,
+        "issues": {},
+        "goodPct": 92.483,
+        "badPct": 0.0,
+        "emptyPct": 7.517,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 160.685,
+        "good": 152.457,
+        "bad": 0.0,
+        "empty": 8.228,
+        "riskHeld": 5.669,
+        "cpu": 15.625,
+        "callbacks": 11,
+        "replaced": 5,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 5,
+        "unknown": 0,
+        "shown": 4,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 1,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 5,
+          "p50": 3.522,
+          "p95": 3.987,
+          "p99": 3.987
+        },
+        "first": {
+          "n": 1,
+          "p50": 7.611,
+          "p95": 7.611,
+          "p99": 7.611
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 4,
+          "p50": 3.524,
+          "p95": 4.348,
+          "p99": 4.348
+        },
+        "wake": {
+          "n": 5,
+          "p50": 0.024,
+          "p95": 0.026,
+          "p99": 0.026
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 1,
+          "p50": 5.669,
+          "p95": 5.669,
+          "p99": 5.669
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 1,
+        "issues": {},
+        "goodPct": 94.879,
+        "badPct": 0.0,
+        "emptyPct": 5.121,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            70.968,
+            70.968,
+            70.968
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -70.968,
+            -70.968,
+            -70.968
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -203.125,
+            -203.125,
+            -203.125
+          ],
+          "riskHeld": [
+            5.669,
+            5.669,
+            5.669
+          ]
+        },
+        "native": {
+          "good": [
+            2.396,
+            2.396,
+            2.396
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -2.396,
+            -2.396,
+            -2.396
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -31.25,
+            -31.25,
+            -31.25
+          ],
+          "riskHeld": [
+            -4.468,
+            -4.468,
+            -4.468
+          ]
+        }
+      }
+    },
+    "race": {
+      "full2x": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 2.944,
+        "bad": 4.95,
+        "empty": 448.106,
+        "riskHeld": 0.0,
+        "cpu": 125.0,
+        "callbacks": 11,
+        "replaced": 7,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 1,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 2,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 3,
+          "p50": 37.427,
+          "p95": 40.147,
+          "p99": 40.147
+        },
+        "first": {
+          "n": 1,
+          "p50": 36.878,
+          "p95": 36.878,
+          "p99": 36.878
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 35.496,
+          "p95": 40.553,
+          "p99": 40.553
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.029,
+          "p95": 0.032,
+          "p99": 0.032
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 0,
+        "missing": 10,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "expired": 1,
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 0.646,
+        "badPct": 1.086,
+        "emptyPct": 98.269,
+        "maxConsecutiveRejections": 0
+      },
+      "native": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 282.749,
+        "bad": 26.944,
+        "empty": 146.307,
+        "riskHeld": 0.0,
+        "cpu": 46.875,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 10,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 1,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 9,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 7.691,
+          "p95": 9.646,
+          "p99": 9.646
+        },
+        "first": {
+          "n": 1,
+          "p50": 13.454,
+          "p95": 13.454,
+          "p99": 13.454
+        },
+        "changes": {
+          "n": 9,
+          "p50": 11.656,
+          "p95": 30.972,
+          "p99": 30.972
+        },
+        "age": {
+          "n": 10,
+          "p50": 8.627,
+          "p95": 26.523,
+          "p99": 26.523
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.024,
+          "p95": 19.165,
+          "p99": 19.165
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 9,
+        "covered": 0,
+        "missing": 1,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "miss": 1
+        },
+        "goodPct": 62.006,
+        "badPct": 5.909,
+        "emptyPct": 32.085,
+        "maxConsecutiveRejections": 1
+      },
+      "split": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 325.709,
+        "bad": 35.842,
+        "empty": 94.449,
+        "riskHeld": 0.0,
+        "cpu": 62.5,
+        "callbacks": 11,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 11,
+        "unknown": 0,
+        "shown": 10,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 1,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 9,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 11,
+          "p50": 3.089,
+          "p95": 4.557,
+          "p99": 4.557
+        },
+        "first": {
+          "n": 1,
+          "p50": 8.606,
+          "p95": 8.606,
+          "p99": 8.606
+        },
+        "changes": {
+          "n": 9,
+          "p50": 6.847,
+          "p95": 22.106,
+          "p99": 22.106
+        },
+        "age": {
+          "n": 10,
+          "p50": 3.405,
+          "p95": 17.267,
+          "p99": 17.267
+        },
+        "wake": {
+          "n": 11,
+          "p50": 0.025,
+          "p95": 13.665,
+          "p99": 13.665
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 9,
+        "covered": 0,
+        "missing": 1,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "miss": 1
+        },
+        "goodPct": 71.427,
+        "badPct": 7.86,
+        "emptyPct": 20.712,
+        "maxConsecutiveRejections": 1
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            70.782,
+            70.782,
+            70.782
+          ],
+          "bad": [
+            6.775,
+            6.775,
+            6.775
+          ],
+          "empty": [
+            -77.556,
+            -77.556,
+            -77.556
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -62.5,
+            -62.5,
+            -62.5
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            9.421,
+            9.421,
+            9.421
+          ],
+          "bad": [
+            1.951,
+            1.951,
+            1.951
+          ],
+          "empty": [
+            -11.372,
+            -11.372,
+            -11.372
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "block": {
+      "full2x": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 5.911,
+        "bad": 5.063,
+        "empty": 445.026,
+        "riskHeld": 0.0,
+        "cpu": 156.25,
+        "callbacks": 11,
+        "replaced": 6,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 4,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 1,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 2,
+        "duringCompute": 2,
+        "rejected": 1,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 1,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 2,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 4,
+          "p50": 38.585,
+          "p95": 39.382,
+          "p99": 39.382
+        },
+        "first": {
+          "n": 1,
+          "p50": 34.488,
+          "p95": 34.488,
+          "p99": 34.488
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 33.681,
+          "p95": 39.848,
+          "p99": 39.848
+        },
+        "wake": {
+          "n": 4,
+          "p50": 0.026,
+          "p95": 20.642,
+          "p99": 20.642
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 1,
+        "blockJump": 1,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 0,
+        "missing": 10,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 1,
+        "overlapRejected": 1,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "early-loss": 1,
+          "miss": 1,
+          "stale": 1
+        },
+        "goodPct": 1.296,
+        "badPct": 1.11,
+        "emptyPct": 97.593,
+        "maxConsecutiveRejections": 1
+      },
+      "native": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 85.216,
+        "bad": 47.328,
+        "empty": 323.456,
+        "riskHeld": 0.0,
+        "cpu": 31.25,
+        "callbacks": 11,
+        "replaced": 6,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 4,
+        "unknown": 0,
+        "shown": 3,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 1,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 2,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 7.695,
+          "p95": 7.695,
+          "p99": 7.695
+        },
+        "matched": {
+          "n": 4,
+          "p50": 7.053,
+          "p95": 7.622,
+          "p99": 7.622
+        },
+        "first": {
+          "n": 1,
+          "p50": 12.303,
+          "p95": 12.303,
+          "p99": 12.303
+        },
+        "changes": {
+          "n": 2,
+          "p50": 9.055,
+          "p95": 12.62,
+          "p99": 12.62
+        },
+        "age": {
+          "n": 3,
+          "p50": 7.542,
+          "p95": 7.924,
+          "p99": 7.924
+        },
+        "wake": {
+          "n": 4,
+          "p50": 0.044,
+          "p95": 20.254,
+          "p99": 20.254
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 1,
+        "blockJump": 1,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 2,
+        "covered": 0,
+        "missing": 8,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "early-loss": 1,
+          "miss": 1
+        },
+        "goodPct": 18.688,
+        "badPct": 10.379,
+        "emptyPct": 70.933,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 11,
+        "needed": 10,
+        "visible": 456.0,
+        "good": 100.593,
+        "bad": 43.471,
+        "empty": 311.936,
+        "riskHeld": 0.0,
+        "cpu": 31.25,
+        "callbacks": 11,
+        "replaced": 6,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 4,
+        "unknown": 0,
+        "shown": 3,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 1,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 2,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.45,
+          "p95": 3.45,
+          "p99": 3.45
+        },
+        "matched": {
+          "n": 4,
+          "p50": 3.256,
+          "p95": 5.105,
+          "p99": 5.105
+        },
+        "first": {
+          "n": 1,
+          "p50": 7.205,
+          "p95": 7.205,
+          "p99": 7.205
+        },
+        "changes": {
+          "n": 2,
+          "p50": 5.011,
+          "p95": 7.066,
+          "p99": 7.066
+        },
+        "age": {
+          "n": 3,
+          "p50": 3.672,
+          "p95": 3.695,
+          "p99": 3.695
+        },
+        "wake": {
+          "n": 4,
+          "p50": 0.047,
+          "p95": 22.398,
+          "p99": 22.398
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 0,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 1,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 2,
+        "covered": 0,
+        "missing": 8,
+        "passed": 0,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {
+          "early-loss": 1,
+          "miss": 1
+        },
+        "goodPct": 22.06,
+        "badPct": 9.533,
+        "emptyPct": 68.407,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            20.764,
+            20.764,
+            20.764
+          ],
+          "bad": [
+            8.423,
+            8.423,
+            8.423
+          ],
+          "empty": [
+            -29.186,
+            -29.186,
+            -29.186
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -125.0,
+            -125.0,
+            -125.0
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            3.372,
+            3.372,
+            3.372
+          ],
+          "bad": [
+            -0.846,
+            -0.846,
+            -0.846
+          ],
+          "empty": [
+            -2.526,
+            -2.526,
+            -2.526
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "lag": {
+      "full2x": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 77.13,
+        "bad": 0.0,
+        "empty": 378.87,
+        "riskHeld": 0.0,
+        "cpu": 125.0,
+        "callbacks": 11,
+        "replaced": 7,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 1,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 2.739,
+          "p95": 2.739,
+          "p99": 2.739
+        },
+        "matched": {
+          "n": 3,
+          "p50": 35.456,
+          "p95": 36.588,
+          "p99": 36.588
+        },
+        "first": {
+          "n": 1,
+          "p50": 39.391,
+          "p95": 39.391,
+          "p99": 39.391
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 35.906,
+          "p95": 36.964,
+          "p99": 36.964
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.026,
+          "p95": 0.032,
+          "p99": 0.032
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 16.914,
+        "badPct": 0.0,
+        "emptyPct": 83.086,
+        "maxConsecutiveRejections": 0
+      },
+      "native": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 109.307,
+        "bad": 0.0,
+        "empty": 346.693,
+        "riskHeld": 0.0,
+        "cpu": 15.625,
+        "callbacks": 11,
+        "replaced": 7,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 1,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.696,
+          "p95": 3.696,
+          "p99": 3.696
+        },
+        "matched": {
+          "n": 3,
+          "p50": 6.58,
+          "p95": 6.923,
+          "p99": 6.923
+        },
+        "first": {
+          "n": 1,
+          "p50": 9.895,
+          "p95": 9.895,
+          "p99": 9.895
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 6.865,
+          "p95": 7.251,
+          "p99": 7.251
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.024,
+          "p95": 0.025,
+          "p99": 0.025
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 23.971,
+        "badPct": 0.0,
+        "emptyPct": 76.029,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 456.0,
+        "good": 108.685,
+        "bad": 0.0,
+        "empty": 347.315,
+        "riskHeld": 0.0,
+        "cpu": 31.25,
+        "callbacks": 11,
+        "replaced": 7,
+        "pending": 1,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 1,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 1,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 0,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.766,
+          "p95": 3.766,
+          "p99": 3.766
+        },
+        "matched": {
+          "n": 3,
+          "p50": 3.109,
+          "p95": 3.119,
+          "p99": 3.119
+        },
+        "first": {
+          "n": 1,
+          "p50": 8.363,
+          "p95": 8.363,
+          "p99": 8.363
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 3.452,
+          "p95": 3.554,
+          "p99": 3.554
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.04,
+          "p95": 0.044,
+          "p99": 0.044
+        },
+        "stopDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 1,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 23.834,
+        "badPct": 0.0,
+        "emptyPct": 76.166,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            6.92,
+            6.92,
+            6.92
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -6.92,
+            -6.92,
+            -6.92
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -93.75,
+            -93.75,
+            -93.75
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            -0.136,
+            -0.136,
+            -0.136
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            0.136,
+            0.136,
+            0.136
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "stop": {
+      "full2x": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 121.408,
+        "good": 75.512,
+        "bad": 0.0,
+        "empty": 45.896,
+        "riskHeld": 0.0,
+        "cpu": 109.375,
+        "callbacks": 3,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 1,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 3,
+          "p50": 37.439,
+          "p95": 40.225,
+          "p99": 40.225
+        },
+        "first": {
+          "n": 1,
+          "p50": 37.723,
+          "p95": 37.723,
+          "p99": 37.723
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 33.886,
+          "p95": 40.602,
+          "p99": 40.602
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.023,
+          "p95": 0.026,
+          "p99": 0.026
+        },
+        "stopDelay": {
+          "n": 1,
+          "p50": 0.01,
+          "p95": 0.01,
+          "p99": 0.01
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 62.197,
+        "badPct": 0.0,
+        "emptyPct": 37.803,
+        "maxConsecutiveRejections": 0
+      },
+      "native": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 120.974,
+        "good": 107.64,
+        "bad": 0.0,
+        "empty": 13.333,
+        "riskHeld": 0.0,
+        "cpu": 31.25,
+        "callbacks": 3,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 1,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "matched": {
+          "n": 3,
+          "p50": 7.019,
+          "p95": 8.696,
+          "p99": 8.696
+        },
+        "first": {
+          "n": 1,
+          "p50": 10.953,
+          "p95": 10.953,
+          "p99": 10.953
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 7.183,
+          "p95": 9.025,
+          "p99": 9.025
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.023,
+          "p95": 0.026,
+          "p99": 0.026
+        },
+        "stopDelay": {
+          "n": 1,
+          "p50": 0.079,
+          "p95": 0.079,
+          "p99": 0.079
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 88.978,
+        "badPct": 0.0,
+        "emptyPct": 11.021,
+        "maxConsecutiveRejections": 0
+      },
+      "split": {
+        "n": 1,
+        "positions": 1,
+        "needed": 0,
+        "visible": 120.504,
+        "good": 107.813,
+        "bad": 0.0,
+        "empty": 12.691,
+        "riskHeld": 0.0,
+        "cpu": 0.0,
+        "callbacks": 3,
+        "replaced": 0,
+        "pending": 0,
+        "ignored": 0,
+        "reads": 3,
+        "unknown": 0,
+        "shown": 2,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "latePublish": 0,
+        "newer": 0,
+        "duringCompute": 0,
+        "rejected": 0,
+        "oldShown": 0,
+        "expired": 0,
+        "earlyLoss": 0,
+        "invalid": 0,
+        "veto": 0,
+        "stopBusy": 1,
+        "clear": 0,
+        "expiryCleanup": {
+          "n": 1,
+          "p50": 3.658,
+          "p95": 3.658,
+          "p99": 3.658
+        },
+        "matched": {
+          "n": 3,
+          "p50": 2.968,
+          "p95": 3.862,
+          "p99": 3.862
+        },
+        "first": {
+          "n": 1,
+          "p50": 8.534,
+          "p95": 8.534,
+          "p99": 8.534
+        },
+        "changes": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "age": {
+          "n": 2,
+          "p50": 3.306,
+          "p95": 4.319,
+          "p99": 4.319
+        },
+        "wake": {
+          "n": 3,
+          "p50": 0.025,
+          "p95": 0.043,
+          "p99": 0.043
+        },
+        "stopDelay": {
+          "n": 1,
+          "p50": 0.006,
+          "p95": 0.006,
+          "p99": 0.006
+        },
+        "hazardDelay": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "injected": 1,
+        "injectedNewer": 0,
+        "injectedOld": 0,
+        "blockLatest": 0,
+        "blockJump": 0,
+        "staticUnverified": 0,
+        "postStop": 0,
+        "by50": 0,
+        "covered": 1,
+        "missing": 0,
+        "passed": 1,
+        "anyShown": 1,
+        "overlapWithCandidate": 0,
+        "overlapRejected": 0,
+        "unseenAtCommit": 0,
+        "riskAfterNewFrame": 0,
+        "twinQuiet": 0,
+        "issues": {},
+        "goodPct": 89.468,
+        "badPct": 0.0,
+        "emptyPct": 10.532,
+        "maxConsecutiveRejections": 0
+      },
+      "paired": {
+        "full2x": {
+          "good": [
+            27.272,
+            27.272,
+            27.272
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -27.272,
+            -27.272,
+            -27.272
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -109.375,
+            -109.375,
+            -109.375
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "good": [
+            0.49,
+            0.49,
+            0.49
+          ],
+          "bad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "empty": [
+            -0.49,
+            -0.49,
+            -0.49
+          ],
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "covered": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -31.25,
+            -31.25,
+            -31.25
+          ],
+          "riskHeld": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "epoch": 1,
+      "seed": 8102685,
+      "scene": "race",
+      "policy": "split",
+      "issues": [
+        "miss"
+      ]
+    },
+    {
+      "epoch": 2,
+      "seed": 8102685,
+      "scene": "race",
+      "policy": "full2x",
+      "issues": [
+        "expired",
+        "miss",
+        "stale"
+      ]
+    },
+    {
+      "epoch": 3,
+      "seed": 8102685,
+      "scene": "race",
+      "policy": "native",
+      "issues": [
+        "miss"
+      ]
+    },
+    {
+      "epoch": 19,
+      "seed": 8640879,
+      "scene": "move",
+      "policy": "full2x",
+      "issues": [
+        "miss",
+        "stale"
+      ]
+    },
+    {
+      "epoch": 22,
+      "seed": 6245226,
+      "scene": "block",
+      "policy": "full2x",
+      "issues": [
+        "early-loss",
+        "miss",
+        "stale"
+      ]
+    },
+    {
+      "epoch": 23,
+      "seed": 6245226,
+      "scene": "block",
+      "policy": "split",
+      "issues": [
+        "early-loss",
+        "miss"
+      ]
+    },
+    {
+      "epoch": 24,
+      "seed": 6245226,
+      "scene": "block",
+      "policy": "native",
+      "issues": [
+        "early-loss",
+        "miss"
+      ]
+    },
+    {
+      "epoch": 25,
+      "seed": 8695770,
+      "scene": "burst",
+      "policy": "full2x",
+      "issues": [
+        "early-loss",
+        "miss"
+      ]
+    },
+    {
+      "epoch": 26,
+      "seed": 8695770,
+      "scene": "burst",
+      "policy": "split",
+      "issues": [
+        "miss",
+        "stale"
+      ]
+    },
+    {
+      "epoch": 27,
+      "seed": 8695770,
+      "scene": "burst",
+      "policy": "native",
+      "issues": [
+        "miss",
+        "stale"
+      ]
+    }
+  ]
+}

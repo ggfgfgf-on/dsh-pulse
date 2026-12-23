@@ -1,0 +1,76 @@
+{
+  "id": "pulse-vision-08",
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "tick": 16,
+  "steps": 64,
+  "picks": 13,
+  "gaps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "image": [
+    32,
+    48,
+    3
+  ],
+  "period": [
+    "steady",
+    "switch",
+    "ramp",
+    "jitter"
+  ],
+  "views": [
+    "original",
+    "relocated",
+    "recolor",
+    "occluded"
+  ],
+  "external": {
+    "groups": 64,
+    "seed": 861071,
+    "description": "Four lanes/image share actual periodic state and signal timing. Native WinForms PrintWindow. Never use for training or selection."
+  },
+  "train": {
+    "groups": 1024,
+    "seed": 821071
+  },
+  "validation": {
+    "groups": 96,
+    "seed": 831071
+  },
+  "test": {
+    "groups": 160,
+    "seed": 841071
+  },
+  "architectures": [
+    "multi",
+    "resnet",
+    "vit",
+    "resnet-ltc",
+    "resnet-ltc-gdn",
+    "resnet-ltc-gdn-aux",
+    "resnet-fixed"
+  ],
+  "meaning": "Primary candidate = best validation mean among six randomized-layout networks; one best per-seed epoch by validation. Fixed-layout ablation excluded. Per-view secondary. Select before opening test or external. Canonical, relocated (new row set), novel color polarities, nuisance/occlusion. No application or global inputs.",
+  "epochs": 24,
+  "epochsToSave": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "batch": 128,
+  "lr": 0.0024,
+  "eval": "Fixed 13 observations including endpoints in 64 x 16ms. No future pixels at decision. 300 ms per missed event. Scores average events, matched across layouts. Predeclared benefit: validation-selected model lower aggregate cost than both 07 fixed-top PLL and uniform, paired 95% upper limits <0 and no more misses on unseen WinForms. Native and hard cases reported, no default switch.",
+  "bootstrap": 4000,
+  "extra": "Optional post hoc removal of cue using identical timelines; a diagnostic, never tune against this."
+}

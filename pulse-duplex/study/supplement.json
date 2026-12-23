@@ -1,0 +1,27 @@
+{
+  "phase": "After main validation before unseen test, exploratory",
+  "period": [
+    1,
+    2
+  ],
+  "epochs": 24,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "episodesPerBatch": 384,
+  "pathsPerEpisode": 4,
+  "starts": "hybrid64-predict validation choice by seed; untrained delay output last layer zeroed",
+  "lrFast": 0.003,
+  "lrSlow": 0.00022,
+  "checkpoint": [
+    0,
+    6,
+    12,
+    18,
+    24
+  ],
+  "validation": "minimum scenario-balanced cost, ties earliest. Also report final and initial. Primary 17 independent of supplement.",
+  "counterfactual": "Use predictor-based prior; REINFORCE with leave-one-out in 4 rollouts per sequence. Supplement is not a compute-matched comparison to the primary grid."
+}

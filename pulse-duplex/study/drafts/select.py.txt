@@ -1,0 +1,16 @@
+import json,shutil
+from pathlib import Path
+P=json.loads(Path("plan.json").read_text())
+rows=[]
+for name in P["experiments"]:
+    cand=[]
+    for seed in P["seeds"]:
+        p=Path("runs")/(name+"-"+str(seed))/"history.json"
+        if not p.exists():raise FileNotFoundError(p)
+        meta=json.loads(p.read_text())["meta"];cand.append(dict(name=name,seed=seed,score=meta["score"],epoch=meta["best"],path=str(p.parent/"best.pt")))
+    rows.extend(cand)
+best={}
+for name in P["experiments"]:best[name]=min((r for r in rows if r["name"]==name),key=lambda x:(x["score"],x["epoch"],x["seed"]))
+Path("runs/selected.json").write_text(json.dumps(best,indent=2))
+Path("locked.json").write_text(json.dumps({"plan":P,"selected":best,"testUnlocked":False},indent=2))
+print(json.dumps({k:[v["seed"],v["epoch"],round(v["score"],3)] for k,v in best.items()},indent=2))

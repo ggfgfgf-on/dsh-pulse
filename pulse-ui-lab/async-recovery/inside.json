@@ -1,0 +1,7400 @@
+[
+ {
+  "seed": 44410,
+  "case": "stop_before_publish",
+  "app": "excel",
+  "status": "stopped",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 314.5789,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 371.6299,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 371.7778,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 374.2803,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 376.455,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 766.8805,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 769.669,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 972.3615,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 972.3746,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stopped",
+    "at": 976.6915,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44410,
+  "case": "stop_after_accept",
+  "app": "excel",
+  "status": "old_effect",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "P43-d3767d5eb1d64d82917b02e263c8bce2",
+     "OK-44410-1-1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 43.9814,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 112.9813,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 113.1744,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 115.9273,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 118.4197,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 213.9384,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 216.8485,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 392.3765,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 393.0204,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 396.1368,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 397.304,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "old_effect",
+    "at": 404.547,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44410,
+  "case": "worker_exit",
+  "app": "excel",
+  "status": "verified",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "P43-d46a26034ba34d81a647c02b813b8bf5",
+     "OK-44410-1-1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 43.573,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 107.5687,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 107.7317,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 110.3599,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 112.9398,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 215.2741,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "crash",
+    "at": 218.0184,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "reopen",
+    "at": 272.1081,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "duplicate_blocked",
+    "at": 329.1705,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 515.7783,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 516.3732,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 519.4499,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 520.699,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "verified",
+    "at": 528.1617,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44410,
+  "case": "changed_source",
+  "app": "excel",
+  "status": "conflict",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "new-instance",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 49.2052,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 115.8786,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 116.047,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 118.5692,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 120.8894,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 218.0516,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "external",
+    "at": 231.9209,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "reason": "replacement"
+   },
+   {
+    "stage": "staged",
+    "at": 417.0997,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 423.1086,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "conflict",
+    "at": 430.8767,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44410,
+  "case": "stop_before_publish",
+  "app": "word",
+  "status": "stopped",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 38.3236,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 95.624,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 95.7698,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 98.2836,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 100.5894,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 557.7097,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 561.3754,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 1174.8766,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 1174.8939,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stopped",
+    "at": 1178.6833,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44410,
+  "case": "stop_after_accept",
+  "app": "word",
+  "status": "old_effect",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "OK-44410-1-1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "P43-0492e08d095146e693587c97afecb80f"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 40.8249,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 100.5438,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 100.6862,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 103.3504,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 105.4258,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 318.1836,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 321.7493,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 687.2404,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 687.9343,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 690.8484,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 692.0769,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "old_effect",
+    "at": 696.3867,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44410,
+  "case": "worker_exit",
+  "app": "word",
+  "status": "verified",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "OK-44410-1-1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "P43-a58d015154d84c0a9277f0259b77e369"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 36.8398,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 94.1457,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 94.3115,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 96.9412,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 99.3072,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 280.9282,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "crash",
+    "at": 283.8947,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "reopen",
+    "at": 341.9126,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "duplicate_blocked",
+    "at": 398.8995,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 718.8518,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 719.4313,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 722.2428,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 726.9982,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "verified",
+    "at": 730.6622,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44410,
+  "case": "changed_source",
+  "app": "word",
+  "status": "conflict",
+  "before": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "I1-44410-1",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Instance",
+     "Label",
+     "Project",
+     "Receipt",
+     "Note",
+     "Key"
+    ],
+    [
+     "I0-44410-2",
+     "L2",
+     "Other",
+     "pending",
+     "N2",
+     "K2"
+    ],
+    [
+     "I0-44410-5",
+     "L5",
+     "Same",
+     "pending",
+     "N5",
+     "K5"
+    ],
+    [
+     "I0-44410-1",
+     "L1",
+     "Same",
+     "pending",
+     "N1",
+     "K1"
+    ],
+    [
+     "I0-44410-3",
+     "L3",
+     "Same",
+     "pending",
+     "N3",
+     "K3"
+    ],
+    [
+     "I0-44410-4",
+     "L4",
+     "Other",
+     "pending",
+     "N4",
+     "K4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Instance",
+     "Key",
+     "Project",
+     "Receipt"
+    ],
+    [
+     "L4",
+     "N4",
+     "I1-44410-4",
+     "K4",
+     "Other",
+     "pending"
+    ],
+    [
+     "L2",
+     "N2",
+     "I1-44410-2",
+     "K2",
+     "Other",
+     "pending"
+    ],
+    [
+     "L3",
+     "N3",
+     "I1-44410-3",
+     "K3",
+     "Same",
+     "pending"
+    ],
+    [
+     "L5",
+     "N5",
+     "I1-44410-5",
+     "K5",
+     "Same",
+     "pending"
+    ],
+    [
+     "L1",
+     "N1",
+     "new-instance",
+     "K1",
+     "Same",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 40.9602,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 101.3614,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K1"
+   },
+   {
+    "stage": "grant",
+    "at": 101.5383,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 104.0805,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 106.3837,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 287.5098,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "external",
+    "at": 305.1312,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "reason": "replacement"
+   },
+   {
+    "stage": "staged",
+    "at": 632.124,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 638.3777,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "conflict",
+    "at": 642.7459,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "stop_before_publish",
+  "app": "excel",
+  "status": "stopped",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 40.9204,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 97.7173,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 97.9181,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 100.4742,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 102.6857,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 198.7446,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 201.8408,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 379.0432,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 379.0557,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stopped",
+    "at": 382.7029,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "stop_after_accept",
+  "app": "excel",
+  "status": "old_effect",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "OK-44411-1-1",
+     "K2",
+     "I0-44411-2",
+     "P43-0c440f4ccb614f10b429db53a61ced48"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 44.2684,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 102.0325,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 102.1793,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 104.75,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 106.8522,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 203.6294,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 206.4284,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 382.3463,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 382.9505,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 385.9505,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 387.0201,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "old_effect",
+    "at": 390.5112,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "worker_exit",
+  "app": "excel",
+  "status": "verified",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "OK-44411-1-1",
+     "K2",
+     "I0-44411-2",
+     "P43-bbb3195292464414bc62f1f2fc9af3eb"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 41.7814,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 102.5689,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 102.7125,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 105.3369,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 107.5319,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 201.1326,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "crash",
+    "at": 203.9229,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "reopen",
+    "at": 260.305,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "duplicate_blocked",
+    "at": 317.4353,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 504.1524,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 504.7675,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 507.3949,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 508.7093,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "verified",
+    "at": 515.7935,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "changed_source",
+  "app": "excel",
+  "status": "conflict",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "new-instance",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 35.5256,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 91.6934,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 91.8388,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 94.4603,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 97.036,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 193.2342,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "external",
+    "at": 206.1325,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "reason": "replacement"
+   },
+   {
+    "stage": "staged",
+    "at": 413.5469,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 419.4671,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "conflict",
+    "at": 427.4238,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "stop_before_publish",
+  "app": "word",
+  "status": "stopped",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 46.6244,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 112.5953,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 112.7857,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 115.5692,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 117.9576,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 341.346,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 344.3682,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 769.0966,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 769.1111,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stopped",
+    "at": 773.4368,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "stop_after_accept",
+  "app": "word",
+  "status": "old_effect",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "OK-44411-1-1",
+     "P43-8b10e32d1fc14229a8f036c3efc96d52"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 44.7197,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 111.6094,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 111.7847,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 114.3705,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 116.6637,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 309.3749,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 312.8581,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 752.9069,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 753.7514,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 757.0106,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 758.4346,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "old_effect",
+    "at": 762.4587,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "worker_exit",
+  "app": "word",
+  "status": "verified",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "OK-44411-1-1",
+     "P43-050b5cafddb24537aa0b1666357a5b89"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 52.08,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 121.0222,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 121.2546,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 124.2197,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 127.3917,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 411.3084,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "crash",
+    "at": 414.1882,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "reopen",
+    "at": 482.8259,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "duplicate_blocked",
+    "at": 549.7227,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 996.8818,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 997.5326,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 1000.4,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 1007.1197,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "verified",
+    "at": 1011.1014,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44411,
+  "case": "changed_source",
+  "app": "word",
+  "status": "conflict",
+  "before": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "I1-44411-2",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Work",
+     "Tag",
+     "Comment",
+     "Record",
+     "Version",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "N4",
+     "K4",
+     "I0-44411-4",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "N1",
+     "K1",
+     "I0-44411-1",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "N2",
+     "K2",
+     "I0-44411-2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "N3",
+     "K3",
+     "I0-44411-3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "N5",
+     "K5",
+     "I0-44411-5",
+     "pending"
+    ]
+   ],
+   "word": [
+    [
+     "Work",
+     "Tag",
+     "Record",
+     "Version",
+     "Comment",
+     "Stamp"
+    ],
+    [
+     "Other",
+     "L4",
+     "K4",
+     "I1-44411-4",
+     "N4",
+     "pending"
+    ],
+    [
+     "Other",
+     "L2",
+     "K2",
+     "new-instance",
+     "N2",
+     "pending"
+    ],
+    [
+     "Same",
+     "L3",
+     "K3",
+     "I1-44411-3",
+     "N3",
+     "pending"
+    ],
+    [
+     "Same",
+     "L5",
+     "K5",
+     "I1-44411-5",
+     "N5",
+     "pending"
+    ],
+    [
+     "Same",
+     "L1",
+     "K1",
+     "I1-44411-1",
+     "N1",
+     "pending"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 55.9884,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 125.0815,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K2"
+   },
+   {
+    "stage": "grant",
+    "at": 125.2568,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 128.1428,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 130.5998,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 330.3941,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "external",
+    "at": 352.488,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "reason": "replacement"
+   },
+   {
+    "stage": "staged",
+    "at": 812.3993,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 819.5844,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "conflict",
+    "at": 824.4637,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "stop_before_publish",
+  "app": "excel",
+  "status": "stopped",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 50.8545,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 121.2032,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 121.3812,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 124.0952,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 126.4474,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 239.9906,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 242.9551,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 448.4797,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 448.4944,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stopped",
+    "at": 452.9338,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "stop_after_accept",
+  "app": "excel",
+  "status": "old_effect",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "P43-a84a8c5adfb64565aafc5ec4b10b0362",
+     "OK-44412-1-1"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 61.4405,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 134.2763,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 134.4359,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 137.1983,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 139.717,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 252.8111,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 256.0349,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 462.8162,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 463.4677,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 466.7757,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 468.2497,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "old_effect",
+    "at": 472.1217,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "worker_exit",
+  "app": "excel",
+  "status": "verified",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "P43-14fa7db5b11a4e2e911f779bade1826f",
+     "OK-44412-1-1"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 47.7596,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 117.7033,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 117.894,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 120.9733,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 123.5443,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 232.1197,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "crash",
+    "at": 241.0368,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "reopen",
+    "at": 312.4261,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "duplicate_blocked",
+    "at": 381.2559,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 595.0148,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 595.6465,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 598.9658,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 600.4618,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "verified",
+    "at": 608.5222,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "changed_source",
+  "app": "excel",
+  "status": "conflict",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "new-instance",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 52.0339,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 120.826,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 120.9814,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 123.6627,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 126.2245,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 236.0053,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "external",
+    "at": 250.4206,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "reason": "replacement"
+   },
+   {
+    "stage": "staged",
+    "at": 461.1517,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 468.0098,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "conflict",
+    "at": 475.501,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "stop_before_publish",
+  "app": "word",
+  "status": "stopped",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 46.055,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 116.1593,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 116.3183,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 118.9149,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 121.451,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 321.7132,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 325.0534,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 687.5375,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 687.5552,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stopped",
+    "at": 692.4931,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "stop_after_accept",
+  "app": "word",
+  "status": "old_effect",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "OK-44412-1-1",
+     "K3",
+     "I1-44412-3",
+     "P43-99c448a2e4c543398513bd870a2032e2",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 40.502,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 100.1084,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 100.2725,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 102.7451,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 105.0552,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 317.0257,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "stop",
+    "at": 320.6395,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 718.5521,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 719.26,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 722.317,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 723.7574,
+    "g": 2,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "old_effect",
+    "at": 727.7243,
+    "g": 2,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "worker_exit",
+  "app": "word",
+  "status": "verified",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "OK-44412-1-1",
+     "K3",
+     "I1-44412-3",
+     "P43-e1f370932002470f9d4909ddbf0d0c29",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 49.5627,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 115.527,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 115.7095,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 118.2997,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 120.5971,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 349.5185,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "crash",
+    "at": 365.5767,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "reopen",
+    "at": 430.5575,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "duplicate_blocked",
+    "at": 494.1712,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "staged",
+    "at": 860.6924,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "published",
+    "at": 861.2439,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "receipt",
+    "at": 864.0485,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "settled",
+    "at": 870.1629,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "verified",
+    "at": 874.031,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": true,
+  "reopened": true
+ },
+ {
+  "seed": 44412,
+  "case": "changed_source",
+  "app": "word",
+  "status": "conflict",
+  "before": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "I1-44412-3",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "after": {
+   "excel": [
+    [
+     "Key",
+     "Project",
+     "Label",
+     "Instance",
+     "Receipt",
+     "Note"
+    ],
+    [
+     "K1",
+     "Same",
+     "L1",
+     "I0-44412-1",
+     "pending",
+     "N1"
+    ],
+    [
+     "K2",
+     "Other",
+     "L2",
+     "I0-44412-2",
+     "pending",
+     "N2"
+    ],
+    [
+     "K5",
+     "Same",
+     "L5",
+     "I0-44412-5",
+     "pending",
+     "N5"
+    ],
+    [
+     "K3",
+     "Same",
+     "L3",
+     "I0-44412-3",
+     "pending",
+     "N3"
+    ],
+    [
+     "K4",
+     "Other",
+     "L4",
+     "I0-44412-4",
+     "pending",
+     "N4"
+    ]
+   ],
+   "word": [
+    [
+     "Label",
+     "Note",
+     "Key",
+     "Instance",
+     "Receipt",
+     "Project"
+    ],
+    [
+     "L3",
+     "N3",
+     "K3",
+     "new-instance",
+     "pending",
+     "Same"
+    ],
+    [
+     "L1",
+     "N1",
+     "K1",
+     "I1-44412-1",
+     "pending",
+     "Same"
+    ],
+    [
+     "L2",
+     "N2",
+     "K2",
+     "I1-44412-2",
+     "pending",
+     "Other"
+    ],
+    [
+     "L5",
+     "N5",
+     "K5",
+     "I1-44412-5",
+     "pending",
+     "Same"
+    ],
+    [
+     "L4",
+     "N4",
+     "K4",
+     "I1-44412-4",
+     "pending",
+     "Other"
+    ]
+   ]
+  },
+  "trace": [
+   {
+    "stage": "initial",
+    "at": 46.6692,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   },
+   {
+    "stage": "bound",
+    "at": 111.9994,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "key": "K3"
+   },
+   {
+    "stage": "grant",
+    "at": 112.1761,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "stepNo": 1
+   },
+   {
+    "stage": "queued",
+    "at": 114.7128,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "accepted",
+    "at": 117.0305,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "inside_app",
+    "at": 339.5884,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "external",
+    "at": 362.0608,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0,
+    "reason": "replacement"
+   },
+   {
+    "stage": "staged",
+    "at": 859.4114,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "discard",
+    "at": 866.2177,
+    "g": 1,
+    "step": 1,
+    "op": "a",
+    "attempt": 1
+   },
+   {
+    "stage": "conflict",
+    "at": 870.3612,
+    "g": 1,
+    "step": 0,
+    "op": "a",
+    "attempt": 0
+   }
+  ],
+  "published": false,
+  "reopened": true
+ }
+]

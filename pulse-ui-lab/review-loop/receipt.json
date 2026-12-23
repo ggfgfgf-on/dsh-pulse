@@ -1,0 +1,58 @@
+{
+  "action": "review",
+  "source": "function reviewReceipt({observation:o,memory:m,meta}){\n  const handoff=reason=>({status:\"handoff\",reason})\n  const id=s=>typeof s===\"string\" && s.trim().length>0 && s.length<=96\n  if(!o || !m || !id(m.request) || !id(m.target) || o.request!==m.request || o.target!==m.target)return handoff(\"identity\")\n  if(!Number.isSafeInteger(o.sequence) || o.sequence<1 || (m.sequence!==undefined && o.sequence<=m.sequence))return handoff(\"stale\")\n  if(![\"none\",\"matching\",\"conflicting\"].includes(o.readback))return handoff(\"unavailable\")\n  const r=o.receipt\n  if(r!==null){\n    if(!r || r.request!==m.request || r.target!==m.target)return handoff(\"identity\")\n    if(![\"applied\",\"refused\"].includes(r.result))return handoff(\"unavailable\")\n    if(o.readback===\"conflicting\" || (r.result===\"refused\" && (o.readback===\"matching\" || m.matched)))return handoff(\"conflict\")\n    return {status:\"done\",value:{reported:r.result,sequence:o.sequence,readback:o.readback,verified:false}}\n  }\n  if(o.readback===\"conflicting\")return handoff(\"conflict\")\n  if(meta.checksLeft<=0)return handoff(\"unknown\")\n  const matched=o.readback===\"matching\" || !!m.matched\n  const afterMs=matched?20:meta.seq===1?50:100\n  return {status:\"again\",afterMs,memory:{target:m.target,request:m.request,sequence:o.sequence,matched}}\n}",
+  "stream": {
+    "limit": 3,
+    "durationMs": 300,
+    "initial": {
+      "request": "example-12",
+      "target": "row-A"
+    },
+    "frames": [
+      {
+        "atMs": 0,
+        "observation": {
+          "request": "example-12",
+          "target": "row-A",
+          "sequence": 1,
+          "readback": "none",
+          "receipt": null
+        }
+      },
+      {
+        "atMs": 15,
+        "observation": {
+          "request": "example-12",
+          "target": "row-A",
+          "sequence": 2,
+          "readback": "none",
+          "receipt": null
+        }
+      },
+      {
+        "atMs": 50,
+        "observation": {
+          "request": "example-12",
+          "target": "row-A",
+          "sequence": 3,
+          "readback": "matching",
+          "receipt": null
+        }
+      },
+      {
+        "atMs": 70,
+        "observation": {
+          "request": "example-12",
+          "target": "row-A",
+          "sequence": 4,
+          "readback": "matching",
+          "receipt": {
+            "request": "example-12",
+            "target": "row-A",
+            "result": "applied"
+          }
+        }
+      }
+    ]
+  }
+}

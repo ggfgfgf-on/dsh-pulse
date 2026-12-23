@@ -1,0 +1,110 @@
+import {readFile,writeFile} from "node:fs/promises"
+import {createHash} from "node:crypto"
+import assert from "node:assert/strict"
+const here=n=>new URL(n,import.meta.url)
+const read=async n=>JSON.parse(await readFile(here(n)))
+const hash=data=>createHash("sha256").update(data).digest("hex")
+const old=await read("../visual-discovery/release.json"),snapshot=await read("previous.json")
+const files={},previous={},evidence={},added=["native/FastColors.cs","test/RateTrial.cs"]
+for(const name of [...Object.keys(old.files),...added]){
+  files[name]=hash(await readFile(here("../../dsh-pulse/"+name)))
+  if(old.files[name]&&old.files[name]!==files[name]){
+    assert.ok(snapshot[name],name);previous[name]=hash(snapshot[name].join("\n")+"\n");assert.equal(previous[name],old.files[name])
+  }
+}
+const inputs=[
+  "ColorBench.cs",
+  "PROTOCOL.zh.md",
+  "README.zh.md",
+  "build-view.py",
+  "capture-version.json",
+  "capture.mjs",
+  "compatibility.py",
+  "finish-0-fast12.run.gz",
+  "finish-0-fast30.run.gz",
+  "finish-0-fast60.run.gz",
+  "finish-0-find12.run.gz",
+  "finish-1-fast60.run.gz",
+  "finish-2-fast30.run.gz",
+  "finish-3-fast60.run.gz",
+  "finish-4-fast30.run.gz",
+  "finish-5-fast30.run.gz",
+  "finish-6-fast60.run.gz",
+  "finish-7-fast60.run.gz",
+  "finish-capture.json",
+  "finish-lock.json",
+  "finish-results.json",
+  "finish-version.json",
+  "finish.mjs",
+  "first-0-fast12.run.gz",
+  "first-0-fast30.run.gz",
+  "first-0-fast60.run.gz",
+  "first-0-find12.run.gz",
+  "first-1-fast12.run.gz",
+  "first-1-fast30.run.gz",
+  "first-1-fast60.run.gz",
+  "first-1-find12.run.gz",
+  "first-2-fast12.run.gz",
+  "first-2-fast30.run.gz",
+  "first-2-fast60.run.gz",
+  "first-2-find12.run.gz",
+  "first-capture.json",
+  "guard-3-fast30.run.gz",
+  "guard-3-fast60.run.gz",
+  "guard-4-fast30.run.gz",
+  "guard-4-fast60.run.gz",
+  "guard-5-fast30.run.gz",
+  "guard-5-fast60.run.gz",
+  "guard-6-fast30.run.gz",
+  "guard-6-fast60.run.gz",
+  "guard-7-fast30.run.gz",
+  "guard-7-fast60.run.gz",
+  "guard-capture.json",
+  "host.json",
+  "host.mjs",
+  "initial-core.json",
+  "legacy.json",
+  "live-lock.json",
+  "native-check.py",
+  "native.json",
+  "pilot-0-fast60.run.gz",
+  "pilot-0-find12.run.gz",
+  "pilot-1-fast30.run.gz",
+  "pilot-2-fast12.run.gz",
+  "pilot-6-fast60.run.gz",
+  "pilot-7-fast60.run.gz",
+  "pilot-capture.json",
+  "plan.json",
+  "previous.json",
+  "recheck.py",
+  "reference.json",
+  "release.mjs",
+  "replay.json",
+  "results.json",
+  "score.py",
+  "second-0-fast12.run.gz",
+  "second-0-fast30.run.gz",
+  "second-0-fast60.run.gz",
+  "second-0-find12.run.gz",
+  "second-1-fast12.run.gz",
+  "second-1-fast30.run.gz",
+  "second-1-fast60.run.gz",
+  "second-1-find12.run.gz",
+  "second-2-fast12.run.gz",
+  "second-2-fast30.run.gz",
+  "second-2-fast60.run.gz",
+  "second-2-find12.run.gz",
+  "second-capture.json",
+  "summary.json",
+  "tables.json",
+  "tables.py",
+  "tables.template.html",
+  "tests.json",
+  "transport.json",
+  "transport.py",
+]
+for(const n of inputs)evidence[n]=hash(await readFile(here(n)))
+const release={version:26,files,previous,added,evidence,regression:await read("tests.json")}
+if(process.argv[2]==="record")await writeFile(here("release.json"),JSON.stringify(release,null,2)+"\n",{flag:"wx"})
+else assert.deepEqual(await read("release.json"),release)
+console.log(Object.keys(files).length,"plugin entries",Object.keys(previous).length,"prior hashes",Object.keys(evidence).length,"evidence files")

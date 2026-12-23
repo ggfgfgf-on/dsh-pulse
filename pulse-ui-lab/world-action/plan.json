@@ -1,0 +1,43 @@
+{
+  "schema": "action-replay-v1",
+  "width": 352,
+  "height": 202,
+  "actions": [
+    "coast",
+    "brake",
+    "wait100",
+    "reverse"
+  ],
+  "times": [
+    100,
+    200,
+    300
+  ],
+  "seed": {
+    "smoke": 130991,
+    "pilot": 479311,
+    "train": 983071,
+    "calibrate": 395221,
+    "hold": 274129,
+    "repeat": 734489,
+    "guard": 673613
+  },
+  "groups": {
+    "smoke": 4,
+    "pilot": 90,
+    "train": 240,
+    "calibrate": 80,
+    "hold": 100,
+    "repeat": 100,
+    "guard": 90
+  },
+  "cutoffMs": 200,
+  "trainingLayout": 0,
+  "holdingLayout": 1,
+  "repeatLayout": 2,
+  "primaryMs": 300,
+  "quantile": 0.8,
+  "alpha": 0.15,
+  "draws": 5000,
+  "bootstrapSeed": 7810
+}

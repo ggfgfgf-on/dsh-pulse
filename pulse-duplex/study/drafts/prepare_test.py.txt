@@ -1,0 +1,7 @@
+import json,numpy as np
+from pathlib import Path
+from tapes import make,pack
+P=json.loads(Path("plan.json").read_text())
+lock=json.loads(Path("locked.json").read_text())
+assert lock["testUnlocked"] is False
+rows=make("test");np.save("data/test.npy",pack(rows),allow_pickle=True)

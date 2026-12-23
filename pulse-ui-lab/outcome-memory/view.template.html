@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Pulse 13 · 状态判断与独立对账</title>
+<style>
+:root{color-scheme:light;--bg:#f1f5f6;--paper:#fff;--dark:#112d3f;--text:#456174;--line:#d8e3e8;--teal:#00695c;--tint:#e1f5f0;--track:#e8eff1;--hot:#9f4f0c;--box:#fff3e1;--accent:#1b8081}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e202d;--paper:#192e3b;--dark:#ecf7fd;--text:#b7cbd7;--line:#405b68;--teal:#8ce0cb;--tint:#173f3e;--track:#385563;--hot:#ffbb85;--box:#453527;--accent:#6fd3c0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto;padding:22px 28px 28px}header,.controls,.toolbar,.intro,.answer,nav,.prob{display:flex;gap:13px;align-items:center}header,.intro,.toolbar{justify-content:space-between;flex-wrap:wrap}header{font-size:14px;color:var(--text)}header b{color:var(--teal);letter-spacing:2.7px}h1,h2,h3,p{margin:0}h1{margin-top:13px;font-size:clamp(23px,3.4vw,33px);line-height:1.4}p{color:var(--text)}h2{font-size:17px}h3{font-size:19px}small,.sub,label,footer{font-size:13px;color:var(--text)}
+button,select{cursor:pointer;color:var(--dark);border:1px solid var(--line);border-radius:8px;background:var(--paper);font:inherit;font-weight:600;padding:8px 13px}button:hover,select:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}select{display:block;min-width:110px;font-size:15px;margin-top:4px}button[aria-pressed=true],#reveal{color:var(--paper);border-color:var(--teal);background:var(--teal)}
+.board,.results{background:var(--paper);border:1px solid var(--line);margin:18px 0 0;border-radius:14px;overflow:hidden}.toolbar{border-bottom:1px solid var(--line);padding:15px 20px}.controls{flex-wrap:wrap;gap:10px;align-items:flex-end}nav{gap:5px;flex-wrap:wrap}nav button{padding:7px 11px;font-size:14px}.body{padding:18px 20px}.intro>span{font-weight:600;background:var(--tint);color:var(--teal);border-radius:6px;padding:4px 11px}
+.columns{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;gap:14px}.col{padding:15px 18px;border:1px solid var(--line);border-radius:11px}.trail{display:flex;gap:6px;margin:10px 0}.tick{flex:1;color:var(--text);background:var(--bg);border-radius:6px;text-align:center;padding:6px 0;font-size:12px}.tick b{display:block;font-size:13px}.tick.current{background:var(--tint);color:var(--teal)}.tick.future{opacity:.55}
+.prob{margin-top:8px;gap:10px;font-size:14px}.prob label{min-width:122px}.prob b{width:54px;text-align:right}.rail{flex:1;height:8px;border-radius:4px;background:var(--track)}.rail>i{display:block;height:100%;border-radius:4px;background:var(--accent)}.prob.top b,.prob.top label{font-weight:700;color:var(--teal)}.prob:not(.top) .rail i{background:#8aa5bd}.notice{background:var(--tint);border-radius:10px;padding:18px;margin-top:18px}.notice strong{font-size:19px;color:var(--teal)}
+.answer{background:var(--box);padding:16px 20px;color:var(--hot);flex-wrap:wrap}.answer div{flex:1;min-width:225px}.verdict{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}.verdict b{color:var(--teal)}[hidden]{display:none!important}
+.results{padding:17px 20px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:13px 0}.metrics>div{border-left:3px solid var(--accent);padding-left:12px}.metrics b{display:block;font-size:22px}.results p,footer{font-size:13px}footer{margin:12px 0}.footnote{font-size:13px;margin-top:10px}
+@media(max-width:770px){main{padding:14px}.columns{grid-template-columns:1fr}.body,.toolbar,.answer,.results{padding:14px}.col{padding:13px}.tick b{font-size:12px}button,select{padding:7px 10px}.metrics{gap:7px}.metrics b{font-size:19px}.metrics>div{padding-left:7px}.prob label{min-width:110px}}
+@media(max-width:460px){nav button{padding:7px}select{min-width:84px}.prob{gap:4px}.metrics{grid-template-columns:1fr}.metrics>div{display:flex;align-items:center;justify-content:space-between}.controls{gap:8px}.sub{font-size:12px}#pair{padding:7px 6px}.answer div{min-width:180px}.tick{font-size:11px}.trail{gap:4px}}
+</style></head><body><main>
+<header><b>PULSE / 13</b><span>未决请求　·　离线回放</span></header>
+<h1>界面已经变了，回执还会来吗？</h1>
+<p>先看当时的证据，再查独立账本。概率表示四种可能性，不能替代操作结果。</p>
+<section class="board"><div class="toolbar"><div class="controls">
+<label>批次<select id="batch"><option>首批</option><option>复验</option></select></label>
+<label>快照<select id="group"></select></label><label>对照请求<select id="pair"><option>对照 A</option><option>对照 B</option><option>对照 C</option><option>对照 D</option></select></label>
+</div><nav aria-label="观察截止时间"><button>80 ms</button><button>180 ms</button><button>280 ms</button><button>380 ms</button></nav></div>
+<div class="body" aria-live="polite"><div class="intro"><h2 id="title">当时的判断</h2><span id="status"></span></div>
+<div class="columns"><article class="col" id="left"></article><article class="col" id="right"></article></div>
+<p class="footnote">“回执稍后到”和“回执缺失”的区分期限为第 500 毫秒。已收到回执时，停止推测。横线表示尚未查看或已停止的观察。</p></div>
+<div class="answer"><button id="reveal" aria-expanded="false" aria-controls="note">查看独立对账</button><div id="note" aria-live="polite"></div></div></section>
+<section class="results"><h2>复查结束时仍未决的 526 个请求</h2><div class="metrics"><div><small>对账确认已生效</small><b>334</b></div><div><small>对账确认未生效</small><b>96</b></div><div><small>证据仍然不足</small><b>96</b></div></div>
+<p>只在编号、应用内回执、变更记录和终值一致时核实。未收到通知不等于未执行。同一请求不会因概率变化而重发。</p></section>
+<footer>自绘测试窗，逻辑时间回放 · 每批 48 组，每组 8 条请求 · 只读本地记录，不连接实际应用。</footer>
+</main><script>
+const batches=/* OBSERVATIONS */null
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll("nav button")]
+const signals={absent:"无画面",beforeBusy:"更新中",beforeIdle:"未变化",after:"画面相符"}
+const labels=["仍在排队","生效，回执稍后到","生效，回执缺失","已被拒绝"]
+const results={verified:"确认已生效",not_applied:"确认未生效",uncertain:"证据不足，保留未决"}
+const ticks=[80,180,280,380]
+for(let n=1;n<=48;n++)$("group").add(new Option("第 "+n+" 组"))
+$("group").selectedIndex=4;let cutoff=2,revealed=false
+function tag(parent,type,txt,cls=""){const t=document.createElement(type);t.className=cls;t.textContent=txt;parent.append(t);return t}
+function panel(id,item){
+  const [slot,symbols,history,ack,ledger,when,arrival]=item
+  const root=$(id);root.replaceChildren()
+  const seen=cutoff>=history.length,at=ticks[Math.min(cutoff,history.length)]
+  tag(root,"h3",`请求 ${slot} · ${seen?ack==="applied"?"收到生效回执":"收到拒绝回执":"尚未确认"}`)
+  const trail=tag(root,"div","","trail")
+  for(const [k,t] of ticks.entries()){const current=k<=cutoff && k<=history.length,cell=tag(trail,"div",t+" ms","tick "+(t===at?"current":current?"":"future"));tag(cell,"b",current?k===history.length?"收到回执":signals[symbols[k]]:"—")}
+  if(seen){const p=tag(root,"div","","notice");tag(p,"strong",`第 ${at} ms 读取到回执`);tag(p,"p","结束本次复查，后续仍需核对应用记录。")}else{
+    const values=history[cutoff];for(const [k,v] of values.entries()){const row=tag(root,"div","","prob"+(v===Math.max(...values)?" top":""));tag(row,"label",labels[k]);const rail=tag(row,"div","","rail");tag(rail,"i","").style.width=(v*100)+"%";tag(row,"b",(v*100).toFixed(1)+"%")}
+  }
+  if(revealed){const box=tag(root,"div","","verdict");tag(box,"b",`500 ms 对账：${results[ledger]}`);tag(box,"p",(when>500?"截止时仍在等待":`${when} ms 应用作出决定`)+(arrival===null?" · 未收到通知":` · ${arrival} ms 通知到达`))}
+  return seen?null:history[cutoff]
+}
+function show(){
+  const records=batches[$("batch").selectedIndex][$("group").selectedIndex][$("pair").selectedIndex]
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===cutoff)))
+  const a=panel("left",records[0]),b=panel("right",records[1])
+  $("title").textContent=`截至第 ${ticks[cutoff]} 毫秒`
+  $("status").textContent=a&&b?JSON.stringify(a)===JSON.stringify(b)?"概率相同，不能区分":"观测线索不同":!a&&!b?"两条请求均有回执":"一条请求已有回执"
+  $("reveal").textContent=revealed?"收起对账结果":"查看独立对账";$("reveal").setAttribute("aria-expanded",String(revealed))
+  $("note").textContent=revealed?"对账只用于事后核实，没有参与上面的估计。":"目前只显示截止时刻之前可用的线索。切换时间可查看判断怎样变化。"
+}
+function reset(){revealed=false;show()}
+for(const k of ["batch","group","pair"])$(k).onchange=reset
+buttons.forEach((b,i)=>b.onclick=()=>{cutoff=i;reset()});$("reveal").onclick=()=>{revealed=!revealed;show()};show()
+</script></body></html>

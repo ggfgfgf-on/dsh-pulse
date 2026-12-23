@@ -1,0 +1,196 @@
+{
+ "version": 44,
+ "source": "b934dc71846817267721c020a418ac51f2c14fb31582fca300b9331aeadee23c",
+ "cases": {
+  "normal": [
+   "三步连续完成",
+   "completed",
+   3
+  ],
+  "branch": [
+   "Word 已满足，跳过写入",
+   "completed",
+   2
+  ],
+  "delayed": [
+   "首步超时后才回执",
+   "completed",
+   3
+  ],
+  "retry": [
+   "明确未应用后重新授权",
+   "completed",
+   3
+  ],
+  "stopQueue": [
+   "排队时停止",
+   "stopped",
+   0
+  ],
+  "stopAccepted": [
+   "受理后停止",
+   "stopped",
+   1
+  ],
+  "stopPublished": [
+   "已落盘，回执前停止",
+   "stopped",
+   1
+  ],
+  "changeQueue": [
+   "排队改口，改为新编号",
+   "completed",
+   3
+  ],
+  "changeAccepted": [
+   "受理后改口，先对账",
+   "review",
+   1
+  ],
+  "expired": [
+   "超时且无完成凭据",
+   "uncertain",
+   1
+  ],
+  "crashQueue": [
+   "排队后控制器退出",
+   "uncertain",
+   0
+  ],
+  "crashAccepted": [
+   "已受理，控制器退出",
+   "completed",
+   3
+  ],
+  "crashPublished": [
+   "已落盘，控制器退出",
+   "completed",
+   3
+  ],
+  "crashSecond": [
+   "第二步受理后退出",
+   "completed",
+   3
+  ],
+  "crashThird": [
+   "第三步受理后退出",
+   "completed",
+   3
+  ],
+  "wrongReceipt": [
+   "错配另一个操作的回执",
+   "uncertain",
+   1
+  ],
+  "replacement": [
+   "同号换实例",
+   "rejected",
+   0
+  ],
+  "drift": [
+   "前一步结果被改写",
+   "review",
+   1
+  ],
+  "replay": [
+   "同一操作并发重送",
+   "completed",
+   3
+  ],
+  "lateLock": [
+   "临时文件落盘后锁冲突",
+   "rejected",
+   0
+  ],
+  "conflict": [
+   "改名后出现重号",
+   "rejected",
+   0
+  ],
+  "priorRev": [
+   "排队后撤销版本",
+   "stopped",
+   0
+  ],
+  "staleAfter": [
+   "旧代次回执迟到",
+   "stopped",
+   2
+  ],
+  "failBranch": [
+   "条件不再满足",
+   "review",
+   1
+  ]
+ },
+ "seeds": [
+  44100,
+  44101,
+  44102,
+  44103,
+  44104,
+  44105
+ ],
+ "waitsMs": [
+  40,
+  80,
+  160
+ ],
+ "pilot": [
+  44000
+ ],
+ "program": [
+  "excel:Note",
+  "word:Label",
+  "excel:Label"
+ ],
+ "startup": {
+  "scenes": [
+   0,
+   1,
+   3,
+   4,
+   7,
+   19
+  ],
+  "sizes": [
+   [
+    480,
+    288
+   ],
+   [
+    720,
+    432
+   ],
+   [
+    960,
+    576
+   ]
+  ],
+  "seconds": 4,
+  "base": 44200,
+  "replica": 44300
+ },
+ "speech": {
+  "rates": [
+   -3,
+   -1,
+   1,
+   3
+  ],
+  "gain": [
+   0.4,
+   0.7,
+   1
+  ],
+  "words": [
+   "停止",
+   "暂停",
+   "开始",
+   "绿色",
+   "慢一点",
+   "连续下翻"
+  ]
+ },
+ "bootstrap": 5000
+}

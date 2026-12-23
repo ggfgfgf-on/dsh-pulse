@@ -1,0 +1,37 @@
+{
+  "denied": 4,
+  "before": "请先用 /pulse uniform precise 打开采样面板，选窗并预览。若已有普通面板请先 /pulse close。",
+  "help": "选窗并点「仅预览所选窗口」，在预览图拖框，回 DSH 聊天框输入 /pulse follow visual。默认 12 秒，只看图，不需要 UIA。也可不拖框，直接输入 /pulse follow find 蓝色方块、红色圆形，或 /pulse follow find 文字“保存”。快速色形：/pulse follow fast 红色圆形 fps=30（默认 4 秒）。自动调速改用 fps=auto。严格跟随 4 秒：/pulse follow 130,333,280,555。四边为客户区千分值，处理后长宽须为 20–250 像素。 支持记录的窗口可加 uia；/pulse stats 查采样，/pulse story motion 查历史。",
+  "empty": "请先选窗并点「仅预览所选窗口」，然后再按描述查找。",
+  "invalid": 5,
+  "open": "快速查找已开始：2 个目标，4 秒，上限 30 帧/秒，仅看外观，不读 UIA。快速模式不能用 again 续查，虚线为未确认候选。面板 Esc 或 /pulse stop 停止，/pulse stats 查实际反馈。",
+  "observed": [
+    {
+      "slot": 1,
+      "segment": 1,
+      "lastState": "following",
+      "visible": 2,
+      "withheld": 0,
+      "recoveries": 0
+    },
+    {
+      "slot": 2,
+      "segment": 1,
+      "lastState": "missing",
+      "visible": 1,
+      "withheld": 1,
+      "recoveries": 0
+    }
+  ],
+  "stats": " · 快速 30 · 可见 1/2 · 1 号跟随、2 号暂时消失 · 仅看外观 · 上限 30 帧/秒 · 反馈 2/120 帧 · 1 号可见 2 帧、2 号可见 1 帧",
+  "stop": "已撤销跟随并发送本地停止信号。再次观察前请再点「仅预览所选窗口」。",
+  "gap": "实时观察 · 画面断流，已停止 · N ms，0 帧，2 个目标。检查画面是否正常，调低帧率后重试。",
+  "revoked": true,
+  "adaptive": "已开始 60 秒自适应查找，按描述顺序观察 1 个目标。静止时降至 15 档，移动时最高 60 档，忙时限速。仅看外观，虚线为未确认候选。/pulse stats 查实际反馈；面板 Esc 或 /pulse stop 停止。",
+  "counts": {
+    "15": 1,
+    "30": 1,
+    "60": 1
+  },
+  "autoStats": " · 自动 30 · 负载 · 可见 1/1 · 1 号跟随 · 仅看外观 · 自动调速 · 切换 2 次 · 负载限速 1 次 · 反馈 3/3600 帧 · 1 号可见 3 帧"
+}

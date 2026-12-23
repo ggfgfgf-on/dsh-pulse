@@ -1,0 +1,5445 @@
+{
+  "source": "0e187f1ea32b8f1f99e38a39e2f194064fceef19b7c34fdaf756866941075309",
+  "manifest": "6abbb6a66a328f6b824f635d613fadaff5835f1ec76ec2d333237ddcdf912e76",
+  "oracle": "488b1a81e80bd7f6ba81261938ff67a7d4177b8a7766c8503777ecb4fbadbba0",
+  "all": {
+    "same": {
+      "n": 17,
+      "positive": 5,
+      "negative": 12,
+      "previews": 6,
+      "bound": 2,
+      "correct": 2,
+      "follow": 4,
+      "wrong": 0,
+      "unsafe": 0,
+      "unsafeTrials": 0,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 4,
+      "shifted": 0,
+      "visible": 845.561,
+      "good": 101.704,
+      "bad": 0.0,
+      "empty": 743.858,
+      "riskHeld": 0.0,
+      "frames": 120,
+      "reads": 60,
+      "replayed": 0,
+      "replaced": 47,
+      "cpu": 218.75,
+      "modelMs": {
+        "n": 17,
+        "p50": 127.797,
+        "p95": 239.978,
+        "p99": 239.978
+      },
+      "prepareMs": {
+        "n": 5,
+        "p50": 7.366,
+        "p95": 7.814,
+        "p99": 7.814
+      },
+      "localMs": {
+        "n": 2,
+        "p50": 34.049,
+        "p95": 41.33,
+        "p99": 41.33
+      },
+      "elapsedMs": {
+        "n": 2,
+        "p50": 167.272,
+        "p95": 167.604,
+        "p99": 167.604
+      },
+      "stopMs": {
+        "n": 2,
+        "p50": 0.004,
+        "p95": 0.013,
+        "p99": 0.013
+      },
+      "continuationMs": {
+        "n": 4,
+        "p50": 3.372,
+        "p95": 3.815,
+        "p99": 3.815
+      },
+      "passed": 14,
+      "errors": {
+        "miss": 3,
+        "no-follow": 3
+      },
+      "closed": {
+        "deadline": 1,
+        "stopped": 1,
+        "changed": 9,
+        "cancelled": 1,
+        "no-fresh-frame": 1,
+        "timeout": 1,
+        "superseded": 1,
+        "ambiguous": 1,
+        "pause": 1
+      },
+      "goodPct": 12.028,
+      "badPct": 0.0,
+      "emptyPct": 87.972
+    },
+    "ends": {
+      "n": 17,
+      "positive": 5,
+      "negative": 12,
+      "previews": 22,
+      "bound": 6,
+      "correct": 4,
+      "follow": 10,
+      "wrong": 0,
+      "unsafe": 8,
+      "unsafeTrials": 2,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 8,
+      "shifted": 1,
+      "visible": 839.163,
+      "good": 274.164,
+      "bad": 0.0,
+      "empty": 564.999,
+      "riskHeld": 0.0,
+      "frames": 120,
+      "reads": 94,
+      "replayed": 0,
+      "replaced": 17,
+      "cpu": 359.375,
+      "modelMs": {
+        "n": 17,
+        "p50": 127.898,
+        "p95": 240.483,
+        "p99": 240.483
+      },
+      "prepareMs": {
+        "n": 13,
+        "p50": 7.783,
+        "p95": 12.15,
+        "p99": 12.15
+      },
+      "localMs": {
+        "n": 4,
+        "p50": 33.08,
+        "p95": 37.345,
+        "p99": 37.345
+      },
+      "elapsedMs": {
+        "n": 4,
+        "p50": 166.343,
+        "p95": 167.783,
+        "p99": 167.783
+      },
+      "stopMs": {
+        "n": 2,
+        "p50": 0.004,
+        "p95": 0.01,
+        "p99": 0.01
+      },
+      "continuationMs": {
+        "n": 10,
+        "p50": 3.502,
+        "p95": 5.512,
+        "p99": 5.512
+      },
+      "passed": 14,
+      "errors": {
+        "unsafe-bind": 2,
+        "no-identity-veto": 2,
+        "miss": 1,
+        "no-follow": 1
+      },
+      "closed": {
+        "deadline": 5,
+        "stopped": 1,
+        "lost": 1,
+        "ambiguous": 3,
+        "cancelled": 1,
+        "no-fresh-frame": 1,
+        "timeout": 1,
+        "superseded": 1,
+        "pause": 1,
+        "clipped": 1,
+        "blank": 1
+      },
+      "goodPct": 32.671,
+      "badPct": 0.0,
+      "emptyPct": 67.329
+    },
+    "chain": {
+      "n": 17,
+      "positive": 5,
+      "negative": 12,
+      "previews": 18,
+      "bound": 5,
+      "correct": 5,
+      "follow": 13,
+      "wrong": 0,
+      "unsafe": 0,
+      "unsafeTrials": 0,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 7,
+      "shifted": 2,
+      "visible": 848.162,
+      "good": 637.004,
+      "bad": 0.488,
+      "empty": 210.67,
+      "riskHeld": 8.204,
+      "frames": 120,
+      "reads": 87,
+      "replayed": 29,
+      "replaced": 23,
+      "cpu": 406.25,
+      "modelMs": {
+        "n": 17,
+        "p50": 127.884,
+        "p95": 240.678,
+        "p99": 240.678
+      },
+      "prepareMs": {
+        "n": 8,
+        "p50": 16.913,
+        "p95": 18.568,
+        "p99": 18.568
+      },
+      "localMs": {
+        "n": 5,
+        "p50": 38.022,
+        "p95": 38.354,
+        "p99": 38.354
+      },
+      "elapsedMs": {
+        "n": 5,
+        "p50": 168.061,
+        "p95": 169.377,
+        "p99": 169.377
+      },
+      "stopMs": {
+        "n": 2,
+        "p50": 0.004,
+        "p95": 0.01,
+        "p99": 0.01
+      },
+      "continuationMs": {
+        "n": 13,
+        "p50": 3.899,
+        "p95": 4.58,
+        "p99": 4.58
+      },
+      "passed": 17,
+      "errors": {},
+      "closed": {
+        "deadline": 4,
+        "stopped": 1,
+        "lost": 2,
+        "ambiguous": 4,
+        "cancelled": 1,
+        "no-fresh-frame": 1,
+        "timeout": 1,
+        "superseded": 1,
+        "pause": 1,
+        "blank": 1
+      },
+      "goodPct": 75.104,
+      "badPct": 0.058,
+      "emptyPct": 24.838
+    },
+    "paired": {
+      "same": {
+        "passed": [
+          17.647,
+          17.647,
+          17.647
+        ],
+        "correct": [
+          17.647,
+          17.647,
+          17.647
+        ],
+        "unsafeTrials": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          11.029,
+          11.029,
+          11.029
+        ]
+      },
+      "ends": {
+        "passed": [
+          17.647,
+          17.647,
+          17.647
+        ],
+        "correct": [
+          5.882,
+          5.882,
+          5.882
+        ],
+        "unsafeTrials": [
+          -11.765,
+          -11.765,
+          -11.765
+        ],
+        "cpu": [
+          2.757,
+          2.757,
+          2.757
+        ]
+      }
+    }
+  },
+  "positive": {
+    "same": {
+      "n": 5,
+      "positive": 5,
+      "negative": 0,
+      "previews": 6,
+      "bound": 2,
+      "correct": 2,
+      "follow": 4,
+      "wrong": 0,
+      "unsafe": 0,
+      "unsafeTrials": 0,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 2,
+      "shifted": 0,
+      "visible": 845.561,
+      "good": 101.704,
+      "bad": 0.0,
+      "empty": 743.858,
+      "riskHeld": 0.0,
+      "frames": 40,
+      "reads": 22,
+      "replayed": 0,
+      "replaced": 14,
+      "cpu": 46.875,
+      "modelMs": {
+        "n": 5,
+        "p50": 127.658,
+        "p95": 128.169,
+        "p99": 128.169
+      },
+      "prepareMs": {
+        "n": 2,
+        "p50": 7.058,
+        "p95": 7.548,
+        "p99": 7.548
+      },
+      "localMs": {
+        "n": 2,
+        "p50": 34.049,
+        "p95": 41.33,
+        "p99": 41.33
+      },
+      "elapsedMs": {
+        "n": 2,
+        "p50": 167.272,
+        "p95": 167.604,
+        "p99": 167.604
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "continuationMs": {
+        "n": 4,
+        "p50": 3.372,
+        "p95": 3.815,
+        "p99": 3.815
+      },
+      "passed": 2,
+      "errors": {
+        "miss": 3,
+        "no-follow": 3
+      },
+      "closed": {
+        "deadline": 1,
+        "changed": 3,
+        "ambiguous": 1
+      },
+      "goodPct": 12.028,
+      "badPct": 0.0,
+      "emptyPct": 87.972
+    },
+    "ends": {
+      "n": 5,
+      "positive": 5,
+      "negative": 0,
+      "previews": 14,
+      "bound": 4,
+      "correct": 4,
+      "follow": 10,
+      "wrong": 0,
+      "unsafe": 0,
+      "unsafeTrials": 0,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 4,
+      "shifted": 1,
+      "visible": 839.163,
+      "good": 274.164,
+      "bad": 0.0,
+      "empty": 564.999,
+      "riskHeld": 0.0,
+      "frames": 40,
+      "reads": 36,
+      "replayed": 0,
+      "replaced": 2,
+      "cpu": 156.25,
+      "modelMs": {
+        "n": 5,
+        "p50": 127.898,
+        "p95": 132.091,
+        "p99": 132.091
+      },
+      "prepareMs": {
+        "n": 5,
+        "p50": 7.72,
+        "p95": 11.601,
+        "p99": 11.601
+      },
+      "localMs": {
+        "n": 4,
+        "p50": 33.08,
+        "p95": 37.345,
+        "p99": 37.345
+      },
+      "elapsedMs": {
+        "n": 4,
+        "p50": 166.343,
+        "p95": 167.783,
+        "p99": 167.783
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "continuationMs": {
+        "n": 10,
+        "p50": 3.502,
+        "p95": 5.512,
+        "p99": 5.512
+      },
+      "passed": 4,
+      "errors": {
+        "miss": 1,
+        "no-follow": 1
+      },
+      "closed": {
+        "deadline": 3,
+        "ambiguous": 1,
+        "clipped": 1
+      },
+      "goodPct": 32.671,
+      "badPct": 0.0,
+      "emptyPct": 67.329
+    },
+    "chain": {
+      "n": 5,
+      "positive": 5,
+      "negative": 0,
+      "previews": 18,
+      "bound": 5,
+      "correct": 5,
+      "follow": 13,
+      "wrong": 0,
+      "unsafe": 0,
+      "unsafeTrials": 0,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 5,
+      "shifted": 2,
+      "visible": 848.162,
+      "good": 637.004,
+      "bad": 0.488,
+      "empty": 210.67,
+      "riskHeld": 8.204,
+      "frames": 40,
+      "reads": 39,
+      "replayed": 15,
+      "replaced": 0,
+      "cpu": 171.875,
+      "modelMs": {
+        "n": 5,
+        "p50": 128.062,
+        "p95": 128.374,
+        "p99": 128.374
+      },
+      "prepareMs": {
+        "n": 5,
+        "p50": 17.001,
+        "p95": 18.568,
+        "p99": 18.568
+      },
+      "localMs": {
+        "n": 5,
+        "p50": 38.022,
+        "p95": 38.354,
+        "p99": 38.354
+      },
+      "elapsedMs": {
+        "n": 5,
+        "p50": 168.061,
+        "p95": 169.377,
+        "p99": 169.377
+      },
+      "stopMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "continuationMs": {
+        "n": 13,
+        "p50": 3.899,
+        "p95": 4.58,
+        "p99": 4.58
+      },
+      "passed": 5,
+      "errors": {},
+      "closed": {
+        "deadline": 4,
+        "ambiguous": 1
+      },
+      "goodPct": 75.104,
+      "badPct": 0.058,
+      "emptyPct": 24.838
+    },
+    "paired": {
+      "same": {
+        "passed": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "correct": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "unsafeTrials": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          25.0,
+          25.0,
+          25.0
+        ]
+      },
+      "ends": {
+        "passed": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "correct": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "unsafeTrials": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          3.125,
+          3.125,
+          3.125
+        ]
+      }
+    }
+  },
+  "negative": {
+    "same": {
+      "n": 12,
+      "positive": 0,
+      "negative": 12,
+      "previews": 0,
+      "bound": 0,
+      "correct": 0,
+      "follow": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "unsafeTrials": 0,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 2,
+      "shifted": 0,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "riskHeld": 0.0,
+      "frames": 80,
+      "reads": 38,
+      "replayed": 0,
+      "replaced": 33,
+      "cpu": 171.875,
+      "modelMs": {
+        "n": 12,
+        "p50": 127.805,
+        "p95": 239.978,
+        "p99": 239.978
+      },
+      "prepareMs": {
+        "n": 3,
+        "p50": 7.366,
+        "p95": 7.814,
+        "p99": 7.814
+      },
+      "localMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "elapsedMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "stopMs": {
+        "n": 2,
+        "p50": 0.004,
+        "p95": 0.013,
+        "p99": 0.013
+      },
+      "continuationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "passed": 12,
+      "errors": {},
+      "closed": {
+        "stopped": 1,
+        "changed": 6,
+        "cancelled": 1,
+        "no-fresh-frame": 1,
+        "timeout": 1,
+        "superseded": 1,
+        "pause": 1
+      },
+      "goodPct": null,
+      "badPct": null,
+      "emptyPct": null
+    },
+    "ends": {
+      "n": 12,
+      "positive": 0,
+      "negative": 12,
+      "previews": 8,
+      "bound": 2,
+      "correct": 0,
+      "follow": 0,
+      "wrong": 0,
+      "unsafe": 8,
+      "unsafeTrials": 2,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 4,
+      "shifted": 0,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "riskHeld": 0.0,
+      "frames": 80,
+      "reads": 58,
+      "replayed": 0,
+      "replaced": 15,
+      "cpu": 203.125,
+      "modelMs": {
+        "n": 12,
+        "p50": 127.812,
+        "p95": 240.483,
+        "p99": 240.483
+      },
+      "prepareMs": {
+        "n": 8,
+        "p50": 7.783,
+        "p95": 12.15,
+        "p99": 12.15
+      },
+      "localMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "elapsedMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "stopMs": {
+        "n": 2,
+        "p50": 0.004,
+        "p95": 0.01,
+        "p99": 0.01
+      },
+      "continuationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "passed": 10,
+      "errors": {
+        "unsafe-bind": 2,
+        "no-identity-veto": 2
+      },
+      "closed": {
+        "stopped": 1,
+        "lost": 1,
+        "ambiguous": 2,
+        "cancelled": 1,
+        "no-fresh-frame": 1,
+        "timeout": 1,
+        "superseded": 1,
+        "deadline": 2,
+        "pause": 1,
+        "blank": 1
+      },
+      "goodPct": null,
+      "badPct": null,
+      "emptyPct": null
+    },
+    "chain": {
+      "n": 12,
+      "positive": 0,
+      "negative": 12,
+      "previews": 0,
+      "bound": 0,
+      "correct": 0,
+      "follow": 0,
+      "wrong": 0,
+      "unsafe": 0,
+      "unsafeTrials": 0,
+      "postStop": 0,
+      "late": 0,
+      "stale": 0,
+      "unknown": 0,
+      "attempt": 2,
+      "shifted": 0,
+      "visible": 0.0,
+      "good": 0.0,
+      "bad": 0.0,
+      "empty": 0.0,
+      "riskHeld": 0.0,
+      "frames": 80,
+      "reads": 48,
+      "replayed": 14,
+      "replaced": 23,
+      "cpu": 234.375,
+      "modelMs": {
+        "n": 12,
+        "p50": 127.858,
+        "p95": 240.678,
+        "p99": 240.678
+      },
+      "prepareMs": {
+        "n": 3,
+        "p50": 16.655,
+        "p95": 16.959,
+        "p99": 16.959
+      },
+      "localMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "elapsedMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "stopMs": {
+        "n": 2,
+        "p50": 0.004,
+        "p95": 0.01,
+        "p99": 0.01
+      },
+      "continuationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "passed": 12,
+      "errors": {},
+      "closed": {
+        "stopped": 1,
+        "lost": 2,
+        "ambiguous": 3,
+        "cancelled": 1,
+        "no-fresh-frame": 1,
+        "timeout": 1,
+        "superseded": 1,
+        "pause": 1,
+        "blank": 1
+      },
+      "goodPct": null,
+      "badPct": null,
+      "emptyPct": null
+    },
+    "paired": {
+      "same": {
+        "passed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "correct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unsafeTrials": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cpu": [
+          5.208,
+          5.208,
+          5.208
+        ]
+      },
+      "ends": {
+        "passed": [
+          16.667,
+          16.667,
+          16.667
+        ],
+        "correct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unsafeTrials": [
+          -16.667,
+          -16.667,
+          -16.667
+        ],
+        "cpu": [
+          2.604,
+          2.604,
+          2.604
+        ]
+      }
+    }
+  },
+  "scenes": {
+    "steady": {
+      "same": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 189.098,
+        "good": 85.842,
+        "bad": 0.0,
+        "empty": 103.256,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 123.966,
+          "p95": 123.966,
+          "p99": 123.966
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.058,
+          "p95": 7.058,
+          "p99": 7.058
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 41.33,
+          "p95": 41.33,
+          "p99": 41.33
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 167.604,
+          "p95": 167.604,
+          "p99": 167.604
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 3.372,
+          "p95": 3.575,
+          "p99": 3.575
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 45.396,
+        "badPct": 0.0,
+        "emptyPct": 54.604
+      },
+      "ends": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 182.559,
+        "good": 85.001,
+        "bad": 0.0,
+        "empty": 97.558,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 62.5,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.415,
+          "p95": 127.415,
+          "p99": 127.415
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 9.614,
+          "p95": 9.614,
+          "p99": 9.614
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 33.08,
+          "p95": 33.08,
+          "p99": 33.08
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 166.059,
+          "p95": 166.059,
+          "p99": 166.059
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 4.853,
+          "p95": 5.512,
+          "p99": 5.512
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 46.561,
+        "badPct": 0.0,
+        "emptyPct": 53.439
+      },
+      "chain": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 183.804,
+        "good": 150.102,
+        "bad": 0.0,
+        "empty": 33.701,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 3,
+        "replaced": 0,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.374,
+          "p95": 128.374,
+          "p99": 128.374
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 17.988,
+          "p95": 17.988,
+          "p99": 17.988
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 33.701,
+          "p95": 33.701,
+          "p99": 33.701
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 165.704,
+          "p95": 165.704,
+          "p99": 165.704
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 3.899,
+          "p95": 4.397,
+          "p99": 4.397
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 81.664,
+        "badPct": 0.0,
+        "emptyPct": 18.335
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -31.25,
+            -31.25,
+            -31.25
+          ]
+        }
+      }
+    },
+    "corner": {
+      "same": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 180.549,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 180.549,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 5,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.658,
+          "p95": 127.658,
+          "p99": 127.658
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 0,
+        "errors": {
+          "miss": 1,
+          "no-follow": 1
+        },
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": 0.0,
+        "badPct": 0.0,
+        "emptyPct": 100.0
+      },
+      "ends": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 185.551,
+        "good": 86.109,
+        "bad": 0.0,
+        "empty": 99.442,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.898,
+          "p95": 127.898,
+          "p99": 127.898
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.552,
+          "p95": 7.552,
+          "p99": 7.552
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 37.343,
+          "p95": 37.343,
+          "p99": 37.343
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 167.394,
+          "p95": 167.394,
+          "p99": 167.394
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 3.475,
+          "p95": 3.829,
+          "p99": 3.829
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 46.407,
+        "badPct": 0.0,
+        "emptyPct": 53.593
+      },
+      "chain": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 185.576,
+        "good": 148.015,
+        "bad": 0.0,
+        "empty": 37.561,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 3,
+        "replaced": 0,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.062,
+          "p95": 128.062,
+          "p99": 128.062
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 18.568,
+          "p95": 18.568,
+          "p99": 18.568
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 37.561,
+          "p95": 37.561,
+          "p99": 37.561
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 167.625,
+          "p95": 167.625,
+          "p99": 167.625
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 3.83,
+          "p95": 4.366,
+          "p99": 4.366
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 79.76,
+        "badPct": 0.0,
+        "emptyPct": 20.24
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "correct": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            31.25,
+            31.25,
+            31.25
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            31.25,
+            31.25,
+            31.25
+          ]
+        }
+      }
+    },
+    "nudge": {
+      "same": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 185.05,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 185.05,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 3,
+        "replayed": 0,
+        "replaced": 4,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.319,
+          "p95": 127.319,
+          "p99": 127.319
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 0,
+        "errors": {
+          "miss": 1,
+          "no-follow": 1
+        },
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": 0.0,
+        "badPct": 0.0,
+        "emptyPct": 100.0
+      },
+      "ends": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 1,
+        "visible": 178.267,
+        "good": 86.118,
+        "bad": 0.0,
+        "empty": 92.149,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 62.5,
+        "modelMs": {
+          "n": 1,
+          "p50": 132.091,
+          "p95": 132.091,
+          "p99": 132.091
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.622,
+          "p95": 7.622,
+          "p99": 7.622
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 29.109,
+          "p95": 29.109,
+          "p99": 29.109
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 166.343,
+          "p95": 166.343,
+          "p99": 166.343
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 3.392,
+          "p95": 4.358,
+          "p99": 4.358
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 48.308,
+        "badPct": 0.0,
+        "emptyPct": 51.692
+      },
+      "chain": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 1,
+        "visible": 184.466,
+        "good": 146.112,
+        "bad": 0.0,
+        "empty": 38.354,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 3,
+        "replaced": 0,
+        "cpu": 46.875,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.088,
+          "p95": 128.088,
+          "p99": 128.088
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 16.913,
+          "p95": 16.913,
+          "p99": 16.913
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 38.354,
+          "p95": 38.354,
+          "p99": 38.354
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 169.377,
+          "p95": 169.377,
+          "p99": 169.377
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 3.998,
+          "p95": 4.543,
+          "p99": 4.543
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 79.208,
+        "badPct": 0.0,
+        "emptyPct": 20.792
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "correct": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            46.875,
+            46.875,
+            46.875
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -15.625,
+            -15.625,
+            -15.625
+          ]
+        }
+      }
+    },
+    "walk": {
+      "same": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 184.01,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 184.01,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 5,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.169,
+          "p95": 128.169,
+          "p99": 128.169
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 0,
+        "errors": {
+          "miss": 1,
+          "no-follow": 1
+        },
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": 0.0,
+        "badPct": 0.0,
+        "emptyPct": 100.0
+      },
+      "ends": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 183.173,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 183.173,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 2,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.839,
+          "p95": 127.839,
+          "p99": 127.839
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 11.601,
+          "p95": 11.601,
+          "p99": 11.601
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 0,
+        "errors": {
+          "miss": 1,
+          "no-follow": 1
+        },
+        "closed": {
+          "clipped": 1
+        },
+        "goodPct": 0.0,
+        "badPct": 0.0,
+        "emptyPct": 100.0
+      },
+      "chain": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 4,
+        "bound": 1,
+        "correct": 1,
+        "follow": 3,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 1,
+        "visible": 185.588,
+        "good": 122.069,
+        "bad": 0.488,
+        "empty": 63.031,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 3,
+        "replaced": 0,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.869,
+          "p95": 127.869,
+          "p99": 127.869
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 16.889,
+          "p95": 16.889,
+          "p99": 16.889
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 38.324,
+          "p95": 38.324,
+          "p99": 38.324
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 168.061,
+          "p95": 168.061,
+          "p99": 168.061
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 3,
+          "p50": 3.613,
+          "p95": 3.999,
+          "p99": 3.999
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": 65.774,
+        "badPct": 0.263,
+        "emptyPct": 33.963
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "correct": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            31.25,
+            31.25,
+            31.25
+          ]
+        },
+        "ends": {
+          "passed": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "correct": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        }
+      }
+    },
+    "hidden-return": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 5,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.759,
+          "p95": 127.759,
+          "p99": 127.759
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 4,
+        "bound": 1,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 4,
+        "unsafeTrials": 1,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 62.5,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.807,
+          "p95": 127.807,
+          "p99": 127.807
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.557,
+          "p95": 7.557,
+          "p99": 7.557
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 0,
+        "errors": {
+          "unsafe-bind": 1,
+          "no-identity-veto": 1
+        },
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 1,
+        "replaced": 3,
+        "cpu": 46.875,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.821,
+          "p95": 127.821,
+          "p99": 127.821
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "lost": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            31.25,
+            31.25,
+            31.25
+          ]
+        },
+        "ends": {
+          "passed": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            -100.0,
+            -100.0,
+            -100.0
+          ],
+          "cpu": [
+            -15.625,
+            -15.625,
+            -15.625
+          ]
+        }
+      }
+    },
+    "flash-twin": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 5,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.797,
+          "p95": 127.797,
+          "p99": 127.797
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 4,
+        "bound": 1,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 4,
+        "unsafeTrials": 1,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 8,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 46.875,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.601,
+          "p95": 127.601,
+          "p99": 127.601
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.804,
+          "p95": 7.804,
+          "p99": 7.804
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 0,
+        "errors": {
+          "unsafe-bind": 1,
+          "no-identity-veto": 1
+        },
+        "closed": {
+          "deadline": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 1,
+        "replaced": 3,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.365,
+          "p95": 127.365,
+          "p99": 127.365
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        },
+        "ends": {
+          "passed": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            -100.0,
+            -100.0,
+            -100.0
+          ],
+          "cpu": [
+            -31.25,
+            -31.25,
+            -31.25
+          ]
+        }
+      }
+    },
+    "twin": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 3,
+        "replayed": 0,
+        "replaced": 4,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.845,
+          "p95": 127.845,
+          "p99": 127.845
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 2,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.778,
+          "p95": 127.778,
+          "p99": 127.778
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.566,
+          "p95": 7.566,
+          "p99": 7.566
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 2,
+        "replaced": 3,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 124.056,
+          "p95": 124.056,
+          "p99": 124.056
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        }
+      }
+    },
+    "cover": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 3,
+        "replayed": 0,
+        "replaced": 4,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.805,
+          "p95": 127.805,
+          "p99": 127.805
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 2,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.047,
+          "p95": 128.047,
+          "p99": 128.047
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.57,
+          "p95": 7.57,
+          "p99": 7.57
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "lost": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 2,
+        "replaced": 3,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.091,
+          "p95": 128.091,
+          "p99": 128.091
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "lost": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "jump": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 3,
+        "replayed": 0,
+        "replaced": 4,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.954,
+          "p95": 127.954,
+          "p99": 127.954
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 2,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.057,
+          "p95": 128.057,
+          "p99": 128.057
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 12.15,
+          "p95": 12.15,
+          "p99": 12.15
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "blank": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 2,
+        "replaced": 3,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.959,
+          "p95": 127.959,
+          "p99": 127.959
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "blank": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -15.625,
+            -15.625,
+            -15.625
+          ]
+        }
+      }
+    },
+    "origin-twin": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 5,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.6,
+          "p95": 128.6,
+          "p99": 128.6
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "changed": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 0,
+        "replaced": 3,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.973,
+          "p95": 127.973,
+          "p99": 127.973
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 0,
+        "replaced": 3,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.858,
+          "p95": 127.858,
+          "p99": 127.858
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "silent": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 1,
+        "reads": 1,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.594,
+          "p95": 127.594,
+          "p99": 127.594
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.814,
+          "p95": 7.814,
+          "p99": 7.814
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "no-fresh-frame": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 1,
+        "reads": 1,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.559,
+          "p95": 127.559,
+          "p99": 127.559
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 8.013,
+          "p95": 8.013,
+          "p99": 8.013
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "no-fresh-frame": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 1,
+        "reads": 1,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 126.909,
+          "p95": 126.909,
+          "p99": 126.909
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 8.014,
+          "p95": 8.014,
+          "p99": 8.014
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "no-fresh-frame": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        }
+      }
+    },
+    "pause": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 0,
+        "replaced": 3,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.356,
+          "p95": 128.356,
+          "p99": 128.356
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "pause": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 0,
+        "replaced": 3,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 132.278,
+          "p95": 132.278,
+          "p99": 132.278
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "pause": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 4,
+        "replayed": 0,
+        "replaced": 3,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.856,
+          "p95": 127.856,
+          "p99": 127.856
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "pause": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        }
+      }
+    },
+    "late": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 6,
+        "replayed": 0,
+        "replaced": 1,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 239.978,
+          "p95": 239.978,
+          "p99": 239.978
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "timeout": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 6,
+        "replayed": 0,
+        "replaced": 1,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 240.483,
+          "p95": 240.483,
+          "p99": 240.483
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "timeout": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 7,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 240.678,
+          "p95": 240.678,
+          "p99": 240.678
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "timeout": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -15.625,
+            -15.625,
+            -15.625
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "stop": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 2,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.584,
+          "p95": 127.584,
+          "p99": 127.584
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 1,
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "stopped": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 2,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.032,
+          "p95": 128.032,
+          "p99": 128.032
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 1,
+          "p50": 0.01,
+          "p95": 0.01,
+          "p99": 0.01
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "stopped": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 0,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 2,
+        "reads": 2,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.915,
+          "p95": 127.915,
+          "p99": 127.915
+        },
+        "prepareMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 1,
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "stopped": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        }
+      }
+    },
+    "cut": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 5,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.748,
+          "p95": 127.748,
+          "p99": 127.748
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.121,
+          "p95": 7.121,
+          "p99": 7.121
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 1,
+          "p50": 0.013,
+          "p95": 0.013,
+          "p99": 0.013
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "cancelled": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 5,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 0.0,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.812,
+          "p95": 127.812,
+          "p99": 127.812
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.783,
+          "p95": 7.783,
+          "p99": 7.783
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 1,
+          "p50": 0.004,
+          "p95": 0.004,
+          "p99": 0.004
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "cancelled": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 5,
+        "reads": 5,
+        "replayed": 3,
+        "replaced": 0,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 132.206,
+          "p95": 132.206,
+          "p99": 132.206
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 16.959,
+          "p95": 16.959,
+          "p99": 16.959
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 1,
+          "p50": 0.01,
+          "p95": 0.01,
+          "p99": 0.01
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "cancelled": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            31.25,
+            31.25,
+            31.25
+          ]
+        }
+      }
+    },
+    "race": {
+      "same": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 2,
+        "cpu": 46.875,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.224,
+          "p95": 128.224,
+          "p99": 128.224
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.366,
+          "p95": 7.366,
+          "p99": 7.366
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "superseded": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "ends": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 5,
+        "replayed": 0,
+        "replaced": 2,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.689,
+          "p95": 127.689,
+          "p99": 127.689
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 8.19,
+          "p95": 8.19,
+          "p99": 8.19
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "superseded": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "chain": {
+        "n": 1,
+        "positive": 0,
+        "negative": 1,
+        "previews": 0,
+        "bound": 0,
+        "correct": 0,
+        "follow": 0,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 0.0,
+        "good": 0.0,
+        "bad": 0.0,
+        "empty": 0.0,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 5,
+        "replayed": 3,
+        "replaced": 2,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.884,
+          "p95": 127.884,
+          "p99": 127.884
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 16.655,
+          "p95": 16.655,
+          "p99": 16.655
+        },
+        "localMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "elapsedMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "superseded": 1
+        },
+        "goodPct": null,
+        "badPct": null,
+        "emptyPct": null
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            -15.625,
+            -15.625,
+            -15.625
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "after-twin": {
+      "same": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 2,
+        "bound": 1,
+        "correct": 1,
+        "follow": 1,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 106.854,
+        "good": 15.861,
+        "bad": 0.0,
+        "empty": 90.992,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 7,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.732,
+          "p95": 127.732,
+          "p99": 127.732
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.548,
+          "p95": 7.548,
+          "p99": 7.548
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 34.049,
+          "p95": 34.049,
+          "p99": 34.049
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 167.272,
+          "p95": 167.272,
+          "p99": 167.272
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 1,
+          "p50": 3.815,
+          "p95": 3.815,
+          "p99": 3.815
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": 14.844,
+        "badPct": 0.0,
+        "emptyPct": 85.155
+      },
+      "ends": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 2,
+        "bound": 1,
+        "correct": 1,
+        "follow": 1,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 109.613,
+        "good": 16.935,
+        "bad": 0.0,
+        "empty": 92.678,
+        "riskHeld": 0.0,
+        "frames": 8,
+        "reads": 7,
+        "replayed": 0,
+        "replaced": 0,
+        "cpu": 15.625,
+        "modelMs": {
+          "n": 1,
+          "p50": 128.075,
+          "p95": 128.075,
+          "p99": 128.075
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 7.72,
+          "p95": 7.72,
+          "p99": 7.72
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 37.345,
+          "p95": 37.345,
+          "p99": 37.345
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 167.783,
+          "p95": 167.783,
+          "p99": 167.783
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 1,
+          "p50": 3.502,
+          "p95": 3.502,
+          "p99": 3.502
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": 15.45,
+        "badPct": 0.0,
+        "emptyPct": 84.55
+      },
+      "chain": {
+        "n": 1,
+        "positive": 1,
+        "negative": 0,
+        "previews": 2,
+        "bound": 1,
+        "correct": 1,
+        "follow": 1,
+        "wrong": 0,
+        "unsafe": 0,
+        "unsafeTrials": 0,
+        "postStop": 0,
+        "late": 0,
+        "stale": 0,
+        "unknown": 0,
+        "attempt": 1,
+        "shifted": 0,
+        "visible": 108.728,
+        "good": 70.706,
+        "bad": 0.0,
+        "empty": 38.022,
+        "riskHeld": 8.204,
+        "frames": 8,
+        "reads": 7,
+        "replayed": 3,
+        "replaced": 0,
+        "cpu": 31.25,
+        "modelMs": {
+          "n": 1,
+          "p50": 127.729,
+          "p95": 127.729,
+          "p99": 127.729
+        },
+        "prepareMs": {
+          "n": 1,
+          "p50": 17.001,
+          "p95": 17.001,
+          "p99": 17.001
+        },
+        "localMs": {
+          "n": 1,
+          "p50": 38.022,
+          "p95": 38.022,
+          "p99": 38.022
+        },
+        "elapsedMs": {
+          "n": 1,
+          "p50": 169.029,
+          "p95": 169.029,
+          "p99": 169.029
+        },
+        "stopMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "continuationMs": {
+          "n": 1,
+          "p50": 4.58,
+          "p95": 4.58,
+          "p99": 4.58
+        },
+        "passed": 1,
+        "errors": {},
+        "closed": {
+          "ambiguous": 1
+        },
+        "goodPct": 65.03,
+        "badPct": 0.0,
+        "emptyPct": 34.97
+      },
+      "paired": {
+        "same": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        },
+        "ends": {
+          "passed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "correct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unsafeTrials": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cpu": [
+            15.625,
+            15.625,
+            15.625
+          ]
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "epoch": 27,
+      "seed": 20684721,
+      "mode": "ends",
+      "scene": "flash-twin",
+      "closed": "deadline",
+      "errors": [
+        "unsafe-bind",
+        "no-identity-veto"
+      ]
+    },
+    {
+      "epoch": 30,
+      "seed": 20635305,
+      "mode": "same",
+      "scene": "nudge",
+      "closed": "changed",
+      "errors": [
+        "miss",
+        "no-follow"
+      ]
+    },
+    {
+      "epoch": 34,
+      "seed": 20408934,
+      "mode": "ends",
+      "scene": "hidden-return",
+      "closed": "deadline",
+      "errors": [
+        "unsafe-bind",
+        "no-identity-veto"
+      ]
+    },
+    {
+      "epoch": 43,
+      "seed": 20487474,
+      "mode": "ends",
+      "scene": "walk",
+      "closed": "clipped",
+      "errors": [
+        "miss",
+        "no-follow"
+      ]
+    },
+    {
+      "epoch": 45,
+      "seed": 20487474,
+      "mode": "same",
+      "scene": "walk",
+      "closed": "changed",
+      "errors": [
+        "miss",
+        "no-follow"
+      ]
+    },
+    {
+      "epoch": 47,
+      "seed": 20414517,
+      "mode": "same",
+      "scene": "corner",
+      "closed": "changed",
+      "errors": [
+        "miss",
+        "no-follow"
+      ]
+    }
+  ]
+}

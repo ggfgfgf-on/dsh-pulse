@@ -1,0 +1,86 @@
+import {open} from "../authoring/host.mjs"
+import {mkdtemp,rm,readFile,writeFile} from "node:fs/promises"
+import {tmpdir} from "node:os"
+import {join} from "node:path"
+import assert from "node:assert/strict"
+import {now} from "../../dsh-pulse/authoring/sense/native.js"
+const root=await mkdtemp(join(tmpdir(),"pulse32-reuse-")),log={},notes=[],stops=[]
+let host,ctx,agent,dispatch,active,ordinal,prev,box,pickId=0,off=false
+const tag="5a".repeat(32)
+function frame(state,quality="ok"){
+  const acquired=active.origin+(++ordinal),edge=prev==="absent"&&state==="present";prev=quality==="ok"?state:null
+  return dispatch({kind:"follow-flash",id:active.id,source:active.source,ordinal,acquired,stamp:acquired,ready:acquired+.1,
+    sent:acquired+.2,state,quality,refMask:quality==="ok"?0:1,screened:false,edge,skip:0,signals:ordinal})
+}
+const panel=async(mode,emit,signal)=>{
+  dispatch=async v=>emit(v);const done=Promise.withResolvers();signal.addEventListener("abort",()=>done.resolve(0),{once:true})
+  return {finished:done.promise,send:m=>{
+    if(m.kind==="follow-learn"){
+      assert.equal(m.pickId,pickId)
+      if(off)emit({kind:"cut",id:m.id+1})
+      emit({kind:"follow-learned",id:m.id,source:m.source,patch:{box,aspect:17778,bits:tag}})
+    }
+    if(m.kind==="follow-flash-start"){
+      assert.equal(m.exemplar.patches.length,2);assert.equal(m.exemplar.radius,6);assert.equal(m.exemplar.patches[0].bits,tag)
+      active={...m,origin:now()-30};prev=null;ordinal=0;emit({kind:"follow-started",id:m.id,source:m.source,origin:active.origin});void frame("absent")
+    }
+    if(m.kind==="follow-stop")stops.push(m.reason)
+    if(m.reaction)notes.push(m.reaction)
+  }}
+}
+async function start(workspace){host=await open(root,workspace,undefined,{openPanel:panel});({ctx,agent}=host)}
+const cmd=rawInput=>ctx.commands.find(agent,"pulse").handler({rawInput,agent,signal:AbortSignal.timeout(5000)})
+const call=args=>ctx.tools.get("pulse_rule",agent).execute(args,{agent,signal:AbortSignal.timeout(5000)})
+const view=()=>ctx.tools.get("pulse_follow",agent).execute({},{agent,signal:AbortSignal.timeout(5000)})
+const choose=async region=>{box=region;await dispatch({kind:"follow-selection",id:9,region,pickId:++pickId})}
+async function preview(){
+  assert.equal((await cmd("uniform precise")).kind,"success");await dispatch({kind:"cut",id:9});await dispatch({kind:"state",mode:"window",stage:"preview",binding:{pid:50,birth:"3456"}})
+}
+async function learn(name,region){
+  await choose(region);const r=await cmd("learn "+name);assert.equal(r.kind,"success",r.text);assert.ok(!r.text.includes(tag))
+  return (await call({action:"list"})).patterns.find(k=>k.startsWith(name+"@"))
+}
+const tests=[{frames:[{state:"absent",quality:"ok",ms:0},{state:"present",quality:"ok",ms:20}],expected:[2]},
+  {frames:[{state:"absent",quality:"ok",ms:0},{state:"absent",quality:"changed",ms:20},{state:"present",quality:"ok",ms:40}],expected:[]}]
+async function adopt(rule,base="new"){
+  const draft=await call({action:"draft",id:"mark",base,rule}),rev=draft.head
+  const tested=await call({action:"test",id:draft.id,base:draft.tag,rev,tests});assert.ok(tested.passed)
+  return call({action:"activate",id:draft.id,base:tested.tag,rev})
+}
+const a=[100,150,200,350],b=[500,600,610,820]
+const rule=(sample,ref)=>({target:"示范图案",pattern:{sample,refs:[ref],radius:6}})
+const safe=x=>{const s=JSON.stringify(x);assert.ok(!s.includes(tag)&&!s.includes("bits")&&!s.includes("patches")&&!s.includes("[100,150,200,350]"))}
+async function quit(){await host.close();host=null}
+const invalid=async raw=>assert.equal((await cmd(raw)).kind,"error")
+const ok=async raw=>{const r=await cmd(raw);assert.equal(r.kind,"success",r.text);return r.text}
+const learnKey="badge"
+const launch=entry=>entry.command.slice(7)
+const tokenFor=(v,id)=>v.patterns.find(k=>k.startsWith(id+"@"))
+const original=()=>call({action:"read",id:"mark"})
+try{
+  await start("examples:A");await invalid("learn badge");await preview();await invalid("learn badge")
+  const first=await learn(learnKey,a);await invalid("learn copy");await invalid("learn badge")
+  const guide=await learn("context",b);assert.ok((await ok("patterns")).includes(guide))
+  const saved=await adopt(rule(first,guide));safe(await original());safe(await call({action:"list"}))
+  await quit();await start("examples:B");const empty=await call({action:"list"});assert.equal(empty.patterns.length+empty.items.length,0)
+  await assert.rejects(adopt(rule(first,guide)));log.isolated=true;await quit()
+  await start("examples:A");const restored=await original();assert.equal(restored.command,saved.command);log.reopened=true
+  await invalid(launch(saved));log.deniedBeforePreview=true
+  for(const action of ["learn","forget","react","start"])await assert.rejects(call({action}))
+  log.toolCannotStart=true;await preview();await ok(launch(saved));await frame("present");await frame("present");await frame("absent","changed");await frame("present")
+  await frame("absent");await frame("present");assert.deepEqual(notes,[1,2]);const q=await view();safe(q)
+  assert.equal(q.actionable,false);assert.equal(q.region,null);assert.equal(q.rule.rejectedFrames,1);log.triggers=q.rule.triggers
+  assert.match(await ok("patterns"),/关联规则：mark/);assert.deepEqual(q.rule.referenceRejects,[1])
+  await ok("forget "+guide);assert.equal((await view()).status,"inactive");assert.equal(stops.at(-1),"ruleChanged");log.revoked=true
+  await frame("absent");await frame("present");assert.deepEqual(notes,[1,2]);await invalid(launch(saved));await invalid("forget "+guide)
+  const unavailable=await call({action:"list"});assert.equal(unavailable.items[0].command,null);assert.ok(unavailable.items[0].missingSample)
+  assert.equal((await original()).command,null);assert.match(await ok("rules"),/缺少示范/)
+  const again=await learn("context",b);assert.notEqual(again,guide);log.freshKey=true;await invalid(launch(saved))
+  await assert.rejects(adopt(rule(first,guide),saved.tag));const current=await adopt(rule(first,again),saved.tag);await ok(launch(current))
+  await assert.rejects(call({action:"rollback",id:"mark",base:current.tag,rev:1}));log.staleBlocked=true
+  await ok("stop");await invalid("learn closed");await preview();off=true;await choose(a);await invalid("learn drift")
+  assert.equal(tokenFor(await call({action:"list"}),"drift"),undefined);log.cutBlocked=true
+  await ok("close");log.noFeaturesReturned=true;log.commandCount=stops.length
+  if(process.argv[2]==="record")await writeFile("host.json",JSON.stringify(log,null,1),{flag:"wx"});else assert.deepEqual(log,JSON.parse(await readFile("host.json")))
+  console.log(log)
+}finally{if(host)await host.close();await rm(root,{recursive:true,force:true,maxRetries:4})}

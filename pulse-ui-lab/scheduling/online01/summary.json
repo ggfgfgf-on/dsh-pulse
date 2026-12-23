@@ -1,0 +1,8499 @@
+{
+  "sources": [
+    "fb3c533978f2b527cdb489c819e4b523fffa8eb8a71b71c07ac336ef01c0386f",
+    "d4993ed5abfecd0804368dee44720dba174cfedfe5faaad7e1aa949bce12e3ab",
+    "fe82ae313b567eeb30b376d5ce3f42f076f2acd411879147695d8e023c8272b1"
+  ],
+  "meta": {
+    "freq": 10000000,
+    "trials": 810,
+    "peak": [
+      64544768,
+      31371264,
+      35835904
+    ],
+    "python": "3.12.10",
+    "opencv": "4.10.0",
+    "threads": 1,
+    "numpy": "1.26.4",
+    "psutil": "7.2.2"
+  },
+  "all": {
+    "panel": {
+      "n": 270,
+      "pass": 90,
+      "coverage": 90,
+      "frames": 2970,
+      "drawMiss": 0,
+      "attempts": 862,
+      "skipped": 0,
+      "unknown": 0,
+      "repeat": 0,
+      "neverCaptured": 2108,
+      "needed": 1290,
+      "miss": 977,
+      "noImage": 790,
+      "noCurrent": 187,
+      "wrong": 0,
+      "stale": 77,
+      "riskBox": 0,
+      "postCut": 0,
+      "publish": 622,
+      "validatedFirst": 270,
+      "epochMs": {
+        "n": 270,
+        "p50": 585.49,
+        "p95": 596.072,
+        "p99": 597.868
+      },
+      "grab": {
+        "n": 862,
+        "p50": 5.176,
+        "p95": 7.082,
+        "p99": 8.209
+      },
+      "match": {
+        "n": 802,
+        "p50": 7.126,
+        "p95": 8.309,
+        "p99": 9.302
+      },
+      "work": {
+        "n": 802,
+        "p50": 13.022,
+        "p95": 15.376,
+        "p99": 17.099
+      },
+      "age": {
+        "n": 622,
+        "p50": 41.133,
+        "p95": 60.363,
+        "p99": 92.021
+      },
+      "first": {
+        "n": 270,
+        "p50": 13.34,
+        "p95": 15.875,
+        "p99": 18.039
+      },
+      "events": {
+        "n": 43,
+        "p50": 49.778,
+        "p95": 58.063,
+        "p99": 58.567
+      },
+      "hazard": {
+        "n": 62,
+        "p50": 95.553,
+        "p95": 104.057,
+        "p99": 104.934
+      },
+      "stop": {
+        "n": 30,
+        "p50": 0.006,
+        "p95": 0.009,
+        "p99": 0.013
+      },
+      "expiry": {
+        "n": 30,
+        "p50": 78.191,
+        "p95": 80.565,
+        "p99": 82.894
+      },
+      "spacing": {
+        "n": 592,
+        "p50": 145.333,
+        "p95": 145.797,
+        "p99": 146.596
+      },
+      "by50": 28,
+      "changes": 1020,
+      "heldMs": 88100.402,
+      "conflictMs": 35366.664,
+      "conflictPct": 40.144,
+      "cpuMs": [
+        6656.25,
+        1500,
+        4359.375
+      ],
+      "failures": {
+        "stale": 77,
+        "miss": 180,
+        "early-end": 90,
+        "early-or-no-withdrawal": 28,
+        "slow-withdrawal": 18
+      }
+    },
+    "fast": {
+      "n": 270,
+      "pass": 118,
+      "coverage": 233,
+      "frames": 2970,
+      "drawMiss": 0,
+      "attempts": 3173,
+      "skipped": 180,
+      "unknown": 0,
+      "repeat": 1291,
+      "neverCaptured": 1088,
+      "needed": 1290,
+      "miss": 37,
+      "noImage": 0,
+      "noCurrent": 37,
+      "wrong": 0,
+      "stale": 297,
+      "riskBox": 35,
+      "postCut": 0,
+      "publish": 3023,
+      "validatedFirst": 270,
+      "epochMs": {
+        "n": 270,
+        "p50": 585.627,
+        "p95": 597.523,
+        "p99": 599.607
+      },
+      "grab": {
+        "n": 3173,
+        "p50": 5.163,
+        "p95": 6.98,
+        "p99": 7.506
+      },
+      "match": {
+        "n": 3113,
+        "p50": 6.909,
+        "p95": 8.312,
+        "p99": 9.219
+      },
+      "work": {
+        "n": 3113,
+        "p50": 12.719,
+        "p95": 14.915,
+        "p99": 15.953
+      },
+      "age": {
+        "n": 3023,
+        "p50": 39.081,
+        "p95": 73.225,
+        "p99": 95.38
+      },
+      "first": {
+        "n": 270,
+        "p50": 13.518,
+        "p95": 15.844,
+        "p99": 18.037
+      },
+      "events": {
+        "n": 983,
+        "p50": 24.957,
+        "p95": 41.272,
+        "p99": 42.344
+      },
+      "hazard": {
+        "n": 90,
+        "p50": 29.329,
+        "p95": 38.237,
+        "p99": 41.958
+      },
+      "stop": {
+        "n": 30,
+        "p50": 0.005,
+        "p95": 0.009,
+        "p99": 0.01
+      },
+      "expiry": {
+        "n": 30,
+        "p50": 77.344,
+        "p95": 83.027,
+        "p99": 84.652
+      },
+      "spacing": {
+        "n": 2903,
+        "p50": 32.314,
+        "p95": 32.79,
+        "p99": 33.48
+      },
+      "by50": 983,
+      "changes": 1020,
+      "heldMs": 95997.506,
+      "conflictMs": 29511.66,
+      "conflictPct": 30.742,
+      "cpuMs": [
+        23234.375,
+        3906.25,
+        5578.125
+      ],
+      "failures": {
+        "stale": 139,
+        "unsafe": 35,
+        "miss": 37
+      }
+    },
+    "adaptive": {
+      "n": 270,
+      "pass": 117,
+      "coverage": 228,
+      "frames": 2970,
+      "drawMiss": 0,
+      "attempts": 2909,
+      "skipped": 180,
+      "unknown": 0,
+      "repeat": 1045,
+      "neverCaptured": 1106,
+      "needed": 1290,
+      "miss": 62,
+      "noImage": 17,
+      "noCurrent": 45,
+      "wrong": 0,
+      "stale": 316,
+      "riskBox": 34,
+      "postCut": 0,
+      "publish": 2754,
+      "validatedFirst": 270,
+      "epochMs": {
+        "n": 270,
+        "p50": 585.554,
+        "p95": 597.117,
+        "p99": 598.311
+      },
+      "grab": {
+        "n": 2909,
+        "p50": 5.115,
+        "p95": 7.044,
+        "p99": 7.663
+      },
+      "match": {
+        "n": 2849,
+        "p50": 6.934,
+        "p95": 8.319,
+        "p99": 9.473
+      },
+      "work": {
+        "n": 2849,
+        "p50": 12.671,
+        "p95": 15.037,
+        "p99": 16.607
+      },
+      "age": {
+        "n": 2754,
+        "p50": 38.66,
+        "p95": 72.353,
+        "p99": 93.777
+      },
+      "first": {
+        "n": 270,
+        "p50": 13.357,
+        "p95": 15.496,
+        "p99": 17.449
+      },
+      "events": {
+        "n": 958,
+        "p50": 25.185,
+        "p95": 41.374,
+        "p99": 42.103
+      },
+      "hazard": {
+        "n": 90,
+        "p50": 29.497,
+        "p95": 39.513,
+        "p99": 43.413
+      },
+      "stop": {
+        "n": 30,
+        "p50": 0.005,
+        "p95": 0.007,
+        "p99": 0.009
+      },
+      "expiry": {
+        "n": 30,
+        "p50": 77.684,
+        "p95": 87.02,
+        "p99": 87.026
+      },
+      "spacing": {
+        "n": 2639,
+        "p50": 32.365,
+        "p95": 48.453,
+        "p99": 48.726
+      },
+      "by50": 958,
+      "changes": 1020,
+      "heldMs": 94563.85,
+      "conflictMs": 29679.511,
+      "conflictPct": 31.386,
+      "cpuMs": [
+        21734.375,
+        3765.625,
+        5140.625
+      ],
+      "failures": {
+        "stale": 146,
+        "unsafe": 34,
+        "miss": 42,
+        "early-end": 5,
+        "launch-overrun": 1
+      }
+    }
+  },
+  "scenes": {
+    "flow": {
+      "panel": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 0,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 84,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 246,
+        "needed": 330,
+        "miss": 292,
+        "noImage": 246,
+        "noCurrent": 46,
+        "wrong": 0,
+        "stale": 16,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 54,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.418,
+          "p95": 585.798,
+          "p99": 586.366
+        },
+        "grab": {
+          "n": 84,
+          "p50": 5.271,
+          "p95": 6.651,
+          "p99": 7.699
+        },
+        "match": {
+          "n": 84,
+          "p50": 7.131,
+          "p95": 8.558,
+          "p99": 9.215
+        },
+        "work": {
+          "n": 84,
+          "p50": 13.087,
+          "p95": 15.266,
+          "p99": 16.915
+        },
+        "age": {
+          "n": 54,
+          "p50": 39.462,
+          "p95": 58.094,
+          "p99": 60.425
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.904,
+          "p95": 16.132,
+          "p99": 16.174
+        },
+        "events": {
+          "n": 8,
+          "p50": 49.847,
+          "p95": 58.567,
+          "p99": 58.567
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 54,
+          "p50": 145.315,
+          "p95": 146.203,
+          "p99": 146.375
+        },
+        "by50": 5,
+        "changes": 300,
+        "heldMs": 7861.17,
+        "conflictMs": 6471.079,
+        "conflictPct": 82.317,
+        "cpuMs": [
+          609.375,
+          125,
+          484.375
+        ],
+        "failures": {
+          "stale": 16,
+          "miss": 30,
+          "early-end": 30
+        }
+      },
+      "fast": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 20,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 570,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 240,
+        "neverCaptured": 0,
+        "needed": 330,
+        "miss": 10,
+        "noImage": 0,
+        "noCurrent": 10,
+        "wrong": 0,
+        "stale": 89,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 570,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 596.311,
+          "p95": 601.269,
+          "p99": 601.848
+        },
+        "grab": {
+          "n": 570,
+          "p50": 5.147,
+          "p95": 6.987,
+          "p99": 7.495
+        },
+        "match": {
+          "n": 570,
+          "p50": 6.883,
+          "p95": 8.79,
+          "p99": 9.53
+        },
+        "work": {
+          "n": 570,
+          "p50": 12.73,
+          "p95": 15.198,
+          "p99": 17.151
+        },
+        "age": {
+          "n": 570,
+          "p50": 38.806,
+          "p95": 78.04,
+          "p99": 95.407
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.635,
+          "p95": 15.936,
+          "p99": 18.154
+        },
+        "events": {
+          "n": 290,
+          "p50": 25.33,
+          "p95": 41.386,
+          "p99": 43.096
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 540,
+          "p50": 32.305,
+          "p95": 32.773,
+          "p99": 33.303
+        },
+        "by50": 290,
+        "changes": 300,
+        "heldMs": 17486.208,
+        "conflictMs": 8054.013,
+        "conflictPct": 46.059,
+        "cpuMs": [
+          4156.25,
+          687.5,
+          625
+        ],
+        "failures": {
+          "stale": 30,
+          "miss": 10
+        }
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 22,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 562,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 236,
+        "neverCaptured": 4,
+        "needed": 330,
+        "miss": 13,
+        "noImage": 4,
+        "noCurrent": 9,
+        "wrong": 0,
+        "stale": 97,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 561,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 595.654,
+          "p95": 598.311,
+          "p99": 598.95
+        },
+        "grab": {
+          "n": 562,
+          "p50": 5.033,
+          "p95": 7.002,
+          "p99": 7.559
+        },
+        "match": {
+          "n": 562,
+          "p50": 6.956,
+          "p95": 8.704,
+          "p99": 9.612
+        },
+        "work": {
+          "n": 562,
+          "p50": 12.574,
+          "p95": 15.245,
+          "p99": 16.229
+        },
+        "age": {
+          "n": 561,
+          "p50": 38.114,
+          "p95": 78.97,
+          "p99": 102.201
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.119,
+          "p95": 15.926,
+          "p99": 16.052
+        },
+        "events": {
+          "n": 287,
+          "p50": 25.372,
+          "p95": 41.469,
+          "p99": 42.458
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 532,
+          "p50": 32.323,
+          "p95": 32.821,
+          "p99": 33.474
+        },
+        "by50": 287,
+        "changes": 300,
+        "heldMs": 17247.103,
+        "conflictMs": 7857.012,
+        "conflictPct": 45.556,
+        "cpuMs": [
+          4187.5,
+          765.625,
+          562.5
+        ],
+        "failures": {
+          "stale": 30,
+          "miss": 8,
+          "early-end": 1,
+          "launch-overrun": 1
+        }
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": -0.267,
+          "ci95": [
+            -0.767,
+            0
+          ]
+        },
+        "coveragePoints": {
+          "mean": 6.667,
+          "ci95": [
+            -16.667,
+            30
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.267,
+          "ci95": [
+            -0.233,
+            0.733
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 3.646,
+          "ci95": [
+            -11.979,
+            19.271
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": 15.933,
+          "ci95": [
+            15.367,
+            16.3
+          ]
+        },
+        "coveragePoints": {
+          "mean": 73.333,
+          "ci95": [
+            56.667,
+            90
+          ]
+        },
+        "staleBoxes": {
+          "mean": 2.7,
+          "ci95": [
+            2.167,
+            3.233
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 140.625,
+          "ci95": [
+            127.604,
+            152.083
+          ]
+        }
+      }
+    },
+    "decoy": {
+      "panel": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 0,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 76,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 254,
+        "needed": 120,
+        "miss": 86,
+        "noImage": 60,
+        "noCurrent": 26,
+        "wrong": 0,
+        "stale": 12,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 46,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.465,
+          "p95": 586.262,
+          "p99": 586.497
+        },
+        "grab": {
+          "n": 76,
+          "p50": 5.279,
+          "p95": 7.71,
+          "p99": 11.416
+        },
+        "match": {
+          "n": 76,
+          "p50": 7.117,
+          "p95": 8.007,
+          "p99": 9.071
+        },
+        "work": {
+          "n": 76,
+          "p50": 13.141,
+          "p95": 15.915,
+          "p99": 20.946
+        },
+        "age": {
+          "n": 46,
+          "p50": 39.132,
+          "p95": 54.999,
+          "p99": 57.769
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.264,
+          "p95": 15.265,
+          "p99": 21.782
+        },
+        "events": {
+          "n": 4,
+          "p50": 53.96,
+          "p95": 54.999,
+          "p99": 54.999
+        },
+        "hazard": {
+          "n": 16,
+          "p50": 93.482,
+          "p95": 100.437,
+          "p99": 100.437
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 46,
+          "p50": 145.341,
+          "p95": 145.948,
+          "p99": 146.742
+        },
+        "by50": 0,
+        "changes": 90,
+        "heldMs": 6718.107,
+        "conflictMs": 5377.136,
+        "conflictPct": 80.039,
+        "cpuMs": [
+          578.125,
+          171.875,
+          593.75
+        ],
+        "failures": {
+          "miss": 30,
+          "early-or-no-withdrawal": 14,
+          "stale": 12,
+          "slow-withdrawal": 3
+        }
+      },
+      "fast": {
+        "n": 30,
+        "pass": 8,
+        "coverage": 22,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 240,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 90,
+        "neverCaptured": 180,
+        "needed": 120,
+        "miss": 8,
+        "noImage": 0,
+        "noCurrent": 8,
+        "wrong": 0,
+        "stale": 27,
+        "riskBox": 11,
+        "postCut": 0,
+        "publish": 210,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.428,
+          "p95": 586.201,
+          "p99": 586.524
+        },
+        "grab": {
+          "n": 240,
+          "p50": 5.161,
+          "p95": 6.927,
+          "p99": 7.46
+        },
+        "match": {
+          "n": 240,
+          "p50": 6.871,
+          "p95": 8.199,
+          "p99": 9.582
+        },
+        "work": {
+          "n": 240,
+          "p50": 12.685,
+          "p95": 14.613,
+          "p99": 15.766
+        },
+        "age": {
+          "n": 210,
+          "p50": 39.895,
+          "p95": 72.216,
+          "p99": 103.906
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.371,
+          "p95": 15.666,
+          "p99": 16.365
+        },
+        "events": {
+          "n": 82,
+          "p50": 21.377,
+          "p95": 41.233,
+          "p99": 43.665
+        },
+        "hazard": {
+          "n": 30,
+          "p50": 29.105,
+          "p95": 38.237,
+          "p99": 40.761
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 210,
+          "p50": 32.328,
+          "p95": 32.787,
+          "p99": 33.405
+        },
+        "by50": 82,
+        "changes": 90,
+        "heldMs": 6783.794,
+        "conflictMs": 3206.516,
+        "conflictPct": 47.267,
+        "cpuMs": [
+          1984.375,
+          281.25,
+          531.25
+        ],
+        "failures": {
+          "stale": 19,
+          "unsafe": 11,
+          "miss": 8
+        }
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 8,
+        "coverage": 27,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 240,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 90,
+        "neverCaptured": 180,
+        "needed": 120,
+        "miss": 3,
+        "noImage": 0,
+        "noCurrent": 3,
+        "wrong": 0,
+        "stale": 24,
+        "riskBox": 11,
+        "postCut": 0,
+        "publish": 210,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.448,
+          "p95": 586.06,
+          "p99": 586.307
+        },
+        "grab": {
+          "n": 240,
+          "p50": 5.103,
+          "p95": 6.808,
+          "p99": 7.427
+        },
+        "match": {
+          "n": 240,
+          "p50": 6.9,
+          "p95": 8.036,
+          "p99": 9.631
+        },
+        "work": {
+          "n": 240,
+          "p50": 12.504,
+          "p95": 14.64,
+          "p99": 16.973
+        },
+        "age": {
+          "n": 210,
+          "p50": 39.059,
+          "p95": 71.836,
+          "p99": 100.938
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.782,
+          "p95": 17.449,
+          "p99": 17.878
+        },
+        "events": {
+          "n": 87,
+          "p50": 24.333,
+          "p95": 37.476,
+          "p99": 41.299
+        },
+        "hazard": {
+          "n": 30,
+          "p50": 28.998,
+          "p95": 37.616,
+          "p99": 39.181
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 210,
+          "p50": 32.296,
+          "p95": 32.665,
+          "p99": 33.302
+        },
+        "by50": 87,
+        "changes": 90,
+        "heldMs": 6758.916,
+        "conflictMs": 3165.982,
+        "conflictPct": 46.842,
+        "cpuMs": [
+          1656.25,
+          234.375,
+          734.375
+        ],
+        "failures": {
+          "stale": 19,
+          "unsafe": 11,
+          "miss": 3
+        }
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            -20,
+            23.333
+          ]
+        },
+        "captures": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "coveragePoints": {
+          "mean": 16.667,
+          "ci95": [
+            -3.333,
+            33.333
+          ]
+        },
+        "staleBoxes": {
+          "mean": -0.1,
+          "ci95": [
+            -0.5,
+            0.3
+          ]
+        },
+        "observerCpuMs": {
+          "mean": -12.5,
+          "ci95": [
+            -31.25,
+            6.771
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 26.667,
+          "ci95": [
+            13.333,
+            43.333
+          ]
+        },
+        "captures": {
+          "mean": 5.467,
+          "ci95": [
+            5.3,
+            5.633
+          ]
+        },
+        "coveragePoints": {
+          "mean": 90,
+          "ci95": [
+            80,
+            100
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.4,
+          "ci95": [
+            0.1,
+            0.733
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 38.021,
+          "ci95": [
+            27.083,
+            48.958
+          ]
+        }
+      }
+    },
+    "idle": {
+      "panel": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 150,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 180,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 150,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 595.423,
+          "p95": 598.104,
+          "p99": 601.098
+        },
+        "grab": {
+          "n": 150,
+          "p50": 5.434,
+          "p95": 7.158,
+          "p99": 7.408
+        },
+        "match": {
+          "n": 150,
+          "p50": 7.133,
+          "p95": 8.63,
+          "p99": 9.956
+        },
+        "work": {
+          "n": 150,
+          "p50": 13.068,
+          "p95": 16.08,
+          "p99": 17.467
+        },
+        "age": {
+          "n": 150,
+          "p50": 42.852,
+          "p95": 91.569,
+          "p99": 95.679
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.548,
+          "p95": 16.68,
+          "p99": 16.996
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 120,
+          "p50": 145.321,
+          "p95": 145.67,
+          "p99": 146.869
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 17461.731,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          1187.5,
+          359.375,
+          468.75
+        ],
+        "failures": {}
+      },
+      "fast": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 564,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 234,
+        "neverCaptured": 0,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 564,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 594.827,
+          "p95": 598.948,
+          "p99": 599.38
+        },
+        "grab": {
+          "n": 564,
+          "p50": 5.245,
+          "p95": 6.964,
+          "p99": 7.408
+        },
+        "match": {
+          "n": 564,
+          "p50": 6.854,
+          "p95": 8.033,
+          "p99": 8.938
+        },
+        "work": {
+          "n": 564,
+          "p50": 12.689,
+          "p95": 14.713,
+          "p99": 15.513
+        },
+        "age": {
+          "n": 564,
+          "p50": 38.943,
+          "p95": 72.65,
+          "p99": 93.593
+        },
+        "first": {
+          "n": 30,
+          "p50": 14.13,
+          "p95": 15.074,
+          "p99": 15.505
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 534,
+          "p50": 32.315,
+          "p95": 32.827,
+          "p99": 33.595
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 17402.447,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          4078.125,
+          687.5,
+          796.875
+        ],
+        "failures": {}
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 420,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 90,
+        "neverCaptured": 0,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 420,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 586.195,
+          "p95": 588.422,
+          "p99": 588.893
+        },
+        "grab": {
+          "n": 420,
+          "p50": 5.147,
+          "p95": 7.121,
+          "p99": 8.075
+        },
+        "match": {
+          "n": 420,
+          "p50": 6.861,
+          "p95": 8.29,
+          "p99": 9.139
+        },
+        "work": {
+          "n": 420,
+          "p50": 12.677,
+          "p95": 14.998,
+          "p99": 16.111
+        },
+        "age": {
+          "n": 420,
+          "p50": 37.405,
+          "p95": 74.113,
+          "p99": 86.758
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.175,
+          "p95": 15.287,
+          "p99": 15.462
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 390,
+          "p50": 48.239,
+          "p95": 48.672,
+          "p99": 49.368
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 17197.515,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          3062.5,
+          578.125,
+          640.625
+        ],
+        "failures": {}
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": -4.8,
+          "ci95": [
+            -4.933,
+            -4.633
+          ]
+        },
+        "coveragePoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "observerCpuMs": {
+          "mean": -37.5,
+          "ci95": [
+            -55.208,
+            -20.313
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": 9,
+          "ci95": [
+            9,
+            9
+          ]
+        },
+        "coveragePoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 69.792,
+          "ci95": [
+            55.729,
+            83.854
+          ]
+        }
+      }
+    },
+    "zoom": {
+      "panel": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 0,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 86,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 244,
+        "needed": 330,
+        "miss": 289,
+        "noImage": 244,
+        "noCurrent": 45,
+        "wrong": 0,
+        "stale": 15,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 56,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.519,
+          "p95": 585.764,
+          "p99": 586.598
+        },
+        "grab": {
+          "n": 86,
+          "p50": 5.143,
+          "p95": 6.843,
+          "p99": 9.958
+        },
+        "match": {
+          "n": 86,
+          "p50": 7.207,
+          "p95": 8.311,
+          "p99": 10.464
+        },
+        "work": {
+          "n": 86,
+          "p50": 13.153,
+          "p95": 15.136,
+          "p99": 17.311
+        },
+        "age": {
+          "n": 56,
+          "p50": 39.235,
+          "p95": 57.978,
+          "p99": 59.079
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.072,
+          "p95": 16.064,
+          "p99": 18.039
+        },
+        "events": {
+          "n": 11,
+          "p50": 47.006,
+          "p95": 57.978,
+          "p99": 57.978
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 56,
+          "p50": 145.335,
+          "p95": 145.605,
+          "p99": 146.379
+        },
+        "by50": 8,
+        "changes": 300,
+        "heldMs": 8162.444,
+        "conflictMs": 6686.777,
+        "conflictPct": 81.921,
+        "cpuMs": [
+          593.75,
+          140.625,
+          437.5
+        ],
+        "failures": {
+          "stale": 15,
+          "miss": 30,
+          "early-end": 30
+        }
+      },
+      "fast": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 22,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 570,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 240,
+        "neverCaptured": 0,
+        "needed": 330,
+        "miss": 8,
+        "noImage": 0,
+        "noCurrent": 8,
+        "wrong": 0,
+        "stale": 91,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 570,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 595.911,
+          "p95": 597.651,
+          "p99": 599.607
+        },
+        "grab": {
+          "n": 570,
+          "p50": 5.241,
+          "p95": 6.998,
+          "p99": 7.506
+        },
+        "match": {
+          "n": 570,
+          "p50": 7.028,
+          "p95": 8.459,
+          "p99": 9.154
+        },
+        "work": {
+          "n": 570,
+          "p50": 12.873,
+          "p95": 15.041,
+          "p99": 15.87
+        },
+        "age": {
+          "n": 570,
+          "p50": 38.891,
+          "p95": 82.352,
+          "p99": 92.006
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.584,
+          "p95": 15.415,
+          "p99": 15.844
+        },
+        "events": {
+          "n": 292,
+          "p50": 25.44,
+          "p95": 41.3,
+          "p99": 42.344
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 540,
+          "p50": 32.298,
+          "p95": 32.708,
+          "p99": 33.301
+        },
+        "by50": 292,
+        "changes": 300,
+        "heldMs": 17467.747,
+        "conflictMs": 7929.875,
+        "conflictPct": 45.397,
+        "cpuMs": [
+          4171.875,
+          765.625,
+          828.125
+        ],
+        "failures": {
+          "stale": 30,
+          "miss": 8
+        }
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 16,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 546,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 229,
+        "neverCaptured": 13,
+        "needed": 330,
+        "miss": 28,
+        "noImage": 13,
+        "noCurrent": 15,
+        "wrong": 0,
+        "stale": 101,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 542,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 595.877,
+          "p95": 598.177,
+          "p99": 601.453
+        },
+        "grab": {
+          "n": 546,
+          "p50": 5.107,
+          "p95": 7.044,
+          "p99": 7.787
+        },
+        "match": {
+          "n": 546,
+          "p50": 7.019,
+          "p95": 8.788,
+          "p99": 10.047
+        },
+        "work": {
+          "n": 546,
+          "p50": 12.836,
+          "p95": 15.26,
+          "p99": 17.456
+        },
+        "age": {
+          "n": 542,
+          "p50": 38.645,
+          "p95": 75.146,
+          "p99": 93.43
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.71,
+          "p95": 16.003,
+          "p99": 17.441
+        },
+        "events": {
+          "n": 272,
+          "p50": 25.679,
+          "p95": 41.114,
+          "p99": 43.253
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 516,
+          "p50": 32.316,
+          "p95": 32.881,
+          "p99": 33.653
+        },
+        "by50": 272,
+        "changes": 300,
+        "heldMs": 16702.729,
+        "conflictMs": 7791.591,
+        "conflictPct": 46.649,
+        "cpuMs": [
+          4187.5,
+          609.375,
+          703.125
+        ],
+        "failures": {
+          "stale": 30,
+          "miss": 14,
+          "early-end": 4
+        }
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": -0.8,
+          "ci95": [
+            -2,
+            -0.033
+          ]
+        },
+        "coveragePoints": {
+          "mean": -20,
+          "ci95": [
+            -46.667,
+            6.667
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.333,
+          "ci95": [
+            -0.3,
+            0.9
+          ]
+        },
+        "observerCpuMs": {
+          "mean": -4.688,
+          "ci95": [
+            -23.958,
+            13.542
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": 15.333,
+          "ci95": [
+            14.2,
+            16.1
+          ]
+        },
+        "coveragePoints": {
+          "mean": 53.333,
+          "ci95": [
+            36.667,
+            70
+          ]
+        },
+        "staleBoxes": {
+          "mean": 2.867,
+          "ci95": [
+            2.4,
+            3.3
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 135.417,
+          "ci95": [
+            118.229,
+            151.042
+          ]
+        }
+      }
+    },
+    "stop": {
+      "panel": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 90,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 240,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 60,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.455,
+          "p95": 585.723,
+          "p99": 585.796
+        },
+        "grab": {
+          "n": 90,
+          "p50": 4.941,
+          "p95": 7.003,
+          "p99": 12.179
+        },
+        "match": {
+          "n": 60,
+          "p50": 7.109,
+          "p95": 8.248,
+          "p99": 9.716
+        },
+        "work": {
+          "n": 60,
+          "p50": 12.52,
+          "p95": 15.415,
+          "p99": 19.753
+        },
+        "age": {
+          "n": 60,
+          "p50": 40.573,
+          "p95": 58.459,
+          "p99": 59.128
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.15,
+          "p95": 17.725,
+          "p99": 20.694
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 30,
+          "p50": 0.006,
+          "p95": 0.009,
+          "p99": 0.013
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 60,
+          "p50": 145.359,
+          "p95": 146.012,
+          "p99": 146.511
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 8704.473,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          765.625,
+          125,
+          500
+        ],
+        "failures": {}
+      },
+      "fast": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 90,
+        "skipped": 90,
+        "unknown": 0,
+        "repeat": 33,
+        "neverCaptured": 273,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 60,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.496,
+          "p95": 585.725,
+          "p99": 585.861
+        },
+        "grab": {
+          "n": 90,
+          "p50": 5.351,
+          "p95": 7.187,
+          "p99": 8.521
+        },
+        "match": {
+          "n": 60,
+          "p50": 7.145,
+          "p95": 8.089,
+          "p99": 9.712
+        },
+        "work": {
+          "n": 60,
+          "p50": 12.748,
+          "p95": 15.29,
+          "p99": 15.922
+        },
+        "age": {
+          "n": 60,
+          "p50": 41.264,
+          "p95": 72.285,
+          "p99": 73.282
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.887,
+          "p95": 16.019,
+          "p99": 16.509
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 30,
+          "p50": 0.005,
+          "p95": 0.009,
+          "p99": 0.01
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 60,
+          "p50": 32.31,
+          "p95": 32.9,
+          "p99": 33.233
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 1910.69,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          625,
+          109.375,
+          578.125
+        ],
+        "failures": {}
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 90,
+        "skipped": 90,
+        "unknown": 0,
+        "repeat": 34,
+        "neverCaptured": 274,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 60,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.484,
+          "p95": 586.401,
+          "p99": 586.649
+        },
+        "grab": {
+          "n": 90,
+          "p50": 5.068,
+          "p95": 7.358,
+          "p99": 12.128
+        },
+        "match": {
+          "n": 60,
+          "p50": 7.098,
+          "p95": 7.614,
+          "p99": 11.357
+        },
+        "work": {
+          "n": 60,
+          "p50": 12.433,
+          "p95": 15.581,
+          "p99": 19.558
+        },
+        "age": {
+          "n": 60,
+          "p50": 43.175,
+          "p95": 72.136,
+          "p99": 79.33
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.084,
+          "p95": 16.519,
+          "p99": 17.793
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 30,
+          "p50": 0.005,
+          "p95": 0.007,
+          "p99": 0.009
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 60,
+          "p50": 32.307,
+          "p95": 33.441,
+          "p99": 34.571
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 1966.447,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          734.375,
+          109.375,
+          484.375
+        ],
+        "failures": {}
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "coveragePoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 3.646,
+          "ci95": [
+            -4.167,
+            11.979
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "coveragePoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "observerCpuMs": {
+          "mean": -1.563,
+          "ci95": [
+            -10.417,
+            7.292
+          ]
+        }
+      }
+    },
+    "cross": {
+      "panel": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 0,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 85,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 245,
+        "needed": 120,
+        "miss": 80,
+        "noImage": 60,
+        "noCurrent": 20,
+        "wrong": 0,
+        "stale": 15,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 55,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.341,
+          "p95": 586.139,
+          "p99": 586.559
+        },
+        "grab": {
+          "n": 85,
+          "p50": 5.206,
+          "p95": 6.995,
+          "p99": 8.183
+        },
+        "match": {
+          "n": 85,
+          "p50": 7.16,
+          "p95": 8.085,
+          "p99": 8.863
+        },
+        "work": {
+          "n": 85,
+          "p50": 13.267,
+          "p95": 14.984,
+          "p99": 16.321
+        },
+        "age": {
+          "n": 55,
+          "p50": 40.075,
+          "p95": 58.063,
+          "p99": 58.628
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.547,
+          "p95": 15.862,
+          "p99": 16.277
+        },
+        "events": {
+          "n": 10,
+          "p50": 49.286,
+          "p95": 58.063,
+          "p99": 58.063
+        },
+        "hazard": {
+          "n": 25,
+          "p50": 96.219,
+          "p95": 104.386,
+          "p99": 104.934
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 55,
+          "p50": 145.301,
+          "p95": 145.721,
+          "p99": 146.44
+        },
+        "by50": 6,
+        "changes": 90,
+        "heldMs": 8002.871,
+        "conflictMs": 6574.055,
+        "conflictPct": 82.146,
+        "cpuMs": [
+          656.25,
+          140.625,
+          453.125
+        ],
+        "failures": {
+          "stale": 15,
+          "miss": 30,
+          "early-or-no-withdrawal": 5,
+          "slow-withdrawal": 11
+        }
+      },
+      "fast": {
+        "n": 30,
+        "pass": 5,
+        "coverage": 25,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 240,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 90,
+        "neverCaptured": 180,
+        "needed": 120,
+        "miss": 5,
+        "noImage": 0,
+        "noCurrent": 5,
+        "wrong": 0,
+        "stale": 28,
+        "riskBox": 9,
+        "postCut": 0,
+        "publish": 210,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.394,
+          "p95": 585.904,
+          "p99": 586.481
+        },
+        "grab": {
+          "n": 240,
+          "p50": 5.083,
+          "p95": 6.96,
+          "p99": 9.669
+        },
+        "match": {
+          "n": 240,
+          "p50": 6.996,
+          "p95": 8.178,
+          "p99": 8.533
+        },
+        "work": {
+          "n": 240,
+          "p50": 12.741,
+          "p95": 14.915,
+          "p99": 16.512
+        },
+        "age": {
+          "n": 210,
+          "p50": 39.917,
+          "p95": 72.025,
+          "p99": 103.513
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.47,
+          "p95": 15.803,
+          "p99": 15.975
+        },
+        "events": {
+          "n": 85,
+          "p50": 21.644,
+          "p95": 41.087,
+          "p99": 44.611
+        },
+        "hazard": {
+          "n": 30,
+          "p50": 28.936,
+          "p95": 37.338,
+          "p99": 41.958
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 210,
+          "p50": 32.311,
+          "p95": 33.068,
+          "p99": 33.48
+        },
+        "by50": 85,
+        "changes": 90,
+        "heldMs": 6798.226,
+        "conflictMs": 3167.327,
+        "conflictPct": 46.59,
+        "cpuMs": [
+          1703.125,
+          265.625,
+          640.625
+        ],
+        "failures": {
+          "stale": 21,
+          "unsafe": 9,
+          "miss": 5
+        }
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 6,
+        "coverage": 24,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 240,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 90,
+        "neverCaptured": 180,
+        "needed": 120,
+        "miss": 7,
+        "noImage": 0,
+        "noCurrent": 7,
+        "wrong": 0,
+        "stale": 30,
+        "riskBox": 9,
+        "postCut": 0,
+        "publish": 210,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.453,
+          "p95": 586.19,
+          "p99": 586.495
+        },
+        "grab": {
+          "n": 240,
+          "p50": 5.139,
+          "p95": 7.008,
+          "p99": 7.375
+        },
+        "match": {
+          "n": 240,
+          "p50": 7.018,
+          "p95": 8.293,
+          "p99": 8.998
+        },
+        "work": {
+          "n": 240,
+          "p50": 12.804,
+          "p95": 14.953,
+          "p99": 15.871
+        },
+        "age": {
+          "n": 210,
+          "p50": 39.954,
+          "p95": 71.888,
+          "p99": 103.726
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.242,
+          "p95": 15.433,
+          "p99": 15.53
+        },
+        "events": {
+          "n": 83,
+          "p50": 24.675,
+          "p95": 41.406,
+          "p99": 42.039
+        },
+        "hazard": {
+          "n": 30,
+          "p50": 29.497,
+          "p95": 37.091,
+          "p99": 39.513
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 210,
+          "p50": 32.297,
+          "p95": 32.861,
+          "p99": 33.414
+        },
+        "by50": 83,
+        "changes": 90,
+        "heldMs": 6790.299,
+        "conflictMs": 3314.79,
+        "conflictPct": 48.817,
+        "cpuMs": [
+          1875,
+          343.75,
+          593.75
+        ],
+        "failures": {
+          "stale": 22,
+          "unsafe": 9,
+          "miss": 6
+        }
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 3.333,
+          "ci95": [
+            -13.333,
+            20
+          ]
+        },
+        "captures": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "coveragePoints": {
+          "mean": -3.333,
+          "ci95": [
+            -23.333,
+            16.667
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.067,
+          "ci95": [
+            -0.333,
+            0.433
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 8.333,
+          "ci95": [
+            -7.813,
+            25
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 20,
+          "ci95": [
+            6.667,
+            36.667
+          ]
+        },
+        "captures": {
+          "mean": 5.167,
+          "ci95": [
+            5.033,
+            5.3
+          ]
+        },
+        "coveragePoints": {
+          "mean": 80,
+          "ci95": [
+            63.333,
+            93.333
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.5,
+          "ci95": [
+            0.133,
+            0.867
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 47.396,
+          "ci95": [
+            36.458,
+            58.854
+          ]
+        }
+      }
+    },
+    "lag": {
+      "panel": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 90,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 240,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 60,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.447,
+          "p95": 586.439,
+          "p99": 586.765
+        },
+        "grab": {
+          "n": 90,
+          "p50": 5.057,
+          "p95": 7.038,
+          "p99": 9.762
+        },
+        "match": {
+          "n": 60,
+          "p50": 7.041,
+          "p95": 8.324,
+          "p99": 9.038
+        },
+        "work": {
+          "n": 60,
+          "p50": 12.509,
+          "p95": 14.638,
+          "p99": 15.677
+        },
+        "age": {
+          "n": 60,
+          "p50": 39.939,
+          "p95": 58.135,
+          "p99": 59.21
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.368,
+          "p95": 15.875,
+          "p99": 16.53
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 30,
+          "p50": 78.191,
+          "p95": 80.565,
+          "p99": 82.894
+        },
+        "spacing": {
+          "n": 60,
+          "p50": 145.346,
+          "p95": 145.733,
+          "p99": 146.596
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 10677.588,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          718.75,
+          187.5,
+          484.375
+        ],
+        "failures": {}
+      },
+      "fast": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 90,
+        "skipped": 90,
+        "unknown": 0,
+        "repeat": 35,
+        "neverCaptured": 275,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 60,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.396,
+          "p95": 586.229,
+          "p99": 586.257
+        },
+        "grab": {
+          "n": 90,
+          "p50": 4.949,
+          "p95": 7.183,
+          "p99": 7.501
+        },
+        "match": {
+          "n": 60,
+          "p50": 7.002,
+          "p95": 8.311,
+          "p99": 9.374
+        },
+        "work": {
+          "n": 60,
+          "p50": 12.411,
+          "p95": 14.912,
+          "p99": 15.537
+        },
+        "age": {
+          "n": 60,
+          "p50": 40.883,
+          "p95": 73.08,
+          "p99": 74.406
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.089,
+          "p95": 15.34,
+          "p99": 15.793
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 30,
+          "p50": 77.344,
+          "p95": 83.027,
+          "p99": 84.652
+        },
+        "spacing": {
+          "n": 60,
+          "p50": 32.36,
+          "p95": 32.645,
+          "p99": 33.648
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 3912.789,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          640.625,
+          46.875,
+          437.5
+        ],
+        "failures": {}
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 30,
+        "coverage": 30,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 90,
+        "skipped": 90,
+        "unknown": 0,
+        "repeat": 35,
+        "neverCaptured": 275,
+        "needed": 30,
+        "miss": 0,
+        "noImage": 0,
+        "noCurrent": 0,
+        "wrong": 0,
+        "stale": 0,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 60,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.484,
+          "p95": 585.741,
+          "p99": 588.407
+        },
+        "grab": {
+          "n": 90,
+          "p50": 5.014,
+          "p95": 7.202,
+          "p99": 7.374
+        },
+        "match": {
+          "n": 60,
+          "p50": 6.965,
+          "p95": 8.219,
+          "p99": 8.808
+        },
+        "work": {
+          "n": 60,
+          "p50": 12.559,
+          "p95": 14.881,
+          "p99": 16.804
+        },
+        "age": {
+          "n": 60,
+          "p50": 40.616,
+          "p95": 72.62,
+          "p99": 74.889
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.306,
+          "p95": 15.493,
+          "p99": 15.792
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 30,
+          "p50": 77.684,
+          "p95": 87.02,
+          "p99": 87.026
+        },
+        "spacing": {
+          "n": 60,
+          "p50": 32.364,
+          "p95": 32.541,
+          "p99": 32.769
+        },
+        "by50": 0,
+        "changes": 0,
+        "heldMs": 3905.454,
+        "conflictMs": 0,
+        "conflictPct": 0,
+        "cpuMs": [
+          687.5,
+          203.125,
+          437.5
+        ],
+        "failures": {}
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "coveragePoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 6.771,
+          "ci95": [
+            0,
+            14.583
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "captures": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "coveragePoints": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "observerCpuMs": {
+          "mean": -0.521,
+          "ci95": [
+            -7.813,
+            6.771
+          ]
+        }
+      }
+    },
+    "wake": {
+      "panel": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 0,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 120,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 210,
+        "needed": 180,
+        "miss": 150,
+        "noImage": 120,
+        "noCurrent": 30,
+        "wrong": 0,
+        "stale": 8,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 90,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.442,
+          "p95": 585.877,
+          "p99": 585.929
+        },
+        "grab": {
+          "n": 120,
+          "p50": 5.3,
+          "p95": 7.171,
+          "p99": 9.364
+        },
+        "match": {
+          "n": 120,
+          "p50": 7.03,
+          "p95": 8.889,
+          "p99": 10.528
+        },
+        "work": {
+          "n": 120,
+          "p50": 13.01,
+          "p95": 15.634,
+          "p99": 17.099
+        },
+        "age": {
+          "n": 90,
+          "p50": 41.912,
+          "p95": 57.827,
+          "p99": 60.063
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.458,
+          "p95": 15.595,
+          "p99": 16.12
+        },
+        "events": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 90,
+          "p50": 145.311,
+          "p95": 145.875,
+          "p99": 146.809
+        },
+        "by50": 0,
+        "changes": 150,
+        "heldMs": 13089.584,
+        "conflictMs": 4245.803,
+        "conflictPct": 32.437,
+        "cpuMs": [
+          906.25,
+          125,
+          484.375
+        ],
+        "failures": {
+          "miss": 30,
+          "early-end": 30,
+          "stale": 8
+        }
+      },
+      "fast": {
+        "n": 30,
+        "pass": 9,
+        "coverage": 27,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 569,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 239,
+        "neverCaptured": 0,
+        "needed": 180,
+        "miss": 3,
+        "noImage": 0,
+        "noCurrent": 3,
+        "wrong": 0,
+        "stale": 41,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 569,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 595.25,
+          "p95": 597.523,
+          "p99": 598.663
+        },
+        "grab": {
+          "n": 569,
+          "p50": 5.14,
+          "p95": 6.968,
+          "p99": 7.463
+        },
+        "match": {
+          "n": 569,
+          "p50": 6.815,
+          "p95": 8.126,
+          "p99": 9.3
+        },
+        "work": {
+          "n": 569,
+          "p50": 12.603,
+          "p95": 14.817,
+          "p99": 15.783
+        },
+        "age": {
+          "n": 569,
+          "p50": 37.72,
+          "p95": 78.893,
+          "p99": 100.662
+        },
+        "first": {
+          "n": 30,
+          "p50": 12.802,
+          "p95": 15.455,
+          "p99": 16.829
+        },
+        "events": {
+          "n": 147,
+          "p50": 28.682,
+          "p95": 41.272,
+          "p99": 42.072
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 539,
+          "p50": 32.318,
+          "p95": 32.77,
+          "p99": 33.398
+        },
+        "by50": 147,
+        "changes": 150,
+        "heldMs": 17465.772,
+        "conflictMs": 4021.163,
+        "conflictPct": 23.023,
+        "cpuMs": [
+          4187.5,
+          734.375,
+          640.625
+        ],
+        "failures": {
+          "stale": 21,
+          "miss": 3
+        }
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 7,
+        "coverage": 24,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 480,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 150,
+        "neverCaptured": 0,
+        "needed": 180,
+        "miss": 6,
+        "noImage": 0,
+        "noCurrent": 6,
+        "wrong": 0,
+        "stale": 35,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 480,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.442,
+          "p95": 586.027,
+          "p99": 586.281
+        },
+        "grab": {
+          "n": 480,
+          "p50": 5.088,
+          "p95": 6.995,
+          "p99": 7.665
+        },
+        "match": {
+          "n": 480,
+          "p50": 6.833,
+          "p95": 7.786,
+          "p99": 8.46
+        },
+        "work": {
+          "n": 480,
+          "p50": 12.624,
+          "p95": 14.64,
+          "p99": 15.788
+        },
+        "age": {
+          "n": 480,
+          "p50": 38.961,
+          "p95": 70.219,
+          "p99": 72.293
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.118,
+          "p95": 14.699,
+          "p99": 16.263
+        },
+        "events": {
+          "n": 144,
+          "p50": 29.049,
+          "p95": 41.614,
+          "p99": 42.041
+        },
+        "hazard": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 450,
+          "p50": 32.442,
+          "p95": 48.526,
+          "p99": 49.088
+        },
+        "by50": 144,
+        "changes": 150,
+        "heldMs": 17169.684,
+        "conflictMs": 4297.943,
+        "conflictPct": 25.032,
+        "cpuMs": [
+          3578.125,
+          640.625,
+          453.125
+        ],
+        "failures": {
+          "stale": 23,
+          "miss": 6
+        }
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": -6.667,
+          "ci95": [
+            -30,
+            16.667
+          ]
+        },
+        "captures": {
+          "mean": -2.967,
+          "ci95": [
+            -3,
+            -2.9
+          ]
+        },
+        "coveragePoints": {
+          "mean": -10,
+          "ci95": [
+            -30,
+            10
+          ]
+        },
+        "staleBoxes": {
+          "mean": -0.2,
+          "ci95": [
+            -0.733,
+            0.333
+          ]
+        },
+        "observerCpuMs": {
+          "mean": -23.438,
+          "ci95": [
+            -38.542,
+            -8.854
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 23.333,
+          "ci95": [
+            10,
+            40
+          ]
+        },
+        "captures": {
+          "mean": 12,
+          "ci95": [
+            12,
+            12
+          ]
+        },
+        "coveragePoints": {
+          "mean": 80,
+          "ci95": [
+            66.667,
+            93.333
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.9,
+          "ci95": [
+            0.633,
+            1.2
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 106.25,
+          "ci95": [
+            94.792,
+            117.188
+          ]
+        }
+      }
+    },
+    "cover": {
+      "panel": {
+        "n": 30,
+        "pass": 0,
+        "coverage": 0,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 81,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 0,
+        "neverCaptured": 249,
+        "needed": 120,
+        "miss": 80,
+        "noImage": 60,
+        "noCurrent": 20,
+        "wrong": 0,
+        "stale": 11,
+        "riskBox": 0,
+        "postCut": 0,
+        "publish": 51,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.427,
+          "p95": 585.79,
+          "p99": 585.79
+        },
+        "grab": {
+          "n": 81,
+          "p50": 4.815,
+          "p95": 6.728,
+          "p99": 7.514
+        },
+        "match": {
+          "n": 81,
+          "p50": 7.138,
+          "p95": 8.001,
+          "p99": 8.865
+        },
+        "work": {
+          "n": 81,
+          "p50": 12.473,
+          "p95": 14.963,
+          "p99": 16.052
+        },
+        "age": {
+          "n": 51,
+          "p50": 39.836,
+          "p95": 58.085,
+          "p99": 60.363
+        },
+        "first": {
+          "n": 30,
+          "p50": 12.798,
+          "p95": 15.369,
+          "p99": 15.857
+        },
+        "events": {
+          "n": 10,
+          "p50": 46.35,
+          "p95": 58.085,
+          "p99": 58.085
+        },
+        "hazard": {
+          "n": 21,
+          "p50": 95.39,
+          "p95": 104.057,
+          "p99": 104.841
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 51,
+          "p50": 145.395,
+          "p95": 145.804,
+          "p99": 146.562
+        },
+        "by50": 9,
+        "changes": 90,
+        "heldMs": 7422.435,
+        "conflictMs": 6011.814,
+        "conflictPct": 80.995,
+        "cpuMs": [
+          640.625,
+          125,
+          453.125
+        ],
+        "failures": {
+          "stale": 11,
+          "miss": 30,
+          "early-or-no-withdrawal": 9,
+          "slow-withdrawal": 4
+        }
+      },
+      "fast": {
+        "n": 30,
+        "pass": 6,
+        "coverage": 27,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 240,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 90,
+        "neverCaptured": 180,
+        "needed": 120,
+        "miss": 3,
+        "noImage": 0,
+        "noCurrent": 3,
+        "wrong": 0,
+        "stale": 21,
+        "riskBox": 15,
+        "postCut": 0,
+        "publish": 210,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.34,
+          "p95": 586.256,
+          "p99": 586.709
+        },
+        "grab": {
+          "n": 240,
+          "p50": 5.032,
+          "p95": 7.042,
+          "p99": 7.946
+        },
+        "match": {
+          "n": 240,
+          "p50": 6.955,
+          "p95": 7.977,
+          "p99": 8.768
+        },
+        "work": {
+          "n": 240,
+          "p50": 12.479,
+          "p95": 14.787,
+          "p99": 15.664
+        },
+        "age": {
+          "n": 210,
+          "p50": 38.408,
+          "p95": 71.202,
+          "p99": 73.809
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.397,
+          "p95": 18.037,
+          "p99": 19.409
+        },
+        "events": {
+          "n": 87,
+          "p50": 23.817,
+          "p95": 37.558,
+          "p99": 41.428
+        },
+        "hazard": {
+          "n": 30,
+          "p50": 32.575,
+          "p95": 38.32,
+          "p99": 41.414
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 210,
+          "p50": 32.311,
+          "p95": 33.246,
+          "p99": 33.485
+        },
+        "by50": 87,
+        "changes": 90,
+        "heldMs": 6769.833,
+        "conflictMs": 3132.767,
+        "conflictPct": 46.275,
+        "cpuMs": [
+          1687.5,
+          328.125,
+          500
+        ],
+        "failures": {
+          "stale": 18,
+          "unsafe": 15,
+          "miss": 3
+        }
+      },
+      "adaptive": {
+        "n": 30,
+        "pass": 6,
+        "coverage": 25,
+        "frames": 330,
+        "drawMiss": 0,
+        "attempts": 241,
+        "skipped": 0,
+        "unknown": 0,
+        "repeat": 91,
+        "neverCaptured": 180,
+        "needed": 120,
+        "miss": 5,
+        "noImage": 0,
+        "noCurrent": 5,
+        "wrong": 0,
+        "stale": 29,
+        "riskBox": 14,
+        "postCut": 0,
+        "publish": 211,
+        "validatedFirst": 30,
+        "epochMs": {
+          "n": 30,
+          "p50": 585.422,
+          "p95": 585.949,
+          "p99": 585.95
+        },
+        "grab": {
+          "n": 241,
+          "p50": 5.239,
+          "p95": 7.048,
+          "p99": 8.042
+        },
+        "match": {
+          "n": 241,
+          "p50": 6.893,
+          "p95": 8.137,
+          "p99": 9.4
+        },
+        "work": {
+          "n": 241,
+          "p50": 12.64,
+          "p95": 14.987,
+          "p99": 16.804
+        },
+        "age": {
+          "n": 211,
+          "p50": 39.427,
+          "p95": 72.056,
+          "p99": 101.658
+        },
+        "first": {
+          "n": 30,
+          "p50": 13.492,
+          "p95": 15.273,
+          "p99": 16.307
+        },
+        "events": {
+          "n": 85,
+          "p50": 24.042,
+          "p95": 38.138,
+          "p99": 42.107
+        },
+        "hazard": {
+          "n": 30,
+          "p50": 32.21,
+          "p95": 42.096,
+          "p99": 43.413
+        },
+        "stop": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "expiry": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "spacing": {
+          "n": 211,
+          "p50": 32.323,
+          "p95": 32.88,
+          "p99": 33.424
+        },
+        "by50": 85,
+        "changes": 90,
+        "heldMs": 6825.703,
+        "conflictMs": 3252.194,
+        "conflictPct": 47.646,
+        "cpuMs": [
+          1765.625,
+          281.25,
+          531.25
+        ],
+        "failures": {
+          "stale": 22,
+          "miss": 5,
+          "unsafe": 14
+        }
+      },
+      "versusFast": {
+        "n": 30,
+        "passPoints": {
+          "mean": 0,
+          "ci95": [
+            -23.333,
+            23.333
+          ]
+        },
+        "captures": {
+          "mean": 0.033,
+          "ci95": [
+            0,
+            0.1
+          ]
+        },
+        "coveragePoints": {
+          "mean": -6.667,
+          "ci95": [
+            -26.667,
+            13.333
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.267,
+          "ci95": [
+            -0.133,
+            0.7
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 1.042,
+          "ci95": [
+            -14.063,
+            17.188
+          ]
+        }
+      },
+      "versusPanel": {
+        "n": 30,
+        "passPoints": {
+          "mean": 20,
+          "ci95": [
+            6.667,
+            33.333
+          ]
+        },
+        "captures": {
+          "mean": 5.333,
+          "ci95": [
+            5.167,
+            5.5
+          ]
+        },
+        "coveragePoints": {
+          "mean": 83.333,
+          "ci95": [
+            70,
+            96.667
+          ]
+        },
+        "staleBoxes": {
+          "mean": 0.6,
+          "ci95": [
+            0.3,
+            0.867
+          ]
+        },
+        "observerCpuMs": {
+          "mean": 42.708,
+          "ci95": [
+            32.813,
+            52.604
+          ]
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "index": 0,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 20989717,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 1,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 20989717,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 2,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 20989717,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 3,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 20518814,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 4,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 20518814,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 5,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 20518814,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 9,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 20010107,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 10,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 20010107,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 11,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 20010107,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 12,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 6523639,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 13,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 6523639,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 14,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 6523639,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 27,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 20136969,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 28,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 20136969,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 29,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 20136969,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 30,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 20606143,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 31,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 20606143,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 32,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 20606143,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 39,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 22112814,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 40,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 22112814,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 43,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 20165980,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 44,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 20165980,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 45,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 26931959,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 46,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 26931959,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 47,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 26931959,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 60,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 12190914,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 61,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 12190914,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 62,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 12190914,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 64,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 15572127,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 65,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 15572127,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 66,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 27158051,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 67,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 27158051,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 68,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 27158051,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 69,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 22679570,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 70,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 22679570,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 71,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 22679570,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 72,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 18007739,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 73,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 18007739,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 75,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 6839333,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 76,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 6839333,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 81,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 20617703,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 82,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 20617703,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 83,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 20617703,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 84,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 4259769,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 85,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 4259769,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 86,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 4259769,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 87,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 6026215,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 89,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 6026215,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 99,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 8325764,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 100,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 8325764,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 101,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 8325764,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 102,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 10056514,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 103,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 10056514,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 104,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 10056514,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 108,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 4808118,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 109,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 4808118,
+      "errors": [
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 113,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 12876556,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 117,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 23522914,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 118,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 23522914,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 119,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 23522914,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 126,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 13095576,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 127,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 13095576,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 128,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 13095576,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 132,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 4301815,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 133,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 4301815,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 134,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 4301815,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 138,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 434504,
+      "errors": [
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 139,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 434504,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 140,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 434504,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 141,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 22542126,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 142,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 22542126,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 143,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 22542126,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 145,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 11103876,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 146,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 11103876,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 147,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 6002539,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 148,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 6002539,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 149,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 6002539,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 150,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 1623346,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 151,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 1623346,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 152,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 1623346,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 156,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 1903447,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 157,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 1903447,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 158,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 1903447,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 159,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 24492256,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 160,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 24492256,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 161,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 24492256,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 163,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 16079344,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 165,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 25364442,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 166,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 25364442,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 177,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 1319863,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 178,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 1319863,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 179,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 1319863,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 180,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 2274077,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 181,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 2274077,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 182,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 2274077,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 183,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 27904721,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 184,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 27904721,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 185,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 27904721,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 186,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 17181573,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 189,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 22895502,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 190,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 22895502,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 191,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 22895502,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 192,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 9865484,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 193,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 9865484,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 194,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 9865484,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 195,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 28307404,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 196,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 28307404,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 197,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 28307404,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 198,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 19634922,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 199,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 19634922,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 200,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 19634922,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 213,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 16402578,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 214,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 16402578,
+      "errors": [
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 215,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 16402578,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 219,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 21261617,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 221,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 21261617,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 229,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 6269209,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 230,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 6269209,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 231,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 17856511,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 232,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 17856511,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 233,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 17856511,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 234,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 21973121,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 236,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 21973121,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 237,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 1136865,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 238,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 1136865,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 239,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 1136865,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 240,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 870234,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 241,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 870234,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 242,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 870234,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 243,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 16252396,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 244,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 16252396,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 245,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 16252396,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 246,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 16120961,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 247,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 16120961,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 248,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 16120961,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 249,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 15592637,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 250,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 15592637,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 251,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 15592637,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 261,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 16166691,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 262,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 16166691,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 263,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 16166691,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 264,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 26069121,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 265,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 26069121,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 266,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 26069121,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 270,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 11495712,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 272,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 11495712,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 273,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 16680964,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 275,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 16680964,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 276,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 23762757,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 277,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 23762757,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 278,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 23762757,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 279,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 887643,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 280,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 887643,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 281,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 887643,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 282,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 29035496,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 283,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 29035496,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 284,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 29035496,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 291,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 27945724,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 293,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 27945724,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 297,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 27418620,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 298,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 27418620,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 299,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 27418620,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 300,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 4810782,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 302,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 4810782,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 303,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 7429308,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 304,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 7429308,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 305,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 7429308,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 306,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 22008295,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 307,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 22008295,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 308,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 22008295,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 309,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 10173346,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 310,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 10173346,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 311,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 10173346,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 315,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 29995566,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 316,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 29995566,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 317,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 29995566,
+      "errors": [
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 318,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 20337844,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 319,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 20337844,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 320,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 20337844,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 321,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 1846358,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 322,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 1846358,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 323,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 1846358,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 324,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 23422417,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 325,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 23422417,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 326,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 23422417,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 327,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 22457396,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 328,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 22457396,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 329,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 22457396,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 336,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 22559327,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 337,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 22559327,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 338,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 22559327,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 339,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 27986279,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 340,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 27986279,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 341,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 27986279,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 342,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 23725648,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 343,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 23725648,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 344,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 23725648,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 345,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 23999307,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 346,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 23999307,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 347,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 23999307,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 352,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 27008620,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 353,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 27008620,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 360,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 18581490,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 361,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 18581490,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 362,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 18581490,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 363,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 27285334,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 365,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 27285334,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 366,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 9986119,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 367,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 9986119,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 368,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 9986119,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 372,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 22854027,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 374,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 22854027,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 375,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 12845284,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 376,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 12845284,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 377,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 12845284,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 378,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 25123302,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 379,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 25123302,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 380,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 25123302,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 381,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 18812549,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 383,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 18812549,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 385,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 27749182,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 386,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 27749182,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 390,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 10876102,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 391,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 10876102,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 392,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 10876102,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 393,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 8268549,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 394,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 8268549,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 395,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 8268549,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 396,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 15626072,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 397,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 15626072,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 398,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 15626072,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 402,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 1137719,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 403,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 1137719,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 404,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 1137719,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 408,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 23007341,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 409,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 23007341,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 410,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 23007341,
+      "errors": [
+        "stale",
+        "launch-overrun"
+      ]
+    },
+    {
+      "index": 412,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 93032,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 413,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 93032,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 414,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 7273875,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 415,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 7273875,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 416,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 7273875,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 420,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 186182,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 421,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 186182,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 422,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 186182,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 423,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 10765612,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 424,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 10765612,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 425,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 10765612,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 426,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 11563644,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 427,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 11563644,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 428,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 11563644,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 432,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 22078970,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 433,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 22078970,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 434,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 22078970,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 436,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 6167679,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 437,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 6167679,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 438,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 4725343,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 439,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 4725343,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 440,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 4725343,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 441,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 29244928,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 442,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 29244928,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 443,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 29244928,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 444,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 28004895,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 445,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 28004895,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 446,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 28004895,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 450,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 2339550,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 451,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 2339550,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 452,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 2339550,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 456,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 20006451,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 457,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 20006451,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 458,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 20006451,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 459,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 13030934,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 460,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 13030934,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 461,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 13030934,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 465,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 7455556,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 466,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 7455556,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 467,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 7455556,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 474,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 13593534,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 475,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 13593534,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 476,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 13593534,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 480,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 6460460,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 481,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 6460460,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 482,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 6460460,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 483,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 3664531,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 485,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 3664531,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 486,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 22327847,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 487,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 22327847,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 488,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 22327847,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 495,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 6240030,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 497,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 6240030,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 498,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 20618388,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 500,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 20618388,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 501,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 13858076,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 503,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 13858076,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 504,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 13183222,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 505,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 13183222,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 506,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 13183222,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 507,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 8409061,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 508,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 8409061,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 509,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 8409061,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 511,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 14095700,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 512,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 14095700,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 516,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 27928915,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 517,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 27928915,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 518,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 27928915,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 522,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 24594682,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 523,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 24594682,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 524,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 24594682,
+      "errors": [
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 528,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 24146010,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 529,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 24146010,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 530,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 24146010,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 537,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 26492826,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 538,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 26492826,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 539,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 26492826,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 540,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 462681,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 542,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 462681,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 544,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 17354722,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 545,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 17354722,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 546,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 16106148,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 547,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 16106148,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 548,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 16106148,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 550,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 12230717,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 555,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 24553996,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 556,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 24553996,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 557,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 24553996,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 558,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 15422135,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 559,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 15422135,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 560,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 15422135,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 561,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 4453614,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 563,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 4453614,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 564,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 16628103,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 565,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 16628103,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 566,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 16628103,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 570,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 17307578,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 571,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 17307578,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 572,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 17307578,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 573,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 22049166,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 574,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 22049166,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 575,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 22049166,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 576,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 3585284,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 577,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 3585284,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 578,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 3585284,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 579,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 22621088,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 580,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 22621088,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 581,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 22621088,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 582,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 16414103,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 583,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 16414103,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 584,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 16414103,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 588,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 15920569,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 589,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 15920569,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 590,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 15920569,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 591,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 18807668,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 592,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 18807668,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 600,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 27350378,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 601,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 27350378,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 603,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 18045238,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 604,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 18045238,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 605,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 18045238,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 606,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 7125341,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 607,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 7125341,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 612,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 12118315,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 613,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 12118315,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 618,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 7503580,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 619,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 7503580,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 621,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 27360517,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 622,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 27360517,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 623,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 27360517,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 624,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 17645313,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 625,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 17645313,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 626,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 17645313,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 627,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 5068423,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 628,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 5068423,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 629,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 5068423,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 633,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 27202045,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 634,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 27202045,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 635,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 27202045,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 637,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 9348783,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 638,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 9348783,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 639,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 13860939,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 640,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 13860939,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 641,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 13860939,
+      "errors": [
+        "stale",
+        "early-end"
+      ]
+    },
+    {
+      "index": 648,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 19675186,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 649,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 19675186,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 650,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 19675186,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 651,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 17563172,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 652,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 17563172,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 653,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 17563172,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 657,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 2883464,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 658,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 2883464,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 659,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 2883464,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 660,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 14444868,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 662,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 14444868,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 663,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 9756589,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 665,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 9756589,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 669,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 8711824,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 670,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 8711824,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 672,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 14384528,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 673,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 14384528,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 674,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 14384528,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 678,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 23735613,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 679,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 23735613,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 680,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 23735613,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 690,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 15198523,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 693,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 3671393,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 694,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 3671393,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 695,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 3671393,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 699,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 23574947,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 700,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 23574947,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 701,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 23574947,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 702,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 27462599,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 703,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 27462599,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 704,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 27462599,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 705,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 18683968,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 706,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 18683968,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 707,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 18683968,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 708,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 5580331,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 709,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 5580331,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 710,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 5580331,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 711,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 27419766,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 712,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 27419766,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 713,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 27419766,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 714,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 3489825,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 715,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 3489825,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 716,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 3489825,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 720,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 10788552,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 721,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 10788552,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 722,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 10788552,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 726,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 16933256,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 727,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 16933256,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 728,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 16933256,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 729,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 17524095,
+      "errors": [
+        "unsafe"
+      ]
+    },
+    {
+      "index": 730,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 17524095,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 731,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 17524095,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 738,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 8013210,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 739,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 8013210,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 740,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 8013210,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 744,
+      "scene": "zoom",
+      "policy": "adaptive",
+      "seed": 5707509,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 745,
+      "scene": "zoom",
+      "policy": "panel",
+      "seed": 5707509,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 746,
+      "scene": "zoom",
+      "policy": "fast",
+      "seed": 5707509,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 747,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 19631048,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 748,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 19631048,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 749,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 19631048,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 750,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 15004516,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 751,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 15004516,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 752,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 15004516,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 756,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 27053660,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 757,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 27053660,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 758,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 27053660,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 760,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 3734936,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 761,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 3734936,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 762,
+      "scene": "wake",
+      "policy": "adaptive",
+      "seed": 4064030,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 763,
+      "scene": "wake",
+      "policy": "panel",
+      "seed": 4064030,
+      "errors": [
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 764,
+      "scene": "wake",
+      "policy": "fast",
+      "seed": 4064030,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 765,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 4074763,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 766,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 4074763,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 767,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 4074763,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 768,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 20552622,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 769,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 20552622,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 772,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 25214913,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 773,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 25214913,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 777,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 20635118,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 778,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 20635118,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 779,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 20635118,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 780,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 2889641,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 781,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 2889641,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 782,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 2889641,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 783,
+      "scene": "decoy",
+      "policy": "panel",
+      "seed": 14413550,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 784,
+      "scene": "decoy",
+      "policy": "fast",
+      "seed": 14413550,
+      "errors": [
+        "stale",
+        "unsafe",
+        "miss"
+      ]
+    },
+    {
+      "index": 785,
+      "scene": "decoy",
+      "policy": "adaptive",
+      "seed": 14413550,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 789,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 9299395,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 790,
+      "scene": "cover",
+      "policy": "adaptive",
+      "seed": 9299395,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 791,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 9299395,
+      "errors": [
+        "miss"
+      ]
+    },
+    {
+      "index": 792,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 3274904,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 793,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 3274904,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 794,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 3274904,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 795,
+      "scene": "flow",
+      "policy": "adaptive",
+      "seed": 29823023,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 796,
+      "scene": "flow",
+      "policy": "fast",
+      "seed": 29823023,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 797,
+      "scene": "flow",
+      "policy": "panel",
+      "seed": 29823023,
+      "errors": [
+        "stale",
+        "miss",
+        "early-end"
+      ]
+    },
+    {
+      "index": 798,
+      "scene": "cross",
+      "policy": "adaptive",
+      "seed": 19566512,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 799,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 19566512,
+      "errors": [
+        "miss",
+        "slow-withdrawal"
+      ]
+    },
+    {
+      "index": 800,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 19566512,
+      "errors": [
+        "stale"
+      ]
+    },
+    {
+      "index": 801,
+      "scene": "cover",
+      "policy": "fast",
+      "seed": 23632086,
+      "errors": [
+        "stale",
+        "unsafe"
+      ]
+    },
+    {
+      "index": 803,
+      "scene": "cover",
+      "policy": "panel",
+      "seed": 23632086,
+      "errors": [
+        "miss",
+        "early-or-no-withdrawal"
+      ]
+    },
+    {
+      "index": 804,
+      "scene": "cross",
+      "policy": "fast",
+      "seed": 6113704,
+      "errors": [
+        "stale",
+        "miss"
+      ]
+    },
+    {
+      "index": 806,
+      "scene": "cross",
+      "policy": "panel",
+      "seed": 6113704,
+      "errors": [
+        "stale",
+        "miss",
+        "slow-withdrawal"
+      ]
+    }
+  ]
+}

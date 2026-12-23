@@ -1,0 +1,58 @@
+{
+  "id": "pulse-world-09",
+  "seed": 908177,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "steps": 64,
+  "tickMs": 16,
+  "sampling": {
+    "observations": 13,
+    "minGap": 2,
+    "maxGap": 8
+  },
+  "data": {
+    "train": 768,
+    "validation": 192,
+    "test": 384,
+    "renderViews": [
+      "original",
+      "recolor",
+      "relocated"
+    ],
+    "cadence": [
+      "steady",
+      "switch",
+      "ramp",
+      "jitter"
+    ],
+    "screenOcclusionTicks": [
+      0,
+      5,
+      10,
+      20
+    ]
+  },
+  "models": [
+    "resnet-gated",
+    "resnet-gru",
+    "resnet-ltc",
+    "resnet-ltc-gdn",
+    "resnet-ltc-gdn-aux",
+    "resnet-ltc-no-memory"
+  ],
+  "epochs": 18,
+  "batch": 96,
+  "save": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "lr": 0.0015,
+  "criterion": "primary: first usable observation, 300ms missing penalty. Report phase/frequency error by horizon and post-occlusion recovery separately. All controls use identical images, observation budget and pre-captured path.",
+  "eval": "Fixed gap-4 paths for phase-only metrics; policy-conditioned holdout replay on identical 13-capture budget. Expected-rate controller uses model phase/frequency; occlusion uncertainty makes it retain last state and progressively shorten gap. Compare persistence and PLL.",
+  "heldout": "New seeds generated only after selection. C# own-window replay from distinct capture IDs is an external rendering check, not unseen application."
+}

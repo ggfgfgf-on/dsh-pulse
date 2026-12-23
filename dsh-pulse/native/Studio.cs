@@ -1,0 +1,605 @@
+using System;
+using System.Linq;
+using System.IO;
+using System.Text;
+using System.Drawing;
+using System.Diagnostics;
+using System.Globalization;
+using System.Windows.Forms;
+using System.Speech.Recognition;
+using System.Web.Script.Serialization;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+
+sealed partial class Studio : Form {
+    readonly bool useClock;
+    bool holdPreview;
+    int sequence, activeFrame; int[] previousFrame;
+    long startedAt, refill; double credit=3; int requestedPeriod=125;
+    bool AllowFrame(long now){
+        if(!useClock)return true;
+        credit=Math.Min(3,credit+Math.Max(0,now-refill)/80.0);refill=now;
+        if(credit<.999999)return false;credit-=1;return true;
+    }
+    readonly bool online;
+    readonly JavaScriptSerializer json=new JavaScriptSerializer{MaxJsonLength=8*1024*1024};
+    readonly Stopwatch time=Stopwatch.StartNew();
+    readonly Timer tick=new Timer{Interval=16};
+    readonly ComboBox sources=new ComboBox(), items=new ComboBox();
+    readonly PictureBox image=new PictureBox();
+    readonly TextBox input=new TextBox();
+    readonly CheckBox cloud=new CheckBox(), share=new CheckBox(), mic=new CheckBox(), identityPreview=new CheckBox();
+    readonly Label info=new Label(), telemetry=new Label(), tip=new Label(), title=new Label(), request=new Label(), voice=new Label();
+    readonly Button commit=new Button(),back=new Button();
+    readonly WarmRead warm=new WarmRead();
+    bool verifying;
+    readonly Arena arena=new Arena();
+    SpeechRecognitionEngine speech;
+    readonly Label sensing=new Label();
+    Surface win; Bitmap last; Point? marker;
+    List<Surface.Target> rows=new List<Surface.Target>();
+    Surface.Target pending; string argument="", goal="", mode="lab", stage="idle", receipt="";
+    volatile int id; volatile bool closing;
+    int turns, modelMs=-1; bool waiting, grabbing, applying, reading, heardActive;
+    int[] fingerprint; long askTime, nextGrab, deadline, lastStatus;
+    readonly Color dark=Color.FromArgb(24,41,61), accent=Color.FromArgb(11,115,103);
+    static string TrimText(string text,int max){return text.Length>max?text.Substring(0,max-1)+"…":text;}
+    void Put(Control c,int x,int y,int w,int h,string label){
+        c.SetBounds(x,y,w,h);c.Text=label;Controls.Add(c);
+        var l=c as Label; if(l!=null){l.TextAlign=ContentAlignment.MiddleLeft;l.AutoEllipsis=true;l.UseMnemonic=false;}
+    }
+    void ButtonAt(Button b,int x,int y,int w,string label,Action handler,bool primary){
+        b.FlatStyle=FlatStyle.Flat; b.FlatAppearance.BorderSize=0;
+        b.BackColor=primary?accent:Color.FromArgb(226,234,242); b.ForeColor=primary?Color.White:dark;
+        b.Click+=(s,e)=>handler();Put(b,x,y,w,34,label);
+    }
+    void Btn(int x,int y,int w,string label,Action handler){ButtonAt(new Button(),x,y,w,label,handler,false);}
+    void Send(object e){if(!closing)lock(json)Console.WriteLine(json.Serialize(e));}
+    void Status(string text,string next){
+        info.Text=text; stage=next;
+        Send(new {kind="state",mode=mode,stage=stage,mic=speech!=null,
+            binding=useClock && win!=null ? win.AudioOwner() : null});
+    }
+    public Studio(bool dsh,bool clock=false,bool precise=false){
+        online=dsh;useClock=clock; Text="Pulse   /   实时操控"; StartPosition=FormStartPosition.CenterScreen;
+        Font=new Font("Microsoft YaHei UI",10); ForeColor=dark;BackColor=Color.FromArgb(247,249,252);
+        ClientSize=new Size(726,712); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false;
+        KeyPreview=true; AutoScaleMode=AutoScaleMode.None;
+        title.Font=new Font(Font.FontFamily,15,FontStyle.Bold);Put(title,18,10,300,36,"Pulse    实时操控");
+        Put(mic,342,12,136,30,"本地中文语音");
+        ButtonAt(back,490,10,98,"回到测试",Lab,false);
+        var stop=new Button(); ButtonAt(stop,596,10,112,"停止  Esc",Stop,true);stop.BackColor=Color.FromArgb(177,55,55);
+        Put(sources,18,57,425,32,"");sources.DropDownStyle=ComboBoxStyle.DropDownList;
+        sources.SelectedIndexChanged+=(s,e)=>{
+            if(win==null || sources.SelectedItem==win)return;
+            Lab();Status("已切换选择，旧预览和分镜已清除。请点「仅预览所选窗口」。","select");
+        };
+        Btn(453,54,105,"列出窗口",ListWindows);Btn(566,54,142,"仅预览所选窗口",Bind);
+        image.SizeMode=PictureBoxSizeMode.Zoom;image.BackColor=Color.FromArgb(17,28,43);
+        Put(image,18,99,690,304,""); image.Paint+=(s,e)=>PaintMarker(e.Graphics);
+        SetupFollowPicker();
+        image.MouseDown+=(s,e)=>{
+            if(win!=null || arena.Enabled)return; float k=image.Height/320f;
+            int x=(int)((e.X-(image.Width-k*640)/2)/k); if(x>=0 && x<640)arena.Click(new Point(x,(int)(e.Y/k)));
+        };
+        Put(telemetry,18,405,690,30,"");telemetry.ForeColor=accent;
+        Put(sensing,18,405,690,30,"");sensing.ForeColor=accent;sensing.Visible=false;sensing.BringToFront();
+        Put(items,18,442,336,30,"");items.DropDownStyle=ComboBoxStyle.DropDownList;
+        Btn(364,439,98,"读控件",delegate{Read(false);});
+        Btn(474,439,111,"跟踪绿色",delegate{LocalTrack(true);});Btn(596,439,112,"跟踪橙色",delegate{LocalTrack(false);});
+        Put(cloud,18,478,240,30,"模型规划（文字与控件名）");
+        Put(share,268,478,245,30,"附图（交给 DSH 保存并发送）");
+        Put(voice,514,478,194,30,"");voice.ForeColor=accent;
+        cloud.Enabled=dsh; share.Enabled=false;
+        Put(identityPreview,18,508,200,30,"只读核对记录（实验）");identityPreview.Visible=false;
+        cloud.CheckedChanged+=(s,e)=>{mic.Checked=false;Stop();share.Enabled=cloud.Checked && !identityPreview.Checked;if(!cloud.Checked)share.Checked=false;
+            Status(identityPreview.Checked?(cloud.Checked?"模型只判断核对意图。发送输入文字、状态、控件类型和临时引用，不附图。":"仅在本地核对所选记录。") :
+                cloud.Checked?"模型模式 · 口述或输入的非本地命令及控件名会发送给当前会话模型。":"仅本地操作。","idle");};
+        identityPreview.CheckedChanged+=(s,e)=>IdentityChanged();
+        items.SelectedIndexChanged+=(s,e)=>{
+            if(!identityPreview.Checked || items.SelectedIndex<0)return;
+            Cut();Status("已改选，尚未核对。输入「核对所选记录」查看本次结果。","identity-selected");
+        };
+        share.CheckedChanged+=(s,e)=>Stop(); mic.CheckedChanged+=(s,e)=>ToggleVoice();
+        Put(tip,18,508,690,30,"");
+        Put(input,18,545,573,31,"");input.MaxLength=360;
+        ButtonAt(new Button(),601,541,107,"发送  ↵",delegate{Submit(input.Text);},true);
+        input.KeyDown+=(s,e)=>{ if(e.KeyCode==Keys.Enter){e.SuppressKeyPress=true; Submit(input.Text);} };
+        KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Escape){Stop();e.SuppressKeyPress=true;}};
+        Put(request,18,582,550,63,"");request.ForeColor=dark;
+        ButtonAt(commit,571,596,137,"确认这一步",Approve,true);commit.Enabled=false;commit.TabStop=true; commit.KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Enter)e.SuppressKeyPress=true;};
+        Put(info,18,652,690,48,""); info.ForeColor=accent;
+        if(clock && precise)alarm=new PreviewAlarm(()=>Post(()=>PollPreview(true)));
+        tick.Tick+=(s,e)=>Step(); FormClosing+=(s,e)=>{closing=true;ClearFollow();DropStory();id++;tick.Stop();if(alarm!=null){alarm.Shutdown();alarm=null;}Quiet();ReleaseSpeech();};
+        FormClosed+=(s,e)=>{tick.Dispose();image.Image=null;if(last!=null) last.Dispose();arena.Dispose();};
+        Shown+=(s,e)=>{Lab();tick.Start(); Send(new{kind="ready"}); Task.Run((Action)ReadPipe);};
+    }
+    void Post(Action a){if(!closing && IsHandleCreated)try{BeginInvoke(a);}catch(InvalidOperationException){}}
+    void ReadPipe(){
+        try {
+            var parser=new JavaScriptSerializer(); string line;
+            while((line=Console.ReadLine())!=null){
+                var packet=parser.Deserialize<Dictionary<string,object>>(line);
+                Post(delegate{Accept(packet);});
+            }
+        }catch(Exception){}
+        Post(Close);
+    }
+    // Optional hooks keep the stand-alone instrumentation builds independent.
+    partial void DropStory();
+    partial void StoryStatus();
+    partial void StoryRequest(Dictionary<string,object> data);
+    partial void StoryPreview(int[] grid,double acquired,int generation);
+    partial void FollowCommand(Dictionary<string,object> packet);
+    partial void FollowPreview(Bitmap frame,double acquired);
+    partial void FollowTick();
+    partial void FastClockLost();
+    partial void SetupFollowPicker();
+    partial void SetFollowPreview(bool enabled);
+    partial void FollowAcquiring(double acquired);
+    partial void PaintFollow(Graphics g);
+    partial void ClearFollow();
+    void Cut(){
+        SetFollowPreview(false);
+        ClearFollow();
+        DropStory();
+        sensing.Visible=false;
+        Quiet();
+        activeFrame=0;previousFrame=null;requestedPeriod=125;
+        id++; warm.Cancel(); heardActive=false; Send(new{kind="cut",id=id}); waiting=false;pending=null;commit.Enabled=false;
+        recordRequest=null;
+        commit.Text="确认这一步";request.Text="";marker=null;deadline=0;fingerprint=null;image.Invalidate();
+    }
+    void Stop(){
+        Cut();arena.Clear();heardActive=false;goal="";receipt="";
+        Status("动作已停。"+(speech!=null?" 仍在监听，请取消语音勾选关麦。":" 麦克风已关。")+(win!=null?" 已撤销跟随和分镜。重新跟随前请再点「仅预览所选窗口」。":""),"stopped");
+    }
+    void Reset(){
+        mic.Checked=false;Stop();win=null;mode="lab";image.Image=null;rows.Clear();items.Items.Clear();
+        identityPreview.Checked=false;identityPreview.Visible=false;tip.SetBounds(18,508,690,30);
+        if(last!=null)last.Dispose();last=null;
+        if(share.Checked)share.Checked=false; if(cloud.Checked)cloud.Checked=false;
+    }
+    void Lab(){
+        Reset();back.Text="回到测试";image.Image=arena.Frame;
+        tip.Text="离线测试：追绿色、换橙色、快一点、慢一点、停。也可用鼠标点选绿色圆盘。";
+        Status(online?"默认离线。勾选模型规划后，其他自然语言指令交给当前会话模型。":"独立离线模式。通过 DSH 的 /pulse 使用模型规划。","idle");
+    }
+    void LocalTrack(bool green){if(win!=null){Cut();Status("请先回到测试。","idle");return;}Cut();arena.Track(green);Status(green?"像素跟踪 · 绿色":"像素跟踪 · 橙色","tracking");}
+    void ListWindows(){
+        if(win!=null)Lab();else Cut();
+        sources.Items.Clear();foreach(var w in Surface.List()) sources.Items.Add(w);
+        Status("请选择要在本地采集的窗口，然后点仅预览所选窗口。","select");
+    }
+    void Bind(){
+        Cut();var w=sources.SelectedItem as Surface;
+        if(w==null){Status("先列出窗口并选择一个目标。","idle");return;}
+        Reset();back.Text="断开预览";win=w;mode="window";nextGrab=0;
+        identityPreview.Visible=true;tip.SetBounds(224,508,484,30);
+        SetFollowPreview(true);
+        tip.Text=useClock?"uniform precise 预览：回 DSH 输入 /pulse flash 红色圆形":"选控件后：滚动到 65%、连续下翻、点击、填写内容。Esc 停止。";
+        Status(useClock?"仅看画面，无需读控件。回 DSH 输入 /pulse follow find 蓝色方块，或拖框后用 /pulse follow visual。Esc 停止。":"仅本地预览 · "+w+"。已关麦。","preview");
+    }
+    void PaintMarker(Graphics g){
+        PaintFollow(g);
+        var pic=image.Image;if(pic==null)return; var p=win==null ? arena.Cursor : marker; if(!p.HasValue)return;
+        float k=Math.Min(image.Width/(float)pic.Width,image.Height/(float)pic.Height);
+        float x=(image.Width-k*pic.Width)/2+p.Value.X*k,y=(image.Height-k*pic.Height)/2+p.Value.Y*k;
+        using(var pen=new Pen(Color.White,2)){ g.DrawEllipse(pen,x-16,y-16,32,32);g.DrawLine(pen,x-21,y,x-10,y);g.DrawLine(pen,x+10,y,x+21,y); }
+    }
+    PreviewAlarm alarm;
+    // The explicit fast lease owns the cadence only until its deadline or a cut.
+    int fastRate,fastSlot,fastLimit,fastStride=1,fastTaken;long fastStart,fastSensor;
+    void SetFastStride(int rate){
+        if(fastRate!=60||rate!=15&&rate!=30&&rate!=60)return;
+        fastStride=60/rate;requestedPeriod=(int)Math.Round(1000.0/rate);
+        fastSlot=fastTaken+fastStride;nextGrab=fastStart+(fastSlot*1000L+59)/60;
+        WakePreview();
+    }
+    void FastClock(int hz,int seconds=0){
+        if(fastRate==0&&hz==0)return;
+        fastRate=hz;fastLimit=hz*seconds;activeFrame=0;fastSlot=0;fastStart=time.ElapsedMilliseconds;
+        fastStride=1;fastTaken=0;
+        fastSensor=fastStart+80;
+        nextGrab=fastStart+(hz==0?80:0);requestedPeriod=hz==0?80:(int)Math.Round(1000.0/hz);
+        WakePreview();
+    }
+    void WakePreview(){
+        if(alarm==null || win==null || closing || grabbing || holdPreview)return;
+        double remain=nextGrab-time.Elapsed.TotalMilliseconds;
+        if(!alarm.Arm(Math.Max(.5,remain))){
+            alarm.Shutdown();alarm=null;
+            if(fastRate>0)FastClockLost();
+            Status("高精度计时器失效，已恢复普通预览。","timer-fallback");
+        }
+    }
+    void PollPreview(bool woke){
+        if(win==null || closing || grabbing || holdPreview)return;
+        long now=time.ElapsedMilliseconds;
+        if(now<nextGrab){if(woke)WakePreview();return;}
+        if(fastRate>0){
+            if(fastSlot>=fastLimit||(now-fastStart)*fastRate>=fastLimit*1000L)return;
+            // Skip missed slots instead of scheduling a catch-up burst.
+            // An opt-in scene uses the lease clock directly. The second confirmation
+            // starts no earlier than 55 ms. Give its predecessor up to 87 ms to finish.
+            if(follow!=null&&follow.even&&fastSlot==1&&follow.samples==1&&follow.shown<=0&&now<fastStart+87){
+                nextGrab=fastStart+87;WakePreview();return;
+            }
+            int lead=follow!=null&&follow.even?29:0;
+            fastTaken=Math.Max(fastSlot,(int)((now-fastStart+lead)*fastRate/1000));
+            if(fastTaken>=fastLimit)return;
+            fastSlot=fastTaken+fastStride;
+            nextGrab=fastStart+(fastSlot*1000L+fastRate-1)/fastRate-lead;
+            startedAt=now;activeFrame=0;Grab();return;
+        }
+        if(!AllowFrame(now)){
+            nextGrab=now+Math.Max(1L,(long)Math.Ceiling((1-credit)*80));
+            WakePreview();return;
+        }
+        startedAt=now;activeFrame=0;nextGrab=now+125;Grab();
+    }
+    void Step(){
+        FollowTick();
+        long now=time.ElapsedMilliseconds; if(pending!=null)commit.Text="确认  "+Math.Max(0,(deadline-now+999)/1000)+" s";
+        if(deadline!=0 && now>deadline){
+            if(identityPreview.Checked)PauseRecord(waiting?"模型响应超时":"本次核对结果已失效");
+            else{Stop();Status("指令已过期，请重新下达。","expired");}
+        }
+        if(win==null){arena.Tick();image.Invalidate();}
+        else PollPreview(false);
+        if(now-lastStatus>=250){
+            lastStatus=now;string stats=win==null?arena.Summary():"本地窗口  ·  "+TrimText(win.ToString(),31)+"   ·   "+
+                (identityPreview.Checked?items.Items.Count+" 个记录控件":rows.Count+" 个可用控件");
+            telemetry.Text=stats+(useClock && win!=null?" · " + requestedPeriod + " ms" + (alarm!=null?" · 精准":""):"")+(modelMs>=0?"    首指令 "+modelMs+" ms":"");
+            StoryStatus();
+        }
+    }
+    async void Grab(){
+        grabbing=true;var w=win; int generation=id;double acquired=ClockMs();
+        FollowAcquiring(acquired);
+        try {
+            var frame=await Task.Run(()=>w.Grab());
+            if(closing||holdPreview||win!=w||generation!=id){frame.Dispose();return;}
+            var old=last;last=frame;image.Image=last;if(old!=null)old.Dispose();
+            if(useClock&&generation==id&&fastRate>0){
+                FollowPreview(frame,acquired);
+                // Do not grant extra frames to the story or sensor subscriptions.
+                if(startedAt<fastSensor||!AllowFrame(startedAt))return;
+                fastSensor=fastStart+((startedAt-fastStart)/80+1)*80;
+            }
+            var grid=(useClock || fingerprint!=null)?Pixels.Fingerprint(frame):null;
+            if(useClock && generation==id){
+                StoryPreview(grid,acquired,generation);
+                if(fastRate==0)FollowPreview(frame,acquired);
+                var delta=previousFrame==null?0:Pixels.Delta(previousFrame,grid);previousFrame=grid;
+                long now=time.ElapsedMilliseconds; activeFrame=++sequence;
+                Send(new{kind="observe",seq=sequence,id=id,ms=now,delta=delta,pending=waiting||applying||reading||pending!=null,
+                    workMs=now-startedAt,requestedPeriod,precise=alarm!=null,grid=Light(grid),acquired,sent=ClockMs()});
+            }
+            if(fingerprint!=null && Pixels.Delta(fingerprint,grid)>.09){
+                bool retry=waiting && cloud.Checked && turns<3;Cut();
+                if(retry){Status("画面突变，丢弃旧计划并重新观察。","refresh"); Read(true);}
+                else Status("画面变化，旧计划已作废。","stale");
+            }
+        } catch(Exception e){if(!closing && win==w){Lab();Status("已断开："+e.Message,"error");}}
+        finally{grabbing=false;WakePreview();}
+    }
+    async void Read(bool model){
+        if(identityPreview.Checked){CheckRecord(true,null,false);return;}
+        if(win==null){ if(model) Ask(); else Status("请先选择窗口并预览。","idle");return; }
+        if(reading || applying){Status("上次读取或操作尚未结束，请稍后重试。","busy");return;}
+        Cut(); int stamp=id;var w=win;reading=true;
+        Status("正在读取目标窗口，随时可停止。","reading");
+        try {
+            var result=await Task.Run(()=>w.Read());
+            if(closing || stamp!=id || win!=w)return;
+            rows=result;items.Items.Clear(); foreach(var item in rows)items.Items.Add(item);
+            if(rows.Count>0)items.SelectedIndex=0;
+            Status("已读取 "+rows.Count+" 个控件。只支持普通按钮、滚动区及非密码编辑框。","ready");
+            if(model) Ask();
+        }catch(Exception e){if(stamp==id)Status("无法读取控件："+e.Message,"error");}
+        finally{reading=false;}
+    }
+    void Ask(){
+        if(identityPreview.Checked){PauseRecord("不可使用普通操作规划");return;}
+        if(!online || !cloud.Checked || ++turns>3 || String.IsNullOrEmpty(goal)){Cut();Status("已达到本轮上限或模型规划关闭。","idle");return;}
+        if(win!=null && last==null){Status("等待首帧后重试。","wait");return;}
+        Cut();id++;waiting=true;askTime=time.ElapsedMilliseconds;deadline=time.ElapsedMilliseconds+20000;modelMs=-1;
+        if(win!=null) fingerprint=Pixels.Fingerprint(last);
+        var content=share.Checked?Pixels.Jpeg(win!=null?last:arena.Frame):null;
+        Send(new{kind="ask",id=id,text=goal,mode=mode,controls=rows.Select(x=>x.ToString()).ToArray(),
+            history=receipt,lab=win==null?(arena.Enabled?(arena.Green?"green":"orange"):"idle")+" speed "+arena.Speed:null,jpeg=content});
+        Status("模型规划中 · "+turns+"/3。可改口、输入新任务或停止。","planning");
+    }
+    void Submit(string raw){
+        var t=raw.Trim();if(t.Length==0)return;
+        if(t=="/pulse"||t.StartsWith("/pulse ",StringComparison.OrdinalIgnoreCase)){
+            info.Text="请把 /pulse 命令发到 DSH 聊天框。当前选区保留至原到期时间。";return;
+        }
+        if(t=="停"||t=="停止"||t=="暂停"||t=="stop"){Stop();return;}
+        if(applying){Cut();Status("已中断后续操作。待当前步骤返回再试。","busy");return;}
+        Cut();goal="";turns=0;receipt="";
+        if(identityPreview.Checked){CheckRecord(false,t,false);return;}
+        if(win==null){
+            if(new[]{"绿色","追绿色","跟踪绿色","换绿色","开始"}.Contains(t)){LocalTrack(true);return;}
+            if(new[]{"橙色","追橙色","跟踪橙色","换橙色"}.Contains(t)){LocalTrack(false);return;}
+            if(t=="快一点"||t=="慢一点"){arena.Speed=Math.Min(3,Math.Max(1,arena.Speed+(t=="快一点"?1:-1)));Status("速度 · "+arena.Speed,"speed");return;}
+        }else{
+            var x=items.SelectedItem as Surface.Target;
+            int pos;
+            if(t.StartsWith("滚动到")){
+                var percent=t.Substring(3).Trim().TrimEnd('%','％');
+                if(x==null || x.Op!="scroll" || !int.TryParse(percent,out pos) || pos<0 || pos>100){Status("先读控件并选择滚动区，输入：滚动到 65%","idle");return;}
+                Preview(x,"position:"+pos);return;
+            }
+            if(t=="连续上翻" || t=="连续下翻" || t=="点击" || t.StartsWith("填写 ") || t=="向下滚动" || t=="向上滚动"){
+                string op=t=="点击"?"press":t.StartsWith("填写 ")?"fill":"scroll";
+                string value=op=="fill"?t.Substring(3):t=="连续上翻"?"burst-up":t=="连续下翻"?"burst-down":op=="scroll"?(t=="向下滚动"?"down":"up"):"";
+                if(x==null || x.Op!=op){Status("先读控件并选中 "+op+" 类型的目标。","idle");return;}
+                Preview(x,value);return;
+            }
+        }
+        if(!cloud.Checked || !online){ Status("未匹配本地口令。自然语言需使用 /pulse 并勾选模型规划。","idle");return;}
+        goal=t;Read(true);
+    }
+    void Preview(Surface.Target row,string value){
+        if(identityPreview.Checked){PauseRecord("此模式不接受执行请求");return;}
+        Cut(); if(win==null || last==null || value.Length>160 || value.Any(Char.IsControl)){Status("无法预览该操作。","error");return;}
+        pending=row;argument=value;deadline=time.ElapsedMilliseconds+15000;
+        fingerprint=Pixels.Fingerprint(last);
+        request.Text=TrimText(win.ToString(),42)+"\r\n"+row+"  "+(row.Op=="scroll" && value.StartsWith("position:")?"到 "+value.Substring(9)+"%，最多 12 步 / 3 秒":row.Op=="scroll" && value.StartsWith("burst-") ? (value=="burst-down"?"向下":"向上")+"，最多 12 小步 / 3 秒" : value);
+        commit.Enabled=true;Status("仅预览 · 核对窗口、控件及完整内容。15 秒内确认或按 Esc 放弃。","review");
+    }
+    async void Approve(){
+        if(identityPreview.Checked || pending==null || applying || time.ElapsedMilliseconds>deadline){Stop();return;}
+        var row=pending; string value=argument;var w=win;var expected=fingerprint;long end=deadline; bool burst=row.Op=="scroll" && value.StartsWith("burst-");
+        if(!burst && (row+"  "+value).Length>48 && MessageBox.Show(this,w+"\n"+row+"\n"+value,"核对完整操作",MessageBoxButtons.OKCancel,MessageBoxIcon.Information,MessageBoxDefaultButton.Button2)!=DialogResult.OK){Stop();return;}
+        if(identityPreview.Checked || row!=pending || w!=win || time.ElapsedMilliseconds>end)return;
+        Cut();int stamp=id; applying=true;Status("正在复核并派发…","applying");
+        try {
+            string result=await Task.Run(delegate{
+                using(var frame=w.Grab()) if(Pixels.Delta(expected,Pixels.Fingerprint(frame))>.09)throw new Exception("目标画面已变");
+                if(row.Op=="scroll" && value.StartsWith("position:"))
+                    return w.ScrollTo(row,int.Parse(value.Substring(9)),()=>!closing && stamp==id && time.ElapsedMilliseconds<=end).ToString();
+                if(!burst)return w.Commit(row,value,()=>!closing && stamp==id && time.ElapsedMilliseconds<=end);
+                return w.ScrollSeries(row,value=="burst-down",()=>!closing && stamp==id);
+            });
+            if(stamp!=id || closing)return;
+            receipt+=row+" "+result+"; "; Status(result,"applied");items.Items.Clear();rows.Clear();
+            if(cloud.Checked && goal.Length>0 && turns<3){
+                await Task.Delay(250);
+                if(stamp!=id || closing)return;
+                applying=false;Read(true);
+            }
+        }catch(Exception e){if(stamp==id && !closing)Status("中止："+e.Message+"，请核实实际结果。","error");}
+        finally{applying=false;}
+    }
+    async void ModelPreview(Surface.Target row,string value){
+        if(verifying || win==null || fingerprint==null){Stop();Status("复核忙，请重试。","busy");return;}
+        int stamp=id;var w=win;waiting=false;verifying=true;
+        try{
+            bool used=await warm.Verify(w,stamp,row,fingerprint,()=>stamp==id && !closing && win==w && time.ElapsedMilliseconds<=deadline);
+            if(stamp!=id || closing)return;
+            long readyMs=time.ElapsedMilliseconds-askTime;
+            Preview(row,value);
+            if(pending!=null){
+                Send(new{kind="verified",ms=readyMs,reused=used});
+                Status((used?"已复用预读":"已重新取样")+" · "+readyMs+" ms · 15 秒内确认，或按 Esc 放弃。","review");
+            }
+        }catch(Exception ex){ if(stamp==id && !closing){ Cut();Status("预览校验失败："+ex.Message,"stale"); } }
+        finally{verifying=false;}
+    }
+    void Accept(Dictionary<string,object> data){
+        string k=(string)data["kind"]; if(k=="stop"){Stop();return;}
+        if(k.StartsWith("follow-",StringComparison.Ordinal)){FollowCommand(data);return;}
+        if(k.StartsWith("story-",StringComparison.Ordinal)){
+            if(holdPreview){
+                if(k!="story-drop")Send(new{kind="story-error",id,source=data["source"],message="短闪观察占用预览。请等它结束，或停止后重新选窗预览。"});
+                return;
+            }
+            StoryRequest(data);return;
+        }
+        if(k=="sensing"){
+            if(online && Convert.ToInt32(data["id"])==id) {
+                sensing.Text=(string)data["text"];sensing.Visible=sensing.Text.Length>0;
+            }
+            return;
+        }
+        if(k=="sample-labels"){if(online && Convert.ToInt32(data["id"])==id)SampleLabels((string)data["nonce"]);return;}
+        if(k=="speak"){
+            if(online && Convert.ToInt32(data["id"])==id)Speak((string)data["text"]);
+            Send(new{kind="speech-ack",id,nonce=(string)data["nonce"],started=online && Convert.ToInt32(data["id"])==id && speaker!=null});
+            return;
+        }
+        if(k=="period"){
+            if(fastRate!=0||!useClock || win==null || activeFrame<=0 || time.ElapsedMilliseconds-startedAt>125 || Convert.ToInt32(data["id"])!=id || Convert.ToInt32(data["seq"])!=activeFrame)return;
+            int period=Convert.ToInt32(data["interval"]);if(period<32||period>160)return;
+#if CLOCK_CHECK
+            Send(new{kind="applied-period",interval=period});
+#endif
+            activeFrame=0;requestedPeriod=period;nextGrab=startedAt+period;WakePreview();return;
+        }
+        if(time.ElapsedMilliseconds>deadline || !waiting || !cloud.Checked || Convert.ToInt32(data["id"])!=id)return;
+        if(identityPreview.Checked){RecordReply(k,data);return;}
+        if(k=="warm"){ if(win!=null && !verifying && warm.TryWarm(win,id))Send(new{kind="prefetch-began",id=id}); return; }
+        if(k=="latency"){modelMs=Convert.ToInt32(data["ms"]);return;}
+        if(k=="error"){Stop();Status((string)data["text"],"error");return;}
+        if(k!="line")return;
+        var line=(string)data["line"];string[] a=line.Split(new[]{' '},3);int n,x,y;
+        if(line=="done"){ waiting=false;deadline=0;fingerprint=null;Status("本轮结束 · 已派发项目请核对实际结果。","done");return;}
+        if(line=="refresh"){Cut();Read(true);return;}
+        if(line.StartsWith("say ")){request.Text=line.Substring(4);return;}
+        if(win==null && (line=="track green"||line=="track orange")){arena.Track(line=="track green");return;}
+        if(win==null && a[0]=="speed" && a.Length==2 && int.TryParse(a[1],out n) && n>=1 && n<=3){arena.Speed=n;return;}
+        if(win!=null && a[0]=="point" && a.Length==3 && int.TryParse(a[1],out x) && int.TryParse(a[2],out y) && x>=0 && y>=0 && x<=999 && y<=999){
+            marker=new Point(x*(last.Width-1)/999,y*(last.Height-1)/999);image.Invalidate();return;
+        }
+        if(win!=null && a.Length>=2 && int.TryParse(a[1],out n) && n>0 && n<=rows.Count && rows[n-1].Op==a[0]){
+            if(a[0]=="press" && a.Length==2){ModelPreview(rows[n-1],"");return;}
+            if(a.Length==3 && (a[0]=="fill" || (a[0]=="scroll" && (a[2]=="up" || a[2]=="down")))){ModelPreview(rows[n-1],a[2]);return;}
+        }
+        Stop();Status("规划指令与当前场景不符，未执行。","error");
+    }
+    static SpeechRecognitionEngine Recognizer(bool dictation){
+        var engine=new SpeechRecognitionEngine(new CultureInfo("zh-CN"));
+        try{
+            var grammar=new GrammarBuilder{Culture=engine.RecognizerInfo.Culture};
+            grammar.Append(new Choices("停止","暂停","停","开始","绿色","橙色","换橙色","换绿色","追绿色","追橙色","跟踪绿色","跟踪橙色","慢一点","快一点","点击","连续上翻","连续下翻","向上滚动","向下滚动"));
+            engine.LoadGrammar(new Grammar(grammar){Name="commands",Priority=5});
+            if(dictation) engine.LoadGrammar(new DictationGrammar());
+            engine.EndSilenceTimeout=TimeSpan.FromMilliseconds(180);
+            engine.EndSilenceTimeoutAmbiguous=TimeSpan.FromMilliseconds(350);
+            return engine;
+        }catch{engine.Dispose();throw;}
+    }
+    void ReleaseSpeech(){
+        var old=speech;speech=null;voice.Text="";
+        if(old!=null){try{old.RecognizeAsyncCancel();old.Dispose();}catch{}}
+    }
+    void ToggleVoice(){
+        ReleaseSpeech(); Stop(); if(!mic.Checked){Status("麦克风已关闭。","idle");return;}
+        try {
+            var s=Recognizer(cloud.Checked);speech=s;
+            s.SpeechDetected+=(sender,e)=>Post(delegate{
+                if(speech!=s)return;
+                if(speaker!=null || time.ElapsedMilliseconds<echoUntil){heardActive=false;return;}
+                Cut();heardActive=true;voice.Text="听取中…";Status("插话已撤销旧规划和待确认动作。","voice");
+            });
+            s.SpeechHypothesized+=(sender,e)=>Post(delegate{
+                if(speech!=s || EchoGuard(e.Result.Text) || !heardActive)return;
+                if(e.Result.Text=="停"||e.Result.Text=="停止"||e.Result.Text=="暂停"){Stop();voice.Text="动作已停 · 仍在监听";}
+                else voice.Text="… "+e.Result.Text;
+            });
+            s.SpeechRecognized+=(sender,e)=>Post(delegate{
+                if(speech!=s || EchoGuard(e.Result.Text) || !heardActive)return; heardActive=false;
+                var t=e.Result.Text.Trim();voice.Text="监听中 · "+t;
+                if(t!="停" && t!="暂停" && t!="停止" && e.Result.Confidence<.55){Status("置信度不足，未执行。","uncertain");return;}
+                input.Text=TrimText(t,360);Submit(input.Text);
+            });
+            s.SpeechRecognitionRejected+=(sender,e)=>Post(delegate{if(speech==s){heardActive=false;voice.Text="未听清";}});
+            s.RecognizeCompleted+=(sender,e)=>Post(delegate{if(speech==s){mic.Checked=false;Status("监听已结束，请重新打开语音。","idle");}});
+            s.SetInputToDefaultAudioDevice();s.RecognizeAsync(RecognizeMode.Multiple);
+            voice.Text="正在监听";Status(cloud.Checked?"本地转写已开启；自然语言会发给当前模型。":"只识别本地固定口令，不发送录音。","listening");
+        }catch(Exception e){mic.Checked=false;Status("请检查中文语音包和麦克风："+e.Message,"error");}
+    }
+    static object Check(){
+        string speechResult="";
+        try{
+            using(var r=Recognizer(false)) using(var tts=new System.Speech.Synthesis.SpeechSynthesizer()) using(var wav=new MemoryStream()){
+                var zh=tts.GetInstalledVoices().First(v=>v.Enabled && v.VoiceInfo.Culture.Name=="zh-CN");
+                tts.SelectVoice(zh.VoiceInfo.Name); tts.SetOutputToWaveStream(wav);tts.Speak("停止");tts.SetOutputToNull();
+                wav.Position=0;r.SetInputToWaveStream(wav);var res=r.Recognize(TimeSpan.FromSeconds(3));speechResult=res==null?"no match":res.Text;
+            }
+        }catch(Exception ex){speechResult=ex.Message;}
+        using(var a=new Bitmap(640,320)) using(var b=new Bitmap(640,320)){
+            using(var g=Graphics.FromImage(b))g.Clear(Color.White);
+            double diff=Pixels.Delta(Pixels.Fingerprint(a),Pixels.Fingerprint(b));
+            if(diff<.99 || Pixels.Delta(Pixels.Fingerprint(a),Pixels.Fingerprint(a))!=0)throw new Exception("guard failed");
+            return new {contrast=diff,jpegOk=Pixels.Jpeg(a).StartsWith("/9j/"), synthesizedStop=speechResult};
+        }
+    }
+    [STAThread] public static void Main(string[] args){
+        Console.InputEncoding=new UTF8Encoding(false); Console.OutputEncoding=new UTF8Encoding(false);
+        string flag=args.Length>0?args[0]:"--offline";
+        if(flag=="--bench" || flag=="--check"){Console.WriteLine(new JavaScriptSerializer().Serialize(flag=="--bench" ? Arena.Bench() : Check()));return;}
+        Surface.SetProcessDPIAware();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+        bool precise=flag=="--dsh-precise",clock=flag=="--dsh-clock" || precise;
+        using(var gui=new Studio(flag=="--dsh" || clock,clock,precise))Application.Run(gui);
+    }
+}
+
+// Only the host binds process audio. Never include handles in model observations.
+sealed partial class Surface {
+    public object AudioOwner(){
+        try {
+            Check();
+            using(var p=Process.GetProcessById(pid))
+                return new {pid,birth=p.StartTime.ToUniversalTime().Ticks.ToString()};
+        }catch{return null;}
+    }
+}
+
+sealed partial class Studio {
+    bool samplingLabels;
+    async void SampleLabels(string nonce){
+        if(holdPreview || !useClock || identityPreview.Checked || win==null || nonce.Length!=36){
+            Send(new{kind="sample-labels",id,nonce,unavailable=true});return;
+        }
+        if(samplingLabels)return;
+        var w=win;int stamp=id;samplingLabels=true;double acquired=ClockMs();
+        try{
+            var targets=await Task.Run(()=>w.Read());
+            if(!closing && !holdPreview && stamp==id && win==w && !identityPreview.Checked){
+                Send(new{kind="sample-labels",id=stamp,nonce,acquired,sent=ClockMs(),count=targets.Count,
+                    labels=targets.Select(x=>x.Label).Where(t=>!string.IsNullOrEmpty(t)).Take(8).ToArray()});
+            }
+        }catch{if(!closing && stamp==id)Send(new{kind="sample-labels",id=stamp,nonce,unavailable=true});}
+        finally{samplingLabels=false;}
+    }
+    System.Speech.Synthesis.SpeechSynthesizer speaker;
+    long echoUntil;
+    string spoken="";
+    static double ClockMs(){return Stopwatch.GetTimestamp()*(1000.0/Stopwatch.Frequency);}
+    static double[] Light(int[] rgb){
+        var cells=new double[16];
+        for(int y=0;y<36;y++)for(int x=0;x<64;x++){
+            int c=rgb[y*64+x];
+            cells[y/9*4+x/16]+=(((c>>16)&255)*.299+((c>>8)&255)*.587+(c&255)*.114)/(144*255);
+        }
+        for(int i=0;i<cells.Length;i++)cells[i]=Math.Max(0,Math.Min(1,cells[i]));
+        return cells;
+    }
+    void Quiet(){
+        if(speaker==null)return;
+        var old=speaker;speaker=null;echoUntil=time.ElapsedMilliseconds+450;
+        try{old.SpeakAsyncCancelAll();old.Dispose();}catch{}
+    }
+    void Speak(string text){
+        if(String.IsNullOrWhiteSpace(text)||text.Length>300||closing)return;
+        Quiet();heardActive=false;
+        try{
+            var synth=new System.Speech.Synthesis.SpeechSynthesizer();speaker=synth;
+            var zh=synth.GetInstalledVoices().FirstOrDefault(v=>v.Enabled && v.VoiceInfo.Culture.Name=="zh-CN");
+            if(zh!=null)synth.SelectVoice(zh.VoiceInfo.Name);
+            spoken=text; synth.SetOutputToDefaultAudioDevice();
+            synth.SpeakCompleted+=(s,e)=>Post(delegate{
+                if(speaker!=synth)return;
+                Quiet();Status(e.Error==null?"播报结束。":"播报未完成。","speech-end");
+            });
+            synth.SpeakAsync(text);Status("正在本地播报 · Esc 停止。播报期间不接受语音操作。","speaking");
+        }catch{Quiet();Status("无法播报，请检查本机语音和输出设备。","speech-error");}
+    }
+    bool EchoGuard(string t){
+        if(speaker==null && time.ElapsedMilliseconds>=echoUntil)return false;
+        // A different utterance can interrupt playback, never execute a command.
+        if(speaker!=null && t.Length>0 && !spoken.Contains(t)){
+            Quiet();Status("已中断播报。请再说一次指令。","speech-interrupted");
+        }
+        heardActive=false;return true;
+    }
+}
+
+// A single reusable high-resolution alarm wakes the UI dispatcher. The regular
+// WinForms tick is a fallback only. Both routes use the same budget and deadline.
+sealed class PreviewAlarm : System.Threading.WaitHandle {
+    [System.Runtime.InteropServices.DllImport("kernel32.dll",EntryPoint="CreateWaitableTimerExW",SetLastError=true)]
+    static extern IntPtr Create(IntPtr attrs,IntPtr name,uint flags,uint access);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll",SetLastError=true)]
+    static extern bool SetWaitableTimer(Microsoft.Win32.SafeHandles.SafeWaitHandle timer,ref long due,int period,IntPtr callback,IntPtr state,bool resume);
+    readonly System.Threading.ManualResetEvent quit=new System.Threading.ManualResetEvent(false);
+    readonly System.Threading.Thread worker;
+    public PreviewAlarm(Action wake){
+        IntPtr handle=Create(IntPtr.Zero,IntPtr.Zero,2,0x100002);
+        if(handle==IntPtr.Zero)throw new NotSupportedException("本机不支持高精度计时，请去掉 precise 后重试。");
+        SafeWaitHandle=new Microsoft.Win32.SafeHandles.SafeWaitHandle(handle,true);
+        worker=new System.Threading.Thread(delegate(){
+            var waits=new System.Threading.WaitHandle[]{quit,this};
+            while(WaitAny(waits)==1)wake();
+        }){IsBackground=true};worker.Start();
+    }
+    public bool Arm(double delay){
+        long due=-Math.Max(1L,(long)(delay*10000));
+        return SetWaitableTimer(SafeWaitHandle,ref due,0,IntPtr.Zero,IntPtr.Zero,false);
+    }
+    public void Shutdown(){quit.Set();worker.Join();quit.Dispose();Close();}
+}

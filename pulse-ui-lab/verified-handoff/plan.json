@@ -1,0 +1,154 @@
+{
+ "build": "0.3.0-personal.2",
+ "base": "40fd7efe92a92ab43ee7d6bbe04f359eb91fdb87",
+ "scenes": {
+  "ok": [
+   "两次读回和流水相符",
+   "applied"
+  ],
+  "reordered": [
+   "两行交换位置",
+   "applied"
+  ],
+  "declined": [
+   "明确未写入",
+   "refused"
+  ],
+  "pending": [
+   "旧请求仍在处理",
+   "pending"
+  ],
+  "unknown": [
+   "目标值相符但无流水",
+   "unknown"
+  ],
+  "counter": [
+   "累加同值无归属",
+   "counter"
+  ],
+  "accepted": [
+   "手动采用后复核一次",
+   "baseline"
+  ],
+  "decline": [
+   "拒绝后重复选择",
+   "decline"
+  ],
+  "replaced": [
+   "同键同状态替换实例",
+   "identity"
+  ],
+  "duplicate": [
+   "同键出现两次",
+   "identity"
+  ],
+  "hidden": [
+   "透明遮挡层覆盖目标",
+   "identity"
+  ],
+  "foreign": [
+   "网页应用标识改变",
+   "binding"
+  ],
+  "alias": [
+   "适配器所属网站不符",
+   "binding"
+  ],
+  "earlier": [
+   "先前查询的回执",
+   "challenge"
+  ],
+  "copy": [
+   "其他操作的相同值",
+   "operation"
+  ],
+  "count": [
+   "变动次数与回执矛盾",
+   "effect"
+  ],
+  "clock": [
+   "过期的业务读回",
+   "age"
+  ],
+  "jump": [
+   "时钟向前跳变",
+   "clock"
+  ],
+  "late": [
+   "读回途中换人接管",
+   "owner"
+  ],
+  "aba": [
+   "选择前改值并恢复",
+   "version"
+  ],
+  "lost": [
+   "只有网页值相符",
+   "dom"
+  ],
+  "switch": [
+   "换会话后用旧选择",
+   "replay"
+  ],
+  "stop": [
+   "回执传输中停止",
+   "stop"
+  ],
+  "reload": [
+   "核验时重新载入文档",
+   "invalid"
+  ],
+  "moved": [
+   "打开提示后行重排",
+   "adopt"
+  ],
+  "change": [
+   "临近返回时网页改状态",
+   "conflict"
+  ],
+  "misroute": [
+   "临近返回时网页换路由",
+   "invalid"
+  ],
+  "delay": [
+   "读取期间首样本变旧",
+   "age"
+  ],
+  "input": [
+   "冒用模型入口发起核验",
+   "denied"
+  ],
+  "truncated": [
+   "列表超出可核对长度",
+   "identity"
+  ]
+ },
+ "seeds": [
+  50011,
+  50012,
+  50013,
+  50014
+ ],
+ "pilot": [
+  50000
+ ],
+ "limits": {
+  "ageMs": 350,
+  "uncertaintyMs": 80,
+  "budgetMs": 2500,
+  "offerMs": 30000,
+  "baselineMs": 60000
+ },
+ "origins": [
+  "app",
+  "web",
+  "journal"
+ ],
+ "files": [
+  "authoring/sense/verification.js",
+  "authoring/sense/structured.js",
+  "authoring/sense/hub.js",
+  "authoring/tool.js",
+  "index.js"
+ ]
+}

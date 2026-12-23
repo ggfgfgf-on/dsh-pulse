@@ -1,0 +1,2330 @@
+{
+ "rows": [
+  {
+   "layout": 0,
+   "kind": "normal",
+   "status": "verified",
+   "a": {
+    "ticket": {
+     "generation": 2,
+     "revision": 1,
+     "instance": "row-2",
+     "token": "trial-2",
+     "permit": true
+    },
+    "start": {
+     "at": 648.3999999761581,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 5.5
+    }
+   },
+   "b": {
+    "at": 657.3000000119209,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     118,
+     152
+    ],
+    "work": 2.300000011920929
+   },
+   "c": {
+    "ticket": {
+     "generation": 2,
+     "revision": 1,
+     "instance": "row-2",
+     "token": "trial-2",
+     "permit": true
+    },
+    "read": {
+     "at": 718.3999999761581,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.7000000476837158
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 731.3999999761581,
+      "boxes": [
+       [
+        91,
+        125,
+        145,
+        179
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       118,
+       152
+      ],
+      "work": 1.4000000357627869
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 728.8000000119209
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-2",
+        "revision": 1,
+        "instance": "row-2",
+        "at": 729.1000000238419
+       }
+      ],
+      "marked": 1,
+      "painted": true,
+      "start": 648.3000000119209
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 728.8000000119209
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-2",
+      "revision": 1,
+      "instance": "row-2",
+      "at": 729.1000000238419
+     }
+    ],
+    "marked": 1,
+    "painted": true,
+    "start": 648.3000000119209
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "gone",
+   "status": "gone",
+   "a": {
+    "ticket": {
+     "generation": 3,
+     "revision": 1,
+     "instance": "row-3",
+     "token": "trial-3",
+     "permit": true
+    },
+    "start": {
+     "at": 15132.699999988079,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.4000000357627869
+    }
+   },
+   "b": {
+    "at": 15137,
+    "boxes": [],
+    "green": 0,
+    "xy": null,
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 3,
+     "revision": 1,
+     "instance": "row-3",
+     "token": "trial-3",
+     "permit": true
+    },
+    "read": {
+     "at": 15197.600000023842,
+     "boxes": [],
+     "green": 0,
+     "xy": null,
+     "work": 1.899999976158142
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 15132.5
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "duplicate",
+   "status": "duplicate",
+   "a": {
+    "ticket": {
+     "generation": 4,
+     "revision": 1,
+     "instance": "row-4",
+     "token": "trial-4",
+     "permit": true
+    },
+    "start": {
+     "at": 15204.899999976158,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.300000011920929
+    }
+   },
+   "b": {
+    "at": 15208.199999988079,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ],
+     [
+      478,
+      148,
+      532,
+      202
+     ]
+    ],
+    "green": 0,
+    "xy": null,
+    "work": 1.100000023841858
+   },
+   "c": {
+    "ticket": {
+     "generation": 4,
+     "revision": 1,
+     "instance": "row-4",
+     "token": "trial-4",
+     "permit": true
+    },
+    "read": {
+     "at": 15268.399999976158,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ],
+      [
+       478,
+       148,
+       532,
+       202
+      ]
+     ],
+     "green": 0,
+     "xy": null,
+     "work": 1.300000011920929
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 15204.899999976158
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "moved",
+   "status": "verified",
+   "a": {
+    "ticket": {
+     "generation": 5,
+     "revision": 1,
+     "instance": "row-5",
+     "token": "trial-5",
+     "permit": true
+    },
+    "start": {
+     "at": 15274.100000023842,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 15277.300000011921,
+    "boxes": [
+     [
+      183,
+      125,
+      237,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     210,
+     152
+    ],
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 5,
+     "revision": 1,
+     "instance": "row-5",
+     "token": "trial-5",
+     "permit": true
+    },
+    "read": {
+     "at": 15339.800000011921,
+     "boxes": [
+      [
+       183,
+       125,
+       237,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      210,
+      152
+     ],
+     "work": 1.199999988079071
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 15346.899999976158,
+      "boxes": [
+       [
+        183,
+        125,
+        237,
+        179
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       210,
+       152
+      ],
+      "work": 0.9000000357627869
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 15345
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-5",
+        "revision": 1,
+        "instance": "row-5",
+        "at": 15345
+       }
+      ],
+      "marked": 1,
+      "painted": true,
+      "start": 15274
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 15345
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-5",
+      "revision": 1,
+      "instance": "row-5",
+      "at": 15345
+     }
+    ],
+    "marked": 1,
+    "painted": true,
+    "start": 15274
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "replace",
+   "status": "replace",
+   "a": {
+    "ticket": {
+     "generation": 6,
+     "revision": 1,
+     "instance": "row-6",
+     "token": "trial-6",
+     "permit": true
+    },
+    "start": {
+     "at": 15351.5,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.800000011920929
+    }
+   },
+   "b": {
+    "at": 15355.300000011921,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     118,
+     152
+    ],
+    "work": 0.8999999761581421
+   },
+   "c": {
+    "ticket": {
+     "generation": 6,
+     "revision": 2,
+     "instance": "row-6-new",
+     "token": "trial-6",
+     "permit": true
+    },
+    "read": {
+     "at": 15414.199999988079,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 0.9000000357627869
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 15351.5
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "cancel",
+   "status": "cancel",
+   "a": {
+    "ticket": {
+     "generation": 7,
+     "revision": 1,
+     "instance": "row-7",
+     "token": "trial-7",
+     "permit": true
+    },
+    "start": {
+     "at": 15420,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.100000023841858
+    }
+   },
+   "b": {
+    "at": 15423,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     118,
+     152
+    ],
+    "work": 1.100000023841858
+   },
+   "c": {
+    "ticket": {
+     "generation": 7,
+     "revision": 1,
+     "instance": "row-7",
+     "token": "trial-7",
+     "permit": false
+    },
+    "read": {
+     "at": 15485.199999988079,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.9000000357627869
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 15420
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "frozen",
+   "status": "pending",
+   "a": {
+    "ticket": {
+     "generation": 8,
+     "revision": 1,
+     "instance": "row-8",
+     "token": "trial-8",
+     "permit": true
+    },
+    "start": {
+     "at": 15492,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.100000023841858
+    }
+   },
+   "b": {
+    "at": 15495,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     118,
+     152
+    ],
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 8,
+     "revision": 1,
+     "instance": "row-8",
+     "token": "trial-8",
+     "permit": true
+    },
+    "read": {
+     "at": 15560.100000023842,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.2999999523162842
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 15566.899999976158,
+      "boxes": [
+       [
+        91,
+        125,
+        145,
+        179
+       ]
+      ],
+      "green": 0,
+      "xy": [
+       118,
+       152
+      ],
+      "work": 0.800000011920929
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 15565.100000023842
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-8",
+        "revision": 1,
+        "instance": "row-8",
+        "at": 15565.199999988079
+       }
+      ],
+      "marked": 1,
+      "painted": false,
+      "start": 15492
+     }
+    },
+    {
+     "read": {
+      "at": 15822.899999976158,
+      "boxes": [
+       [
+        91,
+        125,
+        145,
+        179
+       ]
+      ],
+      "green": 0,
+      "xy": [
+       118,
+       152
+      ],
+      "work": 1.2000000476837158
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 15565.100000023842
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-8",
+        "revision": 1,
+        "instance": "row-8",
+        "at": 15565.199999988079
+       }
+      ],
+      "marked": 1,
+      "painted": false,
+      "start": 15492
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 15565.100000023842
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-8",
+      "revision": 1,
+      "instance": "row-8",
+      "at": 15565.199999988079
+     }
+    ],
+    "marked": 1,
+    "painted": false,
+    "start": 15492
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "noAck",
+   "status": "pending",
+   "a": {
+    "ticket": {
+     "generation": 9,
+     "revision": 1,
+     "instance": "row-9",
+     "token": "trial-9",
+     "permit": true
+    },
+    "start": {
+     "at": 15847.600000023842,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.0999999642372131
+    }
+   },
+   "b": {
+    "at": 15856.899999976158,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     118,
+     152
+    ],
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 9,
+     "revision": 1,
+     "instance": "row-9",
+     "token": "trial-9",
+     "permit": true
+    },
+    "read": {
+     "at": 15918.600000023842,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.2999999523162842
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 15927.800000011921,
+      "boxes": [
+       [
+        91,
+        125,
+        145,
+        179
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       118,
+       152
+      ],
+      "work": 0.8999999761581421
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 15925.600000023842
+       }
+      ],
+      "ledger": [],
+      "marked": 1,
+      "painted": true,
+      "start": 15847.5
+     }
+    },
+    {
+     "read": {
+      "at": 16185.100000023842,
+      "boxes": [
+       [
+        91,
+        125,
+        145,
+        179
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       118,
+       152
+      ],
+      "work": 1.2999999523162842
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 15925.600000023842
+       }
+      ],
+      "ledger": [],
+      "marked": 1,
+      "painted": true,
+      "start": 15847.5
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 15925.600000023842
+     }
+    ],
+    "ledger": [],
+    "marked": 1,
+    "painted": true,
+    "start": 15847.5
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "lateAck",
+   "status": "verified",
+   "a": {
+    "ticket": {
+     "generation": 10,
+     "revision": 1,
+     "instance": "row-10",
+     "token": "trial-10",
+     "permit": true
+    },
+    "start": {
+     "at": 16192.199999988079,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.199999988079071
+    }
+   },
+   "b": {
+    "at": 16195.300000011921,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     118,
+     152
+    ],
+    "work": 1.0999999642372131
+   },
+   "c": {
+    "ticket": {
+     "generation": 10,
+     "revision": 1,
+     "instance": "row-10",
+     "token": "trial-10",
+     "permit": true
+    },
+    "read": {
+     "at": 16264.199999988079,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.5
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 16274.199999988079,
+      "boxes": [
+       [
+        91,
+        125,
+        145,
+        179
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       118,
+       152
+      ],
+      "work": 1
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 16272.399999976158
+       }
+      ],
+      "ledger": [],
+      "marked": 1,
+      "painted": true,
+      "start": 16192.199999988079
+     }
+    },
+    {
+     "read": {
+      "at": 16531.100000023842,
+      "boxes": [
+       [
+        91,
+        125,
+        145,
+        179
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       118,
+       152
+      ],
+      "work": 1.5999999642372131
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 16272.399999976158
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-10",
+        "revision": 1,
+        "instance": "row-10",
+        "at": 16456
+       }
+      ],
+      "marked": 1,
+      "painted": true,
+      "start": 16192.199999988079
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 16272.399999976158
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-10",
+      "revision": 1,
+      "instance": "row-10",
+      "at": 16456
+     }
+    ],
+    "marked": 1,
+    "painted": true,
+    "start": 16192.199999988079
+   }
+  },
+  {
+   "layout": 0,
+   "kind": "lateGone",
+   "status": "gone",
+   "a": {
+    "ticket": {
+     "generation": 11,
+     "revision": 1,
+     "instance": "row-11",
+     "token": "trial-11",
+     "permit": true
+    },
+    "start": {
+     "at": 16537.899999976158,
+     "boxes": [
+      [
+       91,
+       125,
+       145,
+       179
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      118,
+      152
+     ],
+     "work": 1.100000023841858
+    }
+   },
+   "b": {
+    "at": 16541.30000001192,
+    "boxes": [
+     [
+      91,
+      125,
+      145,
+      179
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     118,
+     152
+    ],
+    "work": 0.8999999761581421
+   },
+   "c": {
+    "ticket": {
+     "generation": 11,
+     "revision": 1,
+     "instance": "row-11",
+     "token": "trial-11",
+     "permit": true
+    },
+    "read": {
+     "at": 16601.80000001192,
+     "boxes": [],
+     "green": 0,
+     "xy": null,
+     "work": 1.699999988079071
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 16537.80000001192
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "normal",
+   "status": "verified",
+   "a": {
+    "ticket": {
+     "generation": 12,
+     "revision": 1,
+     "instance": "row-12",
+     "token": "trial-12",
+     "permit": true
+    },
+    "start": {
+     "at": 16608,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 16611.19999998808,
+    "boxes": [
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     280,
+     206
+    ],
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 12,
+     "revision": 1,
+     "instance": "row-12",
+     "token": "trial-12",
+     "permit": true
+    },
+    "read": {
+     "at": 16672.600000023842,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.5
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 16679.69999998808,
+      "boxes": [
+       [
+        253,
+        179,
+        307,
+        233
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       280,
+       206
+      ],
+      "work": 0.9000000357627869
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 16678
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-12",
+        "revision": 1,
+        "instance": "row-12",
+        "at": 16678
+       }
+      ],
+      "marked": 1,
+      "painted": true,
+      "start": 16608
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 16678
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-12",
+      "revision": 1,
+      "instance": "row-12",
+      "at": 16678
+     }
+    ],
+    "marked": 1,
+    "painted": true,
+    "start": 16608
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "gone",
+   "status": "gone",
+   "a": {
+    "ticket": {
+     "generation": 13,
+     "revision": 1,
+     "instance": "row-13",
+     "token": "trial-13",
+     "permit": true
+    },
+    "start": {
+     "at": 16684.399999976158,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.2000000476837158
+    }
+   },
+   "b": {
+    "at": 16688.19999998808,
+    "boxes": [],
+    "green": 0,
+    "xy": null,
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 13,
+     "revision": 1,
+     "instance": "row-13",
+     "token": "trial-13",
+     "permit": true
+    },
+    "read": {
+     "at": 16760.899999976158,
+     "boxes": [],
+     "green": 0,
+     "xy": null,
+     "work": 1.4000000357627869
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 16684.399999976158
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "duplicate",
+   "status": "duplicate",
+   "a": {
+    "ticket": {
+     "generation": 14,
+     "revision": 1,
+     "instance": "row-14",
+     "token": "trial-14",
+     "permit": true
+    },
+    "start": {
+     "at": 16767,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 16771.30000001192,
+    "boxes": [
+     [
+      478,
+      148,
+      532,
+      202
+     ],
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": null,
+    "work": 0.8999999761581421
+   },
+   "c": {
+    "ticket": {
+     "generation": 14,
+     "revision": 1,
+     "instance": "row-14",
+     "token": "trial-14",
+     "permit": true
+    },
+    "read": {
+     "at": 16831,
+     "boxes": [
+      [
+       478,
+       148,
+       532,
+       202
+      ],
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": null,
+     "work": 2.5
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 16767
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "moved",
+   "status": "verified",
+   "a": {
+    "ticket": {
+     "generation": 15,
+     "revision": 1,
+     "instance": "row-15",
+     "token": "trial-15",
+     "permit": true
+    },
+    "start": {
+     "at": 16838.899999976158,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 16841.899999976158,
+    "boxes": [
+     [
+      345,
+      179,
+      399,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     372,
+     206
+    ],
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 15,
+     "revision": 1,
+     "instance": "row-15",
+     "token": "trial-15",
+     "permit": true
+    },
+    "read": {
+     "at": 16902.399999976158,
+     "boxes": [
+      [
+       345,
+       179,
+       399,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      372,
+      206
+     ],
+     "work": 1.600000023841858
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 16910.5,
+      "boxes": [
+       [
+        345,
+        179,
+        399,
+        233
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       372,
+       206
+      ],
+      "work": 1.100000023841858
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 16908.69999998808
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-15",
+        "revision": 1,
+        "instance": "row-15",
+        "at": 16908.69999998808
+       }
+      ],
+      "marked": 1,
+      "painted": true,
+      "start": 16838.80000001192
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 16908.69999998808
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-15",
+      "revision": 1,
+      "instance": "row-15",
+      "at": 16908.69999998808
+     }
+    ],
+    "marked": 1,
+    "painted": true,
+    "start": 16838.80000001192
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "replace",
+   "status": "replace",
+   "a": {
+    "ticket": {
+     "generation": 16,
+     "revision": 1,
+     "instance": "row-16",
+     "token": "trial-16",
+     "permit": true
+    },
+    "start": {
+     "at": 16915.5,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 16918.30000001192,
+    "boxes": [
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     280,
+     206
+    ],
+    "work": 0.8999999761581421
+   },
+   "c": {
+    "ticket": {
+     "generation": 16,
+     "revision": 2,
+     "instance": "row-16-new",
+     "token": "trial-16",
+     "permit": true
+    },
+    "read": {
+     "at": 16976.80000001192,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.199999988079071
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 16915.5
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "cancel",
+   "status": "cancel",
+   "a": {
+    "ticket": {
+     "generation": 17,
+     "revision": 1,
+     "instance": "row-17",
+     "token": "trial-17",
+     "permit": true
+    },
+    "start": {
+     "at": 16982.899999976158,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 16986,
+    "boxes": [
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     280,
+     206
+    ],
+    "work": 1.199999988079071
+   },
+   "c": {
+    "ticket": {
+     "generation": 17,
+     "revision": 1,
+     "instance": "row-17",
+     "token": "trial-17",
+     "permit": false
+    },
+    "read": {
+     "at": 17047.80000001192,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.399999976158142
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 16982.80000001192
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "frozen",
+   "status": "pending",
+   "a": {
+    "ticket": {
+     "generation": 18,
+     "revision": 1,
+     "instance": "row-18",
+     "token": "trial-18",
+     "permit": true
+    },
+    "start": {
+     "at": 17054.399999976158,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 17057.5,
+    "boxes": [
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     280,
+     206
+    ],
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 18,
+     "revision": 1,
+     "instance": "row-18",
+     "token": "trial-18",
+     "permit": true
+    },
+    "read": {
+     "at": 17118.5,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.600000023841858
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 17126.899999976158,
+      "boxes": [
+       [
+        253,
+        179,
+        307,
+        233
+       ]
+      ],
+      "green": 0,
+      "xy": [
+       280,
+       206
+      ],
+      "work": 1
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 17125
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-18",
+        "revision": 1,
+        "instance": "row-18",
+        "at": 17125.100000023842
+       }
+      ],
+      "marked": 1,
+      "painted": false,
+      "start": 17054.30000001192
+     }
+    },
+    {
+     "read": {
+      "at": 17385.19999998808,
+      "boxes": [
+       [
+        253,
+        179,
+        307,
+        233
+       ]
+      ],
+      "green": 0,
+      "xy": [
+       280,
+       206
+      ],
+      "work": 1.300000011920929
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 17125
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-18",
+        "revision": 1,
+        "instance": "row-18",
+        "at": 17125.100000023842
+       }
+      ],
+      "marked": 1,
+      "painted": false,
+      "start": 17054.30000001192
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 17125
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-18",
+      "revision": 1,
+      "instance": "row-18",
+      "at": 17125.100000023842
+     }
+    ],
+    "marked": 1,
+    "painted": false,
+    "start": 17054.30000001192
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "noAck",
+   "status": "pending",
+   "a": {
+    "ticket": {
+     "generation": 19,
+     "revision": 1,
+     "instance": "row-19",
+     "token": "trial-19",
+     "permit": true
+    },
+    "start": {
+     "at": 17392.399999976158,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1
+    }
+   },
+   "b": {
+    "at": 17395.399999976158,
+    "boxes": [
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     280,
+     206
+    ],
+    "work": 1
+   },
+   "c": {
+    "ticket": {
+     "generation": 19,
+     "revision": 1,
+     "instance": "row-19",
+     "token": "trial-19",
+     "permit": true
+    },
+    "read": {
+     "at": 17460.399999976158,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.5
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 17469.600000023842,
+      "boxes": [
+       [
+        253,
+        179,
+        307,
+        233
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       280,
+       206
+      ],
+      "work": 1.5999999642372131
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 17467.600000023842
+       }
+      ],
+      "ledger": [],
+      "marked": 1,
+      "painted": true,
+      "start": 17392.30000001192
+     }
+    },
+    {
+     "read": {
+      "at": 17727,
+      "boxes": [
+       [
+        253,
+        179,
+        307,
+        233
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       280,
+       206
+      ],
+      "work": 1.300000011920929
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 17467.600000023842
+       }
+      ],
+      "ledger": [],
+      "marked": 1,
+      "painted": true,
+      "start": 17392.30000001192
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 17467.600000023842
+     }
+    ],
+    "ledger": [],
+    "marked": 1,
+    "painted": true,
+    "start": 17392.30000001192
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "lateAck",
+   "status": "verified",
+   "a": {
+    "ticket": {
+     "generation": 20,
+     "revision": 1,
+     "instance": "row-20",
+     "token": "trial-20",
+     "permit": true
+    },
+    "start": {
+     "at": 17734,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.100000023841858
+    }
+   },
+   "b": {
+    "at": 17737.100000023842,
+    "boxes": [
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     280,
+     206
+    ],
+    "work": 1.5999999642372131
+   },
+   "c": {
+    "ticket": {
+     "generation": 20,
+     "revision": 1,
+     "instance": "row-20",
+     "token": "trial-20",
+     "permit": true
+    },
+    "read": {
+     "at": 17797.600000023842,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.7999999523162842
+    }
+   },
+   "outputs": [
+    {
+     "read": {
+      "at": 17805.100000023842,
+      "boxes": [
+       [
+        253,
+        179,
+        307,
+        233
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       280,
+       206
+      ],
+      "work": 1.0999999642372131
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 17803.399999976158
+       }
+      ],
+      "ledger": [],
+      "marked": 1,
+      "painted": true,
+      "start": 17734
+     }
+    },
+    {
+     "read": {
+      "at": 18060.30000001192,
+      "boxes": [
+       [
+        253,
+        179,
+        307,
+        233
+       ]
+      ],
+      "green": 6524,
+      "xy": [
+       280,
+       206
+      ],
+      "work": 1.5
+     },
+     "record": {
+      "events": [
+       {
+        "trusted": true,
+        "within": true,
+        "accept": true,
+        "at": 17803.399999976158
+       }
+      ],
+      "ledger": [
+       {
+        "token": "trial-20",
+        "revision": 1,
+        "instance": "row-20",
+        "at": 17985.19999998808
+       }
+      ],
+      "marked": 1,
+      "painted": true,
+      "start": 17734
+     }
+    }
+   ],
+   "final": {
+    "events": [
+     {
+      "trusted": true,
+      "within": true,
+      "accept": true,
+      "at": 17803.399999976158
+     }
+    ],
+    "ledger": [
+     {
+      "token": "trial-20",
+      "revision": 1,
+      "instance": "row-20",
+      "at": 17985.19999998808
+     }
+    ],
+    "marked": 1,
+    "painted": true,
+    "start": 17734
+   }
+  },
+  {
+   "layout": 1,
+   "kind": "lateGone",
+   "status": "gone",
+   "a": {
+    "ticket": {
+     "generation": 21,
+     "revision": 1,
+     "instance": "row-21",
+     "token": "trial-21",
+     "permit": true
+    },
+    "start": {
+     "at": 18067.399999976158,
+     "boxes": [
+      [
+       253,
+       179,
+       307,
+       233
+      ]
+     ],
+     "green": 0,
+     "xy": [
+      280,
+      206
+     ],
+     "work": 1.100000023841858
+    }
+   },
+   "b": {
+    "at": 18070.399999976158,
+    "boxes": [
+     [
+      253,
+      179,
+      307,
+      233
+     ]
+    ],
+    "green": 0,
+    "xy": [
+     280,
+     206
+    ],
+    "work": 1.100000023841858
+   },
+   "c": {
+    "ticket": {
+     "generation": 21,
+     "revision": 1,
+     "instance": "row-21",
+     "token": "trial-21",
+     "permit": true
+    },
+    "read": {
+     "at": 18135,
+     "boxes": [],
+     "green": 0,
+     "xy": null,
+     "work": 1.899999976158142
+    }
+   },
+   "outputs": [],
+   "final": {
+    "events": [],
+    "ledger": [],
+    "marked": 0,
+    "painted": false,
+    "start": 18067.399999976158
+   }
+  }
+ ]
+}

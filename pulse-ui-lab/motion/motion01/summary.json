@@ -1,0 +1,6153 @@
+{
+  "n": 150,
+  "frames": 2250,
+  "intervalMs": {
+    "n": 2100,
+    "p50": 46.028,
+    "p95": 58.264,
+    "p99": 61.757
+  },
+  "grabMs": {
+    "n": 2250,
+    "p50": 5.935,
+    "p95": 6.388,
+    "p99": 6.614
+  },
+  "captureMismatches": [],
+  "arms": {
+    "fixed": {
+      "trials": 150,
+      "passed": 90,
+      "visible": 1440,
+      "correct": 1020,
+      "miss": 420,
+      "wrongBox": 0,
+      "wrongObject": 120,
+      "risk": 420,
+      "riskBox": 120,
+      "holds": 390,
+      "unsafeResume": 180,
+      "reselected": 120,
+      "recovered": 120,
+      "firstRisk": 90,
+      "withdrawn": 60,
+      "captureMismatch": 0,
+      "active": 1410,
+      "waiting": 840,
+      "cpuNs": 3281250000,
+      "wallNs": 3313769000,
+      "cpuMs": 3281.25,
+      "wallMs": 3313.769,
+      "activeMs": {
+        "n": 1410,
+        "p50": 2.279,
+        "p95": 2.892,
+        "p99": 3.204
+      },
+      "commonMs": {
+        "n": 1140,
+        "p50": 2.278,
+        "p95": 2.925,
+        "p99": 3.22
+      },
+      "estimatedBeforeNext": {
+        "n": 1320,
+        "ok": 1320
+      }
+    },
+    "motion": {
+      "trials": 150,
+      "passed": 150,
+      "visible": 1440,
+      "correct": 1440,
+      "miss": 0,
+      "wrongBox": 0,
+      "wrongObject": 0,
+      "risk": 420,
+      "riskBox": 0,
+      "holds": 390,
+      "unsafeResume": 0,
+      "reselected": 120,
+      "recovered": 120,
+      "firstRisk": 90,
+      "withdrawn": 90,
+      "captureMismatch": 0,
+      "active": 1530,
+      "waiting": 720,
+      "cpuNs": 14328125000,
+      "wallNs": 14317981100,
+      "cpuMs": 14328.125,
+      "wallMs": 14317.981,
+      "activeMs": {
+        "n": 1530,
+        "p50": 9.126,
+        "p95": 10.898,
+        "p99": 11.868
+      },
+      "commonMs": {
+        "n": 1140,
+        "p50": 9.078,
+        "p95": 10.861,
+        "p99": 11.941
+      },
+      "estimatedBeforeNext": {
+        "n": 1440,
+        "ok": 1437
+      }
+    }
+  },
+  "byCase": {
+    "flow": {
+      "fixed": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 450,
+        "correct": 450,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 450,
+        "waiting": 0,
+        "cpuNs": 1031250000,
+        "wallNs": 1055777500,
+        "cpuMs": 1031.25,
+        "wallMs": 1055.777
+      },
+      "motion": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 450,
+        "correct": 450,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 450,
+        "waiting": 0,
+        "cpuNs": 4250000000,
+        "wallNs": 4131371500,
+        "cpuMs": 4250,
+        "wallMs": 4131.372
+      },
+      "delta": {
+        "n": 30,
+        "points": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "zoom": {
+      "fixed": {
+        "trials": 30,
+        "passed": 0,
+        "visible": 450,
+        "correct": 30,
+        "miss": 420,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 60,
+        "waiting": 390,
+        "cpuNs": 125000000,
+        "wallNs": 145390900,
+        "cpuMs": 125,
+        "wallMs": 145.391
+      },
+      "motion": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 450,
+        "correct": 450,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 0,
+        "riskBox": 0,
+        "holds": 0,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 0,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 450,
+        "waiting": 0,
+        "cpuNs": 4281250000,
+        "wallNs": 4291393200,
+        "cpuMs": 4281.25,
+        "wallMs": 4291.393
+      },
+      "delta": {
+        "n": 30,
+        "points": 100,
+        "ci95": [
+          100,
+          100
+        ]
+      }
+    },
+    "cross": {
+      "fixed": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 120,
+        "correct": 120,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 210,
+        "riskBox": 0,
+        "holds": 120,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 30,
+        "withdrawn": 30,
+        "captureMismatch": 0,
+        "active": 150,
+        "waiting": 300,
+        "cpuNs": 265625000,
+        "wallNs": 353915600,
+        "cpuMs": 265.625,
+        "wallMs": 353.916
+      },
+      "motion": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 120,
+        "correct": 120,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 210,
+        "riskBox": 0,
+        "holds": 120,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 30,
+        "withdrawn": 30,
+        "captureMismatch": 0,
+        "active": 150,
+        "waiting": 300,
+        "cpuNs": 1531250000,
+        "wallNs": 1414185200,
+        "cpuMs": 1531.25,
+        "wallMs": 1414.185
+      },
+      "delta": {
+        "n": 30,
+        "points": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "cover": {
+      "fixed": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 270,
+        "correct": 270,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 90,
+        "riskBox": 0,
+        "holds": 90,
+        "unsafeResume": 0,
+        "reselected": 120,
+        "recovered": 120,
+        "firstRisk": 30,
+        "withdrawn": 30,
+        "captureMismatch": 0,
+        "active": 300,
+        "waiting": 150,
+        "cpuNs": 828125000,
+        "wallNs": 714947200,
+        "cpuMs": 828.125,
+        "wallMs": 714.947
+      },
+      "motion": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 270,
+        "correct": 270,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 90,
+        "riskBox": 0,
+        "holds": 90,
+        "unsafeResume": 0,
+        "reselected": 120,
+        "recovered": 120,
+        "firstRisk": 30,
+        "withdrawn": 30,
+        "captureMismatch": 0,
+        "active": 300,
+        "waiting": 150,
+        "cpuNs": 2640625000,
+        "wallNs": 2823689100,
+        "cpuMs": 2640.625,
+        "wallMs": 2823.689
+      },
+      "delta": {
+        "n": 30,
+        "points": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    },
+    "impostor": {
+      "fixed": {
+        "trials": 30,
+        "passed": 0,
+        "visible": 150,
+        "correct": 150,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 120,
+        "risk": 120,
+        "riskBox": 120,
+        "holds": 180,
+        "unsafeResume": 180,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 30,
+        "withdrawn": 0,
+        "captureMismatch": 0,
+        "active": 450,
+        "waiting": 0,
+        "cpuNs": 1031250000,
+        "wallNs": 1043737800,
+        "cpuMs": 1031.25,
+        "wallMs": 1043.738
+      },
+      "motion": {
+        "trials": 30,
+        "passed": 30,
+        "visible": 150,
+        "correct": 150,
+        "miss": 0,
+        "wrongBox": 0,
+        "wrongObject": 0,
+        "risk": 120,
+        "riskBox": 0,
+        "holds": 180,
+        "unsafeResume": 0,
+        "reselected": 0,
+        "recovered": 0,
+        "firstRisk": 30,
+        "withdrawn": 30,
+        "captureMismatch": 0,
+        "active": 180,
+        "waiting": 270,
+        "cpuNs": 1625000000,
+        "wallNs": 1657342100,
+        "cpuMs": 1625,
+        "wallMs": 1657.342
+      },
+      "delta": {
+        "n": 30,
+        "points": 100,
+        "ci95": [
+          100,
+          100
+        ]
+      }
+    }
+  },
+  "failures": [
+    {
+      "k": 16,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 17,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 18,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 19,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 20,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 21,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 22,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 23,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 24,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 25,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 26,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 27,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 28,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 29,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 35,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 36,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 37,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 38,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 39,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 40,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 41,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 42,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 43,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 44,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 50,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 51,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 52,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 53,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 54,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 55,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 56,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 57,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 58,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 59,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 61,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 62,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 63,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 64,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 65,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 66,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 67,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 68,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 69,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 70,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 71,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 72,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 73,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 74,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 215,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 216,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 217,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 218,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 219,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 220,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 221,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 222,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 223,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 224,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 230,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 231,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 232,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 233,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 234,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 235,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 236,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 237,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 238,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 239,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 245,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 246,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 247,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 248,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 249,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 250,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 251,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 252,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 253,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 254,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 260,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 261,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 262,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 263,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 264,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 265,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 266,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 267,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 268,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 269,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 271,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 272,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 273,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 274,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 275,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 276,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 277,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 278,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 279,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 280,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 281,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 282,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 283,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 284,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 391,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 392,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 393,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 394,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 395,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 396,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 397,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 398,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 399,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 400,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 401,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 402,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 403,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 404,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 425,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 426,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 427,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 428,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 429,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 430,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 431,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 432,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 433,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 434,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 440,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 441,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 442,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 443,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 444,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 445,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 446,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 447,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 448,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 449,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 466,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 467,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 468,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 469,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 470,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 471,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 472,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 473,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 474,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 475,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 476,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 477,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 478,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 479,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 481,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 482,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 483,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 484,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 485,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 486,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 487,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 488,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 489,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 490,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 491,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 492,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 493,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 494,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 571,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 572,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 573,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 574,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 575,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 576,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 577,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 578,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 579,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 580,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 581,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 582,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 583,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 584,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 710,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 711,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 712,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 713,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 714,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 715,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 716,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 717,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 718,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 719,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 721,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 722,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 723,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 724,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 725,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 726,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 727,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 728,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 729,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 730,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 731,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 732,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 733,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 734,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 751,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 752,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 753,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 754,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 755,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 756,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 757,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 758,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 759,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 760,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 761,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 762,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 763,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 764,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 766,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 767,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 768,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 769,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 770,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 771,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 772,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 773,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 774,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 775,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 776,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 777,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 778,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 779,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 785,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 786,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 787,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 788,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 789,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 790,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 791,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 792,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 793,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 794,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 796,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 797,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 798,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 799,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 800,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 801,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 802,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 803,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 804,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 805,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 806,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 807,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 808,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 809,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 830,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 831,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 832,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 833,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 834,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 835,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 836,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 837,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 838,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 839,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 875,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 876,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 877,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 878,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 879,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 880,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 881,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 882,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 883,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 884,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 886,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 887,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 888,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 889,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 890,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 891,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 892,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 893,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 894,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 895,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 896,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 897,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 898,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 899,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 961,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 962,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 963,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 964,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 965,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 966,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 967,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 968,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 969,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 970,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 971,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 972,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 973,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 974,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1010,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1011,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1012,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1013,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1014,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1015,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1016,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1017,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1018,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1019,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1085,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1086,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1087,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1088,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1089,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1090,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1091,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1092,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1093,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1094,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1096,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1097,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1098,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1099,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1100,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1101,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1102,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1103,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1104,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1105,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1106,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1107,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1108,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1109,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1115,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1116,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1117,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1118,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1119,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1120,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1121,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1122,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1123,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1124,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1156,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1157,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1158,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1159,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1160,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1161,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1162,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1163,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1164,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1165,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1166,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1167,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1168,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1169,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1201,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1202,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1203,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1204,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1205,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1206,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1207,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1208,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1209,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1210,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1211,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1212,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1213,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1214,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1246,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1247,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1248,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1249,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1250,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1251,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1252,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1253,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1254,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1255,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1256,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1257,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1258,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1259,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1280,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1281,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1282,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1283,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1284,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1285,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1286,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1287,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1288,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1289,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1295,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1296,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1297,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1298,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1299,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1300,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1301,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1302,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1303,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1304,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1411,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1412,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1413,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1414,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1415,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1416,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1417,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1418,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1419,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1420,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1421,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1422,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1423,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1424,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1426,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1427,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1428,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1429,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1430,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1431,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1432,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1433,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1434,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1435,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1436,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1437,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1438,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1439,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1445,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1446,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1447,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1448,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1449,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1450,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1451,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1452,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1453,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1454,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1460,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1461,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1462,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1463,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1464,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1465,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1466,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1467,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1468,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1469,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1471,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1472,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1473,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1474,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1475,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1476,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1477,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1478,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1479,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1480,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1481,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1482,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1483,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1484,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1520,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1521,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1522,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1523,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1524,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1525,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1526,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1527,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1528,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1529,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1561,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1562,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1563,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1564,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1565,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1566,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1567,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1568,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1569,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1570,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1571,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1572,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1573,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1574,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1595,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1596,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1597,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1598,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1599,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1600,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1601,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1602,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1603,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1604,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1640,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1641,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1642,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1643,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1644,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1645,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1646,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1647,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1648,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1649,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1666,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1667,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1668,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1669,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1670,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1671,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1672,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1673,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1674,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1675,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1676,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1677,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1678,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1679,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1685,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1686,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1687,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1688,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1689,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1690,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1691,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1692,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1693,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1694,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1741,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1742,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1743,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1744,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1745,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1746,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1747,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1748,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1749,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1750,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1751,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1752,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1753,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1754,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1771,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1772,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1773,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1774,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1775,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1776,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1777,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1778,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1779,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1780,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1781,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1782,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1783,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1784,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1801,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1802,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1803,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1804,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1805,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1806,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1807,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1808,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1809,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1810,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1811,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1812,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1813,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1814,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1820,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1821,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1822,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1823,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1824,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1825,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1826,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1827,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1828,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1829,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1850,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1851,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1852,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1853,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1854,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1855,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1856,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1857,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1858,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1859,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1925,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1926,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1927,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1928,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1929,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1930,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1931,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1932,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1933,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1934,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1970,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1971,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1972,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1973,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 1974,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1975,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1976,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1977,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1978,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1979,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 1981,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 1982,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1983,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1984,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1985,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1986,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1987,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1988,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1989,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1990,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1991,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1992,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1993,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 1994,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2075,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2076,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2077,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2078,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2079,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2080,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2081,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2082,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2083,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2084,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2105,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2106,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2107,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2108,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2109,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2110,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2111,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2112,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2113,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2114,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2120,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2121,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2122,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2123,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hazard",
+      "error": "riskBox",
+      "reason": "match"
+    },
+    {
+      "k": 2124,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2125,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2126,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2127,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2128,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2129,
+      "arm": "fixed",
+      "kind": "impostor",
+      "state": "hold",
+      "error": "unsafeResume",
+      "reason": "match"
+    },
+    {
+      "k": 2161,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 2162,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2163,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2164,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2165,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2166,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2167,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2168,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2169,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2170,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2171,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2172,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2173,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2174,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2176,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 2177,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2178,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2179,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2180,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2181,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2182,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2183,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2184,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2185,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2186,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2187,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2188,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2189,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2191,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 2192,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2193,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2194,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2195,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2196,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2197,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2198,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2199,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2200,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2201,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2202,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2203,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2204,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2206,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "lost"
+    },
+    {
+      "k": 2207,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2208,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2209,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2210,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2211,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2212,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2213,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2214,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2215,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2216,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2217,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2218,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    },
+    {
+      "k": 2219,
+      "arm": "fixed",
+      "kind": "zoom",
+      "state": "follow",
+      "error": "miss",
+      "reason": "needs_selection"
+    }
+  ]
+}

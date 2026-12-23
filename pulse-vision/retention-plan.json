@@ -1,0 +1,44 @@
+{
+  "id": "Pulse Vision 08b; exploratory independent retention check",
+  "seed": 908817,
+  "groups": 64,
+  "views": [
+    "original",
+    "relocated",
+    "light",
+    "covered"
+  ],
+  "layout": "New randomized pulse phases, widths, individual visual positions and cadence. Native appearance still dark, left-to-right, full-width blue strip. Other three views use different colors and geometry compared to main. No retraining, selection or use of future frames.",
+  "network": "resnet-ltc-gdn",
+  "sourceLock": [
+    {
+      "name": "resnet-ltc-gdn",
+      "seed": 17,
+      "parameters": 121438,
+      "selected": 24,
+      "score": 79.62822878228782,
+      "steps": 192,
+      "file": "runs/resnet-ltc-gdn-17/epoch-24.pt"
+    },
+    {
+      "name": "resnet-ltc-gdn",
+      "seed": 73,
+      "parameters": 121438,
+      "selected": 6,
+      "score": 84.05119926199262,
+      "steps": 192,
+      "file": "runs/resnet-ltc-gdn-73/epoch-06.pt"
+    },
+    {
+      "name": "resnet-ltc-gdn",
+      "seed": 211,
+      "parameters": 121438,
+      "selected": 24,
+      "score": 75.5299815498155,
+      "steps": 192,
+      "file": "runs/resnet-ltc-gdn-211/epoch-24.pt"
+    }
+  ],
+  "routing": "At each observation, if upper quarter outside a calibrated original template use learned estimate, else use the legacy estimate once reliable left-most color evidence has appeared. Same PLL receives current phase; all controllers update only causal observation history. No label or task ID input. First observation uniform. Cost penalty and observation budget unchanged.",
+  "condition": "Confirm original-layout noninferiority only if upper paired bound vs original <= 5ms, shifted-view noninferiority only if upper bound vs trained <= 5ms. Secondary experiment, not predeclared primary. 4000 bootstrap replicates, grouping all four views."
+}

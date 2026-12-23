@@ -1,0 +1,82 @@
+{
+ "version": 26,
+ "base": "visual-discovery",
+ "seconds": 4,
+ "groups": {
+  "pilot": 260100,
+  "first": 262000,
+  "second": 263000,
+  "guard": 264000
+ },
+ "methods": [
+  "find12",
+  "fast12",
+  "fast30",
+  "fast60"
+ ],
+ "cases": [
+  [
+   "cross",
+   "红色圆形、蓝色方块、绿色圆形"
+  ],
+  [
+   "hide",
+   "蓝色方块和红色圆形"
+  ],
+  [
+   "clone",
+   "红色圆形、绿色圆形"
+  ],
+  [
+   "scene",
+   "蓝色方块、绿色圆形"
+  ],
+  [
+   "duplicate",
+   "红色圆形"
+  ],
+  [
+   "missing",
+   "黄色方块"
+  ],
+  [
+   "cancel",
+   "红色圆形"
+  ],
+  [
+   "slow",
+   "红色圆形"
+  ]
+ ],
+ "order": [
+  [
+   0,
+   2,
+   1,
+   3
+  ],
+  [
+   1,
+   3,
+   0,
+   2
+  ],
+  [
+   2,
+   0,
+   3,
+   1
+  ],
+  [
+   3,
+   1,
+   2,
+   0
+  ]
+ ],
+ "bootstrap": 8,
+ "maxError": 9,
+ "minCoverage": 0.9,
+ "maxFirst": 100,
+ "maxLatency": 25
+}

@@ -1,0 +1,416 @@
+{
+  "split": "second",
+  "source": "caacdce8b8b347659728ffd7a9e683695c75d9729003a7cc5c168be838d9ec5a",
+  "seal": "1ccd07f384ea6947b89087d4c2ed129976f4fae49f795b9e0e0027bba6e316b9",
+  "n": 12,
+  "evidence": {
+    "auto": {
+      "frames": 365,
+      "accepted": 365,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "acquiring": 69,
+        "unlinked": 144,
+        "tracked": 137,
+        "lost": 9
+      },
+      "endMs": [
+        13.8463,
+        23.86189
+      ],
+      "pacingErrorMs": [
+        0.2465,
+        9.91666
+      ]
+    },
+    "guard": {
+      "frames": 372,
+      "accepted": 372,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "acquiring": 88,
+        "unlinked": 172,
+        "waiting": 36,
+        "tracked": 54,
+        "lost": 15
+      },
+      "endMs": [
+        14.9049,
+        25.09644
+      ],
+      "pacingErrorMs": [
+        0.2419,
+        9.12344
+      ]
+    }
+  },
+  "conditions": {
+    "colored": {
+      "arms": {
+        "auto": {
+          "events": 38,
+          "ok": 29,
+          "timely": 29,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 5,
+          "reads": 89,
+          "by50": 0.763158,
+          "miss": 9,
+          "cost": 91.333663,
+          "p50": 25.4165,
+          "p95": 38.07522,
+          "readsPerSecond": 11.914324,
+          "tracked": 59
+        },
+        "guard": {
+          "events": 38,
+          "ok": 18,
+          "timely": 17,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 10,
+          "reads": 91,
+          "by50": 0.447368,
+          "miss": 20,
+          "cost": 172.645292,
+          "p50": 26.687,
+          "p95": 45.41382,
+          "readsPerSecond": 12.182062,
+          "tracked": 24
+        }
+      },
+      "tracked": 59,
+      "decisions": 89,
+      "drops": 1
+    },
+    "reverse": {
+      "arms": {
+        "auto": {
+          "events": 32,
+          "ok": 24,
+          "timely": 23,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 2,
+          "reads": 87,
+          "by50": 0.71875,
+          "miss": 8,
+          "cost": 98.498325,
+          "p50": 29.9735,
+          "p95": 47.75014,
+          "readsPerSecond": 11.646586,
+          "tracked": 42
+        },
+        "guard": {
+          "events": 32,
+          "ok": 15,
+          "timely": 15,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 2,
+          "reads": 92,
+          "by50": 0.46875,
+          "miss": 17,
+          "cost": 171.931038,
+          "p50": 23.3819,
+          "p95": 39.97464,
+          "readsPerSecond": 12.31593,
+          "tracked": 11
+        }
+      },
+      "tracked": 42,
+      "decisions": 87,
+      "drops": 1
+    },
+    "jump": {
+      "arms": {
+        "auto": {
+          "events": 40,
+          "ok": 20,
+          "timely": 18,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 9,
+          "reads": 94,
+          "by50": 0.45,
+          "miss": 20,
+          "cost": 164.613132,
+          "p50": 23.94295,
+          "p95": 51.72207,
+          "readsPerSecond": 12.583668,
+          "tracked": 27
+        },
+        "guard": {
+          "events": 40,
+          "ok": 17,
+          "timely": 16,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 7,
+          "reads": 90,
+          "by50": 0.4,
+          "miss": 23,
+          "cost": 185.882405,
+          "p50": 24.7475,
+          "p95": 48.56688,
+          "readsPerSecond": 12.048193,
+          "tracked": 16
+        }
+      },
+      "tracked": 27,
+      "decisions": 94,
+      "drops": 5
+    },
+    "unrelated": {
+      "arms": {
+        "auto": {
+          "events": 33,
+          "ok": 12,
+          "timely": 11,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 4,
+          "reads": 89,
+          "by50": 0.333333,
+          "miss": 21,
+          "cost": 203.754194,
+          "p50": 36.82515,
+          "p95": 48.309375,
+          "readsPerSecond": 11.914324,
+          "tracked": 9
+        },
+        "guard": {
+          "events": 33,
+          "ok": 12,
+          "timely": 11,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 2,
+          "reads": 92,
+          "by50": 0.333333,
+          "miss": 21,
+          "cost": 203.188391,
+          "p50": 35.39845,
+          "p95": 47.34378,
+          "readsPerSecond": 12.31593,
+          "tracked": 3
+        }
+      },
+      "tracked": 9,
+      "decisions": 89,
+      "drops": 2
+    }
+  },
+  "returns": [
+    {
+      "seed": 198236,
+      "kind": "colored",
+      "first": 506.5857,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198237,
+      "kind": "reverse",
+      "first": 1141.0341,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198238,
+      "kind": "jump",
+      "first": 721.4998,
+      "afterGap": 513.037,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198239,
+      "kind": "unrelated",
+      "first": null,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198240,
+      "kind": "colored",
+      "first": 507.1829,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198241,
+      "kind": "reverse",
+      "first": 564.155,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198242,
+      "kind": "jump",
+      "first": 887.8698,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198243,
+      "kind": "unrelated",
+      "first": 520.2706,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198244,
+      "kind": "colored",
+      "first": 914.0957,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198245,
+      "kind": "reverse",
+      "first": 981.0381,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198246,
+      "kind": "jump",
+      "first": 695.6385,
+      "afterGap": 543.8787,
+      "trackingDuringGap": 0
+    },
+    {
+      "seed": 198247,
+      "kind": "unrelated",
+      "first": 2097.5388,
+      "afterGap": null,
+      "trackingDuringGap": 0
+    }
+  ],
+  "native": {
+    "arms": {
+      "auto": {
+        "events": 143,
+        "ok": 85,
+        "timely": 81,
+        "invalid": 0,
+        "late": 0,
+        "boundary": 20,
+        "reads": 359,
+        "by50": 0.566434,
+        "miss": 58,
+        "cost": 139.377897,
+        "p50": 26.2794,
+        "p95": 48.09638,
+        "readsPerSecond": 12.014726
+      },
+      "guard": {
+        "events": 143,
+        "ok": 62,
+        "timely": 59,
+        "invalid": 0,
+        "late": 4,
+        "boundary": 21,
+        "reads": 365,
+        "by50": 0.412587,
+        "miss": 81,
+        "cost": 183.236555,
+        "p50": 25.8958,
+        "p95": 47.32611,
+        "readsPerSecond": 12.215529
+      }
+    },
+    "comparisons": {
+      "guard-auto": {
+        "timelyPP": {
+          "delta": -15.384615,
+          "ci95": [
+            -26.122446,
+            -4.895105
+          ]
+        },
+        "cost": {
+          "delta": 43.858658,
+          "ci95": [
+            16.319681,
+            71.679247
+          ]
+        },
+        "okPP": {
+          "delta": -16.083916,
+          "ci95": [
+            -26.241135,
+            -6.122449
+          ]
+        },
+        "gain": 17,
+        "loss": 39
+      }
+    }
+  },
+  "equalPrefix": {
+    "arms": {
+      "auto": {
+        "events": 143,
+        "ok": 84,
+        "timely": 80,
+        "invalid": 0,
+        "late": 0,
+        "boundary": 20,
+        "reads": 355,
+        "by50": 0.559441,
+        "miss": 59,
+        "cost": 141.322827,
+        "p50": 26.3954,
+        "p95": 48.218785,
+        "readsPerSecond": 11.880857
+      },
+      "guard": {
+        "events": 143,
+        "ok": 61,
+        "timely": 58,
+        "invalid": 0,
+        "late": 4,
+        "boundary": 21,
+        "reads": 355,
+        "by50": 0.405594,
+        "miss": 82,
+        "cost": 185.177741,
+        "p50": 26.0482,
+        "p95": 47.3854,
+        "readsPerSecond": 11.880857
+      }
+    },
+    "comparisons": {
+      "guard-auto": {
+        "timelyPP": {
+          "delta": -15.384615,
+          "ci95": [
+            -26.531683,
+            -4.697987
+          ]
+        },
+        "cost": {
+          "delta": 43.854914,
+          "ci95": [
+            14.985425,
+            73.596756
+          ]
+        },
+        "okPP": {
+          "delta": -16.083916,
+          "ci95": [
+            -26.950355,
+            -5.633803
+          ]
+        },
+        "gain": 17,
+        "loss": 39
+      }
+    }
+  },
+  "gate": false
+}

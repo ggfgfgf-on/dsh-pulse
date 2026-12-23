@@ -1,0 +1,270 @@
+{
+ "current": [
+  {
+   "input": {
+    "target": "红色方块",
+    "confirmFrames": 2,
+    "cooldownMs": 100,
+    "maxAgeMs": 60
+   },
+   "frames": [
+    {
+     "state": "absent",
+     "ms": 0
+    },
+    {
+     "state": "present",
+     "ms": 20
+    },
+    {
+     "state": "present",
+     "ms": 40
+    },
+    {
+     "state": "absent",
+     "ms": 60
+    },
+    {
+     "state": "present",
+     "ms": 80
+    },
+    {
+     "state": "present",
+     "ms": 100
+    },
+    {
+     "state": "absent",
+     "ms": 120
+    },
+    {
+     "state": "present",
+     "ms": 140
+    },
+    {
+     "state": "present",
+     "ms": 160
+    }
+   ],
+   "result": {
+    "ordinals": [
+     3,
+     9
+    ],
+    "triggers": 2,
+    "cooldownSkips": 1,
+    "oldFrames": 0,
+    "lastTriggerMs": 160
+   }
+  },
+  {
+   "input": {
+    "target": "画面变化",
+    "area": [
+     0,
+     0,
+     500,
+     500
+    ],
+    "changePct": 3,
+    "when": "clear",
+    "maxAgeMs": 40
+   },
+   "frames": [
+    {
+     "ms": 0,
+     "state": "absent"
+    },
+    {
+     "ms": 10,
+     "state": "present"
+    },
+    {
+     "ms": 30,
+     "state": "absent",
+     "ageMs": 40
+    },
+    {
+     "ms": 70,
+     "state": "absent"
+    },
+    {
+     "ms": 110,
+     "state": "present"
+    },
+    {
+     "ms": 116,
+     "state": "absent"
+    }
+   ],
+   "result": {
+    "ordinals": [
+     6
+    ],
+    "triggers": 1,
+    "cooldownSkips": 0,
+    "oldFrames": 1,
+    "lastTriggerMs": 116
+   }
+  }
+ ],
+ "sets": [
+  {
+   "title": "连续出现与冷却",
+   "rule": {
+    "target": "红色方块"
+   },
+   "frames": [
+    {
+     "state": "absent",
+     "ms": 0
+    },
+    {
+     "state": "present",
+     "ms": 20
+    },
+    {
+     "state": "present",
+     "ms": 40
+    },
+    {
+     "state": "absent",
+     "ms": 60
+    },
+    {
+     "state": "present",
+     "ms": 80
+    },
+    {
+     "state": "present",
+     "ms": 100
+    },
+    {
+     "state": "absent",
+     "ms": 120
+    },
+    {
+     "state": "present",
+     "ms": 140
+    },
+    {
+     "state": "present",
+     "ms": 160
+    }
+   ]
+  },
+  {
+   "title": "画面变化与过期",
+   "rule": {
+    "target": "画面变化",
+    "area": [
+     0,
+     0,
+     500,
+     500
+    ],
+    "changePct": 3
+   },
+   "frames": [
+    {
+     "ms": 0,
+     "state": "absent"
+    },
+    {
+     "ms": 10,
+     "state": "present"
+    },
+    {
+     "ms": 30,
+     "state": "absent",
+     "ageMs": 40
+    },
+    {
+     "ms": 70,
+     "state": "absent"
+    },
+    {
+     "ms": 110,
+     "state": "present"
+    },
+    {
+     "ms": 116,
+     "state": "absent"
+    }
+   ]
+  },
+  {
+   "title": "冲突与触边",
+   "rule": {
+    "target": "蓝色圆形",
+    "area": [
+     0,
+     0,
+     500,
+     500
+    ]
+   },
+   "frames": [
+    {
+     "ms": 0,
+     "state": "absent"
+    },
+    {
+     "ms": 20,
+     "state": "present"
+    },
+    {
+     "ms": 40,
+     "state": "boundary"
+    },
+    {
+     "ms": 60,
+     "state": "present"
+    },
+    {
+     "ms": 80,
+     "state": "absent"
+    },
+    {
+     "ms": 100,
+     "state": "ambiguous"
+    },
+    {
+     "ms": 120,
+     "state": "present"
+    },
+    {
+     "ms": 140,
+     "state": "present"
+    },
+    {
+     "ms": 160,
+     "state": "absent"
+    },
+    {
+     "ms": 180,
+     "state": "present"
+    },
+    {
+     "ms": 200,
+     "state": "present"
+    },
+    {
+     "ms": 220,
+     "state": "present"
+    },
+    {
+     "ms": 240,
+     "state": "present"
+    },
+    {
+     "ms": 260,
+     "state": "absent"
+    },
+    {
+     "ms": 280,
+     "state": "absent"
+    }
+   ]
+  }
+ ]
+}

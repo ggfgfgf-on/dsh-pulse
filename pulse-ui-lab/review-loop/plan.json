@@ -1,0 +1,51 @@
+{
+  "scope": "pulse-review-loop-v1",
+  "actions": [
+    "coast",
+    "brake",
+    "wait100",
+    "reverse"
+  ],
+  "modes": [
+    "ok",
+    "missing",
+    "refused",
+    "silent",
+    "late",
+    "lateMissing"
+  ],
+  "cuts": [
+    200,
+    220,
+    250,
+    300
+  ],
+  "end": 400,
+  "groups": {
+    "smoke": 6,
+    "pilot": 30,
+    "first": 96,
+    "second": 96
+  },
+  "seed": {
+    "smoke": 7419001,
+    "pilot": 7896019,
+    "first": 8209913,
+    "second": 9271763
+  },
+  "stride": 61,
+  "draws": 5000,
+  "seedCI": 71809,
+  "width": 352,
+  "lane": 84,
+  "cutoffMs": 200,
+  "lagMs": 65.718,
+  "maxChecks": 2,
+  "policies": [
+    "now",
+    "wait20",
+    "wait50",
+    "wait100",
+    "adaptive"
+  ]
+}

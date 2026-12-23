@@ -1,0 +1,36 @@
+{
+  "pilot": false,
+  "files": {
+    "TargetWindow.cs": "11e8c2f62af1ee96669b4a06c43775d99729b725f2508944c03b4490bd0db68b",
+    "analyze_online.py": "b88a4aa0ae2c65afb225acaaedb9e3285bd3b6956d1492e7ae40b93b3416db87",
+    "build_scenes.py": "49c03c8c702bac252466efb8eab3dcba207555d041aa2bf4a859c3e2e65806a4",
+    "filter_data.py": "a7de2fff4484653671ed09b7b5db8870e999d1583339f9c789982346dc0fd216",
+    "filter_model.py": "0df256716e9372b18baa0759b958c8866d9fa2647bb1dbaf864b1d3112b244bc",
+    "filter_original.py": "598f2cad38db59a7db4749abeb25675a982ff9f27670046dac97c6684845edbf",
+    "freeze_source_manifest.py": "d01a0936a3e027adf5442590e24e3ce3c6105ab9baf5ab4b613636a47a3cf656",
+    "freeze_sources.py": "c64f22cd3bf70eb958eea02ba5fd551a5e771bcc68392717dc577d621a37c045",
+    "make_data.py": "d7ab07124378d6e0f272587ac8d85f04f6063b3702848691552b5da153de0ae5",
+    "online_run.py": "b4d5d113655e8b0f5991c6df3a469b452813e811be1eec17a0e2049493c2bf11",
+    "plan.json": "ce45c7ae7f29ccd6bda0ebdc8c1fb027fcb7a66345a1c6e159176b5aa7f59ed7",
+    "precheck_online.py": "83ac19115b3c19a34f2b7f002649787c4db1e8680a51862cf113af90ec75d33e",
+    "protocol.json": "7ee1e1017037edb0c8b50c1ab74b790d01e474daddaef6f2b721ed72c4e820a3",
+    "runs/gru-17/epoch-08.pt": "a3f58d4a8a1ad3eb5ee5ee703bebd9f3504d6dd08b18edd4aee8203cc7923350",
+    "runs/gru-211/epoch-16.pt": "391748b6e21a33e28f10a399eb559314213b1a5433cb1632ab7964125ca18ce6",
+    "runs/gru-73/epoch-04.pt": "a0976ae31dc37fd20fcde934a65c82091554ad11b559502a4aee9aac840bbc27",
+    "runs/neural-kalman-gdn-17/epoch-04.pt": "53a26c6518d04790bb1730d849ec935d078da6639a10a257fb2eeb327a9e9569",
+    "runs/neural-kalman-gdn-211/epoch-12.pt": "80ac3a34ec993b4e088eace7ab0a788e2c30b054c3b361a2f6789800aa02ba17",
+    "runs/neural-kalman-gdn-73/epoch-04.pt": "b6ccd0b89b828b5a2ad33a4f27df0ad5f8a68f97e23b977cbb28965de403aa9f",
+    "source-lock.json": "b0953276c44842712e810424ceebee0917a40d1db649b0aefbe83e67b2be7475",
+    "stream.py": "4fd7629b3377bcb5bb49d8e3283288234a6a3dfb9d2de2d1b1c03f86102dda41",
+    "vision.py": "c3aa58eff73192cedb60e5d8f667dac9fa2e3f378007a0a3dbee67d0124c97aa",
+    "weights/encoder-17.pt": "d5772cbcbcf2e249a04312c723c885e91dc3201863792c044b79abf9042330f1",
+    "weights/encoder-211.pt": "c508ad9ccf781f5d261cbcaa44f8fdc1fea427f2e179a2f590203be3fb0e2a4c",
+    "weights/encoder-73.pt": "7bfccb2f5aaaf7a3830da47ec58de466ce691a271f5aebd9b1cdd0f6ac825a8e"
+  },
+  "inputs": {
+    "scenarios.jsonl": "38bff170428dcc4f1f1e6705f67fa849b6cbde852b43add096fd8acccdce3989",
+    "scenes.txt": "c3486a4aa930b018627350e44d5a70a0b4f05c0b976833669325fc32d7c28b01",
+    "dispatch.txt": "879585951cd8ea0df3dcdd0460a09a13b0a9e4a553c1954f264e4f0eaa843c20"
+  },
+  "primary": "Hybrid minus GRU, paired by scenario; lower cost with 95% CI upper < 0 and no more misses or invalid actions; exploratory vs other controls. Also show fraction acknowledged in 50 ms over all events."
+}

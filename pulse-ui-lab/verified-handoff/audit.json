@@ -1,0 +1,509 @@
+{
+ "browser": 120,
+ "pilot": 30,
+ "effects": {
+  "applied": 8,
+  "adopted": 8,
+  "offered": 20,
+  "reads": 192,
+  "queries": 100,
+  "events": 592,
+  "blocked": 80
+ },
+ "byCase": {
+  "ok": {
+   "applied": 4,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    5.13,
+    32.1,
+    32.1
+   ]
+  },
+  "reordered": {
+   "applied": 4,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    5.27,
+    11.93,
+    11.93
+   ]
+  },
+  "declined": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    4.57,
+    8.47,
+    8.47
+   ]
+  },
+  "pending": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    4.5,
+    7.56,
+    7.56
+   ]
+  },
+  "unknown": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    4.86,
+    7.13,
+    7.13
+   ]
+  },
+  "counter": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    4.2,
+    10.61,
+    10.61
+   ]
+  },
+  "accepted": {
+   "applied": 0,
+   "adopted": 4,
+   "offered": 4,
+   "reads": 24,
+   "queries": 12,
+   "events": 64,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    10.23,
+    15.66,
+    15.66
+   ]
+  },
+  "decline": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 4,
+   "reads": 8,
+   "queries": 4,
+   "events": 28,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    4.67,
+    5.19,
+    5.19
+   ]
+  },
+  "replaced": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 0,
+   "events": 12,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    3.45,
+    5.3,
+    5.3
+   ]
+  },
+  "duplicate": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 0,
+   "events": 12,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    3.34,
+    3.99,
+    3.99
+   ]
+  },
+  "hidden": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 0,
+   "events": 12,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    4.29,
+    4.4,
+    4.4
+   ]
+  },
+  "foreign": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 0,
+   "queries": 0,
+   "events": 8,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    2.49,
+    2.68,
+    2.68
+   ]
+  },
+  "alias": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 0,
+   "queries": 0,
+   "events": 8,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    2.55,
+    2.63,
+    2.63
+   ]
+  },
+  "earlier": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 4,
+   "events": 16,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    3.36,
+    4.08,
+    4.08
+   ]
+  },
+  "copy": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    4.38,
+    5.37,
+    5.37
+   ]
+  },
+  "count": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    4.48,
+    5.28,
+    5.28
+   ]
+  },
+  "clock": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 0,
+   "events": 12,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    2.63,
+    3.02,
+    3.02
+   ]
+  },
+  "jump": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 4,
+   "events": 16,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    3.31,
+    4.67,
+    4.67
+   ]
+  },
+  "late": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 8,
+   "queries": 4,
+   "events": 20,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    4.77,
+    5.48,
+    5.48
+   ]
+  },
+  "aba": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 4,
+   "reads": 16,
+   "queries": 8,
+   "events": 48,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    8.71,
+    11.19,
+    11.19
+   ]
+  },
+  "lost": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 0,
+   "queries": 0,
+   "events": 4,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    3.79,
+    4.48,
+    4.48
+   ]
+  },
+  "switch": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 4,
+   "reads": 8,
+   "queries": 4,
+   "events": 28,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    4.13,
+    4.66,
+    4.66
+   ]
+  },
+  "stop": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 4,
+   "events": 20,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    3.29,
+    3.74,
+    3.74
+   ]
+  },
+  "reload": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 4,
+   "events": 16,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    22.76,
+    24.7,
+    24.7
+   ]
+  },
+  "moved": {
+   "applied": 0,
+   "adopted": 4,
+   "offered": 4,
+   "reads": 16,
+   "queries": 8,
+   "events": 44,
+   "blocked": 0,
+   "count": 4,
+   "ms": [
+    9.57,
+    9.95,
+    9.95
+   ]
+  },
+  "change": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 4,
+   "events": 16,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    5.14,
+    5.65,
+    5.65
+   ]
+  },
+  "misroute": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 4,
+   "events": 16,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    8.69,
+    8.99,
+    8.99
+   ]
+  },
+  "delay": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 4,
+   "events": 16,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    379.75,
+    383.83,
+    383.83
+   ]
+  },
+  "input": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 0,
+   "queries": 0,
+   "events": 4,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    2.83,
+    3.81,
+    3.81
+   ]
+  },
+  "truncated": {
+   "applied": 0,
+   "adopted": 0,
+   "offered": 0,
+   "reads": 4,
+   "queries": 0,
+   "events": 12,
+   "blocked": 4,
+   "count": 4,
+   "ms": [
+    5.27,
+    5.68,
+    5.68
+   ]
+  }
+ },
+ "office": {
+  "excel": {
+   "n": 18,
+   "reasons": {
+    "stale": 1,
+    "identity": 3,
+    "missing": 3,
+    "unknown": 8,
+    "counter": 3
+   },
+   "reads": {
+    "app": 29,
+    "file": 14
+   },
+   "ms": [
+    222.86,
+    374.28,
+    374.28
+   ],
+   "saves": 15
+  },
+  "word": {
+   "n": 18,
+   "reasons": {
+    "counter": 2,
+    "stale": 9,
+    "unknown": 1,
+    "missing": 3,
+    "identity": 3
+   },
+   "reads": {
+    "app": 30,
+    "file": 15
+   },
+   "ms": [
+    343.7,
+    383.35,
+    383.35
+   ],
+   "saves": 15
+  }
+ },
+ "twins": 6,
+ "mutations": 8
+}

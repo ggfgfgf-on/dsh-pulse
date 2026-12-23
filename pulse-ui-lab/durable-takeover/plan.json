@@ -1,0 +1,251 @@
+{
+ "version": 45,
+ "source": "d4e4337cfa43d4b9f88421128b4f2fbe43b9370b34aea45a627afbdb135297cc",
+ "pilot": [
+  45000
+ ],
+ "seeds": [
+  45011,
+  45012,
+  45013,
+  45014
+ ],
+ "cases": {
+  "before": [
+   "落下意图前退出",
+   1,
+   "empty",
+   "done",
+   4
+  ],
+  "intent": [
+   "意图落盘，服务未见请求",
+   1,
+   "intent",
+   "unknown",
+   0
+  ],
+  "accepted": [
+   "已受理，尚未执行",
+   1,
+   "pending",
+   "done",
+   4
+  ],
+  "inflight": [
+   "事务中途退出",
+   1,
+   "transaction",
+   "done",
+   4
+  ],
+  "after": [
+   "已提交，回复丢失",
+   1,
+   "committed",
+   "done",
+   4
+  ],
+  "known": [
+   "本地已核实首步",
+   1,
+   "ack",
+   "done",
+   4
+  ],
+  "second": [
+   "第二步事务中退出",
+   2,
+   "transaction",
+   "done",
+   4
+  ],
+  "third": [
+   "第三步回执未送达",
+   3,
+   "committed",
+   "done",
+   4
+  ],
+  "last": [
+   "末步完成，未报告",
+   4,
+   "committed",
+   "done",
+   4
+  ],
+  "branch": [
+   "不用复检分支",
+   2,
+   "pending",
+   "done",
+   3
+  ],
+  "retry": [
+   "明确拒绝后重新授权",
+   1,
+   "negative",
+   "done",
+   4
+  ],
+  "limit": [
+   "第二次仍被拒绝",
+   1,
+   "negative",
+   "review",
+   0
+  ],
+  "missing": [
+   "服务未给出回执",
+   2,
+   "committed",
+   "unknown",
+   2
+  ],
+  "wrong": [
+   "错配的实例凭据",
+   2,
+   "committed",
+   "review",
+   2
+  ],
+  "drift": [
+   "已核实记录随后被改",
+   2,
+   "committed",
+   "review",
+   2
+  ],
+  "changed": [
+   "同名目标已换实例",
+   2,
+   "ack",
+   "review",
+   2
+  ],
+  "stop": [
+   "服务受理后收到停止",
+   2,
+   "pending",
+   "stopped",
+   2
+  ],
+  "stopBefore": [
+   "受理前停止",
+   1,
+   "empty",
+   "stopped",
+   0
+  ],
+  "reroute": [
+   "服务已提交，用户改口",
+   1,
+   "committed",
+   "review",
+   1
+  ],
+  "collision": [
+   "两位新宿主同时接管",
+   2,
+   "committed",
+   "done",
+   4
+  ],
+  "late": [
+   "旧执行者恢复后迟发",
+   2,
+   "pending",
+   "done",
+   4
+  ],
+  "duplicate": [
+   "重复投递业务号",
+   3,
+   "committed",
+   "done",
+   4
+  ],
+  "again": [
+   "接管者再次退出",
+   2,
+   "pending",
+   "done",
+   4
+  ],
+  "offline": [
+   "结果查询暂不可用",
+   2,
+   "committed",
+   "unknown",
+   2
+  ],
+  "cross": [
+   "错工作区读回",
+   1,
+   "committed",
+   "review",
+   1
+  ],
+  "rollback": [
+   "技能定义已改变",
+   2,
+   "ack",
+   "review",
+   2
+  ],
+  "fork": [
+   "跨步回执缺口",
+   3,
+   "committed",
+   "review",
+   3
+  ],
+  "stopLast": [
+   "末步提交后用户叫停",
+   4,
+   "committed",
+   "stopped",
+   4
+  ]
+ },
+ "steps": [
+  "预留库存",
+  "登记复检",
+  "转入处理",
+  "确认完成"
+ ],
+ "startup": {
+  "scenes": [
+   0,
+   1,
+   4,
+   7
+  ],
+  "sizes": [
+   [
+    480,
+    288
+   ],
+   [
+    720,
+    432
+   ],
+   [
+    960,
+    576
+   ]
+  ],
+  "seconds": 4,
+  "batches": [
+   45200,
+   45300
+  ]
+ },
+ "states": {
+  "done": "完成",
+  "review": "复核",
+  "unknown": "未决",
+  "stopped": "停止"
+ },
+ "protocol": 1
+}

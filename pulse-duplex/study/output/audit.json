@@ -1,0 +1,35 @@
+{
+  "checkedTraces": 56640,
+  "totalSnapshots": 234,
+  "newTraces": 906,
+  "newSignals": 1309,
+  "clockOnly": "Zeroed audio, token, visual; history retains time and capture cost. Post-hoc, not retrained.",
+  "shift": "all branches shifted by -12..12 ticks; endpoints excluded; post hoc",
+  "diagnostic": {
+    "fixed": {
+      "original": 69.9183022870723,
+      "timingOnly": 69.9183022870723,
+      "shifted": 71.357900190332
+    },
+    "ewma": {
+      "original": 70.18230498323035,
+      "timingOnly": 71.79083226630468,
+      "shifted": 69.75375167159329
+    },
+    "hybrid64-predict": {
+      "original": 67.31626244892014,
+      "timingOnly": 96.39913391820552,
+      "shifted": 72.16648048899073
+    },
+    "dual1": {
+      "original": 50.381180099992264,
+      "timingOnly": 96.06711452127433,
+      "shifted": 61.409331149023444
+    },
+    "dual2": {
+      "original": 50.34984940360564,
+      "timingOnly": 95.99601663767646,
+      "shifted": 61.376288811563995
+    }
+  }
+}

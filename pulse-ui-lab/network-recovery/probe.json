@@ -1,0 +1,906 @@
+{
+ "runtime": "0.3.0-rc.2",
+ "calls": [
+  {
+   "tag": "unavailable",
+   "state": "unknown",
+   "reason": "offline",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "stale",
+   "state": "unknown",
+   "reason": "stale_reply",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "foreign",
+   "state": "fenced",
+   "reason": "changed_owner",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "expired",
+   "state": "unknown",
+   "reason": "expired",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "gone",
+   "state": "unknown",
+   "reason": "forgotten",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "missing",
+   "state": "unknown",
+   "reason": "missing",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "mismatch",
+   "state": "review",
+   "reason": "observed",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "matching",
+   "state": "confirm",
+   "reason": "needs_confirmation",
+   "next": 2,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "unbound",
+   "state": "review",
+   "reason": "binding",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "stop",
+   "state": "stopped",
+   "reason": "stopped",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "retarget",
+   "state": "review",
+   "reason": "changed",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  },
+  {
+   "tag": "pending",
+   "state": "waiting",
+   "reason": "pending",
+   "next": null,
+   "canResend": false,
+   "write": false,
+   "simulation": true
+  }
+ ],
+ "samples": [
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": null
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 2,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": [
+       {
+        "key": "p1",
+        "job": "demo",
+        "instance": "A",
+        "revision": 1,
+        "step": 1,
+        "attempt": 1,
+        "state": "applied",
+        "before": [
+         8
+        ],
+        "after": [
+         7
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "other",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": [
+       {
+        "key": "p1",
+        "job": "demo",
+        "instance": "A",
+        "revision": 1,
+        "step": 1,
+        "attempt": 1,
+        "state": "applied",
+        "before": [
+         8
+        ],
+        "after": [
+         7
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 60,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": []
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 180,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": []
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": []
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       99
+      ],
+      "entries": []
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": [
+       {
+        "key": "p1",
+        "job": "demo",
+        "instance": "A",
+        "revision": 1,
+        "step": 1,
+        "attempt": 1,
+        "state": "applied",
+        "before": [
+         8
+        ],
+        "after": [
+         7
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "other",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": [
+       {
+        "key": "p1",
+        "job": "demo",
+        "instance": "A",
+        "revision": 1,
+        "step": 1,
+        "attempt": 1,
+        "state": "applied",
+        "before": [
+         8
+        ],
+        "after": [
+         7
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "stop",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": [
+       {
+        "key": "p1",
+        "job": "demo",
+        "instance": "A",
+        "revision": 1,
+        "step": 1,
+        "attempt": 1,
+        "state": "applied",
+        "before": [
+         8
+        ],
+        "after": [
+         7
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "change",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": 60,
+     "dedupUntil": 180,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       7
+      ],
+      "entries": [
+       {
+        "key": "p1",
+        "job": "demo",
+        "instance": "A",
+        "revision": 1,
+        "step": 1,
+        "attempt": 1,
+        "state": "applied",
+        "before": [
+         8
+        ],
+        "after": [
+         7
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "action": "networkProbe",
+   "sample": {
+    "local": {
+     "workspace": "lab",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "owner": "new",
+     "fence": 2,
+     "signal": "run",
+     "initial": [
+      8
+     ],
+     "plan": [
+      {
+       "key": "p1",
+       "after": [
+        7
+       ]
+      },
+      {
+       "key": "p2",
+       "after": [
+        6
+       ]
+      }
+     ],
+     "intents": [
+      {
+       "key": "p1",
+       "attempt": 1,
+       "verified": false
+      }
+     ]
+    },
+    "request": "query2",
+    "minVersion": 4,
+    "reply": {
+     "request": "query2",
+     "version": 5,
+     "serverTime": 59,
+     "detailsUntil": null,
+     "dedupUntil": null,
+     "remote": {
+      "workspace": "lab",
+      "instance": "A",
+      "revision": 1,
+      "owner": "new",
+      "fence": 2,
+      "values": [
+       8
+      ],
+      "entries": [
+       {
+        "key": "p1",
+        "job": "demo",
+        "instance": "A",
+        "revision": 1,
+        "step": 1,
+        "attempt": 1,
+        "state": "accepted",
+        "before": [
+         8
+        ],
+        "after": [
+         7
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

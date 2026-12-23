@@ -1,0 +1,215 @@
+import assert from "node:assert/strict"
+import test from "node:test"
+import {PanelBus} from "../authoring/sense/live.js"
+import {StorySession,storyTool} from "../authoring/story.js"
+import {summarize,overlay} from "../authoring/story-track.js"
+import {now} from "../authoring/sense/native.js"
+import {StoryAudio,soundIndex,soundLabels} from "../authoring/story-audio.js"
+
+function lab(t){
+  const agent={id:"local"},bus=new PanelBus(),life=new AbortController(),out=[]
+  const owner={workspace:"A"},attachments={count:0,async saveImage(){this.count++;return {attachmentId:"ready"}}}
+  const ctx={get:key=>key==="attachments"?attachments:{scopeOf:async sessionId=>({sessionId,workspaceRoot:owner.workspace})}}
+  const panel={agent,bus,life,feed:{},app:{send:m=>out.push(m)}}
+  const story=new StorySession(ctx,panel);panel.story=story
+  const tool=storyTool(actor=>agent===actor?panel:null)
+  const call=(args,signal=AbortSignal.timeout(3200),actor=agent)=>tool.execute(args,{agent:actor,signal})
+  const push=m=>{bus.event(m);story.event(m)}
+  push({kind:"cut",id:7});push({kind:"state",mode:"window",stage:"preview",binding:{pid:81,birth:"77"}})
+  const begin=async(options=[])=>{
+    const pending=story.arm(AbortSignal.timeout(1200),options)
+    await new Promise(setImmediate)
+    const {source}=out.at(-1)
+    push({kind:"story-started",id:7,source,origin:now()})
+    await pending;return source
+  }
+  const ready=(source,expires=now()+59900)=>push({kind:"story-ready",id:7,source,expires,count:3,previews:1,
+    width:480,height:270,lastMs:200,maxGapMs:90,trimmed:false,cells:[{cell:1,atMs:1,readyMs:2,role:"context"}]})
+  const reply=()=>push({...out.at(-1),kind:"story-image",crop:!!out.at(-1).box,encoded:Buffer.from([137,80,78,71,13,10]).toString("base64")})
+  t.after(()=>story.drop())
+  return {owner,agent,life,bus,panel,call,push,begin,ready,reply,out,story,attachments,tool}
+}
+
+test("model cannot arm a device, forge a ticket, or access another session",async t=>{
+  const {call,out,agent,begin,ready,owner}=lab(t)
+  for(const action of ["start","record","capture"])assert.throws(()=>call({action}),/Use list/)
+  assert.deepEqual((await call({action:"list"})).sources,[]);assert.equal(out.length,0)
+  const source=await begin();ready(source)
+  assert.deepEqual((await call({action:"list"},undefined,{...agent})).sources,[])
+  await assert.rejects(call({action:"zoom",source,cell:1}),/sheet/)
+  assert.throws(()=>call({action:"sheet",source,window:123}),/Use list/)
+  owner.workspace="B";await assert.rejects(call({action:"sheet",source}),/失效|停止/)
+  assert.equal(out.at(-1).kind,"story-drop");assert.equal(out.some(s=>s.kind==="story-fetch"),false)
+})
+
+test("switch, ABA rebinding, expired native result and local cancellation reject waiting readers",async t=>{
+  for(const event of ["switch","cut","expired","cancel"]){
+    const {call,begin,push,ready,attachments,story}=lab(t)
+    const source=await begin(),c=new AbortController()
+    const nope=assert.rejects(call({action:"sheet",source},c.signal),/分镜|取消/)
+    await new Promise(setImmediate)
+    if(event==="switch")push({kind:"state",mode:"window",stage:"preview",binding:{pid:3,birth:"abc"}})
+    if(event==="cut")push({kind:"cut",id:8})
+    if(event==="expired")ready(source,now()-1)
+    if(event==="cancel")c.abort()
+    await nope;story.drop();ready(source)
+    assert.deepEqual((await call({action:"list"})).sources,[]);assert.equal(attachments.count,0)
+  }
+})
+
+test("only a matching native response commits; cached delivery cannot cross epochs",async t=>{
+  const {call,begin,ready,reply,push,out,tool,attachments}=lab(t)
+  const source=await begin();ready(source)
+  const request={action:"sheet",source};const pending=call(request);await new Promise(setImmediate)
+  push({...out.at(-1),kind:"story-image",nonce:"wrong"});await new Promise(setImmediate)
+  assert.equal(attachments.count,0);reply()
+  const result=await pending,blocks=tool.output.render(request,result)
+  assert.equal(result.historical,true);assert.equal(blocks[1].type,"image");assert.ok(!blocks[0].text.includes("encoded"))
+  await call(request);assert.equal(attachments.count,1)
+  await assert.rejects(call({action:"zoom",source,cell:2}),/格号/)
+  push({kind:"cut",id:8});await assert.rejects(call(request),/分镜/)
+})
+
+test("revocation while the host is saving vetoes publication of an old image",async t=>{
+  const {call,begin,ready,reply,push,attachments}=lab(t)
+  const source=await begin();ready(source)
+  const gate=Promise.withResolvers(),entered=Promise.withResolvers()
+  attachments.saveImage=()=>{entered.resolve();return gate.promise}
+  const job=assert.rejects(call({action:"sheet",source}),/分镜/)
+  await new Promise(setImmediate);reply();await entered.promise
+  push({kind:"cut",id:8});gate.resolve({attachmentId:"too-late"});await job
+})
+
+test("native lease timeout clears a loaded sheet even when no more panel frames arrive",async t=>{
+  const {call,begin,ready,out,reply,story}=lab(t)
+  const source=await begin()
+  t.mock.timers.enable({apis:["setTimeout"]})
+  ready(source,now()+750)
+  const request={action:"sheet",source};const pending=call(request);await new Promise(setImmediate)
+  reply();await pending
+  const previous=story.current;assert.equal(previous.saved.size,1)
+  t.mock.timers.tick(800)
+  assert.equal(out.at(-1).kind,"story-drop");assert.equal(previous.saved.size,0)
+  assert.deepEqual((await call({action:"list"})).sources,[])
+  await assert.rejects(call(request),/分镜/)
+})
+
+test("the model receives a failure reason for a cancelled native clip, never stale contents",async t=>{
+  const {begin,push,call}=lab(t);const source=await begin()
+  push({kind:"story-error",id:7,source,message:"窗口尺寸已变化，请重新预览。"})
+  const info=await call({action:"list"});assert.equal(info.sources.length,0)
+  assert.match(info.message,/尺寸/);await assert.rejects(call({action:"sheet",source}),/尺寸/)
+})
+
+test("native crop requires a detail grant and exact cell; normalized boxes do not round past the edge",async t=>{
+  const {story,begin,call,push,reply,out,ready}=lab(t)
+  const prior=await begin();ready(prior)
+  const get=async args=>{const pending=call(args);await new Promise(setImmediate);reply();return pending}
+  await get({action:"sheet",source:prior})
+  await assert.rejects(call({action:"crop",source:prior,cell:1,region:[0,0,100,100]}),/detail/)
+  const source=await begin(["detail"])
+  push({kind:"story-ready",id:7,source,expires:now()+59000,count:5,previews:2,width:1024,height:576,trimmed:false,
+    lastMs:1800,maxGapMs:96,detail:{width:1920,height:1080,bytes:8000000,omitted:1},
+    cells:[{cell:1,atMs:10,readyMs:21,role:"context",hasDetail:true},{cell:2,atMs:165,readyMs:179,role:"change",hasDetail:false}]})
+  assert.deepEqual((await call({action:"list"})).sources[0].detailCells,[1])
+  assert.match(story.describe(),/1\/2/)
+  await assert.rejects(call({action:"sheet",source:prior}),/分镜/)
+  await get({action:"sheet",source})
+  const request={action:"crop",source,cell:1,region:[558,655,1000,1000]}
+  for(const region of [[-1,1,200,201],[0,0,1001,30],[1,1,1,2],[200,0,100,200],[1,3,4],[0,0,2.5,100]])
+    assert.throws(()=>call({...request,region}),/crop/)
+  await assert.rejects(call({...request,cell:2}),/未保留/)
+  await assert.rejects(call({...request,region:[0,0,1000,1000]}),/1024/)
+  const crop=await get(request)
+  assert.deepEqual(crop.pixelBox,[1071,707,1920,1080])
+  assert.equal(crop.cells[0].atMs,10);const calls=out.length
+  await call(request);assert.equal(out.length,calls)
+  for(let n=0;n<11;n++)await get({...request,region:[n,0,120,300]})
+  await assert.rejects(call({...request,region:[430,0,540,300]}),/12/)
+  await call(request);push({kind:"cut",id:8});await assert.rejects(call(request),/分镜/)
+})
+
+test("failed audio preparation preserves the previous story and cancellation revokes both tickets",async t=>{
+  const {begin,ready,call,story,out,push}=lab(t)
+  const old=await begin();ready(old)
+  const attempt=()=>story.arm(AbortSignal.timeout(3100),["app"])
+  story.native.build=async()=>{throw Error("No audio")}
+  const failed=assert.rejects(attempt(),/应用声/);await new Promise(setImmediate)
+  const req=out.at(-1);assert.equal(req.kind,"story-prepare")
+  push({kind:"story-approved",id:7,source:req.source,binding:{pid:81,birth:"77"}})
+  await failed;assert.equal((await call({action:"list"})).sources[0].source,old)
+  const cancelled=assert.rejects(attempt(),/停止/);await new Promise(setImmediate)
+  push({kind:"cut",id:8});await cancelled
+  assert.deepEqual((await call({action:"list"})).sources,[])
+  assert.equal(out.filter(s=>s.kind==="story-start").length,1)
+})
+
+test("audio timing cannot expose sound content, infer causality or bridge broken coverage",()=>{
+  const cells=[{cell:1,atMs:200},{cell:2,atMs:320},{cell:3,atMs:850}]
+  const summary={events:[120,260,740].map(at=>({startMs:at,endMs:at+16,peakHz:440,peakDb:-35})),eventCount:3}
+  const output=soundIndex(summary,{complete:true},cells)
+  assert.deepEqual(output.events.map(e=>e.relation),["near","ambiguous","unpaired"])
+  assert.deepEqual(output.events[1].cells,[1,2])
+  assert.ok(!/440|peak|dB|pcm/.test(JSON.stringify(output)))
+  assert.deepEqual(soundLabels(output,cells).markers,["S1 / S2?","S2?",""])
+  const gap=soundIndex(summary,{complete:false},cells)
+  assert.equal(gap.status,"incomplete");assert.deepEqual(gap.events,[])
+})
+
+test("an incomplete app stream never turns into a quiet scene and PCM is released",async()=>{
+  for(const kind of ["gap","short","cancelled"]){
+    const clip=new StoryAudio({});const origin=now();clip.start(origin)
+    const track=clip.track
+    const send=i=>clip.receive({data:Buffer.alloc(1920,50),at:origin+i*10,serial:i+1,position:0,flags:0,
+      sent:origin+i*10+11,received:origin+i*10+11.1})
+    send(0);if(kind==="gap")send(2);clip.end(kind==="cancelled"?kind:undefined)
+    const result=await clip.index([{cell:1,atMs:1}])
+    assert.equal(result.status,"incomplete");assert.equal(result.events.length,0);assert.ok(track.raw.every(v=>v===0))
+  }
+})
+
+test("track is opt-in, requires the delivered sheet and cannot read arbitrary frame indexes",async t=>{
+  const {begin,ready,call,out,reply}=lab(t)
+  const source=await begin();ready(source)
+  const args={action:"track",source,cell:1,region:[5,25,120,150]}
+  await assert.rejects(call(args),/sheet/)
+  const sheet=call({action:"sheet",source});await new Promise(setImmediate);reply();await sheet
+  await assert.rejects(call(args),/story track/)
+  for(const bad of [{region:[0,5,20,5]},{sample:8},{cell:0},{path:"forged"},{track:true}])
+    assert.throws(()=>call({...args,...bad}),/track/)
+  assert.equal(out.some(m=>m.kind==="story-batch"),false)
+})
+
+test("track results never supply inferred locations across a break, including a hidden frame",()=>{
+  const info={count:5,cells:[{cell:1,sample:1,atMs:10},{cell:2,sample:2,atMs:30},{cell:3,sample:5,atMs:90}]}
+  const one=[10,20,65,90],two=[30,20,85,90]
+  const row=summarize(info,2,[30,50,70,90],{reason:"ambiguous",boxes:[one,two]})
+  assert.equal(row.state,"interrupted");assert.equal(row.breakAtMs,70);assert.equal(row.untilMs,50)
+  assert.deepEqual(row.cells.map(v=>v.status),["before","seed","unconfirmed"])
+  assert.equal(row.identityVerified,false);assert.deepEqual(overlay(row).trace,[[],one,[]])
+  assert.equal(summarize(info,3,[90],{reason:"end",boxes:[one]}).state,"single")
+  assert.equal(summarize(info,2,[30,50,70,90],{reason:"flat",boxes:[]}).state,"unresolved")
+  assert.throws(()=>summarize(info,2,[30,180],{reason:"end",boxes:[one,two]}),/gap/)
+})
+
+test("an in-flight history batch cannot outlive a panel change",async t=>{
+  const {call,out,begin,reply,push,story,attachments}=lab(t)
+  const source=await begin(["track"])
+  push({kind:"story-ready",id:7,source,expires:now()+59900,count:3,previews:1,
+    width:480,height:270,lastMs:80,maxGapMs:40,trimmed:false,cells:[
+      {cell:1,sample:1,atMs:1,readyMs:2,role:"context"},{cell:2,sample:3,atMs:80,readyMs:85,role:"context"}]})
+  const sheet=call({action:"sheet",source});await new Promise(setImmediate);reply();await sheet
+  const retired=story.current
+  const queries=Array.from({length:4},(_,i)=>`track:1:0,0,${150+i},130`)
+  for(const key of queries)retired.traces.set(key,{})
+  const args={action:"track",source,cell:1,region:[10,20,170,200]}
+  await assert.rejects(call(args),/4 个/);retired.traces.clear()
+  if(process.platform!=="win32")return
+  const waiting=Promise.withResolvers(),send=story.session.app.send
+  story.session.app.send=m=>{send(m);if(m.kind==="story-batch")waiting.resolve(m)}
+  const pending=assert.rejects(call(args),/分镜/)
+  const request=await waiting.promise
+  push({...request,nonce:"late",rows:[]});push({kind:"cut",id:8});await pending
+  assert.ok(retired.retired.signal.aborted);assert.equal(retired.traces.size,0)
+  assert.equal(attachments.count,1);assert.equal(out.at(-1).kind,"story-drop")
+})

@@ -1,0 +1,33 @@
+{
+ "strategies": {
+  "detail": null,
+  "review": {
+   "withinMs": 52,
+   "recover": true
+  },
+  "fast": {
+   "budgetMs": 14,
+   "withinMs": 72,
+   "maxUncertain": 4
+  },
+  "careful": {
+   "budgetMs": 22,
+   "withinMs": 72,
+   "maxUncertain": 4
+  },
+  "speed": {
+   "budgetMs": 16,
+   "withinMs": 72,
+   "maxUncertain": 4
+  }
+ },
+ "aliases": {
+  "speed": "speed",
+  "balanced": "careful",
+  "quiet": "careful"
+ },
+ "model": "ef7ebe25941b3bd003a35e91781fcf3b2364525eee378087c1af1266a483159a",
+ "fit": "d31666624988aa77f86ff611b6fa32ad4a9599a2cbadbb7772d4d28c411add4f",
+ "protocol": "3ccd35526c599da4ac4f590e34faadf3c62260e3dc414e6f411a8c7379eb231a",
+ "plan": "3d221d025de93c4b76a6cf94c72ed042b41a1d4c4007ce0ef7056c283810a080"
+}

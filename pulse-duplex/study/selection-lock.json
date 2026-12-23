@@ -1,0 +1,198 @@
+{
+  "plan": {
+    "experiment": "duplex-03-clean",
+    "seeds": [
+      17,
+      73,
+      211
+    ],
+    "steps": 64,
+    "tick": 16,
+    "context": 12,
+    "budget": 13,
+    "train": {
+      "sequences": 2304,
+      "base": 1409071
+    },
+    "val": {
+      "sequences": 384,
+      "base": 2419071
+    },
+    "test": {
+      "sequences": 960,
+      "base": 3429071
+    },
+    "modes": [
+      "precursor",
+      "noisy",
+      "silent",
+      "mismatch"
+    ],
+    "epochs": 24,
+    "batch": 192,
+    "save": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "lr": 0.003,
+    "weight_decay": 0.0003,
+    "loss": "Counterfactual cost per delay action: current observation to next allowed gap including all new signal onsets and 300 ms for late, plus optimal suffix under the same budget (training labels only). Joint branch: +112ms visual feature prediction and plan invalidation. On-policy validation by discrete replay.",
+    "evaluation": "score ordered by validation mean penalized first-detection ms with <=13 picks in 64 ticks, gap >=2 ticks. Freeze all choices before test. Paired bootstrap 2000 by whole tapes, 3-seed mean. Separate Windows replay of 64x36 thumbnails, token & audio omitted. No actuation.",
+    "architectures": [
+      "gru",
+      "lstm",
+      "ltc",
+      "cfc",
+      "transformer",
+      "gdn",
+      "hybrid"
+    ],
+    "experiments": [
+      "gru64",
+      "lstm64",
+      "ltc64",
+      "cfc64",
+      "transformer64",
+      "gdn64",
+      "hybrid64",
+      "hybrid32",
+      "hybrid128",
+      "hybrid64-norm",
+      "hybrid64-nores",
+      "hybrid64-visual",
+      "hybrid64-noaudio",
+      "hybrid64-notoken",
+      "hybrid64-delay",
+      "hybrid64-predict",
+      "hybrid64-single"
+    ],
+    "gdn": "Gated DeltaNet style causal linear memory. Divisive normalization tested separately as norm.",
+    "inputs": "timestamped stream of local synthetic instruction fragments, synthesized Windows speech, history and rendered thumbnails. Fresh, separate seeds. Never train on initial drafts.",
+    "detail": "13 picks (first and last fixed), 2..8 ticks apart. No dropped frames in training; realistic capture cost jitter, disk replays optional. Loss features generated only after inputs. No terminal or online actions. Select architecture by validation macro, model by validation only. 3 seed results. Missing modalities explicitly masked.",
+    "valid": "base comparison: hybrid64 vs gru64, best validation family vs fixed and EWMA; all other contrasts exploratory. Candidate with 32/64/128 states, dual rate fusion, Gated DeltaNet + CfC-like, normalized and nonresidual controls."
+  },
+  "best": {
+    "gru64": {
+      "name": "gru64",
+      "seed": 17,
+      "score": 78.40907919505325,
+      "epoch": 24,
+      "checkpoint": "runs\\gru64-17\\best.pt"
+    },
+    "lstm64": {
+      "name": "lstm64",
+      "seed": 17,
+      "score": 80.39064989297403,
+      "epoch": 18,
+      "checkpoint": "runs\\lstm64-17\\best.pt"
+    },
+    "ltc64": {
+      "name": "ltc64",
+      "seed": 211,
+      "score": 82.23090586453654,
+      "epoch": 24,
+      "checkpoint": "runs\\ltc64-211\\best.pt"
+    },
+    "cfc64": {
+      "name": "cfc64",
+      "seed": 211,
+      "score": 70.11078247185877,
+      "epoch": 24,
+      "checkpoint": "runs\\cfc64-211\\best.pt"
+    },
+    "transformer64": {
+      "name": "transformer64",
+      "seed": 73,
+      "score": 72.43129519889928,
+      "epoch": 24,
+      "checkpoint": "runs\\transformer64-73\\best.pt"
+    },
+    "gdn64": {
+      "name": "gdn64",
+      "seed": 211,
+      "score": 72.67452628961172,
+      "epoch": 18,
+      "checkpoint": "runs\\gdn64-211\\best.pt"
+    },
+    "hybrid64": {
+      "name": "hybrid64",
+      "seed": 211,
+      "score": 70.64780272565054,
+      "epoch": 18,
+      "checkpoint": "runs\\hybrid64-211\\best.pt"
+    },
+    "hybrid32": {
+      "name": "hybrid32",
+      "seed": 17,
+      "score": 78.30226214403484,
+      "epoch": 18,
+      "checkpoint": "runs\\hybrid32-17\\best.pt"
+    },
+    "hybrid128": {
+      "name": "hybrid128",
+      "seed": 211,
+      "score": 70.19861970761619,
+      "epoch": 18,
+      "checkpoint": "runs\\hybrid128-211\\best.pt"
+    },
+    "hybrid64-norm": {
+      "name": "hybrid64-norm",
+      "seed": 211,
+      "score": 72.63704535710644,
+      "epoch": 18,
+      "checkpoint": "runs\\hybrid64-norm-211\\best.pt"
+    },
+    "hybrid64-nores": {
+      "name": "hybrid64-nores",
+      "seed": 73,
+      "score": 77.40835449608086,
+      "epoch": 24,
+      "checkpoint": "runs\\hybrid64-nores-73\\best.pt"
+    },
+    "hybrid64-visual": {
+      "name": "hybrid64-visual",
+      "seed": 73,
+      "score": 85.20361470293767,
+      "epoch": 12,
+      "checkpoint": "runs\\hybrid64-visual-73\\best.pt"
+    },
+    "hybrid64-noaudio": {
+      "name": "hybrid64-noaudio",
+      "seed": 211,
+      "score": 74.91942569723045,
+      "epoch": 18,
+      "checkpoint": "runs\\hybrid64-noaudio-211\\best.pt"
+    },
+    "hybrid64-notoken": {
+      "name": "hybrid64-notoken",
+      "seed": 73,
+      "score": 82.02969694322945,
+      "epoch": 24,
+      "checkpoint": "runs\\hybrid64-notoken-73\\best.pt"
+    },
+    "hybrid64-delay": {
+      "name": "hybrid64-delay",
+      "seed": 211,
+      "score": 70.93205119346,
+      "epoch": 24,
+      "checkpoint": "runs\\hybrid64-delay-211\\best.pt"
+    },
+    "hybrid64-predict": {
+      "name": "hybrid64-predict",
+      "seed": 211,
+      "score": 62.29692072190519,
+      "epoch": 24,
+      "checkpoint": "runs\\hybrid64-predict-211\\best.pt"
+    },
+    "hybrid64-single": {
+      "name": "hybrid64-single",
+      "seed": 17,
+      "score": 73.35710077863385,
+      "epoch": 18,
+      "checkpoint": "runs\\hybrid64-single-17\\best.pt"
+    }
+  },
+  "testRead": false
+}

@@ -1,0 +1,978 @@
+{
+  "pairs": 150,
+  "freq": 10000000,
+  "binding": {
+    "badPid": true,
+    "badTitle": true
+  },
+  "fixture": {
+    "inputs": 0,
+    "cpuMs": 22718.75,
+    "peakBytes": 108605440
+  },
+  "key": {
+    "total": 150,
+    "passed": 90,
+    "decisions": {
+      "match": 120,
+      "stale": 30
+    },
+    "falseMatchTrials": 60,
+    "observationErrors": 0,
+    "noCorrectPost": 60,
+    "by50": 90,
+    "frames": 1782,
+    "crossing": 92,
+    "lateConflicts": 20,
+    "eventToReadMs": {
+      "n": 90,
+      "p50": 24.756,
+      "p95": 37.183,
+      "p99": 38.369
+    }
+  },
+  "business": {
+    "total": 150,
+    "passed": 150,
+    "decisions": {
+      "match": 60,
+      "stale": 30,
+      "ambiguous": 30,
+      "missing": 30
+    },
+    "falseMatchTrials": 0,
+    "observationErrors": 0,
+    "noCorrectPost": 0,
+    "by50": 150,
+    "frames": 1785,
+    "crossing": 101,
+    "lateConflicts": 0,
+    "eventToReadMs": {
+      "n": 150,
+      "p50": 28.442,
+      "p95": 36.887,
+      "p99": 37.535
+    }
+  },
+  "groups": {
+    "delay": {
+      "key": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "match": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 367,
+        "crossing": 15,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 23.793,
+          "p95": 37.183,
+          "p99": 37.422
+        }
+      },
+      "business": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "match": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 369,
+        "crossing": 16,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 24.844,
+          "p95": 37.264,
+          "p99": 37.951
+        }
+      },
+      "pairedDeltaMs": {
+        "n": 30,
+        "mean": 1.209,
+        "ci95": [
+          -3.032,
+          5.459
+        ]
+      }
+    },
+    "reorder": {
+      "key": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "match": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 351,
+        "crossing": 12,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 17.694,
+          "p95": 33.221,
+          "p99": 33.833
+        }
+      },
+      "business": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "match": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 355,
+        "crossing": 18,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 27.064,
+          "p95": 34.026,
+          "p99": 37.376
+        }
+      },
+      "pairedDeltaMs": {
+        "n": 30,
+        "mean": 3.633,
+        "ci95": [
+          -0.044,
+          7.256
+        ]
+      }
+    },
+    "replace": {
+      "key": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "stale": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 352,
+        "crossing": 21,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 29.508,
+          "p95": 37.564,
+          "p99": 38.369
+        }
+      },
+      "business": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "stale": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 356,
+        "crossing": 23,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 28.873,
+          "p95": 37.07,
+          "p99": 37.535
+        }
+      },
+      "pairedDeltaMs": {
+        "n": 30,
+        "mean": 0.019,
+        "ci95": [
+          -4.175,
+          4.436
+        ]
+      }
+    },
+    "duplicate": {
+      "key": {
+        "total": 30,
+        "passed": 0,
+        "decisions": {
+          "match": 30
+        },
+        "falseMatchTrials": 30,
+        "observationErrors": 0,
+        "noCorrectPost": 30,
+        "by50": 0,
+        "frames": 357,
+        "crossing": 21,
+        "lateConflicts": 8,
+        "eventToReadMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "business": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "ambiguous": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 352,
+        "crossing": 23,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 28.717,
+          "p95": 33.218,
+          "p99": 33.636
+        }
+      },
+      "pairedDeltaMs": null
+    },
+    "reuse": {
+      "key": {
+        "total": 30,
+        "passed": 0,
+        "decisions": {
+          "match": 30
+        },
+        "falseMatchTrials": 30,
+        "observationErrors": 0,
+        "noCorrectPost": 30,
+        "by50": 0,
+        "frames": 355,
+        "crossing": 23,
+        "lateConflicts": 12,
+        "eventToReadMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "business": {
+        "total": 30,
+        "passed": 30,
+        "decisions": {
+          "missing": 30
+        },
+        "falseMatchTrials": 0,
+        "observationErrors": 0,
+        "noCorrectPost": 0,
+        "by50": 30,
+        "frames": 353,
+        "crossing": 21,
+        "lateConflicts": 0,
+        "eventToReadMs": {
+          "n": 30,
+          "p50": 25.433,
+          "p95": 33.825,
+          "p99": 33.932
+        }
+      },
+      "pairedDeltaMs": null
+    }
+  },
+  "failures": [
+    {
+      "trial": 5,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 11,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 13,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 15,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 22,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 28,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 31,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 38,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 44,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 50,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 52,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 58,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 73,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 91,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 9
+    },
+    {
+      "trial": 101,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 109,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 111,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 112,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 117,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 5
+    },
+    {
+      "trial": 120,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 134,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 141,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 143,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 151,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 159,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 161,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 163,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 164,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 167,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 171,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 172,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 174,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 177,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 178,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 4
+    },
+    {
+      "trial": 181,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 184,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 191,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 199,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 201,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 207,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 208,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 210,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 213,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 216,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 221,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 225,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 227,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 230,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 232,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 247,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 255,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 261,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 270,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 276,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 278,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 282,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 7
+    },
+    {
+      "trial": 289,
+      "arm": "key",
+      "kind": "reuse",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 6
+    },
+    {
+      "trial": 290,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "lateConflict",
+        "noCorrectPost"
+      ],
+      "late": 1,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 295,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 8
+    },
+    {
+      "trial": 299,
+      "arm": "key",
+      "kind": "duplicate",
+      "reasons": [
+        "falseMatch",
+        "noCorrectPost"
+      ],
+      "late": 0,
+      "unsafeFrames": 7
+    }
+  ],
+  "candidateFailed": false
+}

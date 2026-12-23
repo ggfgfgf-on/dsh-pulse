@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Pulse 12 · 复查实验室</title>
+<style>
+:root{color-scheme:light;--navy:#132f42;--muted:#456477;--bg:#f3f6f7;--panel:white;--line:#dbe5e9;--accent:#00695e;--tint:#e2f5ef;--warn:#974711;--sun:#fff4e6;--track:#e4ebee}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--navy:#e5f3f5;--muted:#a7c1cb;--bg:#101e28;--panel:#192f3c;--line:#36505c;--accent:#83e7ce;--tint:#15433f;--warn:#ffc07b;--sun:#3f3026;--track:#36505c}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--navy);background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:20px 28px}header,.top,.filters,.out,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.top{justify-content:space-between}
+header{color:var(--muted);font-size:14px}header b{letter-spacing:2.5px;color:var(--accent)}h1{font-size:clamp(26px,3.5vw,34px);line-height:1.3;margin:16px 0 5px}h2{font-size:18px;margin:0}p{margin:3px 0;color:var(--muted)}
+.board{margin:19px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+button,select{font:inherit;border:1px solid var(--line);background:var(--panel);border-radius:8px;color:var(--navy);font-weight:600;padding:8px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.filters{padding:17px 22px;border-bottom:1px solid var(--line)}label,small{font-size:13px;color:var(--muted)}select{display:block;margin-top:4px;font-size:15px}.filters>button{margin-left:auto;align-self:end}.switch{padding:16px 22px 0;gap:6px}.switch button{font-size:14px;padding:7px 12px}
+button[aria-pressed=true],#reveal{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 22px}.tile{background:var(--bg);padding:14px 16px;border-radius:11px}.tile strong{display:block;font-size:20px;color:var(--navy);margin:4px 0}.tile p{font-size:14px}.tile:nth-child(2){background:var(--tint)}.tile:nth-child(2) strong{color:var(--accent)}
+.out{padding:16px 22px;background:var(--sun);color:var(--warn)}#answer{flex:1;min-width:215px}.compare{padding:20px 24px 22px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}
+.line{display:grid;align-items:center;grid-template-columns:100px 1fr 75px 118px 98px;gap:16px;padding:8px 3px;font-size:14px;border-top:1px solid var(--line)}.line b,.line span:nth-last-child(-n+3){text-align:right}.line.head{border:0;color:var(--muted);font-size:13px;padding:12px 3px 6px}.line.active{color:var(--accent);font-weight:700}.rail{height:7px;background:var(--track);border-radius:6px}.rail i{display:block;height:100%;background:#89a5b4;border-radius:6px}.active .rail i{background:var(--accent)}
+footer{font-size:13px;margin:15px 0;color:var(--muted)}#case{min-width:97px}.hint{padding:0 22px 14px;font-size:13px}#n{color:var(--muted)}
+@media(max-width:760px){main{padding:14px}.summary{grid-template-columns:1fr;gap:8px;padding:14px}.tile{padding:10px 14px}.tile strong{font-size:18px;display:inline;margin-left:14px}.filters,.out,.switch,.compare{padding:14px}.switch{padding-bottom:0}.filters>button{margin-left:0}button,select{padding:7px}.line{grid-template-columns:82px 1fr 71px 91px 75px;gap:5px}.top{gap:5px}}
+@media(max-width:540px){.line{grid-template-columns:76px 1fr 80px 68px;font-size:13px}.rail,.line>span:nth-child(2){display:none}.line.head{font-size:12px}.filters{gap:8px}.filters>button{font-size:14px}.switch button{padding:6px 8px}.tile strong{font-size:16px}#answer{min-width:170px}}
+</style></head><body><main>
+<header><b>PULSE　/　12</b><span>复查实验室　·　离线只读</span></header>
+<h1>再看一帧，值得等多久？</h1>
+<p>从第 200 毫秒开始，比较同一请求在不同等待策略下的判断。目标是估计第 400 毫秒的横向位置。</p>
+<section class="board" aria-label="单次回放"><div class="filters">
+<label>测试批次<select id="batch"><option>首批</option><option>复验</option></select></label>
+<label>快照<select id="case"></select></label>
+<label>已请求的动作<select id="action"><option>立即制动</option><option selected>等 100 ms 再制动</option><option>立即反向</option></select></label>
+<button id="next">下一组 →</button></div>
+<div class="switch" role="group" aria-label="选择复查策略"><button>不复查</button><button>等 20 ms</button><button>等 50 ms</button><button>等 100 ms</button><button>按需复查</button></div>
+<div class="summary" aria-live="polite">
+<div class="tile"><small>01　首次观察</small><strong id="seen"></strong><p id="start"></p></div>
+<div class="tile"><small>02　复查决策</small><strong id="wait"></strong><p id="why"></p></div>
+<div class="tile"><small>03　交还主模型</small><strong id="state"></strong><p id="position"></p></div></div>
+<p class="hint" id="detail"></p>
+<div class="out"><button id="reveal" aria-expanded="false" aria-controls="answer">查看独立实测</button><div id="answer" aria-live="polite"></div></div>
+</section>
+<section class="compare"><div class="top"><h2>五种策略 · 当前批次全体请求</h2><span id="n"></span></div>
+<div class="line head"><span>策略</span><span>平均位置误差（越短越好）</span><span>误差 px</span><span>追加观察</span><span>明确回执</span></div>
+<div id="stats"></div><p><small>条形按同一比例显示。未输出位置时按继续滑行的误差计分。追加观察是策略选择次数，不是设备取图次数。</small></p></section>
+<footer>每批 96 个自绘窗口快照，首选首批第 5 组。第 2 组和第 4 组可比较没有回执的不同结果。页面只读本地记录，不操作桌面。</footer>
+</main><script>
+const data=/* SNAPSHOTS */null
+const el=id=>document.getElementById(id),text=(id,s)=>el(id).textContent=s
+const keys=["now","wait20","wait50","wait100","adaptive"]
+const names=["不复查","等 20 ms","等 50 ms","等 100 ms","按需复查"]
+const status={applied:"已收生效回执",refused:"已收拒绝回执",unresolved:"结果未决",handoff:"缺少可用证据"}
+const buttons=Array.from(document.querySelectorAll(".switch button"))
+let mode=4,show=false
+for(let k=1;k<=96;k++)el("case").add(new Option("第 "+k+" 组",k))
+el("case").selectedIndex=4
+function paint(){
+  const batch=data[el("batch").selectedIndex],r=batch.groups[el("case").selectedIndex][el("action").selectedIndex]
+  const [initial,done,actual,end,arrival,rows]=r
+  const [wait,result,x,visual,stamp]=rows[mode]
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===mode)))
+  text("seen",status[rows[0][1]])
+  text("start",initial===null?"画面未能在 200 ms 内取完":"200 ms · 最近看到 x = "+initial+" px")
+  text("wait",wait?"再等 "+wait+" ms":"不追加观察")
+  text("why",wait?`${200+wait} ms · ${visual===null?"没有可用新帧":"新画面 x = "+visual+" px"}`:"使用首次观察，直接结束本次复查")
+  text("state",status[result])
+  text("position",x===null?"未给出新坐标，不沿用旧值":"预计 x = "+x.toFixed(2)+" px")
+  text("detail",stamp===null?"截至交接时没有有效回执。即使看见画面变化，也不能确认操作是否生效。":"收到同一请求的回执：+"+stamp.toFixed(1)+" ms。位置是估计值，最终画面单独核对。")
+  text("reveal",show?"收起独立实测":"查看独立实测");el("reveal").setAttribute("aria-expanded",String(show))
+  const receipt=arrival<0?"全程无回执":arrival>200+wait?"交接后才收到回执":"已收到回执"
+  text("answer",show?`应用${done?"已生效":"拒绝了请求"}，${receipt}。+${end.toFixed(1)} ms 实测 x = ${actual} px。${x===null?"策略未给出位置。":"偏差 "+Math.abs(x-actual).toFixed(2)+" px。"}`:"先选择复查策略，再核对测试应用的最终记录。")
+  text("n","每个策略各 288 次请求")
+  el("stats").replaceChildren()
+  batch.summary.forEach(([mae,n,ack],i)=>{
+    const line=document.createElement("div");line.className="line"+(i===mode?" active":"")
+    for(const val of [names[i],null,mae.toFixed(2),n,ack]){
+      const cell=document.createElement("span")
+      if(val===null){cell.className="rail";const bar=document.createElement("i");bar.style.width=mae/12*100+"%";cell.append(bar)}
+      else cell.textContent=val
+      line.append(cell)
+    }el("stats").append(line)
+  })
+}
+function reset(){show=false;paint()}
+for(const k of ["case","batch","action"])el(k).onchange=reset
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;reset()})
+el("next").onclick=()=>{el("case").selectedIndex=(el("case").selectedIndex+1)%96;reset()}
+el("reveal").onclick=()=>{show=!show;paint()};paint()
+</script></body></html>

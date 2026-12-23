@@ -1,0 +1,455 @@
+{
+ "frames": {
+  "cpu": {
+   "n": 1001,
+   "decode": [
+    0.3995,
+    0.4533,
+    0.6458
+   ],
+   "engine": [
+    0.618,
+    0.8034,
+    1.0261
+   ],
+   "total": [
+    1.0164,
+    1.2132,
+    1.5213
+   ]
+  },
+  "numpy": {
+   "n": 1001,
+   "decode": [
+    0.4003,
+    0.4778,
+    0.7402
+   ],
+   "engine": [
+    0.6274,
+    0.8244,
+    1.8859
+   ],
+   "total": [
+    1.0273,
+    1.2508,
+    2.5952
+   ]
+  }
+ },
+ "patches": 303,
+ "maxError": 1.2935047806195143e-06,
+ "rows": [
+  {
+   "round": 0,
+   "mode": "noIPP",
+   "setup": 0.0093,
+   "cold": 98.4033,
+   "warm": 279.983168
+  },
+  {
+   "round": 0,
+   "mode": "csharp",
+   "cold": 0.2321,
+   "warm": 0.064491
+  },
+  {
+   "round": 0,
+   "mode": "cpu",
+   "setup": 0.0116,
+   "cold": 0.0655,
+   "warm": 1.917162
+  },
+  {
+   "round": 0,
+   "mode": "numpy",
+   "setup": 0.0005,
+   "cold": 0.1125,
+   "warm": 4.614191
+  },
+  {
+   "round": 0,
+   "mode": "default",
+   "setup": 0.0006,
+   "cold": 84.6074,
+   "warm": 271.50231
+  },
+  {
+   "round": 0,
+   "mode": "probe",
+   "cold": 83.9665,
+   "enabled": true
+  },
+  {
+   "round": 1,
+   "mode": "default",
+   "setup": 0.0008,
+   "cold": 81.9318,
+   "warm": 272.412541
+  },
+  {
+   "round": 1,
+   "mode": "cpu",
+   "setup": 0.0116,
+   "cold": 0.0661,
+   "warm": 2.790429
+  },
+  {
+   "round": 1,
+   "mode": "probe",
+   "cold": 84.1684,
+   "enabled": true
+  },
+  {
+   "round": 1,
+   "mode": "noIPP",
+   "setup": 0.0155,
+   "cold": 81.5702,
+   "warm": 273.330363
+  },
+  {
+   "round": 1,
+   "mode": "csharp",
+   "cold": 0.2344,
+   "warm": 0.064418
+  },
+  {
+   "round": 1,
+   "mode": "numpy",
+   "setup": 0.0006,
+   "cold": 0.1225,
+   "warm": 4.589769
+  },
+  {
+   "round": 2,
+   "mode": "noIPP",
+   "setup": 0.0127,
+   "cold": 93.0173,
+   "warm": 276.476568
+  },
+  {
+   "round": 2,
+   "mode": "probe",
+   "cold": 85.6088,
+   "enabled": true
+  },
+  {
+   "round": 2,
+   "mode": "cpu",
+   "setup": 0.0147,
+   "cold": 0.072,
+   "warm": 1.814851
+  },
+  {
+   "round": 2,
+   "mode": "default",
+   "setup": 0.0019,
+   "cold": 87.8701,
+   "warm": 272.692079
+  },
+  {
+   "round": 2,
+   "mode": "numpy",
+   "setup": 0.0019,
+   "cold": 0.2732,
+   "warm": 4.589769
+  },
+  {
+   "round": 2,
+   "mode": "csharp",
+   "cold": 0.19080000000000003,
+   "warm": 0.059354
+  },
+  {
+   "round": 3,
+   "mode": "probe",
+   "cold": 85.0986,
+   "enabled": true
+  },
+  {
+   "round": 3,
+   "mode": "noIPP",
+   "setup": 0.0087,
+   "cold": 82.1864,
+   "warm": 271.861056
+  },
+  {
+   "round": 3,
+   "mode": "numpy",
+   "setup": 0.0005,
+   "cold": 0.1795,
+   "warm": 4.606601
+  },
+  {
+   "round": 3,
+   "mode": "cpu",
+   "setup": 0.0105,
+   "cold": 0.0626,
+   "warm": 1.785479
+  },
+  {
+   "round": 3,
+   "mode": "default",
+   "setup": 0.0004,
+   "cold": 84.2262,
+   "warm": 275.924422
+  },
+  {
+   "round": 3,
+   "mode": "csharp",
+   "cold": 0.2068,
+   "warm": 0.064604
+  },
+  {
+   "round": 4,
+   "mode": "cpu",
+   "setup": 0.0102,
+   "cold": 0.0572,
+   "warm": 1.777228
+  },
+  {
+   "round": 4,
+   "mode": "probe",
+   "cold": 83.7419,
+   "enabled": true
+  },
+  {
+   "round": 4,
+   "mode": "noIPP",
+   "setup": 0.0078,
+   "cold": 85.591,
+   "warm": 275.636634
+  },
+  {
+   "round": 4,
+   "mode": "default",
+   "setup": 0.0005,
+   "cold": 85.9511,
+   "warm": 272.265347
+  },
+  {
+   "round": 4,
+   "mode": "csharp",
+   "cold": 0.1895,
+   "warm": 0.064573
+  },
+  {
+   "round": 4,
+   "mode": "numpy",
+   "setup": 0.0005,
+   "cold": 0.1135,
+   "warm": 4.980528
+  },
+  {
+   "round": 5,
+   "mode": "default",
+   "setup": 0.0007,
+   "cold": 83.7527,
+   "warm": 280.467327
+  },
+  {
+   "round": 5,
+   "mode": "csharp",
+   "cold": 0.18930000000000002,
+   "warm": 0.064635
+  },
+  {
+   "round": 5,
+   "mode": "cpu",
+   "setup": 0.0239,
+   "cold": 0.1255,
+   "warm": 1.964686
+  },
+  {
+   "round": 5,
+   "mode": "probe",
+   "cold": 83.2145,
+   "enabled": true
+  },
+  {
+   "round": 5,
+   "mode": "noIPP",
+   "setup": 0.0249,
+   "cold": 86.3983,
+   "warm": 317.143894
+  },
+  {
+   "round": 5,
+   "mode": "numpy",
+   "setup": 0.0007,
+   "cold": 0.1278,
+   "warm": 4.574587
+  },
+  {
+   "round": 6,
+   "mode": "cpu",
+   "setup": 0.0217,
+   "cold": 0.1237,
+   "warm": 1.828053
+  },
+  {
+   "round": 6,
+   "mode": "csharp",
+   "cold": 0.21509999999999999,
+   "warm": 0.064594
+  },
+  {
+   "round": 6,
+   "mode": "probe",
+   "cold": 81.8389,
+   "enabled": true
+  },
+  {
+   "round": 6,
+   "mode": "default",
+   "setup": 0.0006,
+   "cold": 85.6249,
+   "warm": 275.19538
+  },
+  {
+   "round": 6,
+   "mode": "noIPP",
+   "setup": 0.0106,
+   "cold": 82.8235,
+   "warm": 276.481848
+  },
+  {
+   "round": 6,
+   "mode": "numpy",
+   "setup": 0.0006,
+   "cold": 0.1152,
+   "warm": 4.619802
+  },
+  {
+   "round": 7,
+   "mode": "noIPP",
+   "setup": 0.0132,
+   "cold": 81.97,
+   "warm": 263.924422
+  },
+  {
+   "round": 7,
+   "mode": "probe",
+   "cold": 90.3506,
+   "enabled": true
+  },
+  {
+   "round": 7,
+   "mode": "cpu",
+   "setup": 0.0144,
+   "cold": 0.0654,
+   "warm": 1.954125
+  },
+  {
+   "round": 7,
+   "mode": "numpy",
+   "setup": 0.0005,
+   "cold": 0.1225,
+   "warm": 4.609241
+  },
+  {
+   "round": 7,
+   "mode": "default",
+   "setup": 0.0005,
+   "cold": 83.2082,
+   "warm": 257.326403
+  },
+  {
+   "round": 7,
+   "mode": "csharp",
+   "cold": 0.19140000000000001,
+   "warm": 0.064707
+  }
+ ],
+ "opencv": "4.10.0",
+ "python": "3.12.10",
+ "kernels": {
+  "noIPP": {
+   "cold": [
+    84.20725,
+    96.5182,
+    98.4033
+   ],
+   "warm": [
+    276.056601,
+    304.13764,
+    317.143894
+   ],
+   "setup": [
+    0.01165,
+    0.02161,
+    0.0249
+   ]
+  },
+  "probe": {
+   "cold": [
+    84.06745,
+    88.69097,
+    90.3506
+   ]
+  },
+  "cpu": {
+   "cold": [
+    0.0658,
+    0.12487,
+    0.1255
+   ],
+   "warm": [
+    1.872608,
+    2.501419,
+    2.790429
+   ],
+   "setup": [
+    0.013,
+    0.02313,
+    0.0239
+   ]
+  },
+  "numpy": {
+   "cold": [
+    0.1225,
+    0.240405,
+    0.2732
+   ],
+   "warm": [
+    4.607921,
+    4.854274,
+    4.980528
+   ],
+   "setup": [
+    0.00055,
+    0.00148,
+    0.0019
+   ]
+  },
+  "default": {
+   "cold": [
+    84.4168,
+    87.19845,
+    87.8701
+   ],
+   "warm": [
+    272.55231,
+    278.87731,
+    280.467327
+   ],
+   "setup": [
+    0.0006,
+    0.001515,
+    0.0019
+   ]
+  },
+  "csharp": {
+   "cold": [
+    0.1991,
+    0.233595,
+    0.2344
+   ],
+   "warm": [
+    0.064584,
+    0.064682,
+    0.064707
+   ]
+  }
+ }
+}

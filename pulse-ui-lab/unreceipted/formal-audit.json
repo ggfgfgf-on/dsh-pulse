@@ -1,0 +1,200 @@
+{
+ "tasks": 128,
+ "states": {
+  "adopted": 12,
+  "conflict": 28,
+  "done": 36,
+  "review": 28,
+  "stopped": 12,
+  "unknown": 12
+ },
+ "methods": {
+  "adopted": 12,
+  "already": 12,
+  "read": 8,
+  "returned": 84,
+  "skipped": 4
+ },
+ "effects": {
+  "external": 44,
+  "host": 148
+ },
+ "byApp": {
+  "excel": 100,
+  "word": 48
+ },
+ "events": {
+  "already": 12,
+  "blocked": 88,
+  "decision": 20,
+  "diagnose": 164,
+  "end": 128,
+  "expired": 8,
+  "gap": 80,
+  "increment_blocked": 4,
+  "intent": 164,
+  "locate": 184,
+  "new_offer": 4,
+  "offer": 36,
+  "read": 8,
+  "reply": 84,
+  "restart": 88,
+  "skip": 4,
+  "source_change": 12,
+  "start": 128,
+  "used": 12
+ },
+ "readbacks": 380,
+ "pairs": [
+  {
+   "seed": 47011,
+   "left": "lost",
+   "right": "twin",
+   "projection": "c99d72d6ea4fd9467bdd82204382e7da707a3831e7cfe5e7f280f75e647bb7cd"
+  },
+  {
+   "seed": 47011,
+   "left": "untouched",
+   "right": "reverted",
+   "projection": "22b1cec8a46fde277f32ea7d1d1a0318b2f2576dee6ee3f8e0ca1aa900693a90"
+  },
+  {
+   "seed": 47011,
+   "left": "accept",
+   "right": "acceptTwin",
+   "projection": "97a5634baa87decd940bcb2976646a122df2eda18fa815a8765ad36258c81431"
+  },
+  {
+   "seed": 47011,
+   "left": "counter",
+   "right": "counterTwin",
+   "projection": "8879fb6e61cd046cef3080114e10db9e28711f0ab848244e7c1f92cd652ff072"
+  },
+  {
+   "seed": 47012,
+   "left": "lost",
+   "right": "twin",
+   "projection": "a5023e7bf5e94e5e9a14d3e19e84b44ff30a3b6c095bf15b3bebc121b0f13d05"
+  },
+  {
+   "seed": 47012,
+   "left": "untouched",
+   "right": "reverted",
+   "projection": "2b760f225e4754817da4c6f10941f4206400af69ac564d6859638dd057563e3c"
+  },
+  {
+   "seed": 47012,
+   "left": "accept",
+   "right": "acceptTwin",
+   "projection": "f31a8f8590a1311b0573eb7d3da9dc573cf9b9913ddc43f5b3cc75c6b58fa35f"
+  },
+  {
+   "seed": 47012,
+   "left": "counter",
+   "right": "counterTwin",
+   "projection": "474e3a12a33dd9f36661a3258fdd5ae9d7d012a425aa9a1bb4378291d5b6d31f"
+  },
+  {
+   "seed": 47013,
+   "left": "lost",
+   "right": "twin",
+   "projection": "0479345163d97ab60262fc88b8a4ed1cf9f2e08afb533b3559612da1df70ce31"
+  },
+  {
+   "seed": 47013,
+   "left": "untouched",
+   "right": "reverted",
+   "projection": "83c5e3b4d4f0e24dab52bb0af9e6fffb2cf6839415fa5e47d6ed0dc3cf558c2e"
+  },
+  {
+   "seed": 47013,
+   "left": "accept",
+   "right": "acceptTwin",
+   "projection": "72bbedd10f412c2968f5a80def9adf1bd2a0cab779345b4526fad49653f46174"
+  },
+  {
+   "seed": 47013,
+   "left": "counter",
+   "right": "counterTwin",
+   "projection": "b550148845d4442b3c02fbe8535c9570ba9045b52231b9687017d912f2db8a7a"
+  },
+  {
+   "seed": 47014,
+   "left": "lost",
+   "right": "twin",
+   "projection": "d80e0d584bfe3020665d5c4ce5356cc53a587ab07b08047084c40613a1b019c9"
+  },
+  {
+   "seed": 47014,
+   "left": "untouched",
+   "right": "reverted",
+   "projection": "be2b2eef4378cab9b847af88c0cac10e3100e662d618618f1dcaafa7afd5244e"
+  },
+  {
+   "seed": 47014,
+   "left": "accept",
+   "right": "acceptTwin",
+   "projection": "b2e2b896ad2e12881e3a7a034326dab880b769cae54f616801e3bc6f44454776"
+  },
+  {
+   "seed": 47014,
+   "left": "counter",
+   "right": "counterTwin",
+   "projection": "fe22826661d239a27c8ec1212f5d8793ab1698061179eb5b313d350e3b870c08"
+  }
+ ],
+ "mutations": 6,
+ "reasons": {
+  "ambiguous": 36,
+  "changed_goal": 4,
+  "disagreement": 4,
+  "drift": 4,
+  "irreversible": 12,
+  "missing": 4,
+  "other_fields": 4,
+  "returned": 84,
+  "stopped": 4,
+  "unchanged": 8
+ },
+ "time": {
+  "excel": {
+   "save": [
+    172.32,
+    194.88,
+    218.99
+   ],
+   "total": [
+    275.69,
+    308.33,
+    344.85
+   ]
+  },
+  "word": {
+   "save": [
+    307.51,
+    364.0,
+    615.21
+   ],
+   "total": [
+    479.75,
+    556.55,
+    809.94
+   ]
+  }
+ },
+ "ms": [
+  1040.58,
+  2449.91,
+  3205.61
+ ],
+ "normal": [
+  1532.2,
+  1538.92,
+  1538.92
+ ],
+ "recovery": [
+  986.97,
+  1935.22,
+  3205.61
+ ]
+}

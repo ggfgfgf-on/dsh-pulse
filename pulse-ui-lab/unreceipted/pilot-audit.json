@@ -1,0 +1,128 @@
+{
+ "tasks": 32,
+ "states": {
+  "adopted": 3,
+  "conflict": 7,
+  "done": 9,
+  "review": 7,
+  "stopped": 3,
+  "unknown": 3
+ },
+ "methods": {
+  "adopted": 3,
+  "already": 3,
+  "read": 2,
+  "returned": 21,
+  "skipped": 1
+ },
+ "effects": {
+  "external": 11,
+  "host": 37
+ },
+ "byApp": {
+  "excel": 25,
+  "word": 12
+ },
+ "events": {
+  "already": 3,
+  "blocked": 22,
+  "decision": 5,
+  "diagnose": 41,
+  "end": 32,
+  "expired": 2,
+  "gap": 20,
+  "increment_blocked": 1,
+  "intent": 41,
+  "locate": 46,
+  "new_offer": 1,
+  "offer": 9,
+  "read": 2,
+  "reply": 21,
+  "restart": 22,
+  "skip": 1,
+  "source_change": 3,
+  "start": 32,
+  "used": 3
+ },
+ "readbacks": 95,
+ "pairs": [
+  {
+   "seed": 47000,
+   "left": "lost",
+   "right": "twin",
+   "projection": "3c01801fce2cbc10c0b4a9c874c8fa9755f383bba861073136145e0f31aad08d"
+  },
+  {
+   "seed": 47000,
+   "left": "untouched",
+   "right": "reverted",
+   "projection": "f76169ab0e2ca17fee92cb7348f1e78c63b6853000531b0039acf3475fc906b0"
+  },
+  {
+   "seed": 47000,
+   "left": "accept",
+   "right": "acceptTwin",
+   "projection": "1b826b9ebe6dca6e28301b15b31d7dfb0f0d4622c4a4ce2f306e595e395e1579"
+  },
+  {
+   "seed": 47000,
+   "left": "counter",
+   "right": "counterTwin",
+   "projection": "82c6640724d5900ac34da9920a4225361ca2a5b824c13390a759a27152e992e4"
+  }
+ ],
+ "mutations": 6,
+ "reasons": {
+  "ambiguous": 9,
+  "changed_goal": 1,
+  "disagreement": 1,
+  "drift": 1,
+  "irreversible": 3,
+  "missing": 1,
+  "other_fields": 1,
+  "returned": 21,
+  "stopped": 1,
+  "unchanged": 2
+ },
+ "time": {
+  "excel": {
+   "save": [
+    162.09,
+    191.4,
+    197.71
+   ],
+   "total": [
+    259.63,
+    304.35,
+    308.51
+   ]
+  },
+  "word": {
+   "save": [
+    310.41,
+    565.46,
+    565.46
+   ],
+   "total": [
+    481.59,
+    739.74,
+    739.74
+   ]
+  }
+ },
+ "ms": [
+  960.72,
+  2484.51,
+  2784.34
+ ],
+ "normal": [
+  1326.71,
+  1326.71,
+  1326.71
+ ],
+ "recovery": [
+  889.69,
+  1930.69,
+  2784.34
+ ]
+}

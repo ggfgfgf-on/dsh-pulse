@@ -1,0 +1,54 @@
+import sys,json,runpy
+from pathlib import Path
+root=Path(__file__).resolve().parent
+base=root.parents[1]/"pulse-hybrid"
+module=runpy.run_path(str(base/"export_pulse_plan.py"))
+stamp,parts=module["parse"]()
+extra=json.loads((root/"tables.json").read_bytes())
+statuses=module["STATUS"]
+status=[[k,*[sum(row[col]==k for row in parts[page][3]) for page,col in ((3,3),(0,2),(1,2),(4,2))]] for k in statuses]
+counts=[["核心必建",sum(row[2]=="核心必建" for row in parts[3][3])],["按需必建",sum(row[2]=="按需必建" for row in parts[3][3])],
+        ["模型与算法",len(parts[1][3])],["实测依据",len(parts[7][3])]]
+overview=dict(name="00 总览",description="同一项目按四种口径统计，各列单独阅读。",metrics=counts,sections=[
+    dict(title="状态分布",note="已实测仅指注明范围通过。仅实验的模型不表示已用于真实业务。",header=["状态","交付能力","声音","模型","多模态"],
+         formats="siiii",rows=status,highlight=-1)])
+pages=[overview]
+for k,(title,desc,cols,rows) in enumerate(parts,1):
+    if k==8:
+        for row in rows:
+            path=(base/row[2]).resolve();assert path.is_relative_to(base.parent) and path.is_file()
+    pages.append(dict(name=f"{k:02d} "+(module["NAV"][k-1] if k<9 else "更新记录"),description=desc if k<9 else "历史验收与本轮变更，按时间排序。",
+        sections=[dict(title=title if k<9 else "历次变更",header=cols,formats="s"*len(cols),rows=rows,highlight=-1,
+         note="R 编号可跳到实施计划，E 编号可跳到对应依据。" if k<8 else "")]))
+pages.extend(extra)
+key=extra[0]["sections"][1]["rows"][1]
+pages[10]["metrics"]=[["14 版 · 早期未决",f"{key[1]:,}"],["独立核实",f"{key[5]:,}"],["仍未决",f"{key[4]:,}"],["未决核实率",f"{key[6]:.1%}"]]
+positions={row[0]:row for table in parts[:5] for row in table[3]}
+rows=pages[13]["sections"][0]["rows"]
+for k,title,old,now,result,limit,ref in rows:
+    item=positions[k];assert item[1]==title,k
+pages[13]["metrics"]=[["第 15 版核对",str(len(rows))+" 行"],["调整状态",str(sum(r[2]!=r[3] for r in rows))+" 行"],["插件回归","111 / 111"],["缺权重回退","4 / 4"]]
+paired=json.loads((root.parent/"skill-chains/paired.json").read_bytes());edge=json.loads((root.parent/"skill-chains/edge-discovered.json").read_bytes())
+practice=json.loads((root.parent/"skill-chains/practice.json").read_bytes())
+assert paired["chain"]["wrong"]==0 and edge["wrong"]==0 and edge["recorded"]==0
+reduction=1-paired["chain"]["calls"]/paired["separate"]["calls"]
+pages[16]["metrics"]=[["配对输入",str(paired["attempts"])],["正常完成",str(paired["fullReads"])],["正确交还",str(paired["chain"]["handoffs"])],["工具调用减少",f"{reduction:.0%}"]]
+pages[17]["metrics"]=[["真实浏览器",str(len(edge["details"]))+" 次"],["正常完成",str(edge["matched"])],["异常交还",str(edge["handoffs"])],["误放",str(edge["wrong"])]]
+pages[18]["metrics"]=[["合格示范",str(practice["verifiedDemos"])],["异常凭据",str(practice["conflicts"]) + " 类"],["启用后核验",str(practice["activeEvidence"])],["插件回归","118 / 118"]]
+pages[16]["trace"]=[[row[0],row[1],row[2],row[4],row[5],row[6],next(a[8] for a in paired["pairs"] if a[1]==kind)] for row,kind in zip(pages[16]["sections"][0]["rows"],paired["types"])]
+kinds=list(dict.fromkeys(r["kind"] for r in edge["details"]))
+pages[17]["trace"]=[[item[0],*[r for r in edge["details"] if r["kind"]==kind]] for item,kind in zip(pages[17]["sections"][0]["rows"],kinds)]
+assert len(pages)==22
+compare=json.loads((root/"comparisons.json").read_bytes());pages[20]["compare"]=compare
+pages[19]["metrics"]=[["复核判断",str(len(pages[19]["sections"][0]["rows"]))+" 项"],["新周期事件","2,151"],["新录音","197 条"],["默认改动","0 项"]]
+pages[20]["metrics"]=[["成对比较",str(len(compare))+" 组"],["历史分析","22 组"],["新增比较","6 组"],["配对重采样","5,000 次"]]
+pages[21]["metrics"]=[["独立窗口","2 批"],["合成时序","1,024 条"],["前缀分片流","8,000 条"],["预填场景","144 组"]]
+refs={r[0] for r in parts[7][3]}
+assert all(r[0] in positions and r[-1] in refs for r in pages[19]["sections"][0]["rows"])
+payload=json.dumps(pages,ensure_ascii=False,indent=1).replace("<",chr(92)+"u003c")
+html=(root/"tables.template.html").read_text(encoding="utf-8").replace("/* TABLE_DATA */null",payload)
+dest=base/"Pulse_重点表速览_17.html"
+if "--build" in sys.argv:
+    with dest.open("x",encoding="utf-8",newline="\n") as f:f.write(html)
+else:assert dest.read_text(encoding="utf-8")==html
+print(len(pages),"tabs",sum(len(s["rows"]) for page in pages for s in page["sections"]),"rows")

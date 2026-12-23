@@ -1,0 +1,458 @@
+{
+ "attempts": {
+  "applied": 756,
+  "accepted": 12,
+  "closed": 40,
+  "skipped": 8,
+  "timeout": 4,
+  "truncated": 4,
+  "denied": 12
+ },
+ "first": {
+  "held": 8,
+  "absent": 8,
+  "applied": 28,
+  "accepted": 4
+ },
+ "final": {
+  "applied": 32,
+  "absent": 8,
+  "fenced": 4,
+  "accepted": 4
+ },
+ "committed": 36,
+ "details": [
+  {
+   "seed": 46012,
+   "kind": "oldFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46013,
+   "kind": "incomplete",
+   "step": 3,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46013,
+   "kind": "newFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "fenced",
+   "applied": false
+  },
+  {
+   "seed": 46012,
+   "kind": "many",
+   "step": 2,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "many",
+   "step": 5,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "many",
+   "step": 7,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46013,
+   "kind": "oldFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "many",
+   "step": 2,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "many",
+   "step": 5,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "many",
+   "step": 7,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46013,
+   "kind": "timeout",
+   "step": 3,
+   "client": "timeout",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "drop",
+   "step": 2,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46013,
+   "kind": "partialReply",
+   "step": 4,
+   "client": "truncated",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "acceptLost",
+   "step": 2,
+   "client": "closed",
+   "initial": "accepted",
+   "outcome": "accepted",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "newFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "fenced",
+   "applied": false
+  },
+  {
+   "seed": 46012,
+   "kind": "partialReply",
+   "step": 4,
+   "client": "truncated",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "newFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "fenced",
+   "applied": false
+  },
+  {
+   "seed": 46011,
+   "kind": "oldFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "incomplete",
+   "step": 3,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46014,
+   "kind": "acceptLost",
+   "step": 2,
+   "client": "closed",
+   "initial": "accepted",
+   "outcome": "accepted",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "commitLost",
+   "step": 1,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "oldFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "timeout",
+   "step": 3,
+   "client": "timeout",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "incomplete",
+   "step": 3,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46014,
+   "kind": "lastLost",
+   "step": 8,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "many",
+   "step": 2,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "many",
+   "step": 5,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "many",
+   "step": 7,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46013,
+   "kind": "drop",
+   "step": 2,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46013,
+   "kind": "lastLost",
+   "step": 8,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "timeout",
+   "step": 3,
+   "client": "timeout",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "commitLost",
+   "step": 1,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "newFirst",
+   "step": 2,
+   "client": "closed",
+   "initial": "held",
+   "outcome": "fenced",
+   "applied": false
+  },
+  {
+   "seed": 46013,
+   "kind": "commitLost",
+   "step": 1,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "drop",
+   "step": 2,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46012,
+   "kind": "drop",
+   "step": 2,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46011,
+   "kind": "commitLost",
+   "step": 1,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "partialReply",
+   "step": 4,
+   "client": "truncated",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "acceptLost",
+   "step": 2,
+   "client": "closed",
+   "initial": "accepted",
+   "outcome": "accepted",
+   "applied": true
+  },
+  {
+   "seed": 46014,
+   "kind": "partialReply",
+   "step": 4,
+   "client": "truncated",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46013,
+   "kind": "acceptLost",
+   "step": 2,
+   "client": "closed",
+   "initial": "accepted",
+   "outcome": "accepted",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "lastLost",
+   "step": 8,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "lastLost",
+   "step": 8,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46012,
+   "kind": "incomplete",
+   "step": 3,
+   "client": "closed",
+   "initial": "absent",
+   "outcome": "absent",
+   "applied": false
+  },
+  {
+   "seed": 46013,
+   "kind": "many",
+   "step": 2,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46013,
+   "kind": "many",
+   "step": 5,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46013,
+   "kind": "many",
+   "step": 7,
+   "client": "closed",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  },
+  {
+   "seed": 46011,
+   "kind": "timeout",
+   "step": 3,
+   "client": "timeout",
+   "initial": "applied",
+   "outcome": "applied",
+   "applied": true
+  }
+ ]
+}

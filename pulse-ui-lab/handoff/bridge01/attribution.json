@@ -1,0 +1,68 @@
+{
+  "report": "1b9072840caeac498992c9b5a08a9b548c45dcec0641e22530556fd6607fb50e",
+  "script": "d476d0db37cf3c932ae624e0dd955ae30fd9f2e43f773b148c87c21e76ab3b50",
+  "groups": {
+    "same": {
+      "cancelledBeforeReply": 30,
+      "shadowChecked": 150,
+      "continuedTrials": 60,
+      "withdrewAfterBind": 30,
+      "identicalEndsWithInterruption": 60,
+      "resumedAcrossInterruption": 0,
+      "oldAlreadyWrong": 60,
+      "cancelledDuringCommit": 30,
+      "verifiedRace": 30
+    },
+    "ends": {
+      "cancelledBeforeReply": 30,
+      "shadowChecked": 150,
+      "continuedTrials": 120,
+      "withdrewAfterBind": 30,
+      "identicalEndsWithInterruption": 60,
+      "resumedAcrossInterruption": 60,
+      "oldAlreadyWrong": 60,
+      "recovered": 30,
+      "cancelledDuringCommit": 30,
+      "verifiedRace": 30
+    },
+    "chain": {
+      "cancelledBeforeReply": 30,
+      "shadowChecked": 150,
+      "continuedTrials": 150,
+      "withdrewAfterBind": 30,
+      "identicalEndsWithInterruption": 60,
+      "resumedAcrossInterruption": 0,
+      "oldAlreadyWrong": 60,
+      "recovered": 60,
+      "cancelledDuringCommit": 30,
+      "verifiedRace": 30
+    }
+  },
+  "afterFreshMs": {
+    "same": {
+      "n": 60,
+      "p50": 3.373,
+      "p95": 4.068,
+      "p99": 4.442
+    },
+    "ends": {
+      "n": 120,
+      "p50": 3.347,
+      "p95": 3.925,
+      "p99": 4.077
+    },
+    "chain": {
+      "n": 150,
+      "p50": 4.201,
+      "p95": 4.781,
+      "p99": 5.173
+    }
+  },
+  "history": {
+    "n": 510,
+    "p50": 3,
+    "p95": 5,
+    "p99": 6
+  },
+  "peakFrames": 6
+}

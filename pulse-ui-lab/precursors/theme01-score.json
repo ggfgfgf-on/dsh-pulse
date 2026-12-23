@@ -1,0 +1,822 @@
+{
+  "input": "8f9699f7f8f76551600b5ee272be14fb05a14cff6c0915943565907e40a48f5b",
+  "paths": "40c2e8c5234da1d60067331a5470868e9b94afe7a12a5e922b9c7f3e5004274e",
+  "script": "bdb36a993b096b5a5ade5ec2359e8d379252de555602f6411be53300271b0881",
+  "counts": {
+    "1/0/liquid": 32,
+    "1/1/VAT": 32,
+    "0/1/liquid": 32,
+    "0/0/VAT": 32
+  },
+  "decoy": {
+    "fixed": 0,
+    "liquid": 0,
+    "VAT": 0,
+    "route": 0
+  },
+  "lost": {
+    "fixed": 0,
+    "liquid": 0,
+    "VAT": 0,
+    "route": 0
+  },
+  "short": {
+    "n": 1024,
+    "policies": {
+      "fixed": {
+        "hit": 423,
+        "missed": 580,
+        "expired": 21,
+        "wrong": 0,
+        "pct": 41.309,
+        "latency": {
+          "n": 423,
+          "p50": 26.012,
+          "p95": 59.781
+        }
+      },
+      "liquid": {
+        "hit": 451,
+        "missed": 549,
+        "expired": 24,
+        "wrong": 0,
+        "pct": 44.043,
+        "latency": {
+          "n": 451,
+          "p50": 26.375,
+          "p95": 58.524
+        }
+      },
+      "VAT": {
+        "hit": 430,
+        "missed": 568,
+        "expired": 26,
+        "wrong": 0,
+        "pct": 41.992,
+        "latency": {
+          "n": 430,
+          "p50": 24.968,
+          "p95": 60.558
+        }
+      },
+      "route": {
+        "hit": 436,
+        "missed": 565,
+        "expired": 23,
+        "wrong": 0,
+        "pct": 42.578,
+        "latency": {
+          "n": 436,
+          "p50": 25.992,
+          "p95": 61.444
+        }
+      }
+    },
+    "contrasts": {
+      "route-liquid": {
+        "onlyNew": 90,
+        "onlyOld": 105,
+        "both": 346,
+        "neither": 483,
+        "deltaPP": -1.465,
+        "ci95": [
+          -3.909,
+          1.074
+        ]
+      },
+      "route-VAT": {
+        "onlyNew": 109,
+        "onlyOld": 103,
+        "both": 327,
+        "neither": 485,
+        "deltaPP": 0.586,
+        "ci95": [
+          -2.246,
+          3.418
+        ]
+      },
+      "route-fixed": {
+        "onlyNew": 173,
+        "onlyOld": 160,
+        "both": 263,
+        "neither": 428,
+        "deltaPP": 1.27,
+        "ci95": [
+          -2.441,
+          5.078
+        ]
+      },
+      "VAT-liquid": {
+        "onlyNew": 193,
+        "onlyOld": 214,
+        "both": 237,
+        "neither": 380,
+        "deltaPP": -2.051,
+        "ci95": [
+          -6.348,
+          2.246
+        ]
+      }
+    }
+  },
+  "total": {
+    "n": 1792,
+    "policies": {
+      "fixed": {
+        "hit": 1159,
+        "missed": 607,
+        "expired": 26,
+        "wrong": 0,
+        "pct": 64.676,
+        "latency": {
+          "n": 1159,
+          "p50": 33.677,
+          "p95": 78.689
+        }
+      },
+      "liquid": {
+        "hit": 1185,
+        "missed": 581,
+        "expired": 26,
+        "wrong": 0,
+        "pct": 66.127,
+        "latency": {
+          "n": 1185,
+          "p50": 33.145,
+          "p95": 73.219
+        }
+      },
+      "VAT": {
+        "hit": 1104,
+        "missed": 654,
+        "expired": 34,
+        "wrong": 0,
+        "pct": 61.607,
+        "latency": {
+          "n": 1104,
+          "p50": 33.333,
+          "p95": 81.917
+        }
+      },
+      "route": {
+        "hit": 1144,
+        "missed": 621,
+        "expired": 27,
+        "wrong": 0,
+        "pct": 63.839,
+        "latency": {
+          "n": 1144,
+          "p50": 33.247,
+          "p95": 73.769
+        }
+      }
+    },
+    "contrasts": {
+      "route-liquid": {
+        "onlyNew": 101,
+        "onlyOld": 142,
+        "both": 1043,
+        "neither": 506,
+        "deltaPP": -2.288,
+        "ci95": [
+          -3.963,
+          -0.502
+        ]
+      },
+      "route-VAT": {
+        "onlyNew": 157,
+        "onlyOld": 117,
+        "both": 987,
+        "neither": 531,
+        "deltaPP": 2.232,
+        "ci95": [
+          0.279,
+          4.129
+        ]
+      },
+      "route-fixed": {
+        "onlyNew": 193,
+        "onlyOld": 208,
+        "both": 951,
+        "neither": 440,
+        "deltaPP": -0.837,
+        "ci95": [
+          -3.237,
+          1.507
+        ]
+      },
+      "VAT-liquid": {
+        "onlyNew": 218,
+        "onlyOld": 299,
+        "both": 886,
+        "neither": 389,
+        "deltaPP": -4.52,
+        "ci95": [
+          -7.478,
+          -1.562
+        ]
+      }
+    }
+  },
+  "original": {
+    "n": 512,
+    "policies": {
+      "fixed": {
+        "hit": 212,
+        "missed": 291,
+        "expired": 9,
+        "wrong": 0,
+        "pct": 41.406,
+        "latency": {
+          "n": 212,
+          "p50": 24.893,
+          "p95": 60.05
+        }
+      },
+      "liquid": {
+        "hit": 224,
+        "missed": 275,
+        "expired": 13,
+        "wrong": 0,
+        "pct": 43.75,
+        "latency": {
+          "n": 224,
+          "p50": 26.387,
+          "p95": 59.237
+        }
+      },
+      "VAT": {
+        "hit": 232,
+        "missed": 266,
+        "expired": 14,
+        "wrong": 0,
+        "pct": 45.312,
+        "latency": {
+          "n": 232,
+          "p50": 25.608,
+          "p95": 61.565
+        }
+      },
+      "route": {
+        "hit": 225,
+        "missed": 276,
+        "expired": 11,
+        "wrong": 0,
+        "pct": 43.945,
+        "latency": {
+          "n": 225,
+          "p50": 27.349,
+          "p95": 62.758
+        }
+      }
+    },
+    "contrasts": {
+      "route-liquid": {
+        "onlyNew": 45,
+        "onlyOld": 44,
+        "both": 180,
+        "neither": 243,
+        "deltaPP": 0.195,
+        "ci95": [
+          -3.32,
+          3.906
+        ]
+      },
+      "route-VAT": {
+        "onlyNew": 48,
+        "onlyOld": 55,
+        "both": 177,
+        "neither": 232,
+        "deltaPP": -1.367,
+        "ci95": [
+          -5.664,
+          2.734
+        ]
+      },
+      "route-fixed": {
+        "onlyNew": 90,
+        "onlyOld": 77,
+        "both": 135,
+        "neither": 210,
+        "deltaPP": 2.539,
+        "ci95": [
+          -2.153,
+          7.422
+        ]
+      },
+      "VAT-liquid": {
+        "onlyNew": 100,
+        "onlyOld": 92,
+        "both": 132,
+        "neither": 188,
+        "deltaPP": 1.562,
+        "ci95": [
+          -3.906,
+          7.031
+        ]
+      }
+    }
+  },
+  "inverted": {
+    "n": 512,
+    "policies": {
+      "fixed": {
+        "hit": 211,
+        "missed": 289,
+        "expired": 12,
+        "wrong": 0,
+        "pct": 41.211,
+        "latency": {
+          "n": 211,
+          "p50": 27.098,
+          "p95": 57.6
+        }
+      },
+      "liquid": {
+        "hit": 227,
+        "missed": 274,
+        "expired": 11,
+        "wrong": 0,
+        "pct": 44.336,
+        "latency": {
+          "n": 227,
+          "p50": 25.958,
+          "p95": 57.053
+        }
+      },
+      "VAT": {
+        "hit": 198,
+        "missed": 302,
+        "expired": 12,
+        "wrong": 0,
+        "pct": 38.672,
+        "latency": {
+          "n": 198,
+          "p50": 23.714,
+          "p95": 58.589
+        }
+      },
+      "route": {
+        "hit": 211,
+        "missed": 289,
+        "expired": 12,
+        "wrong": 0,
+        "pct": 41.211,
+        "latency": {
+          "n": 211,
+          "p50": 25.233,
+          "p95": 58.133
+        }
+      }
+    },
+    "contrasts": {
+      "route-liquid": {
+        "onlyNew": 45,
+        "onlyOld": 61,
+        "both": 166,
+        "neither": 240,
+        "deltaPP": -3.125,
+        "ci95": [
+          -6.641,
+          0.396
+        ]
+      },
+      "route-VAT": {
+        "onlyNew": 61,
+        "onlyOld": 48,
+        "both": 150,
+        "neither": 253,
+        "deltaPP": 2.539,
+        "ci95": [
+          -1.367,
+          6.641
+        ]
+      },
+      "route-fixed": {
+        "onlyNew": 83,
+        "onlyOld": 83,
+        "both": 128,
+        "neither": 218,
+        "deltaPP": 0.0,
+        "ci95": [
+          -4.883,
+          4.692
+        ]
+      },
+      "VAT-liquid": {
+        "onlyNew": 93,
+        "onlyOld": 122,
+        "both": 105,
+        "neither": 192,
+        "deltaPP": -5.664,
+        "ci95": [
+          -11.133,
+          -0.195
+        ]
+      }
+    }
+  },
+  "changePP": -3.32,
+  "ci95": [
+    -8.398,
+    1.758
+  ],
+  "byView": {
+    "0/0": {
+      "n": 256,
+      "policies": {
+        "fixed": {
+          "hit": 104,
+          "missed": 146,
+          "expired": 6,
+          "wrong": 0,
+          "pct": 40.625,
+          "latency": {
+            "n": 104,
+            "p50": 25.844,
+            "p95": 56.75
+          }
+        },
+        "liquid": {
+          "hit": 118,
+          "missed": 128,
+          "expired": 10,
+          "wrong": 0,
+          "pct": 46.094,
+          "latency": {
+            "n": 118,
+            "p50": 28.466,
+            "p95": 56.657
+          }
+        },
+        "VAT": {
+          "hit": 119,
+          "missed": 129,
+          "expired": 8,
+          "wrong": 0,
+          "pct": 46.484,
+          "latency": {
+            "n": 119,
+            "p50": 28.963,
+            "p95": 64.036
+          }
+        },
+        "route": {
+          "hit": 119,
+          "missed": 129,
+          "expired": 8,
+          "wrong": 0,
+          "pct": 46.484,
+          "latency": {
+            "n": 119,
+            "p50": 28.963,
+            "p95": 64.036
+          }
+        }
+      },
+      "contrasts": {
+        "route-liquid": {
+          "onlyNew": 45,
+          "onlyOld": 44,
+          "both": 74,
+          "neither": 93,
+          "deltaPP": 0.391,
+          "ci95": [
+            -6.641,
+            7.422
+          ]
+        },
+        "route-VAT": {
+          "onlyNew": 0,
+          "onlyOld": 0,
+          "both": 119,
+          "neither": 137,
+          "deltaPP": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "route-fixed": {
+          "onlyNew": 55,
+          "onlyOld": 40,
+          "both": 64,
+          "neither": 97,
+          "deltaPP": 5.859,
+          "ci95": [
+            -1.953,
+            13.672
+          ]
+        },
+        "VAT-liquid": {
+          "onlyNew": 45,
+          "onlyOld": 44,
+          "both": 74,
+          "neither": 93,
+          "deltaPP": 0.391,
+          "ci95": [
+            -6.641,
+            7.422
+          ]
+        }
+      }
+    },
+    "0/1": {
+      "n": 256,
+      "policies": {
+        "fixed": {
+          "hit": 112,
+          "missed": 140,
+          "expired": 4,
+          "wrong": 0,
+          "pct": 43.75,
+          "latency": {
+            "n": 112,
+            "p50": 25.657,
+            "p95": 53.294
+          }
+        },
+        "liquid": {
+          "hit": 110,
+          "missed": 141,
+          "expired": 5,
+          "wrong": 0,
+          "pct": 42.969,
+          "latency": {
+            "n": 110,
+            "p50": 25.5,
+            "p95": 58.575
+          }
+        },
+        "VAT": {
+          "hit": 97,
+          "missed": 154,
+          "expired": 5,
+          "wrong": 0,
+          "pct": 37.891,
+          "latency": {
+            "n": 97,
+            "p50": 23.87,
+            "p95": 58.597
+          }
+        },
+        "route": {
+          "hit": 110,
+          "missed": 141,
+          "expired": 5,
+          "wrong": 0,
+          "pct": 42.969,
+          "latency": {
+            "n": 110,
+            "p50": 25.5,
+            "p95": 58.575
+          }
+        }
+      },
+      "contrasts": {
+        "route-liquid": {
+          "onlyNew": 0,
+          "onlyOld": 0,
+          "both": 110,
+          "neither": 146,
+          "deltaPP": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "route-VAT": {
+          "onlyNew": 61,
+          "onlyOld": 48,
+          "both": 49,
+          "neither": 98,
+          "deltaPP": 5.078,
+          "ci95": [
+            -2.734,
+            13.281
+          ]
+        },
+        "route-fixed": {
+          "onlyNew": 41,
+          "onlyOld": 43,
+          "both": 69,
+          "neither": 103,
+          "deltaPP": -0.781,
+          "ci95": [
+            -8.203,
+            6.25
+          ]
+        },
+        "VAT-liquid": {
+          "onlyNew": 48,
+          "onlyOld": 61,
+          "both": 49,
+          "neither": 98,
+          "deltaPP": -5.078,
+          "ci95": [
+            -13.281,
+            2.734
+          ]
+        }
+      }
+    },
+    "1/0": {
+      "n": 256,
+      "policies": {
+        "fixed": {
+          "hit": 108,
+          "missed": 145,
+          "expired": 3,
+          "wrong": 0,
+          "pct": 42.188,
+          "latency": {
+            "n": 108,
+            "p50": 24.417,
+            "p95": 60.145
+          }
+        },
+        "liquid": {
+          "hit": 106,
+          "missed": 147,
+          "expired": 3,
+          "wrong": 0,
+          "pct": 41.406,
+          "latency": {
+            "n": 106,
+            "p50": 25.274,
+            "p95": 58.78
+          }
+        },
+        "VAT": {
+          "hit": 113,
+          "missed": 137,
+          "expired": 6,
+          "wrong": 0,
+          "pct": 44.141,
+          "latency": {
+            "n": 113,
+            "p50": 23.012,
+            "p95": 57.388
+          }
+        },
+        "route": {
+          "hit": 106,
+          "missed": 147,
+          "expired": 3,
+          "wrong": 0,
+          "pct": 41.406,
+          "latency": {
+            "n": 106,
+            "p50": 25.274,
+            "p95": 58.78
+          }
+        }
+      },
+      "contrasts": {
+        "route-liquid": {
+          "onlyNew": 0,
+          "onlyOld": 0,
+          "both": 106,
+          "neither": 150,
+          "deltaPP": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "route-VAT": {
+          "onlyNew": 48,
+          "onlyOld": 55,
+          "both": 58,
+          "neither": 95,
+          "deltaPP": -2.734,
+          "ci95": [
+            -11.719,
+            5.078
+          ]
+        },
+        "route-fixed": {
+          "onlyNew": 35,
+          "onlyOld": 37,
+          "both": 71,
+          "neither": 113,
+          "deltaPP": -0.781,
+          "ci95": [
+            -6.25,
+            4.688
+          ]
+        },
+        "VAT-liquid": {
+          "onlyNew": 55,
+          "onlyOld": 48,
+          "both": 58,
+          "neither": 95,
+          "deltaPP": 2.734,
+          "ci95": [
+            -5.078,
+            11.719
+          ]
+        }
+      }
+    },
+    "1/1": {
+      "n": 256,
+      "policies": {
+        "fixed": {
+          "hit": 99,
+          "missed": 149,
+          "expired": 8,
+          "wrong": 0,
+          "pct": 38.672,
+          "latency": {
+            "n": 99,
+            "p50": 28.785,
+            "p95": 60.685
+          }
+        },
+        "liquid": {
+          "hit": 117,
+          "missed": 133,
+          "expired": 6,
+          "wrong": 0,
+          "pct": 45.703,
+          "latency": {
+            "n": 117,
+            "p50": 27.048,
+            "p95": 55.675
+          }
+        },
+        "VAT": {
+          "hit": 101,
+          "missed": 148,
+          "expired": 7,
+          "wrong": 0,
+          "pct": 39.453,
+          "latency": {
+            "n": 101,
+            "p50": 23.507,
+            "p95": 54.375
+          }
+        },
+        "route": {
+          "hit": 101,
+          "missed": 148,
+          "expired": 7,
+          "wrong": 0,
+          "pct": 39.453,
+          "latency": {
+            "n": 101,
+            "p50": 23.507,
+            "p95": 54.375
+          }
+        }
+      },
+      "contrasts": {
+        "route-liquid": {
+          "onlyNew": 45,
+          "onlyOld": 61,
+          "both": 56,
+          "neither": 94,
+          "deltaPP": -6.25,
+          "ci95": [
+            -13.291,
+            0.781
+          ]
+        },
+        "route-VAT": {
+          "onlyNew": 0,
+          "onlyOld": 0,
+          "both": 101,
+          "neither": 155,
+          "deltaPP": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "route-fixed": {
+          "onlyNew": 42,
+          "onlyOld": 40,
+          "both": 59,
+          "neither": 115,
+          "deltaPP": 0.781,
+          "ci95": [
+            -5.859,
+            7.031
+          ]
+        },
+        "VAT-liquid": {
+          "onlyNew": 45,
+          "onlyOld": 61,
+          "both": 56,
+          "neither": 94,
+          "deltaPP": -6.25,
+          "ci95": [
+            -13.291,
+            0.781
+          ]
+        }
+      }
+    }
+  }
+}

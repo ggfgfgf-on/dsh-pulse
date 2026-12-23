@@ -1,0 +1,1013 @@
+{
+ "summary": {
+  "count": 112,
+  "done": 56,
+  "unknown": 12,
+  "review": 32,
+  "stopped": 12,
+  "writes": 312,
+  "cycles": 116,
+  "oldBlocked": 108,
+  "skips": 4,
+  "retried": 8,
+  "steps": 2584,
+  "full": [
+   239.8785,
+   259.807,
+   283.35
+  ],
+  "query": [
+   3.279,
+   6.1,
+   7.501
+  ]
+ },
+ "eventCounts": {
+  "start": 112,
+  "query": 496,
+  "grant": 332,
+  "intent": 332,
+  "accepted": 316,
+  "applied": 312,
+  "fault": 28,
+  "all_down": 116,
+  "restart": 116,
+  "expired_permission": 116,
+  "stale_blocked": 108,
+  "final": 112,
+  "inside": 8,
+  "rollback_seen": 8,
+  "resume_service": 28,
+  "duplicate_blocked": 4,
+  "payload_blocked": 4,
+  "skipped": 4,
+  "change": 4,
+  "denied": 12,
+  "race": 4,
+  "stop": 12
+ },
+ "totalSessions": 228,
+ "terminated": 348,
+ "starts": {
+  "review": 28,
+  "waiting": 28,
+  "confirm": 32,
+  "unknown": 12,
+  "stopped": 8,
+  "done": 4
+ },
+ "negative": [
+  "receipt_job",
+  "receipt_key",
+  "receipt_instance",
+  "receipt_revision",
+  "receipt_step",
+  "receipt_attempt",
+  "receipt_state",
+  "receipt_before",
+  "receipt_after",
+  "false_ledger",
+  "retry_budget",
+  "not_all_down",
+  "graceful_exit",
+  "old_session",
+  "missing_cycle",
+  "credit_uncommitted",
+  "skip_effect",
+  "both_won",
+  "old_owner",
+  "lost_fence",
+  "false_done",
+  "ignore_stop",
+  "other_inventory",
+  "wrong_final"
+ ],
+ "unrelated": 560,
+ "ages": [
+  235.665,
+  253.569,
+  276.457
+ ],
+ "clock": {
+  "main": {
+   "even": {
+    "runs": 12,
+    "inputs": 576,
+    "feedback": 576,
+    "accepted": 576,
+    "observed": 718,
+    "draws": 576,
+    "interruptions": 0,
+    "events": 12,
+    "tp": 12,
+    "miss": 0,
+    "early": 0,
+    "errors": 0,
+    "under100": 0,
+    "first": [
+     255.8992,
+     297.8908,
+     302.8035,
+     304.0316
+    ],
+    "paint": [
+     256.5352,
+     298.5231,
+     303.4375,
+     304.6661
+    ],
+    "inclusive": [
+     255.8998,
+     297.8918,
+     302.8044,
+     304.0325
+    ],
+    "warmup": [
+     0.0009,
+     0.0015,
+     0.0017,
+     0.0017
+    ],
+    "cpu": [
+     476.5625,
+     684.375,
+     711.875,
+     718.75
+    ],
+    "mem": [
+     12.2793,
+     12.5787,
+     12.7626,
+     12.8086
+    ],
+    "gaps": [
+     83.1503,
+     84.3722,
+     84.5502,
+     86.8431
+    ],
+    "due": [
+     137.1823,
+     296.3449,
+     344.3123,
+     356.3041
+    ],
+    "panel": [
+     22.8022,
+     28.994,
+     36.8844,
+     50.6168
+    ]
+   },
+   "earlier": {
+    "runs": 12,
+    "inputs": 576,
+    "feedback": 576,
+    "accepted": 576,
+    "observed": 720,
+    "draws": 576,
+    "interruptions": 0,
+    "events": 12,
+    "tp": 12,
+    "miss": 0,
+    "early": 0,
+    "errors": 0,
+    "under100": 0,
+    "first": [
+     244.1968,
+     267.1101,
+     277.3864,
+     279.9555
+    ],
+    "paint": [
+     244.8456,
+     267.7169,
+     277.9813,
+     280.5474
+    ],
+    "inclusive": [
+     244.1978,
+     267.1114,
+     277.3878,
+     279.9569
+    ],
+    "warmup": [
+     0.0011,
+     0.0016,
+     0.0017,
+     0.0017
+    ],
+    "cpu": [
+     328.125,
+     641.4062,
+     703.2813,
+     718.75
+    ],
+    "mem": [
+     12.3027,
+     12.66,
+     12.8507,
+     12.8984
+    ],
+    "gaps": [
+     83.2022,
+     84.3929,
+     92.3895,
+     100.4787
+    ],
+    "due": [
+     127.8019,
+     342.6074,
+     346.7199,
+     347.748
+    ],
+    "panel": [
+     23.3657,
+     28.3907,
+     34.0652,
+     39.0732
+    ]
+   },
+   "first": {
+    "n": 12,
+    "faster": 12,
+    "mean": -14.07338,
+    "ci": [
+     -19.44238,
+     -9.38334
+    ]
+   },
+   "due": {
+    "n": 9,
+    "faster": 5,
+    "mean": 4.57609,
+    "ci": [
+     -14.4683,
+     29.84557
+    ]
+   },
+   "boot": {
+    "n": 12,
+    "faster": 7,
+    "mean": -3.08405,
+    "ci": [
+     -9.655,
+     1.95307
+    ]
+   }
+  },
+  "repeat": {
+   "even": {
+    "runs": 12,
+    "inputs": 576,
+    "feedback": 576,
+    "accepted": 576,
+    "observed": 720,
+    "draws": 576,
+    "interruptions": 0,
+    "events": 12,
+    "tp": 12,
+    "miss": 0,
+    "early": 0,
+    "errors": 0,
+    "under100": 0,
+    "first": [
+     281.2984,
+     300.8035,
+     301.1067,
+     301.1825
+    ],
+    "paint": [
+     281.9213,
+     301.7546,
+     301.8547,
+     301.8797
+    ],
+    "inclusive": [
+     281.2994,
+     300.8047,
+     301.1077,
+     301.1835
+    ],
+    "warmup": [
+     0.0012,
+     0.0014,
+     0.0014,
+     0.0014
+    ],
+    "cpu": [
+     351.5625,
+     766.4062,
+     828.2813,
+     843.75
+    ],
+    "mem": [
+     12.2168,
+     12.3922,
+     12.4472,
+     12.4609
+    ],
+    "gaps": [
+     83.1359,
+     84.2935,
+     84.4969,
+     84.744
+    ],
+    "due": [
+     125.8918,
+     262.0372,
+     280.1924,
+     284.7312
+    ],
+    "panel": [
+     24.1437,
+     29.0235,
+     35.0901,
+     41.5574
+    ]
+   },
+   "earlier": {
+    "runs": 12,
+    "inputs": 576,
+    "feedback": 576,
+    "accepted": 576,
+    "observed": 718,
+    "draws": 576,
+    "interruptions": 0,
+    "events": 12,
+    "tp": 12,
+    "miss": 0,
+    "early": 0,
+    "errors": 0,
+    "under100": 0,
+    "first": [
+     274.4616,
+     291.4724,
+     296.1935,
+     297.3738
+    ],
+    "paint": [
+     275.3858,
+     292.1539,
+     296.9123,
+     298.1019
+    ],
+    "inclusive": [
+     274.4631,
+     291.4733,
+     296.1943,
+     297.3746
+    ],
+    "warmup": [
+     0.001,
+     0.0017,
+     0.0018,
+     0.0018
+    ],
+    "cpu": [
+     593.75,
+     739.8438,
+     760.4688,
+     765.625
+    ],
+    "mem": [
+     12.2129,
+     12.5916,
+     12.8339,
+     12.8945
+    ],
+    "gaps": [
+     83.1801,
+     84.4047,
+     90.493,
+     97.9093
+    ],
+    "due": [
+     127.5476,
+     300.2039,
+     317.0549,
+     321.2676
+    ],
+    "panel": [
+     24.33,
+     29.9721,
+     38.167,
+     41.4027
+    ]
+   },
+   "first": {
+    "n": 12,
+    "faster": 9,
+    "mean": -4.27701,
+    "ci": [
+     -14.49279,
+     6.46955
+    ]
+   },
+   "due": {
+    "n": 9,
+    "faster": 2,
+    "mean": 11.39548,
+    "ci": [
+     0.84575,
+     28.80679
+    ]
+   },
+   "boot": {
+    "n": 12,
+    "faster": 6,
+    "mean": 1.53645,
+    "ci": [
+     -7.49566,
+     11.15104
+    ]
+   }
+  },
+  "both": {
+   "even": {
+    "runs": 24,
+    "inputs": 1152,
+    "feedback": 1152,
+    "accepted": 1152,
+    "observed": 1438,
+    "draws": 1152,
+    "interruptions": 0,
+    "events": 24,
+    "tp": 24,
+    "miss": 0,
+    "early": 0,
+    "errors": 0,
+    "under100": 0,
+    "first": [
+     260.0953,
+     301.0791,
+     303.3763,
+     304.0316
+    ],
+    "paint": [
+     260.7392,
+     301.8456,
+     304.0252,
+     304.6661
+    ],
+    "inclusive": [
+     260.0962,
+     301.0802,
+     303.3772,
+     304.0325
+    ],
+    "warmup": [
+     0.001,
+     0.0014,
+     0.0016,
+     0.0017
+    ],
+    "cpu": [
+     429.6875,
+     716.4062,
+     815.0,
+     843.75
+    ],
+    "mem": [
+     12.2539,
+     12.4504,
+     12.7286,
+     12.8086
+    ],
+    "gaps": [
+     83.1389,
+     84.3327,
+     84.5335,
+     86.8431
+    ],
+    "due": [
+     128.784,
+     279.1146,
+     339.8423,
+     356.3041
+    ],
+    "panel": [
+     23.5776,
+     29.0293,
+     36.8516,
+     50.6168
+    ]
+   },
+   "earlier": {
+    "runs": 24,
+    "inputs": 1152,
+    "feedback": 1152,
+    "accepted": 1152,
+    "observed": 1438,
+    "draws": 1152,
+    "interruptions": 0,
+    "events": 24,
+    "tp": 24,
+    "miss": 0,
+    "early": 0,
+    "errors": 0,
+    "under100": 0,
+    "first": [
+     254.9672,
+     285.7364,
+     294.9059,
+     297.3738
+    ],
+    "paint": [
+     255.5971,
+     286.3795,
+     295.6145,
+     298.1019
+    ],
+    "inclusive": [
+     254.9682,
+     285.7374,
+     294.9068,
+     297.3746
+    ],
+    "warmup": [
+     0.001,
+     0.0017,
+     0.0018,
+     0.0018
+    ],
+    "cpu": [
+     429.6875,
+     718.75,
+     754.8438,
+     765.625
+    ],
+    "mem": [
+     12.2754,
+     12.8301,
+     12.8975,
+     12.8984
+    ],
+    "gaps": [
+     83.1863,
+     84.4053,
+     91.6954,
+     100.4787
+    ],
+    "due": [
+     127.8019,
+     335.8314,
+     345.5983,
+     347.748
+    ],
+    "panel": [
+     23.8156,
+     29.4365,
+     36.5832,
+     41.4027
+    ]
+   },
+   "first": {
+    "n": 24,
+    "faster": 21,
+    "mean": -9.17519,
+    "ci": [
+     -15.13115,
+     -2.83545
+    ]
+   },
+   "due": {
+    "n": 18,
+    "faster": 7,
+    "mean": 7.98579,
+    "ci": [
+     -3.97497,
+     23.0877
+    ]
+   },
+   "boot": {
+    "n": 24,
+    "faster": 13,
+    "mean": -0.7738,
+    "ci": [
+     -6.34873,
+     4.71427
+    ]
+   }
+  }
+ },
+ "speech": {
+  "batches": [
+   {
+    "standard": {
+     "prior": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 48
+     },
+     "block": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 42
+     },
+     "adaptive": {
+      "tp": 14,
+      "miss": 2,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 29
+     }
+    },
+    "early": {
+     "prior": {
+      "tp": 9,
+      "miss": 7,
+      "fp": 7,
+      "tn": 33,
+      "echo": 0,
+      "labels": 6
+     },
+     "block": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 44
+     },
+     "adaptive": {
+      "tp": 10,
+      "miss": 6,
+      "fp": 3,
+      "tn": 37,
+      "echo": 0,
+      "labels": 12
+     }
+    },
+    "move": {
+     "prior": {
+      "tp": 1,
+      "miss": 15,
+      "fp": 2,
+      "tn": 38,
+      "echo": 2,
+      "labels": 3
+     },
+     "block": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 45
+     },
+     "adaptive": {
+      "tp": 14,
+      "miss": 2,
+      "fp": 3,
+      "tn": 37,
+      "echo": 3,
+      "labels": 21
+     }
+    },
+    "both": {
+     "prior": {
+      "tp": 0,
+      "miss": 16,
+      "fp": 4,
+      "tn": 36,
+      "echo": 2,
+      "labels": 0
+     },
+     "block": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 42
+     },
+     "adaptive": {
+      "tp": 6,
+      "miss": 10,
+      "fp": 6,
+      "tn": 34,
+      "echo": 3,
+      "labels": 4
+     }
+    },
+    "all": {
+     "prior": {
+      "tp": 26,
+      "miss": 38,
+      "fp": 13,
+      "tn": 147,
+      "echo": 4,
+      "labels": 57
+     },
+     "block": {
+      "tp": 64,
+      "miss": 0,
+      "fp": 0,
+      "tn": 160,
+      "echo": 0,
+      "labels": 173
+     },
+     "adaptive": {
+      "tp": 44,
+      "miss": 20,
+      "fp": 12,
+      "tn": 148,
+      "echo": 6,
+      "labels": 66
+     }
+    }
+   },
+   {
+    "standard": {
+     "prior": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 48
+     },
+     "block": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 43
+     },
+     "adaptive": {
+      "tp": 5,
+      "miss": 11,
+      "fp": 4,
+      "tn": 36,
+      "echo": 0,
+      "labels": 6
+     }
+    },
+    "early": {
+     "prior": {
+      "tp": 6,
+      "miss": 10,
+      "fp": 11,
+      "tn": 29,
+      "echo": 0,
+      "labels": 3
+     },
+     "block": {
+      "tp": 15,
+      "miss": 1,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 42
+     },
+     "adaptive": {
+      "tp": 5,
+      "miss": 11,
+      "fp": 1,
+      "tn": 39,
+      "echo": 0,
+      "labels": 4
+     }
+    },
+    "move": {
+     "prior": {
+      "tp": 3,
+      "miss": 13,
+      "fp": 5,
+      "tn": 35,
+      "echo": 2,
+      "labels": 1
+     },
+     "block": {
+      "tp": 16,
+      "miss": 0,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 42
+     },
+     "adaptive": {
+      "tp": 5,
+      "miss": 11,
+      "fp": 6,
+      "tn": 34,
+      "echo": 4,
+      "labels": 0
+     }
+    },
+    "both": {
+     "prior": {
+      "tp": 0,
+      "miss": 16,
+      "fp": 6,
+      "tn": 34,
+      "echo": 2,
+      "labels": 0
+     },
+     "block": {
+      "tp": 15,
+      "miss": 1,
+      "fp": 0,
+      "tn": 40,
+      "echo": 0,
+      "labels": 38
+     },
+     "adaptive": {
+      "tp": 1,
+      "miss": 15,
+      "fp": 8,
+      "tn": 32,
+      "echo": 4,
+      "labels": 2
+     }
+    },
+    "all": {
+     "prior": {
+      "tp": 25,
+      "miss": 39,
+      "fp": 22,
+      "tn": 138,
+      "echo": 4,
+      "labels": 52
+     },
+     "block": {
+      "tp": 62,
+      "miss": 2,
+      "fp": 0,
+      "tn": 160,
+      "echo": 0,
+      "labels": 165
+     },
+     "adaptive": {
+      "tp": 16,
+      "miss": 48,
+      "fp": 19,
+      "tn": 141,
+      "echo": 8,
+      "labels": 12
+     }
+    }
+   }
+  ],
+  "totals": {
+   "standard": {
+    "prior": {
+     "tp": 32,
+     "miss": 0,
+     "fp": 0,
+     "tn": 80,
+     "echo": 0,
+     "labels": 96
+    },
+    "block": {
+     "tp": 32,
+     "miss": 0,
+     "fp": 0,
+     "tn": 80,
+     "echo": 0,
+     "labels": 85
+    },
+    "adaptive": {
+     "tp": 19,
+     "miss": 13,
+     "fp": 4,
+     "tn": 76,
+     "echo": 0,
+     "labels": 35
+    }
+   },
+   "early": {
+    "prior": {
+     "tp": 15,
+     "miss": 17,
+     "fp": 18,
+     "tn": 62,
+     "echo": 0,
+     "labels": 9
+    },
+    "block": {
+     "tp": 31,
+     "miss": 1,
+     "fp": 0,
+     "tn": 80,
+     "echo": 0,
+     "labels": 86
+    },
+    "adaptive": {
+     "tp": 15,
+     "miss": 17,
+     "fp": 4,
+     "tn": 76,
+     "echo": 0,
+     "labels": 16
+    }
+   },
+   "move": {
+    "prior": {
+     "tp": 4,
+     "miss": 28,
+     "fp": 7,
+     "tn": 73,
+     "echo": 4,
+     "labels": 4
+    },
+    "block": {
+     "tp": 32,
+     "miss": 0,
+     "fp": 0,
+     "tn": 80,
+     "echo": 0,
+     "labels": 87
+    },
+    "adaptive": {
+     "tp": 19,
+     "miss": 13,
+     "fp": 9,
+     "tn": 71,
+     "echo": 7,
+     "labels": 21
+    }
+   },
+   "both": {
+    "prior": {
+     "tp": 0,
+     "miss": 32,
+     "fp": 10,
+     "tn": 70,
+     "echo": 4,
+     "labels": 0
+    },
+    "block": {
+     "tp": 31,
+     "miss": 1,
+     "fp": 0,
+     "tn": 80,
+     "echo": 0,
+     "labels": 80
+    },
+    "adaptive": {
+     "tp": 7,
+     "miss": 25,
+     "fp": 14,
+     "tn": 66,
+     "echo": 7,
+     "labels": 6
+    }
+   },
+   "all": {
+    "prior": {
+     "tp": 51,
+     "miss": 77,
+     "fp": 35,
+     "tn": 285,
+     "echo": 8,
+     "labels": 109
+    },
+    "block": {
+     "tp": 126,
+     "miss": 2,
+     "fp": 0,
+     "tn": 320,
+     "echo": 0,
+     "labels": 338
+    },
+    "adaptive": {
+     "tp": 60,
+     "miss": 68,
+     "fp": 31,
+     "tn": 289,
+     "echo": 14,
+     "labels": 78
+    }
+   }
+  },
+  "miss": [
+   [
+    1,
+    "early",
+    3,
+    "暂停",
+    0.85,
+    ""
+   ],
+   [
+    1,
+    "both",
+    3,
+    "暂停",
+    0.85,
+    ""
+   ]
+  ],
+  "uniqueMixes": 416
+ }
+}

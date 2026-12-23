@@ -1,0 +1,77 @@
+{
+  "name": "Pulse Hybrid 1.1",
+  "experiment": "Online paired WinForms presentation-to-handler latency; no system-wide input.",
+  "arms": [
+    "gru",
+    "ekf",
+    "hybrid",
+    "pll",
+    "uniform-cadence",
+    "dense"
+  ],
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "groups": 24,
+  "smokeGroups": 2,
+  "mainSeed": 6137297,
+  "smokeSeed": 1100765,
+  "frameMs": 16,
+  "ticks": 64,
+  "obs": 13,
+  "gaps": [
+    2,
+    8
+  ],
+  "startOffsetMs": 0,
+  "blackoutMs": [
+    80,
+    160,
+    320
+  ],
+  "conditions": [
+    "clear",
+    "stripe",
+    "blackout",
+    "dropout"
+  ],
+  "layouts": [
+    "top",
+    "bottom",
+    "middle"
+  ],
+  "cadences": [
+    "steady",
+    "switch",
+    "ramp",
+    "jitter"
+  ],
+  "pulseTicks": [
+    3,
+    4,
+    5
+  ],
+  "refractoryMs": 88,
+  "bootstrap": 5000,
+  "bootstrapSeed": 93041,
+  "missCostMs": 300,
+  "primary": "Hybrid minus GRU, paired by scenario; lower cost with 95% CI upper < 0 and no more misses or invalid actions; exploratory vs other controls. Also show fraction acknowledged in 50 ms over all events.",
+  "secondary": "Time to action, first and consecutive recovery; visibility, clock and load breakdown. Dense is a separate 64-observation sensor-only reference; uniform is rounded linspace plus identical cue detector.",
+  "algorithm": "Frozen vision features. Hybrid feeds the GRU phase and rate to EKF-GDN as its measurement, scheduling from the posterior. No update on missing frames or normalized contrast <=0.03. PLL uses one elapsed interval per step, and coasts at low evidence. No probability-driven interval cap.",
+  "uniformDefinition": "Fixed true equal-gap 13 observations round(linspace(0,63,13)), gaps 5/6 ticks; held-out comparison. The legacy filter_score key uniform was an adaptive zero-phase seed heuristic.",
+  "hybridDefinition": "At each available RGB frame the frozen GRU phase and rate head supplies EKF measurement override; EKF-GDN process/measurement noise and covariance remain active. During dropout or flat-image gate, gain is zero and EKF propagates its state. Controller receives no mask/event/phase truth.",
+  "timingDefinition": "QPC in the same Windows session. UI Refresh completion to the local button handler; all marks in ms. CPU single-thread inference, no real input or scanout.",
+  "seedAssignment": "A balanced shuffle assigns one model seed per group, repeated for all four conditions and all arms. Each group has identical cue times; order of conditions and arms is randomized before capture.",
+  "trigger": "Same green ROI test for all arms after model computation, at least 3 pixels G>135 and G-R>48. Only observed cues may trigger a local action, never a blind phase crossing. Suppress repeat requests for 88 ms after a receipt.",
+  "clock": "Stopwatch QPC, relative to actual Refresh completion at signal start. Receipt must precede end-frame refresh and match the screenshot event. Time to first observable tick also reported. Command delivery includes the pipe. No OS input or display scanout measurement.",
+  "budget": "13 requested ticks incl. 0/63 and 2..8 gaps; dense reference 64. Tardy captures, stale actions, and misses remain in denominators. Nominal first adaptive gap 5. Uniform rounded linspace. Uniform and dense use only the common detector.",
+  "recovery": "For blackout/dropout from actual mask-off refresh: first available phase within 1/8 turn, and first run of 3 successive available accurate samples, logged by onset and confirmation. Also measure response on the first new cue after release. Frames after trial end are not imputed.",
+  "device": "PyTorch CPU single thread, streaming GRU and EKF states, warmup excluded. Three fixed weight seeds; no training.",
+  "precheck": "Full-prefix parity for original heads and GRU-measurement override; cross-checked masks and QPC on a disjoint pilot.",
+  "pilotFolder": "runs/gate",
+  "freeze": "Trial inputs and analysis are hashed in a per-run lock before the live window starts; the driver reads only assignment-side dispatch, never the scenario truth sidecar.",
+  "scoring": "Pooled event cost. Resample entire paired scenario groups 5000 times and recompute pooled differences. Only the first in-window receipt for the same visible stimulus counts. Duplicates, late and unrelated actions are invalid. Include fully hidden and overrun trials. Recovery: distinct actual ticks; first and third in-threshold estimate completion within 192 ms after release, denominator with full 192 ms follow-up.",
+  "schedule": "Advance requested ticks on their own grid; do not skip slots when late. Forecast from actual capture time, correcting for the age of a fresh measurement only, not again during holdover. Count delayed and repeated actual frames."
+}

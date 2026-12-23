@@ -1,0 +1,14 @@
+import json,torch,numpy as np
+from pathlib import Path
+from model import Duplex
+from policy import genroll,play
+from tapes import make
+P=json.loads(Path("plan.json").read_text());lock=json.loads(Path("locked.json").read_text())
+dev="cuda" if torch.cuda.is_available() else "cpu"
+rows=make("test");ctx=genroll(rows);out={}
+for name,meta in lock["selected"].items():
+    model=Duplex(name).to(dev);model.load_state_dict(torch.load(Path(meta["path"]),map_location=dev,weights_only=True));model.eval()
+    score,_,_,_=play(model,ctx,dev,details=True)
+    out[name]=score;print(name,score)
+base={k:play(k,ctx,dev,details=True) for k in ["fixed","ewma"]};out.update({k:v["score"] for k,v in base.items()})
+Path("runs/test.json").write_text(json.dumps(out,indent=2));print(json.dumps(out,indent=2))

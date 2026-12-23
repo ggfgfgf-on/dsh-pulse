@@ -1,0 +1,68 @@
+{
+  "script": "d200785b2c520f007eb70821440601045ea6a75cb81dbd69c0c57f128496e32a",
+  "summary": "fb73c308c4e4f0d5deb6f832d6be2b633c85a12508befb266fae7956ee840d81",
+  "counts": {
+    "full2x": {
+      "risk": 7,
+      "notArrived": 66
+    },
+    "native": {
+      "notArrived": 213
+    },
+    "split": {
+      "notArrived": 102
+    }
+  },
+  "examples": {
+    "full2x": {
+      "notArrived": {
+        "epoch": 66,
+        "index": 1,
+        "seq": 2,
+        "scene": "race",
+        "afterDrawMs": 2.2676,
+        "untilNextArrivalMs": 0.1634
+      }
+    },
+    "native": {
+      "notArrived": {
+        "epoch": 14,
+        "index": 7,
+        "seq": 8,
+        "scene": "burst",
+        "afterDrawMs": 0.2656,
+        "untilNextArrivalMs": 7.4796
+      }
+    },
+    "split": {
+      "notArrived": {
+        "epoch": 13,
+        "index": 14,
+        "seq": 15,
+        "scene": "burst",
+        "afterDrawMs": 0.3081,
+        "untilNextArrivalMs": 13.1749
+      }
+    }
+  },
+  "afterDrawMs": {
+    "full2x": {
+      "n": 66,
+      "p50": 1.042,
+      "p95": 3.762,
+      "p99": 4.123
+    },
+    "native": {
+      "n": 213,
+      "p50": 2.555,
+      "p95": 7.47,
+      "p99": 8.486
+    },
+    "split": {
+      "n": 102,
+      "p50": 2.307,
+      "p95": 3.82,
+      "p99": 4.572
+    }
+  }
+}

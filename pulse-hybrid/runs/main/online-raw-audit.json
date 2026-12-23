@@ -1,0 +1,97 @@
+{
+  "events": 3432,
+  "trials": 576,
+  "winFrames": 37440,
+  "samples": 12384,
+  "rawPixelsChecked": 11801,
+  "blackPaneFrames": 583,
+  "dropoutUnavailableSamples": 577,
+  "lateTicks": 50,
+  "uiLogRecords": {
+    "F": 37440,
+    "S": 12384,
+    "A": 2427,
+    "B": 576,
+    "E": 0
+  },
+  "arm": {
+    "gru": {
+      "n": 572,
+      "hits": 408,
+      "misses": 164,
+      "meanCost": 107.21692954519621,
+      "opportunity": 417,
+      "greenOpportunity": 417,
+      "missDespiteValidFrame": 9,
+      "missDespiteGreen": 9,
+      "falseOutside": 7,
+      "latencyP50": 27.950200006365776,
+      "latencyP95": 59.51559001207346
+    },
+    "ekf": {
+      "n": 572,
+      "hits": 356,
+      "misses": 216,
+      "meanCost": 132.26540909108374,
+      "opportunity": 377,
+      "greenOpportunity": 377,
+      "missDespiteValidFrame": 21,
+      "missDespiteGreen": 21,
+      "falseOutside": 7,
+      "latencyP50": 26.95160000026226,
+      "latencyP95": 69.24807500839233
+    },
+    "hybrid": {
+      "n": 572,
+      "hits": 358,
+      "misses": 214,
+      "meanCost": 131.55827255265697,
+      "opportunity": 380,
+      "greenOpportunity": 380,
+      "missDespiteValidFrame": 22,
+      "missDespiteGreen": 22,
+      "falseOutside": 9,
+      "latencyP50": 27.438049986958504,
+      "latencyP95": 69.45435501784087
+    },
+    "pll": {
+      "n": 572,
+      "hits": 348,
+      "misses": 224,
+      "meanCost": 135.41335804234225,
+      "opportunity": 368,
+      "greenOpportunity": 368,
+      "missDespiteValidFrame": 20,
+      "missDespiteGreen": 20,
+      "falseOutside": 8,
+      "latencyP50": 23.053700000047684,
+      "latencyP95": 69.66351001411677
+    },
+    "uniform-cadence": {
+      "n": 572,
+      "hits": 376,
+      "misses": 196,
+      "meanCost": 122.29121101413156,
+      "opportunity": 400,
+      "greenOpportunity": 400,
+      "missDespiteValidFrame": 24,
+      "missDespiteGreen": 24,
+      "falseOutside": 6,
+      "latencyP50": 25.919449999928474,
+      "latencyP95": 65.44569998979568
+    },
+    "dense": {
+      "n": 572,
+      "hits": 544,
+      "misses": 28,
+      "meanCost": 20.736481993035838,
+      "opportunity": 544,
+      "greenOpportunity": 544,
+      "missDespiteValidFrame": 0,
+      "missDespiteGreen": 0,
+      "falseOutside": 0,
+      "latencyP50": 4.9601500034332275,
+      "latencyP95": 6.574400003254415
+    }
+  }
+}

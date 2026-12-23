@@ -1,0 +1,5363 @@
+{
+ "hashes": {
+  "bulk.py": "07c4977d482e82576cac666c0ffc68115f12e19f9ab142105f200827a4708e11",
+  "bulk-host.mjs": "03daf3a7981f4222197fabd46f0719690b4aa773ab801adcbf97d6f9bfc2a11d",
+  "bulk-plan.json": "19cfa9f84972ca32cc9758fb71e2fc5469b13be43bc12e858497ecc35bced724",
+  "host.mjs": "50f0eda49df346d9e6d7cfff944ac7dcad64c9e7c798830ef1e41d0578ac4459",
+  "table_io.py": "1a84fe3898e4f5869b063d2395511e1e54e01f8a4d41fd80b4fea825e51ea14b",
+  "TableWorker.cs": "0dfc0e86cdae446bc5b0642c1c197c882ff663385df87463b54d22ad0eda16d4",
+  "BULK.zh.md": "aeafca1960ff8c30cd1cd380a6ea5c82981febee7e4c27b80d3b150b5812de39",
+  "../../dsh-pulse-github/authoring/sense/verification.js": "ce72b0b74557d30cc7bcfbd2ff480a4359698d171f3b4604ca45990646402b34",
+  "../../dsh-pulse-github/authoring/sense/structured.js": "4a17e3b50df7f7f783139fa26c2a8c9de2b1939ba43d7c0dc64c0b4bca3a567e",
+  "../../dsh-pulse-github/authoring/sense/hub.js": "ce7f8cf566a98b71fec8444666c85177687fc8e4da63d09961bdf60e9a2b74ca",
+  "../../dsh-pulse-github/authoring/tool.js": "ba261c1838ac49160f1fb544926e36f315166e217fa78a9f2ccb55cee9682ea1",
+  "../../dsh-pulse-github/index.js": "34ba40cecf93ce14c30eef70d4cf4496e26e29ae66335689f3a6288bbf060fea"
+ },
+ "rows": [
+  {
+   "seed": 51030,
+   "case": "counter",
+   "app": "word",
+   "actor": "other",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "increment",
+    "before": "Q1",
+    "wanted": "Q2",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q2"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "bulk",
+     "ms": 183.65,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 89.388,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 34.531,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.721,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Q2",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 25.206,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 22.849,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "当前计数不能证明累加事件，请查业务流水。最早证据年龄上界 180 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "938b8cbfb5438465a0eac06ca271fb79f389539a6e600e7b5fe34a7b4f014736"
+    },
+    {
+     "path": "window",
+     "ms": 286.728,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 61.009,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 97.446,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.984,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Q2",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 96.597,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 27.177,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "当前计数不能证明累加事件，请查业务流水。最早证据年龄上界 287 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "938b8cbfb5438465a0eac06ca271fb79f389539a6e600e7b5fe34a7b4f014736"
+    },
+    {
+     "path": "reopen",
+     "ms": 380.245,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 192.328,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.654,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Q2",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 185.146,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "最早的证据已过期，请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "938b8cbfb5438465a0eac06ca271fb79f389539a6e600e7b5fe34a7b4f014736"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "saved",
+   "app": "excel",
+   "actor": "original",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Ready",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "reopen",
+     "ms": 213.664,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 107.608,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.734,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 102.647,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 214 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "a9376fbd3e37854d88841123a1ce7b7d550dddf670f2be07c099d27887c48fe5"
+    },
+    {
+     "path": "bulk",
+     "ms": 107.845,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 58.192,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 26.346,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.655,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 8.843,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 11.26,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 108 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "a9376fbd3e37854d88841123a1ce7b7d550dddf670f2be07c099d27887c48fe5"
+    },
+    {
+     "path": "window",
+     "ms": 191.894,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 37.545,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 64.476,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.628,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 70.129,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 16.449,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 192 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "a9376fbd3e37854d88841123a1ce7b7d550dddf670f2be07c099d27887c48fe5"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "counter",
+   "app": "excel",
+   "actor": "other",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "increment",
+    "before": "Q1",
+    "wanted": "Q2",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q2"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "bulk",
+     "ms": 83.016,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 54.35,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 8.587,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.569,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Q2",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 5.507,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 11.387,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "当前计数不能证明累加事件，请查业务流水。最早证据年龄上界 83 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "3c4aad166bd85de893b8a6f989888e9ad2e2c633074ca2fff06e5630e6f401c7"
+    },
+    {
+     "path": "reopen",
+     "ms": 219.349,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 102.949,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.762,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Q2",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 113.805,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "当前计数不能证明累加事件，请查业务流水。最早证据年龄上界 220 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "3c4aad166bd85de893b8a6f989888e9ad2e2c633074ca2fff06e5630e6f401c7"
+    },
+    {
+     "path": "window",
+     "ms": 190.536,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 46.351,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 64.034,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.608,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Q2",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 62.12,
+       "grid": "5daa9aeedc678660ee07ce1dc31f20e7b2aae9c7712a54772598daff34bc7060",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Q2"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Q1"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Q1"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 14.822,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "当前计数不能证明累加事件，请查业务流水。最早证据年龄上界 191 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "3c4aad166bd85de893b8a6f989888e9ad2e2c633074ca2fff06e5630e6f401c7"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "twin",
+   "app": "excel",
+   "actor": "other",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Ready",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "window",
+     "ms": 191.896,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 49.839,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 60.399,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.757,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 62.685,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 15.164,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 192 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "c26c0dbe67256eaeeff5bcc5c3c5feff93d86cbd1798b01de03c17539db15dbf"
+    },
+    {
+     "path": "reopen",
+     "ms": 213.81,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 103.525,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.733,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 107.978,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 214 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "c26c0dbe67256eaeeff5bcc5c3c5feff93d86cbd1798b01de03c17539db15dbf"
+    },
+    {
+     "path": "bulk",
+     "ms": 74.472,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 44.47,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 10.059,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.712,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 5.955,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 10.955,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 75 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "c26c0dbe67256eaeeff5bcc5c3c5feff93d86cbd1798b01de03c17539db15dbf"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "missing",
+   "app": "excel",
+   "actor": "original",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Ready",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "bulk",
+     "ms": 73.847,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 52.498,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 9.629,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.689,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {},
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 8.547,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+     },
+     "source": "1f18f810abc43c62b5ffcdc56eb9ce94d2610ebd118c21c6962c18d8fecec788"
+    },
+    {
+     "path": "window",
+     "ms": 114.889,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 36.739,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 61.336,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.763,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {},
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 14.015,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+     },
+     "source": "1f18f810abc43c62b5ffcdc56eb9ce94d2610ebd118c21c6962c18d8fecec788"
+    },
+    {
+     "path": "reopen",
+     "ms": 100.55,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 98.161,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.728,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {},
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+     },
+     "source": "1f18f810abc43c62b5ffcdc56eb9ce94d2610ebd118c21c6962c18d8fecec788"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "saved",
+   "app": "word",
+   "actor": "original",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Ready",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "window",
+     "ms": 297.348,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 85.641,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 81.085,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 4.994,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 79.143,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 43.394,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 297 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "02b25fd8183dddc0343ffcba5cacd5ee1e70249b663acbf521af6d705fc5d5b2"
+    },
+    {
+     "path": "reopen",
+     "ms": 343.938,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 167.518,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.866,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 173.909,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 344 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "02b25fd8183dddc0343ffcba5cacd5ee1e70249b663acbf521af6d705fc5d5b2"
+    },
+    {
+     "path": "bulk",
+     "ms": 136.615,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 70.273,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 16.86,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.874,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 11.239,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 35.193,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 137 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "02b25fd8183dddc0343ffcba5cacd5ee1e70249b663acbf521af6d705fc5d5b2"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "substitute",
+   "app": "excel",
+   "actor": "other",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "replacement",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "window",
+     "ms": 129.036,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 49.99,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 62.53,
+       "grid": "ee744e34af517015e5ac48ca8efd13530d0c05110339f77a4df1eb9f9caab02f",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "replacement",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 14.709,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "e7bacad538a4fec4c708cf09314cc99722fdc6a54aa0a4e4f00ea519df4251f6"
+    },
+    {
+     "path": "bulk",
+     "ms": 62.662,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 39.873,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 10.667,
+       "grid": "ee744e34af517015e5ac48ca8efd13530d0c05110339f77a4df1eb9f9caab02f",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "replacement",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 10.488,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "e7bacad538a4fec4c708cf09314cc99722fdc6a54aa0a4e4f00ea519df4251f6"
+    },
+    {
+     "path": "reopen",
+     "ms": 101.71,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 100.721,
+       "grid": "ee744e34af517015e5ac48ca8efd13530d0c05110339f77a4df1eb9f9caab02f",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "replacement",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "e7bacad538a4fec4c708cf09314cc99722fdc6a54aa0a4e4f00ea519df4251f6"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "unchanged",
+   "app": "word",
+   "actor": "none",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "reopen",
+     "ms": 379.732,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 182.271,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.709,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "observed": "Draft",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 194.864,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "最早的证据已过期，请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "ede607cfa7fbc2464ea4991f3b9417d43848512705d08f84ff1f67b9c650cd0d"
+    },
+    {
+     "path": "bulk",
+     "ms": 148.575,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 92.392,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 17.05,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.788,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "observed": "Draft",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 10.769,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 25.093,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 149 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "ede607cfa7fbc2464ea4991f3b9417d43848512705d08f84ff1f67b9c650cd0d"
+    },
+    {
+     "path": "window",
+     "ms": 274.744,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 80.138,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 82.056,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.61,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "observed": "Draft",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 78.897,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 30.805,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 275 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "ede607cfa7fbc2464ea4991f3b9417d43848512705d08f84ff1f67b9c650cd0d"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "twin",
+   "app": "word",
+   "actor": "other",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Ready",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "window",
+     "ms": 284.906,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 79.461,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 87.545,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.919,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 84.311,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 29.866,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 285 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "aa2995d5604f4a4578796ff0878a520c234334157660c71c1415429e9afbb1d4"
+    },
+    {
+     "path": "bulk",
+     "ms": 138.56,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 61.084,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 20.05,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.977,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 11.092,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 42.628,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 139 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "aa2995d5604f4a4578796ff0878a520c234334157660c71c1415429e9afbb1d4"
+    },
+    {
+     "path": "reopen",
+     "ms": 319.318,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 160.892,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.629,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "observed": "Ready",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 156.135,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 320 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "aa2995d5604f4a4578796ff0878a520c234334157660c71c1415429e9afbb1d4"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "missing",
+   "app": "word",
+   "actor": "original",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Ready",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "reopen",
+     "ms": 180.369,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 177.85,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.696,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {},
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+     },
+     "source": "fcffef8487591da12f6ff4c32fa590a6c6e808b27da8f9b582291ae0fa5def28"
+    },
+    {
+     "path": "window",
+     "ms": 207.009,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 69.535,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 79.845,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.72,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {},
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 55.067,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+     },
+     "source": "fcffef8487591da12f6ff4c32fa590a6c6e808b27da8f9b582291ae0fa5def28"
+    },
+    {
+     "path": "bulk",
+     "ms": 119.287,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 61.917,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 16.825,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Ready"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.884,
+       "grid": "21946732b4dc701209430a3c9032b0c8c4195c79bf9c176c906d5b3024b90b60",
+       "response": {},
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 37.514,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+     },
+     "source": "fcffef8487591da12f6ff4c32fa590a6c6e808b27da8f9b582291ae0fa5def28"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "substitute",
+   "app": "word",
+   "actor": "other",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "replacement",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "bulk",
+     "ms": 155.704,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 103.472,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 16.93,
+       "grid": "ee744e34af517015e5ac48ca8efd13530d0c05110339f77a4df1eb9f9caab02f",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "replacement",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 33.712,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "d68830793f7d7477415bc9c525acd1e59cdd065658070b853dbcef367d92007f"
+    },
+    {
+     "path": "reopen",
+     "ms": 163.028,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 161.962,
+       "grid": "ee744e34af517015e5ac48ca8efd13530d0c05110339f77a4df1eb9f9caab02f",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "replacement",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "d68830793f7d7477415bc9c525acd1e59cdd065658070b853dbcef367d92007f"
+    },
+    {
+     "path": "window",
+     "ms": 192.614,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 68.009,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 84.443,
+       "grid": "ee744e34af517015e5ac48ca8efd13530d0c05110339f77a4df1eb9f9caab02f",
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "replacement",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 38.397,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 2,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 1
+      }
+     ],
+     "result": {
+      "kind": "error",
+      "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+     },
+     "source": "d68830793f7d7477415bc9c525acd1e59cdd065658070b853dbcef367d92007f"
+    }
+   ]
+  },
+  {
+   "seed": 51030,
+   "case": "unchanged",
+   "app": "excel",
+   "actor": "none",
+   "intent": {
+    "operation": "job51030",
+    "target": {
+     "key": "K1",
+     "role": "row",
+     "instance": "B51030-1"
+    },
+    "kind": "set",
+    "before": "Draft",
+    "wanted": "Ready",
+    "initialRevision": 1,
+    "epoch": 1
+   },
+   "initial": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "final": [
+    [
+     "Record",
+     "Item",
+     "Group",
+     "Note",
+     "Label",
+     "Count"
+    ],
+    [
+     "K1",
+     "B51030-1",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K2",
+     "B51030-2",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K3",
+     "B51030-3",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K4",
+     "B51030-4",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ],
+    [
+     "K5",
+     "B51030-5",
+     "Normal",
+     "Draft",
+     "Review",
+     "Q1"
+    ]
+   ],
+   "arms": [
+    {
+     "path": "reopen",
+     "ms": 201.617,
+     "reads": [
+      {
+       "source": "app",
+       "ms": 98.361,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.568,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "observed": "Draft",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 100.38,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 201 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "c1824998be462668500255234beb771ca50704defea41c136ee1023c85050675"
+    },
+    {
+     "path": "window",
+     "ms": 202.873,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 41.063,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 66.921,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.709,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "observed": "Draft",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 70.779,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 20.811,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 203 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "c1824998be462668500255234beb771ca50704defea41c136ee1023c85050675"
+    },
+    {
+     "path": "bulk",
+     "ms": 79.558,
+     "reads": [
+      {
+       "source": "begin",
+       "ms": 42.283,
+       "grid": null,
+       "response": {
+        "opened": true
+       },
+       "protected": true,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 11.787,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "file",
+       "ms": 0.544,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "observed": "Draft",
+        "changes": null,
+        "state": "unknown"
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "app",
+       "ms": 9.033,
+       "grid": "cdd0f2ab76ab7efb889255d2aa6db92b93c553437c54972076636ed6211bbb4f",
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "items": [
+         {
+          "key": "K1",
+          "instance": "B51030-1",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K2",
+          "instance": "B51030-2",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K3",
+          "instance": "B51030-3",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K4",
+          "instance": "B51030-4",
+          "role": "row",
+          "state": "Draft"
+         },
+         {
+          "key": "K5",
+          "instance": "B51030-5",
+          "role": "row",
+          "state": "Draft"
+         }
+        ]
+       },
+       "protected": false,
+       "visits": null
+      },
+      {
+       "source": "end",
+       "ms": 13.613,
+       "grid": null,
+       "response": {
+        "owner": 1,
+        "revision": 1,
+        "unchanged": true
+       },
+       "protected": false,
+       "visits": 2
+      }
+     ],
+     "result": {
+      "kind": "success",
+      "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 80 ms。本次核验没有写入或重发操作。"
+     },
+     "source": "c1824998be462668500255234beb771ca50704defea41c136ee1023c85050675"
+    }
+   ]
+  }
+ ],
+ "version": {
+  "ready": true,
+  "excelVersion": "16.0",
+  "wordVersion": "16.0"
+ }
+}

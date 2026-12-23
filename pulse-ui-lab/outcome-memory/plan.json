@@ -1,0 +1,55 @@
+{
+  "domain": "pulse-queue-v1",
+  "ticks": [
+    80,
+    180,
+    280,
+    380
+  ],
+  "auditMs": 500,
+  "cols": 8,
+  "classes": [
+    "queued",
+    "effectLate",
+    "effectSilent",
+    "refused"
+  ],
+  "symbols": [
+    "absent",
+    "beforeBusy",
+    "beforeIdle",
+    "after"
+  ],
+  "seed": {
+    "pilot": 82137531,
+    "train": 95336121,
+    "calibrate": 74617725,
+    "first": 77627211,
+    "second": 88762319
+  },
+  "groups": {
+    "pilot": 6,
+    "train": 64,
+    "calibrate": 32,
+    "first": 48,
+    "second": 48
+  },
+  "stride": 173,
+  "temperatures": [
+    0.7,
+    0.8,
+    0.9,
+    1,
+    1.1,
+    1.2,
+    1.4,
+    1.6,
+    2
+  ],
+  "smooth": [
+    12,
+    16
+  ],
+  "seedCI": 721361,
+  "draws": 5000
+}

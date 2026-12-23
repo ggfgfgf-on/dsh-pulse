@@ -1,0 +1,61 @@
+{
+  "schema": "pulse-audit-14",
+  "ticks": [
+    80,
+    180,
+    280,
+    380
+  ],
+  "reconcileBy": 1200,
+  "streams": {
+    "pilot": 2,
+    "first": 20,
+    "second": 20
+  },
+  "seeds": {
+    "pilot": 131309,
+    "first": 16212423,
+    "second": 42976547
+  },
+  "rounds": 24,
+  "change": 12,
+  "perApp": 4,
+  "apps": [
+    "form",
+    "queue"
+  ],
+  "rates": {
+    "first": {
+      "form": [
+        0.86,
+        0.26
+      ],
+      "queue": [
+        0.24,
+        0.82
+      ]
+    },
+    "second": {
+      "form": [
+        0.77,
+        0.34
+      ],
+      "queue": [
+        0.35,
+        0.73
+      ]
+    }
+  },
+  "priorStrength": 6,
+  "halfLife": 4,
+  "maxIdle": 8,
+  "bootstrap": 5000,
+  "randomSeed": 891271,
+  "comparators": [
+    "frozen",
+    "pooled",
+    "sticky",
+    "versioned",
+    "adaptive"
+  ]
+}

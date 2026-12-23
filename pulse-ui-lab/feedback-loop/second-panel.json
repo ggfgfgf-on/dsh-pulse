@@ -1,0 +1,831 @@
+{
+  "split": "second",
+  "source": "68e13650f82f5d895dc2bd50cf59a4bcc1aca77ddc2ae2df243de76e0d3eef12",
+  "seal": "cfaee35c0f43d2439842efd09e4ff341cf3842a9eed0f0e817482c63370c62ed",
+  "n": 16,
+  "evidence": {
+    "uniform": {
+      "frames": 528,
+      "accepted": 528,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "standard": 526
+      },
+      "endMs": [
+        13.14955,
+        24.30675
+      ],
+      "pacingErrorMs": [
+        0.1839,
+        2.196555
+      ]
+    },
+    "center": {
+      "frames": 532,
+      "accepted": 532,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "acquiring": 64,
+        "unlinked": 462
+      },
+      "endMs": [
+        13.38985,
+        25.451875
+      ],
+      "pacingErrorMs": [
+        0.1675,
+        2.066975
+      ]
+    },
+    "marked": {
+      "frames": 512,
+      "accepted": 512,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "acquiring": 88,
+        "unlinked": 241,
+        "tracked": 164,
+        "lost": 9
+      },
+      "endMs": [
+        13.4708,
+        25.33588
+      ],
+      "pacingErrorMs": [
+        0.23485,
+        5.1372
+      ]
+    },
+    "discover": {
+      "frames": 511,
+      "accepted": 511,
+      "over": 0,
+      "missing": 0,
+      "states": {
+        "acquiring": 64,
+        "searching": 209,
+        "ambiguous": 17,
+        "discovered": 180,
+        "lost": 9,
+        "checking": 22
+      },
+      "endMs": [
+        13.2925,
+        25.7304
+      ],
+      "pacingErrorMs": [
+        0.207,
+        4.98094
+      ]
+    }
+  },
+  "conditions": {
+    "edge": {
+      "arms": {
+        "uniform": {
+          "events": 47,
+          "ok": 18,
+          "timely": 15,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 10,
+          "reads": 132,
+          "by50": 0.319149,
+          "miss": 29,
+          "cost": 198.256643,
+          "p50": 36.46365,
+          "p95": 52.48494,
+          "readsPerSecond": 12.692308
+        },
+        "center": {
+          "events": 47,
+          "ok": 15,
+          "timely": 13,
+          "invalid": 0,
+          "late": 4,
+          "boundary": 10,
+          "reads": 132,
+          "by50": 0.276596,
+          "miss": 32,
+          "cost": 215.674123,
+          "p50": 35.7487,
+          "p95": 55.75269,
+          "readsPerSecond": 12.692308
+        },
+        "marked": {
+          "events": 47,
+          "ok": 27,
+          "timely": 27,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 13,
+          "reads": 122,
+          "by50": 0.574468,
+          "miss": 20,
+          "cost": 141.559109,
+          "p50": 22.2267,
+          "p95": 37.69327,
+          "readsPerSecond": 11.730769
+        },
+        "discover": {
+          "events": 47,
+          "ok": 33,
+          "timely": 33,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 7,
+          "reads": 123,
+          "by50": 0.702128,
+          "miss": 14,
+          "cost": 107.6846,
+          "p50": 22.4482,
+          "p95": 37.8853,
+          "readsPerSecond": 11.826923
+        }
+      },
+      "tracked": 72,
+      "decisions": 123,
+      "drops": 2
+    },
+    "reverse": {
+      "arms": {
+        "uniform": {
+          "events": 46,
+          "ok": 16,
+          "timely": 16,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 8,
+          "reads": 131,
+          "by50": 0.347826,
+          "miss": 30,
+          "cost": 206.308493,
+          "p50": 31.48865,
+          "p95": 42.3777,
+          "readsPerSecond": 12.596154
+        },
+        "center": {
+          "events": 46,
+          "ok": 17,
+          "timely": 16,
+          "invalid": 0,
+          "late": 3,
+          "boundary": 10,
+          "reads": 131,
+          "by50": 0.347826,
+          "miss": 29,
+          "cost": 200.304307,
+          "p50": 26.5102,
+          "p95": 47.82032,
+          "readsPerSecond": 12.596154
+        },
+        "marked": {
+          "events": 46,
+          "ok": 32,
+          "timely": 32,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 6,
+          "reads": 121,
+          "by50": 0.695652,
+          "miss": 14,
+          "cost": 109.424917,
+          "p50": 22.4317,
+          "p95": 42.81769,
+          "readsPerSecond": 11.634615
+        },
+        "discover": {
+          "events": 46,
+          "ok": 26,
+          "timely": 26,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 14,
+          "reads": 119,
+          "by50": 0.565217,
+          "miss": 20,
+          "cost": 145.744652,
+          "p50": 24.7741,
+          "p95": 41.959525,
+          "readsPerSecond": 11.442308
+        }
+      },
+      "tracked": 62,
+      "decisions": 119,
+      "drops": 5
+    },
+    "move": {
+      "arms": {
+        "uniform": {
+          "events": 49,
+          "ok": 16,
+          "timely": 14,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 13,
+          "reads": 131,
+          "by50": 0.285714,
+          "miss": 33,
+          "cost": 213.12838,
+          "p50": 36.21105,
+          "p95": 53.09775,
+          "readsPerSecond": 12.596154
+        },
+        "center": {
+          "events": 49,
+          "ok": 19,
+          "timely": 17,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 11,
+          "reads": 131,
+          "by50": 0.346939,
+          "miss": 30,
+          "cost": 196.47909,
+          "p50": 25.7231,
+          "p95": 57.34297,
+          "readsPerSecond": 12.596154
+        },
+        "marked": {
+          "events": 49,
+          "ok": 26,
+          "timely": 25,
+          "invalid": 0,
+          "late": 1,
+          "boundary": 4,
+          "reads": 128,
+          "by50": 0.510204,
+          "miss": 23,
+          "cost": 157.903224,
+          "p50": 34.98305,
+          "p95": 45.3911,
+          "readsPerSecond": 12.307692
+        },
+        "discover": {
+          "events": 49,
+          "ok": 28,
+          "timely": 28,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 5,
+          "reads": 128,
+          "by50": 0.571429,
+          "miss": 21,
+          "cost": 144.376386,
+          "p50": 23.9338,
+          "p95": 39.80557,
+          "readsPerSecond": 12.307692
+        }
+      },
+      "tracked": 44,
+      "decisions": 128,
+      "drops": 2
+    },
+    "distractor": {
+      "arms": {
+        "uniform": {
+          "events": 43,
+          "ok": 15,
+          "timely": 15,
+          "invalid": 0,
+          "late": 0,
+          "boundary": 12,
+          "reads": 132,
+          "by50": 0.348837,
+          "miss": 28,
+          "cost": 206.587777,
+          "p50": 34.5843,
+          "p95": 43.33285,
+          "readsPerSecond": 12.692308
+        },
+        "center": {
+          "events": 43,
+          "ok": 19,
+          "timely": 18,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 9,
+          "reads": 132,
+          "by50": 0.418605,
+          "miss": 24,
+          "cost": 180.384674,
+          "p50": 23.9049,
+          "p95": 50.03549,
+          "readsPerSecond": 12.692308
+        },
+        "marked": {
+          "events": 43,
+          "ok": 23,
+          "timely": 19,
+          "invalid": 0,
+          "late": 4,
+          "boundary": 4,
+          "reads": 131,
+          "by50": 0.44186,
+          "miss": 20,
+          "cost": 157.78517,
+          "p50": 35.4824,
+          "p95": 52.5827,
+          "readsPerSecond": 12.596154
+        },
+        "discover": {
+          "events": 43,
+          "ok": 14,
+          "timely": 13,
+          "invalid": 0,
+          "late": 2,
+          "boundary": 9,
+          "reads": 131,
+          "by50": 0.302326,
+          "miss": 29,
+          "cost": 212.8283,
+          "p50": 28.5031,
+          "p95": 50.441215,
+          "readsPerSecond": 12.596154
+        }
+      },
+      "tracked": 2,
+      "decisions": 131,
+      "drops": 0
+    }
+  },
+  "returns": [
+    {
+      "seed": 208900,
+      "kind": "edge",
+      "first": 748.476,
+      "afterMove": null,
+      "correct": 17,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 10,
+      "reads": 32
+    },
+    {
+      "seed": 208901,
+      "kind": "reverse",
+      "first": 847.9705,
+      "afterMove": null,
+      "correct": 13,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 11,
+      "reads": 30
+    },
+    {
+      "seed": 208902,
+      "kind": "move",
+      "first": 809.7112,
+      "afterMove": 743.082,
+      "correct": 11,
+      "wrong": 2,
+      "post": 5,
+      "hadInitial": true,
+      "strict": 8,
+      "reads": 31
+    },
+    {
+      "seed": 208903,
+      "kind": "distractor",
+      "first": null,
+      "afterMove": null,
+      "correct": 0,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": false,
+      "strict": 0,
+      "reads": 33
+    },
+    {
+      "seed": 208904,
+      "kind": "edge",
+      "first": 583.0169,
+      "afterMove": null,
+      "correct": 24,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 7,
+      "reads": 31
+    },
+    {
+      "seed": 208905,
+      "kind": "reverse",
+      "first": 984.0974,
+      "afterMove": null,
+      "correct": 13,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 15,
+      "reads": 31
+    },
+    {
+      "seed": 208906,
+      "kind": "move",
+      "first": 805.3963,
+      "afterMove": 514.6321,
+      "correct": 14,
+      "wrong": 2,
+      "post": 7,
+      "hadInitial": true,
+      "strict": 12,
+      "reads": 32
+    },
+    {
+      "seed": 208907,
+      "kind": "distractor",
+      "first": null,
+      "afterMove": null,
+      "correct": 0,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": false,
+      "strict": 0,
+      "reads": 33
+    },
+    {
+      "seed": 208908,
+      "kind": "edge",
+      "first": 1768.0652,
+      "afterMove": null,
+      "correct": 10,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 9,
+      "reads": 32
+    },
+    {
+      "seed": 208909,
+      "kind": "reverse",
+      "first": 641.1189,
+      "afterMove": null,
+      "correct": 20,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 0,
+      "reads": 28
+    },
+    {
+      "seed": 208910,
+      "kind": "move",
+      "first": 1236.3748,
+      "afterMove": 507.0374,
+      "correct": 11,
+      "wrong": 1,
+      "post": 10,
+      "hadInitial": true,
+      "strict": 8,
+      "reads": 32
+    },
+    {
+      "seed": 208911,
+      "kind": "distractor",
+      "first": 1370.0436,
+      "afterMove": null,
+      "correct": 2,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 2,
+      "reads": 33
+    },
+    {
+      "seed": 208912,
+      "kind": "edge",
+      "first": 586.0455,
+      "afterMove": null,
+      "correct": 21,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 7,
+      "reads": 28
+    },
+    {
+      "seed": 208913,
+      "kind": "reverse",
+      "first": 721.6201,
+      "afterMove": null,
+      "correct": 16,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": true,
+      "strict": 6,
+      "reads": 30
+    },
+    {
+      "seed": 208914,
+      "kind": "move",
+      "first": null,
+      "afterMove": 996.246,
+      "correct": 3,
+      "wrong": 0,
+      "post": 3,
+      "hadInitial": false,
+      "strict": 7,
+      "reads": 33
+    },
+    {
+      "seed": 208915,
+      "kind": "distractor",
+      "first": null,
+      "afterMove": null,
+      "correct": 0,
+      "wrong": 0,
+      "post": 0,
+      "hadInitial": false,
+      "strict": 0,
+      "reads": 32
+    }
+  ],
+  "native": {
+    "arms": {
+      "uniform": {
+        "events": 185,
+        "ok": 65,
+        "timely": 60,
+        "invalid": 0,
+        "late": 0,
+        "boundary": 43,
+        "reads": 526,
+        "by50": 0.324324,
+        "miss": 120,
+        "cost": 206.134151,
+        "p50": 35.1094,
+        "p95": 51.57044,
+        "readsPerSecond": 12.644231
+      },
+      "center": {
+        "events": 185,
+        "ok": 70,
+        "timely": 64,
+        "invalid": 0,
+        "late": 10,
+        "boundary": 40,
+        "reads": 526,
+        "by50": 0.345946,
+        "miss": 115,
+        "cost": 198.565937,
+        "p50": 27.33265,
+        "p95": 55.593785,
+        "readsPerSecond": 12.644231
+      },
+      "marked": {
+        "events": 185,
+        "ok": 108,
+        "timely": 103,
+        "invalid": 0,
+        "late": 5,
+        "boundary": 27,
+        "reads": 502,
+        "by50": 0.556757,
+        "miss": 77,
+        "cost": 141.66943,
+        "p50": 25.21245,
+        "p95": 47.169235,
+        "readsPerSecond": 12.067308
+      },
+      "discover": {
+        "events": 185,
+        "ok": 101,
+        "timely": 100,
+        "invalid": 0,
+        "late": 5,
+        "boundary": 35,
+        "reads": 501,
+        "by50": 0.540541,
+        "miss": 84,
+        "cost": 151.305351,
+        "p50": 24.0227,
+        "p95": 41.9416,
+        "readsPerSecond": 12.043269
+      }
+    },
+    "comparisons": {
+      "uniform": {
+        "timelyPP": {
+          "delta": 21.621622,
+          "ci95": [
+            10.581349,
+            33.157895
+          ]
+        },
+        "cost": {
+          "delta": -54.828799,
+          "ci95": [
+            -82.003761,
+            -28.458697
+          ]
+        },
+        "okPP": {
+          "delta": 19.459459,
+          "ci95": [
+            9.998619,
+            29.189189
+          ]
+        },
+        "gain": 57,
+        "loss": 17
+      },
+      "center": {
+        "timelyPP": {
+          "delta": 19.459459,
+          "ci95": [
+            4.864211,
+            33.68984
+          ]
+        },
+        "cost": {
+          "delta": -47.260585,
+          "ci95": [
+            -85.960333,
+            -8.011815
+          ]
+        },
+        "okPP": {
+          "delta": 16.756757,
+          "ci95": [
+            2.717391,
+            30.571829
+          ]
+        },
+        "gain": 62,
+        "loss": 26
+      },
+      "marked": {
+        "timelyPP": {
+          "delta": -1.621622,
+          "ci95": [
+            -14.608065,
+            12.234043
+          ]
+        },
+        "cost": {
+          "delta": 9.635921,
+          "ci95": [
+            -27.781749,
+            45.499215
+          ]
+        },
+        "okPP": {
+          "delta": -3.783784,
+          "ci95": [
+            -17.021277,
+            9.944824
+          ]
+        },
+        "gain": 35,
+        "loss": 38
+      }
+    }
+  },
+  "equalPrefix": {
+    "arms": {
+      "uniform": {
+        "events": 185,
+        "ok": 64,
+        "timely": 59,
+        "invalid": 0,
+        "late": 0,
+        "boundary": 41,
+        "reads": 497,
+        "by50": 0.318919,
+        "miss": 121,
+        "cost": 207.569534,
+        "p50": 35.7596,
+        "p95": 51.582405,
+        "readsPerSecond": 11.947115
+      },
+      "center": {
+        "events": 185,
+        "ok": 67,
+        "timely": 61,
+        "invalid": 0,
+        "late": 10,
+        "boundary": 40,
+        "reads": 497,
+        "by50": 0.32973,
+        "miss": 118,
+        "cost": 202.919052,
+        "p50": 26.9469,
+        "p95": 56.11199,
+        "readsPerSecond": 11.947115
+      },
+      "marked": {
+        "events": 185,
+        "ok": 107,
+        "timely": 102,
+        "invalid": 0,
+        "late": 5,
+        "boundary": 26,
+        "reads": 497,
+        "by50": 0.551351,
+        "miss": 78,
+        "cost": 143.176001,
+        "p50": 25.2507,
+        "p95": 47.22843,
+        "readsPerSecond": 11.947115
+      },
+      "discover": {
+        "events": 185,
+        "ok": 101,
+        "timely": 100,
+        "invalid": 0,
+        "late": 5,
+        "boundary": 35,
+        "reads": 497,
+        "by50": 0.540541,
+        "miss": 84,
+        "cost": 151.305351,
+        "p50": 24.0227,
+        "p95": 41.9416,
+        "readsPerSecond": 11.947115
+      }
+    },
+    "comparisons": {
+      "uniform": {
+        "timelyPP": {
+          "delta": 22.162162,
+          "ci95": [
+            10.989011,
+            33.684351
+          ]
+        },
+        "cost": {
+          "delta": -56.264182,
+          "ci95": [
+            -83.349042,
+            -29.725288
+          ]
+        },
+        "okPP": {
+          "delta": 20.0,
+          "ci95": [
+            10.438134,
+            29.842932
+          ]
+        },
+        "gain": 57,
+        "loss": 16
+      },
+      "center": {
+        "timelyPP": {
+          "delta": 21.081081,
+          "ci95": [
+            5.524862,
+            36.315789
+          ]
+        },
+        "cost": {
+          "delta": -51.613701,
+          "ci95": [
+            -93.174325,
+            -9.719289
+          ]
+        },
+        "okPP": {
+          "delta": 18.378378,
+          "ci95": [
+            3.26087,
+            33.333333
+          ]
+        },
+        "gain": 64,
+        "loss": 25
+      },
+      "marked": {
+        "timelyPP": {
+          "delta": -1.081081,
+          "ci95": [
+            -13.905312,
+            12.501636
+          ]
+        },
+        "cost": {
+          "delta": 8.129351,
+          "ci95": [
+            -28.613682,
+            43.426574
+          ]
+        },
+        "okPP": {
+          "delta": -3.243243,
+          "ci95": [
+            -16.304634,
+            10.326087
+          ]
+        },
+        "gain": 35,
+        "loss": 37
+      }
+    }
+  }
+}

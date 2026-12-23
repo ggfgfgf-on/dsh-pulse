@@ -1,0 +1,83 @@
+{
+  "version": 21,
+  "seed": 213991,
+  "draws": 5000,
+  "audio": {
+    "seed": 212212,
+    "perClass": 56,
+    "devControls": 12,
+    "snr": 6,
+    "noises": [
+      "white",
+      "colored",
+      "bursts"
+    ],
+    "cuts": [
+      0.34,
+      0.42,
+      0.52,
+      0.62,
+      0.74
+    ],
+    "votes": [
+      2,
+      3
+    ],
+    "guard": [
+      0,
+      0.08,
+      0.18,
+      0.3
+    ],
+    "snrSynthetic": [
+      18,
+      6,
+      0
+    ]
+  },
+  "visual": {
+    "seeds": {
+      "pilot": 21001,
+      "first": 21140,
+      "second": 21280
+    },
+    "n": 24,
+    "cases": [
+      "steady",
+      "relocate",
+      "near",
+      "twin",
+      "occlusion",
+      "replace"
+    ],
+    "timeout": 9000,
+    "limitMs": 90
+  },
+  "history": {
+    "seeds": [
+      2151000,
+      2172000
+    ],
+    "groups": 48,
+    "cycles": 48
+  },
+  "action": {
+    "groups": 12,
+    "cases": [
+      "normal",
+      "already",
+      "lost-ack",
+      "wrong-record",
+      "supersede",
+      "stop-before",
+      "stop-between",
+      "exit-after",
+      "missing-receipt",
+      "app-refuse",
+      "late",
+      "visual-break",
+      "id-changed",
+      "forecast-expired"
+    ]
+  }
+}

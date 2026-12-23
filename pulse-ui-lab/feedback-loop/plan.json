@@ -1,0 +1,70 @@
+{
+  "seed": 207411,
+  "draws": 5000,
+  "audio": {
+    "seed": 204223,
+    "perClass": 56,
+    "devControls": 12,
+    "snr": 6,
+    "thresholds": [
+      0.18,
+      0.26,
+      0.34,
+      0.42,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "votes": [
+      1,
+      2
+    ],
+    "noises": [
+      "white",
+      "colored"
+    ],
+    "snrSynthetic": [
+      18,
+      6,
+      0
+    ]
+  },
+  "live": {
+    "first": 207500,
+    "second": 208900,
+    "pilot": 206904,
+    "groups": 16,
+    "ms": 2600,
+    "arms": [
+      "uniform",
+      "center",
+      "marked",
+      "discover"
+    ],
+    "styles": [
+      "edge",
+      "reverse",
+      "move",
+      "distractor"
+    ],
+    "cost": 300
+  },
+  "adapt": {
+    "seeds": [
+      221100,
+      226000
+    ],
+    "n": 240,
+    "span": 3100,
+    "styles": [
+      "regular",
+      "jitter",
+      "irrelevant",
+      "rival",
+      "switch",
+      "blank"
+    ]
+  }
+}

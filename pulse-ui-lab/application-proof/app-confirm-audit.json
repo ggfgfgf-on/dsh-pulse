@@ -1,0 +1,405 @@
+{
+ "total": {
+  "tasks": 8,
+  "done": 4,
+  "publishes": 8,
+  "cells": 272,
+  "receipts": 7,
+  "exits": 1,
+  "positionRisk": 1,
+  "elapsed": [
+   1634.226,
+   2425.714,
+   2425.714
+  ],
+  "nonTarget": 0,
+  "repeat": 0,
+  "falseDone": 0
+ },
+ "byApp": {
+  "excel": {
+   "staged": 7,
+   "saved": 5,
+   "saveMs": [
+    207.7809,
+    548.4336,
+    548.4336
+   ],
+   "reopenMs": [
+    326.2347,
+    669.7223,
+    669.7223
+   ]
+  },
+  "word": {
+   "staged": 3,
+   "saved": 3,
+   "saveMs": [
+    630.555,
+    1126.4145,
+    1126.4145
+   ],
+   "reopenMs": [
+    902.4838,
+    1381.719,
+    1381.719
+   ]
+  }
+ },
+ "cases": {
+  "restartSecond": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 0,
+   "duration": [
+    2425.714,
+    2425.714,
+    2425.714
+   ]
+  },
+  "retarget": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 1,
+   "duration": [
+    1634.226,
+    1634.226,
+    1634.226
+   ]
+  },
+  "afterFirst": {
+   "expected": "changed",
+   "runs": 1,
+   "done": 0,
+   "saves": 1,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    499.1846,
+    499.1846,
+    499.1846
+   ]
+  },
+  "stopStaged": {
+   "expected": "stopped",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    446.7167,
+    446.7167,
+    446.7167
+   ]
+  },
+  "saveFailed": {
+   "expected": "saveFailed",
+   "runs": 1,
+   "done": 0,
+   "saves": 0,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    453.7496,
+    453.7496,
+    453.7496
+   ]
+  },
+  "same": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 0,
+   "appOpens": 0,
+   "risk": 0,
+   "duration": [
+    138.1662,
+    138.1662,
+    138.1662
+   ]
+  },
+  "receiptMissing": {
+   "expected": "unverified",
+   "runs": 1,
+   "done": 0,
+   "saves": 1,
+   "appOpens": 1,
+   "risk": 0,
+   "duration": [
+    499.0123,
+    499.0123,
+    499.0123
+   ]
+  },
+  "aliases": {
+   "expected": "done",
+   "runs": 1,
+   "done": 1,
+   "saves": 2,
+   "appOpens": 2,
+   "risk": 0,
+   "duration": [
+    1241.0287,
+    1241.0287,
+    1241.0287
+   ]
+  }
+ },
+ "details": [
+  {
+   "case": "restartSecond",
+   "seed": 43010,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    5,
+    5
+   ],
+   "positionRisk": 0,
+   "restart": true,
+   "elapsed": 2425.714,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "exit",
+    "reconciled",
+    "denied_restart",
+    "start",
+    "observe",
+    "observe",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "retarget",
+   "seed": 43010,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    4,
+    3
+   ],
+   "positionRisk": 1,
+   "restart": false,
+   "elapsed": 1634.226,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "stop",
+    "blocked",
+    "not_applied",
+    "new_target",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "afterFirst",
+   "seed": 43010,
+   "status": "changed",
+   "published": 1,
+   "untouched": 34,
+   "rows": [
+    5
+   ],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 499.1846,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "external",
+    "observe",
+    "outcome"
+   ]
+  },
+  {
+   "case": "stopStaged",
+   "seed": 43010,
+   "status": "stopped",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 446.7167,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "stop",
+    "blocked",
+    "not_applied",
+    "outcome"
+   ]
+  },
+  {
+   "case": "saveFailed",
+   "seed": 43010,
+   "status": "saveFailed",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 453.7496,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "locked",
+    "not_applied",
+    "outcome"
+   ]
+  },
+  {
+   "case": "same",
+   "seed": 43010,
+   "status": "done",
+   "published": 0,
+   "untouched": 0,
+   "rows": [],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 138.1662,
+   "reopens": 0,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "already",
+    "verified",
+    "observe",
+    "intent",
+    "already",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  },
+  {
+   "case": "receiptMissing",
+   "seed": 43010,
+   "status": "unverified",
+   "published": 1,
+   "untouched": 34,
+   "rows": [
+    5
+   ],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 499.0123,
+   "reopens": 1,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "unproven",
+    "start",
+    "outcome"
+   ]
+  },
+  {
+   "case": "aliases",
+   "seed": 43010,
+   "status": "done",
+   "published": 2,
+   "untouched": 68,
+   "rows": [
+    5,
+    5
+   ],
+   "positionRisk": 0,
+   "restart": false,
+   "elapsed": 1241.0287,
+   "reopens": 2,
+   "phases": [
+    "fixture",
+    "start",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "observe",
+    "intent",
+    "open",
+    "reopen",
+    "published",
+    "witness",
+    "verified",
+    "outcome",
+    "start",
+    "deduplicated"
+   ]
+  }
+ ]
+}

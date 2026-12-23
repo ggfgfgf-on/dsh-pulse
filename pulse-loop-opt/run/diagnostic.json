@@ -1,0 +1,39 @@
+{
+  "postHoc": true,
+  "method": "fixed wall-clock 80 ms cadence with 32ms minimum and 2x measured cost floor",
+  "meanFixed": 39.6723,
+  "meanLiquid": 33.361,
+  "hzFixed": 12.5139,
+  "hzLiquid": 12.5417,
+  "delta": -6.3112,
+  "ci": [
+    -9.2869,
+    -3.7145
+  ],
+  "scenes": [
+    {
+      "name": "lead",
+      "reg": 42.29545454545455,
+      "net": 32.553030303030305,
+      "hz": 12.520833333333334,
+      "lHz": 12.555555555555555,
+      "missed": 0
+    },
+    {
+      "name": "jitter",
+      "reg": 38.38095238095238,
+      "net": 32.84920634920635,
+      "hz": 12.5,
+      "lHz": 12.513888888888891,
+      "missed": 0
+    },
+    {
+      "name": "static",
+      "reg": 38.340425531914896,
+      "net": 34.680851063829785,
+      "hz": 12.520833333333334,
+      "lHz": 12.555555555555555,
+      "missed": 0
+    }
+  ]
+}

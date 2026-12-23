@@ -1,0 +1,708 @@
+{
+ "environment": "isolated",
+ "calls": {
+  "current": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "review",
+    "reason": "ambiguous",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": true,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "两项独立读回均达到目标，但无法确认是谁写入。可以请用户核对是否采用现状。"
+   }
+  },
+  "adopt": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run",
+    "decision": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1,
+     "choice": "adopt",
+     "observed": "Ready"
+    }
+   },
+   "output": {
+    "simulation": true,
+    "result": "adopted",
+    "reason": "adopted",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": "adopt",
+    "actionable": false,
+    "canResend": false,
+    "notice": "演练中仅将当前值作为新基准。未确认原操作成功，后续步骤仍需独立确认。"
+   }
+  },
+  "stop": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run",
+    "decision": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1,
+     "choice": "stop",
+     "observed": "Ready"
+    }
+   },
+   "output": {
+    "simulation": true,
+    "result": "stopped",
+    "reason": "declined",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": "stop",
+    "actionable": false,
+    "canResend": false,
+    "notice": "演练中拒绝采用当前结果，停止后续步骤。"
+   }
+  },
+  "changed": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "New",
+    "file": "New",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run",
+    "decision": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1,
+     "choice": "adopt",
+     "observed": "Ready"
+    }
+   },
+   "output": {
+    "simulation": true,
+    "result": "conflict",
+    "reason": "drift",
+    "value": "other",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": "adopt",
+    "actionable": false,
+    "canResend": false,
+    "notice": "当前值既不是原值也不是目标值，不能沿用旧计划。"
+   }
+  },
+  "old": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "old",
+    "file": "old",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "unknown",
+    "reason": "unchanged",
+    "value": "original",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "当前仍是原值。没有执行和执行后被恢复都可能产生这个结果。"
+   }
+  },
+  "expired": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionB",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run",
+    "decision": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1,
+     "choice": "adopt",
+     "observed": "Ready"
+    }
+   },
+   "output": {
+    "simulation": true,
+    "result": "review",
+    "reason": "expired",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": "adopt",
+    "actionable": false,
+    "canResend": false,
+    "notice": "现场、会话或选择与此前不同，原决定已失效。"
+   }
+  },
+  "view": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read2",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run",
+    "decision": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1,
+     "choice": "adopt",
+     "observed": "Ready"
+    }
+   },
+   "output": {
+    "simulation": true,
+    "result": "review",
+    "reason": "expired",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": "adopt",
+    "actionable": false,
+    "canResend": false,
+    "notice": "现场、会话或选择与此前不同，原决定已失效。"
+   }
+  },
+  "count": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "increment",
+    "before": "10",
+    "wanted": "11",
+    "application": "11",
+    "file": "11",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run",
+    "decision": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1,
+     "choice": "adopt",
+     "observed": "11"
+    }
+   },
+   "output": {
+    "simulation": true,
+    "result": "review",
+    "reason": "irreversible",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": "adopt",
+    "actionable": false,
+    "canResend": false,
+    "notice": "累加结果无法仅凭当前数值归属。请核对原始业务记录，不重复累加。"
+   }
+  },
+  "countReturned": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "increment",
+    "before": "10",
+    "wanted": "11",
+    "application": "11",
+    "file": "11",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "returned",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "review",
+    "reason": "irreversible",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "累加结果无法仅凭当前数值归属。请核对原始业务记录，不重复累加。"
+   }
+  },
+  "disagree": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "old",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "conflict",
+    "reason": "disagreement",
+    "value": "unknown",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "应用读数与独立文件读数不一致，先重新核实。"
+   }
+  },
+  "declineConflict": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "old",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run",
+    "decision": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1,
+     "choice": "stop",
+     "observed": "Ready"
+    }
+   },
+   "output": {
+    "simulation": true,
+    "result": "conflict",
+    "reason": "disagreement",
+    "value": "unknown",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": "stop",
+    "actionable": false,
+    "canResend": false,
+    "notice": "本次演练已拒绝采用，停止后续步骤。应用读数与独立文件读数不一致，先重新核实。"
+   }
+  },
+  "missing": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": null,
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "unknown",
+    "reason": "missing",
+    "value": "unknown",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "缺少一项独立读回或身份信息，不能推断操作是否生效。"
+   }
+  },
+  "binding": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "duplicate",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "conflict",
+    "reason": "binding",
+    "value": "unknown",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "记录不再唯一，或实例已变。请重新定位目标。"
+   }
+  },
+  "foreign": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "changed",
+    "dispatch": "uncertain",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "conflict",
+    "reason": "other_fields",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "非目标字段变化，旧基准失效。"
+   }
+  },
+  "retarget": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "change"
+   },
+   "output": {
+    "simulation": true,
+    "result": "stopped",
+    "reason": "changed_goal",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "目标已变，旧观察不能沿用到新任务。"
+   }
+  },
+  "hold": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "uncertain",
+    "signal": "stop"
+   },
+   "output": {
+    "simulation": true,
+    "result": "stopped",
+    "reason": "stopped",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "停止有效。已发生的变更不会因此自动撤销。"
+   }
+  },
+  "before": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "none",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "review",
+    "reason": "arrived",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "尚未派发时现场已变为目标值，来源未知。重新核实基准，不再执行该次修改。"
+   }
+  },
+  "present": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "Ready",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "none",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "satisfied",
+    "reason": "preexisting",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "请求前已经满足目标；无需再次修改。"
+   }
+  },
+  "normal": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "Ready",
+    "file": "Ready",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "returned",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "satisfied",
+    "reason": "returned",
+    "value": "target",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "调用正常返回，两个读数与目标一致。可记录当前目标满足，但没有独立的操作归属证明。"
+   }
+  },
+  "confirm": {
+   "sample": {
+    "context": {
+     "workspace": "lab",
+     "session": "sessionA",
+     "subject": "note",
+     "frame": "read1",
+     "revision": 1
+    },
+    "kind": "set",
+    "before": "old",
+    "wanted": "Ready",
+    "application": "old",
+    "file": "old",
+    "binding": "same",
+    "others": "same",
+    "dispatch": "none",
+    "signal": "run"
+   },
+   "output": {
+    "simulation": true,
+    "result": "confirm",
+    "reason": "fresh_required",
+    "value": "original",
+    "attribution": "unproven",
+    "canAdopt": false,
+    "decision": null,
+    "actionable": false,
+    "canResend": false,
+    "notice": "尚未发出，执行前仍需新的单步确认。"
+   }
+  }
+ }
+}

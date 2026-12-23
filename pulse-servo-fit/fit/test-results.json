@@ -1,0 +1,767 @@
+{
+  "clock": "synthetic ms from signal to usable sample, 300 per missed; mean-* = arithmetic mean of three seed metrics, not pooled quantiles",
+  "uncertainty": "paired bootstrap of whole traces, weighted by signals within scenario, seeds averaged, CI conditional on seeds; scenario-balanced macro; rounded per-trace costs",
+  "sig": {
+    "standard": "518f4928735c689a3831d9e73a47ff7a2a011918266a19af42669d7b707aa3cb",
+    "shifted": "77230e384e9100f380410e95c8b60a756330ec7b1883c04a5699b9c43e13faf2",
+    "unannounced": "6cd5d4d4e4ab0f0b77bd5046803d72fe67bde694f53af7b80bc184773bec2592"
+  },
+  "scores": {
+    "standard": {
+      "fixed125": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 227,
+        "late": 1,
+        "hitPct": 93.22,
+        "hz": 7.83,
+        "captures": 30464,
+        "dropped": 743,
+        "busyPct": 5.24,
+        "p50": 56,
+        "p95": 119,
+        "loss": 76.77
+      },
+      "fixed80": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 17,
+        "late": 0,
+        "hitPct": 99.49,
+        "hz": 12.5,
+        "captures": 48640,
+        "dropped": 1205,
+        "busyPct": 8.38,
+        "p50": 39,
+        "p95": 73,
+        "loss": 41.65
+      },
+      "adaptive": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 14,
+        "late": 0,
+        "hitPct": 99.58,
+        "hz": 12.56,
+        "captures": 48882,
+        "dropped": 1226,
+        "busyPct": 8.43,
+        "p50": 36,
+        "p95": 72,
+        "loss": 37.08
+      },
+      "constant": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 18,
+        "late": 0,
+        "hitPct": 99.46,
+        "hz": 12.62,
+        "captures": 49112,
+        "dropped": 1197,
+        "busyPct": 8.46,
+        "p50": 36,
+        "p95": 73,
+        "loss": 37.09
+      },
+      "liquid": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 19,
+        "late": 0,
+        "hitPct": 99.43,
+        "hz": 12.62,
+        "captures": 49110,
+        "dropped": 1287,
+        "busyPct": 8.43,
+        "p50": 36,
+        "p95": 73,
+        "loss": 38.12
+      },
+      "fit-constant-17": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 19,
+        "late": 0,
+        "hitPct": 99.43,
+        "hz": 12.62,
+        "captures": 49125,
+        "dropped": 1264,
+        "busyPct": 8.46,
+        "p50": 37,
+        "p95": 73,
+        "loss": 37.53
+      },
+      "fit-constant-73": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 26,
+        "late": 0,
+        "hitPct": 99.22,
+        "hz": 12.63,
+        "captures": 49132,
+        "dropped": 1264,
+        "busyPct": 8.43,
+        "p50": 37,
+        "p95": 73,
+        "loss": 38.63
+      },
+      "fit-constant-211": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 17,
+        "late": 1,
+        "hitPct": 99.49,
+        "hz": 12.63,
+        "captures": 49134,
+        "dropped": 1298,
+        "busyPct": 8.46,
+        "p50": 37,
+        "p95": 73,
+        "loss": 37.74
+      },
+      "fit-liquid-17": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 17,
+        "late": 1,
+        "hitPct": 99.49,
+        "hz": 12.63,
+        "captures": 49133,
+        "dropped": 1268,
+        "busyPct": 8.46,
+        "p50": 37,
+        "p95": 73,
+        "loss": 38.03
+      },
+      "fit-liquid-73": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 16,
+        "late": 0,
+        "hitPct": 99.52,
+        "hz": 12.63,
+        "captures": 49131,
+        "dropped": 1247,
+        "busyPct": 8.44,
+        "p50": 37,
+        "p95": 72,
+        "loss": 37.37
+      },
+      "fit-liquid-211": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 13,
+        "late": 0,
+        "hitPct": 99.61,
+        "hz": 12.63,
+        "captures": 49132,
+        "dropped": 1250,
+        "busyPct": 8.46,
+        "p50": 37,
+        "p95": 73,
+        "loss": 38.28
+      },
+      "mean-constant": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 20.667,
+        "late": 0.333,
+        "hitPct": 99.38,
+        "hz": 12.627,
+        "captures": 49130.333,
+        "dropped": 1275.333,
+        "busyPct": 8.45,
+        "p50": 37,
+        "p95": 73,
+        "loss": 37.967
+      },
+      "mean-liquid": {
+        "events": 3349,
+        "decoys": 853,
+        "falseAlarms": 0,
+        "missed": 15.333,
+        "late": 0.333,
+        "hitPct": 99.54,
+        "hz": 12.63,
+        "captures": 49132,
+        "dropped": 1255,
+        "busyPct": 8.453,
+        "p50": 37,
+        "p95": 72.667,
+        "loss": 37.893
+      }
+    },
+    "shifted": {
+      "fixed125": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 477,
+        "late": 78,
+        "hitPct": 84.39,
+        "hz": 7.83,
+        "captures": 30464,
+        "dropped": 4377,
+        "busyPct": 14.17,
+        "p50": 74,
+        "p95": 156,
+        "loss": 113.02
+      },
+      "fixed80": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 175,
+        "late": 44,
+        "hitPct": 94.27,
+        "hz": 12.44,
+        "captures": 48401,
+        "dropped": 6817,
+        "busyPct": 22.46,
+        "p50": 55,
+        "p95": 123,
+        "loss": 71.21
+      },
+      "adaptive": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 152,
+        "late": 41,
+        "hitPct": 95.02,
+        "hz": 12.57,
+        "captures": 48931,
+        "dropped": 6933,
+        "busyPct": 22.76,
+        "p50": 56,
+        "p95": 124,
+        "loss": 70.01
+      },
+      "constant": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 155,
+        "late": 34,
+        "hitPct": 94.93,
+        "hz": 12.62,
+        "captures": 49105,
+        "dropped": 6940,
+        "busyPct": 22.88,
+        "p50": 56,
+        "p95": 133,
+        "loss": 70.52
+      },
+      "liquid": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 173,
+        "late": 34,
+        "hitPct": 94.34,
+        "hz": 12.62,
+        "captures": 49105,
+        "dropped": 7016,
+        "busyPct": 22.89,
+        "p50": 55,
+        "p95": 124,
+        "loss": 70.94
+      },
+      "fit-constant-17": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 169,
+        "late": 35,
+        "hitPct": 94.47,
+        "hz": 12.62,
+        "captures": 49113,
+        "dropped": 6957,
+        "busyPct": 22.88,
+        "p50": 55,
+        "p95": 124,
+        "loss": 70.66
+      },
+      "fit-constant-73": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 165,
+        "late": 42,
+        "hitPct": 94.6,
+        "hz": 12.62,
+        "captures": 49123,
+        "dropped": 7084,
+        "busyPct": 22.89,
+        "p50": 56,
+        "p95": 135,
+        "loss": 72.35
+      },
+      "fit-constant-211": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 150,
+        "late": 35,
+        "hitPct": 95.09,
+        "hz": 12.62,
+        "captures": 49115,
+        "dropped": 6939,
+        "busyPct": 22.89,
+        "p50": 56,
+        "p95": 124,
+        "loss": 69.66
+      },
+      "fit-liquid-17": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 141,
+        "late": 47,
+        "hitPct": 95.38,
+        "hz": 12.63,
+        "captures": 49129,
+        "dropped": 7018,
+        "busyPct": 22.84,
+        "p50": 56,
+        "p95": 135,
+        "loss": 69.91
+      },
+      "fit-liquid-73": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 165,
+        "late": 46,
+        "hitPct": 94.6,
+        "hz": 12.62,
+        "captures": 49124,
+        "dropped": 7049,
+        "busyPct": 22.88,
+        "p50": 56,
+        "p95": 134,
+        "loss": 71.93
+      },
+      "fit-liquid-211": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 146,
+        "late": 41,
+        "hitPct": 95.22,
+        "hz": 12.63,
+        "captures": 49128,
+        "dropped": 7002,
+        "busyPct": 22.85,
+        "p50": 56,
+        "p95": 127,
+        "loss": 70.44
+      },
+      "mean-constant": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 161.333,
+        "late": 37.333,
+        "hitPct": 94.72,
+        "hz": 12.62,
+        "captures": 49117,
+        "dropped": 6993.333,
+        "busyPct": 22.887,
+        "p50": 55.667,
+        "p95": 127.667,
+        "loss": 70.89
+      },
+      "mean-liquid": {
+        "events": 3055,
+        "decoys": 852,
+        "falseAlarms": 0,
+        "missed": 150.667,
+        "late": 44.667,
+        "hitPct": 95.067,
+        "hz": 12.627,
+        "captures": 49127,
+        "dropped": 7023,
+        "busyPct": 22.857,
+        "p50": 56,
+        "p95": 132,
+        "loss": 70.76
+      }
+    },
+    "unannounced": {
+      "fixed125": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 232,
+        "late": 1,
+        "hitPct": 94.44,
+        "hz": 7.83,
+        "captures": 30464,
+        "dropped": 779,
+        "busyPct": 5.24,
+        "p50": 67,
+        "p95": 119,
+        "loss": 75.12
+      },
+      "fixed80": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 19,
+        "late": 0,
+        "hitPct": 99.54,
+        "hz": 12.5,
+        "captures": 48639,
+        "dropped": 1240,
+        "busyPct": 8.38,
+        "p50": 38,
+        "p95": 73,
+        "loss": 39.84
+      },
+      "adaptive": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 43,
+        "late": 0,
+        "hitPct": 98.97,
+        "hz": 12.56,
+        "captures": 48875,
+        "dropped": 1238,
+        "busyPct": 8.4,
+        "p50": 40,
+        "p95": 87,
+        "loss": 45.62
+      },
+      "constant": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 43,
+        "late": 0,
+        "hitPct": 98.97,
+        "hz": 12.61,
+        "captures": 49065,
+        "dropped": 1299,
+        "busyPct": 8.43,
+        "p50": 40,
+        "p95": 74,
+        "loss": 44.15
+      },
+      "liquid": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 41,
+        "late": 0,
+        "hitPct": 99.02,
+        "hz": 12.61,
+        "captures": 49077,
+        "dropped": 1283,
+        "busyPct": 8.44,
+        "p50": 40,
+        "p95": 74,
+        "loss": 44.85
+      },
+      "fit-constant-17": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 41,
+        "late": 0,
+        "hitPct": 99.02,
+        "hz": 12.62,
+        "captures": 49103,
+        "dropped": 1274,
+        "busyPct": 8.44,
+        "p50": 39,
+        "p95": 73,
+        "loss": 42.53
+      },
+      "fit-constant-73": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 33,
+        "late": 0,
+        "hitPct": 99.21,
+        "hz": 12.62,
+        "captures": 49109,
+        "dropped": 1277,
+        "busyPct": 8.43,
+        "p50": 38,
+        "p95": 73,
+        "loss": 41.91
+      },
+      "fit-constant-211": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 33,
+        "late": 0,
+        "hitPct": 99.21,
+        "hz": 12.62,
+        "captures": 49100,
+        "dropped": 1279,
+        "busyPct": 8.45,
+        "p50": 38,
+        "p95": 73,
+        "loss": 41.3
+      },
+      "fit-liquid-17": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 32,
+        "late": 0,
+        "hitPct": 99.23,
+        "hz": 12.62,
+        "captures": 49111,
+        "dropped": 1340,
+        "busyPct": 8.44,
+        "p50": 39,
+        "p95": 73,
+        "loss": 42.01
+      },
+      "fit-liquid-73": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 32,
+        "late": 0,
+        "hitPct": 99.23,
+        "hz": 12.62,
+        "captures": 49108,
+        "dropped": 1290,
+        "busyPct": 8.45,
+        "p50": 38,
+        "p95": 73,
+        "loss": 41.84
+      },
+      "fit-liquid-211": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 33,
+        "late": 0,
+        "hitPct": 99.21,
+        "hz": 12.62,
+        "captures": 49109,
+        "dropped": 1282,
+        "busyPct": 8.46,
+        "p50": 39,
+        "p95": 73,
+        "loss": 42.1
+      },
+      "mean-constant": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 35.667,
+        "late": 0,
+        "hitPct": 99.147,
+        "hz": 12.62,
+        "captures": 49104,
+        "dropped": 1276.667,
+        "busyPct": 8.44,
+        "p50": 38.333,
+        "p95": 73,
+        "loss": 41.913
+      },
+      "mean-liquid": {
+        "events": 4170,
+        "decoys": 998,
+        "falseAlarms": 0,
+        "missed": 32.333,
+        "late": 0,
+        "hitPct": 99.223,
+        "hz": 12.62,
+        "captures": 49109.333,
+        "dropped": 1304,
+        "busyPct": 8.45,
+        "p50": 38.667,
+        "p95": 73,
+        "loss": 41.983
+      }
+    }
+  },
+  "macro": {
+    "fixed125": 88.303,
+    "fixed80": 50.9,
+    "adaptive": 50.903,
+    "constant": 50.587,
+    "liquid": 51.303,
+    "fit-constant-17": 50.24,
+    "fit-constant-73": 50.963,
+    "fit-constant-211": 49.567,
+    "fit-liquid-17": 49.983,
+    "fit-liquid-73": 50.38,
+    "fit-liquid-211": 50.273,
+    "mean-constant": 50.257,
+    "mean-liquid": 50.212
+  },
+  "paired": {
+    "standard": {
+      "trainedConstant": {
+        "delta": -0.074,
+        "ci95": [
+          -0.851,
+          0.696
+        ]
+      },
+      "oldLiquid": {
+        "delta": -0.227,
+        "ci95": [
+          -1.464,
+          0.874
+        ]
+      },
+      "adaptive": {
+        "delta": 0.813,
+        "ci95": [
+          -0.507,
+          2.065
+        ]
+      },
+      "fixed80": {
+        "delta": -3.757,
+        "ci95": [
+          -5.131,
+          -2.439
+        ]
+      },
+      "oldConstant": {
+        "delta": 0.803,
+        "ci95": [
+          -0.552,
+          2.064
+        ]
+      }
+    },
+    "shifted": {
+      "trainedConstant": {
+        "delta": -0.13,
+        "ci95": [
+          -1.715,
+          1.466
+        ]
+      },
+      "oldLiquid": {
+        "delta": -0.18,
+        "ci95": [
+          -2.767,
+          2.411
+        ]
+      },
+      "adaptive": {
+        "delta": 0.75,
+        "ci95": [
+          -1.804,
+          3.33
+        ]
+      },
+      "fixed80": {
+        "delta": -0.45,
+        "ci95": [
+          -2.957,
+          2.211
+        ]
+      },
+      "oldConstant": {
+        "delta": 0.24,
+        "ci95": [
+          -2.212,
+          2.817
+        ]
+      }
+    },
+    "unannounced": {
+      "trainedConstant": {
+        "delta": 0.07,
+        "ci95": [
+          -0.473,
+          0.637
+        ]
+      },
+      "oldLiquid": {
+        "delta": -2.867,
+        "ci95": [
+          -3.997,
+          -1.682
+        ]
+      },
+      "adaptive": {
+        "delta": -3.637,
+        "ci95": [
+          -4.889,
+          -2.329
+        ]
+      },
+      "fixed80": {
+        "delta": 2.143,
+        "ci95": [
+          0.725,
+          3.527
+        ]
+      },
+      "oldConstant": {
+        "delta": -2.167,
+        "ci95": [
+          -3.245,
+          -1.068
+        ]
+      }
+    },
+    "macro": {
+      "trainedConstant": {
+        "delta": -0.045,
+        "ci95": [
+          -0.666,
+          0.561
+        ]
+      },
+      "oldLiquid": {
+        "delta": -1.091,
+        "ci95": [
+          -2.11,
+          -0.116
+        ]
+      },
+      "adaptive": {
+        "delta": -0.691,
+        "ci95": [
+          -1.704,
+          0.328
+        ]
+      },
+      "fixed80": {
+        "delta": -0.688,
+        "ci95": [
+          -1.748,
+          0.427
+        ]
+      },
+      "oldConstant": {
+        "delta": -0.375,
+        "ci95": [
+          -1.341,
+          0.653
+        ]
+      }
+    }
+  }
+}

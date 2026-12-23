@@ -1,0 +1,70 @@
+{
+  "totals": {
+    "plain": {
+      "runs": 48,
+      "early": 20,
+      "late": 28,
+      "rejected": 0,
+      "overwritten": 12,
+      "same": 4,
+      "stopLate": 8,
+      "aba": 4,
+      "adopted": 0,
+      "replay": 20
+    },
+    "version": {
+      "runs": 48,
+      "early": 20,
+      "late": 12,
+      "rejected": 16,
+      "overwritten": 0,
+      "same": 0,
+      "stopLate": 0,
+      "aba": 4,
+      "adopted": 4,
+      "replay": 20
+    },
+    "guarded": {
+      "runs": 48,
+      "early": 20,
+      "late": 0,
+      "rejected": 28,
+      "overwritten": 0,
+      "same": 0,
+      "stopLate": 0,
+      "aba": 4,
+      "adopted": 4,
+      "replay": 20
+    }
+  },
+  "states": {
+    "plain": {
+      "review": 12,
+      "unversioned": 8,
+      "conflict": 8,
+      "stopped": 12,
+      "unknown": 4,
+      "expired": 4
+    },
+    "version": {
+      "stopped": 12,
+      "stale": 4,
+      "expired": 4,
+      "conflict": 12,
+      "unknown": 4,
+      "review": 8,
+      "adopted": 4
+    },
+    "guarded": {
+      "stopped": 12,
+      "adopted": 4,
+      "unknown": 12,
+      "conflict": 8,
+      "stale": 4,
+      "review": 4,
+      "expired": 4
+    }
+  },
+  "mutations": 48,
+  "runs": 144
+}

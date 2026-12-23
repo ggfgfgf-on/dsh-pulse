@@ -1,0 +1,110 @@
+import {readFile,writeFile} from "node:fs/promises"
+import {createHash} from "node:crypto"
+import assert from "node:assert/strict"
+const here=n=>new URL(n,import.meta.url)
+const read=async n=>JSON.parse(await readFile(here(n)))
+const hash=data=>createHash("sha256").update(data).digest("hex")
+const old=await read("../event-wake/release.json"),snapshot=await read("previous.json")
+const files={},previous={},evidence={},added=["native/StagingRead.cs"]
+for(const name of [...Object.keys(old.files),...added]){
+  files[name]=hash(await readFile(here("../../dsh-pulse/"+name)))
+  if(old.files[name]&&old.files[name]!==files[name]){
+    assert.ok(snapshot[name],name);previous[name]=hash(snapshot[name].join("\n")+"\n");assert.equal(previous[name],old.files[name])
+  }
+}
+const inputs=[
+  "CHECKS.zh.md",
+  "PROTOCOL.zh.md",
+  "README.zh.md",
+  "RecheckColor.cs",
+  "baseline.json",
+  "baseline.py",
+  "build-view.py",
+  "capture-version.json",
+  "capture.mjs",
+  "check-0-direct.run.gz",
+  "check-0-roi.run.gz",
+  "check-1-roi.run.gz",
+  "check-2-direct.run.gz",
+  "check-3-roi.run.gz",
+  "check-4-roi.run.gz",
+  "check-5-roi.run.gz",
+  "check-6-60.run.gz",
+  "check-6-event.run.gz",
+  "check-capture.json",
+  "check-lock.json",
+  "check-results.json",
+  "compatibility.py",
+  "filter.json",
+  "filter.py",
+  "first-0-60.run.gz",
+  "first-0-direct.run.gz",
+  "first-0-event.run.gz",
+  "first-0-roi.run.gz",
+  "first-1-60.run.gz",
+  "first-1-direct.run.gz",
+  "first-1-event.run.gz",
+  "first-1-roi.run.gz",
+  "first-2-60.run.gz",
+  "first-2-direct.run.gz",
+  "first-2-event.run.gz",
+  "first-2-roi.run.gz",
+  "first-capture.json",
+  "guard-1-direct.run.gz",
+  "guard-2-direct.run.gz",
+  "guard-3-direct.run.gz",
+  "guard-4-roi.run.gz",
+  "guard-5-roi.run.gz",
+  "guard-6-roi.run.gz",
+  "guard-7-roi.run.gz",
+  "guard-8-direct.run.gz",
+  "guard-capture.json",
+  "host.json",
+  "host.mjs",
+  "legacy.json",
+  "live-lock.json",
+  "offset.json",
+  "offset.mjs",
+  "pair-0-direct.run.gz",
+  "pair-0-roi.run.gz",
+  "pair-capture.json",
+  "paired.json",
+  "paired.py",
+  "pilotC-0-direct.run.gz",
+  "pilotC-0-roi.run.gz",
+  "pilotC-1-roi.run.gz",
+  "pilotC-capture.json",
+  "plan.json",
+  "previous.json",
+  "race.json",
+  "race.mjs",
+  "recheck.py",
+  "release.mjs",
+  "replay.json",
+  "results.json",
+  "score.py",
+  "second-0-60.run.gz",
+  "second-0-direct.run.gz",
+  "second-0-event.run.gz",
+  "second-0-roi.run.gz",
+  "second-1-60.run.gz",
+  "second-1-direct.run.gz",
+  "second-1-event.run.gz",
+  "second-1-roi.run.gz",
+  "second-2-60.run.gz",
+  "second-2-direct.run.gz",
+  "second-2-event.run.gz",
+  "second-2-roi.run.gz",
+  "second-capture.json",
+  "smoke.mjs",
+  "summary.json",
+  "tables.json",
+  "tables.py",
+  "tables.template.html",
+  "tests.json",
+]
+for(const n of inputs)evidence[n]=hash(await readFile(here(n)))
+const release={version:29,files,previous,added,evidence,regression:await read("tests.json")}
+if(process.argv[2]==="record")await writeFile(here("release.json"),JSON.stringify(release,null,2)+"\n",{flag:"wx"})
+else assert.deepEqual(await read("release.json"),release)
+console.log(Object.keys(files).length,"plugin entries",Object.keys(previous).length,"prior hashes",Object.keys(evidence).length,"evidence files")

@@ -1,0 +1,64 @@
+{
+ "version": 38,
+ "prior": "081ceec9dc2c39b97dea83c22c24f65c77042c2304efd2011fe051f3f3f18d1a",
+ "sizes": [
+  [
+   960,
+   540
+  ],
+  [
+   2560,
+   1440
+  ],
+  [
+   3840,
+   2160
+  ]
+ ],
+ "seconds": 6,
+ "radius": 8,
+ "methods": [
+  "fixed",
+  "motion",
+  "record"
+ ],
+ "names": {
+  "fixed": "上版同位",
+  "motion": "逐帧位移",
+  "record": "位移＋实例"
+ },
+ "groups": {
+  "fixed": "同位",
+  "move": "移动",
+  "hide": "移动中遮挡"
+ },
+ "seeds": {
+  "pilot": 38000,
+  "fixed": 38100,
+  "move": 38200,
+  "hide": 38300,
+  "guard": 38400,
+  "check": 38500
+ },
+ "stages": {
+  "withinMs": 180,
+  "hideMs": 48,
+  "firstFrames": 1
+ },
+ "spans": [
+  66
+ ],
+ "negatives": [
+  "同位同貌换实例",
+  "同键换容器",
+  "中途换出再换回",
+  "多条记录重叠",
+  "缺少实例证据",
+  "位置突跳",
+  "参照失效",
+  "无证据的同貌替换"
+ ],
+ "maxStep": 5,
+ "maxGapMs": 48,
+ "maxAge": 40
+}

@@ -1,0 +1,1212 @@
+{
+ "hashes": {
+  "exercise.mjs": "9db182bcfb83e69336c8c3577e2d45d7250d8f87d343548841487d58ffbd3c97",
+  "host.mjs": "50f0eda49df346d9e6d7cfff944ac7dcad64c9e7c798830ef1e41d0578ac4459",
+  "plan.json": "779c152394f17c2c9b0ae4654e73837fe91eb7d6bba4969f4112aa8c96e2a86e",
+  "../../dsh-pulse-github/authoring/sense/verification.js": "61226016c3d45f66726c28997c9759eb989c391d0a8caec89cc47c81e5afabf0",
+  "../../dsh-pulse-github/authoring/sense/structured.js": "ec4d89e90a2a1d8407a1685be0ceba3aaa97a5d2ebf2898049b08545ad997aa6",
+  "../../dsh-pulse-github/authoring/sense/hub.js": "ce7f8cf566a98b71fec8444666c85177687fc8e4da63d09961bdf60e9a2b74ca",
+  "../../dsh-pulse-github/authoring/tool.js": "ba261c1838ac49160f1fb544926e36f315166e217fa78a9f2ccb55cee9682ea1",
+  "../../dsh-pulse-github/index.js": "34ba40cecf93ce14c30eef70d4cf4496e26e29ae66335689f3a6288bbf060fea"
+ },
+ "records": [
+  {
+   "seed": 50000,
+   "k": "ok",
+   "expected": "applied",
+   "decision": "独立业务回执和两次应用读回相符，本次操作已生效。最早证据年龄上界 12 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 7.63
+    },
+    {
+     "what": "read",
+     "ms": 20.08,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 29.4,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 31.81,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 32.15,
+     "kind": "success",
+     "text": "独立业务回执和两次应用读回相符，本次操作已生效。最早证据年龄上界 12 ms。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 32.64
+  },
+  {
+   "seed": 50000,
+   "k": "reordered",
+   "expected": "applied",
+   "decision": "独立业务回执和两次应用读回相符，本次操作已生效。最早证据年龄上界 6 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 2.8
+    },
+    {
+     "what": "read",
+     "ms": 4.3,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 6.2,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 8.74,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 8.86,
+     "kind": "success",
+     "text": "独立业务回执和两次应用读回相符，本次操作已生效。最早证据年龄上界 6 ms。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 9.15
+  },
+  {
+   "seed": 50000,
+   "k": "declined",
+   "expected": "refused",
+   "decision": "应用明确拒绝本次操作，读回仍为原值。最早证据年龄上界 8 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.99
+    },
+    {
+     "what": "read",
+     "ms": 5.8,
+     "revision": 4,
+     "owner": 5,
+     "state": "Draft"
+    },
+    {
+     "what": "journal",
+     "ms": 11.12,
+     "status": "refused",
+     "revision": 4
+    },
+    {
+     "what": "read",
+     "ms": 12.47,
+     "revision": 4,
+     "owner": 5,
+     "state": "Draft"
+    },
+    {
+     "what": "reply",
+     "ms": 12.6,
+     "kind": "success",
+     "text": "应用明确拒绝本次操作，读回仍为原值。最早证据年龄上界 8 ms。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 12.94
+  },
+  {
+   "seed": 50000,
+   "k": "pending",
+   "expected": "pending",
+   "decision": "旧请求仍在处理。稍后查原操作，不能重发。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 2.48
+    },
+    {
+     "what": "read",
+     "ms": 3.79,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 5.33,
+     "status": "pending",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 6.73,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 6.84,
+     "kind": "success",
+     "text": "旧请求仍在处理。稍后查原操作，不能重发。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 7.17
+  },
+  {
+   "seed": 50000,
+   "k": "unknown",
+   "expected": "unknown",
+   "decision": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.93
+    },
+    {
+     "what": "read",
+     "ms": 3.02,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 4.51,
+     "status": "unknown",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 5.75,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 5.86,
+     "kind": "success",
+     "text": "缺少可归属的结果或结算证据。保留未决，不能按现值重做。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 6.21
+  },
+  {
+   "seed": 50000,
+   "k": "counter",
+   "expected": "counter",
+   "decision": "当前计数不能证明累加事件，请查业务流水。最早证据年龄上界 5 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 5.25
+    },
+    {
+     "what": "read",
+     "ms": 6.5,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 8.53,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 9.83,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 9.94,
+     "kind": "success",
+     "text": "当前计数不能证明累加事件，请查业务流水。最早证据年龄上界 5 ms。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 10.26
+  },
+  {
+   "seed": 50000,
+   "k": "accepted",
+   "expected": "baseline",
+   "decision": "与刚才采用的基准一致，旧操作归属仍未证明。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 2.4
+    },
+    {
+     "what": "read",
+     "ms": 3.6,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 8.09,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 9.57,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 9.69,
+     "kind": "success",
+     "text": "没有在途请求，现值达到目标，但不能证明由谁写入。记录 task50000 · Draft → Ready，版本 5。最早证据年龄上界 7 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "open",
+     "ms": 9.93
+    },
+    {
+     "what": "read",
+     "ms": 10.95,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 12.06,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 13.1,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 13.19,
+     "kind": "success",
+     "text": "已采用当前值 Ready（版本 5）作为下一次核对基准，60 秒内有效。旧动作仍未获证明，下一步需另行确认。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "open",
+     "ms": 13.31
+    },
+    {
+     "what": "read",
+     "ms": 14.22,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 15.23,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 16.55,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 16.62,
+     "kind": "success",
+     "text": "与刚才采用的基准一致，旧操作归属仍未证明。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "reply",
+     "ms": 16.72,
+     "kind": "error",
+     "text": "选择码不匹配或已用过。其他有效选择仍可使用。"
+    }
+   ],
+   "count": 3,
+   "elapsed": 16.99
+  },
+  {
+   "seed": 50000,
+   "k": "decline",
+   "expected": "decline",
+   "decision": "已拒绝采用现状。先前的应用操作不会因此撤销。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.57
+    },
+    {
+     "what": "read",
+     "ms": 2.43,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.58,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 4.66,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 4.74,
+     "kind": "success",
+     "text": "没有在途请求，现值达到目标，但不能证明由谁写入。记录 task50000 · Draft → Ready，版本 5。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "reply",
+     "ms": 4.84,
+     "kind": "success",
+     "text": "已拒绝采用现状。先前的应用操作不会因此撤销。"
+    },
+    {
+     "what": "reply",
+     "ms": 4.88,
+     "kind": "error",
+     "text": "选择码不匹配或已用过。其他有效选择仍可使用。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 5.12
+  },
+  {
+   "seed": 50000,
+   "k": "replaced",
+   "expected": "identity",
+   "decision": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.78
+    },
+    {
+     "what": "read",
+     "ms": 2.62,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 3.77,
+     "kind": "error",
+     "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 4.01
+  },
+  {
+   "seed": 50000,
+   "k": "duplicate",
+   "expected": "identity",
+   "decision": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.66
+    },
+    {
+     "what": "read",
+     "ms": 2.43,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 4.03,
+     "kind": "error",
+     "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 4.31
+  },
+  {
+   "seed": 50000,
+   "k": "hidden",
+   "expected": "identity",
+   "decision": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.85
+    },
+    {
+     "what": "read",
+     "ms": 2.76,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 3.79,
+     "kind": "error",
+     "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 4.02
+  },
+  {
+   "seed": 50000,
+   "k": "foreign",
+   "expected": "binding",
+   "decision": "网页来源、应用实例或版本不符。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.85
+    },
+    {
+     "what": "reply",
+     "ms": 2.59,
+     "kind": "error",
+     "text": "网页来源、应用实例或版本不符。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 2.83
+  },
+  {
+   "seed": 50000,
+   "k": "alias",
+   "expected": "binding",
+   "decision": "网页来源、应用实例或版本不符。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.72
+    },
+    {
+     "what": "reply",
+     "ms": 2.44,
+     "kind": "error",
+     "text": "网页来源、应用实例或版本不符。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 2.67
+  },
+  {
+   "seed": 50000,
+   "k": "earlier",
+   "expected": "challenge",
+   "decision": "不是当前查询的回执或应用已切换。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.75
+    },
+    {
+     "what": "read",
+     "ms": 2.49,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.5,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "reply",
+     "ms": 3.59,
+     "kind": "error",
+     "text": "不是当前查询的回执或应用已切换。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 3.82
+  },
+  {
+   "seed": 50000,
+   "k": "copy",
+   "expected": "operation",
+   "decision": "回执不属于这次操作。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.96
+    },
+    {
+     "what": "read",
+     "ms": 2.64,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.66,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 4.65,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 4.73,
+     "kind": "error",
+     "text": "回执不属于这次操作。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 4.94
+  },
+  {
+   "seed": 50000,
+   "k": "count",
+   "expected": "effect",
+   "decision": "生效回执与实际变化不一致。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.57
+    },
+    {
+     "what": "read",
+     "ms": 2.34,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.43,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 4.38,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 4.46,
+     "kind": "error",
+     "text": "生效回执与实际变化不一致。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 4.68
+  },
+  {
+   "seed": 50000,
+   "k": "clock",
+   "expected": "age",
+   "decision": "最早的证据已过期，请重新核对。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.61
+    },
+    {
+     "what": "read",
+     "ms": 2.44,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 2.52,
+     "kind": "error",
+     "text": "最早的证据已过期，请重新核对。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 2.77
+  },
+  {
+   "seed": 50000,
+   "k": "jump",
+   "expected": "clock",
+   "decision": "来源时钟校准区间不一致，请重新同步。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.88
+    },
+    {
+     "what": "read",
+     "ms": 2.71,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.9,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "reply",
+     "ms": 4,
+     "kind": "error",
+     "text": "来源时钟校准区间不一致，请重新同步。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 4.22
+  },
+  {
+   "seed": 50000,
+   "k": "late",
+   "expected": "owner",
+   "decision": "持有代次已变，旧任务不能继续。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.92
+    },
+    {
+     "what": "read",
+     "ms": 2.69,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.87,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 5.63,
+     "revision": 5,
+     "owner": 6,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 5.71,
+     "kind": "error",
+     "text": "持有代次已变，旧任务不能继续。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 5.93
+  },
+  {
+   "seed": 50000,
+   "k": "aba",
+   "expected": "version",
+   "decision": "选择已用过、已过期或现场已变，请重新核对。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.69
+    },
+    {
+     "what": "read",
+     "ms": 2.63,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.78,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 4.68,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 4.76,
+     "kind": "success",
+     "text": "没有在途请求，现值达到目标，但不能证明由谁写入。记录 task50000 · Draft → Ready，版本 5。最早证据年龄上界 4 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "restored",
+     "ms": 7.28
+    },
+    {
+     "what": "open",
+     "ms": 7.39
+    },
+    {
+     "what": "read",
+     "ms": 8.82,
+     "revision": 7,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 9.8,
+     "status": "settled",
+     "revision": 7
+    },
+    {
+     "what": "read",
+     "ms": 10.76,
+     "revision": 7,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 10.86,
+     "kind": "error",
+     "text": "选择已用过、已过期或现场已变，请重新核对。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "reply",
+     "ms": 10.94,
+     "kind": "error",
+     "text": "选择码不匹配或已用过。其他有效选择仍可使用。"
+    }
+   ],
+   "count": 2,
+   "elapsed": 11.2
+  },
+  {
+   "seed": 50000,
+   "k": "lost",
+   "expected": "dom",
+   "decision": "两次网页读数均符合目标。网页不能证明原操作的归属。最早证据年龄上界 2 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "reply",
+     "ms": 4.46,
+     "kind": "success",
+     "text": "两次网页读数均符合目标。网页不能证明原操作的归属。最早证据年龄上界 2 ms。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 4.7
+  },
+  {
+   "seed": 50000,
+   "k": "switch",
+   "expected": "replay",
+   "decision": "选择码不匹配或已用过。其他有效选择仍可使用。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.63
+    },
+    {
+     "what": "read",
+     "ms": 2.45,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.54,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 4.41,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 4.48,
+     "kind": "success",
+     "text": "没有在途请求，现值达到目标，但不能证明由谁写入。记录 task50000 · Draft → Ready，版本 5。最早证据年龄上界 3 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "reply",
+     "ms": 4.57,
+     "kind": "error",
+     "text": "选择码不匹配或已用过。其他有效选择仍可使用。"
+    },
+    {
+     "what": "reply",
+     "ms": 4.86,
+     "kind": "success",
+     "text": "已停止本会话观察，撤销未使用的来源和播报权限。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 5.1
+  },
+  {
+   "seed": 50000,
+   "k": "stop",
+   "expected": "stop",
+   "decision": "核验已取消或来源已撤销。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.69
+    },
+    {
+     "what": "read",
+     "ms": 2.51,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.65,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "reply",
+     "ms": 3.82,
+     "kind": "success",
+     "text": "已停止本会话观察，撤销未使用的来源和播报权限。"
+    },
+    {
+     "what": "reply",
+     "ms": 3.85,
+     "kind": "error",
+     "text": "核验已取消或来源已撤销。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 4.13
+  },
+  {
+   "seed": 50000,
+   "k": "reload",
+   "expected": "invalid",
+   "decision": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.88
+    },
+    {
+     "what": "read",
+     "ms": 2.68,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.72,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "reply",
+     "ms": 21.99,
+     "kind": "error",
+     "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 22.37
+  },
+  {
+   "seed": 50000,
+   "k": "moved",
+   "expected": "adopt",
+   "decision": "已采用当前值 Ready（版本 5）作为下一次核对基准，60 秒内有效。旧动作仍未获证明，下一步需另行确认。最早证据年龄上界 3 ms。本次核验没有写入或重发操作。",
+   "kind": "success",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 2.15
+    },
+    {
+     "what": "read",
+     "ms": 3.15,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 6.78,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 8.12,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 8.2,
+     "kind": "success",
+     "text": "没有在途请求，现值达到目标，但不能证明由谁写入。记录 task50000 · Draft → Ready，版本 5。最早证据年龄上界 6 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "open",
+     "ms": 9.29
+    },
+    {
+     "what": "read",
+     "ms": 10.1,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 11.25,
+     "status": "settled",
+     "revision": 5
+    },
+    {
+     "what": "read",
+     "ms": 12.08,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 12.14,
+     "kind": "success",
+     "text": "已采用当前值 Ready（版本 5）作为下一次核对基准，60 秒内有效。旧动作仍未获证明，下一步需另行确认。最早证据年龄上界 3 ms。本次核验没有写入或重发操作。"
+    },
+    {
+     "what": "reply",
+     "ms": 12.21,
+     "kind": "error",
+     "text": "选择码不匹配或已用过。其他有效选择仍可使用。"
+    }
+   ],
+   "count": 2,
+   "elapsed": 12.42
+  },
+  {
+   "seed": 50000,
+   "k": "change",
+   "expected": "conflict",
+   "decision": "两次读回或不同来源的状态、版本不一致。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 2.11
+    },
+    {
+     "what": "read",
+     "ms": 2.87,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.84,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "reply",
+     "ms": 6.08,
+     "kind": "error",
+     "text": "两次读回或不同来源的状态、版本不一致。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 6.32
+  },
+  {
+   "seed": 50000,
+   "k": "misroute",
+   "expected": "invalid",
+   "decision": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.87
+    },
+    {
+     "what": "read",
+     "ms": 3.15,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 4.17,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "reply",
+     "ms": 9.42,
+     "kind": "error",
+     "text": "来源不可用、读回超时或格式不符，无法确认。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 9.71
+  },
+  {
+   "seed": 50000,
+   "k": "delay",
+   "expected": "age",
+   "decision": "最早的证据已过期，请重新核对。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 1.72
+    },
+    {
+     "what": "read",
+     "ms": 2.52,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "journal",
+     "ms": 3.93,
+     "status": "applied",
+     "revision": 5
+    },
+    {
+     "what": "reply",
+     "ms": 376.54,
+     "kind": "error",
+     "text": "最早的证据已过期，请重新核对。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 1,
+   "elapsed": 376.98
+  },
+  {
+   "seed": 50000,
+   "k": "input",
+   "expected": "denied",
+   "decision": "Invalid action. Start with list.",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "denied",
+     "ms": 2.93
+    }
+   ],
+   "count": 0,
+   "elapsed": 3.31
+  },
+  {
+   "seed": 50000,
+   "k": "truncated",
+   "expected": "identity",
+   "decision": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。",
+   "kind": "error",
+   "logs": [
+    {
+     "what": "open",
+     "ms": 2.28
+    },
+    {
+     "what": "read",
+     "ms": 3.37,
+     "revision": 5,
+     "owner": 5,
+     "state": "Ready"
+    },
+    {
+     "what": "reply",
+     "ms": 5.74,
+     "kind": "error",
+     "text": "目标不唯一、对象已变或读数不完整。请重新核对。本次核验没有写入或重发操作。"
+    }
+   ],
+   "count": 0,
+   "elapsed": 5.96
+  }
+ ]
+}

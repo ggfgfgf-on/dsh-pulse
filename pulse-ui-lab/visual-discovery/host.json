@@ -1,0 +1,13 @@
+{
+  "initial": {
+    "status": "inactive",
+    "actionable": false,
+    "identityVerified": false
+  },
+  "missing": "请先用 /pulse uniform precise 打开采样面板，选窗并预览。若已有普通面板请先 /pulse close。",
+  "help": "选窗并点「仅预览所选窗口」，在预览图拖框，回 DSH 聊天框输入 /pulse follow visual。默认 12 秒，只看图，不需要 UIA。也可不拖框，直接输入 /pulse follow find 蓝色方块、红色圆形，或 /pulse follow find 文字“保存”。严格跟随 4 秒：/pulse follow 130,333,280,555。四边为客户区千分值，处理后长宽须为 20–250 像素。 支持记录的窗口可加 uia；/pulse stats 查采样，/pulse story motion 查历史。",
+  "empty": "请先选窗并点「仅预览所选窗口」，再在预览图拖框。",
+  "cleared": true,
+  "rejectedModelStart": true,
+  "invalidCases": 5
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Pulse Gate 05",
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "train": "Pulse Sync 04 original training only (300)",
+  "val": "Pulse Sync 04 original validation (80); reused for upstream model and gate selection; not independent evidence",
+  "test": "80 new simultaneous batches x 4 lanes = 320. One random permutation of all four conditions per group. Lucas: previously unused digits 1-9, files 5..49, not the official FSDD test split. No reused audio file.",
+  "modes": [
+    "normal",
+    "busy",
+    "mismatch",
+    "sham"
+  ],
+  "batchCount": 80,
+  "seed": 657031,
+  "splitRule": "No test trajectory or labels for fitting or tuning. Third and fourth groups have independent cue timing, fourth shows unrelated loading activity after first fragment.",
+  "methods": [
+    "uniform",
+    "ewma",
+    "dual",
+    "vision",
+    "equal",
+    "rule",
+    "gate"
+  ],
+  "features": "Observed text/audio timing; screen difference and time since first fragment; current budget state; disagreement of frozen policies. Never scenario, batch/lane, timing label, target, future input, or detector result.",
+  "cap": "13 points on indices 0..63 inclusive; strides 2..8, 16ms grid. Same visibility rules as sync04. Full 300 penalty for every missed or censored event, per lane.",
+  "model": "GRU16 -> mixture over frozen Dual2 / visual-only / EWMA. Supervised risk target is independent timer vs normal and busy, training only. Cost-aware selection on validation.",
+  "trainSteps": 48,
+  "checkpoints": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48
+  ],
+  "primary": "gate minus same-seed dual, overall and combined independent modes. Guardrail: report mean difference on normal + busy, with 5 ms tolerance; evidence of non-inferiority only if paired 95% upper bound <=5. 4000 group bootstraps. Report per-mode misses, cost, CIs. Others exploratory.",
+  "select": "lowest validation penalized cost including epoch 0, averaged equal weights for coupled vs independent; + 2x penalty on coupled regression greater than 5ms. No retuning after test. No default switch.",
+  "bootstrap": 4000,
+  "corpusSha": "c680098f5d2355ba7cc4bd8b0ca9e0a24c00ebe3b4c552208889a4d28d4fbc2b"
+}

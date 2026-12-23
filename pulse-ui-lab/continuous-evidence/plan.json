@@ -1,0 +1,101 @@
+{
+  "version": 22,
+  "seed": 220154,
+  "draws": 5000,
+  "audio": {
+    "seed": 220548,
+    "perClass": 56,
+    "devControls": 12,
+    "snr": 6,
+    "noises": [
+      "white",
+      "colored",
+      "bursts"
+    ],
+    "modes": [
+      1,
+      2,
+      3
+    ],
+    "runs": [
+      3,
+      6,
+      10,
+      15
+    ],
+    "weak": [
+      0.04,
+      0.09,
+      0.16,
+      0.24,
+      0.34
+    ],
+    "snrSynthetic": [
+      18,
+      6,
+      0
+    ]
+  },
+  "motion": {
+    "seeds": {
+      "pilot": 223400,
+      "first": 224700,
+      "second": 225800
+    },
+    "n": 24,
+    "cases": [
+      "slide",
+      "scale",
+      "rotate",
+      "partial",
+      "clone",
+      "hidden",
+      "swap",
+      "reorder"
+    ],
+    "size": [
+      448,
+      280
+    ],
+    "seedBox": [
+      64,
+      102,
+      132,
+      166
+    ],
+    "gapMs": 90
+  },
+  "memory": {
+    "seeds": {
+      "dev": 226000,
+      "first": 227000,
+      "second": 228000
+    },
+    "groups": 120,
+    "rounds": 64,
+    "windows": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "operation": {
+    "groups": 12,
+    "conditions": [
+      "normal",
+      "move",
+      "reorder",
+      "same-pixel",
+      "twin",
+      "missing",
+      "expired",
+      "revoked",
+      "wrong-window",
+      "duplicate",
+      "uncertain",
+      "partial"
+    ]
+  }
+}

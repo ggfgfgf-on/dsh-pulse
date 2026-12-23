@@ -1,0 +1,63 @@
+{
+ "action": "takeoverProbe",
+ "sample": {
+  "workspace": "lab",
+  "job": "demo",
+  "instance": "A",
+  "revision": 1,
+  "owner": "new",
+  "fence": 2,
+  "signal": "run",
+  "initial": [
+   8
+  ],
+  "plan": [
+   {
+    "key": "p1",
+    "after": [
+     7
+    ]
+   },
+   {
+    "key": "p2",
+    "after": [
+     6
+    ]
+   }
+  ],
+  "intents": [
+   {
+    "key": "p1",
+    "attempt": 1,
+    "verified": false
+   }
+  ],
+  "remote": {
+   "workspace": "lab",
+   "instance": "A",
+   "revision": 1,
+   "owner": "new",
+   "fence": 2,
+   "values": [
+    7
+   ],
+   "entries": [
+    {
+     "key": "p1",
+     "job": "demo",
+     "instance": "A",
+     "revision": 1,
+     "step": 1,
+     "attempt": 1,
+     "state": "applied",
+     "before": [
+      8
+     ],
+     "after": [
+      7
+     ]
+    }
+   ]
+  }
+ }
+}

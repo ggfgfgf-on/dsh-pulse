@@ -1,0 +1,128 @@
+{
+ "version": 35,
+ "seconds": 6,
+ "sizes": [
+  [
+   960,
+   540
+  ],
+  [
+   2560,
+   1440
+  ],
+  [
+   3840,
+   2160
+  ]
+ ],
+ "spans": [
+  16,
+  33,
+  66,
+  100
+ ],
+ "shifts": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "radius": 6,
+ "withinMs": 52,
+ "seeds": {
+  "pilot": 35000,
+  "first": 35100,
+  "second": 35200,
+  "guard": 35300,
+  "check": 35400
+ },
+ "negatives": [
+  "仅换色",
+  "细线缺口",
+  "镜像",
+  "第一参照缺失",
+  "第二参照缺失",
+  "参照延后失效",
+  "短暂伪目标",
+  "远处遮挡"
+ ],
+ "profiles": {
+  "speed": {
+   "name": "优先少漏",
+   "miss": 5,
+   "false": 1,
+   "latency": 0.6
+  },
+  "balanced": {
+   "name": "均衡",
+   "miss": 2,
+   "false": 2,
+   "latency": 0.5
+  },
+  "quiet": {
+   "name": "优先少扰",
+   "miss": 1,
+   "false": 5,
+   "latency": 0.25
+  }
+ },
+ "candidates": {
+  "budgets": [
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30,
+   32,
+   34,
+   36,
+   38,
+   40
+  ],
+  "within": [
+   52,
+   72,
+   96
+  ],
+  "uncertain": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "projectionMs": 0.35,
+ "capMs": 40,
+ "anchors": {
+  "detail": null,
+  "review": {
+   "withinMs": 52,
+   "recover": true
+  },
+  "fast": {
+   "budgetMs": 14,
+   "withinMs": 72,
+   "maxUncertain": 4
+  },
+  "careful": {
+   "budgetMs": 22,
+   "withinMs": 72,
+   "maxUncertain": 4
+  }
+ },
+ "anchorLabels": {
+  "detail": "立即提示",
+  "review": "固定复查",
+  "fast": "固定 14 ms",
+  "careful": "固定 22 ms"
+ },
+ "trainRelease": "070a1f14d29a75a1f285ab4b065b3be16a061b006e3ad9947354664c7ae01668"
+}

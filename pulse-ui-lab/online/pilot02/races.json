@@ -1,0 +1,104 @@
+{
+  "source": "b6c6d87238e4435ec465c7657e49c96c763148fab1ffe770290dd977915a36ac",
+  "summary": "b313e861c46ebdd1eec8302a7023fc790f95bc905e199b648a27f5c9e3ee3b06",
+  "groups": {
+    "direct": {
+      "counts": {
+        "notArrived": 6,
+        "injectedNewer": 2,
+        "alreadyReady": 1,
+        "silentMs": 67.3711
+      },
+      "lag": {
+        "n": 7,
+        "p50": 5.81,
+        "p95": 21.802,
+        "p99": 21.802
+      },
+      "pending": {
+        "n": 6,
+        "p50": 9.713,
+        "p95": 13.071,
+        "p99": 13.071
+      },
+      "examples": {
+        "notArrived": {
+          "epoch": 3,
+          "scene": "burst",
+          "read": 11,
+          "seq": 12,
+          "latest": 12,
+          "lateMs": 1.1938
+        },
+        "alreadyReady": {
+          "epoch": 11,
+          "scene": "race",
+          "read": 2,
+          "seq": 3,
+          "latest": 4,
+          "lateMs": 21.8021
+        }
+      }
+    },
+    "fence": {
+      "counts": {
+        "notArrived": 11,
+        "injectedNewer": 2,
+        "avoided": 1,
+        "silentMs": 67.7667
+      },
+      "lag": {
+        "n": 11,
+        "p50": 1.831,
+        "p95": 4.99,
+        "p99": 4.99
+      },
+      "pending": {
+        "n": 11,
+        "p50": 9.181,
+        "p95": 13.326,
+        "p99": 13.326
+      },
+      "examples": {
+        "notArrived": {
+          "epoch": 1,
+          "scene": "burst",
+          "read": 2,
+          "seq": 3,
+          "latest": 3,
+          "lateMs": 0.1665
+        }
+      }
+    },
+    "clear": {
+      "counts": {
+        "notArrived": 7,
+        "injectedNewer": 2,
+        "avoided": 1,
+        "silentMs": 67.6017
+      },
+      "lag": {
+        "n": 7,
+        "p50": 1.625,
+        "p95": 4.015,
+        "p99": 4.015
+      },
+      "pending": {
+        "n": 7,
+        "p50": 9.527,
+        "p95": 13.285,
+        "p99": 13.285
+      },
+      "examples": {
+        "notArrived": {
+          "epoch": 2,
+          "scene": "burst",
+          "read": 3,
+          "seq": 4,
+          "latest": 4,
+          "lateMs": 0.3899
+        }
+      }
+    }
+  }
+}
