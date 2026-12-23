@@ -1,6 +1,14 @@
 # Pulse Research · 公开实验档案与模型
 
 **同一个项目、同一个仓库。** 本分支保留研究原件和失败案例；[主分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/main)提供安装和开发。普通用户无需下载本档案。
+## 第 50 版最新报告
+
+[白皮书 v0.54](pulse-hybrid/WHITEPAPER-v0.54.zh.md) · [实施总计划与证据](pulse-hybrid/Pulse_实施总计划_50.zh.md) · [下载 121 张工作表](pulse-hybrid/Pulse_实施进度总表_50.xlsx) · [本轮实测](pulse-ui-lab/fresh-readback/REPORT-v0.54.zh.md) · [完整报告、源文件和离线复盘 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.54/Pulse-50-Reports.zip)
+
+本节是清点后生成的补充件，不改原始研究快照及其逐文件校验值。报告 ZIP 独立于 27 个数据分卷，含第 50 版白皮书、工作簿、离线复盘、完整试验记录及对应主程序源码。请单独解压，避免覆盖原始档案。
+
+报告 ZIP SHA-256：`24979e007c6b283d769f4e0955c55c0550e141d497a7c93be8aeb009bd4fe957`。浏览请打开其中 `pulse-hybrid` 的第 50 版 HTML。要逐项复核历史依据，请先在研究分支的独立副本还原原始卷，再将本轮报告对应的目录覆盖到该副本；不要覆盖你要保留的冻结原件。
+
 
 个人非商业使用免费，著作权由各权利人保留。使用 Pulse 原创材料从事商业活动，须事先取得权利人的[书面授权](COMMERCIAL.md)。插件、模型使用、产品嵌入、再分发等授权范围分别约定。上游材料遵从[各自条款](ATTRIBUTION.md)。本仓库是源码可查阅项目，不是允许任意商用的开源许可。
 
