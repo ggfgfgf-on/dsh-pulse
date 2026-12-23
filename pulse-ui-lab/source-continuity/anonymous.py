@@ -14,8 +14,8 @@ def get(url,cap,jsonBody=False):
 def store(file,data):
     if file.exists():assert json.loads(file.read_bytes())==data;return
     with file.open("x",encoding="utf8",newline="\n") as f:json.dump(data,f,indent=1,ensure_ascii=False);f.write("\n")
-tag="v0.3.0-preview.5";commit="09cc8e8647a2f451354dc0913c7244d689d86d63"
-name="dsh-pulse-0.3.0-preview.5-windows-x64.zip";url=web+"/releases/download/"+tag+"/"+name
+tag="v0.3.0-preview.6";commit="733ccb5129c22818bb4291fc72975460688b5d33"
+name="dsh-pulse-0.3.0-preview.6-windows-x64.zip";url=web+"/releases/download/"+tag+"/"+name
 meta=json.loads((base/"package-info.json").read_bytes())
 for suffix in ("",".sha256"):
     data=get(url+suffix,4000000);assert (base/(name+suffix)).read_bytes()==data
@@ -24,5 +24,5 @@ blob=get("https://codeload.github.com/"+repo+"/zip/refs/tags/"+tag,10000000)
 with zipfile.ZipFile(io.BytesIO(blob)) as z:
     files={t.filename.split("/",1)[1]:hashlib.sha256(z.read(t)).hexdigest() for t in z.infolist() if not t.is_dir()}
     assert files=={k:v for k,v in meta["hashes"].items() if not k.startswith("node_modules/")}
-report=dict(public=True,anonymous=True,prerelease=True,tag=tag,commit=commit,download=url,release=web+"/releases/tag/"+tag,archive=name,sha256=meta["sha256"],bytes=meta["bytes"],files=len(files),research=web+"/tree/research",volume=web+"/releases/tag/research-v0.54",study=web+"/releases/tag/research-v0.56")
+report=dict(public=True,anonymous=True,prerelease=True,tag=tag,commit=commit,download=url,release=web+"/releases/tag/"+tag,archive=name,sha256=meta["sha256"],bytes=meta["bytes"],files=len(files),research=web+"/tree/research",volume=web+"/releases/tag/research-v0.54",study=web+"/releases/tag/research-v0.58")
 store(base/"public.json",report);print(tag,len(files),meta["sha256"])
