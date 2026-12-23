@@ -117,7 +117,8 @@ export class ReaderRegistry {
     if(!app||typeof app.read!=="function")throw Error("Reader unavailable")
     if(verify&&(!app.verification||typeof app.resolveOperation!=="function"))throw Error("该来源未提供独立回执接口。")
     return {binding:identity.parse(app.binding),lifetime:slot.life.signal,read:args=>app.read(args),
-      ...(verify?{verification:app.verification,resolveOperation:args=>app.resolveOperation(args)}:{}),
+      ...(verify?{verification:app.verification,resolveOperation:args=>app.resolveOperation(args),
+        ...(typeof app.openReadWindow==="function"?{openReadWindow:args=>app.openReadWindow(args)}:{})}:{}),
       ...(typeof app.motionJournal==="function"?{motionOwner:app.motionOwner,motionJournal:args=>app.motionJournal(args)}:{}),
       ...(observation&&typeof app.associationAt==="function"?{motionOwner:app.motionOwner,associationAt:args=>app.associationAt(args)}:{}),
       ...(typeof app.attest==="function"?{attest:args=>app.attest(args)}:{}),

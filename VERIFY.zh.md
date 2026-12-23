@@ -1,6 +1,6 @@
 # 核对上一次操作
 
-核验只读。它不会点击、写入、补发请求，也不会把人工选择当作执行许可。输入 `/pulse verify` 查看当前环境已注册的来源。没有适配器时仍可核对带标识的受控网页。
+核验只读。它不会点击、写入、补发请求，也不会把人工选择当作执行许可。输入 `/pulse verify` 查看当前环境已注册的来源。有受控浏览器接口时，不注册应用适配器也能核对带标识的网页。
 
 ## 只看当前网页
 
@@ -48,5 +48,24 @@ const receipt = {...intent, binding, challenge, owner:2, revision:7,
 远端使用 `clock:"remote"`，应用读数和独立回执都须带 `clock:{sentMs,receivedMs,remoteMs,sampleMs}`。前两项是宿主在**本次**请求内用 `performance.now()` 取得的单调毫秒时刻；后两项是同一远端时钟内的应答和采样时刻。往返不确定性上限 80 ms；同轮三次应答须存在共同的时钟偏移区间。此检查限制可用年龄，不验证适配器本身的真实性。
 
 启用 `dom` 交叉核对时，`origin` 必须是预先配置的完整 HTTP(S) 来源。网页根元素 `data-pulse-source`、`data-pulse-version`、`data-pulse-context` 分别对应 `binding.instance`、`version`、`context`，`data-pulse-revision` 与当前记录修订号一致。需显式提供记录键、实例及状态。应用和页面即使相符也不能代替业务流水。
+
+## 可选：本地只读窗口
+
+适配器在 `open` 的返回值中可额外提供 `openReadWindow({signal})`，仅用于 `clock:"local"` 核验。适用于能稳定读取同一记录且能检查来源是否在期间变化的适配器。原有 `read` 仍须实现；未提供这个接口时或使用远端时钟时仍逐次调用原路径。它不是用户侧的文件打开命令。
+
+```js
+// 示例契约。下列方法由宿主受信代码实现。
+async function openReadWindow({signal}) {
+  const view = await openProtectedReadOnlyView(signal)
+  return {
+    read: ({signal}) => view.readCurrentSnapshot(signal),
+    close: () => view.validateAndRelease()
+  }
+}
+```
+
+- 每轮最多打开一次。两次 `read` 都必须重新读取当前记录，不得复用第一份结果。中间照常由 `resolveOperation` 独立查询。适配器必须能验证整个读取区间无变动，例如使用只读保护或可靠的单调版本。
+- `close()` 无论成功、取消、超时或来源被撤销都须释放资源。正常完成时还必须返回 `{binding,owner,revision,unchanged:true}`。无法证明未变、记录或代次不符、关闭失败都不能确认。即便已收到取消信号也要清理；打开中途失败由适配器负责释放。
+- 350 ms 从打开前算起，包括再次读取、核对关闭和最终工作区检查。不会跳过回执、降低时效要求或替普通文档推断操作归属。Office 只在隔离试验中通过测试适配器接入，不自动访问本机文件。
 
 [返回使用说明](GUIDE.zh.md) · [许可协议](LICENSE)

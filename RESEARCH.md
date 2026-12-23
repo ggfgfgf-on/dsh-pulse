@@ -1,0 +1,40 @@
+# Pulse 研究资料和模型
+
+[浏览研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research) · [固定版数据卷](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.54) · [个人版安装](README.md) · [商业授权](COMMERCIAL.md)
+
+**个人用户和获得书面商业许可的用户使用同一份程序。** 当前没有额外的企业功能包。研究分支是实验记录，不会因为获得商业许可自动启用，也无需复制到插件目录。项目权利人保留著作权；使用 Pulse 原创研究代码、模型及资料从事商业活动，也须事先明确取得覆盖相应范围的书面授权。第三方材料遵从各自许可。
+
+| 位置 | 能找到什么 |
+|---|---|
+| [主分支示范](experiments/README.md) | 两套内置参数、训练脚本、自绘夹具与可直接运行的复现命令。 |
+| [research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research) | 4,570 份 Git 研究条目，含源文件、报告、检查点、失败记录及图表，另附清单、授权说明和还原程序。 |
+| [研究 Release](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.54) | 10 组、27 个数据卷，核验后还原 2,444 份训练数据、缓存、原始日志、回放、历史包和表格。 |
+| [外部依赖和不分发项](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/EXTERNAL.json) | 上游语料与模型、第三方场景背景、可重建二进制和本机配置，共 11 项。 |
+
+## 研究参数
+
+[685 条模型条目](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/MODELS.json)包括 628 种不同的文件摘要，含不同种子、轮次、失败候选和副本。四份曾与个人版分开的研究运行权重可直接查看或下载：
+
+- [dual1.f32](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/dsh-pulse/authoring/sense/dual1.f32)
+- [dual2.f32](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/dsh-pulse/authoring/sense/dual2.f32)
+- [clock.f32](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/dsh-pulse/authoring/sense/clock.f32)
+- [voice-head.npz](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/dsh-pulse/authoring/sense/voice-head.npz)
+
+## 如何核对
+
+```sh
+git clone --branch research --single-branch --depth 1 https://github.com/ggfgfgf-on/dsh-pulse.git pulse-studies
+cd pulse-studies
+python -I -B restore.py
+python -m pip install zstandard==0.25.0
+python -I -B restore.py all
+python -I -B restore.py all --local
+```
+
+第一条 Python 命令只校验分支已有的研究文件。下载全部归档约 789 MB。需要 Python 3.11+、支持硬链接的磁盘和足够空间。可把 `all` 换成 `features`、`history`、`lab-logs` 等组名按需恢复。详见[研究分支说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/README.md)。
+
+## 公开和使用条件
+
+清点以该研究快照为准：7,025 份项目材料，提供 7,014 份，另列 11 项来源和重建提示。没有把 Git 历史、安装缓存、个人环境或未取得分发依据的原始第三方录音当作项目作品。两份历史说明去除了本机路径或会话标识。早期文件中的“仅内部”等说明只反映当时状态。实际复跑需要匹配各期应用版本、宿主、硬件与外部依赖。
+
+[第三方来源及许可](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/ATTRIBUTION.md) · [2,163 个 FSD50K 编号及署名](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/FSD50K-CREDITS.json)。部分语料另有非商用等使用条件，Pulse 的商业许可不会覆盖这些独立权利。

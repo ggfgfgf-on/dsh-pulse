@@ -1,6 +1,6 @@
 {
  "name": "dsh-pulse",
- "version": "0.3.0-personal.2",
+ "version": "0.3.0-personal.3",
  "private": true,
  "description": "Pulse for DSH on Windows — free for personal non-commercial use; separate commercial license required.",
  "type": "module",
@@ -38,7 +38,9 @@
   "THIRD_PARTY_NOTICES.md",
   "LICENSE",
   "COMMERCIAL.md",
-  "PROGRESS.zh.md"
+  "PROGRESS.zh.md",
+  "experiments",
+  "RESEARCH.md"
  ],
  "dependencies": {
   "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
@@ -51,7 +53,8 @@
   "bench": "node bridge.js --bench",
   "compare": "node test/train-sensor.js",
   "reaction": "node bridge.js --reaction",
-  "servo": "node test/run-servo.js"
+  "servo": "node test/run-servo.js",
+  "verify:experiments": "node experiments/reproduce.mjs"
  },
  "dsh": {
   "bundle": {

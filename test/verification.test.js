@@ -14,7 +14,7 @@ function rig(t){
   senses.verification=new Verification(ctx,senses.readers,()=>performance.now()+x.time)
   x.register=()=>senses.readers.register({name:"jobs",verification:true,open:async({purpose})=>{
     assert.equal(purpose,"verify")
-    return {binding,verification:{...intent,clock:x.mode},read:async opt=>{assert.equal(opt.text,false);return x.read(++x.reads,opt)},
+    return {binding,openReadWindow:x.openWindow,verification:{...intent,clock:x.mode},read:async opt=>{assert.equal(opt.text,false);return x.read(++x.reads,opt)},
       resolveOperation:async({challenge,signal})=>({challenge,...await x.resolve(++x.queries,signal)})}
   }})
   x.drop=x.register();x.call=(raw="verify api jobs",agent=owner,workspace="site")=>senses.command(raw,null,agent,workspace,AbortSignal.timeout(3500))
@@ -45,7 +45,7 @@ test("replacement during lookup, duplicate, partial and changed-back revisions c
 })
 
 test("adoption reopens the reader and creates one short-lived comparison, never a receipt",async t=>{
-  const x=rig(t),code=await x.offer();assert.match(await x.call(code),/仅|核对基准/)
+  const x=rig(t),code=await x.offer();assert.match(await x.call(code),/仅供下一次只读比对.*不会继续执行或补发/)
   assert.deepEqual([x.reads,x.queries],[4,2]);assert.match(await x.call(),/基准一致/);assert.match(await x.call(),/verify adopt/)
   await assert.rejects(x.call(code),/已用过/)
   const token=await x.offer();await x.call(token);x.time+=60001;assert.match(await x.call(),/verify adopt/)
@@ -83,7 +83,7 @@ test("stop and detach interrupt a blocked journal; no stale response can surface
   for(const mode of ["stop","detach"]){
     const x=rig(t),started=Promise.withResolvers(),old=Promise.withResolvers()
     x.resolve=()=>{started.resolve();return old.promise}
-    const wait=assert.rejects(x.call(),/取消/);await started.promise
+    const wait=assert.rejects(x.call(),mode==="stop"?/核验已取消.*请勿据此重发/:/来源已撤销.*恢复来源/);await started.promise
     if(mode==="stop")x.senses.revoke(x.owner);else x.drop()
     await wait;old.resolve(x.proof);assert.equal(x.senses.describe(x.owner),"")
   }
@@ -101,4 +101,68 @@ test("an expired or mistyped decision cannot destroy a newer offer",async t=>{
   assert.match(await x.call("verify"),/网页核验不可用/)
   await assert.rejects(x.call(old),/仍可使用/);await assert.rejects(x.call("verify decline broken"),/仍可使用/)
   assert.match(await x.call(fresh),/基准/)
+})
+
+function useWindow(x){
+  const events=[]
+  x.openWindow=async({signal})=>{
+    events.push("open");signal.throwIfAborted()
+    return {read:async({text,signal})=>{signal.throwIfAborted();assert.equal(text,false);events.push("read");return x.read(++x.reads)},
+      close:async()=>{events.push("close");return x.seal()}}
+  }
+  x.resolve=()=>{events.push("proof");return x.proof}
+  x.seal=()=>({binding:x.row.binding,revision:x.row.revision,owner:x.row.owner,unchanged:true})
+  return events
+}
+
+test("local window brackets the independent query, closes once and is never reused",async t=>{
+  const x=rig(t),events=useWindow(x);assert.match(await x.call(),/已生效/)
+  const code=await x.offer();assert.match(await x.call(code),/核对基准/);assert.match(await x.call(),/基准一致/)
+  assert.deepEqual(events,Array(4).fill(["open","read","proof","read","close"]).flat())
+})
+
+test("a missing, changed or unbound closing proof invalidates both reads",async t=>{
+  for(const delta of [{binding:{instance:"other",version:"v1",context:"jobs"}},{owner:9},{revision:8},{unchanged:false},{unchanged:undefined}]){
+    const x=rig(t),events=useWindow(x),old=x.seal;x.seal=()=>({...old(),...delta})
+    x.proof.state="settled";x.proof.changes=null;await assert.rejects(x.call(),/只读期间/);assert.equal(x.senses.describe(x.owner),"")
+    assert.equal(events.filter(t=>t==="close").length,1)
+  }
+})
+
+test("age covers the opener, final validation and post-close scope check",async t=>{
+  for(const phase of ["open","close"]){
+    const x=rig(t),events=useWindow(x),start=x.openWindow,close=x.seal
+    if(phase==="open")x.openWindow=opts=>{x.time+=350;return start(opts)}
+    else x.seal=()=>{x.time+=350;return close()}
+    await assert.rejects(x.call(),/过期/);assert.equal(events.filter(e=>e==="close").length,1)
+    if(phase==="open")assert.equal(x.reads,0)
+  }
+  const x=rig(t);useWindow(x);const close=x.seal;x.seal=()=>{x.place.workspaceRoot="different";return close()};await assert.rejects(x.call(),/工作区/)
+})
+
+test("the second read is live, and a rejected read still releases the window",async t=>{
+  const x=rig(t),events=useWindow(x);x.read=n=>n===1?x.row:{...x.row,revision:x.row.revision+2}
+  await assert.rejects(x.call(),/两次读回/);assert.deepEqual(events,["open","read","proof","read","close"])
+  x.read=()=>{throw Error("private failure")};await assert.rejects(x.call(),/来源不可用/);assert.deepEqual(events.slice(-3),["open","read","close"])
+})
+
+test("a pending opener resolves after cancellation and must still close exactly once",async t=>{
+  const x=rig(t),opened=Promise.withResolvers(),release=Promise.withResolvers(),done=Promise.withResolvers();let closes=0
+  x.openWindow=async()=>{opened.resolve();await release.promise;return {read:()=>x.row,close:()=>{closes++;done.resolve()}}}
+  const result=assert.rejects(x.call(),/取消/);await opened.promise;x.drop();await result;release.resolve();await done.promise
+  assert.equal(closes,1);assert.equal(x.queries,0)
+})
+
+test("stop during close cannot publish proof; rejected cleanup stays private",async t=>{
+  const x=rig(t),events=useWindow(x),inClose=Promise.withResolvers(),closed=Promise.withResolvers()
+  x.seal=()=>{inClose.resolve();return closed.promise};const result=assert.rejects(x.call(),/取消/);await inClose.promise
+  x.senses.revoke(x.owner);await result;closed.reject(Error("private close"));assert.equal(events.filter(k=>k==="close").length,1)
+  x.seal=()=>{throw Error("private close")};await assert.rejects(x.call(),/来源不可用/);assert.equal(x.senses.describe(x.owner),"")
+})
+
+test("remote clocks never use a local protected window",async t=>{
+  const x=rig(t);x.mode="remote";let opens=0;x.openWindow=()=>{opens++;throw Error("not remote")}
+  const time=()=>{const n=performance.now();return {remoteMs:n,sampleMs:n,sentMs:n,receivedMs:n}}
+  x.read=()=>({...x.row,clock:time()});x.resolve=()=>({...x.proof,clock:time()})
+  assert.match(await x.call(),/已生效/);assert.equal(opens,0);assert.equal(x.reads,2)
 })

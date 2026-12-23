@@ -76,6 +76,28 @@ function auditClock(now){
   }}
 }
 
+// A verification window belongs to one command. An opener that finishes after cancellation
+// still owes the host a close; that cleanup must never publish an observation.
+async function beginWindow(app,signal){
+  let opened,closing
+  const close=()=>closing??=Promise.resolve().then(()=>opened.close())
+  try{
+    await bounded(signal,async()=>{
+      const handle=await app.openReadWindow({signal})
+      if(typeof handle?.close!=="function")throw Error(unavailable)
+      opened=handle
+      if(signal.aborted){await close();return}
+      if(typeof handle.read!=="function")throw Error(unavailable)
+    })
+    signal.throwIfAborted()
+    return {read:args=>opened.read(args),close}
+  }catch(error){
+    if(opened)void close().catch(()=>{})
+    throw error
+  }
+}
+const seal=z.strictObject({binding:snapshot.shape.binding,owner:revision,revision,unchanged:z.literal(true)})
+
 export class Verification {
   #pending=new WeakMap();#baseline=new WeakMap();#active=new WeakMap();#now
   constructor(ctx,registry,now=()=>performance.now()){this.ctx=ctx;this.registry=registry;this.#now=now}
@@ -115,6 +137,7 @@ export class Verification {
     if(!api&&!dom)throw Error("核验参数不正确。输入 /pulse verify 查看用法。")
     const controller=new AbortController();this.#active.set(agent,controller)
     const session=agent.id,deadline=AbortSignal.timeout(2500)
+    let window,sourceLife
     let stop=AbortSignal.any([signal,controller.signal,deadline])
     const scope=async()=>{
       const place=await bounded(stop,()=>this.ctx.workspaceFiles.scopeOf(session,stop));stop.throwIfAborted()
@@ -123,9 +146,9 @@ export class Verification {
     try{
       await scope()
       if(api)requireCheck(this.registry.verificationNames().includes(api[1]),"该来源不可用或不支持独立回执。输入 /pulse verify 查看可用来源。")
-      if(dom||api?.[2])requireCheck(this.ctx?.tools?.get("browser_evaluate",agent),"当前宿主没有受控浏览器接口。请开启浏览器插件后重试。")
+      if(dom||api?.[2])requireCheck(this.ctx?.tools?.get("browser_evaluate",agent),"当前宿主没有受控浏览器接口。请开启浏览器插件后重新运行核验命令。")
       const app=api?await this.registry.bind(api[1],agent,workspace,stop,undefined,true):null
-      if(app)stop=AbortSignal.any([stop,app.lifetime])
+      if(app){sourceLife=app.lifetime;stop=AbortSignal.any([stop,sourceLife])}
       const p=app?plan.parse(app.verification):{target:target.parse({key:dom[1],instance:dom[2],role:dom[3]}),wanted:token.parse(dom[4])}
       const web=(dom||api?.[2])?await domSource(this.ctx,agent,stop,true):null
       if(web&&app){
@@ -135,9 +158,15 @@ export class Verification {
       const context=fingerprint([workspace,session,raw,app?.binding,web?.binding,p])
       if(previous)requireCheck(context===previous.context&&app.lifetime===previous.lifetime,expired)
       const clock=auditClock(this.#now)
+      if(app?.openReadWindow&&p.clock==="local"){
+        await scope();const start=this.#now()
+        window=await beginWindow(app,stop)
+        clock.observe(undefined,start,false)
+      }
       const read=async reader=>{
         await scope();const started=this.#now()
-        const sample=(reader===app?apiSnapshot:snapshot).parse(await bounded(stop,()=>reader.read({signal:stop,text:false})))
+        const source=reader===app&&window?window:reader
+        const sample=(reader===app?apiSnapshot:snapshot).parse(await bounded(stop,()=>source.read({signal:stop,text:false})))
         if(reader===app)requireCheck(sample.owner===p.epoch,"持有代次已变，旧任务不能继续。")
         clock.observe(sample.clock,started,reader===app&&p.clock==="remote")
         requireCheck(bound(reader.binding,sample.binding))
@@ -155,6 +184,13 @@ export class Verification {
         if(web)equal(await read(web))
       }
       equal(await read(app??web));await scope()
+      if(window){
+        const verdict=seal.safeParse(await bounded(stop,window.close))
+        requireCheck(verdict.success&&bound(app.binding,verdict.data.binding)&&verdict.data.owner===p.epoch&&
+          verdict.data.revision===first.revision,"只读期间来源、版本或内容已变，或无法完成复核。请重新核对。")
+        await scope()
+      }
+      stop.throwIfAborted()
       const oldest=clock.finish(),suffix=`最早证据年龄上界 ${oldest} ms。${unwritten}`
       if(!app)return (first.state===p.wanted?"两次网页读数均符合目标。":"网页当前未达到目标。")+"网页不能证明原操作的归属。"+suffix
       const result=compare(p,proof,first)
@@ -162,7 +198,7 @@ export class Verification {
       if(previous){
         requireCheck(this.#now()<previous.expires&&previous.stamp===stamp&&result.status==="offer",expired)
         this.#baseline.set(agent,{context,stamp,lifetime:app.lifetime,expires:this.#now()+60000})
-        return `已采用当前值 ${first.state}（版本 ${first.revision}）作为下一次核对基准，60 秒内有效。旧动作仍未获证明，下一步需另行确认。`+suffix
+        return `已采用当前值 ${first.state}（版本 ${first.revision}）作为下一次核对基准，60 秒内有效。仅供下一次只读比对。旧动作仍未获证明，不会继续执行或补发。`+suffix
       }
       if(baseline&&baseline.context===context&&baseline.lifetime===app.lifetime&&this.#now()<baseline.expires&&stamp===baseline.stamp&&result.status==="offer")
         return "与刚才采用的基准一致，旧操作归属仍未证明。"+suffix
@@ -172,9 +208,13 @@ export class Verification {
       return `${result.message}记录 ${p.target.key} · ${p.before} → ${first.state}，版本 ${first.revision}。${suffix}\n`+
         `30 秒内仅选一次：/pulse verify adopt ${id} 重新核对并采用现状；/pulse verify decline ${id} 拒绝。`
     }catch(e){
-      const reason=deadline.aborted?"核验超过 2.5 秒，请检查来源后重新核对。":stop.aborted?"核验已取消或来源已撤销。":e instanceof Halt?e.message:unavailable
+      const reason=deadline.aborted?"核验超过 2.5 秒，请检查来源后重新核对。":
+        sourceLife?.aborted?"应用来源已撤销，核验已取消。请先恢复来源再核对。":
+        stop.aborted?"核验已取消。原操作的结果尚未确认，请勿据此重发。":e instanceof Halt?e.message:unavailable
       throw Error(reason+unwritten)
     }finally{
+      // Starting cleanup is unconditional, even when the deadline or the reader lifetime ended.
+      if(window)void window.close().catch(()=>{})
       controller.abort();if(this.#active.get(agent)===controller)this.#active.delete(agent)
     }
   }
