@@ -1,0 +1,1000 @@
+{
+ "pilot": 56,
+ "revised": 56,
+ "pilotDiff": 2,
+ "legacy": {
+  "n": 112,
+  "cases": {
+   "normal": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.961,
+     4.624,
+     4.624
+    ],
+    "result": "applied"
+   },
+   "shift": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.986,
+     3.738,
+     3.738
+    ],
+    "result": "applied"
+   },
+   "jitter": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     22.559,
+     27.559,
+     27.559
+    ],
+    "result": "applied"
+   },
+   "gap": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.07,
+     2.474,
+     2.474
+    ],
+    "result": "applied"
+   },
+   "late": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     124.908,
+     125.464,
+     125.464
+    ],
+    "result": "clock"
+   },
+   "jump": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.994,
+     2.33,
+     2.33
+    ],
+    "result": "jump"
+   },
+   "back": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.49,
+     1.788,
+     1.788
+    ],
+    "result": "back"
+   },
+   "reboot": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     70.761,
+     71.489,
+     71.489
+    ],
+    "result": "applied"
+   },
+   "contended": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.965,
+     7.822,
+     7.822
+    ],
+    "result": "owner"
+   },
+   "duplicate": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.928,
+     2.333,
+     2.333
+    ],
+    "result": "applied"
+   },
+   "outOfOrder": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.767,
+     1.901,
+     1.901
+    ],
+    "result": "applied"
+   },
+   "cached": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 4,
+    "n": 4,
+    "ms": [
+     2.439,
+     2.942,
+     2.942
+    ],
+    "result": "applied"
+   },
+   "mask": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 4,
+    "n": 4,
+    "ms": [
+     2.313,
+     2.667,
+     2.667
+    ],
+    "result": "applied"
+   },
+   "oldProof": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.456,
+     2.679,
+     2.679
+    ],
+    "result": "journalId"
+   },
+   "staleSample": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.707,
+     1.794,
+     1.794
+    ],
+    "result": "applied"
+   },
+   "clockMissing": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.361,
+     1.823,
+     1.823
+    ],
+    "result": "timeDomain"
+   },
+   "missing": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.706,
+     2.064,
+     2.064
+    ],
+    "result": "applied"
+   },
+   "revision": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     3.23,
+     4.505,
+     4.505
+    ],
+    "result": "revision"
+   },
+   "pending": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.313,
+     3.279,
+     3.279
+    ],
+    "result": "pending"
+   },
+   "unknown": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.784,
+     1.912,
+     1.912
+    ],
+    "result": "unknown"
+   },
+   "refused": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.659,
+     1.901,
+     1.901
+    ],
+    "result": "refused"
+   },
+   "lost": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 4,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.833,
+     2.117,
+     2.117
+    ],
+    "result": "unavailable"
+   },
+   "halt": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 4,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.411,
+     1.608,
+     1.608
+    ],
+    "result": "stopped"
+   },
+   "detach": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 4,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.22,
+     1.412,
+     1.412
+    ],
+    "result": "stopped"
+   },
+   "adopt": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 4,
+    "requests": 36,
+    "received": 36,
+    "events": 64,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     4.021,
+     4.294,
+     4.294
+    ],
+    "result": "baseline"
+   },
+   "selectRestart": {
+    "success": 0,
+    "accepted": 4,
+    "guard": 0,
+    "adoption": 4,
+    "requests": 24,
+    "received": 24,
+    "events": 48,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     73.216,
+     74.818,
+     74.818
+    ],
+    "result": "adopted"
+   },
+   "reused": {
+    "success": 0,
+    "accepted": 4,
+    "guard": 0,
+    "adoption": 4,
+    "requests": 24,
+    "received": 24,
+    "events": 44,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     3.609,
+     4.013,
+     4.013
+    ],
+    "result": "adopted"
+   },
+   "overdue": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     379.086,
+     385.95,
+     385.95
+    ],
+    "result": "stale"
+   }
+  },
+  "rapid": [
+   2.681,
+   27.559,
+   27.559
+  ],
+  "normal": 16,
+  "faults": 36,
+  "rejected": 0,
+  "success": 44,
+  "accepted": 8,
+  "guard": 44,
+  "adoption": 12,
+  "requests": 348,
+  "received": 336,
+  "events": 648,
+  "lateOwner": 8
+ },
+ "ordered": {
+  "n": 112,
+  "cases": {
+   "normal": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.258,
+     18.364,
+     18.364
+    ],
+    "result": "applied"
+   },
+   "shift": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.242,
+     2.795,
+     2.795
+    ],
+    "result": "applied"
+   },
+   "jitter": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     26.833,
+     45.401,
+     45.401
+    ],
+    "result": "applied"
+   },
+   "gap": {
+    "success": 4,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.279,
+     2.444,
+     2.444
+    ],
+    "result": "applied"
+   },
+   "late": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     127.142,
+     128.907,
+     128.907
+    ],
+    "result": "clock"
+   },
+   "jump": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.086,
+     2.473,
+     2.473
+    ],
+    "result": "jump"
+   },
+   "back": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.592,
+     1.71,
+     1.71
+    ],
+    "result": "back"
+   },
+   "reboot": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     70.519,
+     71.372,
+     71.372
+    ],
+    "result": "restart"
+   },
+   "contended": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     3.268,
+     4.086,
+     4.086
+    ],
+    "result": "owner"
+   },
+   "duplicate": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.57,
+     1.721,
+     1.721
+    ],
+    "result": "order"
+   },
+   "outOfOrder": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.655,
+     1.754,
+     1.754
+    ],
+    "result": "order"
+   },
+   "cached": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.65,
+     3.258,
+     3.258
+    ],
+    "result": "readId"
+   },
+   "mask": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.607,
+     2.637,
+     2.637
+    ],
+    "result": "order"
+   },
+   "oldProof": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.452,
+     1.659,
+     1.659
+    ],
+    "result": "journalId"
+   },
+   "staleSample": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 4,
+    "received": 4,
+    "events": 12,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.11,
+     1.549,
+     1.549
+    ],
+    "result": "early"
+   },
+   "clockMissing": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.439,
+     1.455,
+     1.455
+    ],
+    "result": "timeDomain"
+   },
+   "missing": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.473,
+     1.69,
+     1.69
+    ],
+    "result": "readId"
+   },
+   "revision": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 24,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     3.116,
+     3.257,
+     3.257
+    ],
+    "result": "revision"
+   },
+   "pending": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.846,
+     2.15,
+     2.15
+    ],
+    "result": "pending"
+   },
+   "unknown": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.671,
+     2.096,
+     2.096
+    ],
+    "result": "unknown"
+   },
+   "refused": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 0,
+    "requests": 12,
+    "received": 12,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.821,
+     1.904,
+     1.904
+    ],
+    "result": "refused"
+   },
+   "lost": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 4,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     2.051,
+     3.331,
+     3.331
+    ],
+    "result": "unavailable"
+   },
+   "halt": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 4,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.454,
+     2.942,
+     2.942
+    ],
+    "result": "stopped"
+   },
+   "detach": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 4,
+    "events": 20,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     1.135,
+     1.358,
+     1.358
+    ],
+    "result": "stopped"
+   },
+   "adopt": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 0,
+    "adoption": 4,
+    "requests": 36,
+    "received": 36,
+    "events": 64,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     4.043,
+     4.696,
+     4.696
+    ],
+    "result": "baseline"
+   },
+   "selectRestart": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 4,
+    "requests": 12,
+    "received": 12,
+    "events": 36,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     64.839,
+     65.643,
+     65.643
+    ],
+    "result": "expired"
+   },
+   "reused": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 4,
+    "requests": 16,
+    "received": 16,
+    "events": 36,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     5.512,
+     9.556,
+     9.556
+    ],
+    "result": "order"
+   },
+   "overdue": {
+    "success": 0,
+    "accepted": 0,
+    "guard": 4,
+    "adoption": 0,
+    "requests": 8,
+    "received": 8,
+    "events": 16,
+    "lateOwner": 0,
+    "n": 4,
+    "ms": [
+     378.83,
+     382.079,
+     382.079
+    ],
+    "result": "stale"
+   }
+  },
+  "rapid": [
+   2.42,
+   45.401,
+   45.401
+  ],
+  "normal": 16,
+  "faults": 36,
+  "rejected": 36,
+  "success": 16,
+  "accepted": 0,
+  "guard": 80,
+  "adoption": 12,
+  "requests": 304,
+  "received": 292,
+  "events": 604,
+  "lateOwner": 0
+ },
+ "rejectedMutations": 48
+}

@@ -1,7 +1,16 @@
 # Pulse Research · 公开实验档案与模型
 
 **同一个项目、同一个仓库。** 本分支保留研究原件和失败案例；[主分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/main)提供安装和开发。普通用户无需下载本档案。
-## 第 50 版最新报告
+
+## 第 51 版 · 远端核验
+
+[白皮书 v0.55](pulse-hybrid/WHITEPAPER-v0.55.zh.md) · [实施总计划与证据](pulse-hybrid/Pulse_实施总计划_51.zh.md) · [124 张工作表](pulse-hybrid/Pulse_实施进度总表_51.xlsx) · [实测报告](pulse-ui-lab/causal-reads/REPORT-v0.55.zh.md) · [当期报告、源码与离线复盘 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.55/Pulse-51-Reports.zip)
+
+Pulse 只有一套程序。[Windows 下载](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.4)。个人非商业使用免费，商业使用须事先取得权利人的书面许可。两个分支分别提供程序和研究材料。
+
+第 51 版已公开 28 种场景、448 次正式核验、两次预试及失败理由。网络服务和接管在本机独立进程进行，时钟跳变为受控注入。复核数据请单独解压报告 ZIP，进入 `pulse-ui-lab/causal-reads` 运行 `python -I -B verify.py`。本版 ZIP 的 SHA-256：`c7a316985eef479360a50875bfca54b0a85f0f1e3d00b7f5c5da66db885a6d61`。
+
+## 第 50 版归档
 
 [白皮书 v0.54](pulse-hybrid/WHITEPAPER-v0.54.zh.md) · [实施总计划与证据](pulse-hybrid/Pulse_实施总计划_50.zh.md) · [下载 121 张工作表](pulse-hybrid/Pulse_实施进度总表_50.xlsx) · [本轮实测](pulse-ui-lab/fresh-readback/REPORT-v0.54.zh.md) · [完整报告、源文件和离线复盘 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.54/Pulse-50-Reports.zip)
 
