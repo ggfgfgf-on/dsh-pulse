@@ -13,6 +13,7 @@ const guide=[
   "User command /pulse listen app|mix|mic|view|text [view] [text] [state] [native] [pair=100]. Use 35..300 mm for a calibrated microphone pair only. App, text, state or view requires a preview in any sampling panel, including discover and auto. Mix cannot attribute a process. Device changes require a new grant. /pulse stop revokes. A skill may instead use pulse_skill watch or review on this source.",
   "For a controlled page the user opens /pulse listen dom [text]. For a registered read-only application use /pulse listen api NAME [text] [history]. /pulse listen sources shows registered adapters. history.strategy may suggest timing from independently paired journal entries only. It never changes the clock; a drift warning withholds the estimate. Use structure, optionally text. local: keys are frame-only. Change of document/adapter/version invalidates the source. Do not infer completed writes.",
   "The user can run /pulse verify to see read-only checks for visible DOM items and supported application receipts. Only the user can start, accept or decline a check. A matching value is not an operation receipt or permission.",
+  "lastVerificationFailure is a short-lived diagnostic {code,stage} for a previous interrupted user check or null. Never infer success, failure or permission to resubmit from it.",
   "event: sound activity, visual motion or a label/state change. unpaired-event means sound evidence without a matching trigger; incomplete means a missing or interrupted stream. audioHistory.current describes the last block only; see coverage for window gaps.",
   "Each grant is consumed once: sample, pulse_skill watch/review or for a structure source pulse_chain review/practice. Unknown target? Sample to obtain key/instance/role, then renew; stop if no stable instance.",
   "replay: input:{frames:[{atMs,text?,vision?:16 normalized luminances,structure?:{stage,pending?,count?},pcm16?:base64 16 kHz LE,stereo?,origin?:mic|app|mix,receivedMs?}],spacingMm?,frontDegrees?}. At most 3 s. Use fixed, auto or discover. Optional input.cell (1..16) is for auto only. Only use timing advice for sampling, never as a target or identity. Replay is never live. This edition has no classifier or voiceHint models.",
@@ -131,7 +132,7 @@ export class Senses {
     const canSpeak=!!(voice && voice.workspace===workspace && voice.until>performance.now() &&
       voice.epoch===voice.session.bus.epoch && !voice.session.life.signal.aborted)
     if(args.action==="list")return {guide,canSpeak,localLabels:false,nativeAudio:!!this.routes.current(agent),
-      clocks:[],
+      clocks:[],lastVerificationFailure:this.verification.lastFailure(agent,workspace),
       liveAdvisors:samplingCatalog(),
       structured:{browser:!!this.ctx?.tools?.get("browser_evaluate",agent),adapters:this.readers.names(),scene:this.readers.sceneNames(),verification:this.readers.verificationNames()},
       sources:this.feeds.list(agent,workspace).filter(f=>f.direct)}

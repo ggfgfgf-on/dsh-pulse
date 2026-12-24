@@ -6,13 +6,13 @@
 
 所有用户下载同一份程序。个人非商业使用无需登记或激活。取得书面商业许可后，按双方约定的范围使用。
 
-[下载 Windows 安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-preview.6/dsh-pulse-0.3.0-preview.6-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 Windows 安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-preview.8/dsh-pulse-0.3.0-preview.8-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 ## 安装与首次使用
 
 需要 Windows x64、交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或以上以及兼容 DSH。验证环境为 DSH 0.3.0-rc.2、Node 24。中文语音另需系统 zh-CN 桌面语音引擎；跟踪外部窗口里的复杂图案需要能通过 `python -I` 导入 NumPy 和 OpenCV。
 
-1. 在 [Pulse 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.6) 下载以 `windows-x64.zip` 结尾的附件并完整解压。附件带 JavaScript 运行依赖和 QuickJS 组件，不含 DSH、Node.js、Python 或系统语音引擎，GitHub 自动生成的 Source code 包需要自行安装依赖。
+1. 在 [Pulse 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.8) 下载以 `windows-x64.zip` 结尾的附件并完整解压。附件带 JavaScript 运行依赖和 QuickJS 组件，不含 DSH、Node.js、Python 或系统语音引擎，GitHub 自动生成的 Source code 包需要自行安装依赖。
 2. 在 DSH 的“插件 → 添加插件”中选择包含 `package.json` 的解压目录。使用本地链接期间保留该目录。
 3. 输入 `/pulse`。先选一个自己的测试窗口，点“仅预览所选窗口”。预览不需要 Python。安装视觉依赖后再尝试复杂图案跟踪。
 
@@ -32,7 +32,11 @@
 
 ## 来源撤销后的统计
 
-preview.6 在来源撤销、窗口切换或观察结束后，短时间保留一份脱敏的终态摘要，供 `/pulse stats` 查看本轮结束原因、帧数、跳过数以及同窗记录计数。摘要不保留目标键、实例、框、来源 UUID、应用记录或选择码；新观察开始后立即清除上一轮摘要。
+自 preview.6 起，在来源撤销、窗口切换或观察结束后，短时间保留一份脱敏的终态摘要，供 `/pulse stats` 查看本轮结束原因、帧数、跳过数以及同窗记录计数。摘要不保留目标键、实例、框、来源 UUID、应用记录或选择码；新观察开始后立即清除上一轮摘要。
+
+## 核验失败原因码
+
+只读核验失败会附带 `[verify:原因码]`，以便分别处理时钟过期、来源撤销、回执不符、顺序证据异常、超时、取消、绑定变化和其他不可用状态。原因码不含目标键、位置、来源 UUID 或应用错误文本；它不证明业务成败，也不会自动重发操作。`pulse_sense list` 可在同一会话和工作区的 60 秒内查看最近一次中断的 `lastVerificationFailure`。完整定义见 [核验协议](VERIFY.zh.md)。
 
 ## 同名、同貌和旁声
 
@@ -48,7 +52,7 @@ preview.6 在来源撤销、窗口切换或观察结束后，短时间保留一�
 
 运行 `node experiments/reproduce.mjs` 可在本机用合成数据重建两套参数、核实数值夹具。参见[实验资料清单和复现方式](experiments/README.md)。
 
-**研究入口：** [研究目录、归属与复原方法](RESEARCH.md) · [685 份权重与检查点](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/MODELS.json) · [第54版研究归档](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.57)。
+**研究入口：** [研究目录、归属与复原方法](RESEARCH.md) · [685 份权重与检查点](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/MODELS.json) · [第55版研究归档](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.59)。
 
 ## 从源码测试
 

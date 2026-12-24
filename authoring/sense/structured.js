@@ -108,6 +108,7 @@ export class ReaderRegistry {
   associationNames(){return this.names().filter(name=>this.#readers.get(name).association)}
   sceneNames(){return this.names().filter(name=>this.#readers.get(name).scene)}
   verificationNames(){return this.names().filter(name=>this.#readers.get(name).verification)}
+  verificationSignal(name){return this.#readers.get(name)?.life.signal}
   async bind(name,agent,workspace,signal,observation,verify=false,aliases=null){
     const slot=this.#readers.get(name)
     if(!slot)throw Error("该应用没有注册只读适配器。请在聊天框输入 /pulse listen sources 查看可用名称。")

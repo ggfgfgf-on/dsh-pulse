@@ -2,6 +2,8 @@
 
 [浏览研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research) · [第 50 版数据卷](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.54) · [安装 Pulse](README.md) · [商业授权](COMMERCIAL.md)
 
+[第 55 版白皮书](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/pulse-hybrid/WHITEPAPER-v0.59.zh.md) · [跨轮校时与失败原因实测](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/verify-boundaries) · [第 55 版研究归档](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.59)
+
 [第 52 版白皮书](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/pulse-hybrid/WHITEPAPER-v0.56.zh.md) · [同窗与方向实测](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/source-continuity) · [第 52 版附件](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.56)
 
 [第 51 版白皮书](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/pulse-hybrid/WHITEPAPER-v0.55.zh.md) · [响应顺序实测与失败记录](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/causal-reads) · [当期报告与复盘](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.55)

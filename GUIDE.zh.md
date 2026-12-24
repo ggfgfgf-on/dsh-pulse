@@ -1,4 +1,4 @@
-# Pulse 使用说明 · preview.6：来源撤销后可查脱敏终态统计
+# Pulse 使用说明 · preview.8
 
 ## 从本地练习开始
 
@@ -22,7 +22,9 @@
 
 ## 让主模型核对结果
 
-在聊天框输入 `/pulse verify` 查看当前支持的读回方式，输入 `/pulse verify api 名称` 核对应用提供的当前操作。可在末尾加 `dom` 检查受控网页。核验本身不写入、也不重发。只有本人可用提示中的一次性命令选择是否采用当前值。[完整用法与限制](VERIFY.zh.md)。
+在聊天框输入 `/pulse verify` 查看可用来源。输入 `/pulse verify api 名称` 核对应用回执；若要求有序响应，在末尾加 `ordered`，若还需交叉查看网页则写 `dom ordered`。核验只读，只有你本人能选择是否采用现值。
+
+中断时先看 `[verify:…]` 后面的建议。时钟、顺序、来源撤销、绑定变化、回执冲突、超时、取消和读取不可用有不同处理办法。可让主模型用 `pulse_sense list` 查看最近 60 秒内的 `lastVerificationFailure`（只含分类和阶段），`/pulse stop` 可清空。例：超时只能说明没能核实结果，请先查原操作，不要重复提交。[八类原因与下一步](VERIFY.zh.md)。
 
 让主模型先调用 `pulse_rule` 的 `list` 确认当前工具。`outcomeProbe`、`receiptProbe`、`takeoverProbe` 和 `networkProbe` 只解释明确传入的合成样例，不读取实际文档，也不自动重发。
 

@@ -114,6 +114,15 @@ export function mountAuthoring(ctx) {
       pending.set(agent, jobs)
       jobs.add(controller)
       try {
+        const verify=kind==="command"&&(request==="verify"||request.startsWith("verify "))
+        if(verify)return await senses.verification.command(request,agent,undefined,stop)
+        if(kind==="sense"&&request?.action==="list"){
+          const deadline=AbortSignal.timeout(2500)
+          const root=await senses.verification.preflight(agent,stop,deadline)
+          const result=await senses.invoke(request,agent,root,stop)
+          if(stop.aborted)throw Error("本次查询已取消。")
+          return result
+        }
         stop.throwIfAborted()
         const address = await scope.workspaceFiles.scopeOf(agent.id, stop)
         if (address?.sessionId !== agent.id || !address.workspaceRoot) throw Error("No session workspace")

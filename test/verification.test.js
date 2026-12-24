@@ -83,7 +83,7 @@ test("stop and detach interrupt a blocked journal; no stale response can surface
   for(const mode of ["stop","detach"]){
     const x=rig(t),started=Promise.withResolvers(),old=Promise.withResolvers()
     x.resolve=()=>{started.resolve();return old.promise}
-    const wait=assert.rejects(x.call(),mode==="stop"?/核验已取消.*请勿据此重发/:/来源已撤销.*恢复来源/);await started.promise
+    const wait=assert.rejects(x.call(),mode==="stop"?/\[verify:cancelled\].*核验已取消.*请勿据此重发/:/\[verify:source-revoked\].*来源已撤销.*恢复来源/);await started.promise
     if(mode==="stop")x.senses.revoke(x.owner);else x.drop()
     await wait;old.resolve(x.proof);assert.equal(x.senses.describe(x.owner),"")
   }
@@ -257,4 +257,139 @@ test("a strict selection must recheck the same capability on adoption",async t=>
   const x=ordered(t);x.proof.state="settled";x.proof.changes=null
   const code=(await x.call("verify api jobs ordered")).match(/verify adopt [a-f0-9]{12}/)[0]
   delete x.intent.streamId;await assert.rejects(x.call(code),/不支持远端顺序核验/);assert.equal(x.sent.length,3)
+})
+
+test("verification failures expose stable redacted reason codes",async t=>{
+  const owner=ordered(t);owner.proof.owner++
+  await assert.rejects(owner.call(),/\[verify:receipt-mismatch\]/)
+  const orderedEvidence=ordered(t,(n,value)=>{if(n===2)value.evidence.sequence=1})
+  await assert.rejects(orderedEvidence.call(),/\[verify:ordered-evidence\]/)
+  const stale=ordered(t,(n,value)=>{if(n===1)value.clock.sampleMs=value.clock.remoteMs+1})
+  await assert.rejects(stale.call(),/\[verify:clock-stale\]/)
+  const deadline=rig(t);deadline.resolve=()=>new Promise(()=>{})
+  await assert.rejects(deadline.call(),/\[verify:deadline\]/)
+})
+
+const failureList=(x,site="site",who=x.owner)=>x.senses.invoke({action:"list"},who,site,AbortSignal.timeout(500)).then(q=>q.lastVerificationFailure)
+const isCode=code=>err=>err.code===code&&err.message.startsWith(`[verify:${code}] `)&&err.message.endsWith("本次核验没有写入或重发操作。")
+
+test("codes identify the failed check, never words supplied by an adapter",async t=>{
+  for(const fault of [Error("privateMarker 读回序号 时钟 challenge 来源"),{toString(){throw Error("privateMarker")}},null]){
+    const x=ordered(t);x.resolve=()=>{throw fault}
+    await assert.rejects(x.call(),e=>isCode("verification-unavailable")(e)&&!e.message.includes("privateMarker"))
+    assert.deepEqual(await failureList(x),{code:"verification-unavailable",stage:"receipt"})
+  }
+})
+
+test("restart, invalid sequence, wrong receipt and changed binding have distinct diagnostics",async t=>{
+  for(const [edit,code] of [
+    [v=>{v.evidence.streamId="restarted"},"ordered-evidence"],
+    [v=>{v.evidence.sequence=-1},"ordered-evidence"],
+    [v=>{v.challenge="12345678-1234-4abc-8def-123456789abc"},"ordered-evidence"],
+    [v=>{v.binding={...v.binding,version:"other"}},"binding-mismatch"],
+    [v=>{v.operation="other"},"receipt-mismatch"],
+    [v=>{v.changes=0},"receipt-mismatch"],
+    [v=>{delete v.clock},"clock-stale"]
+  ]){
+    const x=ordered(t,(n,v)=>{if(n===2)edit(v)})
+    await assert.rejects(x.call(),isCode(code));assert.deepEqual(await failureList(x),{code,stage:"receipt"})
+  }
+})
+
+test("a failure summary is short-lived, copied, and scoped to the caller",async t=>{
+  const x=ordered(t);x.proof.owner++
+  await assert.rejects(x.call(),isCode("receipt-mismatch"))
+  const first=await failureList(x);assert.deepEqual(first,{code:"receipt-mismatch",stage:"receipt"})
+  first.code="modified";assert.equal(await failureList(x,"site",{id:"owner"}),null)
+  assert.equal((await failureList(x)).code,"receipt-mismatch");x.time+=60001;assert.equal(await failureList(x),null)
+  await assert.rejects(x.call());assert.equal(await failureList(x,"elsewhere"),null);assert.equal(await failureList(x),null)
+  await assert.rejects(x.call());x.senses.revoke(x.owner);assert.equal(await failureList(x),null)
+  await assert.rejects(x.call());x.proof.owner--;await x.call();assert.equal(await failureList(x),null)
+})
+
+test("a cancelled journal cannot overwrite a later check or survive stop",async t=>{
+  const x=rig(t),entered=Promise.withResolvers(),release=Promise.withResolvers()
+  x.resolve=()=>{entered.resolve();return release.promise}
+  const old=assert.rejects(x.call(),isCode("cancelled"));await entered.promise
+  x.resolve=()=>({...x.proof,owner:4});await assert.rejects(x.call(),isCode("receipt-mismatch"))
+  release.resolve(x.proof);await old;assert.equal((await failureList(x)).code,"receipt-mismatch")
+  x.senses.revoke(x.owner);assert.equal(await failureList(x),null)
+})
+
+test("revocation during adapter open is not a transport error",async t=>{
+  const x=rig(t),entered=Promise.withResolvers();x.drop()
+  const detach=x.senses.readers.register({name:"jobs",verification:true,open(){entered.resolve();return new Promise(()=>{})}})
+  const reading=assert.rejects(x.call(),isCode("source-revoked"));await entered.promise;detach();await reading
+  assert.deepEqual(await failureList(x),{code:"source-revoked",stage:"bind"})
+})
+
+test("a forward clock jump between ordered checks cannot validate an adoption or baseline",async t=>{
+  for(const start of [4,7]){
+    const x=ordered(t,(n,v)=>{if(n>=start){v.clock.remoteMs+=900;v.clock.sampleMs+=900}})
+    const offer=await x.offer();if(start===7)await x.call(offer)
+    await assert.rejects(x.call(start===4?offer:undefined),isCode("clock-stale"))
+    assert.equal(x.sent.length,start);assert.equal((await failureList(x)).stage,"first-read")
+    await assert.rejects(x.call(offer),/已用过/);assert.match(await x.call(),/由谁写入/)
+  }
+})
+
+test("cross-check clock tolerance admits small drift, not an intermediate offset reset",async t=>{
+  const x=ordered(t,(n,v)=>{const d=n<=3?0:n<=6?1:20;v.clock.remoteMs+=d;v.clock.sampleMs+=d})
+  const offer=await x.offer();x.time+=20000;assert.match(await x.call(offer),/已采用/)
+  x.time+=42000;await assert.rejects(x.call(),isCode("clock-stale"))
+})
+
+test("DOM disagreement is not a failed receipt before a journal is queried",async t=>{
+  for(const combined of [false,true]){
+    const x=rig(t);let reads=0
+    x.intent.origin="https://example.invalid"
+    const meta={document:10,route:"page",source:"source",version:"v1",context:"jobs",origin:x.intent.origin}
+    x.senses.verification.ctx.tools={get:()=>true,execute:async()=>{
+      const result=reads++===0?meta:{revision:combined?4:reads+2,items:x.row.items}
+      return {results:[{result:{value:{result}}}]}
+    }}
+    await assert.rejects(x.call(combined?"verify api jobs dom":"verify dom item r1 row ready"),isCode("binding-mismatch"))
+    assert.equal(x.queries,0);assert.equal(reads,combined?2:3)
+    assert.deepEqual(await failureList(x),{code:"binding-mismatch",stage:combined?"web-before":"second-read"})
+  }
+})
+
+test("valid business outcomes and typos do not become interrupted checks",async t=>{
+  const x=ordered(t);x.proof.state="pending";x.proof.changes=null
+  assert.match(await x.call(),/仍在处理/);assert.equal(await failureList(x),null)
+  await assert.rejects(x.call("verify api jobs bogus"),/核验参数/);assert.equal(await failureList(x),null)
+  const choice=await x.offer();await assert.rejects(x.call("verify adopt bogus"),/当前有效选择/)
+  assert.match(await x.call(choice),/已采用/);assert.equal(await failureList(x),null)
+})
+
+test("slash command and list tool redact first-scope failures and pre-aborted requests",async t=>{
+  const {installPulse}=await import("../index.js")
+  const disposers=[],commands=[],agent={id:"test"};let mode="throw",opened=0,sense
+  const ctx={commands:{register(def){commands.push(def);return ()=>{}}},tools:{register(def){if(def.name==="pulse_sense")sense=def;return ()=>{}}},
+    effect(fn){disposers.push(fn())},on(){},inject(keys,callback){if(keys.includes("workspaceFiles")&&keys.includes("storageDomain")&&keys.includes("tools"))callback(ctx)},
+    provide(name,value){if(name==="pulseObservations")ctx.api=value},
+    workspaceFiles:{async scopeOf(){if(mode==="throw")throw Error("privateScopeMarker challenge");return {sessionId:"other",workspaceRoot:"privateRoot"}}}}
+  installPulse(ctx,()=>assert.fail("no panel"));t.after(async()=>{while(disposers.length)await disposers.pop()?.()})
+  ctx.api.registerReader({name:"jobs",verification:true,open(){opened++;throw Error("privateAdapterMarker")}})
+  const send=signal=>commands.find(v=>v.name==="pulse").handler({agent,rawInput:"verify api jobs",signal})
+  for(const [fault,code] of [["throw","verification-unavailable"],["missing","binding-mismatch"],["abort","cancelled"]]){
+    mode=fault;const signal=mode==="abort"?AbortSignal.abort(Error("privateAbortMarker")):AbortSignal.timeout(500)
+    const answer=await send(signal);assert.equal(answer.kind,"error");assert.doesNotMatch(answer.text,/private/)
+    assert.ok(answer.text.startsWith(`[verify:${code}] `),answer.text);assert.match(answer.text,/没有写入或重发/)
+    await assert.rejects(sense.execute({action:"list"},{agent,signal}),e=>isCode(code)(e)&&!e.message.includes("private"))
+  }
+  const x=rig(t);await assert.rejects(x.senses.command("verify api jobs",null,x.owner,"site",AbortSignal.abort(Error("privateMarker"))),isCode("cancelled"))
+  assert.equal(opened+x.reads+x.queries,0)
+})
+
+test("late first workspace lookup cannot displace a newer verification",async t=>{
+  const x=rig(t),deferred=Promise.withResolvers(),entered=Promise.withResolvers()
+  let first=true
+  x.senses.verification.ctx.workspaceFiles.scopeOf=()=>{
+    if(!first)return {...x.place}
+    first=false;entered.resolve();return deferred.promise
+  }
+  const old=assert.rejects(x.senses.command("verify api jobs",null,x.owner,undefined,AbortSignal.timeout(3000)),isCode("cancelled"))
+  await entered.promise;assert.match(await x.call(),/已生效/)
+  deferred.resolve(x.place);await old;assert.equal(x.queries,1);assert.equal(await failureList(x),null)
 })
