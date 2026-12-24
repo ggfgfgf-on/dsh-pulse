@@ -1,4 +1,14 @@
-# Pulse Research｜第 55 版 · 2026-12-24
+# Pulse Research｜第 61 版 · 2026-12-24
+
+[白皮书 v0.65](pulse-hybrid/REALTIME_AUTOMATION_PLAN_61.zh.md) · [实施计划](pulse-hybrid/Pulse_实施总计划_61.zh.md) · [进度 Excel（148 张表）](pulse-hybrid/Pulse_实施进度总表_61.xlsx) · [多模态边界](pulse-hybrid/MULTIMODAL_CHECKPOINTS_61.zh.md) · [版本验收](pulse-ui-lab/local-handoff/README.md)
+
+**本机交接如何确认保存结果？** 两份 Excel 表按编号和实例匹配，原生窗口逐项勾选，只向一份新 Word 交接单写入所选差异。发布前断点没有目标文件，发布后断点保留未确认。改名原件能通过核验，同内容副本不能。使用 [Windows preview.11](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.11) 的 `/pulse handoff`，可用 [原表](pulse-ui-lab/local-handoff/original.xlsx) 和 [新表](pulse-ui-lab/local-handoff/new.xlsx) 练习。
+
+[研究 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.65/Pulse-61-Reports.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.65/Pulse-61-Reports.sha256) · [对应程序](https://github.com/ggfgfgf-on/dsh-pulse/tree/74e3062c7c7c735184793e01ccbaea9df9191255)
+
+压缩包根目录运行 `python -I -B verify.py` 可离线复算，无需 Office、GPU 或 DSH。附带第 60 版采样复盘，自动调度实际工作但未稳定改善命中率。限定测试范围与后续验收见白皮书 §2.2、§3.2.40、§3.3.17。
+
+## 历史资料 · 第 55 版 · 2026-12-24
 
 [白皮书 v0.59](pulse-hybrid/WHITEPAPER-v0.59.zh.md) · [实施总计划](pulse-hybrid/Pulse_实施总计划_55.zh.md) · [多模态检查](pulse-hybrid/MULTIMODAL_CHECKPOINTS_55.zh.md) · [专项报告](pulse-ui-lab/verify-boundaries/REPORT-v0.59.zh.md) · [Windows 程序](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.8)
 
