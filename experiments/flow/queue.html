@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>交接清单 · 本地测试数据</title>
+<style>body{margin:3rem auto;max-width:50rem;padding:0 1rem;font:16px/1.6 system-ui;color:#12384c}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #d3e1e4;padding:.6rem}caption{text-align:left;padding:1rem 0;color:#376172}button{background:#096754;color:white;margin:.5rem .75rem .5rem 0;padding:.6rem 1rem;border:0;border-radius:.4rem}th{background:#edf7f5}</style>
+</head><body><h1>待交接批次</h1>
+<button id="reorder">切换行序</button><button id="correct">应用修订</button>
+<table id="grid" data-source="queue" data-revision="1" data-version="v1"><caption>仅含本机生成的数据。排序不应改变业务对象。</caption>
+<thead><tr><th>单号</th><th>批次</th><th>状态</th></tr></thead><tbody></tbody></table>
+<script>
+const grid=document.querySelector("#grid"),body=grid.tBodies[0]
+let data=Array.from({length:6},(_,i)=>({key:"K0"+(i+1),instance:"r"+(i+1),value:["verified1","ready2","base3","old4","base5","old6"][i]}))
+function refresh(){
+  body.replaceChildren()
+  for(const item of data){
+    const tr=body.insertRow();tr.dataset.id=item.key;tr.dataset.instance=item.instance
+    for(const prop of ["key","instance","value"])tr.insertCell().textContent=item[prop]
+  }
+}
+document.querySelector("#reorder").onclick=()=>{data.push(data.shift());refresh()}
+document.querySelector("#correct").onclick=()=>{for(const row of data)if(row.value.startsWith("old"))row.value="ready"+row.key.at(-1);grid.dataset.revision="2";refresh()}
+refresh()
+</script></body></html>

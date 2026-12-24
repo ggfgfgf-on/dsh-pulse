@@ -1,0 +1,96 @@
+{
+  "temporal": {
+    "source": "pulse-duplex/study",
+    "files": {
+      "model.py": "ad6a6d630c22127ea5ab982b6bea516185765f23a98415039005af06024ac712",
+      "runs/ltc64-17/epoch-18.pt": "65b1bc4d2c348ef84ffb98fded8744cf7166a53e2e0344ee29f412375ef77f4c",
+      "runs/cfc64-17/epoch-24.pt": "86368c5156f24a09ca0f3b18521f885e97e6b8850de51476345e3f08285f6624",
+      "runs/gdn64-17/epoch-24.pt": "65e97b1305c72f00f4e3334a38ca3e1a5167fbd7c81a3403309299592b242f18",
+      "runs/gru64-17/epoch-24.pt": "a6b8003f913aaf530e232f48ccc4a9f40da35200c6f5788d004f5d1a0055bcc9",
+      "runs/lstm64-17/epoch-18.pt": "9cc87fe0b601a71dc919baa2bd4d3002597a58bd2ff70307a39bb6507bdbbccd",
+      "runs/transformer64-17/epoch-24.pt": "10160025c3a79fbfadd9c44ac7f7ef87456b70953aa56567b8a9d72ea7659af1"
+    }
+  },
+  "sync": {
+    "source": "pulse-sync",
+    "files": {
+      "model.py": "ad6a6d630c22127ea5ab982b6bea516185765f23a98415039005af06024ac712",
+      "dual.py": "94d59bebfff27fd49765a5dc8bd817be48201fbf7e05d8c9ec6d7e369ea93b5f",
+      "fit/dual2-17/step-06.pt": "a6a34c1678d8a06ba15a375185812ae64458c16847072182d57d20dc8fa303b3"
+    }
+  },
+  "gate": {
+    "source": "pulse-gate",
+    "files": {
+      "model.py": "ad6a6d630c22127ea5ab982b6bea516185765f23a98415039005af06024ac712",
+      "dual.py": "94d59bebfff27fd49765a5dc8bd817be48201fbf7e05d8c9ec6d7e369ea93b5f",
+      "plan.json": "5a67cd553e80bcd659cee91ad063756b3d6e15fb66ed8be4f4e462dc9860117b",
+      "observations.py": "00ee1052a152e26fcdfc5fd38ebf85e5e6ff0416ef4ac86ea4c4aeba8bf7dfd0",
+      "gate.py": "addcd8316ba01bfe8a82b6ad31a7eba857ed916443acd3eb15f327862f2065bc",
+      "lineage.json": "4bf78c52f8f1013c466aa1915bc9ef1e514d62150eee93d384413d1563f77ae8",
+      "weights/dual2-17.pt": "a6a34c1678d8a06ba15a375185812ae64458c16847072182d57d20dc8fa303b3",
+      "weights/dual2-visual-17.pt": "3e6ec09e5cafbaf5dc1c5b72dc35d51393e147e0b7c7639d3924b1522478eb45",
+      "run/17/epoch-16.pt": "3d4ac0c5c161542be798c8e46af947ca8c0fd6e825a774627663b416db7fdc2d"
+    }
+  },
+  "value": {
+    "source": "pulse-value",
+    "files": {
+      "model.py": "ad6a6d630c22127ea5ab982b6bea516185765f23a98415039005af06024ac712",
+      "dual.py": "94d59bebfff27fd49765a5dc8bd817be48201fbf7e05d8c9ec6d7e369ea93b5f",
+      "plan.json": "7fa627d85e1a7789f461867d6682003f10bd0bf2a743eba639ae6d5e9e93f70b",
+      "observations.py": "00ee1052a152e26fcdfc5fd38ebf85e5e6ff0416ef4ac86ea4c4aeba8bf7dfd0",
+      "gate.py": "35906159967778f6c7f276762218b20c66515759d1e084d8fbcb1a243a783519",
+      "value.py": "e1ca9e26f96ce4259af9738302242e1e441c79c32e5a3c06e780593bc5169355",
+      "lineage.json": "4bf78c52f8f1013c466aa1915bc9ef1e514d62150eee93d384413d1563f77ae8",
+      "weights/dual2-17.pt": "a6a34c1678d8a06ba15a375185812ae64458c16847072182d57d20dc8fa303b3",
+      "weights/dual2-visual-17.pt": "3e6ec09e5cafbaf5dc1c5b72dc35d51393e147e0b7c7639d3924b1522478eb45",
+      "fit/17/net-0.pt": "2e4eac98fd5dc91aa98a3c3b87d3e617fdd96d195015a0da0995c4d9a8d6eb9a",
+      "fit/17/net-1.pt": "42a9b6f2f80e88686a687acea89093f27bad6c49e34a5806b7a60c0df57b7d1c",
+      "fit/17/net-2.pt": "5b53bdc36ee7e257586d15f6136b2acf81cc833f7bd199d835d57b32bdfa650f",
+      "fit/17/net-3.pt": "be70bdb0a0547f45cb1d193491ecf3776faa46c0b9eb140838bc054eae02ce4d",
+      "fit/17/net-4.pt": "1796ed6ef09bf534b0f5715676ba2d4ec7e0cf2187e1d6f21a7e128d30fbc834",
+      "fit/17/net-5.pt": "a31f14705776bf92e1d1111147e9c093935865496e82aebc4da3a9c2ee5bbe1f"
+    }
+  },
+  "vision": {
+    "source": "pulse-vision",
+    "files": {
+      "vision.py": "c3aa58eff73192cedb60e5d8f667dac9fa2e3f378007a0a3dbee67d0124c97aa",
+      "runs/resnet-ltc-gdn-17/epoch-24.pt": "d5772cbcbcf2e249a04312c723c885e91dc3201863792c044b79abf9042330f1"
+    }
+  },
+  "world": {
+    "source": "pulse-world",
+    "files": {
+      "vision.py": "c3aa58eff73192cedb60e5d8f667dac9fa2e3f378007a0a3dbee67d0124c97aa",
+      "world_data.py": "cec82da35c25cb299d070d844b9593ee8412a113c6d10f148b780a66770db707",
+      "world_model.py": "86fb3b35d34d20fbff11e68a9f23efd89acdd6d5137eb0dd6350dc1ccd24ec81",
+      "protocol.json": "c2a13a7193b26ee937ff488e7c01c0a2b71470d88173da94f7b4018116500ff8",
+      "weights/encoder-17.pt": "d5772cbcbcf2e249a04312c723c885e91dc3201863792c044b79abf9042330f1",
+      "runs/resnet-gru-17/epoch-18.pt": "5fe9020c59c1cf2bcfb4d57efb03decb16d1cde66d3ccc81fb68af7d8872a905"
+    }
+  },
+  "filter": {
+    "source": "pulse-filter",
+    "files": {
+      "vision.py": "c3aa58eff73192cedb60e5d8f667dac9fa2e3f378007a0a3dbee67d0124c97aa",
+      "filter_model.py": "598f2cad38db59a7db4749abeb25675a982ff9f27670046dac97c6684845edbf",
+      "weights/encoder-17.pt": "d5772cbcbcf2e249a04312c723c885e91dc3201863792c044b79abf9042330f1",
+      "runs/neural-kalman-gdn-17/epoch-04.pt": "53a26c6518d04790bb1730d849ec935d078da6639a10a257fb2eeb327a9e9569"
+    }
+  },
+  "hybrid": {
+    "source": "pulse-hybrid",
+    "files": {
+      "vision.py": "c3aa58eff73192cedb60e5d8f667dac9fa2e3f378007a0a3dbee67d0124c97aa",
+      "filter_model.py": "0df256716e9372b18baa0759b958c8866d9fa2647bb1dbaf864b1d3112b244bc",
+      "stream.py": "4fd7629b3377bcb5bb49d8e3283288234a6a3dfb9d2de2d1b1c03f86102dda41",
+      "source-lock.json": "b0953276c44842712e810424ceebee0917a40d1db649b0aefbe83e67b2be7475",
+      "plan.json": "ce45c7ae7f29ccd6bda0ebdc8c1fb027fcb7a66345a1c6e159176b5aa7f59ed7",
+      "weights/encoder-17.pt": "d5772cbcbcf2e249a04312c723c885e91dc3201863792c044b79abf9042330f1",
+      "runs/gru-17/epoch-08.pt": "a3f58d4a8a1ad3eb5ee5ee703bebd9f3504d6dd08b18edd4aee8203cc7923350",
+      "runs/neural-kalman-gdn-17/epoch-04.pt": "53a26c6518d04790bb1730d849ec935d078da6639a10a257fb2eeb327a9e9569"
+    }
+  }
+}

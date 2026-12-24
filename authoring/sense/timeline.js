@@ -19,7 +19,7 @@ export const request=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("sample"),source:z.string().uuid(),mode:modes.default("window"),
     channels:select,durationMs:z.number().int().min(100).max(3000).default(1200),tags:z.boolean().optional(),native:z.boolean().optional()}),
   z.strictObject({action:z.literal("replay"),input:z.strictObject({cell:z.number().int().min(1).max(16).optional(),frames:z.array(tick).min(1).max(128),
-    frontDegrees:z.number().int().min(10).max(45).optional(),spacingMm:z.number().min(35).max(300).optional()}),channels:select,policy:z.enum(["fixed","auto","discover"]).default("fixed"),tags:z.boolean().optional()}),
+    frontDegrees:z.number().int().min(10).max(45).optional(),spacingMm:z.number().min(35).max(300).optional()}),channels:select,policy:z.enum(["fixed","auto","discover","predict"]).default("fixed"),tags:z.boolean().optional()}),
   z.strictObject({action:z.literal("speak"),text:z.string().trim().min(1).max(300)})
 ])
 
@@ -40,7 +40,7 @@ export class Timeline {
     this.enabled=new Set(enabled);this.origin=origin;this.epoch=epoch;this.started=started
     this.track=new AudioTrack({spacingMm:origin==="mic"?spacingMm:null,frontDegrees})
     this.cadence=null;this.unavailable=false;this.policy=policy
-    if(policy==="auto"||policy==="discover"){
+    if(policy==="auto"||policy==="discover"||policy==="predict"){
       try{this.cadence=optionalClock(policy,cell)}catch{this.unavailable=true}
     }
     this.rows=[];this.latest={};this.sequence=0;this.rejected=0;this.closed=false
@@ -49,6 +49,9 @@ export class Timeline {
     if(this.closed || epoch!==this.epoch || !this.enabled.has(channel))return false
     const age=received-at,previous=this.latest[channel]
     if(!Number.isFinite(age) || at<this.started-1 || age< -2 || age>250 || (previous && at<=previous.at)){
+      if(channel==="vision"&&this.policy==="predict"){
+        this.cadence?.reset();this.advice={interval:80,route:"fixed",fallback:true,reason:"timing"}
+      }
       this.rejected++;return false
     }
     let change=null
@@ -142,6 +145,8 @@ export async function replay(args,signal){
   if(args.tags||args.input.voiceHint||args.input.enhance||args.input.vad||args.input.steady)throw Error("voiceHint and local classifier models are not included in this build")
   if(args.input.cell!==undefined&&args.policy!=="auto")throw Error("cell requires policy:auto")
   const enabled=args.channels??channels.filter(k=>frames.some(f=>f[k==="audio"?"pcm16":k]!==undefined))
+  if(args.policy==="predict"&&(!enabled.includes("vision")||!frames.some(f=>f.vision)))
+    throw Error("predict requires 16-cell vision observations")
   if(args.policy==="discover"&&(!enabled.includes("vision")||!frames.some(f=>f.vision)))
     throw Error("discover needs 16-cell vision frames, with no cell specified")
   if(args.input.cell!==undefined&&(!enabled.includes("vision")||!frames.some(f=>f.vision)))

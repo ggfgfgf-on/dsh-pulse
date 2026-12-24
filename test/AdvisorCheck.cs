@@ -80,7 +80,7 @@ class AdvisorCheck : Form {
         using(var child=Process.Start(start)){try{
             var line=child.StandardOutput.ReadLineAsync();if(!line.Wait(4500))throw new Exception("No benchmark child");
             var owned=Surface.ForChild(new IntPtr(long.Parse(line.Result)),child.Id);
-            using(var gui=new Studio(false,true,true)){
+            using(var gui=new Studio(false,true,true,true)){
                 gui.Shown+=(s,e)=>gui.AttachTimed(owned,child,int.Parse(args[2]));Application.Run(gui);
             }
             var truth=child.StandardOutput.ReadLineAsync();if(!truth.Wait(3000)||truth.Result==null)throw new Exception("No presentation record");

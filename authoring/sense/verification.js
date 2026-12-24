@@ -7,7 +7,8 @@ const token=z.string().regex(/^[A-Za-z0-9_.:-]{1,80}$/)
 const stable=token.refine(k=>!k.startsWith("local:"))
 const revision=z.number().int().nonnegative().safe()
 const target=z.strictObject({key:stable,instance:token,role:token})
-const base={operation:token,target,kind:z.enum(["set","increment"]),before:token,wanted:token,initialRevision:revision,epoch:revision}
+const batch=z.strictObject({id:token,index:z.number().int().min(1).max(4),size:z.number().int().min(2).max(4)}).refine(v=>v.index<=v.size).optional()
+const base={operation:token,batch,target,kind:z.enum(["set","increment"]),before:token,wanted:token,initialRevision:revision,epoch:revision}
 const plan=z.strictObject({...base,clock:z.enum(["local","remote"]),origin:z.string().max(300).optional(),streamId:token.optional()})
 const evidence=z.strictObject({streamId:token,sequence:revision,challenge:z.string().uuid()}).optional()
 const apiSnapshot=snapshot.extend({owner:revision,evidence})
@@ -47,6 +48,7 @@ function describeFailure(error,deadline,sourceLife,stop){
 
 // A registered producer owns the intent and the journal query. No tool argument can supply either.
 function compare(p,a,row){
+  requireCheck("receipt-mismatch",a.batch?.id===p.batch?.id&&a.batch?.index===p.batch?.index&&a.batch?.size===p.batch?.size,"回执批次或步骤不符。")
   requireCheck("receipt-mismatch",a.operation===p.operation&&sameTarget(a.target,p.target)&&
     ["initialRevision","epoch","kind","before","wanted"].every(k=>a[k]===p[k]),"回执不属于这次操作。")
   requireCheck("receipt-mismatch",a.owner===p.epoch,"持有代次已变，旧任务不能继续。")
@@ -141,6 +143,102 @@ async function beginWindow(app,signal){
 }
 const seal=z.strictObject({binding:snapshot.shape.binding,owner:revision,revision,unchanged:z.literal(true)})
 
+// The same read/journal/read checks, including cleanup, apply to every member of a batch.
+async function readCycle({app,web,p,scope,stop,now,clock,mark}){
+  let window
+  try{
+    if(app?.openReadWindow&&p.clock==="local"){
+      await scope();const start=now()
+      mark("open-window")
+      window=await beginWindow(app,stop)
+      clock.observe(undefined,start,false)
+    }
+    const read=async(reader,phase)=>{
+      mark(phase)
+      await scope();const started=now()
+      const source=reader===app&&window?window:reader
+      const challenge=reader===app&&p.streamId?randomUUID():undefined
+      const args={signal:stop,text:false,...(challenge?{challenge}:{})}
+      const sample=parseReply(reader===app?apiSnapshot:snapshot,await bounded(stop,()=>source.read(args)))
+      if(reader===app)requireCheck("receipt-mismatch",sample.owner===p.epoch,"持有代次已变，旧任务不能继续。")
+      clock.observe(sample.clock,started,reader===app&&p.clock==="remote",sample.evidence,challenge)
+      requireCheck("binding-mismatch",bound(reader.binding,sample.binding))
+      return lookup(sample,p.target)
+    }
+    const first=await read(app??web,"first-read")
+    const equal=(other,second=false)=>requireCheck(second&&app?"receipt-mismatch":"binding-mismatch",other.revision===first.revision&&other.state===first.state,"两次读回或不同来源的状态、版本不一致。请重新核对当前记录。")
+    if(app&&web)equal(await read(web,"web-before"))
+    let proof
+    if(app){
+      mark("receipt")
+      await scope();const challenge=randomUUID(),started=now()
+      proof=parseReply(witness,await bounded(stop,()=>app.resolveOperation({challenge,signal:stop})))
+      clock.observe(proof.clock,started,p.clock==="remote",proof.evidence,p.streamId?challenge:undefined)
+      requireCheck("ordered-evidence",proof.challenge===challenge,"不是当前查询的回执，请重新核对。")
+      requireCheck("binding-mismatch",bound(app.binding,proof.binding),"回执对应的应用已切换，请重新选择来源。")
+      if(web)equal(await read(web,"web-after"))
+    }
+    equal(await read(app??web,"second-read"),true);await scope()
+    if(window){
+      mark("seal")
+      const verdict=seal.safeParse(await bounded(stop,window.close))
+      requireCheck("binding-mismatch",verdict.success&&bound(app.binding,verdict.data.binding)&&verdict.data.owner===p.epoch&&
+        verdict.data.revision===first.revision,"只读期间来源、版本或内容已变，或无法完成复核。请重新核对。")
+      await scope()
+    }
+    mark("decision")
+    stop.throwIfAborted()
+    clock.finish()
+    if(!app)return {first}
+    mark("receipt")
+    return {first,proof,result:compare(p,proof,first)}
+  }finally{
+    if(window)void window.close().catch(()=>{})
+  }
+}
+
+function parseBatch(raw){
+  if(!/^verify batch(?: |$)/.test(raw))return null
+  const names=raw.slice(13).split(",")
+  if(names.length<2||names.length>4||new Set(names).size!==names.length||
+     !names.every(n=>/^[a-z][a-z0-9-]{0,31}$/.test(n)))
+    throw Error("用法：/pulse verify batch 来源一,来源二。按步骤顺序列出 2 到 4 个不同的来源。")
+  return names
+}
+
+async function checkBatch(names,bind,options){
+  const {scope,stop,mark,now}=options
+  const members=[],operations=new Set(),targets=new Set(),streams=new Map()
+  for(const [i,name] of names.entries()){
+    mark("bind")
+    await scope()
+    const app=await bind(name),p=plan.parse(app.verification)
+    const id=fingerprint([app.binding,p.target])
+    requireCheck("binding-mismatch",p.batch?.size===names.length&&p.batch.index===i+1&&
+      (!i||p.batch.id===members[0].p.batch.id)&&!operations.has(p.operation)&&!targets.has(id),
+      "批次、步骤或目标不匹配。请按应用给出的完整顺序重新核对。")
+    requireCheck("ordered-evidence",(p.clock==="remote")===!!p.streamId,
+      "批量核验要求远端来源声明有序响应流。请检查适配器。")
+    operations.add(p.operation);targets.add(id)
+    // A service providing several steps must advance a single sequence and calibration.
+    const clock=streams.get(p.streamId)??auditClock(now,p.streamId)
+    if(p.streamId)streams.set(p.streamId,clock)
+    members.push({app,p,clock})
+  }
+  for(const [i,member] of members.entries()){
+    const {result}=await readCycle({...options,...member})
+    stop.throwIfAborted()
+    if(result.status!=="applied"){
+      const reason=result.status==="offer"?"现值相符，但无法证明归属。":result.message
+      return `第 ${i+1} 项：${reason}整批未确认，已停止后续核验。请查原业务流水，不要重复提交。${unwritten}`
+    }
+  }
+  mark("decision")
+  await scope();stop.throwIfAborted()
+  const age=Math.max(...members.map(m=>m.clock.finish()))
+  return `${names.length} 项分别取得独立生效回执，且各自两次读回相符。最早证据年龄上界 ${age} ms。不代表跨应用原子提交。${unwritten}`
+}
+
 export class Verification {
   #pending=new WeakMap();#baseline=new WeakMap();#active=new WeakMap();#now
   constructor(ctx,registry,now=()=>performance.now()){this.ctx=ctx;this.registry=registry;this.#now=now}
@@ -180,6 +278,7 @@ export class Verification {
     return ["只读核验，不执行或重发。",
       web?"受控网页：/pulse verify dom 记录键 实例 角色 目标状态。只核对当前可见值。":"当前宿主无受控浏览器接口，网页核验不可用。",
       names.length?`可查业务回执：${names.join("、")}。输入 /pulse verify api ${names[0]}。需要远端顺序证明时追加 ordered；不支持时将停止。`+(web?"来源已配置网页地址时可追加 dom 核对受控网页。":""):"目前没有支持独立业务回执的适配器。",
+      ...(names.length>=2?["跨应用核对：/pulse verify batch 来源一,来源二。需 2–4 个来源分别提供同一批次的有序步骤。"]:[]),
       "核验中断会显示 [verify:原因码]；可用 pulse_sense list 查看最近的原因和阶段。超时不代表操作失败，请勿重复提交。",
       "只在明确无在途修改且普通赋值达标时可选择采用现状。/pulse stop 可撤销核验与未使用的选择。"].join("\n")
   }
@@ -194,14 +293,15 @@ export class Verification {
     if(!choice&&/^verify (adopt|decline)( |$)/.test(raw))throw Error("请复制完整的选择命令。当前有效选择仍可使用。")
     if(choice&&(!previous||previous.id!==choice[2]))throw Error("选择码不匹配或已用过。其他有效选择仍可使用。")
     const api=/^verify api ([a-z][a-z0-9-]{0,31})( dom)?( ordered)?$/.exec(previous?.raw??raw)
+    const names=parseBatch(raw)
     const dom=/^verify dom (\S+) (\S+) (\S+) (\S+)$/.exec(raw)
-    if(!api&&(!dom||!stable.safeParse(dom[1]).success||!dom.slice(2).every(v=>token.safeParse(v).success)))
+    if(!names&&!api&&(!dom||!stable.safeParse(dom[1]).success||!dom.slice(2).every(v=>token.safeParse(v).success)))
       throw Error("核验参数不正确。输入 /pulse verify 查看用法。当前有效选择仍可使用。")
     const baseline=this.#baseline.get(agent)
     this.revoke(agent)
     const controller=new AbortController();this.#active.set(agent,controller)
     const session=agent.id
-    let window,sourceLife,stage="bind"
+    let sourceLife,stage="bind"
     let stop=AbortSignal.any([signal,controller.signal,deadline])
     const scope=async()=>{
       const place=await bounded(stop,()=>this.ctx.workspaceFiles.scopeOf(session,stop));stop.throwIfAborted()
@@ -210,6 +310,20 @@ export class Verification {
     }
     try{
       await scope()
+      const mark=phase=>{stage=phase}
+      if(names){
+        const available=this.registry.verificationNames()
+        requireCheck("verification-unavailable",names.every(name=>available.includes(name)),"批次中有来源不可用。输入 /pulse verify 查看可用来源。")
+        const lives=names.map(name=>this.registry.verificationSignal(name))
+        sourceLife=AbortSignal.any(lives)
+        stop=AbortSignal.any([stop,sourceLife])
+        const bind=async name=>{
+          const reader=await this.registry.bind(name,agent,workspace,stop,undefined,true)
+          requireCheck("binding-mismatch",reader.lifetime===lives[names.indexOf(name)],"应用来源已切换，请从头核对。")
+          return reader
+        }
+        return await checkBatch(names,bind,{scope,stop,now:this.#now,mark})
+      }
       if(choice){
         requireCheck("binding-mismatch",previous.workspace===workspace&&previous.session===session&&!previous.lifetime.aborted&&this.#now()<previous.expires,expired)
         if(choice[1]==="decline")return "已拒绝采用现状。先前的应用操作不会因此撤销。"
@@ -236,52 +350,11 @@ export class Verification {
       if(previous)requireCheck("binding-mismatch",context===previous.context&&app.lifetime===previous.lifetime,expired)
       const match=baseline&&baseline.context===context&&baseline.lifetime===app?.lifetime&&this.#now()<baseline.expires
       const clock=auditClock(this.#now,p.streamId,previous?.cursor??(match?baseline.cursor:null))
-      if(app?.openReadWindow&&p.clock==="local"){
-        await scope();const start=this.#now()
-        stage="open-window"
-        window=await beginWindow(app,stop)
-        clock.observe(undefined,start,false)
-      }
-      const read=async(reader,phase)=>{
-        stage=phase
-        await scope();const started=this.#now()
-        const source=reader===app&&window?window:reader
-        const challenge=reader===app&&p.streamId?randomUUID():undefined
-        const args={signal:stop,text:false,...(challenge?{challenge}:{})}
-        const sample=parseReply(reader===app?apiSnapshot:snapshot,await bounded(stop,()=>source.read(args)))
-        if(reader===app)requireCheck("receipt-mismatch",sample.owner===p.epoch,"持有代次已变，旧任务不能继续。")
-        clock.observe(sample.clock,started,reader===app&&p.clock==="remote",sample.evidence,challenge)
-        requireCheck("binding-mismatch",bound(reader.binding,sample.binding))
-        return lookup(sample,p.target)
-      }
-      const first=await read(app??web,"first-read")
-      const equal=other=>requireCheck(stage==="second-read"&&app?"receipt-mismatch":"binding-mismatch",other.revision===first.revision&&other.state===first.state,"两次读回或不同来源的状态、版本不一致。请重新核对当前记录。")
-      if(app&&web)equal(await read(web,"web-before"))
-      let proof
-      if(app){
-        stage="receipt"
-        await scope();const challenge=randomUUID(),started=this.#now()
-        proof=parseReply(witness,await bounded(stop,()=>app.resolveOperation({challenge,signal:stop})))
-        clock.observe(proof.clock,started,p.clock==="remote",proof.evidence,p.streamId?challenge:undefined)
-        requireCheck("ordered-evidence",proof.challenge===challenge,"不是当前查询的回执，请重新核对。")
-        requireCheck("binding-mismatch",bound(app.binding,proof.binding),"回执对应的应用已切换，请重新选择来源。")
-        if(web)equal(await read(web,"web-after"))
-      }
-      equal(await read(app??web,"second-read"));await scope()
-      if(window){
-        stage="seal"
-        const verdict=seal.safeParse(await bounded(stop,window.close))
-        requireCheck("binding-mismatch",verdict.success&&bound(app.binding,verdict.data.binding)&&verdict.data.owner===p.epoch&&
-          verdict.data.revision===first.revision,"只读期间来源、版本或内容已变，或无法完成复核。请重新核对。")
-        await scope()
-      }
-      stage="decision"
+      const {first,proof,result}=await readCycle({app,web,p,scope,stop,now:this.#now,clock,mark})
       stop.throwIfAborted()
       const oldest=clock.finish(),order=p.streamId?"三次响应顺序已核对。":p.clock==="remote"?"兼容核验：未检查服务代次与响应序号。":""
       const suffix=`${order}最早证据年龄上界 ${oldest} ms。${unwritten}`
       if(!app)return (first.state===p.wanted?"两次网页读数均符合目标。":"网页当前未达到目标。")+"网页不能证明原操作的归属。"+suffix
-      stage="receipt"
-      const result=compare(p,proof,first)
       stage="decision"
       const stamp=fingerprint([context,first,proof.state,proof.owner])
       if(previous){
@@ -303,8 +376,6 @@ export class Verification {
       }
       throw verificationError({code,message})
     }finally{
-      // Starting cleanup is unconditional, even when the deadline or the reader lifetime ended.
-      if(window)void window.close().catch(()=>{})
       controller.abort();if(this.#active.get(agent)===controller)this.#active.delete(agent)
     }
   }

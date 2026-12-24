@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "version": "1.0.0",
+  "name": "Pulse-models-v1.zip",
+  "sha256": "bc8c077a68855e332b89dd1d8695d2b3d9d003f642ca4645738c818c9f2ea8eb",
+  "bytes": 6025873,
+  "files": 54,
+  "lock": "8caead519991c676119df4a6af6d1d6c7e55ed314e7491a5c3c0633a51171c89",
+  "routes": {
+    "ltc": {
+      "family": "temporal",
+      "head": "ltc64",
+      "area": "N09",
+      "input": "grid",
+      "title": "LTC 液态时序"
+    },
+    "cfc": {
+      "family": "temporal",
+      "head": "cfc64",
+      "area": "N09",
+      "input": "grid",
+      "title": "CfC 门控时序"
+    },
+    "gdn": {
+      "family": "temporal",
+      "head": "gdn64",
+      "area": "N10",
+      "input": "grid",
+      "title": "GDN 增量记忆"
+    },
+    "gru": {
+      "family": "temporal",
+      "head": "gru64",
+      "area": "N11",
+      "input": "grid",
+      "title": "GRU 循环时序"
+    },
+    "lstm": {
+      "family": "temporal",
+      "head": "lstm64",
+      "area": "N11",
+      "input": "grid",
+      "title": "LSTM 循环时序"
+    },
+    "transformer": {
+      "family": "temporal",
+      "head": "transformer64",
+      "area": "N11",
+      "input": "grid",
+      "title": "Transformer 因果注意力"
+    },
+    "sync": {
+      "family": "sync",
+      "head": "sync",
+      "area": "N12",
+      "input": "grid",
+      "title": "Sync 分层时序"
+    },
+    "gate": {
+      "family": "gate",
+      "head": "gate",
+      "area": "N13",
+      "input": "grid",
+      "title": "Gate 专家选择"
+    },
+    "value": {
+      "family": "value",
+      "head": "value",
+      "area": "N14",
+      "input": "grid",
+      "title": "Value 收益修正"
+    },
+    "vision": {
+      "family": "vision",
+      "head": "vision",
+      "area": "N16",
+      "input": "rgb",
+      "title": "Vision 视觉相位"
+    },
+    "world": {
+      "family": "world",
+      "head": "world",
+      "area": "N17",
+      "input": "rgb",
+      "title": "World 状态预测"
+    },
+    "filter": {
+      "family": "filter",
+      "head": "filter",
+      "area": "N20",
+      "input": "rgb",
+      "title": "Filter 神经滤波"
+    },
+    "hybrid": {
+      "family": "hybrid",
+      "head": "hybrid",
+      "area": "N21",
+      "input": "rgb",
+      "title": "Hybrid 混合滤波"
+    }
+  }
+}

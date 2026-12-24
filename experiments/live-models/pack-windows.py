@@ -1,0 +1,70 @@
+"""Offline Windows development kit from npm's package allow-list; locked, separately accounted CPU/GPU component."""
+from pathlib import Path, PurePosixPath
+import hashlib,json,re,shutil,subprocess,tempfile,zipfile
+
+if not __debug__:raise SystemExit("Keep assertions enabled")
+root=Path(__file__).resolve().parents[2]
+import argparse
+cli=argparse.ArgumentParser(description=__doc__)
+cli.add_argument("--out",type=Path,default=root.parent/"pulse-research-release/dev61/final")
+cli.add_argument("--component",type=Path,default=root.parent/"pulse-research-release/dev60/final/Pulse-models-v1.zip")
+args=cli.parse_args()
+dev=args.out.resolve()
+dev.mkdir(exist_ok=True,parents=True)
+catalog=json.loads((root/"authoring/runtime/catalog.json").read_bytes())
+pack=args.component.resolve();assert pack.is_file() and pack.name==catalog["name"]
+out=dev/"dsh-pulse-0.3.0-preview.11-windows-x64.zip"
+def sha(b):return hashlib.sha256(b).hexdigest()
+def safe(n):
+    p=PurePosixPath(n)
+    assert p.as_posix()==n and not p.is_absolute() and not set(p.parts)&{"..",".",".git","__pycache__",".env"}
+    assert not any(x in n for x in (":",chr(92))) and p.suffix.lower() not in (".exe",".dll",".npz",".tgz",".pt",".sqlite",".pem",".key",".wav",".mp3",".png",".jpg",".mp4",".docx",".xlsx",".log")
+    assert not n.startswith("results/") or n=="results/canvas-v3/events.json"
+
+def collect():
+    npm=shutil.which("npm.cmd")
+    item,=json.loads(subprocess.check_output([npm,"pack","--dry-run","--offline","--json","--ignore-scripts"],cwd=root))
+    assert item["version"]=="0.3.0-preview.11" and item["name"]=="dsh-pulse"
+    files={};source=[t["path"] for t in item["files"]]+["package-lock.json"]
+    assert len(source)==len(set(source))
+    for name in source:
+        safe(name);p=root/name;assert not p.is_symlink() and p.resolve().is_relative_to(root)
+        raw=p.read_bytes();raw.decode("utf8");assert 0<len(raw)<900000 and b"\0" not in raw,name
+        assert not re.search(rb"(?i)([a-z]:[\\/]+(?:users|dshwork|deepseek-harness)|[/]home[/][^/ ]+[/]|-{5}BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-z0-9_]{28,}|sk-[a-z0-9_-]{28,})",raw),name
+        files[name]=raw
+    for name in ("authoring/runtime/engine.py","authoring/runtime/catalog.json","MODELS.zh.md","LICENSE","COMMERCIAL.md",
+                 "native/Studio.cs","native/SheetReview.cs","native/Delivery.cs","native/DeliveryForm.cs","authoring/delivery-session.js","test/DeliveryCheck.cs","test/AdvisorCheck.cs","experiments/research/models.lock.json","experiments/live-models/panel.mjs","authoring/runtime/automatic.py","authoring/runtime/modes.js","experiments/auto-sampler/windows.mjs","THIRD_PARTY_NOTICES.md"):assert name in files,name
+    assert sha(files["experiments/research/models.lock.json"])==catalog["lock"]
+    lock=json.loads(files["package-lock.json"]);pkg=json.loads(files["package.json"])
+    for key in ("version","name","dependencies","engines","license"):assert lock["packages"][""][key]==pkg[key]
+    with tempfile.TemporaryDirectory(prefix="pulse61-deps-") as tmp:
+        d=Path(tmp)
+        for n in ("package.json","package-lock.json"):shutil.copyfile(root/n,d/n)
+        subprocess.run([npm,"ci","--offline","--omit=dev","--ignore-scripts","--no-audit","--no-fund"],cwd=d,check=True,timeout=50)
+        for n,info in lock["packages"].items():
+            if not n:continue
+            assert n.startswith("node_modules/") and info["license"]=="MIT" and (d/n/"LICENSE").is_file()
+            assert json.loads((d/n/"package.json").read_bytes())["version"]==info["version"]
+            for p in (d/n).rglob("*"):
+                if p.is_dir():continue
+                assert not p.is_symlink() and p.resolve().is_relative_to(d)
+                path=p.relative_to(d).as_posix();safe(path);assert path not in files;files[path]=p.read_bytes()
+    data=pack.read_bytes();assert len(data)==catalog["bytes"] and sha(data)==catalog["sha256"]
+    files[".pulse-models/"+pack.name]=data
+    return files,len(source)
+
+if __name__=="__main__":
+    files,sources=collect();assert len({n.casefold() for n in files})==len(files)
+    assert not out.exists() and not (dev/"package-info.json").exists()
+    for obj in (dev/pack.name,out):assert not obj.with_suffix(".zip.sha256").exists()
+    with zipfile.ZipFile(out,"x") as z:
+        for name,data in sorted(files.items()):
+            i=zipfile.ZipInfo("dsh-pulse/"+name,(2026,12,24,0,0,0));i.create_system=3;i.external_attr=0o100644<<16
+            z.writestr(i,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=8)
+    info=dict(name=out.name,size=out.stat().st_size,sha256=sha(out.read_bytes()),files=len(files),sources=sources,
+              modelSHA=catalog["sha256"],hashes={k:sha(b) for k,b in sorted(files.items())})
+    with (dev/"package-info.json").open("x",encoding="utf8",newline="\n") as f:json.dump(info,f,indent=1);f.write("\n")
+    with (dev/pack.name).open("xb") as f:f.write(files[".pulse-models/"+pack.name])
+    for obj in (dev/pack.name,out):
+        with obj.with_suffix(".zip.sha256").open("x",encoding="ascii",newline="\n") as f:f.write(sha(obj.read_bytes())+"  "+obj.name+"\n")
+    print(json.dumps({k:v for k,v in info.items() if k!="hashes"}))

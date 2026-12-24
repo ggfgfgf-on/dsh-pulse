@@ -9,6 +9,51 @@ using System.Windows.Automation;
 
 // Bound by HWND + process id + initial title. A change requires explicit reselection.
 sealed partial class Surface {
+    static long Birth(Surface source){
+        source.Check();
+        using(var process=Process.GetProcessById(source.pid))return process.StartTime.ToUniversalTime().Ticks;
+    }
+    static Target[] Choose(Target[] options,string ids){
+        string[] parts=ids.Split(',','，');
+        if(parts.Length<2 || parts.Length>4 || options.Length>=48)throw new ArgumentException();
+        var targets=parts.Select(k=>options.Single(r=>r.Op=="fill" && r.Id==Int32.Parse(k))).ToArray();
+        if(targets.Any(t=>String.IsNullOrEmpty(t.Key)) || targets.Select(t=>t.Key).Distinct().Count()!=targets.Length)
+            throw new ArgumentException();
+        return targets;
+    }
+
+    // One deliberate handoff between two selected windows. No clipboard or model transport.
+    internal sealed class FieldSource {
+        internal readonly Surface Window;
+        internal readonly Target[] Targets;
+        readonly Stopwatch age=Stopwatch.StartNew();
+        readonly long birth;
+        readonly byte[] salt=Guid.NewGuid().ToByteArray();
+        readonly string[] stamps;
+        bool taken;
+        internal bool Fresh {get{return age.ElapsedMilliseconds<60000;}}
+        internal FieldSource(Surface window,Target[] snapshot,string ids){
+            Window=window;birth=Birth(window);
+            Targets=Choose(snapshot,ids).Select(t=>new Target{Id=t.Id,Key=t.Key,Label=t.Label,Op=t.Op}).ToArray();
+            stamps=Read().Select(Stamp).ToArray();
+        }
+        string Stamp(string text){
+            using(var digest=System.Security.Cryptography.SHA256.Create())
+                return Convert.ToBase64String(digest.ComputeHash(salt.Concat(Encoding.UTF8.GetBytes(text)).ToArray()));
+        }
+        internal string[] Read(){
+            if(!Fresh || Birth(Window)!=birth)throw new InvalidOperationException();
+            var rows=Window.Read();
+            var values=Targets.Select(t=>FieldList.Find(rows,t).Current.Value).ToArray();
+            if(values.Any(v=>String.IsNullOrWhiteSpace(v)||v.Length>160||v.Any(Char.IsControl)) ||
+               (stamps!=null&&!values.Select(Stamp).SequenceEqual(stamps)))throw new InvalidOperationException();
+            return values;
+        }
+        internal void Consume(Surface destination){
+            if(taken || !Fresh || destination.hwnd==Window.hwnd)throw new InvalidOperationException();
+            taken=true;
+        }
+    }
     readonly IntPtr hwnd; readonly int pid; readonly string title;
     delegate bool Each(IntPtr h,IntPtr arg);
     [DllImport("user32.dll")] static extern bool EnumWindows(Each cb, IntPtr arg);
@@ -110,5 +155,118 @@ sealed partial class Surface {
         System.Threading.Thread.Sleep(100);
         if(Math.Abs(scroll.Current.VerticalScrollPercent-before)<.001)throw new Exception("滚动没有变化，请检查边界");
         return "已核对滚动位置变化";
+    }
+}
+
+// Only the panel may prepare a list. Each call to ApplyOne consumes one reviewed field.
+sealed partial class Surface {
+    internal sealed class FieldList {
+        readonly long birth;
+        readonly FieldSource other;
+        readonly List<Target> matched=new List<Target>();
+        readonly List<string> unchanged=new List<string>();
+        readonly List<int> origins=new List<int>();
+        internal string SourceLabel {get{return other==null?"":"来源："+other.Window+" · "+other.Targets[origins[position]]+"\n目标：";}}
+        internal string Differences {get{return String.Join("、",targets.Select(t=>t.Id));}}
+        internal FieldList(Surface destination,Target[] snapshot,string ids,FieldSource source,Func<bool> valid){
+            surface=destination;birth=Birth(destination);other=source;
+            source.Consume(destination);
+            var requested=Choose(snapshot,ids);
+            if(requested.Length!=source.Targets.Length || !valid())throw new InvalidOperationException();
+            var values=source.Read();var rows=surface.Read();
+            for(int i=0;i<requested.Length;i++){
+                var row=requested[i];string value=Find(rows,row).Current.Value;
+                if(value==null || value.Length>160)throw new InvalidOperationException();
+                if(value==values[i]){matched.Add(row);unchanged.Add(value);continue;}
+                targets.Add(row);initial.Add(value);desired.Add(values[i]);origins.Add(i);
+            }
+            CheckAll(0,valid);
+        }
+        readonly Surface surface;
+        readonly List<Target> targets=new List<Target>();
+        readonly List<string> initial=new List<string>(),desired=new List<string>();
+        int position;
+        bool spent;
+        readonly Stopwatch lifetime=Stopwatch.StartNew();
+        internal int Index {get{return position;}}
+        internal int Count {get{return targets.Count;}}
+        internal Target Current {get{return targets[position];}}
+        internal string Value {get{return desired[position];}}
+        internal bool Live {get{return !spent && position<Count && lifetime.ElapsedMilliseconds<60000 && (other==null||other.Fresh);}}
+
+        internal FieldList(Surface source,IEnumerable<Target> snapshot,string specification){
+            surface=source;birth=Birth(source);
+            string[] fields=specification.Split(';','；');
+            if(fields.Length<2 || fields.Length>4 || specification.Length>360)throw new ArgumentException();
+            foreach(string field in fields){
+                int k=field.IndexOf('='),id;
+                if(k<1 || !Int32.TryParse(field.Substring(0,k).Trim(),out id))throw new ArgumentException();
+                var row=snapshot.Single(t=>t.Id==id && t.Op=="fill");
+                string value=field.Substring(k+1);
+                if(String.IsNullOrWhiteSpace(value) || value.Length>160 || value.Any(Char.IsControl) ||
+                   String.IsNullOrEmpty(row.Key) || targets.Any(t=>t.Key==row.Key))throw new ArgumentException();
+                targets.Add(row);desired.Add(value);
+            }
+            var rows=surface.Read();
+            foreach(var target in targets){
+                string old=Find(rows,target).Current.Value;
+                if(old==null || old.Length>160 || old==desired[initial.Count])throw new InvalidOperationException();
+                initial.Add(old);
+            }
+        }
+        internal static ValuePattern Find(List<Target> rows,Target expected){
+            if(rows.Count>=48)throw new InvalidOperationException();
+            var el=rows.Single(t=>t.Key==expected.Key && t.Label==expected.Label && t.Op=="fill").Node;
+            var value=(ValuePattern)el.GetCurrentPattern(ValuePattern.Pattern);
+            if(el.Current.IsPassword || !el.Current.IsEnabled || el.Current.IsOffscreen || value.Current.IsReadOnly)
+                throw new InvalidOperationException();
+            return value;
+        }
+        void CheckAll(int done,Func<bool> valid){
+            if(!valid() || Birth(surface)!=birth)throw new OperationCanceledException();
+            if(other!=null)other.Read();
+            var rows=surface.Read();
+            for(int i=0;i<matched.Count;i++)if(Find(rows,matched[i]).Current.Value!=unchanged[i])throw new InvalidOperationException();
+            for(int i=0;i<Count;i++){
+                if(Find(rows,targets[i]).Current.Value!=(i<done?desired[i]:initial[i]))throw new InvalidOperationException();
+            }
+        }
+        internal void ApplyOne(int reviewedIndex,Func<bool> valid){
+            if(!Live || reviewedIndex!=position)throw new InvalidOperationException();
+            spent=true; // A rejected or uncertain write may not be retried from the same review.
+            Func<bool> current=()=>valid() && lifetime.ElapsedMilliseconds<60000 && (other==null||other.Fresh);
+            CheckAll(position,current);
+            var field=Find(surface.Read(),Current);
+            surface.Check();
+            if(field.Current.Value!=initial[position] || !current())throw new OperationCanceledException();
+            field.SetValue(Value);
+            CheckAll(position+1,current);
+            if(!current())throw new OperationCanceledException();
+            position++;spent=false;
+        }
+    }
+
+    // Visual order is only a selection hint. Reject multiple rows and truncated control lists.
+    internal int Locate(string text,List<Target> visible){
+        var m=System.Text.RegularExpressions.Regex.Match(text,@"^定位(左边|右边)第([一二三四1234])个(按钮|输入框)$");
+        if(!m.Success || visible.Count>=48)throw new InvalidOperationException();
+        int rank="一二三四1234".IndexOf(m.Groups[2].Value,StringComparison.Ordinal)%4;
+        string kind=m.Groups[3].Value=="按钮"?"press":"fill";
+        var current=Read();
+        if(current.Count!=visible.Count || current.Where((r,i)=>r.Key!=visible[i].Key || r.Op!=visible[i].Op || r.Label!=visible[i].Label).Any())
+            throw new InvalidOperationException();
+        Rect bounds;var origin=new ScreenPoint();
+        if(!GetClientRect(hwnd,out bounds) || !ClientToScreen(hwnd,ref origin))throw new InvalidOperationException();
+        var client=new System.Windows.Rect(origin.x,origin.y,bounds.w,bounds.h);
+        var all=current.Where(t=>t.Op==kind).Select(t=>new{row=t,box=t.Node.Current.BoundingRectangle}).ToArray();
+        // Window chrome is also reported by UIA. Never count caption buttons as form controls.
+        if(all.Any(t=>t.box.IsEmpty || !(t.box.Width>0 && t.box.Height>0)))throw new InvalidOperationException();
+        var candidates=all.Where(t=>t.box.Bottom>client.Top && t.box.Top<client.Bottom &&
+            t.box.Left<client.Right && t.box.Right>client.Left).OrderBy(t=>t.box.Left).ToArray();
+        if(candidates.Length<=rank || candidates.Any(t=>!client.Contains(t.box)) ||
+           !(candidates.Max(t=>t.box.Top)<candidates.Min(t=>t.box.Bottom)))throw new InvalidOperationException();
+        for(int i=1;i<candidates.Length;i++)if(!(candidates[i-1].box.Right<=candidates[i].box.Left))throw new InvalidOperationException();
+        Check();
+        return candidates[m.Groups[1].Value=="左边"?rank:candidates.Length-1-rank].row.Id-1;
     }
 }

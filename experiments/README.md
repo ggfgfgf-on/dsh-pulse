@@ -35,3 +35,28 @@ node experiments/ordered.mjs
 ## 同一外观和两个录音方向
 
 在插件目录执行 `node experiments/sources.mjs`。无需真实窗口或录音。第一次记录匹配，第二次外观未变但实例代次增加，观察应终止。双声道模拟分别给出前向、侧向和复制单声道，均不确认说话人或触发动作。参见[适用范围](../SOURCES.zh.md)。
+
+## 未发布开发版：五阶段验收
+
+从源码目录执行。所有窗口试验只操作程序新建的子窗口和临时表格；不要把个人文档、实际账户、凭据或用户录音当测试输入。结果记录在源码树的 `results/staged-dev/validation.json`，不随安装包发布。
+
+| 复算命令 | 测量内容 | 不覆盖 |
+|---|---|---|
+| `npm run test:office-fixture` | Windows Excel、Word 均关闭后才可启动。使用系统 .NET Framework 和 Python 3.12，仅在新建的临时目录生成两个 6×6 非宏副本、写前意图和试验账本。保存重开并与 OOXML 核对；派发前中断一次，保存后中断三次，另测无回执和错配凭据。 | 试验 SQLite 账本不是 Office 原生业务回执，不处理任意文档。 |
+| `npm run test:windows-fields` | 两个自建 Windows 窗体，控制标识、同值跳过、跳过字段变化、错误序号、来源重用和中途撤销。 | 驱动级测试，不替代人工确认界面体验或第三方应用测试。 |
+| `npm run test:batch-clocks` | 同机线程分别使用不同时间原点，测试批次校时、重复序号和突然跳时。 | 没有测物理设备漂移。 |
+| `npm run bench:predict`、`npm run bench:predict:holdout` | 16 格合成亮度流，对照固定 80 ms。在第二组更换周期、脉宽和相位并加入唤醒抖动。`lossCases` 按周期和脉宽合计，不代表每个随机相位都无损。 | 不代表实际窗口或业务操作时延；未更换默认策略。 |
+| `npm run verify:package` | 需要本地 `v0.3.0-preview.8` 标签、npm 离线缓存和 tar。临时目录分别解包旧源码与候选 npm 包（另拷贝锁文件），离线安装、交换目录、运行候选测试、回退并重新导入。 | 不激活 DSH 个人配置，不是独立机器或正式升级器验收。 |
+
+## 实时模型候选
+
+[实时使用](../MODELS.zh.md) · [自绘面板、故障与同预算对照](live-models/README.md)。下面的离线回放仅作为旧算法参照，不负责实时节拍。
+
+## 离线研究路线
+
+`python -I -B experiments/research/replay.py` 从同级研究目录加载 [校验清单](research/models.lock.json) 明确列出的源码和权重。缺文件或 SHA-256 不符即停止；普通插件不会加载这些模型。需本地 Python、NumPy、PyTorch 和匹配的研究资料。可用 `--root` 指定 `pulse-*` 的上一级目录；`--family` 可选 `temporal`、`sync`、`gate`、`value`、`vision`、`world`、`filter`、`hybrid`。
+
+- 固定种子 17，合成 64 个观测时刻，每隔 16 ms 一个。每条路线只选 13 个时刻，相邻间隔 2–8 格。翻转后半段输入后，核对前半段至首次选中后半段之前的决策一致。输出只含路线和预算，不输出像素。
+- N09 的 LTC/CfC、N10 的 GDN、N11 的 GRU/LSTM/Transformer、N12 的 Sync Dual2、N13 的 Gate、N14 的 Value、N16 的视觉相位头、N17 的 World、N20 神经滤波和 N21 混合滤波共 13 条路线。视觉相位模型只从已读前缀估算速度，无法判断时均匀采样。
+- 支持 `--input` 传本地产生的非敏感数值 JSON：64 项数组，每项只允许 `rgb`（32×48×3 字节）、可选 `token`（10 维）、`audio`（8 维，均为 0–1 特征）、`workMs`（0–40）。不直接读麦克风或桌面。
+- 本组检查只证明固定输入下参数能加载、推理、遵守时序预算，不能证明比基线更好，也不代表这些模型已接入实时界面或重跑了完整历史试验。

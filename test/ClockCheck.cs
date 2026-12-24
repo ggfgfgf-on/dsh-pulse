@@ -31,7 +31,9 @@ class ClockCheck {
         using(var child=Process.Start(start)){try{
             var line=child.StandardOutput.ReadLineAsync();if(!line.Wait(3000))throw new Exception("fixture startup timeout");
             var target=Surface.ForChild(new IntPtr(long.Parse(line.Result)),child.Id);
-            using(var gui=new Studio(false,true,args.Length==1 && args[0]=="precise")){
+            bool unavailable=args.Length==1 && args[0]=="model-fallback";
+            PreviewAlarm.SimulateUnsupported=unavailable;
+            using(var gui=new Studio(false,true,unavailable || (args.Length==1 && args[0]=="precise"),unavailable)){
                 gui.Shown+=(s,e)=>gui.AttachFixture(target); Application.Run(gui);
             }
         }finally{if(!child.HasExited){child.Kill();child.WaitForExit(2000);}}}

@@ -1,0 +1,213 @@
+{
+ "samples": 16,
+ "sideChecks": 304,
+ "verified": 8,
+ "pending": 8,
+ "firstMissing": 16,
+ "renamedBlocked": 16,
+ "extraWrites": 0,
+ "extraApprovals": 0,
+ "rejectedMutations": 24,
+ "medianMs": {
+  "excel": 336.69,
+  "word": 503.484
+ },
+ "hashes": {
+  "runs.json": "efb6866c8704b5bd2d13ff4739c863ce22662fee1b4b8d2d713a08312b8d35be",
+  "comparison.json": "73bf4921a5ca6104bc1f0f431d50c55a3446f20deed250bbb2eab70fa50dc6e9"
+ },
+ "rows": [
+  {
+   "id": 1,
+   "app": "excel",
+   "layout": "A",
+   "case": "lost",
+   "cell": "E2",
+   "state": "pending",
+   "reason": "missing-receipt",
+   "side": 19,
+   "ms": 583.881,
+   "recoveryMs": 9.053
+  },
+  {
+   "id": 2,
+   "app": "excel",
+   "layout": "A",
+   "case": "late",
+   "cell": "E2",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 338.273,
+   "recoveryMs": 11.351
+  },
+  {
+   "id": 3,
+   "app": "excel",
+   "layout": "A",
+   "case": "wrong",
+   "cell": "E2",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 328.331,
+   "recoveryMs": 15.826
+  },
+  {
+   "id": 4,
+   "app": "excel",
+   "layout": "A",
+   "case": "takeover",
+   "cell": "E2",
+   "state": "pending",
+   "reason": "owner-changed",
+   "side": 19,
+   "ms": 344.039,
+   "recoveryMs": 7.241
+  },
+  {
+   "id": 5,
+   "app": "excel",
+   "layout": "B",
+   "case": "lost",
+   "cell": "B5",
+   "state": "pending",
+   "reason": "missing-receipt",
+   "side": 19,
+   "ms": 334.754,
+   "recoveryMs": 4.639
+  },
+  {
+   "id": 6,
+   "app": "excel",
+   "layout": "B",
+   "case": "late",
+   "cell": "B5",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 358.198,
+   "recoveryMs": 10.829
+  },
+  {
+   "id": 7,
+   "app": "excel",
+   "layout": "B",
+   "case": "wrong",
+   "cell": "B5",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 335.106,
+   "recoveryMs": 15.143
+  },
+  {
+   "id": 8,
+   "app": "excel",
+   "layout": "B",
+   "case": "takeover",
+   "cell": "B5",
+   "state": "pending",
+   "reason": "owner-changed",
+   "side": 19,
+   "ms": 326.136,
+   "recoveryMs": 6.523
+  },
+  {
+   "id": 9,
+   "app": "word",
+   "layout": "A",
+   "case": "lost",
+   "cell": "E2",
+   "state": "pending",
+   "reason": "missing-receipt",
+   "side": 19,
+   "ms": 1069.609,
+   "recoveryMs": 4.34
+  },
+  {
+   "id": 10,
+   "app": "word",
+   "layout": "A",
+   "case": "late",
+   "cell": "E2",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 524.873,
+   "recoveryMs": 9.808
+  },
+  {
+   "id": 11,
+   "app": "word",
+   "layout": "A",
+   "case": "wrong",
+   "cell": "E2",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 479.286,
+   "recoveryMs": 14.794
+  },
+  {
+   "id": 12,
+   "app": "word",
+   "layout": "A",
+   "case": "takeover",
+   "cell": "E2",
+   "state": "pending",
+   "reason": "owner-changed",
+   "side": 19,
+   "ms": 492.276,
+   "recoveryMs": 7.132
+  },
+  {
+   "id": 13,
+   "app": "word",
+   "layout": "B",
+   "case": "lost",
+   "cell": "B5",
+   "state": "pending",
+   "reason": "missing-receipt",
+   "side": 19,
+   "ms": 498.075,
+   "recoveryMs": 4.452
+  },
+  {
+   "id": 14,
+   "app": "word",
+   "layout": "B",
+   "case": "late",
+   "cell": "B5",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 508.893,
+   "recoveryMs": 10.065
+  },
+  {
+   "id": 15,
+   "app": "word",
+   "layout": "B",
+   "case": "wrong",
+   "cell": "B5",
+   "state": "done",
+   "reason": "verified",
+   "side": 19,
+   "ms": 546.291,
+   "recoveryMs": 15.937
+  },
+  {
+   "id": 16,
+   "app": "word",
+   "layout": "B",
+   "case": "takeover",
+   "cell": "B5",
+   "state": "pending",
+   "reason": "owner-changed",
+   "side": 19,
+   "ms": 461.637,
+   "recoveryMs": 6.823
+  }
+ ]
+}

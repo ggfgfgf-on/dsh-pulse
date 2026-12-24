@@ -1,0 +1,126 @@
+{
+ "schema": 1,
+ "developmentOnly": true,
+ "base": "1219dc40eb3fdaaa232b84c3a107a11b8c87e5a4",
+ "previous": {
+  "name": "Pulse-56-dev-evidence.zip",
+  "sha256": "20de0de34184b7fe7c347028b9a6ebacee3e2f8143ec27ff77cf3694a12e3b63",
+  "unchangedProgramFiles": 251
+ },
+ "sha256": {
+  "authoring/save-guard.js": "20413d33d50fd16608fb2aa5b2d2278686b65be1ae27973e1371d1b2c01efbc9",
+  "experiments/save-gap/GapOffice.cs": "41820c868f0cc30bd88fb03320069508a89d47d15585256f95cfafd76188cff9",
+  "experiments/save-gap/PROTOCOL.zh.md": "45cb4ba138553212d1408d41013ec99e507785f98eb0d6b380f966ea4ca01291",
+  "experiments/save-gap/README.md": "040344e1915cc22973b13fa4ae1ed0cf1140d9c609034e5c91633cfd8f1e0c97",
+  "experiments/save-gap/audit.py": "955ccb3fb049116929828b8be53c4d8c15f943262dbd2912c236ad80f1559c37",
+  "experiments/save-gap/compare.mjs": "3b2b5aafa199782dc2760cd59fbcad9ca7d51db99e08756897b24cff5c02e693",
+  "experiments/save-gap/cut.mjs": "c9784ca4c60fe7a1af9849ffcf4a82907ca312af3d81690f3fe1fa148898241c",
+  "experiments/save-gap/host.mjs": "60fe734950489d460fb4677661864c5b63df18b2aff66349d1ce908dc1f78288",
+  "experiments/save-gap/office.py": "de72cef1e2bd27eb1289e5a370ecf43cd7537fdd37320834cdadaf0f6f406598",
+  "experiments/save-gap/run.mjs": "9f76cc68e49f3a7ebd98fa9843c20097d0f9be26c64beb24822a3641a974ba61",
+  "results/save-gap-dev/audit.json": "912c76c9fa04b15de99124dd25933e8b5e1594aa40eb3e82aac78604e9b459d6",
+  "results/save-gap-dev/comparison.json": "73bf4921a5ca6104bc1f0f431d50c55a3446f20deed250bbb2eab70fa50dc6e9",
+  "results/save-gap-dev/runs.json": "efb6866c8704b5bd2d13ff4739c863ce22662fee1b4b8d2d713a08312b8d35be",
+  "test/save-guard.test.js": "a6e693ef9f703f53dbdb61e22abc58249875d7fab0eebeaab8cd8b2f8ee67fc0"
+ },
+ "commands": [
+  {
+   "command": "node --test --test-concurrency=1 test/save-guard.test.js",
+   "exitCode": 0,
+   "tests": 9,
+   "pass": 9,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 308.7946
+  },
+  {
+   "command": "node --test --test-concurrency=1 test/save-guard.test.js test/handoff*.test.js test/flow-review.test.js test/verification.test.js test/batch-verification.test.js",
+   "exitCode": 0,
+   "tests": 89,
+   "pass": 89,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 4475.4723
+  },
+  {
+   "command": "npm test",
+   "exitCode": 0,
+   "tests": 422,
+   "pass": 422,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 31774.6119
+  },
+  {
+   "command": "npm run verify:package",
+   "exitCode": 0,
+   "tests": 422,
+   "pass": 422,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 32087.8097,
+   "batch": {
+    "kind": "same-machine-workers",
+    "checks": 100,
+    "clockJumpsRejected": 1,
+    "repeatsRejected": 1,
+    "realDevices": 0
+   },
+   "packaging": {
+    "files": 251,
+    "cleanInstall": true,
+    "stagedUpgrade": true,
+    "sourceRollback": true,
+    "hostProfileChanged": false
+   }
+  },
+  {
+   "command": "node --no-warnings experiments/save-gap/run.mjs --isolated-office --record",
+   "exitCode": 0,
+   "condensed": [
+    "excel A lost intent 583.881",
+    "excel A late applied 338.273",
+    "excel A wrong applied 328.331",
+    "excel A takeover intent 344.039",
+    "excel B lost intent 334.754",
+    "excel B late applied 358.198",
+    "excel B wrong applied 335.106",
+    "excel B takeover intent 326.136",
+    "word A lost intent 1069.609",
+    "word A late applied 524.873",
+    "word A wrong applied 479.286",
+    "word A takeover intent 492.276",
+    "word B lost intent 498.075",
+    "word B late applied 508.893",
+    "word B wrong applied 546.291",
+    "word B takeover intent 461.637",
+    "verified 16 trials"
+   ]
+  },
+  {
+   "command": "node --no-warnings experiments/save-gap/compare.mjs",
+   "exitCode": 0
+  },
+  {
+   "command": "python -I -B experiments/save-gap/audit.py",
+   "exitCode": 0,
+   "rejected": 24
+  }
+ ],
+ "isolatedOffice": {
+  "cleanup": {
+   "remainingOfficeAndHost": 0,
+   "remainingFixtureFolders": 0
+  },
+  "nativeBusinessReceipt": false,
+  "smokeExcluded": 4
+ }
+}

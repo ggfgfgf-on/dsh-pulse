@@ -18,9 +18,9 @@ export async function compile(fixture = false) {
   const dir = await mkdtemp(join(tmpdir(),"dsh-pulse-"))
   const exe = join(dir,"Pulse.exe")
   const clear = () => rm(dir,{recursive:true,force:true,maxRetries:4,retryDelay:100})
-  const refs = [join(gac,version,"System.Speech.dll"), ...["UIAutomationClient","UIAutomationTypes","WindowsBase"].map(n=>join(fx,"WPF",n+".dll")),"System.Web.Extensions.dll","System.Drawing.dll","System.Windows.Forms.dll"]
+  const refs = [join(gac,version,"System.Speech.dll"), ...["UIAutomationClient","UIAutomationTypes","WindowsBase"].map(n=>join(fx,"WPF",n+".dll")),"System.IO.Compression.dll","System.Xml.Linq.dll","System.Web.Extensions.dll","System.Drawing.dll","System.Windows.Forms.dll"]
   try {
-    const args = ["/nologo","/optimize+","/platform:x64","/codepage:65001","/out:"+exe,...refs.map(p=>"/r:"+p),... ["Servo.cs","WarmRead.cs","Vision.cs","Window.cs","RecordPreview.cs","GridPreview.cs","Studio.cs","Storyboard.cs","Follow.cs","FastColors.cs","PreviewPace.cs","FlashCamera.cs","FlashRun.cs","StagingRead.cs","PatchDelta.cs","TextureGuard.cs","Exemplar.cs"].map(n=>join(root,n))]
+    const args = ["/nologo","/optimize+","/platform:x64","/codepage:65001","/out:"+exe,...refs.map(p=>"/r:"+p),... ["Servo.cs","WarmRead.cs","Vision.cs","Window.cs","RecordPreview.cs","GridPreview.cs","Studio.cs","SheetReview.cs","Delivery.cs","DeliveryForm.cs","Storyboard.cs","Follow.cs","FastColors.cs","PreviewPace.cs","FlashCamera.cs","FlashRun.cs","StagingRead.cs","PatchDelta.cs","TextureGuard.cs","Exemplar.cs"].map(n=>join(root,n))]
     if (fixture) args.push(join(root,"../test/WindowCheck.cs"))
     if (fixture === "--record-check" || fixture === "--grid-check") {
       const entry=fixture === "--grid-check" ? "GridCheck" : "RecordCheck"
@@ -29,6 +29,7 @@ export async function compile(fixture = false) {
     } else if (fixture === "--story-check") args.push("/main:StoryCheck",join(root,"../test/StoryCheck.cs"))
     else if (fixture === "--clock-check") args.push("/define:CLOCK_CHECK","/main:ClockCheck",join(root,"../test/ClockCheck.cs"))
     else if (fixture === "--advisor-check") args.push("/define:CLOCK_CHECK","/main:AdvisorCheck",join(root,"../test/AdvisorCheck.cs"))
+    else if (fixture === "--delivery-check") args.push("/r:Microsoft.CSharp.dll","/define:DELIVERY_CHECK","/main:DeliveryCheck",join(root,"../test/DeliveryCheck.cs"))
     else if (fixture === "--adaptive-check") args.push("/define:CLOCK_CHECK","/main:AdaptiveCheck",join(root,"../test/AdaptiveCheck.cs"))
     else if (fixture === "--discovery-check") args.push("/define:CLOCK_CHECK","/main:DiscoveryCheck",join(root,"../test/DiscoveryCheck.cs"))
     else if (fixture === "--identity-check") args.push("/main:IdentityCheck",join(root,"../test/IdentityCheck.cs"))
@@ -53,6 +54,7 @@ export async function compile(fixture = false) {
     else if (fixture === "--scene-trial") args.push("/main:SceneTrial",join(root,"../test/SceneTrial.cs"))
     else if (fixture === "--event-trial") args.push("/main:EventTrial",join(root,"../test/EventTrial.cs"))
     else if (fixture === "--flow") args.push("/main:FlowCheck",join(root,"../test/FlowCheck.cs"))
+    else if (fixture === "--fields") args.push("/main:FieldCheck",join(root,"../test/FieldCheck.cs"))
     else if (fixture === "--reaction") args.push("/main:ReactionCheck",join(root,"../test/ReactionCheck.cs"))
     else if (fixture) args.push("/main:WindowCheck")
     const extra=[]
@@ -114,8 +116,8 @@ export async function launchPanel({exe,clear},mode,onEvent,signal){
 }
 
 export async function bench(mode="--bench") {
-  if (!["--bench","--check","--fixture","--reaction"].includes(mode)) throw Error("Unknown test mode")
-  const {exe,clear} = await compile(mode === "--reaction" ? mode : mode === "--fixture")
+  if (!["--bench","--check","--fixture","--fields","--reaction"].includes(mode)) throw Error("Unknown test mode")
+  const {exe,clear} = await compile(["--reaction","--fields"].includes(mode) ? mode : mode === "--fixture")
   try {
     const {stdout} = await run(exe,[mode],{cwd:root,windowsHide:true,timeout:mode === "--reaction" ? 60000 : 25000})
     return JSON.parse(stdout.replace(/^\uFEFF/,""))
@@ -123,10 +125,10 @@ export async function bench(mode="--bench") {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (["--bench","--check","--fixture","--reaction"].includes(process.argv[2])) console.log(JSON.stringify(await bench(process.argv[2]),null,2))
+  if (["--bench","--check","--fixture","--fields","--reaction"].includes(process.argv[2])) console.log(JSON.stringify(await bench(process.argv[2]),null,2))
   else if (!process.argv[2]) {
     const app = await launch("--offline",()=>{})
     process.once("SIGINT",app.close)
     process.exitCode = await app.finished ?? 0
-  } else { console.error("Use node bridge.js [--bench|--check|--fixture|--reaction], or node test/replay.js"); process.exitCode = 2 }
+  } else { console.error("Use node bridge.js [--bench|--check|--fixture|--fields|--reaction], or node test/replay.js"); process.exitCode = 2 }
 }

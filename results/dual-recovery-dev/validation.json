@@ -1,0 +1,123 @@
+{
+ "schema": 1,
+ "developmentOnly": true,
+ "base": "1219dc40eb3fdaaa232b84c3a107a11b8c87e5a4",
+ "previous": {
+  "name": "Pulse-57-dev-evidence.zip",
+  "sha256": "c44f09eae8d1f589e05604624c206840745e6bcabb0bc4d54287c65730231954",
+  "unchangedProgramFiles": 266
+ },
+ "sha256": {
+  "authoring/file-witness.js": "e3f2dda246f8e5bd1bba47b0c9658e105ca09f7baa18b7a7360944db19e9ef5c",
+  "authoring/recover-document.js": "28962ddc6b974ff8d7ac3977c3f02839569fc054eb8f04a7784ef5f3b029e3dd",
+  "experiments/dual-recovery/PROTOCOL.zh.md": "6abbd95044f99ca78f81704fb22d097a603f238725b9e4b3342d7be4d401258b",
+  "experiments/dual-recovery/README.md": "642c9656fe6fb32877774ea8fa22b566c6716a6f695ff277aab7a2a314d64513",
+  "experiments/dual-recovery/audit.py": "cfe411737d89041fab40262ea251e30ed70ec047e53d641bb89ef65a83015335",
+  "experiments/dual-recovery/run.py": "1c121872f82e13c75cf08ee1ef5caac4c5c1d3ec3658208cedf91a97ed8480cb",
+  "experiments/dual-recovery/worker.mjs": "2ea4419e9514a7d91663c3e226ff7bec28315aa5f1e1b48469996922797f5ec6",
+  "results/dual-recovery-dev/audit.json": "07ba96fca65926f1594231510dd11ce185f739a34851106a0db1852ac2d5fb94",
+  "results/dual-recovery-dev/runs.json": "9e706e4a09f1296f29bf9ec72a895ead6267eb0338cd9b1bf4fb5463ec5ff467",
+  "test/file-witness.test.js": "f7bdb785a8cf6ec400d01424f9363875fee4a523df22af009f9120c618f3c2bb",
+  "test/recover-document.test.js": "961d25e4b2472eef336a6494ae85bb803dac16d8d040c76bb37dd87d299880ca"
+ },
+ "commands": [
+  {
+   "command": "node --test --test-concurrency=1 test/file-witness.test.js test/recover-document.test.js",
+   "exitCode": 0,
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 520.1143
+  },
+  {
+   "command": "node --test --test-concurrency=1 test/file-witness.test.js test/recover-document.test.js test/save-guard.test.js test/handoff*.test.js test/flow-review.test.js test/verification.test.js test/batch-verification.test.js",
+   "exitCode": 0,
+   "tests": 100,
+   "pass": 100,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 5009.583
+  },
+  {
+   "command": "npm test",
+   "exitCode": 0,
+   "tests": 433,
+   "pass": 433,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 31903.9733
+  },
+  {
+   "command": "npm run verify:package",
+   "exitCode": 0,
+   "tests": 433,
+   "pass": 433,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 32524.2196,
+   "batch": {
+    "kind": "same-machine-workers",
+    "checks": 100,
+    "clockJumpsRejected": 1,
+    "repeatsRejected": 1,
+    "realDevices": 0
+   },
+   "packaging": {
+    "files": 260,
+    "cleanInstall": true,
+    "stagedUpgrade": true,
+    "sourceRollback": true,
+    "hostProfileChanged": false
+   }
+  },
+  {
+   "command": "python -I -B experiments/dual-recovery/run.py --isolated-office --record",
+   "exitCode": 0,
+   "results": [
+    "1 excel A lost unrecognized-file intent",
+    "2 excel A delayed matched applied",
+    "3 excel A published matched applied",
+    "4 excel A takeover matched intent",
+    "5 excel B lost unrecognized-file intent",
+    "6 excel B delayed matched applied",
+    "7 excel B published matched applied",
+    "8 excel B takeover matched intent",
+    "9 word A lost unrecognized-file intent",
+    "10 word A delayed matched applied",
+    "11 word A published matched applied",
+    "12 word A takeover matched intent",
+    "13 word B lost unrecognized-file intent",
+    "14 word B delayed matched applied",
+    "15 word B published matched applied",
+    "16 word B takeover matched intent",
+    "complete 16"
+   ]
+  },
+  {
+   "command": "python -I -B experiments/dual-recovery/audit.py",
+   "exitCode": 0,
+   "mutations": 32
+  },
+  {
+   "command": "npm pack --dry-run --json --offline --ignore-scripts",
+   "exitCode": 0,
+   "files": 260,
+   "includesPrivateFixtures": false
+  }
+ ],
+ "office": {
+  "nativeBusinessReceipt": false,
+  "smokeExcluded": 8,
+  "remainingTestFolders": 0,
+  "remainingOfficeProcesses": 0
+ }
+}

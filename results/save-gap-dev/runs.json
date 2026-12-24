@@ -1,0 +1,3239 @@
+{
+ "schema": 1,
+ "smoke": false,
+ "versions": {
+  "ready": true,
+  "excel": "16.0",
+  "word": "16.0"
+ },
+ "scripted": true,
+ "nativeBusinessReceipt": false,
+ "files": {
+  "authoring/save-guard.js": "20413d33d50fd16608fb2aa5b2d2278686b65be1ae27973e1371d1b2c01efbc9",
+  "authoring/handoff-ledger.js": "bc91c2d5919556f862d82000ecb6449737f20257324815672655cbc32028a61c",
+  "authoring/handoff.js": "4ac525f5ede0393b6236316247556f7e87c97a2f5f5ee5d868d8aa3ec4b3532d",
+  "authoring/sense/structured.js": "94c83add832a5a0a79c1981353cd70baf655e4d851f07900e0be94c2cc2376e8",
+  "experiments/flow/office.py": "844cfb3ea70d1ac0cc3f6d0a82d9b7585a46e85f795e97dded5ba68cc0b25f83",
+  "package-lock.json": "e4fc7915ee6b8ad36b94746efc7204f98598992e82d872ede26d67b4bee55767",
+  "experiments/save-gap/run.mjs": "9f76cc68e49f3a7ebd98fa9843c20097d0f9be26c64beb24822a3641a974ba61",
+  "experiments/save-gap/cut.mjs": "c9784ca4c60fe7a1af9849ffcf4a82907ca312af3d81690f3fe1fa148898241c",
+  "experiments/save-gap/host.mjs": "60fe734950489d460fb4677661864c5b63df18b2aff66349d1ce908dc1f78288",
+  "experiments/save-gap/office.py": "de72cef1e2bd27eb1289e5a370ecf43cd7537fdd37320834cdadaf0f6f406598",
+  "experiments/save-gap/GapOffice.cs": "41820c868f0cc30bd88fb03320069508a89d47d15585256f95cfafd76188cff9",
+  "experiments/save-gap/PROTOCOL.zh.md": "45cb4ba138553212d1408d41013ec99e507785f98eb0d6b380f966ea4ca01291"
+ },
+ "rows": [
+  {
+   "serial": 1,
+   "app": "excel",
+   "layout": "A",
+   "condition": "lost",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 338.302
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 502.214,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 507.295,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 573.305,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 579.389,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 580.345,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "recheck",
+     "at": 582.358,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 583.254,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 583.863,
+     "witness": 0,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 583.881
+  },
+  {
+   "serial": 2,
+   "app": "excel",
+   "layout": "A",
+   "condition": "late",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 183.012
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 257.941,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 262.762,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 325.447,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 327.681,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 328.726,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 331.431,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 336.798,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 338.268,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 338.273
+  },
+  {
+   "serial": 3,
+   "app": "excel",
+   "layout": "A",
+   "condition": "wrong",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 174.282
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 246.438,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 250.736,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 311.069,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 313.272,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 314.018,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "mismatch",
+     "at": 318.968,
+     "result": {
+      "status": "pending",
+      "reason": "receipt-mismatch",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "after-mismatch",
+     "at": 319.678,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 322.028,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 326.895,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 328.326,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 3,
+   "elapsedMs": 328.331
+  },
+  {
+   "serial": 4,
+   "app": "excel",
+   "layout": "A",
+   "condition": "takeover",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 183.355
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 261.734,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 266.357,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 335.501,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 337.484,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 338.224,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 341.301,
+     "owner": 8
+    },
+    {
+     "phase": "recheck",
+     "at": 342.742,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 343.541,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 344.035,
+     "witness": 1,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 1,
+   "elapsedMs": 344.039
+  },
+  {
+   "serial": 5,
+   "app": "excel",
+   "layout": "B",
+   "condition": "lost",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 175.525
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 251.657,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 256.635,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 328.814,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 331.001,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 331.625,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "recheck",
+     "at": 333.453,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 334.217,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 334.75,
+     "witness": 0,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 334.754
+  },
+  {
+   "serial": 6,
+   "app": "excel",
+   "layout": "B",
+   "condition": "late",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 198.526
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 277.64,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 283.868,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 345.662,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 347.647,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 348.359,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 351.307,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 356.491,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 358.185,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 358.198
+  },
+  {
+   "serial": 7,
+   "app": "excel",
+   "layout": "B",
+   "condition": "wrong",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 177.524
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 252.488,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 257.558,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 318.546,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 320.394,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 321.197,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "mismatch",
+     "at": 325.728,
+     "result": {
+      "status": "pending",
+      "reason": "receipt-mismatch",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "after-mismatch",
+     "at": 326.383,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 328.807,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 333.689,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 335.101,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 3,
+   "elapsedMs": 335.106
+  },
+  {
+   "serial": 8,
+   "app": "excel",
+   "layout": "B",
+   "condition": "takeover",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 177.789
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 251.66,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 257.042,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 318.505,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 320.446,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 321.093,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 323.719,
+     "owner": 8
+    },
+    {
+     "phase": "recheck",
+     "at": 325.028,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 325.701,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 326.132,
+     "witness": 1,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 1,
+   "elapsedMs": 326.136
+  },
+  {
+   "serial": 9,
+   "app": "word",
+   "layout": "A",
+   "condition": "lost",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 479.434
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 966.001,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 971.083,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 1064.088,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 1066.379,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 1067.052,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "recheck",
+     "at": 1068.428,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 1069.143,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 1069.604,
+     "witness": 0,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 1069.609
+  },
+  {
+   "serial": 10,
+   "app": "word",
+   "layout": "A",
+   "condition": "late",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 221.345
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 408.176,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 413.076,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 513.59,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 515.681,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 516.363,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 518.859,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 523.398,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 524.867,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 524.873
+  },
+  {
+   "serial": 11,
+   "app": "word",
+   "layout": "A",
+   "condition": "wrong",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 233.154
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 364.452,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 368.858,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 463.036,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 465.405,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 466.131,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "mismatch",
+     "at": 470.097,
+     "result": {
+      "status": "pending",
+      "reason": "receipt-mismatch",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "after-mismatch",
+     "at": 470.699,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 472.922,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 477.83,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 479.281,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 3,
+   "elapsedMs": 479.286
+  },
+  {
+   "serial": 12,
+   "app": "word",
+   "layout": "A",
+   "condition": "takeover",
+   "created": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 250.481
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 385.37,
+     "witness": 0,
+     "row": 2,
+     "column": 5
+    },
+    {
+     "phase": "interrupted",
+     "at": 390.282,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 483.649,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 485.694,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 486.473,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 489.364,
+     "owner": 8
+    },
+    {
+     "phase": "recheck",
+     "at": 490.781,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 491.715,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 492.273,
+     "witness": 1,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 1,
+   "elapsedMs": 492.276
+  },
+  {
+   "serial": 13,
+   "app": "word",
+   "layout": "B",
+   "condition": "lost",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 226.307
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 385.454,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 389.678,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 492.217,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 494.337,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 495.196,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "recheck",
+     "at": 496.669,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 497.415,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 498.073,
+     "witness": 0,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 498.075
+  },
+  {
+   "serial": 14,
+   "app": "word",
+   "layout": "B",
+   "condition": "late",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 232.714
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 388.817,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 393.489,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 497.124,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 499.171,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 499.921,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 502.637,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 507.189,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 508.891,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 2,
+   "elapsedMs": 508.893
+  },
+  {
+   "serial": 15,
+   "app": "word",
+   "layout": "B",
+   "condition": "wrong",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 259.984
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 419.959,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 424.358,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 528.881,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 531.68,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 532.494,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "mismatch",
+     "at": 537.115,
+     "result": {
+      "status": "pending",
+      "reason": "receipt-mismatch",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "after-mismatch",
+     "at": 537.937,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 540.194,
+     "owner": 7
+    },
+    {
+     "phase": "recheck",
+     "at": 544.818,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 546.289,
+     "witness": 1,
+     "ledger": "applied"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 3,
+   "elapsedMs": 546.291
+  },
+  {
+   "serial": 16,
+   "app": "word",
+   "layout": "B",
+   "condition": "takeover",
+   "created": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "at": 234.402
+    },
+    {
+     "phase": "disk-before-witness",
+     "at": 357.889,
+     "witness": 0,
+     "row": 5,
+     "column": 2
+    },
+    {
+     "phase": "interrupted",
+     "at": 362.154,
+     "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+     }
+    },
+    {
+     "phase": "reopened",
+     "at": 453.494,
+     "witness": 0
+    },
+    {
+     "phase": "missing",
+     "at": 455.64,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "renamed",
+     "at": 456.39,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "released",
+     "at": 458.828,
+     "owner": 8
+    },
+    {
+     "phase": "recheck",
+     "at": 460.317,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "held",
+     "at": 461.052,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "at": 461.635,
+     "witness": 1,
+     "ledger": "intent"
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1,
+   "queries": 1,
+   "elapsedMs": 461.637
+  }
+ ]
+}

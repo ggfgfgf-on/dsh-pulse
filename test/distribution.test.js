@@ -23,11 +23,11 @@ test("the plugin lists runnable clocks and rejects unsupported model requests",a
   const call=args=>svc.invoke(args,agent,"test",AbortSignal.timeout(4000))
   const state=await call({action:"list"})
   assert.equal(state.localLabels,false);assert.deepEqual(state.clocks,[])
-  assert.deepEqual(state.liveAdvisors.map(v=>v.policy).sort(),["auto","discover"])
+  assert.deepEqual(state.liveAdvisors.map(v=>v.policy).sort(),["auto","discover","predict"])
   const input={frames:[{atMs:0,vision:Array(16).fill(.2)}]}
   for(const policy of ["duplex","dual2","ct01","loop02","periodic","event"])await assert.rejects(call({action:"replay",policy,input}),/Invalid/)
   await assert.rejects(call({action:"replay",input,tags:true}),/not included/)
-  for(const policy of ["fixed","auto","discover"]){
+  for(const policy of ["fixed","auto","discover","predict"]){
     const r=await call({action:"replay",policy,input});assert.equal(r.source,"replay");assert.ok(r.sampling.interval>0)
   }
 })

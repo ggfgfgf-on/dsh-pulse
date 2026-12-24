@@ -1,0 +1,213 @@
+{
+ "format": 1,
+ "developmentOnly": true,
+ "programBase": "1219dc40eb3fdaaa232b84c3a107a11b8c87e5a4",
+ "publicProgram": "v0.3.0-preview.8",
+ "publicPaper": "v0.59",
+ "scope": "self-created DOM, temporary Office copies, simulated receipts, explicit transcripts",
+ "baseFiles": "results/staged-dev/validation.json",
+ "handoffFiles": "results/handoff-dev/validation.json",
+ "sha256": {
+  "authoring/flow.js": "11e2a7db9ba0c7a2ab29eaf14b56213e511af6f17e270bb95145945daf19d513",
+  "experiments/flow/FlowOffice.cs": "343ad70922e441cc58235238a81306e5b422c829017f2f2d32d3ae36dd1656b7",
+  "experiments/flow/PILOT.zh.md": "5cad319953582bb7661da3d84c5fde82e8a222de9fa0482ada94b94f2bcb8478",
+  "experiments/flow/PROTOCOL.zh.md": "b6dc39f40dd5d86cb84f9501330e623fad110c96bf871c4880eae0c52224aca2",
+  "experiments/flow/README.md": "6b78f4e4c0fcd20e9dd95e6add25b681558016a136a34dcd2ce314ea4f21ac87",
+  "experiments/flow/audit.py": "bb17656ff411e55d67a5c3635d76a1e5d53b30e647c5aa24935f3320dd967180",
+  "experiments/flow/collect.py": "a2ee32107e001b5020052979124ae353538215387deaf2497334a888665cd959",
+  "experiments/flow/cut.mjs": "3fe1b549f92ae2f84ba0da7e926d8c205aded771e0ddc9d1621d5d11c5d4aa70",
+  "experiments/flow/grid.mjs": "6010cefe6aa2c41502b1c3f833898a5a2aab8b48d8681db02639a9bdf28be903",
+  "experiments/flow/host.mjs": "c0d3049d3baefb3cac9bd5972ea2d88f524b971e9613cb77fc6cb7edd85012d1",
+  "experiments/flow/office.py": "844cfb3ea70d1ac0cc3f6d0a82d9b7585a46e85f795e97dded5ba68cc0b25f83",
+  "experiments/flow/queue.html": "e78d3380b570f38b55f7b45b2ac4a72184cad90749b3f187f3bf6319672ff148",
+  "experiments/flow/replay.mjs": "d491234fedad9f669ce5d94b5e30a249cd9b530d2434aa3b1f01ca791c34e7a5",
+  "experiments/flow/run.mjs": "9833e8877fbcecbb9c33a40a443262cffa4c8cc3a9ec3081b9b1328114bdb8c5",
+  "results/flow-dev/audit.json": "98c8348cfdf8493f98dec44b2f707bb6a855e7e3d95485571a9c90e35c04a79c",
+  "results/flow-dev/replay.json": "af6b572baebd1d90beccc3b93e4b54eac59c32e3758ee4c9d03ac16979ed08e7",
+  "results/flow-dev/runs.json": "18e63923ed87f9fb7bd0f100716296ff250adb564cbcbe9a622e98fc523975ba",
+  "results/handoff-dev/stdout.json": "ad0b5f3bef6341bab658a680d04fe99afd019292bcad56a5873e0a42d654b497",
+  "results/handoff-dev/validation.json": "13b31c91ee52aa80172fa4e0f6928b646bb7afb6420003177b97470907b9226c",
+  "results/staged-dev/stdout.json": "9129c86122ec4dc8a34e83773a6994f442261d0378fd450fcc4eeb17ce2f8c3e",
+  "results/staged-dev/validation.json": "72922cb4d3ed2f3c5b1930596711c56d6e144bd49223bf6a42b654bb91ab78a9",
+  "test/flow-review.test.js": "93159a3404937ff961747f252e3a2361dfd75957099ced54014d0cb0110410aa",
+  "test/verification.test.js": "ffe82077021b5549bcfeaaadae0ea1a0db58fc8edc788a2aedf8c80ba6fe14d2"
+ },
+ "commands": [
+  {
+   "command": "node --test --test-concurrency=1 test/handoff*.test.js test/flow-review.test.js test/verification.test.js test/batch-verification.test.js",
+   "exitCode": 0,
+   "tests": 80,
+   "pass": 80,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 4178.9795
+  },
+  {
+   "command": "npm test",
+   "exitCode": 0,
+   "tests": 413,
+   "pass": 413,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 31222.4662
+  },
+  {
+   "command": "npm run verify:package",
+   "exitCode": 0,
+   "tests": 413,
+   "pass": 413,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 31652.4676,
+   "batch": {
+    "kind": "same-machine-workers",
+    "checks": 100,
+    "clockJumpsRejected": 1,
+    "repeatsRejected": 1,
+    "realDevices": 0
+   },
+   "packaging": {
+    "files": 240,
+    "cleanInstall": true,
+    "stagedUpgrade": true,
+    "sourceRollback": true,
+    "hostProfileChanged": false
+   }
+  },
+  {
+   "command": "python -I -B experiments/flow/audit.py",
+   "exitCode": 0,
+   "runs": 4,
+   "saved": 24,
+   "unchangedChecks": 2136,
+   "suppressed": 16,
+   "crashes": 4,
+   "undispatchedRecoveries": 4,
+   "replayCases": 40,
+   "reviewsAllowed": 4,
+   "mutationsRejected": 18,
+   "measurements": {
+    "wallMs": {
+     "min": 10844.899,
+     "median": 12997.601,
+     "max": 13111.665,
+     "n": 4
+    },
+    "cpuMs": {
+     "min": 204,
+     "median": 258.5,
+     "max": 547,
+     "n": 4
+    },
+    "peakRssKiB": {
+     "min": 86748,
+     "median": 86868,
+     "max": 88124,
+     "n": 4
+    }
+   },
+   "phaseMs": {
+    "excel-word": {
+     "min": 582.277,
+     "median": 608.167,
+     "max": 629.553,
+     "n": 4
+    },
+    "negative-controls": {
+     "min": 31.395,
+     "median": 35.349,
+     "max": 38.59,
+     "n": 4
+    },
+    "change-instruction": {
+     "min": 174.568,
+     "median": 185.703,
+     "max": 199.698,
+     "n": 4
+    },
+    "reordered-page-excel": {
+     "min": 347.347,
+     "median": 356.81,
+     "max": 385.364,
+     "n": 4
+    },
+    "crash-recovery": {
+     "min": 401.232,
+     "median": 425.502,
+     "max": 432.234,
+     "n": 4
+    },
+    "two-books-word": {
+     "min": 497.237,
+     "median": 501.954,
+     "max": 506.504,
+     "n": 4
+    }
+   },
+   "saveMs": {
+    "min": 147.562,
+    "median": 210.046,
+    "max": 605.652,
+    "n": 24
+   },
+   "stopMs": {
+    "min": 5.276,
+    "median": 5.469,
+    "max": 5.991,
+    "n": 4
+   },
+   "artifacts": {
+    "runs.json": "18e63923ed87f9fb7bd0f100716296ff250adb564cbcbe9a622e98fc523975ba",
+    "replay.json": "af6b572baebd1d90beccc3b93e4b54eac59c32e3758ee4c9d03ac16979ed08e7",
+    "replay.mjs": "d491234fedad9f669ce5d94b5e30a249cd9b530d2434aa3b1f01ca791c34e7a5"
+   }
+  },
+  {
+   "command": "node experiments/flow/replay.mjs",
+   "exitCode": 0,
+   "repeatEqual": true
+  },
+  {
+   "command": "python -I -B experiments/flow/collect.py --isolated-office --record",
+   "exitCode": 0,
+   "counts": [
+    "0 6 done 12944.973",
+    "1 6 done 10844.899",
+    "3 6 done 13111.665",
+    "5 6 done 13050.229"
+   ]
+  }
+ ],
+ "firstAttempt": {
+  "testCounts": [
+   {
+    "tests": 412,
+    "pass": 412,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 31433.3065
+   },
+   {
+    "tests": 412,
+    "pass": 411,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 31594.8274
+   }
+  ],
+  "failedAt": "cross-check clock tolerance admits small drift, not an intermediate offset reset",
+  "reason": "clock-stale",
+  "exitCode": 1,
+  "see": "experiments/flow/PILOT.zh.md"
+ }
+}

@@ -1,0 +1,602 @@
+{
+ "scores": [
+  {
+   "route": "fixed",
+   "hits": 89,
+   "events": 168,
+   "miss": 79,
+   "reads": 624,
+   "hint": 45,
+   "control": 44,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 151.548,
+   "weak": 0
+  },
+  {
+   "route": "ltc",
+   "hits": 76,
+   "events": 168,
+   "miss": 92,
+   "reads": 624,
+   "hint": 35,
+   "control": 41,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 170.095,
+   "weak": 48
+  },
+  {
+   "route": "cfc",
+   "hits": 86,
+   "events": 168,
+   "miss": 82,
+   "reads": 624,
+   "hint": 41,
+   "control": 45,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 154.048,
+   "weak": 48
+  },
+  {
+   "route": "gdn",
+   "hits": 76,
+   "events": 168,
+   "miss": 92,
+   "reads": 624,
+   "hint": 39,
+   "control": 37,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 169.714,
+   "weak": 48
+  },
+  {
+   "route": "gru",
+   "hits": 79,
+   "events": 168,
+   "miss": 89,
+   "reads": 624,
+   "hint": 44,
+   "control": 35,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 165.214,
+   "weak": 48
+  },
+  {
+   "route": "lstm",
+   "hits": 72,
+   "events": 168,
+   "miss": 96,
+   "reads": 624,
+   "hint": 38,
+   "control": 34,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 177.143,
+   "weak": 48
+  },
+  {
+   "route": "transformer",
+   "hits": 83,
+   "events": 168,
+   "miss": 85,
+   "reads": 624,
+   "hint": 41,
+   "control": 42,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 158.167,
+   "weak": 48
+  },
+  {
+   "route": "sync",
+   "hits": 96,
+   "events": 168,
+   "miss": 72,
+   "reads": 624,
+   "hint": 45,
+   "control": 51,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 138.857,
+   "weak": 48
+  },
+  {
+   "route": "gate",
+   "hits": 97,
+   "events": 168,
+   "miss": 71,
+   "reads": 624,
+   "hint": 48,
+   "control": 49,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 136.976,
+   "weak": 48
+  },
+  {
+   "route": "value",
+   "hits": 104,
+   "events": 168,
+   "miss": 64,
+   "reads": 624,
+   "hint": 53,
+   "control": 51,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 124.286,
+   "weak": 48
+  },
+  {
+   "route": "vision",
+   "hits": 79,
+   "events": 168,
+   "miss": 89,
+   "reads": 624,
+   "hint": 29,
+   "control": 50,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 167.881,
+   "weak": 391
+  },
+  {
+   "route": "world",
+   "hits": 86,
+   "events": 168,
+   "miss": 82,
+   "reads": 624,
+   "hint": 37,
+   "control": 49,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 157.19,
+   "weak": 233
+  },
+  {
+   "route": "filter",
+   "hits": 110,
+   "events": 168,
+   "miss": 58,
+   "reads": 624,
+   "hint": 56,
+   "control": 54,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 0,
+   "cost": 110.333,
+   "weak": 302
+  },
+  {
+   "route": "hybrid",
+   "hits": 99,
+   "events": 168,
+   "miss": 69,
+   "reads": 624,
+   "hint": 61,
+   "control": 38,
+   "denominators": [
+    84,
+    84
+   ],
+   "delay": 16,
+   "cost": 130.262,
+   "weak": 48
+  }
+ ],
+ "devices": {
+  "cpu": {
+   "rows": [
+    {
+     "route": "ltc",
+     "adopted": 40,
+     "applied": 44,
+     "frames": 62,
+     "fallback": 4,
+     "changed": 36,
+     "startup": 1392,
+     "rss": 487.6,
+     "vram": 0,
+     "p50": 1.211,
+     "p95": 1.377
+    },
+    {
+     "route": "cfc",
+     "adopted": 39,
+     "applied": 43,
+     "frames": 60,
+     "fallback": 4,
+     "changed": 38,
+     "startup": 1344,
+     "rss": 488.2,
+     "vram": 0,
+     "p50": 1.239,
+     "p95": 1.623
+    },
+    {
+     "route": "gdn",
+     "adopted": 40,
+     "applied": 44,
+     "frames": 61,
+     "fallback": 4,
+     "changed": 30,
+     "startup": 1329,
+     "rss": 487.8,
+     "vram": 0,
+     "p50": 1.264,
+     "p95": 1.57
+    },
+    {
+     "route": "gru",
+     "adopted": 40,
+     "applied": 44,
+     "frames": 61,
+     "fallback": 4,
+     "changed": 37,
+     "startup": 1305,
+     "rss": 487.8,
+     "vram": 0,
+     "p50": 1.132,
+     "p95": 1.36
+    },
+    {
+     "route": "lstm",
+     "adopted": 41,
+     "applied": 45,
+     "frames": 62,
+     "fallback": 4,
+     "changed": 36,
+     "startup": 1346,
+     "rss": 492.7,
+     "vram": 0,
+     "p50": 1.234,
+     "p95": 1.591
+    },
+    {
+     "route": "transformer",
+     "adopted": 40,
+     "applied": 44,
+     "frames": 61,
+     "fallback": 4,
+     "changed": 36,
+     "startup": 1355,
+     "rss": 488,
+     "vram": 0,
+     "p50": 1.07,
+     "p95": 1.225
+    },
+    {
+     "route": "sync",
+     "adopted": 40,
+     "applied": 44,
+     "frames": 61,
+     "fallback": 4,
+     "changed": 39,
+     "startup": 1311,
+     "rss": 489.3,
+     "vram": 0,
+     "p50": 1.576,
+     "p95": 1.836
+    },
+    {
+     "route": "gate",
+     "adopted": 39,
+     "applied": 43,
+     "frames": 61,
+     "fallback": 4,
+     "changed": 27,
+     "startup": 1384,
+     "rss": 490.1,
+     "vram": 0,
+     "p50": 2.504,
+     "p95": 3.159
+    },
+    {
+     "route": "value",
+     "adopted": 40,
+     "applied": 44,
+     "frames": 61,
+     "fallback": 4,
+     "changed": 38,
+     "startup": 1402,
+     "rss": 490.3,
+     "vram": 0,
+     "p50": 2.492,
+     "p95": 3.447
+    },
+    {
+     "route": "vision",
+     "adopted": 11,
+     "applied": 45,
+     "frames": 62,
+     "fallback": 34,
+     "changed": 6,
+     "startup": 1379,
+     "rss": 490.4,
+     "vram": 0,
+     "p50": 1.884,
+     "p95": 2.21
+    },
+    {
+     "route": "world",
+     "adopted": 17,
+     "applied": 44,
+     "frames": 62,
+     "fallback": 27,
+     "changed": 14,
+     "startup": 1431,
+     "rss": 505.9,
+     "vram": 0,
+     "p50": 1.679,
+     "p95": 1.867
+    },
+    {
+     "route": "filter",
+     "adopted": 20,
+     "applied": 46,
+     "frames": 63,
+     "fallback": 26,
+     "changed": 14,
+     "startup": 1358,
+     "rss": 492,
+     "vram": 0,
+     "p50": 3.262,
+     "p95": 4.633
+    },
+    {
+     "route": "hybrid",
+     "adopted": 41,
+     "applied": 45,
+     "frames": 62,
+     "fallback": 4,
+     "changed": 32,
+     "startup": 1365,
+     "rss": 491.2,
+     "vram": 0,
+     "p50": 2.066,
+     "p95": 2.37
+    }
+   ],
+   "frames": 799,
+   "adopted": 448,
+   "applied": 575,
+   "changed": 383,
+   "p50": 1.576,
+   "p95": 3.262,
+   "rss": 505.9,
+   "vram": 0,
+   "startupMedian": 1358
+  },
+  "cuda": {
+   "rows": [
+    {
+     "route": "ltc",
+     "adopted": 56,
+     "applied": 62,
+     "frames": 88,
+     "fallback": 6,
+     "changed": 55,
+     "startup": 2039,
+     "rss": 969.3,
+     "vram": 22,
+     "p50": 2.504,
+     "p95": 3.673
+    },
+    {
+     "route": "cfc",
+     "adopted": 59,
+     "applied": 65,
+     "frames": 89,
+     "fallback": 6,
+     "changed": 56,
+     "startup": 1862,
+     "rss": 908.7,
+     "vram": 22,
+     "p50": 2.62,
+     "p95": 3.128
+    },
+    {
+     "route": "gdn",
+     "adopted": 55,
+     "applied": 61,
+     "frames": 87,
+     "fallback": 6,
+     "changed": 40,
+     "startup": 2120,
+     "rss": 1037.5,
+     "vram": 22,
+     "p50": 2.535,
+     "p95": 3.241
+    },
+    {
+     "route": "gru",
+     "adopted": 56,
+     "applied": 62,
+     "frames": 87,
+     "fallback": 6,
+     "changed": 46,
+     "startup": 2004,
+     "rss": 945.8,
+     "vram": 22,
+     "p50": 1.954,
+     "p95": 2.235
+    },
+    {
+     "route": "lstm",
+     "adopted": 59,
+     "applied": 65,
+     "frames": 89,
+     "fallback": 6,
+     "changed": 55,
+     "startup": 1911,
+     "rss": 940.8,
+     "vram": 22,
+     "p50": 1.947,
+     "p95": 2.268
+    },
+    {
+     "route": "transformer",
+     "adopted": 58,
+     "applied": 64,
+     "frames": 88,
+     "fallback": 6,
+     "changed": 53,
+     "startup": 1888,
+     "rss": 888.9,
+     "vram": 22,
+     "p50": 1.852,
+     "p95": 2.053
+    },
+    {
+     "route": "sync",
+     "adopted": 51,
+     "applied": 56,
+     "frames": 87,
+     "fallback": 5,
+     "changed": 50,
+     "startup": 2443,
+     "rss": 1126.8,
+     "vram": 22,
+     "p50": 3.42,
+     "p95": 4.323
+    },
+    {
+     "route": "gate",
+     "adopted": 50,
+     "applied": 55,
+     "frames": 88,
+     "fallback": 5,
+     "changed": 42,
+     "startup": 2627,
+     "rss": 1204.1,
+     "vram": 22,
+     "p50": 5.858,
+     "p95": 7.58
+    },
+    {
+     "route": "value",
+     "adopted": 52,
+     "applied": 57,
+     "frames": 87,
+     "fallback": 5,
+     "changed": 51,
+     "startup": 2403,
+     "rss": 1177.5,
+     "vram": 22,
+     "p50": 5.754,
+     "p95": 7.352
+    },
+    {
+     "route": "vision",
+     "adopted": 16,
+     "applied": 59,
+     "frames": 91,
+     "fallback": 43,
+     "changed": 12,
+     "startup": 2518,
+     "rss": 1216.6,
+     "vram": 22,
+     "p50": 3.721,
+     "p95": 5.342
+    },
+    {
+     "route": "world",
+     "adopted": 25,
+     "applied": 61,
+     "frames": 91,
+     "fallback": 36,
+     "changed": 21,
+     "startup": 2388,
+     "rss": 1208.4,
+     "vram": 22,
+     "p50": 2.822,
+     "p95": 3.192
+    },
+    {
+     "route": "filter",
+     "adopted": 24,
+     "applied": 53,
+     "frames": 89,
+     "fallback": 29,
+     "changed": 23,
+     "startup": 2890,
+     "rss": 1389.7,
+     "vram": 22,
+     "p50": 8.768,
+     "p95": 17.186
+    },
+    {
+     "route": "hybrid",
+     "adopted": 48,
+     "applied": 53,
+     "frames": 89,
+     "fallback": 5,
+     "changed": 32,
+     "startup": 2886,
+     "rss": 1406.4,
+     "vram": 24,
+     "p50": 4.355,
+     "p95": 5.472
+    }
+   ],
+   "frames": 1150,
+   "adopted": 609,
+   "applied": 773,
+   "changed": 536,
+   "p50": 2.891,
+   "p95": 7.502,
+   "rss": 1406.4,
+   "vram": 24,
+   "startupMedian": 2388
+  }
+ },
+ "mutations": 18,
+ "inputs": {
+  "accepted-cpu": "258919571c21cf8a496c03cf24e3d841a03577f022e5113c17527bcb27bf55d3",
+  "accepted-cuda": "ec9880808c402eec6a5789d6f28026ce2a75a416ab0824ecaa189b0a0ccd895b",
+  "parity-cpu": "19ff85d9b00bf4fd0d5ab4294fbfd19aaebf15705c299dbd8adf103e8c2ba430",
+  "parity-cuda": "f541173c87167198f5dbd38a407a3f7fc05da5985094595408647d91827a8d46",
+  "paired": "2adef751fba2b8fd51a63a350768c732b8994f9f3c25b5cad11ef0cff9ef5b2b"
+ }
+}

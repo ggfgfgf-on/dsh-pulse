@@ -1,0 +1,6483 @@
+{
+ "files": {
+  "authoring/flow.js": "11e2a7db9ba0c7a2ab29eaf14b56213e511af6f17e270bb95145945daf19d513",
+  "authoring/handoff.js": "4ac525f5ede0393b6236316247556f7e87c97a2f5f5ee5d868d8aa3ec4b3532d",
+  "authoring/handoff-ledger.js": "bc91c2d5919556f862d82000ecb6449737f20257324815672655cbc32028a61c",
+  "authoring/sense/structured.js": "94c83add832a5a0a79c1981353cd70baf655e4d851f07900e0be94c2cc2376e8",
+  "authoring/sense/predict-clock.js": "05e7bd2e7152ca8f41e5c01e423827cdd12a19689e23d17cc3e3ab16dbdfd358",
+  "package-lock.json": "e4fc7915ee6b8ad36b94746efc7204f98598992e82d872ede26d67b4bee55767",
+  "experiments/flow/FlowOffice.cs": "343ad70922e441cc58235238a81306e5b422c829017f2f2d32d3ae36dd1656b7",
+  "experiments/flow/office.py": "844cfb3ea70d1ac0cc3f6d0a82d9b7585a46e85f795e97dded5ba68cc0b25f83",
+  "experiments/flow/host.mjs": "c0d3049d3baefb3cac9bd5972ea2d88f524b971e9613cb77fc6cb7edd85012d1",
+  "experiments/flow/cut.mjs": "3fe1b549f92ae2f84ba0da7e926d8c205aded771e0ddc9d1621d5d11c5d4aa70",
+  "experiments/flow/grid.mjs": "6010cefe6aa2c41502b1c3f833898a5a2aab8b48d8681db02639a9bdf28be903",
+  "experiments/flow/queue.html": "e78d3380b570f38b55f7b45b2ac4a72184cad90749b3f187f3bf6319672ff148",
+  "experiments/flow/run.mjs": "9833e8877fbcecbb9c33a40a443262cffa4c8cc3a9ec3081b9b1328114bdb8c5",
+  "experiments/flow/collect.py": "a2ee32107e001b5020052979124ae353538215387deaf2497334a888665cd959"
+ },
+ "runs": [
+  {
+   "schema": 1,
+   "order": 0,
+   "excel": "16.0",
+   "word": "16.0",
+   "source": "self-created",
+   "nativeBusinessReceipt": false,
+   "transcriptOnly": true,
+   "initial": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "blank2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "blank6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "blank1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "final": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "journal": 6,
+   "saves": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "app": "report",
+     "key": "K01",
+     "row": 4,
+     "revision": 2,
+     "saved": "verified1",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 560.989
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "app": "inbox",
+     "key": "K02",
+     "row": 2,
+     "revision": 2,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 157.687
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "app": "inbox",
+     "key": "K04",
+     "row": 5,
+     "revision": 3,
+     "saved": "ready4",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 163.363
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "app": "inbox",
+     "key": "K06",
+     "row": 4,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 147.562
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "app": "report",
+     "key": "K02",
+     "row": 1,
+     "revision": 3,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 286.681
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "app": "report",
+     "key": "K06",
+     "row": 2,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 245.253
+    }
+   ],
+   "phases": [
+    {
+     "id": "excel-word",
+     "ms": 582.277,
+     "saves": 1
+    },
+    {
+     "id": "negative-controls",
+     "ms": 31.395,
+     "saves": 1
+    },
+    {
+     "id": "change-instruction",
+     "ms": 182.493,
+     "saves": 2
+    },
+    {
+     "id": "reordered-page-excel",
+     "ms": 347.347,
+     "saves": 4
+    },
+    {
+     "id": "crash-recovery",
+     "ms": 401.232,
+     "saves": 5
+    },
+    {
+     "id": "two-books-word",
+     "ms": 502.012,
+     "saves": 6
+    }
+   ],
+   "timeline": [
+    {
+     "action": "read",
+     "seq": 1,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 2,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 3,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "duplicate",
+     "seq": 4,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K01",
+      "K02",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 5,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K01",
+      "K02",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 6,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 7,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 8,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "hide",
+     "seq": 9,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 10,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 11,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 12,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 13,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "replace",
+     "seq": 14,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "replacement",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 15,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "replacement",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 16,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 17,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 18,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 19,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 20,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 21,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 22,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 23,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 24,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 25,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 26,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 27,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 28,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "correct",
+     "seq": 29,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 30,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 31,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 32,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 33,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 34,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 35,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 36,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 37,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 38,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 39,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 40,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 41,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 42,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 43,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "action": "duplicate",
+     "elapsedMs": 6.642,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "hide",
+     "elapsedMs": 6.22,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "replace",
+     "elapsedMs": 6.211,
+     "reason": "invalid-frame",
+     "writes": 0
+    },
+    {
+     "action": "stop",
+     "elapsedMs": 5.638,
+     "reason": "stopped",
+     "writes": 0
+    }
+   ],
+   "approvals": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "key": "K01",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "negative-duplicate",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-hide",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-replace",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-stop",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "intake",
+     "step": 2,
+     "key": "K04",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "key": "K04",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    }
+   ],
+   "queries": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": false
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    }
+   ],
+   "recovery": {
+    "hardKill": true,
+    "pending": {
+     "status": "pending",
+     "reason": "missing-receipt",
+     "completed": 0,
+     "total": 2,
+     "dispatched": false
+    },
+    "recovered": {
+     "status": "advanced",
+     "reason": "verified",
+     "completed": 1,
+     "total": 2,
+     "dispatched": false
+    },
+    "complete": {
+     "status": "done",
+     "reason": "verified",
+     "completed": 2,
+     "total": 2,
+     "dispatched": true
+    }
+   },
+   "previousTurn": "stopped",
+   "elapsedMs": 8025.432,
+   "runner": {
+    "wallMs": 12944.973,
+    "cpuMs": 547,
+    "peakRssKiB": 88124
+   }
+  },
+  {
+   "schema": 1,
+   "order": 1,
+   "excel": "16.0",
+   "word": "16.0",
+   "source": "self-created",
+   "nativeBusinessReceipt": false,
+   "transcriptOnly": true,
+   "initial": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "blank2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "blank6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "blank1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "final": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "journal": 6,
+   "saves": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "app": "report",
+     "key": "K01",
+     "row": 4,
+     "revision": 2,
+     "saved": "verified1",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 605.652
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "app": "inbox",
+     "key": "K02",
+     "row": 2,
+     "revision": 2,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 165.539
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "app": "inbox",
+     "key": "K04",
+     "row": 5,
+     "revision": 3,
+     "saved": "ready4",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 167.26
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "app": "inbox",
+     "key": "K06",
+     "row": 4,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 156.876
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "app": "report",
+     "key": "K02",
+     "row": 1,
+     "revision": 3,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 295.526
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "app": "report",
+     "key": "K06",
+     "row": 2,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 243.436
+    }
+   ],
+   "phases": [
+    {
+     "id": "excel-word",
+     "ms": 629.553,
+     "saves": 1
+    },
+    {
+     "id": "negative-controls",
+     "ms": 34.43,
+     "saves": 1
+    },
+    {
+     "id": "change-instruction",
+     "ms": 188.913,
+     "saves": 2
+    },
+    {
+     "id": "reordered-page-excel",
+     "ms": 360.543,
+     "saves": 4
+    },
+    {
+     "id": "crash-recovery",
+     "ms": 429.173,
+     "saves": 5
+    },
+    {
+     "id": "two-books-word",
+     "ms": 501.897,
+     "saves": 6
+    }
+   ],
+   "timeline": [
+    {
+     "action": "reorder",
+     "seq": 1,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 2,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 3,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 4,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "duplicate",
+     "seq": 5,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K02",
+      "K03",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 6,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K02",
+      "K03",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 7,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 8,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 9,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "hide",
+     "seq": 10,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 11,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 12,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 13,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 14,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "replace",
+     "seq": 15,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "replacement",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 16,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "replacement",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 17,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 18,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 19,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 20,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 21,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 22,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 23,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 24,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 25,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 26,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 27,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 28,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 29,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "correct",
+     "seq": 30,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 31,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 32,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 33,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 34,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 35,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 36,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 37,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 38,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 39,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 40,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 41,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 42,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 43,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 44,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "action": "duplicate",
+     "elapsedMs": 6.869,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "hide",
+     "elapsedMs": 7.712,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "replace",
+     "elapsedMs": 6.155,
+     "reason": "invalid-frame",
+     "writes": 0
+    },
+    {
+     "action": "stop",
+     "elapsedMs": 5.991,
+     "reason": "stopped",
+     "writes": 0
+    }
+   ],
+   "approvals": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "key": "K01",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "negative-duplicate",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-hide",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-replace",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-stop",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "intake",
+     "step": 2,
+     "key": "K04",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "key": "K04",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    }
+   ],
+   "queries": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": false
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    }
+   ],
+   "recovery": {
+    "hardKill": true,
+    "pending": {
+     "status": "pending",
+     "reason": "missing-receipt",
+     "completed": 0,
+     "total": 2,
+     "dispatched": false
+    },
+    "recovered": {
+     "status": "advanced",
+     "reason": "verified",
+     "completed": 1,
+     "total": 2,
+     "dispatched": false
+    },
+    "complete": {
+     "status": "done",
+     "reason": "verified",
+     "completed": 2,
+     "total": 2,
+     "dispatched": true
+    }
+   },
+   "previousTurn": "stopped",
+   "elapsedMs": 7988.834,
+   "runner": {
+    "wallMs": 10844.899,
+    "cpuMs": 204,
+    "peakRssKiB": 86804
+   }
+  },
+  {
+   "schema": 1,
+   "order": 3,
+   "excel": "16.0",
+   "word": "16.0",
+   "source": "self-created",
+   "nativeBusinessReceipt": false,
+   "transcriptOnly": true,
+   "initial": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "blank2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "blank6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "blank1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "final": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "journal": 6,
+   "saves": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "app": "report",
+     "key": "K01",
+     "row": 4,
+     "revision": 2,
+     "saved": "verified1",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 567.1
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "app": "inbox",
+     "key": "K02",
+     "row": 2,
+     "revision": 2,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 151.613
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "app": "inbox",
+     "key": "K04",
+     "row": 5,
+     "revision": 3,
+     "saved": "ready4",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 167.722
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "app": "inbox",
+     "key": "K06",
+     "row": 4,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 149.157
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "app": "report",
+     "key": "K02",
+     "row": 1,
+     "revision": 3,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 307.588
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "app": "report",
+     "key": "K06",
+     "row": 2,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 244.074
+    }
+   ],
+   "phases": [
+    {
+     "id": "excel-word",
+     "ms": 591.192,
+     "saves": 1
+    },
+    {
+     "id": "negative-controls",
+     "ms": 36.269,
+     "saves": 1
+    },
+    {
+     "id": "change-instruction",
+     "ms": 174.568,
+     "saves": 2
+    },
+    {
+     "id": "reordered-page-excel",
+     "ms": 353.077,
+     "saves": 4
+    },
+    {
+     "id": "crash-recovery",
+     "ms": 421.831,
+     "saves": 5
+    },
+    {
+     "id": "two-books-word",
+     "ms": 506.504,
+     "saves": 6
+    }
+   ],
+   "timeline": [
+    {
+     "action": "reorder",
+     "seq": 1,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 2,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 3,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 4,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 5,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 6,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "duplicate",
+     "seq": 7,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K04",
+      "K05",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 8,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K04",
+      "K05",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 9,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 10,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 11,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "hide",
+     "seq": 12,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 13,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 14,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 15,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 16,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "replace",
+     "seq": 17,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "replacement",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 18,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "replacement",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 19,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 20,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 21,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 22,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 23,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 24,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 25,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 26,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 27,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 28,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 29,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 30,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 31,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "correct",
+     "seq": 32,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 33,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 34,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 35,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 36,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 37,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 38,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 39,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 40,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 41,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 42,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 43,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 44,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 45,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 46,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "action": "duplicate",
+     "elapsedMs": 7.812,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "hide",
+     "elapsedMs": 7.271,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "replace",
+     "elapsedMs": 6.417,
+     "reason": "invalid-frame",
+     "writes": 0
+    },
+    {
+     "action": "stop",
+     "elapsedMs": 5.3,
+     "reason": "stopped",
+     "writes": 0
+    }
+   ],
+   "approvals": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "key": "K01",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "negative-duplicate",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-hide",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-replace",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-stop",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "intake",
+     "step": 2,
+     "key": "K04",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "key": "K04",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    }
+   ],
+   "queries": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": false
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    }
+   ],
+   "recovery": {
+    "hardKill": true,
+    "pending": {
+     "status": "pending",
+     "reason": "missing-receipt",
+     "completed": 0,
+     "total": 2,
+     "dispatched": false
+    },
+    "recovered": {
+     "status": "advanced",
+     "reason": "verified",
+     "completed": 1,
+     "total": 2,
+     "dispatched": false
+    },
+    "complete": {
+     "status": "done",
+     "reason": "verified",
+     "completed": 2,
+     "total": 2,
+     "dispatched": true
+    }
+   },
+   "previousTurn": "stopped",
+   "elapsedMs": 8021.536,
+   "runner": {
+    "wallMs": 13111.665,
+    "cpuMs": 298,
+    "peakRssKiB": 86932
+   }
+  },
+  {
+   "schema": 1,
+   "order": 5,
+   "excel": "16.0",
+   "word": "16.0",
+   "source": "self-created",
+   "nativeBusinessReceipt": false,
+   "transcriptOnly": true,
+   "initial": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "blank2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "blank6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "blank1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "final": {
+    "base": {
+     "binding": {
+      "instance": "base",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 1,
+     "rows": [
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "base1"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "base2"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "base4"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "base6"
+      }
+     ]
+    },
+    "inbox": {
+     "binding": {
+      "instance": "inbox",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "base3"
+      },
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "base5"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      }
+     ]
+    },
+    "report": {
+     "binding": {
+      "instance": "report",
+      "version": "v1",
+      "context": "local"
+     },
+     "revision": 4,
+     "rows": [
+      {
+       "key": "K02",
+       "instance": "r2",
+       "value": "ready2"
+      },
+      {
+       "key": "K06",
+       "instance": "r6",
+       "value": "ready6"
+      },
+      {
+       "key": "K04",
+       "instance": "r4",
+       "value": "ready4"
+      },
+      {
+       "key": "K01",
+       "instance": "r1",
+       "value": "verified1"
+      },
+      {
+       "key": "K05",
+       "instance": "r5",
+       "value": "blank5"
+      },
+      {
+       "key": "K03",
+       "instance": "r3",
+       "value": "blank3"
+      }
+     ]
+    }
+   },
+   "journal": 6,
+   "saves": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "app": "report",
+     "key": "K01",
+     "row": 4,
+     "revision": 2,
+     "saved": "verified1",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 603.303
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "app": "inbox",
+     "key": "K02",
+     "row": 2,
+     "revision": 2,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 174.817
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "app": "inbox",
+     "key": "K04",
+     "row": 5,
+     "revision": 3,
+     "saved": "ready4",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 170.367
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "app": "inbox",
+     "key": "K06",
+     "row": 4,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 176.655
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "app": "report",
+     "key": "K02",
+     "row": 1,
+     "revision": 3,
+     "saved": "ready2",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 301.352
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "app": "report",
+     "key": "K06",
+     "row": 2,
+     "revision": 4,
+     "saved": "ready6",
+     "reopened": true,
+     "sideCells": 89,
+     "elapsedMs": 243.73
+    }
+   ],
+   "phases": [
+    {
+     "id": "excel-word",
+     "ms": 625.142,
+     "saves": 1
+    },
+    {
+     "id": "negative-controls",
+     "ms": 38.59,
+     "saves": 1
+    },
+    {
+     "id": "change-instruction",
+     "ms": 199.698,
+     "saves": 2
+    },
+    {
+     "id": "reordered-page-excel",
+     "ms": 385.364,
+     "saves": 4
+    },
+    {
+     "id": "crash-recovery",
+     "ms": 432.234,
+     "saves": 5
+    },
+    {
+     "id": "two-books-word",
+     "ms": 497.237,
+     "saves": 6
+    }
+   ],
+   "timeline": [
+    {
+     "action": "reorder",
+     "seq": 1,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 2,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 3,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03"
+     ],
+     "instances": [
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 4,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K05",
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04"
+     ],
+     "instances": [
+      "r5",
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 5,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 6,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 7,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 8,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "duplicate",
+     "seq": 9,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K06",
+      "K01",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 10,
+     "revision": 1,
+     "visible": true,
+     "complete": false,
+     "keys": [
+      "K06",
+      "K01",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 11,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 12,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 13,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "hide",
+     "seq": 14,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 15,
+     "revision": 1,
+     "visible": false,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 16,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 17,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 18,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "replace",
+     "seq": 19,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "replacement",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 20,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "replacement",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 21,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 22,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 23,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "restore",
+     "seq": 24,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 25,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 26,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K06",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05"
+     ],
+     "instances": [
+      "r6",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 27,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 28,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 29,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 30,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 31,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 32,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 33,
+     "revision": 1,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "correct",
+     "seq": 34,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 35,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 36,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06"
+     ],
+     "instances": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 37,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 38,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 39,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 40,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 41,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 42,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 43,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01"
+     ],
+     "instances": [
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1"
+     ]
+    },
+    {
+     "action": "reorder",
+     "seq": 44,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 45,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 46,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 47,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "action": "read",
+     "seq": 48,
+     "revision": 2,
+     "visible": true,
+     "complete": true,
+     "keys": [
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K01",
+      "K02"
+     ],
+     "instances": [
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r1",
+      "r2"
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "action": "duplicate",
+     "elapsedMs": 8.778,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "hide",
+     "elapsedMs": 6.686,
+     "reason": "incomplete",
+     "writes": 0
+    },
+    {
+     "action": "replace",
+     "elapsedMs": 6.263,
+     "reason": "invalid-frame",
+     "writes": 0
+    },
+    {
+     "action": "stop",
+     "elapsedMs": 5.276,
+     "reason": "stopped",
+     "writes": 0
+    }
+   ],
+   "approvals": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "key": "K01",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "negative-duplicate",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-hide",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-replace",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": false
+    },
+    {
+     "operation": "negative-stop",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "intake",
+     "step": 2,
+     "key": "K04",
+     "scripted": true,
+     "accepted": false,
+     "fresh": false
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "key": "K04",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "key": "K02",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "key": "K06",
+     "scripted": true,
+     "accepted": true,
+     "fresh": true
+    }
+   ],
+   "queries": [
+    {
+     "operation": "copy",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "intake",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "rebound",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": false
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 1,
+     "available": true
+    },
+    {
+     "operation": "difference",
+     "step": 2,
+     "available": true
+    }
+   ],
+   "recovery": {
+    "hardKill": true,
+    "pending": {
+     "status": "pending",
+     "reason": "missing-receipt",
+     "completed": 0,
+     "total": 2,
+     "dispatched": false
+    },
+    "recovered": {
+     "status": "advanced",
+     "reason": "verified",
+     "completed": 1,
+     "total": 2,
+     "dispatched": false
+    },
+    "complete": {
+     "status": "done",
+     "reason": "verified",
+     "completed": 2,
+     "total": 2,
+     "dispatched": true
+    }
+   },
+   "previousTurn": "stopped",
+   "elapsedMs": 8064.59,
+   "runner": {
+    "wallMs": 13050.229,
+    "cpuMs": 219,
+    "peakRssKiB": 86748
+   }
+  }
+ ]
+}

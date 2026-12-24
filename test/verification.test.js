@@ -4,14 +4,14 @@ import {Senses} from "../authoring/sense/hub.js"
 import {Observations} from "../authoring/streams.js"
 import {Verification} from "../authoring/sense/verification.js"
 
-function rig(t){
+function rig(t,clock=()=>performance.now()){
   const owner={id:"owner"},place={sessionId:"owner",workspaceRoot:"site"},ctx={workspaceFiles:{scopeOf:async()=>({...place})}}
   const senses=new Senses(new Observations(),ctx),binding={instance:"source",version:"v1",context:"jobs"}
   const target={key:"item",instance:"r1",role:"row"},intent={operation:"a1",target,kind:"set",before:"old",wanted:"ready",initialRevision:4,epoch:2}
   const proof={...intent,binding,owner:2,revision:5,observed:"ready",state:"applied",changes:1}
   const row={binding,owner:2,revision:5,items:[{...target,state:"ready"}]}
   const x={owner,place,senses,row,intent,proof,read:()=>row,mode:"local",time:0,resolve:()=>proof,reads:0,queries:0}
-  senses.verification=new Verification(ctx,senses.readers,()=>performance.now()+x.time)
+  senses.verification=new Verification(ctx,senses.readers,()=>clock()+x.time)
   x.register=()=>senses.readers.register({name:"jobs",verification:true,open:async({purpose})=>{
     assert.equal(purpose,"verify")
     return {binding,openReadWindow:x.openWindow,verification:{...intent,clock:x.mode},read:async opt=>{assert.equal(opt.text,false);return x.read(++x.reads,opt)},
@@ -168,12 +168,14 @@ test("remote clocks never use a local protected window",async t=>{
 })
 
 function ordered(t,patch=()=>{}){
-  const x=rig(t),requests=[];x.mode="remote";x.intent.streamId="source-A"
+  // A zero-length real bracket can split a constant offset by one ULP. Use binary-exact ticks.
+  const x=rig(t,()=>0),requests=[];x.mode="remote";x.intent.streamId="source-A"
   x.counter=0;x.sent=requests
   function observe(obj,challenge){
-    const sentMs=performance.now()+x.time,sampleMs=sentMs+17000
+    const sentMs=x.time,sampleMs=sentMs+17000
     const evidence={streamId:x.intent.streamId,sequence:++x.counter,challenge}
-    const clock={sentMs,receivedMs:performance.now()+x.time,remoteMs:sampleMs,sampleMs}
+    x.time+=0.125
+    const clock={sentMs,receivedMs:x.time,remoteMs:sampleMs,sampleMs}
     requests.push(challenge)
     const value={...obj,evidence,clock};patch(requests.length,value,requests);return value
   }
@@ -337,6 +339,18 @@ test("cross-check clock tolerance admits small drift, not an intermediate offset
   const x=ordered(t,(n,v)=>{const d=n<=3?0:n<=6?1:20;v.clock.remoteMs+=d;v.clock.sampleMs+=d})
   const offer=await x.offer();x.time+=20000;assert.match(await x.call(offer),/已采用/)
   x.time+=42000;await assert.rejects(x.call(),isCode("clock-stale"))
+})
+
+test("20 seconds of calibration slack accepts 4 ms but not 4.25 ms with a 0.125 ms bracket",async t=>{
+  for(const drift of [4,4.25]){
+    const x=ordered(t,(n,v)=>{if(n>=4){v.clock.remoteMs+=drift;v.clock.sampleMs+=drift}})
+    const offer=await x.offer();x.time+=20000
+    if(drift===4)assert.match(await x.call(offer),/已采用/)
+    else{
+      await assert.rejects(x.call(offer),isCode("clock-stale"))
+      assert.equal(x.sent.length,4)
+    }
+  }
 })
 
 test("DOM disagreement is not a failed receipt before a journal is queried",async t=>{

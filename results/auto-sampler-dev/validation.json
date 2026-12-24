@@ -1,0 +1,282 @@
+{
+ "schema": 1,
+ "developmentOnly": true,
+ "published": false,
+ "base": "1219dc40eb3fdaaa232b84c3a107a11b8c87e5a4",
+ "candidate": "0.3.0-preview.10",
+ "publicBaseline": "0.3.0-preview.8",
+ "previous": {
+  "name": "Pulse-59-dev-evidence.zip",
+  "sha256": "889fed02ef258e5b263f3509f61b39dcc62df99ffc48fd3d2b235a95d667f5da",
+  "programFiles": 307,
+  "updated": [
+   "GUIDE.zh.md",
+   "MODELS.zh.md",
+   "PROGRESS.zh.md",
+   "README.md",
+   "SECURITY.md",
+   "authoring/runtime/clock.js",
+   "authoring/runtime/process.js",
+   "authoring/runtime/worker.py",
+   "experiments/live-models/README.md",
+   "experiments/live-models/host.mjs",
+   "experiments/live-models/model-host.mjs",
+   "experiments/live-models/pack-windows.py",
+   "experiments/live-models/panel.mjs",
+   "experiments/package-check.mjs",
+   "index.js",
+   "native/Studio.cs",
+   "package-lock.json",
+   "package.json",
+   "test/AdvisorCheck.cs",
+   "test/ClockCheck.cs"
+  ]
+ },
+ "added": [
+  "authoring/runtime/automatic.py",
+  "authoring/runtime/modes.js",
+  "experiments/auto-sampler/PILOT.zh.md",
+  "experiments/auto-sampler/PROTOCOL.zh.md",
+  "experiments/auto-sampler/README.md",
+  "experiments/auto-sampler/audit.py",
+  "experiments/auto-sampler/bad-estimate.py",
+  "experiments/auto-sampler/paired.py",
+  "experiments/auto-sampler/policy-check.py",
+  "experiments/auto-sampler/timer-check.mjs",
+  "experiments/auto-sampler/windows.mjs",
+  "results/auto-sampler-dev/accepted.json",
+  "results/auto-sampler-dev/audit.json",
+  "results/auto-sampler-dev/confirm.json",
+  "results/auto-sampler-dev/paired.json",
+  "results/auto-sampler-dev/policy.json",
+  "results/auto-sampler-dev/windows.json",
+  "test/automatic.test.js"
+ ],
+ "sha256": {
+  "MODELS.zh.md": "9d938e7eee7741f20ff53aea34d0153dcbaecafd1d6fa775121183e93116e147",
+  "authoring/runtime/automatic.py": "c41db72fcbc2268c9e0b5b5002f322983a6fade7ff483477f45683d7cfb5a62e",
+  "authoring/runtime/clock.js": "fb6d5d4255f046e5f22e0f13bf294e4f1dfd4f470c3b9f833098631f1af52c0c",
+  "authoring/runtime/modes.js": "33200066d76b5410ac5b8dd6e84552a204499eb8a3beb53dd83bab3b5db8878d",
+  "authoring/runtime/process.js": "42619ab938bce2966ff766a7be1a721f05b74402461c0d58a3e4c4c70f7d22cf",
+  "authoring/runtime/worker.py": "6ded5db832fd9b38ef69a8ff9c46188c330b31d34767642ad42944c752e5615f",
+  "experiments/auto-sampler/PILOT.zh.md": "9e131f530400c41e84f632db82168d792e38d683f7b6e114ce7d234356da9826",
+  "experiments/auto-sampler/PROTOCOL.zh.md": "cd8e8a9f9063423d833b258163cade563708f8f82e54b1e3408d5878a2a159f1",
+  "experiments/auto-sampler/README.md": "e3606a4d9a2716cb5ffd995764aaf6992fe6cfeac86ff365f1e5cf224d859965",
+  "experiments/auto-sampler/audit.py": "5c01dfdcc86062e854071d6097b437c1baddbdf3317f4093ce02f6e97cdeb46f",
+  "experiments/auto-sampler/bad-estimate.py": "f4b4dd89fd304c44406ad4ada8b3451aae66b2ed90811eac969cd75966cb1268",
+  "experiments/auto-sampler/paired.py": "0f51f86d5b66e3fde086d8e7f53ae7d16fecd65d629cb38450f8b0fe1f887c1b",
+  "experiments/auto-sampler/policy-check.py": "9e730eb56e5fbb7eb67fa05d9693428e4bc7ad254b3198b1e4d90d226435f887",
+  "experiments/auto-sampler/timer-check.mjs": "3441b53fa31434b4ce2e5a34dc9eca46fc2ebf9623b172d93c3b5e2f4d316cf0",
+  "experiments/auto-sampler/windows.mjs": "eee5cf3916bfda8e59f482d3f481d4e4b8aa9186963b8565a7804f12ceeb3152",
+  "experiments/live-models/README.md": "d9ff214891e5e18f532dcef1a50a794bb1533877a35dfa8f9164a5b8c22ef650",
+  "experiments/live-models/host.mjs": "7e9fc90507b9d95df8b4367142ccdaca29403e0c5195144c06a4277e773ac67b",
+  "experiments/live-models/model-host.mjs": "c367ecdf74c87137ff3ba4c148afc661d9f53c644d806ae761b911db8b69a784",
+  "experiments/live-models/pack-windows.py": "ec8ed36d704092844a0b1fc8acf18718079e6ae3ff660b72f52dca9ff884150b",
+  "experiments/live-models/panel.mjs": "585fc6d27cfbe9ead38a9f207209f007f8fcca0738ff4b4d62d79e8b94cefded",
+  "experiments/package-check.mjs": "dfdf3f74cd3936eb9f408e71d855fbe7a6eed131c9b721dda9a7af8f4ee81474",
+  "results/auto-sampler-dev/accepted.json": "13688503e24e345516ef3755f2b5add66f39447d899c1fe16da098859f219da6",
+  "results/auto-sampler-dev/audit.json": "fac241fd9869c7c2533be9ac396c3e9dd0d2e3535d595f4b05302fff1495cb31",
+  "results/auto-sampler-dev/confirm.json": "4f7610d34587ca00afd1e9532873d0241e268b9008200f2e28485ca1937dface",
+  "results/auto-sampler-dev/paired.json": "cf4dab1e22d89eec7613561d68323f8590a219ffdaa0f77ff539dffbbef8cccb",
+  "results/auto-sampler-dev/policy.json": "5efc0aae717bd36c7f422602680af0da98e69b2071ee41602d06a5a0bd1444fd",
+  "results/auto-sampler-dev/windows.json": "caef11cdce31a65d175e311d4e234f02ab64118735076837fb1cbc2fe1f6b8b3",
+  "test/automatic.test.js": "20480faf7072391b77d685986084aaa136195bc20f687578091257dd15e70cc3",
+  "GUIDE.zh.md": "932ce774a0f13f45d542fef57a6b398275420e188bb6d597acaa60e4aab02e40",
+  "PROGRESS.zh.md": "70f66c02662e4502e739c1a1481105900cc6bf8286a499a4f82e4b42d89bf542",
+  "README.md": "a3acc4ec8446690df1eb0ac677e336410a914b0b8d9ad62c1dd7132e522fbe68",
+  "SECURITY.md": "f502d1443b385c799dbfe8d81515ac27443c8674ef7e189992c8b4f084a75800",
+  "index.js": "370fd3a93d673d1b0ac6a67c40f2655c641775913854b35187f0a4a81d2b3901",
+  "native/Studio.cs": "ac44ef44b4dc8cedc629af4ab78797a0c32ecafa703804916fe11fd0bf5201a2",
+  "package-lock.json": "13c47b379def377d3d255f9b15b805ef1ed56d3f57fbe05a962eed4e70baed24",
+  "package.json": "5d92b91b4be45ed031e9a4849ffb803d04f0aea2f4ccf8f9fb32326e028e820d",
+  "test/AdvisorCheck.cs": "5d52711b42c9c37ce63ebbb29e3e1fd0adca205ef6af0c87073716ef1944460c",
+  "test/ClockCheck.cs": "df62e82959c8285e3e8c0d8940729cf504aa354a3580f3483a7efad9be73e179"
+ },
+ "programFiles": 326,
+ "windows": {
+  "name": "dsh-pulse-0.3.0-preview.10-windows-x64.zip",
+  "sha256": "66987e5db36d7eb3716a551f4d1350766d2d877fdf86927891da69895a5d9a50",
+  "bytes": 8215559,
+  "files": 1184,
+  "sources": 293
+ },
+ "component": {
+  "name": "Pulse-models-v1.zip",
+  "sha256": "bc8c077a68855e332b89dd1d8695d2b3d9d003f642ca4645738c818c9f2ea8eb",
+  "bytes": 6025873,
+  "files": 54
+ },
+ "checkKitSHA256": "f726e720d38c607abca962011739507c31ac407ab2ed0b67f677c2e338624e80",
+ "commands": [
+  {
+   "command": "node --test --test-concurrency=1 test/automatic.test.js test/model-clock.test.js test/distribution.test.js",
+   "exitCode": 0,
+   "tests": 21,
+   "pass": 21,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 488.3879
+  },
+  {
+   "command": "npm test",
+   "exitCode": 0,
+   "tests": 452,
+   "pass": 452,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 32190.4273
+  },
+  {
+   "command": "npm run verify:package",
+   "exitCode": 0,
+   "tests": 452,
+   "pass": 452,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 32722.9483,
+   "packaging": {
+    "from": "0.3.0-preview.8",
+    "to": "0.3.0-preview.10",
+    "files": 292,
+    "cleanInstall": true,
+    "stagedUpgrade": true,
+    "sourceRollback": true,
+    "hostProfileChanged": false
+   },
+   "clocks": {
+    "kind": "same-machine-workers",
+    "checks": 100,
+    "clockJumpsRejected": 1,
+    "repeatsRejected": 1,
+    "realDevices": 0
+   }
+  },
+  {
+   "command": "python -I -B ../distribution/check-kit.py",
+   "exitCode": 0,
+   "files": 1184,
+   "sha256": "66987e5db36d7eb3716a551f4d1350766d2d877fdf86927891da69895a5d9a50",
+   "host": {
+    "dsh": "0.3.0-rc.2",
+    "tools": 5,
+    "opens": 1,
+    "frames": 25,
+    "switched": true,
+    "automaticModes": 2,
+    "off": true,
+    "close": true,
+    "privateProfile": false,
+    "modelReplies": 17,
+    "fixedReplies": 8
+   },
+   "tests": {
+    "tests": 452,
+    "pass": 452,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "panel": [
+    "gru cpu 63 14 12 2 487.8 0",
+    "hybrid cpu 61 40 36 4 491.4 0"
+   ],
+   "automatic": [
+    "6099 fixed cpu 91 0 0 0.515",
+    "6099 auto cpu 87 54 0 0.515",
+    "6099 auto-rgb cpu 85 51 61 0.515"
+   ],
+   "defaultApply": {
+    "defaultApply": true,
+    "tools": 5,
+    "installed": true,
+    "openedPanel": false
+   },
+   "offApply": {
+    "defaultApply": true,
+    "tools": 5,
+    "installed": false,
+    "openedPanel": false
+   },
+   "installed": true,
+   "off": true,
+   "rollback": true,
+   "corruptRejected": true,
+   "hashesAfter": true
+  },
+  {
+   "command": "python -I -B experiments/live-models/pack-windows.py",
+   "exitCode": 0,
+   "files": 1184,
+   "sources": 293
+  },
+  {
+   "command": "node experiments/auto-sampler/timer-check.mjs",
+   "exitCode": 0,
+   "fallback": 1,
+   "frames": 34,
+   "confirmed": 34
+  },
+  {
+   "command": "python -I -B experiments/auto-sampler/policy-check.py",
+   "exitCode": 0,
+   "frames": 20,
+   "invalid": 3
+  },
+  {
+   "command": "python -I -B experiments/auto-sampler/bad-estimate.py",
+   "exitCode": 0,
+   "observed": "invalid rate => fixed, reset, three cooldowns; integrity error propagated"
+  },
+  {
+   "command": "python -I -B experiments/auto-sampler/audit.py",
+   "exitCode": 0,
+   "rejected": 30
+  },
+  {
+   "command": "git diff --check",
+   "exitCode": 0
+  }
+ ],
+ "runs": [
+  {
+   "command": "python -I -B experiments/auto-sampler/paired.py ../distribution/Pulse-models-v1.zip --record",
+   "record": "paired.json",
+   "exitCode": 0
+  },
+  {
+   "command": "node --no-warnings experiments/auto-sampler/windows.mjs ../distribution/Pulse-models-v1.zip record",
+   "record": "windows.json",
+   "exitCode": 0
+  },
+  {
+   "command": "python -I -B experiments/auto-sampler/paired.py ../distribution/Pulse-models-v1.zip --record --confirm",
+   "record": "confirm.json",
+   "exitCode": 0
+  },
+  {
+   "command": "node --no-warnings experiments/auto-sampler/windows.mjs ../distribution/Pulse-models-v1.zip final",
+   "record": "accepted.json",
+   "exitCode": 0
+  }
+ ],
+ "environment": {
+  "dsh": "0.3.0-rc.2",
+  "node": "24.24.0",
+  "python": "3.12.10",
+  "torch": "2.11.0+cu128",
+  "numpy": "1.26.4"
+ },
+ "notes": [
+  "本地开发候选。自动选路默认关闭。自绘窗口仅在等时观察段比较，CUDA 只验兼容。",
+  "最初的 96 组在数值保护调整后重跑，另 96 组为冻结后复验。两次面板各 14 组，不混合。",
+  "同一套测试在源码、npm 解包版、Windows 候选分别执行。最终包相对试制版只改复测目录说明；重验 npm 和 Windows 包。",
+  "归档按实际解压布局记载命令；采集时模型来自第 59 版同摘要组件。--record / record / final 仅供空白副本。打包与升级实验要求相应 Git 标签、相邻历史构建目录及离线 npm 缓存。"
+ ]
+}

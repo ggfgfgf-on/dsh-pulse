@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "base": "1219dc40eb3fdaaa232b84c3a107a11b8c87e5a4",
+  "scope": "Two inputs plus a handoff table, independent temporary SQLite application journal and local coordinator. Synthetic confirmations. No Office, browser or user window. No change to frozen 25-file candidate.",
+  "sha256": {
+    "authoring/handoff.js": "4ac525f5ede0393b6236316247556f7e87c97a2f5f5ee5d868d8aa3ec4b3532d",
+    "authoring/handoff-ledger.js": "bc91c2d5919556f862d82000ecb6449737f20257324815672655cbc32028a61c",
+    "test/handoff.test.js": "6ad511b8d286439979335bde3b4ca5231cbe287366f905cb0cf1d4bf1a70d981",
+    "test/handoff-ledger.test.js": "185e5d4160fdbf053f1a718b6f6cc10bb75154755c413f6eb41f43943f650f0e",
+    "experiments/handoff/service.mjs": "ec39077e9a42211c424203cc812074ee35a8002aa6562fde1605dbb259355655",
+    "experiments/handoff/run.mjs": "0a3b1055a72e462e89f953bb12f72c95445a75a18fca52e2b0b6c6ded76f3dc1",
+    "experiments/handoff/README.md": "757f8ab2094f876be758b7f2ff365ca51ab5a65d98f18196e6f71d866a8a7672"
+  },
+  "results": [
+    {
+      "command": "node --test --test-concurrency=1 test/handoff*.test.js",
+      "exitCode": 0,
+      "stdoutIndex": 0,
+      "summary": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1309.5517
+      }
+    },
+    {
+      "command": "node experiments/handoff/run.mjs",
+      "exitCode": 0,
+      "stdoutIndex": 1,
+      "summary": {
+        "mode": "synthetic-independent-sqlite",
+        "nativeBusinessReceipts": false,
+        "fullTransfers": 4,
+        "hardInterruptions": 8,
+        "unproven": 4,
+        "runs": [
+          {
+            "fault": "normal",
+            "status": "done",
+            "completed": 2,
+            "reads": 10,
+            "approvals": 2,
+            "attempts": 2,
+            "duplicate": 0,
+            "wrongTarget": 0,
+            "durationMs": 28.11
+          },
+          {
+            "fault": "withheld",
+            "status": "done",
+            "completed": 2,
+            "reads": 11,
+            "approvals": 2,
+            "attempts": 2,
+            "duplicate": 0,
+            "wrongTarget": 0,
+            "durationMs": 20.76
+          },
+          {
+            "fault": "wrong-proof",
+            "status": "done",
+            "completed": 2,
+            "reads": 11,
+            "approvals": 2,
+            "attempts": 2,
+            "duplicate": 0,
+            "wrongTarget": 0,
+            "durationMs": 21.58
+          },
+          {
+            "fault": "disconnect",
+            "status": "done",
+            "completed": 2,
+            "reads": 10,
+            "approvals": 2,
+            "attempts": 2,
+            "duplicate": 0,
+            "wrongTarget": 0,
+            "durationMs": 19.72
+          },
+          {
+            "fault": "changed-goal",
+            "status": "stopped",
+            "completed": 1,
+            "reads": 4,
+            "approvals": 1,
+            "attempts": 1,
+            "duplicate": 0,
+            "wrongTarget": 0,
+            "durationMs": 13.95
+          }
+        ],
+        "crashes": [
+          {
+            "cut": "before-acceptance",
+            "step": 1,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 0,
+              "writes": 0,
+              "queued": 0,
+              "refused": 0
+            },
+            "status": "pending",
+            "reason": "missing-receipt",
+            "completed": 0,
+            "recoveryPrompts": 0,
+            "durationMs": 115
+          },
+          {
+            "cut": "after-acceptance",
+            "step": 1,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 1,
+              "writes": 1,
+              "queued": 0,
+              "refused": 0
+            },
+            "status": "advanced",
+            "reason": "verified",
+            "completed": 1,
+            "recoveryPrompts": 0,
+            "durationMs": 139
+          },
+          {
+            "cut": "after-commit",
+            "step": 1,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 1,
+              "writes": 1,
+              "queued": 0,
+              "refused": 0
+            },
+            "status": "advanced",
+            "reason": "verified",
+            "completed": 1,
+            "recoveryPrompts": 0,
+            "durationMs": 119
+          },
+          {
+            "cut": "late-takeover",
+            "step": 1,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 1,
+              "writes": 0,
+              "queued": 0,
+              "refused": 1
+            },
+            "status": "pending",
+            "reason": "owner-changed",
+            "completed": 0,
+            "recoveryPrompts": 0,
+            "durationMs": 139
+          },
+          {
+            "cut": "before-acceptance",
+            "step": 2,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 1,
+              "writes": 1,
+              "queued": 0,
+              "refused": 0
+            },
+            "status": "pending",
+            "reason": "missing-receipt",
+            "completed": 1,
+            "recoveryPrompts": 0,
+            "durationMs": 121
+          },
+          {
+            "cut": "after-acceptance",
+            "step": 2,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 2,
+              "writes": 2,
+              "queued": 0,
+              "refused": 0
+            },
+            "status": "done",
+            "reason": "verified",
+            "completed": 2,
+            "recoveryPrompts": 0,
+            "durationMs": 147
+          },
+          {
+            "cut": "after-commit",
+            "step": 2,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 2,
+              "writes": 2,
+              "queued": 0,
+              "refused": 0
+            },
+            "status": "done",
+            "reason": "verified",
+            "completed": 2,
+            "recoveryPrompts": 0,
+            "durationMs": 123
+          },
+          {
+            "cut": "late-takeover",
+            "step": 2,
+            "crash": {
+              "exitCode": null,
+              "signal": "SIGKILL"
+            },
+            "after": {
+              "attempts": 2,
+              "writes": 1,
+              "queued": 0,
+              "refused": 1
+            },
+            "status": "pending",
+            "reason": "owner-changed",
+            "completed": 1,
+            "recoveryPrompts": 0,
+            "durationMs": 153
+          }
+        ]
+      }
+    },
+    {
+      "command": "node --test --test-concurrency=1 test/handoff*.test.js test/flow-review.test.js test/verification.test.js test/batch-verification.test.js",
+      "exitCode": 0,
+      "stdoutIndex": 2,
+      "summary": {
+        "tests": 79,
+        "pass": 79,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 4201.5397
+      }
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "stdoutIndex": 3,
+      "summary": {}
+    }
+  ],
+  "packing": {
+    "command": "npm pack --dry-run --json --offline --ignore-scripts",
+    "exitCode": 0,
+    "allSevenFilesIncluded": true,
+    "frozenFingerprintsMatch": true
+  }
+}

@@ -1,0 +1,53 @@
+{
+ "mode": "isolated-in-memory-adapter",
+ "rows": [
+  {
+   "prior": {
+    "variant": "same-value",
+    "status": "done",
+    "reason": "no-differences",
+    "extraWrites": 0,
+    "extraApprovals": 0
+   },
+   "current": {
+    "variant": "same-value",
+    "status": "blocked",
+    "reason": "document-pending",
+    "extraWrites": 0,
+    "extraApprovals": 0
+   }
+  },
+  {
+   "prior": {
+    "variant": "changed-value",
+    "status": "pending",
+    "reason": "missing-receipt",
+    "extraWrites": 1,
+    "extraApprovals": 1
+   },
+   "current": {
+    "variant": "changed-value",
+    "status": "blocked",
+    "reason": "document-pending",
+    "extraWrites": 0,
+    "extraApprovals": 0
+   }
+  },
+  {
+   "prior": {
+    "variant": "binding-refresh",
+    "status": "pending",
+    "reason": "missing-receipt",
+    "extraWrites": 1,
+    "extraApprovals": 1
+   },
+   "current": {
+    "variant": "binding-refresh",
+    "status": "blocked",
+    "reason": "document-pending",
+    "extraWrites": 0,
+    "extraApprovals": 0
+   }
+  }
+ ]
+}

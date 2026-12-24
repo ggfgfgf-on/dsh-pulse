@@ -1,0 +1,214 @@
+{
+ "schema": 1,
+ "developmentOnly": true,
+ "base": "1219dc40eb3fdaaa232b84c3a107a11b8c87e5a4",
+ "candidate": "0.3.0-preview.9",
+ "publicBaseline": "0.3.0-preview.8",
+ "previous": {
+  "name": "Pulse-58-dev-evidence.zip",
+  "sha256": "462c31f32b24bd72e97cb671501c864d550f338eefa30337fadaef092293175e",
+  "programFiles": 278,
+  "updated": [
+   ".gitignore",
+   "GUIDE.zh.md",
+   "PROGRESS.zh.md",
+   "README.md",
+   "SECURITY.md",
+   "experiments/README.md",
+   "index.js",
+   "native/Studio.cs",
+   "package-lock.json",
+   "package.json",
+   "test/AdvisorCheck.cs"
+  ]
+ },
+ "sha256": {
+  ".gitignore": "aa750a4bde9b9a5283ee786ed3bb2a8a293f30572769a2fe7e2bcd87f5c38eaf",
+  "GUIDE.zh.md": "65504f3346dd20fc2f99d79567f30cd0494a51b906e0875b42add2380d822d0e",
+  "MODELS.zh.md": "b102ea4fb1d8d8031a589dd6d90eb3fff3897533a8915f3fc673e2173f859176",
+  "PROGRESS.zh.md": "06e9be3b52ef3470ffdcdab0fca2374d1dd288fc8344d8f2a3fa17927c2b089a",
+  "README.md": "082d1ad89582fa26341ff61d3b63ec9790e9bb27ba2b4dc8330ecc2208263716",
+  "SECURITY.md": "0cc673a08d271cd420ee4fdfc69b1be832307f3c450e9e13c5713bf0016c7fa5",
+  "authoring/runtime/catalog.json": "68e615b5751340b1ad06f0fe0f83e477081c9ff26df99548c6c6b1cd7558b4c9",
+  "authoring/runtime/clock.js": "b40d7d9874927d15031bafa42ed13a22c29f45cd0358e0df74e0cc3a35dfee4b",
+  "authoring/runtime/engine.py": "40681dd489dfc7e84092616c564fba7300c3b67f8aefcfa426198c0b868ddd1d",
+  "authoring/runtime/pack.mjs": "941f0d8676e720ab7008a7c1c1ad352bf065be324d64c71f70915fe72db70b86",
+  "authoring/runtime/process.js": "89e39019c59f4fec6ed9926fd15466664f1e0a35640d7a602d764c76d4cbfddf",
+  "authoring/runtime/worker.py": "34cc56760681a5081d3e3e101c5d3d1d77c86d7697a5e489220c68fdaa4a5a7f",
+  "experiments/README.md": "bbc50179346bc6c9e971fb72ba481784ffc38e0402a87ff48bfb0ea207712984",
+  "experiments/live-models/PROTOCOL.zh.md": "29e0dc616a5278c5f3a7edcd15883c3544873b569fe27f9359dd510a944e6f91",
+  "experiments/live-models/README.md": "a609654ccda7edcc263abe727c9405d354af397fe8beaae0a4bb76a78bc1e6a4",
+  "experiments/live-models/audit.py": "4d5f4377930d929695b460bdd03ce6e86ce46690311776dc311b3026fc833a44",
+  "experiments/live-models/build-pack.py": "c7d16db8e1a25ad343a5a944067bfa9ffa9128b3dde9c85bbe03caa843e6b759",
+  "experiments/live-models/dsh-host.mjs": "61ab1054b6b1b397b1c85ed9a8e2a2dce5db1940936f66be19edb98f4d859d7f",
+  "experiments/live-models/host.mjs": "2b5ddba728005fc2c83ad9d934c774268f133dee86c658f18bd55238a1864c47",
+  "experiments/live-models/model-host.mjs": "747345ccb9dd9002ec18ae40c98da2fd8d5bcb48c969a448be45bdcfb0561518",
+  "experiments/live-models/pack-windows.py": "ed370b8ac7404a0c7e19387fb15da929d80c622fe40a3a9d7047b7bb54d2a5ea",
+  "experiments/live-models/paired.py": "fa1c3863bcc82be18aaf69f99fbd22fe8a1e77c03f626e494ae4caaa4dbdbcf3",
+  "experiments/live-models/panel.mjs": "e0a1a8563ca4b0c157c4775d4f5c12c1040ae4de5c8dda113d11ac5835a59274",
+  "experiments/live-models/parity.py": "d2bde72b2e0a3d9a2074ee77d2d4a335ac122b5f8a0363ad22c5bd8fe7e31a0d",
+  "experiments/live-models/smoke.mjs": "3b9af64f289b72a765587b838b2cbde34bc104342f2cb56d701f81c4a0c2d225",
+  "index.js": "fbe80f97b6747b4a3b974a4e462bd4626c50110e9bf674fe5ae3ccd3a7c27fd0",
+  "native/Studio.cs": "6f9332fa4bcd7d1c5e6a4bef4e92eec944310fb361f66bf51867602613f18f38",
+  "package-lock.json": "50f33847ab857a1c3822bfce2ce79ae6dcdec68fbd29f6d52fa1bd28873966c2",
+  "package.json": "61cdb10605090d83ecaa1e7d240ecda05dc6991e0f02e50344dc81fa98f69364",
+  "results/live-models-dev/accepted-cpu.json": "258919571c21cf8a496c03cf24e3d841a03577f022e5113c17527bcb27bf55d3",
+  "results/live-models-dev/accepted-cuda.json": "ec9880808c402eec6a5789d6f28026ce2a75a416ab0824ecaa189b0a0ccd895b",
+  "results/live-models-dev/audit.json": "eb43b3cc4af2f6236bf068510571be5987dc905fe72c01fedbea8aef5362dd63",
+  "results/live-models-dev/paired.json": "2adef751fba2b8fd51a63a350768c732b8994f9f3c25b5cad11ef0cff9ef5b2b",
+  "results/live-models-dev/panel-cpu.json": "379d7803b1ecbe23a0a6396a3e70005d0ad42069158da9b093adb765cab23907",
+  "results/live-models-dev/panel-cuda.json": "c4a97abed78706c9bb4f008d2af8433ab337fc1fcc856c3f1485271bbd270102",
+  "results/live-models-dev/parity-cpu.json": "19ff85d9b00bf4fd0d5ab4294fbfd19aaebf15705c299dbd8adf103e8c2ba430",
+  "results/live-models-dev/parity-cuda.json": "f541173c87167198f5dbd38a407a3f7fc05da5985094595408647d91827a8d46",
+  "test/AdvisorCheck.cs": "416b4ebf7169e1dea65acf9cd0b7a16c0d6693771841d673c20d4c56e63400c0",
+  "test/model-clock.test.js": "f2ccafea88157358a1d837c663e51456c507777e2d42048ca5036778d4eab330"
+ },
+ "windows": {
+  "name": "dsh-pulse-0.3.0-preview.9-windows-x64.zip",
+  "bytes": 8190699,
+  "files": 1172,
+  "sha256": "bb89b52248adc2a5564aaa40b954451ca170627909c2f2f23a620a8a02c06178"
+ },
+ "component": {
+  "name": "Pulse-models-v1.zip",
+  "sha256": "bc8c077a68855e332b89dd1d8695d2b3d9d003f642ca4645738c818c9f2ea8eb",
+  "bytes": 6025873,
+  "files": 54
+ },
+ "commands": [
+  {
+   "command": "node --test --test-concurrency=1 test/model-clock.test.js test/distribution.test.js",
+   "exitCode": 0,
+   "tests": 15,
+   "pass": 15,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 335.3361
+  },
+  {
+   "command": "npm test",
+   "exitCode": 0,
+   "tests": 446,
+   "pass": 446,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 31828.5356
+  },
+  {
+   "command": "npm run verify:package",
+   "exitCode": 0,
+   "tests": 446,
+   "pass": 446,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "durationMs": 32538.2429,
+   "packaging": {
+    "files": 280,
+    "cleanInstall": true,
+    "stagedUpgrade": true,
+    "sourceRollback": true,
+    "hostProfileChanged": false
+   }
+  },
+  {
+   "command": "python -I -B check-kit.py",
+   "exitCode": 0,
+   "files": 1172,
+   "sha256": "bb89b52248adc2a5564aaa40b954451ca170627909c2f2f23a620a8a02c06178",
+   "host": {
+    "dsh": "0.3.0-rc.2",
+    "tools": 5,
+    "opens": 1,
+    "frames": 11,
+    "switched": true,
+    "off": true,
+    "close": true,
+    "privateProfile": false,
+    "modelReplies": 8,
+    "fixedReplies": 3
+   },
+   "tests": {
+    "tests": 446,
+    "pass": 446,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "panel": [
+    "gru cpu 61 44 40 4 487.7 0",
+    "hybrid cpu 61 44 40 4 491.9 0"
+   ],
+   "defaultApply": {
+    "defaultApply": true,
+    "tools": 5,
+    "installed": true,
+    "openedPanel": false
+   },
+   "offApply": {
+    "defaultApply": true,
+    "tools": 5,
+    "installed": false,
+    "openedPanel": false
+   },
+   "installed": true,
+   "off": true,
+   "rollback": true,
+   "corruptRejected": true,
+   "hashesAfter": true
+  },
+  {
+   "command": "python -I -B experiments/live-models/parity.py ../pulse-research-release/dev59/Pulse-models-v1.zip",
+   "exitCode": 0,
+   "routes": 13
+  },
+  {
+   "command": "python -I -B experiments/live-models/parity.py ../pulse-research-release/dev59/Pulse-models-v1.zip --device cuda",
+   "exitCode": 0,
+   "routes": 13
+  },
+  {
+   "command": "node experiments/live-models/panel.mjs ../pulse-research-release/dev59/Pulse-models-v1.zip all cpu record",
+   "exitCode": 0,
+   "frames": 799,
+   "applied": 575,
+   "adopted": 448
+  },
+  {
+   "command": "node experiments/live-models/panel.mjs ../pulse-research-release/dev59/Pulse-models-v1.zip all cuda record",
+   "exitCode": 0,
+   "frames": 1150,
+   "applied": 773,
+   "adopted": 609
+  },
+  {
+   "command": "python -I -B experiments/live-models/paired.py ../pulse-research-release/dev59/Pulse-models-v1.zip --record",
+   "exitCode": 0,
+   "groups": 48,
+   "eventCount": 168
+  },
+  {
+   "command": "python -I -B experiments/live-models/audit.py",
+   "exitCode": 0,
+   "mutations": 18
+  }
+ ],
+ "inputs": {
+  "accepted-cpu": "258919571c21cf8a496c03cf24e3d841a03577f022e5113c17527bcb27bf55d3",
+  "accepted-cuda": "ec9880808c402eec6a5789d6f28026ce2a75a416ab0824ecaa189b0a0ccd895b",
+  "parity-cpu": "19ff85d9b00bf4fd0d5ab4294fbfd19aaebf15705c299dbd8adf103e8c2ba430",
+  "parity-cuda": "f541173c87167198f5dbd38a407a3f7fc05da5985094595408647d91827a8d46",
+  "paired": "2adef751fba2b8fd51a63a350768c732b8994f9f3c25b5cad11ef0cff9ef5b2b"
+ },
+ "notes": [
+  "Initial panel-*.json files were collected before per-sequence confirmation matching. Only accepted-*.json are scored.",
+  "The default apply path was checked with and without the component in the unpacked Windows ZIP. The frame-injection test uses an isolated host and a test panel; native preview tests use a separate real WinForms child.",
+  "End-to-end production workload, microphone and independent machine installs were not tested."
+ ]
+}

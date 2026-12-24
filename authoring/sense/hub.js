@@ -16,7 +16,7 @@ const guide=[
   "lastVerificationFailure is a short-lived diagnostic {code,stage} for a previous interrupted user check or null. Never infer success, failure or permission to resubmit from it.",
   "event: sound activity, visual motion or a label/state change. unpaired-event means sound evidence without a matching trigger; incomplete means a missing or interrupted stream. audioHistory.current describes the last block only; see coverage for window gaps.",
   "Each grant is consumed once: sample, pulse_skill watch/review or for a structure source pulse_chain review/practice. Unknown target? Sample to obtain key/instance/role, then renew; stop if no stable instance.",
-  "replay: input:{frames:[{atMs,text?,vision?:16 normalized luminances,structure?:{stage,pending?,count?},pcm16?:base64 16 kHz LE,stereo?,origin?:mic|app|mix,receivedMs?}],spacingMm?,frontDegrees?}. At most 3 s. Use fixed, auto or discover. Optional input.cell (1..16) is for auto only. Only use timing advice for sampling, never as a target or identity. Replay is never live. This edition has no classifier or voiceHint models.",
+  "replay: input:{frames:[{atMs,text?,vision?:16 normalized luminances,structure?:{stage,pending?,count?},pcm16?:base64 16 kHz LE,stereo?,origin?:mic|app|mix,receivedMs?}],spacingMm?,frontDegrees?}. At most 3 s. Use fixed, auto, discover or predict (local repeating visual edges only). Optional input.cell (1..16) is for auto only. Only use timing advice for sampling, never as a target or identity. Replay is never live. This edition has no classifier or voiceHint models.",
   "Optional mic pair=100 front=20 (replay: stereo mic, spacingMm:100, frontDegrees:20): 80–300 mm, half-angle 10–45 degrees. Use mode window. audioHistory.front cannot distinguish front from rear. Uncertain or off-axis clips withhold optional native interpretation. Never infer a speaker or trigger an action.",
   "For mono mic replay only, optional reference16 in every audio frame is aligned PCM16 of the same length. echo.overlapCandidate is not speech recognition. ambiguous means nearby events cannot be uniquely paired.",
   "For speech output the user enables one message with /pulse voice, then speak with plain text. It does not authorize audio capture."
@@ -29,7 +29,7 @@ export function senseTool(execute){
       action:{type:"string",enum:["list","sample","replay","speak"]},source:{type:"string"},
       mode:{type:"string",enum:["once","event","window"]},durationMs:{type:"integer"},
       channels:{type:"array",items:{type:"string",enum:["text","vision","structure","audio"]}},
-      input:{type:"object"},policy:{type:"string",enum:["fixed","auto","discover"]},
+      input:{type:"object"},policy:{type:"string",enum:["fixed","auto","discover","predict"]},
       native:{type:"boolean"},text:{type:"string"}
     }},
     output:{schema:{type:"object"},render:(_,v)=>[{type:"text",text:JSON.stringify(v)}]},

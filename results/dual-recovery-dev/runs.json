@@ -1,0 +1,3547 @@
+{
+ "schema": 1,
+ "versions": {
+  "ready": true,
+  "excel": "16.0",
+  "word": "16.0"
+ },
+ "fixtureOnly": true,
+ "smoke": false,
+ "sourceHashes": {
+  "authoring/file-witness.js": "e3f2dda246f8e5bd1bba47b0c9658e105ca09f7baa18b7a7360944db19e9ef5c",
+  "authoring/recover-document.js": "28962ddc6b974ff8d7ac3977c3f02839569fc054eb8f04a7784ef5f3b029e3dd",
+  "authoring/handoff.js": "4ac525f5ede0393b6236316247556f7e87c97a2f5f5ee5d868d8aa3ec4b3532d",
+  "authoring/handoff-ledger.js": "bc91c2d5919556f862d82000ecb6449737f20257324815672655cbc32028a61c",
+  "authoring/save-guard.js": "20413d33d50fd16608fb2aa5b2d2278686b65be1ae27973e1371d1b2c01efbc9",
+  "authoring/sense/structured.js": "94c83add832a5a0a79c1981353cd70baf655e4d851f07900e0be94c2cc2376e8",
+  "experiments/save-gap/GapOffice.cs": "41820c868f0cc30bd88fb03320069508a89d47d15585256f95cfafd76188cff9",
+  "experiments/save-gap/office.py": "de72cef1e2bd27eb1289e5a370ecf43cd7537fdd37320834cdadaf0f6f406598",
+  "experiments/flow/office.py": "844cfb3ea70d1ac0cc3f6d0a82d9b7585a46e85f795e97dded5ba68cc0b25f83",
+  "package-lock.json": "e4fc7915ee6b8ad36b94746efc7204f98598992e82d872ede26d67b4bee55767",
+  "experiments/dual-recovery/worker.mjs": "2ea4419e9514a7d91663c3e226ff7bec28315aa5f1e1b48469996922797f5ec6",
+  "experiments/dual-recovery/run.py": "1c121872f82e13c75cf08ee1ef5caac4c5c1d3ec3658208cedf91a97ed8480cb",
+  "experiments/dual-recovery/PROTOCOL.zh.md": "6abbd95044f99ca78f81704fb22d097a603f238725b9e4b3342d7be4d401258b"
+ },
+ "rows": [
+  {
+   "serial": 1,
+   "app": "excel",
+   "layout": "A",
+   "case": "lost",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 432.768
+    },
+    {
+     "phase": "saved",
+     "ms": 592.244,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 594.296,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "both-exited",
+     "ms": 599.037,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 661.353,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 829.861,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "aliases",
+     "ms": 839.111,
+     "link": "unrecognized-file",
+     "renamed": "unrecognized-file",
+     "copy": "unrecognized-file",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 843.379,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 845.849,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 848.635,
+     "outcome": {
+      "blocked": "unrecognized-file"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 850.044,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 864.775,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 2,
+   "app": "excel",
+   "layout": "A",
+   "case": "delayed",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 274.729
+    },
+    {
+     "phase": "saved",
+     "ms": 345.286,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 351.048,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 355.691,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 415.728,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 583.048,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 596.701,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 600.843,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 607.663,
+     "reads": 1,
+     "queries": 1,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 610.697,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 618.203,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 638.564,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 3,
+   "app": "excel",
+   "layout": "A",
+   "case": "published",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 293.57
+    },
+    {
+     "phase": "saved",
+     "ms": 366.063,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 374.037,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 379.001,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 441.592,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 645.711,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 661.871,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 666.456,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 679.669,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 680.085,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 684.376,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 701.564,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 4,
+   "app": "excel",
+   "layout": "A",
+   "case": "takeover",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 286.205
+    },
+    {
+     "phase": "saved",
+     "ms": 362.125,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 367.524,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 371.827,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 432.994,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 602.247,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 615.351,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 622.355,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 625.167,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 627.425,
+     "outcome": {
+      "blocked": "binding-changed"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 628.722,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 645.799,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 5,
+   "app": "excel",
+   "layout": "B",
+   "case": "lost",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 275.869
+    },
+    {
+     "phase": "saved",
+     "ms": 346.038,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 348.029,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "both-exited",
+     "ms": 352.415,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 415.095,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 590.316,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "aliases",
+     "ms": 600.991,
+     "link": "unrecognized-file",
+     "renamed": "unrecognized-file",
+     "copy": "unrecognized-file",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 606.211,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 609.227,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 611.592,
+     "outcome": {
+      "blocked": "unrecognized-file"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 613.122,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 631.585,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 6,
+   "app": "excel",
+   "layout": "B",
+   "case": "delayed",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 280.002
+    },
+    {
+     "phase": "saved",
+     "ms": 355.635,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 361.707,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 366.412,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 437.063,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 613.561,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 628.597,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 633.489,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 641.175,
+     "reads": 1,
+     "queries": 1,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 644.351,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 651.456,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 667.302,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 7,
+   "app": "excel",
+   "layout": "B",
+   "case": "published",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 282.995
+    },
+    {
+     "phase": "saved",
+     "ms": 361.189,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 370.094,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 374.824,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 436.598,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 610.165,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 624.889,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 629.274,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 643.145,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 643.542,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 647.852,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 664.153,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 8,
+   "app": "excel",
+   "layout": "B",
+   "case": "takeover",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 279.591
+    },
+    {
+     "phase": "saved",
+     "ms": 352.123,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 358.256,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 369.633,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 432.644,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 601.915,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 615.898,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 622.684,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 625.44,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 628.206,
+     "outcome": {
+      "blocked": "binding-changed"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 629.478,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 645.759,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 9,
+   "app": "word",
+   "layout": "A",
+   "case": "lost",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 584.327
+    },
+    {
+     "phase": "saved",
+     "ms": 1081.825,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 1083.907,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "both-exited",
+     "ms": 1088.974,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 1175.421,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 1345.522,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "aliases",
+     "ms": 1354.906,
+     "link": "unrecognized-file",
+     "renamed": "unrecognized-file",
+     "copy": "unrecognized-file",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 1359.392,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 1362.047,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 1364.276,
+     "outcome": {
+      "blocked": "unrecognized-file"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 1365.562,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 1380.598,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 10,
+   "app": "word",
+   "layout": "A",
+   "case": "delayed",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 319.904
+    },
+    {
+     "phase": "saved",
+     "ms": 501.932,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 507.822,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 513.019,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 628.029,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 808.532,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 821.032,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 825.324,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 832.603,
+     "reads": 1,
+     "queries": 1,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 835.492,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 842.676,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 858.961,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 11,
+   "app": "word",
+   "layout": "A",
+   "case": "published",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 303.533
+    },
+    {
+     "phase": "saved",
+     "ms": 430.882,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 440.117,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 444.869,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 527.403,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 696.254,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 710.38,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 714.764,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 727.134,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 727.51,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 731.569,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 747.539,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 12,
+   "app": "word",
+   "layout": "A",
+   "case": "takeover",
+   "initial": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "old2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "reopened": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "final": [
+    [
+     "key",
+     "instance",
+     "guard",
+     "check",
+     "value"
+    ],
+    [
+     "K2",
+     "R2",
+     "retain2",
+     "line2",
+     "saved2"
+    ],
+    [
+     "K3",
+     "R3",
+     "retain3",
+     "line3",
+     "old3"
+    ],
+    [
+     "K1",
+     "R1",
+     "retain1",
+     "line1",
+     "old1"
+    ],
+    [
+     "K4",
+     "R4",
+     "retain4",
+     "line4",
+     "old4"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 329.165
+    },
+    {
+     "phase": "saved",
+     "ms": 483.038,
+     "row": 2,
+     "column": 5,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 489.411,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 495.29,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 593.893,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 760.995,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 775.515,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 782.75,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 785.597,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 788.038,
+     "outcome": {
+      "blocked": "binding-changed"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 789.459,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 805.692,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 13,
+   "app": "word",
+   "layout": "B",
+   "case": "lost",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 332.112
+    },
+    {
+     "phase": "saved",
+     "ms": 454.075,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 456.002,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "both-exited",
+     "ms": 460.186,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 554.398,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 723.332,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    },
+    {
+     "phase": "aliases",
+     "ms": 731.331,
+     "link": "unrecognized-file",
+     "renamed": "unrecognized-file",
+     "copy": "unrecognized-file",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 735.683,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 738.747,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 740.967,
+     "outcome": {
+      "blocked": "unrecognized-file"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 742.23,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "identity-unresolved",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 756.663,
+     "controller": "intent",
+     "witness": "accepted",
+     "sealed": false
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 14,
+   "app": "word",
+   "layout": "B",
+   "case": "delayed",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 321.656
+    },
+    {
+     "phase": "saved",
+     "ms": 447.097,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 453.16,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 458.192,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 554.312,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 720.939,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 735.391,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 739.638,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 747.163,
+     "reads": 1,
+     "queries": 1,
+     "result": {
+      "status": "pending",
+      "reason": "missing-receipt",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 750.651,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 757.45,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 773.044,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 15,
+   "app": "word",
+   "layout": "B",
+   "case": "published",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 333.569
+    },
+    {
+     "phase": "saved",
+     "ms": 453.591,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 462.587,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 467.141,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 555.015,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 723.865,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "published",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 737.954,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 742.235,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 753.781,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 754.223,
+     "outcome": {
+      "published": true
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 758.491,
+     "reads": 2,
+     "queries": 1,
+     "result": {
+      "status": "done",
+      "reason": "verified",
+      "completed": 1,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 774.934,
+     "controller": "applied",
+     "witness": "published",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  },
+  {
+   "serial": 16,
+   "app": "word",
+   "layout": "B",
+   "case": "takeover",
+   "initial": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "old2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "reopened": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "final": [
+    [
+     "check",
+     "value",
+     "instance",
+     "key",
+     "guard"
+    ],
+    [
+     "line4",
+     "old4",
+     "R4",
+     "K4",
+     "retain4"
+    ],
+    [
+     "line1",
+     "old1",
+     "R1",
+     "K1",
+     "retain1"
+    ],
+    [
+     "line3",
+     "old3",
+     "R3",
+     "K3",
+     "retain3"
+    ],
+    [
+     "line2",
+     "saved2",
+     "R2",
+     "K2",
+     "retain2"
+    ]
+   ],
+   "trace": [
+    {
+     "phase": "reserved",
+     "ms": 306.901
+    },
+    {
+     "phase": "saved",
+     "ms": 434.82,
+     "row": 5,
+     "column": 2,
+     "changedObject": true
+    },
+    {
+     "phase": "before-kill",
+     "ms": 440.467,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "both-exited",
+     "ms": 445.763,
+     "exitCodes": [
+      1,
+      1
+     ]
+    },
+    {
+     "phase": "native-reopen",
+     "ms": 547.805,
+     "sameLink": true
+    },
+    {
+     "phase": "new-pair",
+     "ms": 721.066,
+     "fresh": true,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    },
+    {
+     "phase": "aliases",
+     "ms": 733.95,
+     "link": "matched",
+     "renamed": "matched",
+     "copy": "path-replaced",
+     "copyEqual": true,
+     "copyDistinct": true
+    },
+    {
+     "phase": "renamed-job",
+     "ms": 741.804,
+     "result": {
+      "status": "blocked",
+      "reason": "document-pending",
+      "completed": 0,
+      "total": 0,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "initial-check",
+     "ms": 745.228,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "release",
+     "ms": 747.718,
+     "outcome": {
+      "blocked": "binding-changed"
+     }
+    },
+    {
+     "phase": "final-check",
+     "ms": 749.211,
+     "reads": 0,
+     "queries": 0,
+     "result": {
+      "status": "pending",
+      "reason": "owner-changed",
+      "completed": 0,
+      "total": 1,
+      "dispatched": false
+     }
+    },
+    {
+     "phase": "final",
+     "ms": 766.283,
+     "controller": "intent",
+     "witness": "saved",
+     "sealed": true
+    }
+   ],
+   "approvals": 1,
+   "dispatches": 1
+  }
+ ]
+}

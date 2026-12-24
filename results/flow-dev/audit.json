@@ -1,0 +1,86 @@
+{
+ "runs": 4,
+ "saved": 24,
+ "unchangedChecks": 2136,
+ "suppressed": 16,
+ "crashes": 4,
+ "undispatchedRecoveries": 4,
+ "replayCases": 40,
+ "reviewsAllowed": 4,
+ "mutationsRejected": 18,
+ "measurements": {
+  "wallMs": {
+   "min": 10844.899,
+   "median": 12997.601,
+   "max": 13111.665,
+   "n": 4
+  },
+  "cpuMs": {
+   "min": 204,
+   "median": 258.5,
+   "max": 547,
+   "n": 4
+  },
+  "peakRssKiB": {
+   "min": 86748,
+   "median": 86868.0,
+   "max": 88124,
+   "n": 4
+  }
+ },
+ "phaseMs": {
+  "excel-word": {
+   "min": 582.277,
+   "median": 608.167,
+   "max": 629.553,
+   "n": 4
+  },
+  "negative-controls": {
+   "min": 31.395,
+   "median": 35.349,
+   "max": 38.59,
+   "n": 4
+  },
+  "change-instruction": {
+   "min": 174.568,
+   "median": 185.703,
+   "max": 199.698,
+   "n": 4
+  },
+  "reordered-page-excel": {
+   "min": 347.347,
+   "median": 356.81,
+   "max": 385.364,
+   "n": 4
+  },
+  "crash-recovery": {
+   "min": 401.232,
+   "median": 425.502,
+   "max": 432.234,
+   "n": 4
+  },
+  "two-books-word": {
+   "min": 497.237,
+   "median": 501.954,
+   "max": 506.504,
+   "n": 4
+  }
+ },
+ "saveMs": {
+  "min": 147.562,
+  "median": 210.046,
+  "max": 605.652,
+  "n": 24
+ },
+ "stopMs": {
+  "min": 5.276,
+  "median": 5.469,
+  "max": 5.991,
+  "n": 4
+ },
+ "artifacts": {
+  "runs.json": "18e63923ed87f9fb7bd0f100716296ff250adb564cbcbe9a622e98fc523975ba",
+  "replay.json": "af6b572baebd1d90beccc3b93e4b54eac59c32e3758ee4c9d03ac16979ed08e7",
+  "replay.mjs": "d491234fedad9f669ce5d94b5e30a249cd9b530d2434aa3b1f01ca791c34e7a5"
+ }
+}

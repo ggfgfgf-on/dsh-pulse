@@ -1,5 +1,6 @@
 import {AutoClock} from "./auto-clock.js"
 import {DiscoveryClock} from "./discovery.js"
+import {PredictClock} from "./predict-clock.js"
 import {now} from "./native.js"
 
 const safeInterval=work=>Math.min(160,Math.max(80,Math.ceil(2*(Number.isFinite(work)?work:0))))
@@ -9,9 +10,10 @@ const reason={scene:"场景变化，重新寻找",searching:"未找到稳定反�
   unlinked:"未发现稳定关联，已用固定节拍，可检查关注格",unrelated:"提示缺少局部变化",ambiguous:"有多个周期候选",
   acquiring:"正在校准",layout:"画面不匹配",phase:"失去周期",timing:"读数超时",
   locked:"已跟上周期",event:"已提前更新",regular:"常规更新",late:"读数迟到",
-  missing:"模型不可用",reset:"等待新帧",failed:"计算失败",gap:"采样中断"}
+  forecast:"按局部亮度变化预测下次采样",missing:"模型不可用",reset:"等待新帧",failed:"计算失败",gap:"采样中断"}
 
 export function optionalClock(policy,cell){
+  if(policy==="predict")return new PredictClock()
   if(policy==="discover")return new DiscoveryClock()
   if(policy==="auto")return new AutoClock(cell)
   throw Error("Unsupported sampling clock")
@@ -19,6 +21,7 @@ export function optionalClock(policy,cell){
 
 export function samplingCatalog(){
   return [
+    {policy:"predict",available:true,use:"panel+replay",fallbackMs:80,requires:"one recurring local luminance edge, four observations"},
     {policy:"discover",available:true,use:"panel+replay",fallbackMs:80,cell:"estimated from recent frames; not an action target"},
     {policy:"auto",available:true,use:"panel+replay",fallbackMs:80,cell:"1..16, default center four",eventAvailable:false}
   ]
@@ -48,14 +51,15 @@ export function previewAdvisor(policy,send,clockNow=now,cell){
       }
       if(policy==="discover"){selected=out?.cell??null;confirm=out?.confirm??0}
       n++
-      if(out?.route==="periodic")followed++
+      if(out?.route==="periodic"||out?.route==="forecast")followed++
       if(!out||out.fallback)fallbacks++
       const interval=out?.fallback||!out?safeInterval(m.workMs):out.interval
       send({kind:"period",id:epoch,seq:last,interval})
       return {interval,reason:why,fallback:!out||out.fallback,boost:!!out?.boost,
-        ...(policy==="discover"?{route:out?.route??"fixed",cell:selected,confirm,periodMs:out?.periodMs}:policy==="auto"?{route:out?.route??"fixed",periodMs:out?.periodMs}:{} )}
+        ...(policy==="discover"?{route:out?.route??"fixed",cell:selected,confirm,periodMs:out?.periodMs}:policy==="predict"?{route:out?.route??"fixed",periodMs:out?.periodMs}:policy==="auto"?{route:out?.route??"fixed",periodMs:out?.periodMs}:{} )}
     },
     describe(inspecting=false){
+      if(policy==="predict")return `局部变化预测 · ${reason[why]??"等待观察"} · 累计 ${n} / 预测 ${followed} / 固定 ${fallbacks}`
       if(policy==="discover"){
         let message=reason[why]
         if(!n||why==="reset")message="请先选窗并预览，等待读取新画面"

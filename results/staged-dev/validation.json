@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "base": "1219dc40eb3fdaaa232b84c3a107a11b8c87e5a4",
+  "worktree": "dsh-pulse-github",
+  "published": false,
+  "hostInstalled": false,
+  "scope": "Local development candidate; isolated Windows fixtures. No native business receipts, real microphone or physical second device. Source-directory swap only. Research weights loaded separately, not bundled.",
+  "stdout": "stdout.json",
+  "runs": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "stdoutIndex": 0,
+      "summary": {
+        "tests": 386,
+        "pass": 386,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 29999.0884
+      }
+    },
+    {
+      "command": "npm run verify:package",
+      "exitCode": 0,
+      "stdoutIndex": 1,
+      "summary": {
+        "tests": 386,
+        "pass": 386,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 31677.6989,
+        "files": 218,
+        "cleanInstall": true,
+        "stagedUpgrade": true,
+        "sourceRollback": true,
+        "hostProfileChanged": false
+      }
+    },
+    {
+      "command": "node --test --test-concurrency=1 test/batch-verification.test.js test/verification.test.js",
+      "exitCode": 0,
+      "stdoutIndex": 2,
+      "summary": {
+        "tests": 53,
+        "pass": 53,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 2841.7004
+      }
+    },
+    {
+      "command": "python -I -B experiments/office/audit.py --isolated-office",
+      "exitCode": 0,
+      "stdoutIndex": 3,
+      "summary": {
+        "isolated": true,
+        "nativeBusinessReceipt": false,
+        "ready": true,
+        "excel": "16.0",
+        "word": "16.0",
+        "saves": 8,
+        "sideCells": 568,
+        "reconciled": 2,
+        "interruptions": 3,
+        "blocked": 1,
+        "preDispatchCrashBlocked": 1,
+        "wrongReceiptBlocked": 1,
+        "durationMs": 15250
+      }
+    },
+    {
+      "command": "node bridge.js --fields",
+      "exitCode": 0,
+      "stdoutIndex": 4,
+      "summary": {
+        "fields": 2,
+        "crossWindow": true,
+        "skippedDriftBlocked": true,
+        "cancelledPinSpent": true,
+        "staleBlocked": true,
+        "duplicateBlocked": true,
+        "sideField": true,
+        "localSelection": true,
+        "interruptText": true
+      }
+    },
+    {
+      "command": "node experiments/batch-clocks.mjs",
+      "exitCode": 0,
+      "stdoutIndex": 5,
+      "summary": {
+        "kind": "same-machine-workers",
+        "checks": 100,
+        "clockJumpsRejected": 1,
+        "repeatsRejected": 1,
+        "realDevices": 0
+      }
+    },
+    {
+      "command": "node experiments/predict.mjs",
+      "exitCode": 0,
+      "stdoutIndex": 6,
+      "summary": {
+        "mode": "synthetic-grid",
+        "holdout": false,
+        "pairs": 336,
+        "events": 39984,
+        "fixed": 31442,
+        "candidate": 31465,
+        "fixedReads": 183216,
+        "candidateReads": 164878,
+        "guided": 73368,
+        "lossCases": []
+      }
+    },
+    {
+      "command": "node experiments/predict.mjs --holdout",
+      "exitCode": 0,
+      "stdoutIndex": 7,
+      "summary": {
+        "mode": "synthetic-grid",
+        "holdout": true,
+        "pairs": 240,
+        "events": 28560,
+        "fixed": 21148,
+        "candidate": 22266,
+        "fixedReads": 146304,
+        "candidateReads": 132434,
+        "guided": 44789,
+        "lossCases": []
+      }
+    },
+    {
+      "command": "python -I -B experiments/research/replay.py",
+      "exitCode": 0,
+      "stdoutIndex": 8,
+      "summary": {
+        "origin": "synthetic",
+        "seed": 17,
+        "tickMs": 16,
+        "readsPerRoute": 13,
+        "live": false,
+        "routes": {
+          "N09-ltc64": {
+            "ticks": [
+              0,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              23,
+              31,
+              39,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 9
+          },
+          "N09-cfc64": {
+            "ticks": [
+              0,
+              4,
+              6,
+              8,
+              10,
+              12,
+              16,
+              23,
+              31,
+              39,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 9
+          },
+          "N10-gdn64": {
+            "ticks": [
+              0,
+              4,
+              6,
+              8,
+              10,
+              12,
+              16,
+              23,
+              31,
+              39,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 9
+          },
+          "N11-gru64": {
+            "ticks": [
+              0,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15,
+              23,
+              31,
+              39,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 9
+          },
+          "N11-lstm64": {
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              15,
+              23,
+              31,
+              39,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 9
+          },
+          "N11-transformer64": {
+            "ticks": [
+              0,
+              6,
+              8,
+              10,
+              12,
+              14,
+              21,
+              28,
+              36,
+              41,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 8
+          },
+          "N12-sync": {
+            "ticks": [
+              0,
+              7,
+              11,
+              15,
+              19,
+              23,
+              27,
+              31,
+              35,
+              39,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 8
+          },
+          "N13-gate": {
+            "ticks": [
+              0,
+              7,
+              11,
+              15,
+              19,
+              23,
+              27,
+              31,
+              35,
+              39,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 8
+          },
+          "N14-value": {
+            "ticks": [
+              0,
+              7,
+              11,
+              15,
+              19,
+              24,
+              28,
+              35,
+              39,
+              43,
+              47,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 7
+          },
+          "N16-vision": {
+            "ticks": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              39,
+              45,
+              51,
+              55,
+              63
+            ],
+            "prefixDecisionsChecked": 7
+          },
+          "N17-world": {
+            "ticks": [
+              0,
+              5,
+              13,
+              18,
+              23,
+              27,
+              32,
+              37,
+              42,
+              47,
+              55,
+              59,
+              63
+            ],
+            "prefixDecisionsChecked": 6
+          },
+          "N20-filter": {
+            "ticks": [
+              0,
+              5,
+              12,
+              17,
+              22,
+              28,
+              33,
+              38,
+              42,
+              47,
+              52,
+              56,
+              63
+            ],
+            "prefixDecisionsChecked": 6
+          },
+          "N21-hybrid": {
+            "ticks": [
+              0,
+              5,
+              12,
+              14,
+              19,
+              24,
+              27,
+              29,
+              35,
+              42,
+              48,
+              56,
+              63
+            ],
+            "prefixDecisionsChecked": 8
+          }
+        }
+      }
+    },
+    {
+      "command": "python -I -B experiments/research/replay.py",
+      "exitCode": 0,
+      "stdoutIndex": 9,
+      "summary": {
+        "identicalToPrevious": true
+      }
+    },
+    {
+      "command": "npm run verify:experiments",
+      "exitCode": 0,
+      "stdoutIndex": 10,
+      "summary": {
+        "matched": true
+      }
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "stdoutIndex": 11,
+      "summary": {
+        "clean": true
+      }
+    }
+  ],
+  "sha256": {
+    "GUIDE.zh.md": "5fa862ef84d16a860fe4f59648bd418f293028b0809c5fb020e66e5e27a3dcb3",
+    "README.md": "25cc8b36f996b1379ce18f0a98f59f2f65d07afc2acdc2773a47b956b7bab74d",
+    "VERIFY.zh.md": "5f38c15e8a0cb68ceee2906a7779be100ef00c88e7ce883c5adfaf887dd8c2fa",
+    "authoring/sense/advisors.js": "98b1464d2e9f0bb899841c0d9673e417bf0f9abc0f59913f7bf94973c602ed3b",
+    "authoring/sense/hub.js": "8ca3faa42b6e4ca43d54ebed751939e63a4b312e61e1f47f1815b0faac9d1e8d",
+    "authoring/sense/timeline.js": "7dbb2a7708a74144301b5892d393fe68d75738ba2aca8d0fae482d369ff9bce1",
+    "authoring/sense/verification.js": "5c79a1ef7d93414f76a9dfdb57f980e7977f28e88063308cb7747800d833aa16",
+    "bridge.js": "0c27cbed7d8dd2a940cd516dfef0e7a7c7e3b383b2744b0dc369a8ce18159991",
+    "experiments/README.md": "6b9cc6defc8b83fcc6c55f7ff8bd9fa3b74cd635f0e409180c789f97cbd7cf8f",
+    "index.js": "2a688d2152dc1bbf3d359b1fa3e3aea2bfecc625ab204b4e871d38ed15c10a6f",
+    "native/Studio.cs": "d696eb20a6bba5195390227fa5a86f47119d974de3d88d8f30ce89fb3bd537f3",
+    "native/Window.cs": "73067630bce48f569a41e4fffaea1d9f3d23c82dc053f38f783db1c0cd55c167",
+    "package.json": "f7a9b751d951977d16a60d69d08038133f4c917c6df950cbb45a02a9237f0bd3",
+    "test/distribution.test.js": "47329dca38e35e0b3696bb1ea0891e3301637c22accec34f70011866159eccaa",
+    "authoring/sense/predict-clock.js": "05e7bd2e7152ca8f41e5c01e423827cdd12a19689e23d17cc3e3ab16dbdfd358",
+    "experiments/batch-clocks.mjs": "f1e12beed119189d45f1353b05d5229bb5d8f4da9a3bcdec1cb18df98b3e6c59",
+    "experiments/office/Fixture.cs": "7510083edc053f3f08c447b583cff1c335984a85fdcedf28c58223a5ed335003",
+    "experiments/office/audit.py": "50e564a56b2c977601de0396b089fe506049d22f1fd68d15811951fecfc4b2c2",
+    "experiments/package-check.mjs": "0184d2b0e842f37ed73023c4846af76eeb9d5458813da34e1651a483a2ba4b82",
+    "experiments/predict.mjs": "f6e455ac34b520044fcb8c74711442971e02942a873ade1ea1c03c00d2adca70",
+    "experiments/research/models.lock.json": "8caead519991c676119df4a6af6d1d6c7e55ed314e7491a5c3c0633a51171c89",
+    "experiments/research/replay.py": "7a3735c1048b473c8aeaa87c50fab08107ce38cfadcffff70fd7c547756b25cd",
+    "test/FieldCheck.cs": "49fa2305083d6a1f78b1267912eeab020d6072df1fbeb830f272bf9629cc55b7",
+    "test/batch-verification.test.js": "1cde6cf7f0d6e10c052617e8f5b7cca2cc19bbf80d13d51162b956bb922f2cb2",
+    "test/predict-clock.test.js": "c970ea5d6019fa914f689ab26fbf4bcc7a38fd399de00bcc391d2035ae3c9329"
+  }
+}
