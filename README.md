@@ -1,4 +1,14 @@
-# Pulse Research｜第 61 版 · 2026-12-24
+# Pulse Research｜第 62 版 · 2026-12-24
+
+[白皮书 v0.66](pulse-hybrid/REALTIME_AUTOMATION_PLAN_62.zh.md) · [20 项验收](pulse-hybrid/Pulse_实施总计划_62.zh.md) · [151 张工作表](pulse-hybrid/Pulse_实施进度总表_62.xlsx) · [多模态边界](pulse-hybrid/MULTIMODAL_CHECKPOINTS_62.zh.md) · [新增证据](pulse-ui-lab/field-62/README.md)
+
+工作簿交接支持附加列和加密历史管理。受控测试在文件移动前后各 12 次中断；独立进程测试业务账本、接管与跨任务预算。新增场景跟踪、插话门槛、角色定位和只读路径建议。开放式业务系统、真人语音、异机和长期端点仍需实测。
+
+[Windows preview.12](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.12) · [第 62 版研究 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.66/Pulse-62-Reports.zip) · [校验值](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.66/Pulse-62-Reports.sha256) · [程序快照](https://github.com/ggfgfgf-on/dsh-pulse/tree/ecabbed215ef6a9e7b76afe456d974038263f645)
+
+下载研究 ZIP，打开“Pulse_现场验收_62.html”可按能力和优先级筛选，并加载本机连续测量日志。在 `Pulse-62` 目录使用 `python -I -B verify.py` 离线复验。归档中的 preview.11 CPU 基线只截取前 45 分钟。
+
+## 历史资料 · 第 61 版 · 2026-12-24
 
 [白皮书 v0.65](pulse-hybrid/REALTIME_AUTOMATION_PLAN_61.zh.md) · [实施计划](pulse-hybrid/Pulse_实施总计划_61.zh.md) · [进度 Excel（148 张表）](pulse-hybrid/Pulse_实施进度总表_61.xlsx) · [多模态边界](pulse-hybrid/MULTIMODAL_CHECKPOINTS_61.zh.md) · [版本验收](pulse-ui-lab/local-handoff/README.md)
 
