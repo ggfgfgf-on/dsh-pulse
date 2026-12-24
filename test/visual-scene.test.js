@@ -26,7 +26,7 @@ test("explicit scene groups cannot mix workspaces, handles or implied permission
   const op=`follow scene 星=${a},${b} 叶=${c} seconds=5`,pin=await book.pin("A",op)
   assert.equal(pin.seconds,5);assert.deepEqual(pin.objects,group);assert.equal(pin.views.length,3)
   await assert.rejects(book.pin("B",op));await assert.rejects(book.call("A",{action:"scene",op}))
-  for(const s of [`a=${a}`,`a=${a} a=${b}`,`a=${a} b=${a}`,`a=${a} b=${b} api web`,`a=${a} b=${b} seconds=13`,`x=${a}, y=${b}`,"x=test y=other"])assert.throws(()=>sceneRequest("follow scene "+s))
+  for(const s of [`a=${a}`,`a=${a} a=${b}`,`a=${a} b=${a}`,`a=${a} b=${b} api web`,`a=${a} b=${b} seconds=61`,`x=${a}, y=${b}`,"x=test y=other"])assert.throws(()=>sceneRequest("follow scene "+s))
   await drop(b);assert.ok(pin.signal.aborted);pin.release();await assert.rejects(book.pin("A",op));await book.close()
 })
 
@@ -71,4 +71,14 @@ test("remote replacement does not become a state transition, and overflow cannot
   t.observe([held(1,"confirming"),seen(2,right)]);assert.deepEqual(t.observe([seen(1,[620,200,770,405],2),seen(2,right)]).changes,[])
   for(let i=0;i<4;i++)t.observe([held(1,"crowded"),held(2,"unresolved")])
   const report=t.describe(null);assert.equal(report.advice.length,1);assert.match(report.advice[0],/星.*候选过多/);assert.equal(report.history[1].conflicts,0)
+})
+
+test("long scenes count a reacquisition without a view change or preserved dwell",()=>{
+  const scene=new SceneMemory(group);const live=seen(1,left)
+  scene.observe([live,seen(2,right)],false,0)
+  for(let ms=85;ms<4600;ms+=85)scene.observe([held(1,"missing"),seen(2,right)],false,ms)
+  scene.observe([held(1,"confirming"),seen(2,right)],false,4700)
+  const report=scene.observe([{...live,segment:2},seen(2,right)],false,4800)
+  assert.equal(scene.describe(null).history[0].afterLongLoss,1);assert.deepEqual(report.changes,[])
+  scene.clear();assert.equal(scene.lastSeen.length,0)
 })

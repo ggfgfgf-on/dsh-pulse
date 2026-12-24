@@ -7,8 +7,8 @@ import {setTimeout as pause} from "node:timers/promises"
 import {readFile} from "node:fs/promises"
 import assert from "node:assert/strict"
 const testRoot=process.cwd()
-assert.equal(dirname(testRoot),tmpdir());assert.match(basename(testRoot),/^pulse61-host-[a-z0-9_-]+$/i)
-assert.equal(JSON.parse(await readFile("package.json","utf8")).version,"0.3.0-preview.11")
+assert.equal(dirname(testRoot),tmpdir());assert.match(basename(testRoot),/^pulse62-host-[a-z0-9_-]+$/i)
+assert.equal(JSON.parse(await readFile("package.json","utf8")).version,"0.3.0-preview.12")
 const until=Promise.withResolvers(),out=[];let receiver,opens=0,seq=0,epoch=3
 const openPanel=async(mode,on,life)=>{
   opens++;assert.equal(mode,"--dsh-model");receiver=on

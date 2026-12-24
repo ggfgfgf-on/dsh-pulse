@@ -9,7 +9,7 @@ import assert from "node:assert/strict"
 
 assert.equal(process.argv[2],"--isolated-office")
 const {exe,clear}=await compile("--delivery-check"),dir=dirname(exe),run=promisify(execFile)
-const out=new URL("../../results/local-handoff-61/",import.meta.url),stats={}
+const out=new URL("../../results/field-62/",import.meta.url),stats={}
 const hashes=()=>Promise.all(["original","new"].map(async n=>createHash("sha256").update(await readFile(join(dir,n+".xlsx"))).digest("hex")))
 async function check(action,expected=0){
   try{
@@ -34,11 +34,13 @@ try{
   assert.equal(pins.filter(f=>f.endsWith(".intent")).length,4)
   for(const name of pins)assert.match(await readFile(join(dir,"receipts",name),"ascii"),/^[a-f0-9]{40}:[A-F0-9]{64}$/)
   stats.receipts={intents:4,completed:1,metadataOnly:true}
+  await check("history")
+  await check("ui-cancel")
   if(process.argv.includes("--record")){
-    await mkdir(out,{recursive:true});await writeFile(new URL("office.json",out),JSON.stringify(stats,null,2)+"\n",{flag:"wx"})
+    await mkdir(out,{recursive:true});await writeFile(new URL("delivery.json",out),JSON.stringify(stats,null,2)+"\n",{flag:"wx"})
   }
   if(process.argv.includes("--samples")){
-    const root=new URL("../../../pulse-research-release/dev61/samples/",import.meta.url);await mkdir(root,{recursive:true})
+    const root=new URL("../../../pulse-research-release/dev62/delivery/",import.meta.url);await mkdir(root,{recursive:true})
     for(const n of ["original.xlsx","new.xlsx","preview.png","result.docx"])await copyFile(join(dir,n),new URL(n,root),constants.COPYFILE_EXCL)
   }
 }finally{await clear()}

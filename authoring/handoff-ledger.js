@@ -53,6 +53,9 @@ export class HandoffLedger {
       db.exec([
         "PRAGMA busy_timeout=1500; PRAGMA synchronous=FULL;",
         "CREATE TABLE IF NOT EXISTS handoff_stop(id TEXT PRIMARY KEY) STRICT;",
+        "CREATE TABLE IF NOT EXISTS handoff_window(scope TEXT PRIMARY KEY,seen INTEGER NOT NULL CHECK(seen>=0)) STRICT;",
+        "CREATE TABLE IF NOT EXISTS handoff_attempt(scope TEXT NOT NULL,at INTEGER NOT NULL,revision TEXT NOT NULL) STRICT;",
+        "CREATE INDEX IF NOT EXISTS handoff_recent ON handoff_attempt(scope,at);",
         "CREATE TABLE IF NOT EXISTS handoff_intent(",
         "id TEXT NOT NULL,signature TEXT NOT NULL,step INTEGER NOT NULL,attempt INTEGER NOT NULL,",
         "intent TEXT NOT NULL,created INTEGER NOT NULL,settled INTEGER,proof TEXT,",
@@ -105,10 +108,25 @@ export class HandoffLedger {
       requireState(isDeepStrictEqual(this.#rows(plan.id),history),"concurrent-change")
       const now=this.#now()
       this.#budget(history,now)
+      this.#limit(plan,intent,now,true)
       db.prepare("INSERT INTO handoff_intent(id,signature,step,attempt,intent,created,state) VALUES(?,?,?,?,?,?,'intent')")
         .run(plan.id,plan.signature,intent.step,intent.attempt,hash(intent),now)
       db.exec("COMMIT")
     }catch(e){db.exec("ROLLBACK");throw e}
+  }
+  // Count across operation ids, including a retry disguised as a new task.
+  // The final check runs under the same write lock as the intent reservation.
+  #limit(plan,intent,now,commit){
+    const db=this.#db,scope=hash([plan.scope]),revision=hash([intent.binding.instance,intent.key,intent.instance,intent.revision])
+    const mark=db.prepare("SELECT seen FROM handoff_window WHERE scope=?").get(scope)
+    requireState(!mark||now>=mark.seen,"clock-stale")
+    const counts=db.prepare("SELECT count(*) AS total,count(*) FILTER (WHERE revision=?) AS same,max(at) FILTER (WHERE revision=?) AS last FROM handoff_attempt WHERE scope=? AND at>?").get(revision,revision,scope,now-120000)
+    requireState(counts.total<64&&counts.same<2,"workspace-budget")
+    requireState(!counts.same||now-counts.last>=retryDelayMs,"backoff")
+    if(!commit)return
+    db.prepare("INSERT INTO handoff_window VALUES(?,?) ON CONFLICT(scope) DO UPDATE SET seen=excluded.seen").run(scope,now)
+    db.prepare("DELETE FROM handoff_attempt WHERE scope=? AND at<=?").run(scope,now-120000)
+    db.prepare("INSERT INTO handoff_attempt VALUES(?,?,?)").run(scope,now,revision)
   }
   #budget(rows,at){
     const last=rows.at(-1)
@@ -121,11 +139,17 @@ export class HandoffLedger {
     }
   }
   #settle(plan,intent,state){
-    const now=this.#now()
-    requireState(validNumber(now),"clock-stale")
-    const updated=this.#db.prepare("UPDATE handoff_intent SET state=?,settled=?,proof=? WHERE id=? AND signature=? AND step=? AND attempt=? AND intent=? AND state='intent' AND created<=?")
-      .run(state,now,hash(receiptOf(intent,state)),plan.id,plan.signature,intent.step,intent.attempt,hash(intent),now)
-    requireState(updated.changes===1,"concurrent-change")
+    const db=this.#db;db.exec("BEGIN IMMEDIATE")
+    try{
+      const now=this.#now(),workspace=hash([plan.scope])
+      const mark=db.prepare("SELECT seen FROM handoff_window WHERE scope=?").get(workspace)
+      requireState(validNumber(now)&&(!mark||mark.seen<=now),"clock-stale")
+      const updated=this.#db.prepare("UPDATE handoff_intent SET state=?,settled=?,proof=? WHERE id=? AND signature=? AND step=? AND attempt=? AND intent=? AND state='intent' AND created<=?")
+        .run(state,now,hash(receiptOf(intent,state)),plan.id,plan.signature,intent.step,intent.attempt,hash(intent),now)
+      requireState(updated.changes===1,"concurrent-change")
+      db.prepare("INSERT INTO handoff_window VALUES(?,?) ON CONFLICT(scope) DO UPDATE SET seen=excluded.seen").run(workspace,now)
+      db.exec("COMMIT")
+    }catch(e){db.exec("ROLLBACK");throw e}
   }
 
   async run(request){
@@ -188,8 +212,9 @@ export class HandoffLedger {
       if(this.#stopped(plan.id))return result("stopped","stopped")
       if(!approve)return result("ready","confirmation-required")
       requireState(typeof adapter.dispatch==="function"&&typeof approve==="function","adapter-unavailable")
-      this.#budget(rows,this.#now())
+      const tick=this.#now();this.#budget(rows,tick)
       const intent=plan.intent(done+1,attempt)
+      this.#limit(plan,intent,tick,false)
       if(await bounded(signal,()=>approve(structuredClone(intent),{signal}))!==true)return result("stopped","not-approved")
       requireState(isDeepStrictEqual(await read(),expected),"snapshot-changed")
       signal.throwIfAborted()

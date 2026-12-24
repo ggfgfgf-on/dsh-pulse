@@ -90,7 +90,7 @@ export class LiveFollow {
     const epoch=bus.epoch,binding=bus.binding,root=await this.scope()
     signal.throwIfAborted()
     if(!root||life.signal.aborted||this.warm||!bus.binding||epoch!==bus.epoch||binding.pid!==bus.binding.pid||binding.birth!==bus.binding.birth||this.current&&!this.current.done)throw Error("预览或工作区已改变。")
-    const child=spawn("python.exe",["-I","-B","-u",sceneScript,"--warm"],{windowsHide:true,timeout:41000})
+    const child=spawn("python.exe",["-I","-B","-u",sceneScript,"--warm"],{windowsHide:true,timeout:89000})
     const ready=Promise.withResolvers(),closed=Promise.withResolvers(),warm=this.warm={epoch,root,child,ready,available:false}
     const fail=()=>{if(this.warm===warm)this.clearWarm()}
     this.children.add(closed.promise);child.stderr.resume();child.on("error",fail);child.stdin.on("error",fail)
@@ -524,7 +524,7 @@ export class LiveFollow {
       await t.started.promise;signal.throwIfAborted()
       if(!this.valid(t)||t.done)throw Error(endReason(t))
       if(t.flash)return flashStart(t)
-      if(t.scene)return `已开始观察 ${t.terms.map((t,i)=>`${i+1} 号 ${t.name}`).join("、")}，最多 ${seconds} 秒。${t.even?`匀帧 12 档 · ${t.primed?"已用预热":"冷启动"}。`:""}${t.scene.time.rule?`时间条件：${eventText(t.scene.time.rule,t.terms.map(x=>x.name))}。满足时在面板提醒。`:""}${t.records?"已要求匹配同窗记录。缺证据撤框，实例变化终止本轮。":"虚线表示外观候选。仅见局部或位置争用时撤框。"}/pulse stats 查看，Esc 或 /pulse stop 停止。`
+      if(t.scene)return `已开始观察 ${t.terms.map((t,i)=>`${i+1} 号 ${t.name}`).join("、")}，最多 ${seconds} 秒。${seconds>12?"长遮挡后只作为新片段，不延续旧身份。":""}${t.even?`匀帧 12 档 · ${t.primed?"已用预热":"冷启动"}。`:""}${t.scene.time.rule?`时间条件：${eventText(t.scene.time.rule,t.terms.map(x=>x.name))}。满足时在面板提醒。`:""}${t.records?"已要求匹配同窗记录。缺证据撤框，实例变化终止本轮。":"虚线表示外观候选。仅见局部或位置争用时撤框。"}/pulse stats 查看，Esc 或 /pulse stop 停止。`
       if(t.viewCount)return `已加载 ${t.viewCount} 个视图，观察 ${t.seconds} 秒。两帧匹配后显示虚线候选；多个位置或遮挡时撤框。2.5 秒无匹配即停。/pulse stats 查看，Esc 或 /pulse stop 停止。`
       if(t.adaptive)return `已开始 ${seconds} 秒自适应查找，按描述顺序观察 ${terms.length} 个目标。静止时降至 15 档，移动时最高 60 档，忙时限速。仅看外观，虚线为未确认候选。/pulse stats 查实际反馈；面板 Esc 或 /pulse stop 停止。`
       if(t.tracker)return `首帧已编号：${terms.length} 个，${seconds} 秒，${t.hz} 档。按首帧从左到右编号。虚线为重现候选，合并或不确定时不报位置。仅看外观，不能证明身份。Esc 或 /pulse stop 停止。`

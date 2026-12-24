@@ -2,7 +2,7 @@
 
 ## 先试一条路线
 
-1. 将 `dsh-pulse-0.3.0-preview.11-windows-x64.zip` 完整解压。在 Windows DSH「插件 → 添加插件」选择含 `package.json` 的 `dsh-pulse` 目录。若已有其他 Pulse 版本，先关闭其面板并停用旧版本。保留解压目录。终端执行 `python -I -B -c "import numpy, torch; print(torch.__version__)"`，确认本机解释器可以加载二者。实测 Python 3.12、NumPy 1.26.4、PyTorch 2.11。可在启动 DSH 前设置 `PULSE_MODEL_PYTHON` 为所需 Python 解释器的绝对路径。
+1. 将 `dsh-pulse-0.3.0-preview.12-windows-x64.zip` 完整解压。在 Windows DSH「插件 → 添加插件」选择含 `package.json` 的 `dsh-pulse` 目录。若已有其他 Pulse 版本，先关闭其面板并停用旧版本。保留解压目录。终端执行 `python -I -B -c "import numpy, torch; print(torch.__version__)"`，确认本机解释器可以加载二者。实测 Python 3.12、NumPy 1.26.4、PyTorch 2.11。可在启动 DSH 前设置 `PULSE_MODEL_PYTHON` 为所需 Python 解释器的绝对路径。
 2. 在 DSH 输入 `/pulse models` 查看组件校验结果。其他模式的面板若已打开，先 `/pulse close`。输入 `/pulse model auto`，点“列出窗口”，选择测试窗口，再点“仅预览所选窗口”。模型在首次预览时加载，无需开麦或启用会话模型规划。
 3. 查看面板中的本地采样状态或输入 `/pulse stats`。显示模型建议、固定节拍、超时、最近至多 128 次推理往返的 P50/P95、子进程工作集和 PyTorch 保留的 CUDA 内存。建议次数不等于每条都被面板采纳。
 4. 直接输入 `/pulse model vision cuda` 可更换模型和设备。切换时先释放原进程和短期记忆，加载期间固定预览。默认用 CPU；显式选 CUDA 但无法启动时回到 CPU。

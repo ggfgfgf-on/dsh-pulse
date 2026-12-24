@@ -89,3 +89,13 @@ test("structural comparison distinguishes scrolling from replacement and reorder
   const r=await x.sample(await x.allow(),{mode:"event"})
   assert.deepEqual(r.changes,{moved:["row1"],replaced:["other"],changed:[],appeared:[],missing:[],verified:false})
 })
+
+test("semantic search consumes a text grant, requires two observations, and never approves",async t=>{
+  const x=rig(t);x.install(()=>({...x.read(),items:[{...x.row,instance:"row-one",box:[12,34,75,59]}]}))
+  const target={role:"row",label:"one"}
+  await assert.rejects(x.sample(await x.allow(),{target,mode:"window"}))
+  const id=await x.allow("listen api queue text")
+  const sample=await x.sample(id,{target,mode:"window",durationMs:270})
+  assert.ok(sample.sequence>=2);assert.equal(sample.semantic.status,"candidate");assert.equal(sample.semantic.authorized,false)
+  await assert.rejects(x.sample(id,{target,mode:"window"}))
+})

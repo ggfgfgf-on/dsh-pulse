@@ -35,6 +35,11 @@ export async function open(root, workspaceRoot="fixture:read-only", sessionId=ra
     if (!def) throw Error("pulse_skill failed to register")
     return {
       agent,ctx,plugin,def,
+      async sense(argumentsObject){
+        const response=await testkit.executeModelToolFixture(ctx,{agent,callId:randomUUID(),name:"pulse_sense",arguments:argumentsObject,signal:AbortSignal.timeout(6000)})
+        if(response.isError)throw Error("pulse_sense rejected the fixture")
+        return response.value
+      },
       async call(args,signal=new AbortController().signal) {
         const response=await testkit.executeModelToolFixture(ctx,{agent,callId:randomUUID(),name:def.name,arguments:args,signal})
         if (response.isError) throw Error(response.error?.message ?? JSON.stringify(response).slice(0,500))

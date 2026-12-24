@@ -1,4 +1,5 @@
 import {z} from "zod"
+import {proposeRequest,selector} from "../field.js"
 import {restrictClip} from "./front-evidence.js"
 import {AudioTrack} from "./acoustics.js"
 import {EchoReducer} from "./echo.js"
@@ -15,8 +16,9 @@ const tick=z.strictObject({atMs:ms,receivedMs:ms.optional(),text:z.string().max(
 const select=z.array(z.enum(channels)).min(1).max(4).optional()
 const modes=z.enum(["once","event","window"])
 export const request=z.discriminatedUnion("action",[
+  proposeRequest,
   z.strictObject({action:z.literal("list")}),
-  z.strictObject({action:z.literal("sample"),source:z.string().uuid(),mode:modes.default("window"),
+  z.strictObject({action:z.literal("sample"),target:selector.optional(),source:z.string().uuid(),mode:modes.default("window"),
     channels:select,durationMs:z.number().int().min(100).max(3000).default(1200),tags:z.boolean().optional(),native:z.boolean().optional()}),
   z.strictObject({action:z.literal("replay"),input:z.strictObject({cell:z.number().int().min(1).max(16).optional(),frames:z.array(tick).min(1).max(128),
     frontDegrees:z.number().int().min(10).max(45).optional(),spacingMm:z.number().min(35).max(300).optional()}),channels:select,policy:z.enum(["fixed","auto","discover","predict"]).default("fixed"),tags:z.boolean().optional()}),

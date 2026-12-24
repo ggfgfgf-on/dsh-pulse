@@ -614,19 +614,19 @@ sealed partial class Studio : Form {
             var s=Recognizer(cloud.Checked);speech=s;
             s.SpeechDetected+=(sender,e)=>Post(delegate{
                 if(speech!=s)return;
-                if(speaker!=null || time.ElapsedMilliseconds<echoUntil){heardActive=false;return;}
+                if(speaker!=null || time.ElapsedMilliseconds<echoUntil){turnGate.Reset();heardActive=false;return;}
                 Cut();heardActive=true;voice.Text="听取中…";Status("插话已撤销旧规划和待确认动作。","voice");
             });
             s.SpeechHypothesized+=(sender,e)=>Post(delegate{
                 if(speech!=s)return;
                 if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";}
-                else if(EchoGuard(e.Result.Text) || !heardActive)return;
+                else if(EchoGuard(e.Result.Text,e.Result.Confidence,false) || !heardActive)return;
                 else voice.Text="… "+e.Result.Text;
             });
             s.SpeechRecognized+=(sender,e)=>Post(delegate{
                 if(speech!=s)return;
                 if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";return;}
-                if(EchoGuard(e.Result.Text) || !heardActive)return; heardActive=false;
+                if(EchoGuard(e.Result.Text,e.Result.Confidence,true) || !heardActive)return; heardActive=false;
                 var t=e.Result.Text.Trim();voice.Text="监听中 · "+t;
                 if(e.Result.Confidence<.55){Status("置信度不足，未执行。","uncertain");return;}
                 input.Text=TrimText(t,360);Submit(input.Text,true);
@@ -693,6 +693,7 @@ sealed partial class Studio {
         finally{samplingLabels=false;}
     }
     System.Speech.Synthesis.SpeechSynthesizer speaker;
+    readonly TurnGate turnGate=new TurnGate();
     long echoUntil;
     string spoken="";
     static double ClockMs(){return Stopwatch.GetTimestamp()*(1000.0/Stopwatch.Frequency);}
@@ -716,12 +717,12 @@ sealed partial class Studio {
     }
     void Quiet(){
         if(speaker==null)return;
-        var old=speaker;speaker=null;echoUntil=time.ElapsedMilliseconds+450;
+        turnGate.Reset();var old=speaker;speaker=null;echoUntil=time.ElapsedMilliseconds+450;
         try{old.SpeakAsyncCancelAll();old.Dispose();}catch{}
     }
     void Speak(string text){
         if(String.IsNullOrWhiteSpace(text)||text.Length>300||closing)return;
-        Quiet();heardActive=false;
+        Quiet();turnGate.Reset();heardActive=false;
         try{
             var synth=new System.Speech.Synthesis.SpeechSynthesizer();speaker=synth;
             var zh=synth.GetInstalledVoices().FirstOrDefault(v=>v.Enabled && v.VoiceInfo.Culture.Name=="zh-CN");
@@ -731,14 +732,19 @@ sealed partial class Studio {
                 if(speaker!=synth)return;
                 Quiet();Status(e.Error==null?"播报结束。":"播报未完成。","speech-end");
             });
-            synth.SpeakAsync(text);Status("正在本地播报 · Esc 停止。播报期间不接受语音操作。","speaking");
+            synth.SpeakAsync(text);Status(speech==null?"正在本地播报 · Esc 停止。":"可说‘停’或按 Esc 中断。插话只取消，待播报停止后请重说新指令。","speaking");
         }catch{Quiet();Status("无法播报，请检查本机语音和输出设备。","speech-error");}
     }
-    bool EchoGuard(string t){
+    async void ReadyAfterEcho(int epoch,long until){
+        await System.Threading.Tasks.Task.Delay((int)Math.Max(1,until-time.ElapsedMilliseconds+1));
+        if(!closing&&id==epoch&&speaker==null&&speech!=null&&!heardActive&&echoUntil==until)voice.Text="可重新说出指令";
+    }
+    bool EchoGuard(string t,float confidence,bool final){
         if(speaker==null && time.ElapsedMilliseconds>=echoUntil)return false;
         // A different utterance can interrupt playback, never execute a command.
-        if(speaker!=null && t.Length>0 && !spoken.Contains(t)){
-            Quiet();Status("已中断播报。请再说一次指令。","speech-interrupted");
+        if(speaker!=null && turnGate.Check(t,confidence,final,spoken,time.ElapsedMilliseconds)=="interrupt"){
+            Cut();Status("已中断播报和待处理操作，正在等回声消退。","speech-interrupted");
+            ReadyAfterEcho(id,echoUntil);
         }
         heardActive=false;return true;
     }

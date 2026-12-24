@@ -1,10 +1,12 @@
 # Pulse 白皮书实施进度
 
-[preview.11](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.11) · 第 61 版 · [白皮书 v0.65 与验证资料](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.65)。
+[preview.12](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.12) · 第 62 版 · [白皮书 v0.66 与验证资料](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.66)。
+
+本轮覆盖 [20 项现场验收](experiments/field/README.md)，包括五列订单、原生事务回执、跨任务重试、计时换代、控制中断、语义查找与独立验证。对照工具仅代表具体定位任务，真人、跨机和长测需另行验证。
 
 ## 工作簿交接
 
-输入 `/pulse handoff`，本机选择两份三列文本工作簿，复核差异并另存 Word 交接单。自建 Excel 16.0 工作簿重排行和列后仍匹配到两项差异，只勾选一项，Word 16.0 逐格核对通过。保存前中断未生成目标；落盘后无完成回执时保留未确认。详见[验收范围](experiments/local-handoff/README.md)。
+输入 `/pulse handoff`，本机选择两份 3–12 列文本工作簿，复核差异并另存 Word 交接单。自建 Excel 16.0 工作簿重排行和列后仍匹配到两项差异，只勾选一项，Word 16.0 逐格核对通过。保存前中断未生成目标；落盘后无完成回执时保留未确认。详见[验收范围](experiments/local-handoff/README.md)。
 
 ## 本地实时采样
 
@@ -83,7 +85,7 @@
 | B14 | 固定、液态与 Duplex | 已实测 | 相同采样预算，双速在两批新时序均低于独立骨干。 | 仿真代价不等同于应用接收时间。 |
 | B15 | 运动预测与世界模型 | 部分实现 | 新窗口核验 160 和 320 ms 事件预报。 | 液态未稳定超过定常，不用于提醒。 |
 | B16 | 肌肉记忆与技能连招 | 部分实现 | 采纳现状后可在 60 秒内比对一次基准。 | 仅本会话，不授权或自动推进下一步。 |
-| B17 | 应用驱动与专用算法 | 已接入 | Excel 文本差异逐项勾选，输出新 Word 交接单并核验原件。 | 本机三列文本模板；不修改现有文档，不支持共享卷。 |
+| B17 | 应用驱动与专用算法 | 已接入 | Excel 文本差异逐项勾选，输出新 Word 交接单并核验原件。 | 本机 3–12 列文本模板；不修改现有文档，不支持共享卷。 |
 | B18 | 专项压力与回归测试 | 已接入 | 解压回归、合成参数复算与受控实验清单可核查。 | 还需独立机器的安装、升级和长时运行。 |
 
 ## 还需完成的核心验收

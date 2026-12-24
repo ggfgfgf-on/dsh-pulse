@@ -6,14 +6,14 @@ if not __debug__:raise SystemExit("Keep assertions enabled")
 root=Path(__file__).resolve().parents[2]
 import argparse
 cli=argparse.ArgumentParser(description=__doc__)
-cli.add_argument("--out",type=Path,default=root.parent/"pulse-research-release/dev61/final")
-cli.add_argument("--component",type=Path,default=root.parent/"pulse-research-release/dev60/final/Pulse-models-v1.zip")
+cli.add_argument("--out",type=Path,default=root.parent/"pulse-research-release/dev62/final")
+cli.add_argument("--component",type=Path,default=root.parent/"pulse-research-release/dev61/final/Pulse-models-v1.zip")
 args=cli.parse_args()
 dev=args.out.resolve()
 dev.mkdir(exist_ok=True,parents=True)
 catalog=json.loads((root/"authoring/runtime/catalog.json").read_bytes())
 pack=args.component.resolve();assert pack.is_file() and pack.name==catalog["name"]
-out=dev/"dsh-pulse-0.3.0-preview.11-windows-x64.zip"
+out=dev/"dsh-pulse-0.3.0-preview.12-windows-x64.zip"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def safe(n):
     p=PurePosixPath(n)
@@ -24,7 +24,7 @@ def safe(n):
 def collect():
     npm=shutil.which("npm.cmd")
     item,=json.loads(subprocess.check_output([npm,"pack","--dry-run","--offline","--json","--ignore-scripts"],cwd=root))
-    assert item["version"]=="0.3.0-preview.11" and item["name"]=="dsh-pulse"
+    assert item["version"]=="0.3.0-preview.12" and item["name"]=="dsh-pulse"
     files={};source=[t["path"] for t in item["files"]]+["package-lock.json"]
     assert len(source)==len(set(source))
     for name in source:
@@ -33,7 +33,7 @@ def collect():
         assert not re.search(rb"(?i)([a-z]:[\\/]+(?:users|dshwork|deepseek-harness)|[/]home[/][^/ ]+[/]|-{5}BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-z0-9_]{28,}|sk-[a-z0-9_-]{28,})",raw),name
         files[name]=raw
     for name in ("authoring/runtime/engine.py","authoring/runtime/catalog.json","MODELS.zh.md","LICENSE","COMMERCIAL.md",
-                 "native/Studio.cs","native/SheetReview.cs","native/Delivery.cs","native/DeliveryForm.cs","authoring/delivery-session.js","test/DeliveryCheck.cs","test/AdvisorCheck.cs","experiments/research/models.lock.json","experiments/live-models/panel.mjs","authoring/runtime/automatic.py","authoring/runtime/modes.js","experiments/auto-sampler/windows.mjs","THIRD_PARTY_NOTICES.md"):assert name in files,name
+                 "native/Studio.cs","native/TurnGate.cs","native/ReceiptHistory.cs","authoring/field.js","authoring/business.js","native/SheetReview.cs","native/Delivery.cs","native/DeliveryForm.cs","authoring/delivery-session.js","test/DeliveryCheck.cs","test/AdvisorCheck.cs","experiments/research/models.lock.json","experiments/live-models/panel.mjs","authoring/runtime/automatic.py","authoring/runtime/modes.js","experiments/auto-sampler/windows.mjs","THIRD_PARTY_NOTICES.md"):assert name in files,name
     assert sha(files["experiments/research/models.lock.json"])==catalog["lock"]
     lock=json.loads(files["package-lock.json"]);pkg=json.loads(files["package.json"])
     for key in ("version","name","dependencies","engines","license"):assert lock["packages"][""][key]==pkg[key]

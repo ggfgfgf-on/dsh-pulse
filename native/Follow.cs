@@ -273,7 +273,7 @@ sealed partial class Studio {
             int hz=packet.ContainsKey("hz")?Convert.ToInt32(packet["hz"]):0;
             bool adaptive=packet.ContainsKey("adaptive")&&packet["adaptive"] is bool&&(bool)packet["adaptive"];
             bool even=packet.ContainsKey("even")&&true.Equals(packet["even"]);
-            if(even&&(!visual||paired||hz!=0||seconds>12||alarm==null||!packet.ContainsKey("find")||!true.Equals(packet["find"])||packet.ContainsKey("pickId"))){
+            if(even&&(!visual||paired||hz!=0||alarm==null||!packet.ContainsKey("find")||!true.Equals(packet["find"])||packet.ContainsKey("pickId"))){
                 Send(new{kind="follow-error",id,source,reason=alarm==null?"clock":"protocol"});return;
             }
             if(adaptive&&hz!=60){Send(new{kind="follow-error",id,source,reason="protocol"});return;}

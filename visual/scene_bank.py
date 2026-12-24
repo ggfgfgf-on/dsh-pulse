@@ -95,7 +95,7 @@ def part_support(gray,history,stamp,claims):
 
 class Slot:
     def __init__(self,views):
-        self.bank=ViewBank(views,"views");self.last=None;self.segment=0;self.expired=False
+        self.bank=ViewBank(views,"views");self.last=None;self.segment=0;self.expired=False;self.detached=False
         self.reset()
 
     def reset(self):
@@ -133,9 +133,9 @@ class Slot:
         return out
 
 class SceneBank:
-    def __init__(self,views,groups,partial=True):
+    def __init__(self,views,groups,partial=True,extended=False):
         if not 2<=len(groups)<=4 or not all(type(n) is int and 1<=n<=3 for n in groups) or sum(groups)!=len(views) or len(views)>6:raise ValueError("invalid")
-        self.slots=[];offset=0;self.shape=None;self.clock=None;self.failed=None;self.partial=partial
+        self.slots=[];offset=0;self.shape=None;self.clock=None;self.failed=None;self.partial=partial;self.extended=extended
         for n in groups:
             self.slots.append(Slot(views[offset:offset+n]));offset+=n
 
@@ -157,7 +157,13 @@ class SceneBank:
         gray=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY);options=[];overflows=[]
         for i,slot in enumerate(self.slots):
             if gap:slot.reset()
-            if stamp-(self.origin if slot.last is None else slot.last)>LIMIT:slot.expired=True
+            elapsed=stamp-(self.origin if slot.last is None else slot.last)
+            if elapsed>LIMIT:
+                if self.extended:
+                    # Keep the user-selected time window, never a stale track.
+                    if not slot.detached:slot.reset();slot.detached=True
+                else:slot.expired=True
+            else:slot.detached=False
             group=[] if slot.expired else hits(slot.bank,img,gray)
             if group is None:overflows.append(i);group=[]
             options.append(group)
@@ -179,8 +185,8 @@ if __name__=="__main__":
     cv2.setNumThreads(1);cv2.ocl.setUseOpenCL(False)
     if sys.argv[1:]==["--warm"]:print("primed",flush=True)
     args=json.loads(sys.stdin.buffer.readline(24576))
-    if set(args)!={"views","groups","seconds"} or type(args["seconds"]) is not int or not 4<=args["seconds"]<=12:raise ValueError("request")
-    tracker=SceneBank(args["views"],args["groups"]);print("ready",flush=True)
+    if set(args)!={"views","groups","seconds"} or type(args["seconds"]) is not int or not 4<=args["seconds"]<=60:raise ValueError("request")
+    tracker=SceneBank(args["views"],args["groups"],extended=args["seconds"]>12);print("ready",flush=True)
     for _ in range(12*args["seconds"]):
         line=sys.stdin.buffer.readline(1000000)
         if not line:break

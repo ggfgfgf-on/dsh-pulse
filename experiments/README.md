@@ -46,7 +46,7 @@ node experiments/ordered.mjs
 | `npm run test:windows-fields` | 两个自建 Windows 窗体，控制标识、同值跳过、跳过字段变化、错误序号、来源重用和中途撤销。 | 驱动级测试，不替代人工确认界面体验或第三方应用测试。 |
 | `npm run test:batch-clocks` | 同机线程分别使用不同时间原点，测试批次校时、重复序号和突然跳时。 | 没有测物理设备漂移。 |
 | `npm run bench:predict`、`npm run bench:predict:holdout` | 16 格合成亮度流，对照固定 80 ms。在第二组更换周期、脉宽和相位并加入唤醒抖动。`lossCases` 按周期和脉宽合计，不代表每个随机相位都无损。 | 不代表实际窗口或业务操作时延；未更换默认策略。 |
-| `npm run verify:package` | 需要本地 `v0.3.0-preview.8` 标签、npm 离线缓存和 tar。临时目录分别解包旧源码与候选 npm 包（另拷贝锁文件），离线安装、交换目录、运行候选测试、回退并重新导入。 | 不激活 DSH 个人配置，不是独立机器或正式升级器验收。 |
+| `npm run verify:package` | 需要本地 `v0.3.0-preview.11` 标签、npm 离线缓存和 tar。临时目录分别解包旧源码与候选 npm 包（另拷贝锁文件），离线安装、交换目录、运行候选测试、回退并重新导入。 | 不激活 DSH 个人配置，不是独立机器或正式升级器验收。 |
 
 ## 实时模型候选
 

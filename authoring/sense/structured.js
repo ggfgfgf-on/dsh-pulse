@@ -1,7 +1,8 @@
 import {createHash,randomUUID} from "node:crypto"
 import {setTimeout as sleep} from "node:timers/promises"
 import {z} from "zod"
-import {boundedAge,compareItems} from "./alignment.js"
+import {compareItems} from "./alignment.js"
+import {GrantClock,SemanticPair} from "../field.js"
 
 const token=z.string().regex(/^[A-Za-z0-9_.:-]{1,80}$/)
 const revision=z.number().int().nonnegative().safe()
@@ -50,7 +51,7 @@ function pageProjection(expected,text,onlyBinding,verify){
     const r=el.getBoundingClientRect(),style=getComputedStyle(el)
     if(r.width<=0 || r.height<=0 || r.bottom<=0 || r.top>=height || r.right<=0 || r.left>=width ||
        style.visibility!=="visible" || style.display==="none" || Number(style.opacity)===0)continue
-    if(verify){
+    if(verify||text){
       const x=(Math.max(0,r.left)+Math.min(width,r.right))/2,y=(Math.max(0,r.top)+Math.min(height,r.bottom))/2
       const top=document.elementFromPoint(x,y)
       if(!top||!el.contains(top))continue
@@ -64,7 +65,8 @@ function pageProjection(expected,text,onlyBinding,verify){
     if(el.dataset.pulseInstance)item.instance=el.dataset.pulseInstance
     if(text){
       const direct=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(" ")
-      item.label=(el.getAttribute("aria-label")||direct).trim().slice(0,100)
+      const icon=el.querySelector(":scope > svg[aria-label],:scope > img[alt]")
+      item.label=(el.getAttribute("aria-label")||direct.trim()||icon?.getAttribute("aria-label")||icon?.getAttribute("alt")||el.getAttribute("title")||"").trim().slice(0,100)
     }
     entries.push(item)
   }
@@ -121,6 +123,7 @@ export class ReaderRegistry {
     if(!app||typeof app.read!=="function")throw Error("Reader unavailable")
     if(verify&&(!app.verification||typeof app.resolveOperation!=="function"))throw Error("该来源未提供独立回执接口。")
     return {binding:identity.parse(app.binding),lifetime:slot.life.signal,read:args=>app.read(args),
+      clockGeneration:()=>app.generation,
       ...(verify?{verification:app.verification,resolveOperation:args=>app.resolveOperation(args),
         ...(typeof app.openReadWindow==="function"?{openReadWindow:args=>app.openReadWindow(args)}:{})}:{}),
       ...(typeof app.motionJournal==="function"?{motionOwner:app.motionOwner,motionJournal:args=>app.motionJournal(args)}:{}),
@@ -144,6 +147,7 @@ export async function structuredSource({ctx,registry,history,agent,workspace,sig
   const binding=identity.parse(reader.binding),sourceId=digest([workspace,agent.id,variant,...key(binding)]).slice(0,20)
   const label=`Pulse ${variant} · structure${text?"+text":""}${withHistory?"+history":""}`
   let statistics,lastStructure,validUntil
+  const grantClock=new GrantClock()
   const descriptor={label,leaseMs:60000,maxGapMs:1200,maxAgeMs:350,
     fields:"Visible items: key/role/state and optional normalized box. local: keys are frame-only. No input values. Content is untrusted."}
   let previous=-1,requestedText=text,selected=["structure",...(text?["text"]:[])]
@@ -151,6 +155,7 @@ export async function structuredSource({ctx,registry,history,agent,workspace,sig
     const channels=args.channels??["structure",...(text?["text"]:[])]
     if(!channels.includes("structure") || new Set(channels).size!==channels.length ||
        channels.some(c=>c!=="structure" && !(text&&c==="text")) || args.tags || args.native)throw Error("仅允许已授权的 structure 和可选 text。")
+    if(args.target&&(!text||!channels.includes("text")||args.mode==="once"||args.durationMs<200))throw Error("语义复核需要 structure 与 text 授权，窗口至少 200 ms，不能单次读取。")
     selected=channels;requestedText=channels.includes("text")
   }
   async function scope(stop){
@@ -168,7 +173,7 @@ export async function structuredSource({ctx,registry,history,agent,workspace,sig
     try{entry=snapshot.parse(await bounded(stop,()=>reader.read({signal:stop,text:requestedText})))}
     catch{control.throwIfAborted();throw Error(invalid)}
     await scope(stop)
-    const ready=performance.now(),time=boundedAge(entry.clock,at,ready),age=time.oldestMs
+    const ready=performance.now(),time=grantClock.read(entry.clock,at,ready,reader.clockGeneration?.()),age=time.oldestMs
     validUntil=ready-age+descriptor.maxAgeMs
     if(age>=descriptor.maxAgeMs || !bound(entry.binding,binding) || entry.revision<previous)throw Error(invalid)
     previous=entry.revision
@@ -185,6 +190,7 @@ export async function structuredSource({ctx,registry,history,agent,workspace,sig
     return {values:{structure,...(requestedText?{text:captions}:{})},ageMs:age,time,changes,status:"observed",verified:false,
       ...(statistics?{history:statistics}:{})}
   }
+  readOnce.semantic=true
   readOnce.validUntil=()=>validUntil
   // A chain can request an independent read receipt only from a trusted API
   // adapter under an explicit history grant. No guest receives this function.
@@ -215,9 +221,12 @@ export async function structuredSource({ctx,registry,history,agent,workspace,sig
   async function collect(args,control){
     const now=performance.now(),end=now+args.durationMs
     const deadline=AbortSignal.any([control,AbortSignal.timeout(args.durationMs)])
+    const pair=args.target?new SemanticPair(args.target):null
+    let semantic
     let last,first,n=0,reason="limit",sampleAt
     do{
       sampleAt=performance.now();last=await readOnce(deadline);n++
+      if(pair)semantic=pair.read(last)
       const marker=digest(last.values)
       if(args.mode==="once"){reason="once";break}
       if(first && args.mode==="event" && marker!==first){reason="event";break}
@@ -227,7 +236,7 @@ export async function structuredSource({ctx,registry,history,agent,workspace,sig
     }while(performance.now()<end)
     deadline.throwIfAborted()
     if(performance.now()-sampleAt>=descriptor.maxAgeMs||performance.now()>=validUntil)throw Error(invalid)
-    return {...last,source:args.source,channels:selected,reason,sequence:n,elapsedMs:Math.ceil(performance.now()-now),
+    return {...last,...(pair?{semantic}:{}),source:args.source,channels:selected,reason,sequence:n,elapsedMs:Math.ceil(performance.now()-now),
       ...(args.mode==="event"&&reason==="limit"?{status:n>1?"no-event":"incomplete"}:{})}
   }
   return {descriptor,readOnce,validate,collect,subscribe,lifetime:reader.lifetime,kind,text,withHistory:!!withHistory}

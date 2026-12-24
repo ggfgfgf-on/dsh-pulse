@@ -57,7 +57,10 @@ sealed class SheetReview {
         using(var s=part.Open())using(var xml=XmlReader.Create(s,cfg))return XDocument.Load(xml,LoadOptions.PreserveWhitespace);
     }
     static string Plain(XElement e){
-        Need(e!=null&&e.Elements().Count()==1&&e.Element(S+"t")!=null&&!e.Element(S+"t").HasElements,"只接受单段纯文本，请去掉富文本格式。");
+        // Excel adds empty phonetic display properties to edited Chinese text.
+        Need(e!=null&&e.Elements(S+"t").Count()==1&&!e.Element(S+"t").HasElements&&
+            e.Elements().All(n=>n.Name==S+"t"||n.Name==S+"phoneticPr"&&!n.HasElements&&n.Value.Length==0),
+            "只接受单段纯文本，请去掉富文本格式。");
         return e.Element(S+"t").Value;
     }
     static string Text(XElement cell,string[] shared){
@@ -71,11 +74,16 @@ sealed class SheetReview {
         return text;
     }
     static string Column(string name){
-        switch(name){case "编号":case "key":return "key";case "实例":case "instance":return "instance";case "内容":case "value":return "value";}
-        throw new InvalidDataException("首行需要三列：编号、实例、内容，或 key、instance、value。");
+        switch(name){
+            case "编号":case "key":case "订单号":return "key";
+            case "实例":case "instance":case "批次":return "instance";
+            case "内容":case "value":case "状态":return "value";
+            default:return "other:"+name;
+        }
     }
-    static readonly string Shape="请只保留一个可见工作表，连续填写 A 至 C 列，去掉隐藏、筛选、合并和公式。";
-    static SortedDictionary<string,Row> ReadRows(FileStream input){
+    static readonly string Shape="请只保留一个可见工作表，从 A 列连续填写 3–12 列，去掉隐藏、筛选、合并和公式。";
+    static SortedDictionary<string,Row> ReadRows(FileStream input,out Dictionary<string,string[]> side){
+        side=new Dictionary<string,string[]>(StringComparer.Ordinal);
         input.Position=0;using(var z=new ZipArchive(input,ZipArchiveMode.Read,true)){
             Need(z.Entries.Count<=96&&z.Entries.Sum(e=>e.Length)<=16777216 &&
                 z.Entries.Select(e=>e.FullName).Distinct(StringComparer.OrdinalIgnoreCase).Count()==z.Entries.Count,Shape);
@@ -98,15 +106,21 @@ sealed class SheetReview {
             var result=new SortedDictionary<string,Row>(StringComparer.Ordinal);string[] names=null;
             for(int i=0;i<rows.Length;i++){
                 var cells=rows[i].Elements().ToList();
-                Need(rows[i].Name==S+"row"&&(string)rows[i].Attribute("r")== (i+1).ToString()&&cells.Count==3,Shape);
-                string[] values=new string[3];
-                for(int j=0;j<3;j++){
-                    Need(cells[j].Name==S+"c"&&(string)cells[j].Attribute("r")=="ABC"[j].ToString()+(i+1),Shape);
+                Need(rows[i].Name==S+"row"&&(string)rows[i].Attribute("r")== (i+1).ToString()&&cells.Count>=3&&cells.Count<=12&&(names==null||cells.Count==names.Length),Shape);
+                string[] values=new string[cells.Count];
+                for(int j=0;j<cells.Count;j++){
+                    Need(cells[j].Name==S+"c"&&(string)cells[j].Attribute("r")=="ABCDEFGHIJKL"[j].ToString()+(i+1),Shape);
                     values[j]=Text(cells[j],shared);
                 }
-                if(i==0){names=values.Select(Column).ToArray();Need(names.Distinct().Count()==3,"表头重复。");continue;}
+                if(i==0){
+                    names=values.Select(Column).ToArray();
+                    Need(names.Distinct().Count()==names.Length&&new[]{"key","instance","value"}.All(names.Contains),"表头须包括：编号、实例、内容。请勿重复或同时使用同义列。");
+                    continue;
+                }
                 string key=values[Array.IndexOf(names,"key")],instance=values[Array.IndexOf(names,"instance")];
                 Need(key.Length<=60&&instance.Length<=60&&!result.ContainsKey(key),"编号必须唯一。编号和实例各限 60 字符。");
+                side.Add(key,names.Select((n,j)=>new {n,j}).Where(x=>x.n.StartsWith("other:",StringComparison.Ordinal))
+                    .OrderBy(x=>x.n,StringComparer.Ordinal).SelectMany(x=>new[]{x.n,values[x.j]}).ToArray());
                 result.Add(key,new Row(key,instance,values[Array.IndexOf(names,"value")]));
             }
             return result;
@@ -120,10 +134,12 @@ sealed class SheetReview {
         PathA=Local(a,".xlsx");PathB=Local(b,".xlsx");
         using(var left=Open(PathA))using(var right=Open(PathB)){
             identityA=ID(left);identityB=ID(right);Need(identityA!=identityB,"请选择两个不同的工作簿。");
-            hashA=Hash(left);hashB=Hash(right);var x=ReadRows(left);var y=ReadRows(right);
+            Dictionary<string,string[]> extraA,extraB;
+            hashA=Hash(left);hashB=Hash(right);var x=ReadRows(left,out extraA);var y=ReadRows(right,out extraB);
             Rows=x.Count;Need(x.Keys.SequenceEqual(y.Keys),"两表编号不一致，请先核对新增或缺少的记录。");
             foreach(var item in x.Values){
                 var next=y[item.Key];Need(next.Instance==item.Instance,"相同编号对应的实例已变更。请重新核对来源。");
+                Need(extraA[item.Key].SequenceEqual(extraB[item.Key]),"附加列或其中的内容已变化。请先复核，不能忽略其他差异。");
                 if(next.Value!=item.Value)Changes.Add(new Difference(item,next));
             }
             Need(Changes.Count<=32,"一次最多复核 32 项差异，请分批处理。");

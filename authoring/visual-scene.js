@@ -1,13 +1,13 @@
 import {z} from "zod"
 import {compileEvent,TemporalEvents} from "./time-events.js"
 
-const usage="用法：/pulse follow scene 对象甲=完整视图编号,备选编号 对象乙=完整视图编号 [records=来源名] [pace=even] [seconds=4–12] [when=条件]。用 /pulse patterns 查编号。"
+const usage="用法：/pulse follow scene 对象甲=完整视图编号,备选编号 对象乙=完整视图编号 [records=来源名] [pace=even] [seconds=4–60] [when=条件]。用 /pulse patterns 查编号。"
 export function sceneRequest(raw){
   if(!/^follow scene(?: |$)/.test(raw))return null
   if(raw.length>580||/[\n\r]/.test(raw))throw Error(usage)
   const input=raw.split(" when=")
   if(input.length>2||input.length===2&&!input[1])throw Error(usage)
-  const parts=input[0].split(/ +/).slice(2),timing=/^seconds=([4-9]|1[012])$/.exec(parts.at(-1))
+  const parts=input[0].split(/ +/).slice(2),timing=/^seconds=([4-9]|[1-5][0-9]|60)$/.exec(parts.at(-1))
   if(timing)parts.pop()
   const even=parts.at(-1)==="pace=even";if(even)parts.pop()
   const recordOption=/^records=([a-z][a-z0-9-]{0,31})$/.exec(parts.at(-1))
@@ -33,7 +33,7 @@ export function sceneRequest(raw){
 
 const unit=z.number().int().min(0).max(1000)
 const region=z.tuple([unit,unit,unit,unit]).refine(([x,y,r,b])=>r>x&&b>y)
-const slot=z.strictObject({slot:z.number().int().min(1).max(4),segment:z.number().int().min(0).max(144),
+const slot=z.strictObject({slot:z.number().int().min(1).max(4),segment:z.number().int().min(0).max(720),
   state:z.enum(["candidate","partial","crowded","unresolved","ambiguous","contested","missing","expired","confirming"]),
   region:region.nullable(),switchFrom:z.number().int().min(1).max(3).optional(),view:z.number().int().min(1).max(3).nullable()})
   .refine(t=>t.state==="candidate"?!!t.region&&t.view!==null&&t.segment>0:!t.region&&t.view===null)
@@ -60,8 +60,8 @@ export function sceneRelations(targets){
 export class SceneMemory {
   constructor(objects,condition=null){
     this.time=new TemporalEvents(condition)
-    this.objects=objects;this.stats=objects.map(({name},i)=>({slot:i+1,name,changes:0,partial:0,crowded:0,conflicts:0,missing:0}))
-    this.history=[];this.pairs=0
+    this.objects=objects;this.stats=objects.map(({name},i)=>({slot:i+1,name,changes:0,partial:0,crowded:0,conflicts:0,missing:0,newSegments:0,afterLongLoss:0}))
+    this.history=[];this.pairs=0;this.lastSeen=[];this.lastSegment=[]
   }
   parse(line){
     const result=packet.parse(JSON.parse(line)),{targets,status,reason}=result
@@ -77,6 +77,13 @@ export class SceneMemory {
     for(const [i,t]of targets.entries()){
       // A record veto hides geometry, but does not mean the visual sample was missing.
       const state=appearance[i].state,q=this.stats[i],prev=gap?null:this.history[i],def=this.objects[i]
+      if(t.region){
+        if(this.lastSegment[i]!==undefined&&this.lastSegment[i]!==t.segment){
+          q.newSegments++
+          if(ms!==undefined&&this.lastSeen[i]!==undefined&&ms-this.lastSeen[i]>2500)q.afterLongLoss++
+        }
+        this.lastSegment[i]=t.segment;this.lastSeen[i]=ms
+      }
       if(state==="partial")q.partial++
       if(state==="crowded")q.crowded++
       if(state==="missing")q.missing++
@@ -103,5 +110,5 @@ export class SceneMemory {
       history:this.stats.map(v=>({...v})),pairFrames:this.pairs,advice}
   }
   annotate(targets){return targets.map((t,i)=>({...t,name:this.objects[i].name,appearance:t.view?this.objects[i].views[t.view-1]:null,region:t.region?.slice()??null}))}
-  clear(){this.history=[];this.time.close()}
+  clear(){this.history=[];this.lastSeen=[];this.lastSegment=[];this.time.close()}
 }

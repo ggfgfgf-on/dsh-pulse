@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Threading;
 
 // A new document is published once. A local receipt contains no paths or cell text.
-sealed class Delivery {
+sealed partial class Delivery {
     static readonly XNamespace W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     static readonly XNamespace C="http://schemas.openxmlformats.org/package/2006/content-types";
     static readonly XNamespace P="http://schemas.openxmlformats.org/package/2006/relationships";
@@ -84,7 +84,10 @@ sealed class Delivery {
         using(var f=SheetReview.Open(SheetReview.Local(path,".docx"))){
             var id=CheckBody(f,null);var pin=Pin(f);
             var intent=PathFor(id,".intent");var receipt=PathFor(id,".ok");
-            if(!File.Exists(intent))return "unknown";
+            if(!File.Exists(intent)){
+                var history=PathFor(id,".history");
+                return !File.Exists(history)?"unknown":File.ReadAllText(history)==pin?"historical":"changed";
+            }
             if(File.ReadAllText(intent)!=pin)return "changed";
             if(!File.Exists(receipt))return "pending";
             return File.ReadAllText(receipt)==pin?"verified":"changed";

@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs"
 import {deliverySession} from "./authoring/delivery-session.js"
-const release="0.3.0-preview.11"
+const release="0.3.0-preview.12"
 import {clockLink} from "./servo.js"
 import { makePlanner } from "./planner.js"
 import { launch, bench } from "./bridge.js"

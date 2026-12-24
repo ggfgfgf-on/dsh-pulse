@@ -53,3 +53,13 @@ test("zero-delay stereo bearings survive a lossless JSON round trip",async t=>{
     if(option.frontDegrees)assert.equal(r.interpretationWithheld,"front-duplicated")
   }
 })
+
+test("reversing the microphone lag is mixed evidence, not a speaker identity",()=>{
+  const f=new FrontEvidence(100,20)
+  for(let i=0;i<6;i++)f.observe(block,delayed)
+  for(let i=0;i<6;i++)f.observe(delayed,block)
+  const r=f.report("usable");assert.equal(r.status,"mixed");assert.equal(r.directionChanges,1)
+  assert.equal(r.negativeLagBlocks,6);assert.equal(r.positiveLagBlocks,6)
+  assert.equal(r.speakerCount,null);assert.equal(r.speakerVerified,false);assert.equal(r.command,false)
+  f.reset();assert.equal(f.report("usable").directionChanges,0)
+})

@@ -18,9 +18,9 @@ export async function compile(fixture = false) {
   const dir = await mkdtemp(join(tmpdir(),"dsh-pulse-"))
   const exe = join(dir,"Pulse.exe")
   const clear = () => rm(dir,{recursive:true,force:true,maxRetries:4,retryDelay:100})
-  const refs = [join(gac,version,"System.Speech.dll"), ...["UIAutomationClient","UIAutomationTypes","WindowsBase"].map(n=>join(fx,"WPF",n+".dll")),"System.IO.Compression.dll","System.Xml.Linq.dll","System.Web.Extensions.dll","System.Drawing.dll","System.Windows.Forms.dll"]
+  const refs = [join(gac,version,"System.Speech.dll"), ...["UIAutomationClient","UIAutomationTypes","WindowsBase"].map(n=>join(fx,"WPF",n+".dll")),"System.Security.dll","System.IO.Compression.dll","System.Xml.Linq.dll","System.Web.Extensions.dll","System.Drawing.dll","System.Windows.Forms.dll"]
   try {
-    const args = ["/nologo","/optimize+","/platform:x64","/codepage:65001","/out:"+exe,...refs.map(p=>"/r:"+p),... ["Servo.cs","WarmRead.cs","Vision.cs","Window.cs","RecordPreview.cs","GridPreview.cs","Studio.cs","SheetReview.cs","Delivery.cs","DeliveryForm.cs","Storyboard.cs","Follow.cs","FastColors.cs","PreviewPace.cs","FlashCamera.cs","FlashRun.cs","StagingRead.cs","PatchDelta.cs","TextureGuard.cs","Exemplar.cs"].map(n=>join(root,n))]
+    const args = ["/nologo","/optimize+","/platform:x64","/codepage:65001","/out:"+exe,...refs.map(p=>"/r:"+p),... ["Servo.cs","WarmRead.cs","Vision.cs","Window.cs","RecordPreview.cs","GridPreview.cs","Studio.cs","SheetReview.cs","Delivery.cs","DeliveryForm.cs","ReceiptHistory.cs","TurnGate.cs","Storyboard.cs","Follow.cs","FastColors.cs","PreviewPace.cs","FlashCamera.cs","FlashRun.cs","StagingRead.cs","PatchDelta.cs","TextureGuard.cs","Exemplar.cs"].map(n=>join(root,n))]
     if (fixture) args.push(join(root,"../test/WindowCheck.cs"))
     if (fixture === "--record-check" || fixture === "--grid-check") {
       const entry=fixture === "--grid-check" ? "GridCheck" : "RecordCheck"
@@ -30,6 +30,7 @@ export async function compile(fixture = false) {
     else if (fixture === "--clock-check") args.push("/define:CLOCK_CHECK","/main:ClockCheck",join(root,"../test/ClockCheck.cs"))
     else if (fixture === "--advisor-check") args.push("/define:CLOCK_CHECK","/main:AdvisorCheck",join(root,"../test/AdvisorCheck.cs"))
     else if (fixture === "--delivery-check") args.push("/r:Microsoft.CSharp.dll","/define:DELIVERY_CHECK","/main:DeliveryCheck",join(root,"../test/DeliveryCheck.cs"))
+    else if (fixture === "--turn-check") args.push("/main:TurnCheck",join(root,"../test/TurnCheck.cs"))
     else if (fixture === "--adaptive-check") args.push("/define:CLOCK_CHECK","/main:AdaptiveCheck",join(root,"../test/AdaptiveCheck.cs"))
     else if (fixture === "--discovery-check") args.push("/define:CLOCK_CHECK","/main:DiscoveryCheck",join(root,"../test/DiscoveryCheck.cs"))
     else if (fixture === "--identity-check") args.push("/main:IdentityCheck",join(root,"../test/IdentityCheck.cs"))

@@ -15,7 +15,8 @@ function fixture(t){
 test("aligned scenes require an explicit timing option before the duration",()=>{
   assert.equal(sceneRequest(op).even,undefined);const r=sceneRequest(op+" pace=even seconds=4 when=甲与乙持续靠近")
   assert.equal(r.even,true);assert.equal(r.seconds,4);assert.deepEqual(r.condition.pair,[1,2])
-  for(const bad of [" seconds=4 pace=even"," pace=even pace=even"," pace=60"," pace=even seconds=45"])assert.throws(()=>sceneRequest(op+bad))
+  assert.equal(sceneRequest(op+" pace=even seconds=60").seconds,60)
+  for(const bad of [" seconds=4 pace=even"," pace=even pace=even"," pace=60"," pace=even seconds=61"])assert.throws(()=>sceneRequest(op+bad))
 })
 
 test("preparing imports no targets or picture, and a cut expires the idle process",async t=>{

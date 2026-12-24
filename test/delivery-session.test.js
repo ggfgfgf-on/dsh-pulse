@@ -20,6 +20,8 @@ test("delivery is session-owned, cannot accept a path or approve a row over IPC"
   assert.equal((await input("handoff")).kind,"success");assert.equal(starts,1)
   on({kind:"delivery",stage:"review",chosen:1,rows:2,path:"secret",contents:"private"})
   const message=(await input("status")).text;assert.match(message,/已选 1/);assert.doesNotMatch(message,/secret|private/)
+  on({kind:"delivery",stage:"verified"});assert.match((await input("status")).text,/已选 1 项，尚未保存.*相符/)
+  on({kind:"delivery",stage:"forget"});assert.match((await input("status")).text,/尚未保存.*删除/)
   on({kind:"delivery",stage:"idle"});assert.doesNotMatch((await input("status")).text,/已选 1/)
   on({kind:"delivery",stage:"selecting"});assert.match((await input("status")).text,/另一份/)
   on({kind:"delivery",stage:"sources"});assert.match((await input("status")).text,/比较/)

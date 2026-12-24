@@ -1,6 +1,6 @@
 {
  "name": "dsh-pulse",
- "version": "0.3.0-preview.11",
+ "version": "0.3.0-preview.12",
  "private": true,
  "description": "Pulse for DSH on Windows — free for personal non-commercial use; separate commercial license required.",
  "type": "module",
@@ -11,6 +11,8 @@
  "exports": {
   ".": "./index.js",
   "./chat-audio": "./authoring/sense/chat-audio.js",
+  "./business": "./authoring/business.js",
+  "./field": "./authoring/field.js",
   "./icon": "./icon.svg",
   "./locale/*.json": "./locale/*.json",
   "./package.json": "./package.json"
@@ -62,6 +64,7 @@
   "test:batch-clocks": "node experiments/batch-clocks.mjs",
   "bench:predict": "node experiments/predict.mjs",
   "bench:predict:holdout": "node experiments/predict.mjs --holdout",
+  "test:field": "node --no-warnings --test --test-concurrency=1 test/business.test.js test/field.test.js test/delivery-session.test.js",
   "test:office-fixture": "python -I -B experiments/office/audit.py --isolated-office"
  },
  "dsh": {

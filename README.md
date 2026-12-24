@@ -6,9 +6,11 @@
 
 所有用户下载同一份程序。个人非商业使用无需登记或激活。取得书面商业许可后，按双方约定的范围使用。
 
-[下载 Windows 安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-preview.11/dsh-pulse-0.3.0-preview.11-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 Windows 安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-preview.12/dsh-pulse-0.3.0-preview.12-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-**preview.11** · `/pulse handoff` 在本机比较两份 Excel 工作簿，将逐项勾选的差异另存为 Word 交接单。`/pulse version` 查看实际加载版本。
+**preview.12** · `/pulse handoff` 支持 3–12 列纯文本工作簿、只读历史恢复和保存时取消。`/pulse version` 查看已加载版本。[现场能力与试验条件](experiments/field/README.md)。
+
+已授权的结构化来源支持连续两读定位，场景跟踪可延长至 60 秒。`pulse_sense plan` 提供只读多步建议，不能代替应用回执。
 
 输入 `/pulse models` 查看 13 条手选路线和 2 种自动采样模式。`/pulse model auto` 只用亮度格；`/pulse model auto-rgb` 允许本机缩略图。自动模式未显示稳定的额外收益，默认关闭。参阅[配置与退出](MODELS.zh.md)。
 
@@ -16,7 +18,7 @@
 
 需要 Windows x64、交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或以上以及兼容 DSH。验证环境为 DSH 0.3.0-rc.2、Node 24。中文语音另需系统 zh-CN 桌面语音引擎；跟踪外部窗口里的复杂图案需要能通过 `python -I` 导入 NumPy 和 OpenCV。
 
-1. 在 [Pulse 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.11) 下载以 `windows-x64.zip` 结尾的附件并完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎，GitHub 自动生成的 Source code 包需要自行安装依赖。
+1. 在 [Pulse 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.12) 下载以 `windows-x64.zip` 结尾的附件并完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎，GitHub 自动生成的 Source code 包需要自行安装依赖。
 2. 在 DSH 的“插件 → 添加插件”中选择包含 `package.json` 的解压目录。使用本地链接期间保留该目录。
 3. 输入 `/pulse`。先选一个自己的测试窗口，点“仅预览所选窗口”。预览不需要 Python。安装视觉依赖后再尝试复杂图案跟踪。
 
@@ -52,11 +54,11 @@
 
 输入 `/pulse verify` 查看当前支持的来源。页面同值只说明此刻相符。支持顺序核验的远端适配器可识别不属于当前请求的回复和来源重启；普通命令遇到旧远端适配器会注明缺少顺序检查。指定 `ordered` 会在不支持时停止核验。只有已注册的应用提供独立回执、且前后复读一致时，才报告该笔操作已生效。遇到超时、换人接管或记录被替换，会停下并说明原因。[使用步骤与适配器约定](VERIFY.zh.md)。支持的本地适配器会自动在一次打开期间读取两次，仍使用 `/pulse verify api 来源名`，无需额外打开窗口或文件。
 
-[交接单操作与限制](GUIDE.zh.md) · [多来源只读核验](VERIFY.zh.md) · [第 61 版白皮书与实验资料](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.65)。
+[交接单操作与限制](GUIDE.zh.md) · [多来源只读核验](VERIFY.zh.md) · [第 62 版白皮书与实验资料](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.66)。
 
 ## 预览版范围
 
-仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；preview.11 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
+仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；preview.12 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
 
 运行 `node experiments/reproduce.mjs` 可在本机用合成数据重建两套参数、核实数值夹具。参见[实验资料清单和复现方式](experiments/README.md)。
 

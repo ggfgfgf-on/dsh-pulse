@@ -8,13 +8,25 @@ using System.Drawing;
 using System.Web.Script.Serialization;
 
 sealed partial class DeliveryForm {
+    internal async System.Threading.Tasks.Task CheckSaving(string a,string b,string path,bool late){
+        SetSource(true,a);SetSource(false,b);compare.PerformClick();grid.Rows[0].Cells[0].Value=true;
+        bool received=false;
+        writer.Hook=stage=>{
+            if(stage!=(late?"after":"before"))return;
+            BeginInvoke(new Action(()=>{received=saving&&!grid.Enabled&&!manage.Enabled;OnKeyDown(new KeyEventArgs(Keys.Escape));}));
+            if(!cancelSave.Token.WaitHandle.WaitOne(2000))throw new Exception("UI did not process cancellation");
+        };
+        await Publish(path,Selection());
+        DeliveryCheck.Assert(received&&!saving&&grid.Enabled&&File.Exists(path)==late);
+        DeliveryCheck.Assert(late?writer.Verify(path)=="verified":note.Text.Contains("取消"));
+    }
     internal void TestPreview(string a,string b,string shot){
         SetSource(true,a);SetSource(false,b);compare.PerformClick();
         DeliveryCheck.Assert(plan!=null&&grid.Rows.Count==2&&!publish.Enabled);
         grid.Rows[0].Cells[0].Value=true;DeliveryCheck.Assert(publish.Enabled&&Selection().Length==1);
         using(var img=new Bitmap(Width,Height)){DrawToBitmap(img,new Rectangle(Point.Empty,Size));img.Save(shot,System.Drawing.Imaging.ImageFormat.Png);}
         VerifySelected(a);DeliveryCheck.Assert(publish.Enabled&&Selection().Length==1);
-        Publish(a,Selection());DeliveryCheck.Assert(publish.Enabled&&Selection().Length==1&&note.Text.Contains("保留"));
+        Publish(a,Selection()).GetAwaiter().GetResult();DeliveryCheck.Assert(publish.Enabled&&Selection().Length==1&&note.Text.Contains("保留"));
         Expire();DeliveryCheck.Assert(!publish.Enabled&&Selection().Length==0&&plan==null);
         ResetAll();DeliveryCheck.Assert(!compare.Enabled&&grid.Rows.Count==0);
     }
@@ -36,6 +48,17 @@ class DeliveryCheck {
             }
             int[] cols=changed?new[]{2,0,1}:new[]{0,1,2};
             for(int i=0;i<5;i++)for(int j=0;j<3;j++)ws.Cells[i+1,j+1].Value2=data[i][cols[j]];
+            if(name.StartsWith("wide")){
+                string[] headings=changed?new[]{"区域","状态","负责人","批次","订单号"}:new[]{"订单号","批次","区域","负责人","状态"};
+                for(int c=0;c<5;c++){
+                    ws.Cells[1,c+1].Value2=headings[c];
+                    for(int j=0;j<4;j++){
+                        int k=order[j];string value=headings[c]=="订单号"?"K"+k:headings[c]=="批次"?"批次"+k:headings[c]=="区域"?"区"+k:headings[c]=="负责人"?"组"+k:data[j+1][2];
+                        ws.Cells[j+2,c+1].Value2=value;
+                    }
+                }
+                if(name=="wide-edited")ws.Cells[3,3].Value2="另一组";
+            }
             switch(name){
                 case "formula":ws.Cells[3,1].Formula="=1+2";break;
                 case "merged":ws.Range["A2:B2"].Merge();break;
@@ -62,6 +85,7 @@ class DeliveryCheck {
             if(create){
                 app.DisplayAlerts=false;app.EnableEvents=false;Sheet(app,"original",false);Sheet(app,"new",true);
                 foreach(var name in bad)Sheet(app,name,true);
+                Sheet(app,"wide-a",false);Sheet(app,"wide-b",true);Sheet(app,"wide-edited",true);
             }else{
                 app.DisplayAlerts=0;dynamic doc=app.Documents.Open(FileName:FileAt("result.docx"),ConfirmConversions:false,ReadOnly:true,AddToRecentFiles:false,Visible:false,OpenAndRepair:false);
                 try{
@@ -70,7 +94,7 @@ class DeliveryCheck {
                     for(int i=0;i<4;i++)Assert(((string)doc.Tables[1].Cell(2,i+1).Range.Text).TrimEnd((char)13,(char)7)==row[i]);
                 }finally{doc.Close(false);}
             }
-            Emit(new{office=prog,version=app.Version,checkedRows=create?40:1});
+            Emit(new{office=prog,version=app.Version,checkedRows=create?52:1});
         }finally{
             try{if(!app.Visible&&(create?app.Workbooks.Count:app.Documents.Count)==0)app.Quit();}
             finally{System.Runtime.InteropServices.Marshal.FinalReleaseComObject(app);GC.Collect();GC.WaitForPendingFinalizers();}
@@ -91,12 +115,42 @@ class DeliveryCheck {
             return 0;
         }
         if(action=="create"||action=="word"){try{Office(action=="create");return 0;}catch(Exception e){Emit(new{error=e.GetType().Name,code=e.HResult});return 1;}}
+        if(action=="ui-cancel"){
+            Exception problem=null;
+            using(var form=new DeliveryForm(new Delivery(FileAt("cancel-receipts")))){
+                form.Shown+=async(s,e)=>{try{
+                    for(int i=0;i<12;i++)await form.CheckSaving(a,b,FileAt("early"+i+".docx"),false);
+                    for(int i=0;i<12;i++)await form.CheckSaving(a,b,FileAt("late"+i+".docx"),true);
+                }catch(Exception ex){problem=ex;}finally{form.Close();}};
+                Application.Run(form);
+            }
+            if(problem!=null){Emit(new{error=problem.GetType().Name});return 6;}
+            Emit(new{runs=24,escapeBefore="no-file",escapeAfter="verified",responsive=true});return 0;
+        }
         if(action=="preview"){
             Exception problem=null;using(var form=new DeliveryForm(desk)){
                 form.Shown+=(s,e)=>{try{form.TestPreview(a,b,FileAt("preview.png"));}catch(Exception issue){problem=issue;}finally{form.Close();}};
                 Application.Run(form);
             }
             if(problem!=null)throw problem;Emit(new{review=2,checkedCount=1,expiredCleared=true,reset=true,collisionKept=true,checkKept=true});return 0;
+        }
+        if(action=="history"){
+            try{
+            string backup=FileAt("receipt.pulse-receipt");var token=CancellationToken.None;
+            var wide=new SheetReview(FileAt("wide-a.xlsx"),FileAt("wide-b.xlsx"));
+            Assert(wide.Rows==4&&wide.Changes.Count==2&&wide.Changes[0].Before.Key=="K2");
+            Assert(Blocked(()=>new SheetReview(FileAt("wide-a.xlsx"),FileAt("wide-edited.xlsx"))));
+            Assert(Blocked(()=>desk.Manage("forget",FileAt("after.docx"),null,token)));
+            desk.Manage("export",doc,backup,token);Assert(!Encoding.UTF8.GetString(File.ReadAllBytes(backup)).Contains("待核对"));
+            desk.Manage("forget",doc,null,token);Assert(desk.Verify(doc)=="unknown");
+            Assert(Blocked(()=>desk.Manage("restore",FileAt("copy.docx"),backup,token)));
+            var bytes=File.ReadAllBytes(backup);bytes[bytes.Length/2]^=1;var badFile=FileAt("bad.pulse-receipt");File.WriteAllBytes(badFile,bytes);
+            try{desk.Manage("restore",doc,badFile,token);throw new Exception("damaged backup accepted");}catch(System.Security.Cryptography.CryptographicException){}
+            Assert(desk.Verify(doc)=="unknown");desk.Manage("restore",doc,backup,token);Assert(desk.Verify(doc)=="historical");
+            Assert(Blocked(()=>desk.Manage("restore",doc,backup,token)));
+            desk.Manage("forget",doc,null,token);Assert(desk.Verify(doc)=="unknown");
+            Emit(new{wideColumns=5,wideMatches=wide.Changes.Count,sideEditBlocked=true,pendingRetained=true,backupEncrypted=true,restored="historical",overwriteBlocked=true,copyBlocked=true,damageBlocked=true,afterForget="unknown"});return 0;
+            }catch(Exception ex){Emit(new {phase="history",reason=ex.GetType().Name,code=ex.HResult});return 5;}
         }
         if(action=="reopen"){
             Assert(desk.Verify(doc)=="verified"&&desk.Verify(FileAt("after.docx"))=="pending"&&!File.Exists(FileAt("before.docx")));
