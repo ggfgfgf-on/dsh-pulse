@@ -1,0 +1,663 @@
+{
+ "versions": [
+  "0.3.0-preview.6",
+  "0.3.0-preview.8"
+ ],
+ "runs": [
+  108,
+  108
+ ],
+ "seeds": [
+  55011,
+  55012,
+  55013,
+  55014
+ ],
+ "jumps": [
+  90,
+  160,
+  450,
+  900
+ ],
+ "processes": [
+  5,
+  5
+ ],
+ "interrupted": 80,
+ "normal": 28,
+ "codes": {
+  "clock-stale": 16,
+  "ordered-evidence": 20,
+  "receipt-mismatch": 16,
+  "binding-mismatch": 8,
+  "verification-unavailable": 8,
+  "source-revoked": 4,
+  "cancelled": 4,
+  "deadline": 4
+ },
+ "diagnostics": 76,
+ "verdictChanges": {
+  "jumpAdopt": 4,
+  "jumpBase": 4
+ },
+ "requests": [
+  336,
+  320
+ ],
+ "mutationsRejected": 18,
+ "groups": [
+  {
+   "id": "ok",
+   "title": "原操作已生效",
+   "n": 4,
+   "before": [
+    "applied"
+   ],
+   "after": [
+    "applied"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": null,
+   "stage": null,
+   "elapsedMs": [
+    2.132,
+    10.573
+   ]
+  },
+  {
+   "id": "refused",
+   "title": "应用明确拒绝",
+   "n": 4,
+   "before": [
+    "refused"
+   ],
+   "after": [
+    "refused"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": null,
+   "stage": null,
+   "elapsedMs": [
+    1.702,
+    2.509
+   ]
+  },
+  {
+   "id": "pending",
+   "title": "原请求处理中",
+   "n": 4,
+   "before": [
+    "pending"
+   ],
+   "after": [
+    "pending"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": null,
+   "stage": null,
+   "elapsedMs": [
+    1.418,
+    2.334
+   ]
+  },
+  {
+   "id": "unknown",
+   "title": "查询没有归属证据",
+   "n": 4,
+   "before": [
+    "unknown"
+   ],
+   "after": [
+    "unknown"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": null,
+   "stage": null,
+   "elapsedMs": [
+    1.263,
+    2.113
+   ]
+  },
+  {
+   "id": "adopt",
+   "title": "正常采用并再比对",
+   "n": 4,
+   "before": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "after": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "requests": [
+    9,
+    9
+   ],
+   "code": null,
+   "stage": null,
+   "elapsedMs": [
+    2.26,
+    4.204
+   ]
+  },
+  {
+   "id": "skips",
+   "title": "更大但递增的序号",
+   "n": 4,
+   "before": [
+    "applied"
+   ],
+   "after": [
+    "applied"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": null,
+   "stage": null,
+   "elapsedMs": [
+    1.335,
+    2.067
+   ]
+  },
+  {
+   "id": "small",
+   "title": "跨轮小偏移（1 ms）",
+   "n": 4,
+   "before": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "after": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "requests": [
+    9,
+    9
+   ],
+   "code": null,
+   "stage": null,
+   "elapsedMs": [
+    2.696,
+    3.557
+   ]
+  },
+  {
+   "id": "jumpAdopt",
+   "title": "选择时远端钟向前跳",
+   "n": 4,
+   "before": [
+    "offer",
+    "adopted"
+   ],
+   "after": [
+    "offer",
+    "error"
+   ],
+   "requests": [
+    6,
+    4
+   ],
+   "code": "clock-stale",
+   "stage": "first-read",
+   "elapsedMs": [
+    1.918,
+    2.628
+   ]
+  },
+  {
+   "id": "jumpBase",
+   "title": "比对时远端钟向前跳",
+   "n": 4,
+   "before": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "after": [
+    "offer",
+    "adopted",
+    "error"
+   ],
+   "requests": [
+    9,
+    7
+   ],
+   "code": "clock-stale",
+   "stage": "first-read",
+   "elapsedMs": [
+    2.328,
+    3.224
+   ]
+  },
+  {
+   "id": "clock",
+   "title": "本轮校准无交集",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "clock-stale",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.541,
+    1.846
+   ]
+  },
+  {
+   "id": "early",
+   "title": "采样早于本次请求",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    1,
+    1
+   ],
+   "code": "clock-stale",
+   "stage": "first-read",
+   "elapsedMs": [
+    1.325,
+    1.582
+   ]
+  },
+  {
+   "id": "reboot",
+   "title": "中途服务进程重启",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "ordered-evidence",
+   "stage": "receipt",
+   "elapsedMs": [
+    44.148,
+    47.315
+   ]
+  },
+  {
+   "id": "replay",
+   "title": "序号重复",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "ordered-evidence",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.887,
+    2.941
+   ]
+  },
+  {
+   "id": "oldRead",
+   "title": "末读复用了首读请求标识",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": "ordered-evidence",
+   "stage": "second-read",
+   "elapsedMs": [
+    1.691,
+    3.097
+   ]
+  },
+  {
+   "id": "dropped",
+   "title": "回执不带顺序证明",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "ordered-evidence",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.521,
+    4.007
+   ]
+  },
+  {
+   "id": "noOrder",
+   "title": "未声明远端有序能力",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    0,
+    0
+   ],
+   "code": "ordered-evidence",
+   "stage": "bind",
+   "elapsedMs": [
+    1.185,
+    1.332
+   ]
+  },
+  {
+   "id": "operation",
+   "title": "回执指向另一次操作",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": "receipt-mismatch",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.468,
+    1.892
+   ]
+  },
+  {
+   "id": "count",
+   "title": "生效次数与证据冲突",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": "receipt-mismatch",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.587,
+    1.926
+   ]
+  },
+  {
+   "id": "owner",
+   "title": "应用已由另一方接管",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": "receipt-mismatch",
+   "stage": "second-read",
+   "elapsedMs": [
+    2.129,
+    2.988
+   ]
+  },
+  {
+   "id": "bounce",
+   "title": "改回同值但版本已变",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    3,
+    3
+   ],
+   "code": "receipt-mismatch",
+   "stage": "second-read",
+   "elapsedMs": [
+    2.716,
+    3.117
+   ]
+  },
+  {
+   "id": "duplicate",
+   "title": "同一目标出现两次",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    1,
+    1
+   ],
+   "code": "binding-mismatch",
+   "stage": "first-read",
+   "elapsedMs": [
+    1.213,
+    1.636
+   ]
+  },
+  {
+   "id": "context",
+   "title": "回执来自另一上下文",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "binding-mismatch",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.308,
+    1.964
+   ]
+  },
+  {
+   "id": "noise",
+   "title": "适配器抛出含误导关键词的异常",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "verification-unavailable",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.255,
+    1.572
+   ]
+  },
+  {
+   "id": "bad",
+   "title": "读回格式不完整",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    1,
+    1
+   ],
+   "code": "verification-unavailable",
+   "stage": "first-read",
+   "elapsedMs": [
+    1.273,
+    1.86
+   ]
+  },
+  {
+   "id": "detach",
+   "title": "回执到达时来源已撤销",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "source-revoked",
+   "stage": "receipt",
+   "elapsedMs": [
+    1.34,
+    1.843
+   ]
+  },
+  {
+   "id": "cancel",
+   "title": "等待回执时用户停止",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "cancelled",
+   "stage": null,
+   "elapsedMs": [
+    1.377,
+    1.972
+   ]
+  },
+  {
+   "id": "deadline",
+   "title": "回执挂起超过时限",
+   "n": 4,
+   "before": [
+    "error"
+   ],
+   "after": [
+    "error"
+   ],
+   "requests": [
+    2,
+    2
+   ],
+   "code": "deadline",
+   "stage": "receipt",
+   "elapsedMs": [
+    2500.964,
+    2504.709
+   ]
+  }
+ ],
+ "package": {
+  "sha256": "c366cc5bd253032961468598c87881cdc1c20cc990639f2326fab52434d709dd",
+  "bytes": 2680206,
+  "results": {
+   "tests": 370,
+   "pass": 370,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "host": {
+   "checks": 16,
+   "calls": 20,
+   "version": "0.3.0-preview.8",
+   "registered": [
+    "pulse_skill",
+    "pulse_chain",
+    "pulse_sense",
+    "pulse_rule"
+   ],
+   "mounted": true,
+   "profile": false
+  }
+ },
+ "inputs": {
+  "cases.json": "8b55068084efe16c794c2658a852667c4c93c5212114a7d24693e9e15e58c482",
+  "previous.json": "73b13417d851b8981fabac4ac9cf0953bec411fddbbcc4b15cde4663ee2d3a2b",
+  "current.json": "ec783f634fcd1298ffe6456c39cd9fcbbd56732cd0932b4760d2cad8ad5104bf",
+  "verified.json": "34868c8b166fffba2f1be04e11e3e43f80489b303563266fa09d9512f2dce47f",
+  "package-info.json": "35dc030ab845b7d9bfb0657505033158e4964523c4232e754bbfbf01e0b246c1"
+ }
+}

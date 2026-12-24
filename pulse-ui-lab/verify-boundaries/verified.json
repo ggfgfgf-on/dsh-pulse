@@ -1,0 +1,44 @@
+{
+  "sha256": "c366cc5bd253032961468598c87881cdc1c20cc990639f2326fab52434d709dd",
+  "results": {
+    "tests": 370,
+    "pass": 370,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "host": {
+    "checks": 16,
+    "calls": 20,
+    "version": "0.3.0-preview.8",
+    "registered": [
+      "pulse_skill",
+      "pulse_chain",
+      "pulse_sense",
+      "pulse_rule"
+    ],
+    "mounted": true,
+    "profile": false
+  },
+  "install": false,
+  "experiments": {
+    "sensor": true,
+    "servo": true,
+    "canvas": true,
+    "streams": 4000,
+    "series": 288,
+    "digest": "a28c7d5464a3b52283eba3b5ea268671e5f6a0a8ef0431768aa514e8a9523c8a"
+  },
+  "demo": [
+    "current OK 3 responses",
+    "old OK 3 responses",
+    "restart OK 2 responses",
+    "unsupported OK 0 responses"
+  ],
+  "sources": [
+    "scene: matched / changed / unavailable",
+    "audio: front / off-axis / duplicated"
+  ],
+  "display": "Pulse"
+}

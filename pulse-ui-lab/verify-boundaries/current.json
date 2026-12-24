@@ -1,0 +1,7003 @@
+{
+ "edition": "0.3.0-preview.8",
+ "processes": 5,
+ "rows": [
+  {
+   "id": "ok",
+   "seed": 55011,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 1,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.056,
+     "high": 709894635.547,
+     "rtt": 0.541,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.089,
+     "high": 709894635.191,
+     "rtt": 0.141,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 3,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.099,
+     "high": 709894635.205,
+     "rtt": 0.126,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 10.573,
+   "bootChanges": 0
+  },
+  {
+   "id": "refused",
+   "seed": 55011,
+   "result": "refused",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "refused"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 4,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.097,
+     "high": 709894635.192,
+     "rtt": 0.119,
+     "owner": 7,
+     "revision": 55011
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 5,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.104,
+     "high": 709894635.169,
+     "rtt": 0.095,
+     "owner": 7,
+     "revision": 55011
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 6,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.085,
+     "high": 709894635.175,
+     "rtt": 0.095,
+     "owner": 7,
+     "revision": 55011
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.509,
+   "bootChanges": 0
+  },
+  {
+   "id": "pending",
+   "seed": 55011,
+   "result": "pending",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "pending"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 7,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.096,
+     "high": 709894635.207,
+     "rtt": 0.136,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 8,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.109,
+     "high": 709894635.18,
+     "rtt": 0.088,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 9,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.113,
+     "high": 709894635.167,
+     "rtt": 0.061,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.334,
+   "bootChanges": 0
+  },
+  {
+   "id": "unknown",
+   "seed": 55011,
+   "result": "unknown",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "unknown"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 10,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.107,
+     "high": 709894635.181,
+     "rtt": 0.102,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 11,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.118,
+     "high": 709894635.163,
+     "rtt": 0.064,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 12,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.125,
+     "high": 709894635.157,
+     "rtt": 0.036,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.113,
+   "bootChanges": 0
+  },
+  {
+   "id": "adopt",
+   "seed": 55011,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 13,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.085,
+     "high": 709894635.18,
+     "rtt": 0.117,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 14,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.109,
+     "high": 709894635.183,
+     "rtt": 0.099,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 15,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.121,
+     "high": 709894635.161,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 16,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.112,
+     "high": 709894635.169,
+     "rtt": 0.065,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 17,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.115,
+     "high": 709894635.176,
+     "rtt": 0.076,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 18,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.123,
+     "high": 709894635.159,
+     "rtt": 0.042,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 19,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.117,
+     "high": 709894635.163,
+     "rtt": 0.055,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 20,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.123,
+     "high": 709894635.159,
+     "rtt": 0.042,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 21,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.127,
+     "high": 709894635.157,
+     "rtt": 0.034,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 4.204,
+   "bootChanges": 0
+  },
+  {
+   "id": "skips",
+   "seed": 55011,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 28,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.111,
+     "high": 709894635.173,
+     "rtt": 0.081,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 35,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.124,
+     "high": 709894635.158,
+     "rtt": 0.046,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 42,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.127,
+     "high": 709894635.154,
+     "rtt": 0.03,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.943,
+   "bootChanges": 0
+  },
+  {
+   "id": "small",
+   "seed": 55011,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 43,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.109,
+     "high": 709894635.175,
+     "rtt": 0.084,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 44,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.123,
+     "high": 709894635.158,
+     "rtt": 0.047,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 45,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.102,
+     "high": 709894635.155,
+     "rtt": 0.056,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 46,
+     "linked": true,
+     "attached": true,
+     "low": 709894636.106,
+     "high": 709894636.16,
+     "rtt": 0.057,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 47,
+     "linked": true,
+     "attached": true,
+     "low": 709894636.111,
+     "high": 709894636.175,
+     "rtt": 0.08,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 48,
+     "linked": true,
+     "attached": true,
+     "low": 709894636.12,
+     "high": 709894636.166,
+     "rtt": 0.055,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 49,
+     "linked": true,
+     "attached": true,
+     "low": 709894636.117,
+     "high": 709894636.162,
+     "rtt": 0.05,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 50,
+     "linked": true,
+     "attached": true,
+     "low": 709894636.116,
+     "high": 709894636.157,
+     "rtt": 0.048,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 51,
+     "linked": true,
+     "attached": true,
+     "low": 709894636.126,
+     "high": 709894636.156,
+     "rtt": 0.033,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 3.428,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpAdopt",
+   "seed": 55011,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 52,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.084,
+     "high": 709894635.212,
+     "rtt": 0.177,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 53,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.117,
+     "high": 709894635.17,
+     "rtt": 0.076,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 54,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.112,
+     "high": 709894635.174,
+     "rtt": 0.076,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 90,
+     "boot": 0,
+     "seq": 55,
+     "linked": true,
+     "attached": true,
+     "low": 709894725.111,
+     "high": 709894725.174,
+     "rtt": 0.076,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 4,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.628,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpBase",
+   "seed": 55011,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "adopted",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 56,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.113,
+     "high": 709894635.169,
+     "rtt": 0.071,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 57,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.1,
+     "high": 709894635.157,
+     "rtt": 0.07,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 58,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.1,
+     "high": 709894635.175,
+     "rtt": 0.087,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 59,
+     "linked": true,
+     "attached": true,
+     "low": 709894634.959,
+     "high": 709894635.163,
+     "rtt": 0.209,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 60,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.108,
+     "high": 709894635.173,
+     "rtt": 0.081,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 61,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.12,
+     "high": 709894635.173,
+     "rtt": 0.067,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 90,
+     "boot": 0,
+     "seq": 62,
+     "linked": true,
+     "attached": true,
+     "low": 709894725.117,
+     "high": 709894725.162,
+     "rtt": 0.05,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 7,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 3.224,
+   "bootChanges": 0
+  },
+  {
+   "id": "clock",
+   "seed": 55011,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 63,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.057,
+     "high": 709894635.167,
+     "rtt": 0.124,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 90,
+     "boot": 0,
+     "seq": 64,
+     "linked": true,
+     "attached": true,
+     "low": 709894725.103,
+     "high": 709894725.187,
+     "rtt": 0.107,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.846,
+   "bootChanges": 0
+  },
+  {
+   "id": "early",
+   "seed": 55011,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 65,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.12,
+     "high": 709894485.164,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.508,
+   "bootChanges": 0
+  },
+  {
+   "id": "reboot",
+   "seed": 55011,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 66,
+     "linked": true,
+     "attached": true,
+     "low": 709894634.473,
+     "high": 709894635.175,
+     "rtt": 0.722,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 1,
+     "seq": 1,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.1,
+     "high": 709894635.364,
+     "rtt": 0.313,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 44.148,
+   "bootChanges": 1
+  },
+  {
+   "id": "replay",
+   "seed": 55011,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.087,
+     "high": 709894635.195,
+     "rtt": 0.135,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.079,
+     "high": 709894635.184,
+     "rtt": 0.127,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.206,
+   "bootChanges": 0
+  },
+  {
+   "id": "oldRead",
+   "seed": 55011,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 4,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.101,
+     "high": 709894635.188,
+     "rtt": 0.11,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 5,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.117,
+     "high": 709894635.167,
+     "rtt": 0.074,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 6,
+     "linked": false,
+     "attached": true,
+     "low": 709894635.126,
+     "high": 709894635.17,
+     "rtt": 0.05,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.691,
+   "bootChanges": 0
+  },
+  {
+   "id": "dropped",
+   "seed": 55011,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 7,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.113,
+     "high": 709894635.196,
+     "rtt": 0.1,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 8,
+     "linked": true,
+     "attached": false,
+     "low": 709894635.123,
+     "high": 709894635.174,
+     "rtt": 0.065,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.563,
+   "bootChanges": 0
+  },
+  {
+   "id": "noOrder",
+   "seed": 55011,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "bind"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [],
+   "requests": 0,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.332,
+   "bootChanges": 0
+  },
+  {
+   "id": "operation",
+   "seed": 55011,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 9,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.094,
+     "high": 709894635.187,
+     "rtt": 0.118,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 10,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.12,
+     "high": 709894635.164,
+     "rtt": 0.067,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 11,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.108,
+     "high": 709894635.177,
+     "rtt": 0.088,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.727,
+   "bootChanges": 0
+  },
+  {
+   "id": "count",
+   "seed": 55011,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 12,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.108,
+     "high": 709894635.177,
+     "rtt": 0.085,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 13,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.049,
+     "high": 709894635.162,
+     "rtt": 0.126,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 14,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.103,
+     "high": 709894635.173,
+     "rtt": 0.082,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.858,
+   "bootChanges": 0
+  },
+  {
+   "id": "owner",
+   "seed": 55011,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 15,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.102,
+     "high": 709894635.175,
+     "rtt": 0.086,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 16,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.118,
+     "high": 709894635.16,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 17,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.12,
+     "high": 709894635.161,
+     "rtt": 0.051,
+     "owner": 8,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.129,
+   "bootChanges": 0
+  },
+  {
+   "id": "bounce",
+   "seed": 55011,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 18,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.104,
+     "high": 709894635.167,
+     "rtt": 0.074,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 19,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.122,
+     "high": 709894635.168,
+     "rtt": 0.063,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 20,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.117,
+     "high": 709894635.165,
+     "rtt": 0.06,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.729,
+   "bootChanges": 0
+  },
+  {
+   "id": "duplicate",
+   "seed": 55011,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 21,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.12,
+     "high": 709894635.16,
+     "rtt": 0.046,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.338,
+   "bootChanges": 0
+  },
+  {
+   "id": "context",
+   "seed": 55011,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 22,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.029,
+     "high": 709894635.179,
+     "rtt": 0.316,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 23,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.1,
+     "high": 709894635.188,
+     "rtt": 0.113,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.964,
+   "bootChanges": 0
+  },
+  {
+   "id": "noise",
+   "seed": 55011,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 24,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.101,
+     "high": 709894635.177,
+     "rtt": 0.098,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 25,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.106,
+     "high": 709894635.174,
+     "rtt": 0.083,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.572,
+   "bootChanges": 0
+  },
+  {
+   "id": "bad",
+   "seed": 55011,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 26,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.112,
+     "high": 709894635.172,
+     "rtt": 0.077,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.86,
+   "bootChanges": 0
+  },
+  {
+   "id": "detach",
+   "seed": 55011,
+   "result": "error",
+   "code": "source-revoked",
+   "diag": {
+    "code": "source-revoked",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 27,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.107,
+     "high": 709894635.176,
+     "rtt": 0.089,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 28,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.118,
+     "high": 709894635.159,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.843,
+   "bootChanges": 0
+  },
+  {
+   "id": "cancel",
+   "seed": 55011,
+   "result": "error",
+   "code": "cancelled",
+   "diag": null,
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 29,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.115,
+     "high": 709894635.17,
+     "rtt": 0.065,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 30,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.124,
+     "high": 709894635.158,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.586,
+   "bootChanges": 0
+  },
+  {
+   "id": "deadline",
+   "seed": 55011,
+   "result": "error",
+   "code": "deadline",
+   "diag": {
+    "code": "deadline",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 31,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.115,
+     "high": 709894635.165,
+     "rtt": 0.06,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 32,
+     "linked": true,
+     "attached": true,
+     "low": 709894635.124,
+     "high": 709894635.157,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2501.925,
+   "bootChanges": 0
+  },
+  {
+   "id": "ok",
+   "seed": 55012,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 33,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.074,
+     "high": 709894644.248,
+     "rtt": 0.207,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 34,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.116,
+     "high": 709894644.168,
+     "rtt": 0.073,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 35,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.124,
+     "high": 709894644.157,
+     "rtt": 0.036,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.178,
+   "bootChanges": 0
+  },
+  {
+   "id": "refused",
+   "seed": 55012,
+   "result": "refused",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "refused"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 36,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.101,
+     "high": 709894644.196,
+     "rtt": 0.111,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 37,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.111,
+     "high": 709894644.16,
+     "rtt": 0.064,
+     "owner": 7,
+     "revision": 55012
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 38,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.123,
+     "high": 709894644.156,
+     "rtt": 0.036,
+     "owner": 7,
+     "revision": 55012
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.702,
+   "bootChanges": 0
+  },
+  {
+   "id": "pending",
+   "seed": 55012,
+   "result": "pending",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "pending"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 39,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.116,
+     "high": 709894644.163,
+     "rtt": 0.056,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 40,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.123,
+     "high": 709894644.158,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 41,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.125,
+     "high": 709894644.154,
+     "rtt": 0.032,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.49,
+   "bootChanges": 0
+  },
+  {
+   "id": "unknown",
+   "seed": 55012,
+   "result": "unknown",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "unknown"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 42,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.121,
+     "high": 709894644.16,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 43,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.124,
+     "high": 709894644.156,
+     "rtt": 0.041,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 44,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.127,
+     "high": 709894644.155,
+     "rtt": 0.031,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.491,
+   "bootChanges": 0
+  },
+  {
+   "id": "adopt",
+   "seed": 55012,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 45,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.105,
+     "high": 709894644.185,
+     "rtt": 0.099,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 46,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.121,
+     "high": 709894644.16,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 47,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.127,
+     "high": 709894644.155,
+     "rtt": 0.032,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 48,
+     "linked": true,
+     "attached": true,
+     "low": 709894643.146,
+     "high": 709894644.159,
+     "rtt": 1.016,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 49,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.117,
+     "high": 709894644.17,
+     "rtt": 0.062,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 50,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.124,
+     "high": 709894644.156,
+     "rtt": 0.035,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 51,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.112,
+     "high": 709894644.158,
+     "rtt": 0.048,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 52,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.109,
+     "high": 709894644.174,
+     "rtt": 0.079,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 53,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.125,
+     "high": 709894644.16,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 3.798,
+   "bootChanges": 0
+  },
+  {
+   "id": "skips",
+   "seed": 55012,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 60,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.076,
+     "high": 709894644.218,
+     "rtt": 0.196,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 67,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.078,
+     "high": 709894644.226,
+     "rtt": 0.223,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 74,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.095,
+     "high": 709894644.173,
+     "rtt": 0.091,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.067,
+   "bootChanges": 0
+  },
+  {
+   "id": "small",
+   "seed": 55012,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 75,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.107,
+     "high": 709894644.186,
+     "rtt": 0.1,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 76,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.099,
+     "high": 709894644.39,
+     "rtt": 0.316,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 77,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.121,
+     "high": 709894644.162,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 78,
+     "linked": true,
+     "attached": true,
+     "low": 709894645.113,
+     "high": 709894645.163,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 79,
+     "linked": true,
+     "attached": true,
+     "low": 709894645.125,
+     "high": 709894645.156,
+     "rtt": 0.038,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 80,
+     "linked": true,
+     "attached": true,
+     "low": 709894645.127,
+     "high": 709894645.153,
+     "rtt": 0.03,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 81,
+     "linked": true,
+     "attached": true,
+     "low": 709894645.106,
+     "high": 709894645.185,
+     "rtt": 0.097,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 82,
+     "linked": true,
+     "attached": true,
+     "low": 709894645.098,
+     "high": 709894645.216,
+     "rtt": 0.141,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 83,
+     "linked": true,
+     "attached": true,
+     "low": 709894645.098,
+     "high": 709894645.176,
+     "rtt": 0.088,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 3.557,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpAdopt",
+   "seed": 55012,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 84,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.108,
+     "high": 709894644.177,
+     "rtt": 0.09,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 85,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.124,
+     "high": 709894644.159,
+     "rtt": 0.049,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 86,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.128,
+     "high": 709894644.155,
+     "rtt": 0.03,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 160,
+     "boot": 0,
+     "seq": 87,
+     "linked": true,
+     "attached": true,
+     "low": 709894804.126,
+     "high": 709894804.159,
+     "rtt": 0.036,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 4,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.981,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpBase",
+   "seed": 55012,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "adopted",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 88,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.107,
+     "high": 709894644.174,
+     "rtt": 0.085,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 89,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.117,
+     "high": 709894644.172,
+     "rtt": 0.081,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 90,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.107,
+     "high": 709894644.159,
+     "rtt": 0.057,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 91,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.098,
+     "high": 709894644.175,
+     "rtt": 0.093,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 92,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.121,
+     "high": 709894644.163,
+     "rtt": 0.049,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 93,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.127,
+     "high": 709894644.155,
+     "rtt": 0.031,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 160,
+     "boot": 0,
+     "seq": 94,
+     "linked": true,
+     "attached": true,
+     "low": 709894804.126,
+     "high": 709894804.159,
+     "rtt": 0.035,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 7,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.91,
+   "bootChanges": 0
+  },
+  {
+   "id": "clock",
+   "seed": 55012,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 95,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.111,
+     "high": 709894644.176,
+     "rtt": 0.082,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 160,
+     "boot": 0,
+     "seq": 96,
+     "linked": true,
+     "attached": true,
+     "low": 709894804.12,
+     "high": 709894804.158,
+     "rtt": 0.05,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.541,
+   "bootChanges": 0
+  },
+  {
+   "id": "early",
+   "seed": 55012,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 97,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.11,
+     "high": 709894494.176,
+     "rtt": 0.085,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.582,
+   "bootChanges": 0
+  },
+  {
+   "id": "reboot",
+   "seed": 55012,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 98,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.081,
+     "high": 709894644.175,
+     "rtt": 0.114,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 1,
+     "seq": 1,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.053,
+     "high": 709894644.548,
+     "rtt": 0.542,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 47.017,
+   "bootChanges": 1
+  },
+  {
+   "id": "replay",
+   "seed": 55012,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.106,
+     "high": 709894644.191,
+     "rtt": 0.11,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.109,
+     "high": 709894644.172,
+     "rtt": 0.079,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.965,
+   "bootChanges": 0
+  },
+  {
+   "id": "oldRead",
+   "seed": 55012,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 4,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.095,
+     "high": 709894644.19,
+     "rtt": 0.12,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 5,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.095,
+     "high": 709894644.197,
+     "rtt": 0.139,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 6,
+     "linked": false,
+     "attached": true,
+     "low": 709894644.12,
+     "high": 709894644.199,
+     "rtt": 0.09,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.805,
+   "bootChanges": 0
+  },
+  {
+   "id": "dropped",
+   "seed": 55012,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 7,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.1,
+     "high": 709894644.209,
+     "rtt": 0.134,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 8,
+     "linked": true,
+     "attached": false,
+     "low": 709894644.113,
+     "high": 709894644.175,
+     "rtt": 0.075,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.608,
+   "bootChanges": 0
+  },
+  {
+   "id": "noOrder",
+   "seed": 55012,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "bind"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [],
+   "requests": 0,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.306,
+   "bootChanges": 0
+  },
+  {
+   "id": "operation",
+   "seed": 55012,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 9,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.106,
+     "high": 709894644.184,
+     "rtt": 0.103,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 10,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.123,
+     "high": 709894644.161,
+     "rtt": 0.058,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 11,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.127,
+     "high": 709894644.156,
+     "rtt": 0.038,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.629,
+   "bootChanges": 0
+  },
+  {
+   "id": "count",
+   "seed": 55012,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 12,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.111,
+     "high": 709894644.177,
+     "rtt": 0.086,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 13,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.115,
+     "high": 709894644.174,
+     "rtt": 0.083,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 14,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.112,
+     "high": 709894644.158,
+     "rtt": 0.051,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.587,
+   "bootChanges": 0
+  },
+  {
+   "id": "owner",
+   "seed": 55012,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 15,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.11,
+     "high": 709894644.176,
+     "rtt": 0.085,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 16,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.124,
+     "high": 709894644.16,
+     "rtt": 0.05,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 17,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.12,
+     "high": 709894644.162,
+     "rtt": 0.053,
+     "owner": 8,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.254,
+   "bootChanges": 0
+  },
+  {
+   "id": "bounce",
+   "seed": 55012,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 18,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.113,
+     "high": 709894644.174,
+     "rtt": 0.08,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 19,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.123,
+     "high": 709894644.189,
+     "rtt": 0.081,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 20,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.112,
+     "high": 709894644.175,
+     "rtt": 0.088,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.716,
+   "bootChanges": 0
+  },
+  {
+   "id": "duplicate",
+   "seed": 55012,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 21,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.113,
+     "high": 709894644.171,
+     "rtt": 0.074,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.213,
+   "bootChanges": 0
+  },
+  {
+   "id": "context",
+   "seed": 55012,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 22,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.118,
+     "high": 709894644.162,
+     "rtt": 0.05,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 23,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.126,
+     "high": 709894644.155,
+     "rtt": 0.039,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.308,
+   "bootChanges": 0
+  },
+  {
+   "id": "noise",
+   "seed": 55012,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 24,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.118,
+     "high": 709894644.162,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 25,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.127,
+     "high": 709894644.155,
+     "rtt": 0.037,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.255,
+   "bootChanges": 0
+  },
+  {
+   "id": "bad",
+   "seed": 55012,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 26,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.117,
+     "high": 709894644.166,
+     "rtt": 0.061,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.273,
+   "bootChanges": 0
+  },
+  {
+   "id": "detach",
+   "seed": 55012,
+   "result": "error",
+   "code": "source-revoked",
+   "diag": {
+    "code": "source-revoked",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 27,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.113,
+     "high": 709894644.177,
+     "rtt": 0.08,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 28,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.125,
+     "high": 709894644.156,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.34,
+   "bootChanges": 0
+  },
+  {
+   "id": "cancel",
+   "seed": 55012,
+   "result": "error",
+   "code": "cancelled",
+   "diag": null,
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 29,
+     "linked": true,
+     "attached": true,
+     "low": 709894643.525,
+     "high": 709894644.175,
+     "rtt": 0.67,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 30,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.115,
+     "high": 709894644.172,
+     "rtt": 0.083,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.972,
+   "bootChanges": 0
+  },
+  {
+   "id": "deadline",
+   "seed": 55012,
+   "result": "error",
+   "code": "deadline",
+   "diag": {
+    "code": "deadline",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 31,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.11,
+     "high": 709894644.179,
+     "rtt": 0.089,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 32,
+     "linked": true,
+     "attached": true,
+     "low": 709894644.125,
+     "high": 709894644.158,
+     "rtt": 0.046,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2500.964,
+   "bootChanges": 0
+  },
+  {
+   "id": "ok",
+   "seed": 55013,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 33,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.07,
+     "high": 709894653.255,
+     "rtt": 0.226,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 34,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.107,
+     "high": 709894653.169,
+     "rtt": 0.087,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 35,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.123,
+     "high": 709894653.157,
+     "rtt": 0.038,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.447,
+   "bootChanges": 0
+  },
+  {
+   "id": "refused",
+   "seed": 55013,
+   "result": "refused",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "refused"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 36,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.098,
+     "high": 709894653.193,
+     "rtt": 0.114,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 37,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.121,
+     "high": 709894653.16,
+     "rtt": 0.055,
+     "owner": 7,
+     "revision": 55013
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 38,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.127,
+     "high": 709894653.155,
+     "rtt": 0.032,
+     "owner": 7,
+     "revision": 55013
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.731,
+   "bootChanges": 0
+  },
+  {
+   "id": "pending",
+   "seed": 55013,
+   "result": "pending",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "pending"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 39,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.105,
+     "high": 709894653.184,
+     "rtt": 0.103,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 40,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.096,
+     "high": 709894653.184,
+     "rtt": 0.118,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 41,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.119,
+     "high": 709894653.163,
+     "rtt": 0.049,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.768,
+   "bootChanges": 0
+  },
+  {
+   "id": "unknown",
+   "seed": 55013,
+   "result": "unknown",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "unknown"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 42,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.099,
+     "high": 709894653.175,
+     "rtt": 0.095,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 43,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.073,
+     "high": 709894653.222,
+     "rtt": 0.227,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 44,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.117,
+     "high": 709894653.181,
+     "rtt": 0.075,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.718,
+   "bootChanges": 0
+  },
+  {
+   "id": "adopt",
+   "seed": 55013,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 45,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.109,
+     "high": 709894653.175,
+     "rtt": 0.078,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 46,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.119,
+     "high": 709894653.167,
+     "rtt": 0.073,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 47,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.127,
+     "high": 709894653.157,
+     "rtt": 0.035,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 48,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.122,
+     "high": 709894653.16,
+     "rtt": 0.041,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 49,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.125,
+     "high": 709894653.154,
+     "rtt": 0.032,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 50,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.129,
+     "high": 709894653.154,
+     "rtt": 0.027,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 51,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.114,
+     "high": 709894653.158,
+     "rtt": 0.046,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 52,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.105,
+     "high": 709894653.176,
+     "rtt": 0.088,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 53,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.122,
+     "high": 709894653.16,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.612,
+   "bootChanges": 0
+  },
+  {
+   "id": "skips",
+   "seed": 55013,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 60,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.111,
+     "high": 709894653.175,
+     "rtt": 0.081,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 67,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.124,
+     "high": 709894653.159,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 74,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.12,
+     "high": 709894653.155,
+     "rtt": 0.039,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.563,
+   "bootChanges": 0
+  },
+  {
+   "id": "small",
+   "seed": 55013,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 75,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.103,
+     "high": 709894653.183,
+     "rtt": 0.1,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 76,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.123,
+     "high": 709894653.384,
+     "rtt": 0.274,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 77,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.12,
+     "high": 709894653.173,
+     "rtt": 0.068,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 78,
+     "linked": true,
+     "attached": true,
+     "low": 709894654.119,
+     "high": 709894654.16,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 79,
+     "linked": true,
+     "attached": true,
+     "low": 709894654.127,
+     "high": 709894654.154,
+     "rtt": 0.031,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 80,
+     "linked": true,
+     "attached": true,
+     "low": 709894654.129,
+     "high": 709894654.154,
+     "rtt": 0.028,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 81,
+     "linked": true,
+     "attached": true,
+     "low": 709894654.113,
+     "high": 709894654.173,
+     "rtt": 0.074,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 82,
+     "linked": true,
+     "attached": true,
+     "low": 709894654.126,
+     "high": 709894654.158,
+     "rtt": 0.039,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 83,
+     "linked": true,
+     "attached": true,
+     "low": 709894654.13,
+     "high": 709894654.154,
+     "rtt": 0.027,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.696,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpAdopt",
+   "seed": 55013,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 84,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.096,
+     "high": 709894653.178,
+     "rtt": 0.102,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 85,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.122,
+     "high": 709894653.163,
+     "rtt": 0.054,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 86,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.129,
+     "high": 709894653.156,
+     "rtt": 0.031,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 450,
+     "boot": 0,
+     "seq": 87,
+     "linked": true,
+     "attached": true,
+     "low": 709895103.119,
+     "high": 709895103.16,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 4,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.918,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpBase",
+   "seed": 55013,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "adopted",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 88,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.111,
+     "high": 709894653.179,
+     "rtt": 0.083,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 89,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.124,
+     "high": 709894653.159,
+     "rtt": 0.047,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 90,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.128,
+     "high": 709894653.155,
+     "rtt": 0.031,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 91,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.115,
+     "high": 709894653.167,
+     "rtt": 0.061,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 92,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.126,
+     "high": 709894653.157,
+     "rtt": 0.036,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 93,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.129,
+     "high": 709894653.153,
+     "rtt": 0.027,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 450,
+     "boot": 0,
+     "seq": 94,
+     "linked": true,
+     "attached": true,
+     "low": 709895103.12,
+     "high": 709895103.159,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 7,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.328,
+   "bootChanges": 0
+  },
+  {
+   "id": "clock",
+   "seed": 55013,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 95,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.084,
+     "high": 709894653.206,
+     "rtt": 0.178,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 450,
+     "boot": 0,
+     "seq": 96,
+     "linked": true,
+     "attached": true,
+     "low": 709895103.1,
+     "high": 709895103.178,
+     "rtt": 0.105,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.697,
+   "bootChanges": 0
+  },
+  {
+   "id": "early",
+   "seed": 55013,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 97,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.11,
+     "high": 709894503.175,
+     "rtt": 0.088,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.325,
+   "bootChanges": 0
+  },
+  {
+   "id": "reboot",
+   "seed": 55013,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 98,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.11,
+     "high": 709894653.175,
+     "rtt": 0.083,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 1,
+     "seq": 1,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.033,
+     "high": 709894653.396,
+     "rtt": 0.417,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 45.224,
+   "bootChanges": 1
+  },
+  {
+   "id": "replay",
+   "seed": 55013,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.108,
+     "high": 709894653.189,
+     "rtt": 0.112,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.107,
+     "high": 709894653.172,
+     "rtt": 0.084,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.887,
+   "bootChanges": 0
+  },
+  {
+   "id": "oldRead",
+   "seed": 55013,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 4,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.116,
+     "high": 709894653.175,
+     "rtt": 0.076,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 5,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.09,
+     "high": 709894653.181,
+     "rtt": 0.12,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 6,
+     "linked": false,
+     "attached": true,
+     "low": 709894653.106,
+     "high": 709894653.188,
+     "rtt": 0.097,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.854,
+   "bootChanges": 0
+  },
+  {
+   "id": "dropped",
+   "seed": 55013,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 7,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.11,
+     "high": 709894653.208,
+     "rtt": 0.117,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 8,
+     "linked": true,
+     "attached": false,
+     "low": 709894653.123,
+     "high": 709894653.176,
+     "rtt": 0.068,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.521,
+   "bootChanges": 0
+  },
+  {
+   "id": "noOrder",
+   "seed": 55013,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "bind"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [],
+   "requests": 0,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.195,
+   "bootChanges": 0
+  },
+  {
+   "id": "operation",
+   "seed": 55013,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 9,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.109,
+     "high": 709894653.182,
+     "rtt": 0.091,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 10,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.124,
+     "high": 709894653.161,
+     "rtt": 0.055,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 11,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.128,
+     "high": 709894653.156,
+     "rtt": 0.033,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.468,
+   "bootChanges": 0
+  },
+  {
+   "id": "count",
+   "seed": 55013,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 12,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.111,
+     "high": 709894653.178,
+     "rtt": 0.088,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 13,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.124,
+     "high": 709894653.161,
+     "rtt": 0.052,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 14,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.087,
+     "high": 709894653.156,
+     "rtt": 0.073,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.616,
+   "bootChanges": 0
+  },
+  {
+   "id": "owner",
+   "seed": 55013,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 15,
+     "linked": true,
+     "attached": true,
+     "low": 709894652.494,
+     "high": 709894653.175,
+     "rtt": 0.701,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 16,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.027,
+     "high": 709894653.176,
+     "rtt": 0.176,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 17,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.111,
+     "high": 709894653.178,
+     "rtt": 0.091,
+     "owner": 8,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.988,
+   "bootChanges": 0
+  },
+  {
+   "id": "bounce",
+   "seed": 55013,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 18,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.102,
+     "high": 709894653.18,
+     "rtt": 0.098,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 19,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.122,
+     "high": 709894653.17,
+     "rtt": 0.062,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 20,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.054,
+     "high": 709894653.172,
+     "rtt": 0.135,
+     "owner": 7,
+     "revision": 55016
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 3.117,
+   "bootChanges": 0
+  },
+  {
+   "id": "duplicate",
+   "seed": 55013,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 21,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.11,
+     "high": 709894653.174,
+     "rtt": 0.083,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.298,
+   "bootChanges": 0
+  },
+  {
+   "id": "context",
+   "seed": 55013,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 22,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.111,
+     "high": 709894653.177,
+     "rtt": 0.087,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 23,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.126,
+     "high": 709894653.159,
+     "rtt": 0.047,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.351,
+   "bootChanges": 0
+  },
+  {
+   "id": "noise",
+   "seed": 55013,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 24,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.116,
+     "high": 709894653.163,
+     "rtt": 0.055,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 25,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.126,
+     "high": 709894653.155,
+     "rtt": 0.039,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.511,
+   "bootChanges": 0
+  },
+  {
+   "id": "bad",
+   "seed": 55013,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 26,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.11,
+     "high": 709894653.178,
+     "rtt": 0.087,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.349,
+   "bootChanges": 0
+  },
+  {
+   "id": "detach",
+   "seed": 55013,
+   "result": "error",
+   "code": "source-revoked",
+   "diag": {
+    "code": "source-revoked",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 27,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.106,
+     "high": 709894653.164,
+     "rtt": 0.067,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 28,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.11,
+     "high": 709894653.175,
+     "rtt": 0.09,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.379,
+   "bootChanges": 0
+  },
+  {
+   "id": "cancel",
+   "seed": 55013,
+   "result": "error",
+   "code": "cancelled",
+   "diag": null,
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 29,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.112,
+     "high": 709894653.174,
+     "rtt": 0.081,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 30,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.124,
+     "high": 709894653.158,
+     "rtt": 0.047,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.377,
+   "bootChanges": 0
+  },
+  {
+   "id": "deadline",
+   "seed": 55013,
+   "result": "error",
+   "code": "deadline",
+   "diag": {
+    "code": "deadline",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 31,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.116,
+     "high": 709894653.167,
+     "rtt": 0.068,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 32,
+     "linked": true,
+     "attached": true,
+     "low": 709894653.127,
+     "high": 709894653.156,
+     "rtt": 0.039,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2504.709,
+   "bootChanges": 0
+  },
+  {
+   "id": "ok",
+   "seed": 55014,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 33,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.083,
+     "high": 709894662.252,
+     "rtt": 0.209,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 34,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.122,
+     "high": 709894662.164,
+     "rtt": 0.061,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 35,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.128,
+     "high": 709894662.155,
+     "rtt": 0.03,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.132,
+   "bootChanges": 0
+  },
+  {
+   "id": "refused",
+   "seed": 55014,
+   "result": "refused",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "refused"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 36,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.109,
+     "high": 709894662.223,
+     "rtt": 0.14,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 37,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.117,
+     "high": 709894662.175,
+     "rtt": 0.085,
+     "owner": 7,
+     "revision": 55014
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 38,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.127,
+     "high": 709894662.159,
+     "rtt": 0.037,
+     "owner": 7,
+     "revision": 55014
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.826,
+   "bootChanges": 0
+  },
+  {
+   "id": "pending",
+   "seed": 55014,
+   "result": "pending",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "pending"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 39,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.111,
+     "high": 709894662.177,
+     "rtt": 0.087,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 40,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.122,
+     "high": 709894662.161,
+     "rtt": 0.051,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 41,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.126,
+     "high": 709894662.154,
+     "rtt": 0.031,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.418,
+   "bootChanges": 0
+  },
+  {
+   "id": "unknown",
+   "seed": 55014,
+   "result": "unknown",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "unknown"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 42,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.119,
+     "high": 709894662.162,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 43,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.128,
+     "high": 709894662.156,
+     "rtt": 0.037,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 44,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.13,
+     "high": 709894662.153,
+     "rtt": 0.026,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.263,
+   "bootChanges": 0
+  },
+  {
+   "id": "adopt",
+   "seed": 55014,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 45,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.112,
+     "high": 709894662.172,
+     "rtt": 0.078,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 46,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.126,
+     "high": 709894662.156,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 47,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.13,
+     "high": 709894662.153,
+     "rtt": 0.027,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 48,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.12,
+     "high": 709894662.158,
+     "rtt": 0.041,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 49,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.127,
+     "high": 709894662.153,
+     "rtt": 0.03,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 50,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.131,
+     "high": 709894662.153,
+     "rtt": 0.025,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 51,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.119,
+     "high": 709894662.162,
+     "rtt": 0.049,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 52,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.129,
+     "high": 709894662.155,
+     "rtt": 0.031,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 53,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.13,
+     "high": 709894662.152,
+     "rtt": 0.025,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.26,
+   "bootChanges": 0
+  },
+  {
+   "id": "skips",
+   "seed": 55014,
+   "result": "applied",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "applied"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 60,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.109,
+     "high": 709894662.176,
+     "rtt": 0.083,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 67,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.127,
+     "high": 709894662.161,
+     "rtt": 0.046,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 74,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.13,
+     "high": 709894662.153,
+     "rtt": 0.027,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.335,
+   "bootChanges": 0
+  },
+  {
+   "id": "small",
+   "seed": 55014,
+   "result": "baseline",
+   "code": null,
+   "diag": null,
+   "orders": [
+    "offer",
+    "adopted",
+    "baseline"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 75,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.097,
+     "high": 709894662.184,
+     "rtt": 0.105,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 76,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.106,
+     "high": 709894662.45,
+     "rtt": 0.361,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 77,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.109,
+     "high": 709894662.158,
+     "rtt": 0.053,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 78,
+     "linked": true,
+     "attached": true,
+     "low": 709894663.114,
+     "high": 709894663.173,
+     "rtt": 0.069,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 79,
+     "linked": true,
+     "attached": true,
+     "low": 709894663.11,
+     "high": 709894663.168,
+     "rtt": 0.071,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 80,
+     "linked": true,
+     "attached": true,
+     "low": 709894663.116,
+     "high": 709894663.171,
+     "rtt": 0.07,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 81,
+     "linked": true,
+     "attached": true,
+     "low": 709894663.121,
+     "high": 709894663.161,
+     "rtt": 0.043,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 3,
+     "step": 2,
+     "type": "receipt",
+     "delta": 1,
+     "boot": 0,
+     "seq": 82,
+     "linked": true,
+     "attached": true,
+     "low": 709894663.128,
+     "high": 709894663.155,
+     "rtt": 0.033,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 3,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 1,
+     "boot": 0,
+     "seq": 83,
+     "linked": true,
+     "attached": true,
+     "low": 709894663.13,
+     "high": 709894663.154,
+     "rtt": 0.026,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 9,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.946,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpAdopt",
+   "seed": 55014,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 84,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.113,
+     "high": 709894662.17,
+     "rtt": 0.075,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 85,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.114,
+     "high": 709894662.159,
+     "rtt": 0.057,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 86,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.112,
+     "high": 709894662.17,
+     "rtt": 0.07,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 900,
+     "boot": 0,
+     "seq": 87,
+     "linked": true,
+     "attached": true,
+     "low": 709895562.11,
+     "high": 709895562.182,
+     "rtt": 0.086,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 4,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.985,
+   "bootChanges": 0
+  },
+  {
+   "id": "jumpBase",
+   "seed": 55014,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "offer",
+    "adopted",
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 88,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.055,
+     "high": 709894662.177,
+     "rtt": 0.138,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 89,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.073,
+     "high": 709894662.215,
+     "rtt": 0.213,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 90,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.122,
+     "high": 709894662.169,
+     "rtt": 0.054,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 91,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.125,
+     "high": 709894662.161,
+     "rtt": 0.039,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 92,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.125,
+     "high": 709894662.154,
+     "rtt": 0.035,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 2,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 93,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.13,
+     "high": 709894662.153,
+     "rtt": 0.027,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 3,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 900,
+     "boot": 0,
+     "seq": 94,
+     "linked": true,
+     "attached": true,
+     "low": 709895562.12,
+     "high": 709895562.158,
+     "rtt": 0.041,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 7,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.617,
+   "bootChanges": 0
+  },
+  {
+   "id": "clock",
+   "seed": 55014,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 95,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.119,
+     "high": 709894662.16,
+     "rtt": 0.051,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 900,
+     "boot": 0,
+     "seq": 96,
+     "linked": true,
+     "attached": true,
+     "low": 709895562.012,
+     "high": 709895562.213,
+     "rtt": 0.264,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.806,
+   "bootChanges": 0
+  },
+  {
+   "id": "early",
+   "seed": 55014,
+   "result": "error",
+   "code": "clock-stale",
+   "diag": {
+    "code": "clock-stale",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 97,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.109,
+     "high": 709894512.182,
+     "rtt": 0.091,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.547,
+   "bootChanges": 0
+  },
+  {
+   "id": "reboot",
+   "seed": 55014,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 98,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.111,
+     "high": 709894662.178,
+     "rtt": 0.086,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 1,
+     "seq": 1,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.096,
+     "high": 709894662.37,
+     "rtt": 0.316,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 47.315,
+   "bootChanges": 1
+  },
+  {
+   "id": "replay",
+   "seed": 55014,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894661.401,
+     "high": 709894662.189,
+     "rtt": 0.814,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 2,
+     "linked": true,
+     "attached": true,
+     "low": 709894661.97,
+     "high": 709894662.191,
+     "rtt": 0.252,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.941,
+   "bootChanges": 0
+  },
+  {
+   "id": "oldRead",
+   "seed": 55014,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 4,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.045,
+     "high": 709894662.194,
+     "rtt": 0.175,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 5,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.099,
+     "high": 709894662.169,
+     "rtt": 0.097,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 6,
+     "linked": false,
+     "attached": true,
+     "low": 709894661.933,
+     "high": 709894662.174,
+     "rtt": 0.249,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 3.097,
+   "bootChanges": 0
+  },
+  {
+   "id": "dropped",
+   "seed": 55014,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 7,
+     "linked": true,
+     "attached": true,
+     "low": 709894660.312,
+     "high": 709894662.218,
+     "rtt": 1.929,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 8,
+     "linked": true,
+     "attached": false,
+     "low": 709894661.845,
+     "high": 709894662.247,
+     "rtt": 0.464,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 4.007,
+   "bootChanges": 0
+  },
+  {
+   "id": "noOrder",
+   "seed": 55014,
+   "result": "error",
+   "code": "ordered-evidence",
+   "diag": {
+    "code": "ordered-evidence",
+    "stage": "bind"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [],
+   "requests": 0,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.185,
+   "bootChanges": 0
+  },
+  {
+   "id": "operation",
+   "seed": 55014,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 9,
+     "linked": true,
+     "attached": true,
+     "low": 709894661.733,
+     "high": 709894662.186,
+     "rtt": 0.477,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 10,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.121,
+     "high": 709894662.164,
+     "rtt": 0.068,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 11,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.119,
+     "high": 709894662.177,
+     "rtt": 0.081,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.892,
+   "bootChanges": 0
+  },
+  {
+   "id": "count",
+   "seed": 55014,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 12,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.091,
+     "high": 709894662.195,
+     "rtt": 0.124,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 13,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.108,
+     "high": 709894662.259,
+     "rtt": 0.178,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 14,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.125,
+     "high": 709894662.159,
+     "rtt": 0.039,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.926,
+   "bootChanges": 0
+  },
+  {
+   "id": "owner",
+   "seed": 55014,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 15,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.112,
+     "high": 709894662.187,
+     "rtt": 0.095,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 16,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.125,
+     "high": 709894662.16,
+     "rtt": 0.048,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 17,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.106,
+     "high": 709894662.169,
+     "rtt": 0.079,
+     "owner": 8,
+     "revision": 55015
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2.283,
+   "bootChanges": 0
+  },
+  {
+   "id": "bounce",
+   "seed": 55014,
+   "result": "error",
+   "code": "receipt-mismatch",
+   "diag": {
+    "code": "receipt-mismatch",
+    "stage": "second-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 18,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.085,
+     "high": 709894662.177,
+     "rtt": 0.111,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 19,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.123,
+     "high": 709894662.165,
+     "rtt": 0.055,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 3,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 20,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.112,
+     "high": 709894662.172,
+     "rtt": 0.077,
+     "owner": 7,
+     "revision": 55017
+    }
+   ],
+   "requests": 3,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 3.033,
+   "bootChanges": 0
+  },
+  {
+   "id": "duplicate",
+   "seed": 55014,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 21,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.086,
+     "high": 709894662.314,
+     "rtt": 0.285,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.636,
+   "bootChanges": 0
+  },
+  {
+   "id": "context",
+   "seed": 55014,
+   "result": "error",
+   "code": "binding-mismatch",
+   "diag": {
+    "code": "binding-mismatch",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 22,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.102,
+     "high": 709894662.176,
+     "rtt": 0.094,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 23,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.111,
+     "high": 709894662.176,
+     "rtt": 0.086,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.412,
+   "bootChanges": 0
+  },
+  {
+   "id": "noise",
+   "seed": 55014,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 24,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.114,
+     "high": 709894662.172,
+     "rtt": 0.07,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 25,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.123,
+     "high": 709894662.159,
+     "rtt": 0.045,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.422,
+   "bootChanges": 0
+  },
+  {
+   "id": "bad",
+   "seed": 55014,
+   "result": "error",
+   "code": "verification-unavailable",
+   "diag": {
+    "code": "verification-unavailable",
+    "stage": "first-read"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 26,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.113,
+     "high": 709894662.173,
+     "rtt": 0.078,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 1,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.382,
+   "bootChanges": 0
+  },
+  {
+   "id": "detach",
+   "seed": 55014,
+   "result": "error",
+   "code": "source-revoked",
+   "diag": {
+    "code": "source-revoked",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 27,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.041,
+     "high": 709894662.177,
+     "rtt": 0.156,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 28,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.096,
+     "high": 709894662.202,
+     "rtt": 0.128,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.73,
+   "bootChanges": 0
+  },
+  {
+   "id": "cancel",
+   "seed": 55014,
+   "result": "error",
+   "code": "cancelled",
+   "diag": null,
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 29,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.101,
+     "high": 709894662.179,
+     "rtt": 0.096,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 30,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.104,
+     "high": 709894662.173,
+     "rtt": 0.092,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 1.459,
+   "bootChanges": 0
+  },
+  {
+   "id": "deadline",
+   "seed": 55014,
+   "result": "error",
+   "code": "deadline",
+   "diag": {
+    "code": "deadline",
+    "stage": "receipt"
+   },
+   "orders": [
+    "error"
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "step": 1,
+     "type": "snapshot",
+     "delta": 0,
+     "boot": 0,
+     "seq": 31,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.101,
+     "high": 709894662.18,
+     "rtt": 0.097,
+     "owner": 7,
+     "revision": 55015
+    },
+    {
+     "turn": 1,
+     "step": 2,
+     "type": "receipt",
+     "delta": 0,
+     "boot": 0,
+     "seq": 32,
+     "linked": true,
+     "attached": true,
+     "low": 709894662.124,
+     "high": 709894662.164,
+     "rtt": 0.054,
+     "owner": 7,
+     "revision": 55015
+    }
+   ],
+   "requests": 2,
+   "cleared": true,
+   "redacted": true,
+   "ledgerStable": true,
+   "elapsed": 2501.811,
+   "bootChanges": 0
+  }
+ ],
+ "sha256": "c366cc5bd253032961468598c87881cdc1c20cc990639f2326fab52434d709dd"
+}

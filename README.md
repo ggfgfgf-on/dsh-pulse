@@ -1,7 +1,15 @@
-# Pulse Research · 第54版公开实验档案与模型
+# Pulse Research｜第 55 版 · 2026-12-24
 
-[白皮书 v0.58](pulse-hybrid/WHITEPAPER-v0.58.zh.md) · [实施总计划与证据](pulse-hybrid/Pulse_实施总计划_54.zh.md) · [终态统计复核](pulse-ui-lab/continuity-check/README.zh.md) · [第54版交互复盘](pulse-hybrid/Pulse_连续核验_54.html) · [当期报告 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.58/Pulse-54-Reports.zip)
+[白皮书 v0.59](pulse-hybrid/WHITEPAPER-v0.59.zh.md) · [实施总计划](pulse-hybrid/Pulse_实施总计划_55.zh.md) · [多模态检查](pulse-hybrid/MULTIMODAL_CHECKPOINTS_55.zh.md) · [专项报告](pulse-ui-lab/verify-boundaries/REPORT-v0.59.zh.md) · [Windows 程序](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.8)
 
-第54版新增来源撤销后的脱敏终态统计。preview.6 通过 358 项主包回归、13 项独立宿主检查；研究包同时保留第53版跨进程时序复核。
+**同一操作两次都显示就绪，时钟对不上时还能采用吗？** 旧版在 8 个跨轮跳时样本中继续采用或比对。preview.8 在 8 个样本中全部停止；4 次小偏移对照仍通过。新版 108 条受控记录里，28 次完成核验，80 次中断。核验中断不表示业务失败。
 
-个人非商业使用免费，商业用途须事先取得权利人的书面许可。所有用户使用同一个程序。
+[下载研究 ZIP](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.59/Pulse-55-Reports.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v0.59/Pulse-55-Reports.sha256) · [Excel 总表](pulse-hybrid/Pulse_实施进度总表_55.xlsx) · [场景复盘源码](pulse-hybrid/Pulse_连续核验_55.html) · [审计摘要](pulse-ui-lab/verify-boundaries/b08-audit.json)
+
+解压后先打开 `pulse-hybrid/Pulse_连续核验_55.html`，再看 130 张表的 `Pulse_重点表速览_55.html` 或 Excel 第 127–129 页。用 `python -I -B pulse-ui-lab/verify-boundaries/audit.py` 可复算两版 216 条记录。安装包专项 42/42，完整回归 370/370，隔离宿主 16 项检查、20 次调用。同机 IPC 和自建 SQLite 不能代替真实设备校时、独立业务流水与真人交接。
+
+在完整研究 ZIP 的 `Pulse-55` 目录运行 `python -I -B pulse-ui-lab/verify-boundaries/verify.py`，按清单核对每个条目及内嵌的 preview.8 程序。已解压的主程序源码位于 `dsh-pulse-github`，保留历史包的原始摘要。源码分支不含 163 MB 的完整离线 HTML，需从本次研究附件取得；重建全表还需第 52 版速览文件、模板、Python 及 XlsxWriter 3.2.5。
+
+历史：[第 52 版同窗与声音](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.56) · [第 53 版顺序与重启](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.57) · [第 54 版脱敏终态](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.58) · [研究卷索引](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v0.59/VOLUMES.md) · [模型](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v0.59/MODELS.json) · [数据归属](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v0.59/ATTRIBUTION.md)。
+
+版权所有。个人非商业使用免费；商业使用须事先取得权利人书面许可。所有用户使用同一套 Pulse 程序。 第三方材料按各自的许可及署名条件使用。
