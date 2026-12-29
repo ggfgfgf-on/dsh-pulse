@@ -101,26 +101,37 @@ sealed partial class Surface {
         new PropertyCondition(AutomationElement.IsScrollPatternAvailableProperty,true),
         new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Edit));
     public sealed class Target {
-        public string Label, Key, Op; public int Id;
+        public string Label, Key, Op, Detail; public int Id; public bool InitiallyDisabled;
+        internal bool Ambiguous,CanBind=true;
+        internal string ColumnStamp;
+        internal string InvokeRole;
+        internal string Ordinal;
         public AutomationElement Node;
         public override string ToString(){return Id+" · "+Op+" · "+Label;}
     }
-    public List<Target> Read(){
+    public List<Target> Read(){return ReadControls(false);}
+    List<Target> ReadControls(bool extended,bool includeLater=false){
         Check(); var root=AutomationElement.FromHandle(hwnd); var result=new List<Target>();
-        foreach(AutomationElement el in root.FindAll(TreeScope.Descendants,capabilities)){
+        foreach(AutomationElement el in root.FindAll(TreeScope.Descendants,extended?flowCapabilities:capabilities)){
             try {
-                var c=el.Current; if(c.ProcessId!=pid || c.IsOffscreen || c.IsPassword || !c.IsEnabled)continue;
+                var c=el.Current;if(c.ProcessId!=pid||c.IsOffscreen||c.IsPassword)continue;
+                bool disabled=!c.IsEnabled;
+                if(disabled&&(!includeLater||c.ControlType!=ControlType.Button||String.IsNullOrWhiteSpace(c.AutomationId)))continue;
                 string label=c.Name.Trim(); if(label.Length>100)continue;
                 object p; string op;
                 if(el.TryGetCurrentPattern(ScrollPattern.Pattern,out p) && ((ScrollPattern)p).Current.VerticallyScrollable)op="scroll";
                 else if(c.ControlType==ControlType.Edit && el.TryGetCurrentPattern(ValuePattern.Pattern,out p) && !((ValuePattern)p).Current.IsReadOnly) op="fill";
                 else if(c.ControlType==ControlType.Button && label.Length>0 && el.TryGetCurrentPattern(InvokePattern.Pattern,out p))op="press";
+                else if(extended&&label.Length>0)op=ExtraKind(el,c.ControlType);
                 else continue;
+                if(op==null||disabled&&op!="press")continue;
                 if (label.Length==0) label="("+c.LocalizedControlType+")";
                 if(label.Any(Char.IsControl))continue;
                 var key=String.Join(".",el.GetRuntimeId())+"/"+c.AutomationId;
-                result.Add(new Target{Label=label,Key=key,Node=el,Op=op,Id=result.Count+1});
-                if(result.Count>=48)break;
+                string invokeRole=op=="press"&&c.ControlType!=ControlType.Button?c.ControlType.ProgrammaticName:null;
+                if(invokeRole!=null)key+="/"+invokeRole;
+                result.Add(new Target{Label=label,Key=key,Node=el,Op=op,InvokeRole=invokeRole,InitiallyDisabled=disabled,Id=result.Count+1});
+                if(result.Count>=(extended?100:48))break;
             } catch(ElementNotAvailableException){}
         }
         Check();return result;

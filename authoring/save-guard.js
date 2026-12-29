@@ -35,6 +35,9 @@ export class SaveGuard {
     this.#ledger?.close();this.#db?.close();this.#db=null
   }
   stop(identity){this.#ledger.stop(identity)}
+  requestStop(job){return this.#ledger.acknowledgeStop(job,"request")}
+  inspectStop(job){return this.#ledger.acknowledgeStop(job,"inspect")}
+  retryStop(job){return this.#ledger.acknowledgeStop(job,"retry")}
   #conflict(id,document){
     const db=this.#db
     if(db.prepare("SELECT 1 FROM handoff_intent i LEFT JOIN save_target t ON i.id=t.id WHERE i.state='intent' AND t.id IS NULL LIMIT 1").get())return "unknown-intent"

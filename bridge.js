@@ -20,7 +20,10 @@ export async function compile(fixture = false) {
   const clear = () => rm(dir,{recursive:true,force:true,maxRetries:4,retryDelay:100})
   const refs = [join(gac,version,"System.Speech.dll"), ...["UIAutomationClient","UIAutomationTypes","WindowsBase"].map(n=>join(fx,"WPF",n+".dll")),"System.Security.dll","System.IO.Compression.dll","System.Xml.Linq.dll","System.Web.Extensions.dll","System.Drawing.dll","System.Windows.Forms.dll"]
   try {
-    const args = ["/nologo","/optimize+","/platform:x64","/codepage:65001","/out:"+exe,...refs.map(p=>"/r:"+p),... ["Servo.cs","WarmRead.cs","Vision.cs","Window.cs","RecordPreview.cs","GridPreview.cs","Studio.cs","SheetReview.cs","Delivery.cs","DeliveryForm.cs","ReceiptHistory.cs","TurnGate.cs","Storyboard.cs","Follow.cs","FastColors.cs","PreviewPace.cs","FlashCamera.cs","FlashRun.cs","StagingRead.cs","PatchDelta.cs","TextureGuard.cs","Exemplar.cs"].map(n=>join(root,n))]
+    const args = ["/nologo","/optimize+","/platform:x64","/codepage:65001","/out:"+exe,...refs.map(p=>"/r:"+p),... ["Servo.cs","WarmRead.cs","Vision.cs","Window.cs","RecordPreview.cs","GridPreview.cs","Studio.cs","ProcessClock.cs","FlowPlan.cs","FlowDesk.cs","FlowEvidence.cs","OfficeTextEvidence.cs","FlowStore.cs","FlowLocal.cs","FlowControls.cs","FlowRemainder.cs","FlowPages.cs","FlowWindows.cs","FlowRecovery.cs","FlowSaveAs.cs","FlowReceipts.cs","FlowList.cs","FlowBinding.cs","FlowFind.cs","FlowColumns.cs","FlowColumnPicker.cs","FlowVoice.cs","FlowCorrection.cs","FlowRowQueue.cs","FlowBatchState.cs","FlowGuideScan.cs","FlowGridSeek.cs","FlowScene.cs","FlowSceneLook.cs","FlowSceneBatch.cs","FlowCheckpoint.cs","CanvasTrigger.cs","CanvasSound.cs","ScopedInput.cs","CanvasDrag.cs","CanvasPursuit.cs","CanvasDrive.cs","CanvasSequenceDrive.cs","CanvasChoice.cs","FlowCanvas.cs","CanvasPatch.cs","CanvasRegions.cs","CanvasTimeline.cs",
+      "ProgramCode.cs","ProgramMachine.cs","ProgramStream.cs","ProgramPixels.cs","ProgramFocus.cs","ProgramContinuity.cs","ProgramEnvironment.cs","ProgramMission.cs","ProgramCapture.cs","ProgramSteering.cs","ProgramTimeline.cs","ProgramMotion.cs","ProgramFrames.cs","ProgramMetrics.cs","ProgramOverview.cs","ProgramWindows.cs","ProgramSeries.cs","ProgramTracks.cs","ProgramSensors.cs","FlowProgram.cs",
+      "FlowRoleMemory.cs","FlowSpeechGate.cs","FlowSteer.cs","FlowHandoff.cs","FlowRevision.cs","FlowSpeechPanel.cs","DuplexInput.cs","DuplexFilter.cs","VoiceFront.cs","FlowLesson.cs","FlowActions.cs","FlowDrift.cs","FlowMigration.cs","FlowChain.cs","FlowWeb.cs","FlowWebStage.cs","FlowWebAdvance.cs","FlowWebLesson.cs","FlowWebCoach.cs","InboxStore.cs","InboxForm.cs","FlowHybrid.cs","FlowRolePlan.cs","FlowRoleReview.cs","FlowLink.cs","FlowBusiness.cs","FlowData.cs","FlowBundle.cs","FlowTransfer.cs","FlowVault.cs","FlowSkills.cs","SheetReview.cs","Delivery.cs","DeliveryForm.cs","ReceiptHistory.cs","TurnGate.cs","Storyboard.cs","Follow.cs","TrackEvidence.cs","FastColors.cs","PreviewPace.cs","FlashCamera.cs","FlashRun.cs","StagingRead.cs","PatchDelta.cs","TextureGuard.cs","Exemplar.cs"].map(n=>join(root,n))]
+    args.push("/define:PULSE_LIVE_INPUT",join(root,"../authoring/sense/Wasapi.cs"))
     if (fixture) args.push(join(root,"../test/WindowCheck.cs"))
     if (fixture === "--record-check" || fixture === "--grid-check") {
       const entry=fixture === "--grid-check" ? "GridCheck" : "RecordCheck"
@@ -66,7 +69,7 @@ export async function compile(fixture = false) {
         if(!key)throw Error("Missing WinRT metadata")
         extra.push("/r:"+join(assemblies,key,name+".dll"))
       }
-      for(const name of ["Foundation","Graphics","Storage","Globalization"]){
+      for(const name of ["Foundation","Graphics","Storage","Globalization","Media"]){
         const path=join(win,"System32/WinMetadata/Windows."+name+".winmd")
         await access(path);extra.push("/r:"+path)
       }
@@ -76,6 +79,45 @@ export async function compile(fixture = false) {
     await run(join(fx,"csc.exe"),[...args,...extra],{cwd:dir,windowsHide:true,timeout:15000})
     return {exe, clear}
   } catch (e) { await clear(); throw Error(e.stdout || e.message) }
+}
+
+// Reuse a compiled helper, never a worker, its image, or a previous input grant.
+export class PixelCompiler {
+  #build;#users=0;#timer;#disposed=false;#retiring=Promise.resolve()
+  prepare(signal){return this.#lease(null,null,signal)}
+  start(mode,onEvent,signal){
+    if(!["--program-frames","--program-stream"].includes(mode))throw Error("图像运行器不可用。")
+    return this.#lease(mode,onEvent,signal)
+  }
+  async #lease(mode,onEvent,signal){
+    if(this.#disposed)throw Error("图像运行器不可用。")
+    signal?.throwIfAborted();clearTimeout(this.#timer);this.#users++
+    const warm=!!this.#build,start=performance.now()
+    const build=this.#build??=compile()
+    let released=false
+    const done=async()=>{
+      if(released)return;released=true
+      if(--this.#users)return
+      if(this.#disposed){await this.#retire();return}
+      this.#timer=setTimeout(()=>this.#retire(),60000);this.#timer.unref?.()
+    }
+    try{
+      const {exe}=await build
+      if(this.#disposed||signal?.aborted)throw Error("已停止。")
+      if(!mode){await done();return {warm,prepareMs:Math.round(performance.now()-start)}}
+      const worker=await launchPanel({exe,clear:done},mode,onEvent,signal)
+      return {...worker,warm,startupMs:Math.round(performance.now()-start)}
+    }catch(error){
+      await build.catch(()=>{if(this.#build===build)this.#build=null})
+      await done();throw error
+    }
+  }
+  #retire(){
+    if(this.#users||!this.#build)return this.#retiring
+    const old=this.#build;this.#build=null
+    this.#retiring=Promise.allSettled([this.#retiring,old.then(v=>v.clear())]).then(()=>{});return this.#retiring
+  }
+  async close(){this.#disposed=true;clearTimeout(this.#timer);await this.#retire()}
 }
 
 export async function launch(mode, onEvent, signal) {
@@ -113,7 +155,14 @@ export async function launchPanel({exe,clear},mode,onEvent,signal){
     } catch { close() }
   })
   try { await ready.promise } catch (e) { close(); await finished; throw e }
-  return {send,finished,close}
+  const writePacket=(header,bytes)=>{
+    if((mode!=="--program-stream"&&mode!=="--program-frames")||!child.stdin.writable||signal?.aborted)throw Error("图像通道已关闭。")
+    const h=Buffer.from(JSON.stringify(header)),body=bytes??Buffer.alloc(0)
+    if(h.length>128000||body.length>4194304)throw Error("画面或程序超限。")
+    const prefix=Buffer.allocUnsafe(8);prefix.writeUInt32LE(h.length,0);prefix.writeUInt32LE(body.length,4)
+    child.stdin.cork();try{child.stdin.write(prefix);child.stdin.write(h);if(body.length)child.stdin.write(body)}finally{child.stdin.uncork()}
+  }
+  return {send,writePacket,finished,close,pid:child.pid}
 }
 
 export async function bench(mode="--bench") {

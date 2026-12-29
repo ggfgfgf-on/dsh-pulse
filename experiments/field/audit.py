@@ -48,19 +48,32 @@ def audit():
         visible=scene["visible"],found=scene["found"],absent=scene["absent"],ambiguous=scene["ambiguous"],edge={p:web[p]["correct"] for p in ("pulse","locator")},page=result)
 def soak(directory):
     folder=Path(directory);start=json.loads((folder/"start.json").read_bytes())
-    rows=[json.loads(line) for line in (folder/"samples.ndjson").read_text(encoding="utf8").splitlines() if line.strip()]
+    raw=(folder/"samples.ndjson").read_bytes();rows=[json.loads(line) for line in raw.split(b"\n")[:-1] if line.strip()]
+    host="stops" in rows[0] if rows else False
+    if start["mode"] not in ("8","24","72") or start.get("injected"):raise ValueError("Not an endurance run")
+    assert start["tickMs"]==80 and start["device"]=="cpu"
     samples=[r for r in rows if "elapsedMs" in r];assert samples and samples[0]["elapsedMs"]<60000
     for a,b in zip(samples,samples[1:]):
-        assert b["elapsedMs"]>=a["elapsedMs"] and b["frames"]>=a["frames"] and b["periods"]==b["frames"]
+        assert b["elapsedMs"]>a["elapsedMs"] and b["frames"]>a["frames"] and b["periods"]<=b["frames"]
+        assert all(b[k]>=a[k] for k in ("periods","adopted","errors","timeouts","restarts","suspend"))
+        if host:assert all(b[k]>=a[k] for k in ("stops","maxStopMs"))
     stages={};last=samples[-1]
+    faults=[k for k in ("errors","suspend","restarts") if last[k]]
+    if last["peakWorkerMiB"]>1536:faults.append("memory")
+    if host and last["timeouts"]:faults.append("timeouts")
+    if host and last["maxStopMs"]>1500:faults.append("stop latency")
     for h in (8,24,72):
         path=folder/("hours-%s.json"%h);target=h*3600000
         if not path.exists():stages[h]="not-recorded";continue
         state=json.loads(path.read_bytes());assert state["elapsedMs"]>=target and state["target"]==target
-        assert any(all(state[k]==s[k] for k in ("elapsedMs","wallMs","frames","periods","errors","restarts","suspend")) for s in samples)
+        assert any(all(state[k]==v for k,v in s.items()) for s in samples)
         assert state["continuous"]==(not state["suspend"] and state["wallMs"]>=target-500 and state["frames"]>=.95*target/80 and state["adopted"]>0 and state["periods"]==state["frames"] and state["errors"]==state["restarts"]==0 and state["peakWorkerMiB"]<=1536)
-        stages[h]="passed" if state["continuous"] else "interrupted"
-    return dict(version=start["version"],hours=stages,latest=last,ended=(folder/"end.json").exists())
+        passed=state["continuous"]
+        if host:
+            passed=passed and state["timeouts"]==0 and state["stops"]>0 and state["maxStopMs"]<=1500
+            assert state["passed"]==passed
+        stages[h]="passed" if passed else "interrupted"
+    return dict(version=start["version"],host=host,hours=stages,continuityFailures=faults,latest=last,ended=(folder/"end.json").exists())
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--soak");args=p.parse_args()
     print(json.dumps(soak(args.soak) if args.soak else audit(),sort_keys=True))

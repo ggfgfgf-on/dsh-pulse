@@ -145,10 +145,65 @@ sealed class SheetReview {
             Need(Changes.Count<=32,"一次最多复核 32 项差异，请分批处理。");
         }
     }
-    internal void WithFreshSources(Action write){
-        using(var a=Open(Local(PathA,".xlsx")))using(var b=Open(Local(PathB,".xlsx"))){
-            Need(ID(a)==identityA&&ID(b)==identityB&&Hash(a)==hashA&&Hash(b)==hashB,"来源已改动或被替换。已清空选择，请重新比较。");
-            write();
+    // Watch only the selected names. Events invalidate even a replacement whose bytes match.
+    internal sealed class SourceWatch : IDisposable {
+        FileSystemWatcher first,second;int changed,checking;
+        readonly SheetReview review;
+        readonly System.Diagnostics.Stopwatch sinceProbe=System.Diagnostics.Stopwatch.StartNew();
+        internal bool Changed {get{return System.Threading.Volatile.Read(ref changed)!=0;}}
+        internal void Flag(){System.Threading.Interlocked.Exchange(ref changed,1);}
+        FileSystemWatcher Listen(string path){
+            var w=new FileSystemWatcher(Path.GetDirectoryName(path),Path.GetFileName(path));
+            try{
+                w.NotifyFilter=NotifyFilters.FileName|NotifyFilters.LastWrite|NotifyFilters.Size;
+                w.Changed+=(s,e)=>Flag();w.Created+=(s,e)=>Flag();w.Deleted+=(s,e)=>Flag();
+                w.Renamed+=(s,e)=>Flag();w.Error+=(s,e)=>Flag();
+                w.EnableRaisingEvents=true;return w;
+            }catch{w.Dispose();throw;}
+        }
+        internal SourceWatch(SheetReview snapshot){
+            review=snapshot;
+            try{
+                first=Listen(snapshot.PathA);second=Listen(snapshot.PathB);
+                // A change between parsing and registering must invalidate this review too.
+                snapshot.WithFreshSources(delegate{});
+                Need(!Changed,"比较时工作簿已变动，请等保存结束后重新比较。");
+            }catch{Dispose();throw;}
+        }
+        // A directory can be renamed or locked without a reliable event for either name.
+        // A delayed result belongs only to this watch, never to a later comparison.
+        static bool Matches(string path,string identity,string hash){
+            using(var f=new FileStream(Local(path,".xlsx"),FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete)){
+                return f.Length>0&&f.Length<=8*1024*1024&&ID(f)==identity&&Hash(f)==hash;
+            }
+        }
+        internal void Probe(){
+            if(Changed||sinceProbe.ElapsedMilliseconds<1500||System.Threading.Interlocked.Exchange(ref checking,1)!=0)return;
+            sinceProbe.Restart();
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate{
+                try{
+                    if(!Matches(review.PathA,review.identityA,review.hashA)||!Matches(review.PathB,review.identityB,review.hashB))Flag();
+                }catch(IOException){Flag();}catch(UnauthorizedAccessException){Flag();}
+                catch(InvalidDataException){Flag();}catch(System.Security.SecurityException){Flag();}
+                finally{System.Threading.Interlocked.Exchange(ref checking,0);}
+            });
+        }
+        public void Dispose(){
+            if(first!=null){first.Dispose();first=null;}
+            if(second!=null){second.Dispose();second=null;}
+        }
+    }
+    internal void WithFreshSources(Action write,SourceWatch watch=null){
+        bool confirmed=false;
+        try{
+            using(var a=Open(Local(PathA,".xlsx")))using(var b=Open(Local(PathB,".xlsx"))){
+                Need(ID(a)==identityA&&ID(b)==identityB&&Hash(a)==hashA&&Hash(b)==hashB,"来源已改动或被替换。已清空选择，请重新比较。");
+                confirmed=true;
+                write();
+            }
+        }catch{
+            if(!confirmed&&watch!=null)watch.Flag();
+            throw;
         }
     }
 }

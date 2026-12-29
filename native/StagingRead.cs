@@ -47,11 +47,14 @@ internal sealed class StagingRead : IDisposable {
             if(width!=clip.Width||height!=clip.Height)throw new InvalidOperationException("geometry");
             return;
         }
-        width=clip.Width;height=clip.Height;data=new byte[checked(width*height*4)];
+        width=clip.Width;height=clip.Height;
         var target=new Description{width=(uint)width,height=(uint)height,mips=1,layers=1,format=BGRA8,samples=1,usage=Staging,cpu=ReadCPU};
         Marshal.ThrowExceptionForHR(create(device,ref target,IntPtr.Zero,out staging));
     }
     internal byte[] Copy(IDirect3DSurface surface,Rectangle clip,double deadline,CancellationToken token,bool bounded){
+        return (byte[])ReadRegion(surface,clip,deadline,token,bounded,false);
+    }
+    internal Array ReadRegion(IDirect3DSurface surface,Rectangle clip,double deadline,CancellationToken token,bool bounded,bool ownPixels){
         token.ThrowIfCancellationRequested();
         if(device==IntPtr.Zero)throw new ObjectDisposedException("StagingRead");
         var unk=Marshal.GetIUnknownForObject(surface);IntPtr access=IntPtr.Zero,tex=IntPtr.Zero;
@@ -75,6 +78,13 @@ internal sealed class StagingRead : IDisposable {
             try{
                 token.ThrowIfCancellationRequested();if(FlashCamera.Clock()>=deadline)return null;
                 if(mapped.pixels==IntPtr.Zero||mapped.pitch<width*4||mapped.pitch>1048576)throw new InvalidOperationException("geometry");
+                if(ownPixels){
+                    var owned=new int[checked(width*height)];
+                    if(mapped.pitch==width*4)Marshal.Copy(mapped.pixels,owned,0,owned.Length);
+                    else for(int y=0;y<height;y++)Marshal.Copy(IntPtr.Add(mapped.pixels,checked(y*(int)mapped.pitch)),owned,width*y,width);
+                    return owned;
+                }
+                if(data==null)data=new byte[checked(width*height*4)];
                 if(mapped.pitch==width*4)Marshal.Copy(mapped.pixels,data,0,data.Length);
                 else for(int y=0;y<height;y++)Marshal.Copy(IntPtr.Add(mapped.pixels,checked(y*(int)mapped.pitch)),data,4*width*y,4*width);
                 return data;

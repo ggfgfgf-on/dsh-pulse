@@ -50,13 +50,15 @@ export class FrontEvidence {
   }
   report(quality){
     const a=this.active,f=this.central,s=this.side
+    // Short alternating side bursts may never produce a stable two-block direction.
+    const mixed=this.moves>0||f>=2&&s>=2||this.left>=2&&this.right>=2
     const status=quality!=="usable"||a<4?"insufficient":this.identical*2>=a?"duplicated":
-      this.moves>0||f>=2&&s>=2?"mixed":s>=4&&s>=a*.55?"off-axis":
+      mixed?"mixed":s>=4&&s>=a*.55?"off-axis":
       !this.identical&&!s&&this.longest>=3&&f>=4&&f>=a*.65?"front":"uncertain"
     return {status,halfAngle:this.degrees,spacingMm:this.spacing,activeBlocks:a,frontBlocks:f,sideBlocks:s,
       unclearBlocks:this.uncertain,duplicatedBlocks:this.identical,longestFrontMs:this.longest*16,
       negativeLagBlocks:this.left,positiveLagBlocks:this.right,directionChanges:this.moves,
-      mixedDirection:this.moves>0,speakerCount:null,
+      mixedDirection:mixed,speakerCount:null,
       scope:"clip",speakerVerified:false,command:false}
   }
 }

@@ -94,7 +94,7 @@ sealed partial class Delivery {
         }
     }
     internal bool Published {get;private set;}
-    internal void Save(SheetReview plan,int[] selected,string destination,CancellationToken stop){
+    internal void Save(SheetReview plan,int[] selected,string destination,CancellationToken stop,SheetReview.SourceWatch watch=null){
         Published=false;stop.ThrowIfCancellationRequested();
         SheetReview.Need(selected.Length>0&&selected.Distinct().Count()==selected.Length&&selected.All(i=>i>=0&&i<plan.Changes.Count),"请逐项勾选要交接的记录。");
         var rows=selected.OrderBy(x=>x).Select(i=>plan.Changes[i]).ToList();
@@ -103,6 +103,7 @@ sealed partial class Delivery {
         Directory.CreateDirectory(store);
         bool owned=false;
         try{
+            SheetReview.Need(watch==null||!watch.Changed,"复核期间工作簿已变动，未生成文件，请重新比较。");
             plan.WithFreshSources(delegate{
                 SheetReview.Need(!File.Exists(dest)&&!Directory.Exists(dest),"文件已存在，请使用新名称。");
                 string pin;
@@ -115,6 +116,7 @@ sealed partial class Delivery {
                 if(Hook!=null)Hook("before");
 #endif
                 stop.ThrowIfCancellationRequested();
+                SheetReview.Need(watch==null||!watch.Changed,"复核期间工作簿已变动，未生成文件，请重新比较。");
                 File.Move(temp,dest);Published=true;owned=false;
 #if DELIVERY_CHECK
                 if(Hook!=null)Hook("after");
@@ -123,7 +125,7 @@ sealed partial class Delivery {
                     SheetReview.Need(Pin(f)==pin&&CheckBody(f,rows)==id,"保存后文件身份或内容已变更。");
                     Log(id,".ok",pin);
                 }
-            });
+            },watch);
         }finally{if(owned)try{File.Delete(temp);}catch(IOException){}}
     }
 #if DELIVERY_CHECK

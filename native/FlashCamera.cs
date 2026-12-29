@@ -116,6 +116,9 @@ sealed partial class FlashCamera: IDisposable {
         return promise.Task.GetAwaiter().GetResult();
     }
     internal byte[] Take(int wait,double deadline,CancellationToken token,Rectangle roi,out double acquired,out double source){
+        return (byte[])TakeRegion(wait,deadline,token,roi,out acquired,out source,false);
+    }
+    internal Array TakeRegion(int wait,double deadline,CancellationToken token,Rectangle roi,out double acquired,out double source,bool ownPixels){
         acquired=source=0;
         if(WaitHandle.WaitAny(new[]{changed,token.WaitHandle},wait)!=0)return null;
         token.ThrowIfCancellationRequested();if(Clock()>=deadline)return null;
@@ -128,6 +131,10 @@ sealed partial class FlashCamera: IDisposable {
             if(frame.ContentSize.Width!=Width||frame.ContentSize.Height!=Height)throw new InvalidOperationException("geometry");
             token.ThrowIfCancellationRequested();if(Clock()>=deadline)return null;
             if(direct!=null){
+                if(ownPixels){
+                    var pixels32=direct.ReadRegion(frame.Surface,roi,deadline,token,true,true);
+                    if(pixels32==null)Skipped++;return pixels32;
+                }
                 var bytes=direct.Copy(frame.Surface,roi,deadline,token,true);
                 if(bytes==null){Skipped++;return null;}
                 CheckPixels(frame.Surface,roi,bytes,deadline,token);
@@ -155,6 +162,7 @@ sealed partial class FlashCamera: IDisposable {
     }
 #else
     internal FlashCamera(IntPtr hwnd,CancellationToken cancel,bool useDirect){throw new NotSupportedException();}
+    internal Array TakeRegion(int wait,double deadline,CancellationToken token,Rectangle roi,out double acquired,out double source,bool ownPixels){throw new NotSupportedException();}
     internal double RequestInterval(){throw new NotSupportedException();}
     internal void Start(){throw new NotSupportedException();}
     internal byte[] Take(int wait,double deadline,CancellationToken token,Rectangle roi,out double acquired,out double source){throw new NotSupportedException();}

@@ -72,7 +72,8 @@ sealed partial class Studio : Form {
         Font=new Font("Microsoft YaHei UI",10); ForeColor=dark;BackColor=Color.FromArgb(247,249,252);
         ClientSize=new Size(726,712); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false;
         KeyPreview=true; AutoScaleMode=AutoScaleMode.None;
-        title.Font=new Font(Font.FontFamily,15,FontStyle.Bold);Put(title,18,10,300,36,"Pulse    实时操控");
+        title.Font=new Font(Font.FontFamily,15,FontStyle.Bold);Put(title,18,10,198,36,"Pulse    实时操控");
+        Btn(218,10,111,"连续任务",()=>OpenDesk());
         Put(mic,342,12,136,30,"本地中文语音");
         ButtonAt(back,490,10,98,"回到测试",Lab,false);
         var stop=new Button(); ButtonAt(stop,596,10,112,"停止  Esc",Stop,true);stop.BackColor=Color.FromArgb(177,55,55);
@@ -136,11 +137,25 @@ sealed partial class Studio : Form {
     void ReadPipe(){
         try {
             var parser=new JavaScriptSerializer(); string line;
+            var timing=new ProcessClock();
             while((line=Console.ReadLine())!=null){
                 var packet=parser.Deserialize<Dictionary<string,object>>(line);
+                if(timing.Reply(packet,time,Send))continue;
+                object kind;if(packet.TryGetValue("kind",out kind)){
+                    var current=desk;object stopId,lease;
+                    if(current!=null){
+                        if((string)kind=="stop"||(string)kind=="flow-stop")current.FenceProgram(null,null);
+                        else if((string)kind=="flow-scene-cancel"&&packet.TryGetValue("id",out stopId)&&packet.TryGetValue("lease",out lease)&&stopId is string)
+                            current.FenceProgram((string)stopId,lease as string);
+                    }
+                }
+                if(packet.ContainsKey("kind")&&packet["kind"] as string=="flow-link-revoke"){
+                    var active=desk;if(active!=null&&packet.ContainsKey("nonce"))active.RevokeLink(packet["nonce"] as string);continue;
+                }
                 Post(delegate{Accept(packet);});
             }
         }catch(Exception){}
+        var openDesk=desk;if(openDesk!=null)openDesk.FenceProgram(null,null);
         Post(Close);
     }
     // Optional hooks keep the stand-alone instrumentation builds independent.
@@ -158,6 +173,7 @@ sealed partial class Studio : Form {
     partial void PaintFollow(Graphics g);
     partial void ClearFollow();
     void Cut(){
+        turnGate.Reset();recognition.Cancel();
         sourceFields=null;transferTarget=null;
         SetFollowPreview(false);
         ClearFollow();
@@ -243,6 +259,7 @@ sealed partial class Studio : Form {
         if(now<nextGrab){if(woke)WakePreview();return;}
         if(fastRate>0){
             if(fastSlot>=fastLimit||(now-fastStart)*fastRate>=fastLimit*1000L)return;
+            if(follow!=null&&follow.book!=null&&followReading){nextGrab=now+3;WakePreview();return;}
             // Skip missed slots instead of scheduling a catch-up burst.
             // An opt-in scene uses the lease clock directly. The second confirmation
             // starts no earlier than 55 ms. Give its predecessor up to 87 ms to finish.
@@ -283,7 +300,16 @@ sealed partial class Studio : Form {
         grabbing=true;var w=win; int generation=id;double acquired=ClockMs();
         FollowAcquiring(acquired);
         try {
-            var frame=await Task.Run(()=>w.Grab());
+            var lease=follow;
+            var frame=await Task.Run(()=>CaptureWithTracks(w,lease,acquired));
+            if(frame==null){
+                if(lease!=null&&follow==lease&&generation==id&&!closing){
+                    var failure=lease.evidenceFailure??"trackMarkers";
+                    CloseFollowReport();Send(new{kind="follow-error",id,source=lease.source,reason=failure});
+                }
+                return;
+            }
+            if(lease!=follow&&lease!=null&&lease.book!=null){frame.Dispose();return;}
             if(closing||holdPreview||win!=w||generation!=id){frame.Dispose();return;}
             var old=last;last=frame;image.Image=last;if(old!=null)old.Dispose();
             if(useClock&&generation==id&&fastRate>0){
@@ -522,7 +548,11 @@ sealed partial class Studio : Form {
         finally{verifying=false;}
     }
     void Accept(Dictionary<string,object> data){
-        string k=(string)data["kind"]; if(k=="stop"){Stop();return;}
+        string k=(string)data["kind"];
+        if(k=="flow-open"){OpenDesk(data);return;}
+        if(k.StartsWith("flow-",StringComparison.Ordinal)){if(desk!=null)desk.Receive(k,data);return;}
+        if(k=="stop"){if(desk!=null)desk.Stop();Stop();return;}
+        if(desk!=null)return;
         if(k.StartsWith("follow-",StringComparison.Ordinal)){FollowCommand(data);return;}
         if(k.StartsWith("story-",StringComparison.Ordinal)){
             if(holdPreview){
@@ -605,6 +635,7 @@ sealed partial class Studio : Form {
         }catch{engine.Dispose();throw;}
     }
     void ReleaseSpeech(){
+        turnGate.Reset();recognition.Cancel();heardActive=false;
         var old=speech;speech=null;voice.Text="";
         if(old!=null){try{old.RecognizeAsyncCancel();old.Dispose();}catch{}}
     }
@@ -612,26 +643,52 @@ sealed partial class Studio : Form {
         ReleaseSpeech(); Stop(); if(!mic.Checked){Status("麦克风已关闭。","idle");return;}
         try {
             var s=Recognizer(cloud.Checked);speech=s;
-            s.SpeechDetected+=(sender,e)=>Post(delegate{
-                if(speech!=s)return;
-                if(speaker!=null || time.ElapsedMilliseconds<echoUntil){turnGate.Reset();heardActive=false;return;}
-                Cut();heardActive=true;voice.Text="听取中…";Status("插话已撤销旧规划和待确认动作。","voice");
-            });
-            s.SpeechHypothesized+=(sender,e)=>Post(delegate{
-                if(speech!=s)return;
-                if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";}
-                else if(EchoGuard(e.Result.Text,e.Result.Confidence,false) || !heardActive)return;
-                else voice.Text="… "+e.Result.Text;
-            });
-            s.SpeechRecognized+=(sender,e)=>Post(delegate{
-                if(speech!=s)return;
-                if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";return;}
-                if(EchoGuard(e.Result.Text,e.Result.Confidence,true) || !heardActive)return; heardActive=false;
-                var t=e.Result.Text.Trim();voice.Text="监听中 · "+t;
-                if(e.Result.Confidence<.55){Status("置信度不足，未执行。","uncertain");return;}
-                input.Text=TrimText(t,360);Submit(input.Text,true);
-            });
-            s.SpeechRecognitionRejected+=(sender,e)=>Post(delegate{if(speech==s){heardActive=false;voice.Text="未听清";}});
+            int serial=0;
+            s.SpeechDetected+=(sender,e)=>{
+                int token=System.Threading.Interlocked.Increment(ref serial),epoch=id;long observed=time.ElapsedMilliseconds;
+                Post(delegate{
+                    if(speech!=s||epoch!=id||token!=System.Threading.Volatile.Read(ref serial))return;
+                    bool playing=speaker!=null;turnGate.Reset();heardActive=false;
+                    if(!playing&&observed>=echoUntil&&time.ElapsedMilliseconds-observed<=500)Cut();
+                    var phase=recognition.Begin(token,observed,time.ElapsedMilliseconds,playing,echoUntil,e.AudioPosition.Ticks);
+                    if(phase=="stale"&&!playing&&observed>=echoUntil)voice.Text="这段识别已过期，请重新说一次";
+                    if(phase!="listening")return;
+                    heardActive=true;voice.Text="听取中…";Status("插话已撤销旧规划和待确认动作。","voice");
+                });
+            };
+            s.SpeechHypothesized+=(sender,e)=>{
+                int token=System.Threading.Volatile.Read(ref serial);long observed=time.ElapsedMilliseconds;
+                Post(delegate{
+                    if(speech!=s)return;
+                    if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";return;}
+                    if(token!=System.Threading.Volatile.Read(ref serial))return;
+                    if(!AcceptSpeechEvent(token,observed,false))return;
+                    if(EchoGuard(e.Result.Text,e.Result.Confidence,false,observed)||!heardActive)return;
+                    voice.Text="… "+e.Result.Text;
+                });
+            };
+            s.SpeechRecognized+=(sender,e)=>{
+                int token=System.Threading.Volatile.Read(ref serial);long observed=time.ElapsedMilliseconds;
+                Post(delegate{
+                    if(speech!=s)return;
+                    if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";return;}
+                    if(token!=System.Threading.Volatile.Read(ref serial))return;
+                    // The engine may finish an earlier segment after a newer SpeechDetected callback.
+                    if(!MatchesUtterance(token,e.Result)){
+                        if(heardActive&&recognition.Reject(token)){heardActive=false;turnGate.Reset();voice.Text="识别片段已变，请重新说一次";}
+                        return;
+                    }
+                    if(!AcceptSpeechEvent(token,observed,true))return;
+                    if(EchoGuard(e.Result.Text,e.Result.Confidence,true,observed)||!heardActive)return;heardActive=false;
+                    var t=e.Result.Text.Trim();voice.Text="监听中 · "+t;
+                    if(!(e.Result.Confidence>=.55&&e.Result.Confidence<=1)){Status("置信度不足，未执行。","uncertain");return;}
+                    input.Text=TrimText(t,360);Submit(input.Text,true);
+                });
+            };
+            s.SpeechRecognitionRejected+=(sender,e)=>{
+                int token=System.Threading.Volatile.Read(ref serial);
+                Post(delegate{if(speech==s&&recognition.Reject(token)){turnGate.Reset();heardActive=false;voice.Text="未听清";}});
+            };
             s.RecognizeCompleted+=(sender,e)=>Post(delegate{if(speech==s){mic.Checked=false;Status("监听已结束，请重新打开语音。","idle");}});
             s.SetInputToDefaultAudioDevice();s.RecognizeAsync(RecognizeMode.Multiple);
             voice.Text="正在监听";Status(cloud.Checked?"本地转写已开启；自然语言会发给当前模型。":"只识别本地固定口令，不发送录音。","listening");
@@ -657,8 +714,11 @@ sealed partial class Studio : Form {
         Console.InputEncoding=new UTF8Encoding(false); Console.OutputEncoding=new UTF8Encoding(false);
         string flag=args.Length>0?args[0]:"--offline";
         if(flag=="--bench" || flag=="--check"){Console.WriteLine(new JavaScriptSerializer().Serialize(flag=="--bench" ? Arena.Bench() : Check()));return;}
+        if(flag=="--program-stream"){ProgramStream.Run();return;}
+        if(flag=="--program-frames"){ProgramFrames.Run();return;}
         Surface.SetProcessDPIAware();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
         if(flag=="--dsh-handoff"){DeliveryForm.Run();return;}
+        if(flag=="--dsh-inbox"){InboxForm.Run();return;}
         bool model=flag=="--dsh-model",precise=model||flag=="--dsh-precise",clock=flag=="--dsh-clock" || precise;
         using(var gui=new Studio(flag=="--dsh" || clock,clock,precise,model)){Application.Run(gui);}
     }
@@ -694,6 +754,7 @@ sealed partial class Studio {
     }
     System.Speech.Synthesis.SpeechSynthesizer speaker;
     readonly TurnGate turnGate=new TurnGate();
+    readonly RecognitionWindow recognition=new RecognitionWindow();
     long echoUntil;
     string spoken="";
     static double ClockMs(){return Stopwatch.GetTimestamp()*(1000.0/Stopwatch.Frequency);}
@@ -717,12 +778,12 @@ sealed partial class Studio {
     }
     void Quiet(){
         if(speaker==null)return;
-        turnGate.Reset();var old=speaker;speaker=null;echoUntil=time.ElapsedMilliseconds+450;
+        turnGate.Reset();recognition.Cancel();var old=speaker;speaker=null;echoUntil=time.ElapsedMilliseconds+450;
         try{old.SpeakAsyncCancelAll();old.Dispose();}catch{}
     }
     void Speak(string text){
         if(String.IsNullOrWhiteSpace(text)||text.Length>300||closing)return;
-        Quiet();turnGate.Reset();heardActive=false;
+        Quiet();turnGate.Reset();recognition.Cancel();heardActive=false;
         try{
             var synth=new System.Speech.Synthesis.SpeechSynthesizer();speaker=synth;
             var zh=synth.GetInstalledVoices().FirstOrDefault(v=>v.Enabled && v.VoiceInfo.Culture.Name=="zh-CN");
@@ -739,10 +800,21 @@ sealed partial class Studio {
         await System.Threading.Tasks.Task.Delay((int)Math.Max(1,until-time.ElapsedMilliseconds+1));
         if(!closing&&id==epoch&&speaker==null&&speech!=null&&!heardActive&&echoUntil==until)voice.Text="可重新说出指令";
     }
-    bool EchoGuard(string t,float confidence,bool final){
+    bool MatchesUtterance(int token,RecognitionResult result){
+        try{
+            var audio=result.Audio;
+            return audio!=null&&recognition.SameUtterance(token,audio.AudioPosition.Ticks,audio.Duration.Ticks);
+        }catch(InvalidOperationException){return false;}catch(NotSupportedException){return false;}
+    }
+    bool AcceptSpeechEvent(int token,long observed,bool final){
+        if(recognition.Accept(token,observed,time.ElapsedMilliseconds,speaker!=null,final))return true;
+        if(heardActive){heardActive=false;turnGate.Reset();voice.Text="这段识别已过期，请重新说一次";}
+        return false;
+    }
+    bool EchoGuard(string t,float confidence,bool final,long observed){
         if(speaker==null && time.ElapsedMilliseconds>=echoUntil)return false;
         // A different utterance can interrupt playback, never execute a command.
-        if(speaker!=null && turnGate.Check(t,confidence,final,spoken,time.ElapsedMilliseconds)=="interrupt"){
+        if(speaker!=null && turnGate.Check(t,confidence,final,spoken,observed)=="interrupt"){
             Cut();Status("已中断播报和待处理操作，正在等回声消退。","speech-interrupted");
             ReadyAfterEcho(id,echoUntil);
         }

@@ -63,3 +63,14 @@ test("reversing the microphone lag is mixed evidence, not a speaker identity",()
   assert.equal(r.speakerCount,null);assert.equal(r.speakerVerified,false);assert.equal(r.command,false)
   f.reset();assert.equal(f.report("usable").directionChanges,0)
 })
+
+test("alternating short side bursts with no stable run still withhold interpretation",()=>{
+  const q=new FrontEvidence(100,20)
+  for(let i=0;i<4;i++){q.observe(block,delayed);q.observe(delayed,block)}
+  const r=q.report("usable");assert.equal(r.directionChanges,0);assert.equal(r.status,"mixed")
+  assert.equal(r.mixedDirection,true);assert.equal(r.speakerCount,null);assert.equal(r.command,false)
+  const clip={audioHistory:{front:r,current:true,coverage:{complete:true}}};restrictClip(clip)
+  assert.equal(clip.interpretationWithheld,"front-mixed");q.reset()
+  for(let i=0;i<5;i++)q.observe(block,delayed)
+  const side=q.report("usable");assert.equal(side.mixedDirection,false);assert.equal(side.status,"off-axis")
+})

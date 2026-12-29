@@ -14,6 +14,8 @@ export const proposeRequest=z.strictObject({action:z.literal("plan"),input:z.str
   previous:z.strictObject({instance:stable,key:stable,revision:rev,state:tag}).optional()
 })})
 export const selector=z.strictObject({role:tag,label:z.string().trim().min(1).max(80),state:tag.optional(),key:stable.optional(),instance:stable.optional()})
+export const livePlanRequest=z.strictObject({action:z.literal("planLive"),source:z.string().uuid(),target:selector,
+  input:proposeRequest.shape.input.omit({current:true,previous:true}),continueFrom:z.string().uuid().optional()})
 const normalized=s=>s.normalize("NFKC").replace(/\s+/gu," ").trim().toLowerCase()
 const identified=x=>x?.key&&x?.instance&&![x.key,x.instance].some(id=>id.startsWith("local:"))
 
@@ -27,12 +29,14 @@ export class SemanticPair {
     if(this.#retired)return stop("replaced")
     if(!structure||structure.truncated||!text)return stop("incomplete")
     const labels=new Map(text.map(r=>[r.key,r.label]))
-    const hits=structure.items.filter(x=>x.role===s.role&&normalized(labels.get(x.key)??"")===normalized(s.label)&&(!s.key||s.key===x.key))
+    // A caller-supplied key can confirm a unique visible name, not disambiguate a duplicate.
+    const name=normalized(s.label)
+    const hits=structure.items.filter(x=>x.role===s.role&&normalized(labels.get(x.key)??"")===name)
     if(hits.length!==1)return stop(hits.length?"ambiguous":"missing")
     const x=hits[0]
     if(!identified(x)||!x.box)return stop("unstable")
     const pin=this.#bound
-    if((s.instance&&x.instance!==s.instance)||(pin&&(pin.key!==x.key||pin.instance!==x.instance||pin.source!==structure.sourceId||pin.revision>structure.revision))){
+    if((s.key&&x.key!==s.key)||(s.instance&&x.instance!==s.instance)||(pin&&(pin.key!==x.key||pin.instance!==x.instance||pin.source!==structure.sourceId||pin.revision>structure.revision))){
       this.#retired=true;return stop("replaced")
     }
     this.#bound={key:x.key,instance:x.instance,source:structure.sourceId,revision:structure.revision}
@@ -46,6 +50,18 @@ export class SemanticPair {
 // Keep one monotonic offset envelope per grant. Reconnection requires a new grant.
 export class GrantClock {
   #prev;#broken=false
+  // How far a source clock may be ahead of the host at a shared instant.
+  offsetAt(instant){
+    const p=this.#prev
+    if(this.#broken||!p?.remote||!Number.isFinite(instant)||instant<p.end||instant-p.end>1200)return null
+    const drift=(instant-p.end)*.0001
+    return {lowMs:Math.floor((p.lo-drift)*1000)/1000,highMs:Math.ceil((p.hi+drift)*1000)/1000}
+  }
+  uncertaintyMs(){
+    const p=this.#prev
+    if(this.#broken||!p?.remote)return null
+    return Math.ceil((p.hi-p.lo)*1000)/1000
+  }
   read(clock,started,finished,generation){
     if(this.#broken)throw Error("来源时钟已中断，请重新授权。")
     try{
@@ -109,4 +125,70 @@ export function propose(raw){
     }
   }
   return abstain("insufficient-or-conflicting-evidence")
+}
+
+// The training split selects a closed-loop policy. Evaluation can veto it but
+// cannot choose a different action. Unknown and refused outcomes consume mass.
+export const forecastRequest=z.strictObject({action:z.literal("forecast"),input:proposeRequest.shape.input.extend({
+  horizon:z.number().int().min(1).max(12).default(6)
+})})
+export function forecast(raw){
+  const {current:c,goal,previous,blocked,training,holdout,horizon}=forecastRequest.parse(raw).input
+  const base={mode:"forecast",authorized:false,verified:false,horizon,requiresFreshObservation:true}
+  const decline=reason=>({...base,reason,status:"abstain",policy:[]})
+  if(previous&&(previous.key!==c.key||previous.instance!==c.instance||c.revision<=previous.revision))return decline("stale-or-replaced")
+  if(c.state===goal)return decline("already-at-goal")
+  const all=training.concat(holdout)
+  if(new Set(all.map(x=>x.ticket)).size!==all.length||all.some(x=>x.ticket===x.observer))return decline("duplicate-proof")
+  const runs=new Set(training.map(x=>x.run)),layouts=new Set(training.map(x=>x.layout))
+  if(holdout.some(x=>runs.has(x.run)||layouts.has(x.layout)))return decline("overlap")
+  function collect(samples){
+    const byState=new Map()
+    for(const x of samples){
+      if(x.prior.role!==c.role||blocked.includes(x.action))continue
+      const state=x.prior.state
+      if(!byState.has(state))byState.set(state,new Map())
+      const ops=byState.get(state)
+      if(!ops.has(x.action))ops.set(x.action,{action:x.action,runs:new Set(),outcomes:new Map(),total:0,unresolved:0})
+      const op=ops.get(x.action);op.runs.add(x.run);op.total++
+      if(!usable(x)){op.unresolved++;continue}
+      const end=x.after.state;op.outcomes.set(end,1+(op.outcomes.get(end)??0))
+    }
+    return byState
+  }
+  const train=collect(training),check=collect(holdout),levels=[new Map([[goal,{value:1}]])]
+  for(let h=1;h<=horizon;h++){
+    const layer=new Map([[goal,{value:1}]])
+    for(const [state,ops] of train){
+      if(state===goal)continue
+      let best
+      for(const op of ops.values()){
+        if(op.runs.size<2)continue
+        let value=0
+        for(const [to,n] of op.outcomes)value+=n*(levels[h-1].get(to)?.value??0)/op.total
+        if(value>0&&(!best||value>best.value||value===best.value&&op.total>best.op.total))best={op,value}
+      }
+      if(best)layer.set(state,best)
+    }
+    levels.push(layer)
+  }
+  const start=levels[horizon].get(c.state)
+  if(!start)return decline("no-supported-path")
+  const policy=[],seen=new Set();let incomplete=false
+  function audit(state,h){
+    const id=JSON.stringify([state,h])
+    if(state===goal||!h||seen.has(id))return
+    seen.add(id)
+    const edge=levels[h].get(state)
+    if(!edge)return
+    const op=edge.op,held=check.get(state)?.get(op.action)
+    if(!held||held.unresolved||[...held.outcomes.keys()].some(s=>!op.outcomes.has(s)))incomplete=true
+    const outcomes=[...op.outcomes].map(([state,count])=>({state,count,holdout:held?.outcomes.get(state)??0}))
+    policy.push({state,remaining:h,action:op.action,observations:op.total,unresolved:op.unresolved,outcomes})
+    for(const state of op.outcomes.keys())audit(state,h-1)
+  }
+  audit(c.state,horizon)
+  if(incomplete)return decline("unseen-or-unconfirmed-outcome")
+  return {...base,status:"estimate",first:start.op.action,modelGoalShare:Math.round(start.value*1e6)/1e6,
+    policy:policy.slice(0,36),truncated:policy.length>36,notice:"由训练频数推算，非实际成功率。每步重读，未知结果不重复派发。"}
 }

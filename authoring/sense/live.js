@@ -86,6 +86,7 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
     if(!valid())throw Error("Preview changed")
     if(selected.some(k=>!channels.includes(k)))throw Error("Channel outside the grant")
     if(args.native && (!options.native||!route))throw Error("No native audio grant for this model")
+    if(args.cues&&(!selected.includes("audio")||args.mode!=="window"))throw Error("声音模板需要已授权的 audio 短时窗口。")
     if(args.tags)throw Error("Local classifier unavailable in this build")
     if((args.tags||args.native) && !selected.includes("audio"))throw Error("Select audio for sound labels")
   }

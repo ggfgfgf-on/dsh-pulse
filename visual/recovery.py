@@ -1,0 +1,198 @@
+"""Opt-in appearance recovery. No desktop, reference or identity lookup."""
+import cv2
+import math
+import numpy as np
+from pixel_follow import crop_at
+
+PARAMS = dict(scales=[0.55,0.68,0.83,1.0,1.21,1.47,1.78,2.15],coarse=0.57,
+              match=0.71,margin=0.075,maxColour=38,confirm=3,shift=0.55,ratio=1.40,maxGapMs=240)
+
+
+def centre(b):return ((b[0]+b[2])/2,(b[1]+b[3])/2)
+
+
+def size(b):return min(b[2]-b[0],b[3]-b[1])
+
+
+def distance(a,b):return math.dist(centre(a),centre(b))/min(size(a),size(b))
+
+
+class Confirmation:
+    def __init__(self):
+        self.last=None;self.count=0;self.segment=0
+
+    def clear(self):
+        self.last=None;self.count=0
+
+    def observe(self, box, reason):
+        if box is None:
+            self.clear()
+            return reason,self.segment,None
+        if self.last:
+            ratio=size(box)/size(self.last)
+            if distance(box,self.last)>PARAMS["shift"] or not 1/PARAMS["ratio"]<=ratio<=PARAMS["ratio"]:
+                self.clear()
+        self.last=box
+        self.count+=1
+        if self.count<PARAMS["confirm"]:return "confirming",self.segment,None
+        if self.count==PARAMS["confirm"]:self.segment+=1
+        return "candidate",self.segment,box
+
+
+class Recheck:
+    def __init__(self,frame,box):
+        self.shape=frame.shape
+        x,y,r,b=box
+        if not (0<=x<r<=frame.shape[1] and 0<=y<b<=frame.shape[0]):raise ValueError("first box")
+        patch=frame[y:b,x:r].copy()
+        anchor=cv2.cvtColor(patch,cv2.COLOR_BGR2GRAY)
+        if anchor.std()<12:raise ValueError("not enough texture")
+        self.colour=cv2.resize(patch,(6,5),interpolation=cv2.INTER_AREA)
+        self.small=cv2.resize(anchor,(32,24),interpolation=cv2.INTER_AREA)
+        self.templates=[]
+        for factor in PARAMS["scales"]:
+            w,h=round((r-x)*factor),round((b-y)*factor)
+            if w>frame.shape[1] or h>frame.shape[0] or min(w,h)<12:continue
+            self.templates.append(cv2.resize(anchor,(w,h),interpolation=cv2.INTER_LINEAR))
+
+    def locate(self,frame):
+        gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+        options=[]
+        for model in self.templates:
+            h,w=model.shape
+            field=cv2.matchTemplate(gray,model,cv2.TM_CCOEFF_NORMED)
+            for _ in range(3):
+                _,val,_,(x,y)=cv2.minMaxLoc(field)
+                if not math.isfinite(val) or val<PARAMS["coarse"]:break
+                field[max(0,y-h//2):y+h//2+1,max(0,x-w//2):x+w//2+1]=-1
+                region=frame[y:y+h,x:x+w]
+                small=cv2.resize(gray[y:y+h,x:x+w],(32,24),interpolation=cv2.INTER_AREA)
+                confirm=float(cv2.matchTemplate(small,self.small,cv2.TM_CCOEFF_NORMED)[0,0])
+                colour=cv2.resize(region,(6,5),interpolation=cv2.INTER_AREA)
+                quality=0.5*(val+confirm)
+                options.append((quality,(x,y,x+w,y+h),float(cv2.absdiff(colour,self.colour).mean())))
+        if not options:return None,"no-match"
+        options.sort(reverse=True)
+        best,box,offset=options[0]
+        if best<PARAMS["match"] or offset>PARAMS["maxColour"]:return None,"weak"
+        for quality,other,_ in options[1:]:
+            if quality<best-PARAMS["margin"]:break
+            if distance(other,box)>0.65:return None,"competing"
+        return box,"seen"
+
+RULES=dict(minCorners=6, support=0.5, forwardBack=1.4, localScore=0.57, seedScore=0.28, seedDelta=53,
+           minScale=0.55, maxScale=2.2, stepScale=1.09, minimumCoverage=0.07, gapMs=240)
+
+
+def gray(img):return cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+
+
+def likeness(a,b):
+    if min(a.std(),b.std())<10:return -1
+    return float(cv2.matchTemplate(a,b,cv2.TM_CCOEFF_NORMED)[0,0])
+
+
+class MotionSegment:
+    def __init__(self,frame,seed):
+        self.search=Recheck(frame,seed);self.shape=frame.shape;self.gate=Confirmation();self.checked=0
+        self.last=None;self.image=None;self.failure=False;self.timestamp=None
+        x,y,r,b=seed;self.source=gray(frame)[y:b,x:r].copy()
+        self.width=r-x;self.height=b-y
+
+    def align(self,now):
+        x,y,r,b=self.last;w=r-x;h=b-y
+        prev=self.image[y:b,x:r]
+        points=cv2.goodFeaturesToTrack(prev,72,0.018,3,blockSize=3)
+        if points is None or len(points)<RULES["minCorners"]:return None
+        p=points.reshape(-1,2)+np.float32([x,y])
+        options=dict(winSize=(15,15),maxLevel=2,criteria=(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,16,.03))
+        q,alive,error=cv2.calcOpticalFlowPyrLK(self.image,now,p,None,**options)
+        inv,back,_=cv2.calcOpticalFlowPyrLK(now,self.image,q,None,**options)
+        ok=(alive.ravel()>0)&(back.ravel()>0)&(error.ravel()<30)&(np.linalg.norm(inv-p,axis=1)<RULES["forwardBack"])
+        if ok.sum()<RULES["minCorners"]:return None
+        affine,support=cv2.estimateAffinePartial2D(p[ok],q[ok],method=cv2.RANSAC,ransacReprojThreshold=1.9,
+                                                 maxIters=120,confidence=.99,refineIters=5)
+        if affine is None or not np.isfinite(affine).all() or support.sum()<max(RULES["minCorners"],len(p)*RULES["support"]):return None
+        inside=p[ok][support.ravel()>0]
+        if cv2.contourArea(cv2.convexHull(inside))<w*h*RULES["minimumCoverage"]:return None
+        scale=math.hypot(affine[0,0],affine[1,0])
+        if not 1/RULES["stepScale"]<scale<RULES["stepScale"]:return None
+        mx,my=(x+r)*.5,(y+b)*.5
+        cx,cy=affine@np.float64([mx,my,1])
+        if math.hypot(cx-mx,cy-my)>.5*min(w,h):return None
+        next_scale=self.scale*scale
+        if not RULES["minScale"]<=next_scale<=RULES["maxScale"]:return None
+        ww,hh=round(self.width*next_scale),round(self.height*next_scale)
+        l,t=round(cx-ww*.5),round(cy-hh*.5)
+        if min(l,t)<0 or l+ww>now.shape[1] or t+hh>now.shape[0]:return None
+        tile=now[t:t+hh,l:l+ww]
+        same=cv2.resize(tile,(w,h),interpolation=cv2.INTER_LINEAR)
+        if likeness(same,prev)<RULES["localScore"]:return None
+        anchor=cv2.resize(tile,(self.width,self.height),interpolation=cv2.INTER_AREA)
+        if likeness(anchor,self.source)<RULES["seedScore"] or cv2.absdiff(anchor,self.source).mean()>RULES["seedDelta"]:return None
+        self.scale=next_scale
+        return (l,t,l+ww,t+hh)
+
+    def step(self,frame,stamp):
+        if self.failure:return "ended",self.gate.segment,None
+        if frame.shape!=self.shape or not math.isfinite(stamp) or stamp<0 or self.timestamp is not None and not 0<stamp-self.timestamp<=RULES["gapMs"]:
+            self.failure=True;self.gate.clear();self.last=self.image=None
+            return "stop:source",self.gate.segment,None
+        self.timestamp=stamp;current=gray(frame)
+        if self.last is None:
+            self.checked=0
+            box,reason=self.search.locate(frame)
+            response=self.gate.observe(box,reason)
+            if response[2] is not None:self.scale=(response[2][2]-response[2][0])/self.width
+        else:
+            box=self.align(current)
+            # Revalidate against a global alternative during a continuous run as well.
+            self.checked+=1
+            if box is not None and self.checked%6==0:
+                other,why=self.search.locate(frame)
+                if other is None or distance(other,box)>0.55:
+                    self.last=self.image=None
+                    return self.gate.observe(None,why if other is None else "competing")
+            if box is None:
+                response=self.gate.observe(None,"lost")
+            else:
+                response=self.gate.observe(box,"seen")
+        self.last=response[2];self.image=current if self.last is not None else None
+        return response
+
+
+class Recovery:
+    """Forward-backward motion between full, unique matches; a gap always starts a new segment."""
+    def __init__(self,region):
+        self.region=region;self.motion=None;self.failed=None;self.last=None;self.segment=1;self.scale="full"
+
+    def result(self,status,reason,region=None):
+        if status=="stopped":self.failed=reason
+        return dict(status=status,reason=reason,region=region,segment=self.segment,scale=self.scale,switches=0)
+
+    def step(self,frame,stamp,control=None):
+        if self.failed:return self.result("stopped",self.failed)
+        if control is not None:return self.result("stopped","protocol")
+        if not math.isfinite(stamp) or stamp<0 or self.last is not None and not 0<stamp-self.last<=240:
+            return self.result("stopped","gap")
+        if self.last is None:
+            self.shape=frame.shape
+            x,y,w,h=crop_at(frame,self.region)
+            # Keep search cost bounded but preserve at least 16 pixels on the short side.
+            self.factor=min(1.,max(16/min(w,h),400/max(frame.shape[:2])))
+            if self.factor<1:self.scale="small"
+        if self.shape!=frame.shape:return self.result("stopped","geometry")
+        self.last=stamp
+        img=frame if self.factor==1 else cv2.resize(frame,None,fx=self.factor,fy=self.factor,interpolation=cv2.INTER_AREA)
+        height,width=img.shape[:2]
+        if self.motion is None:
+            seed=[round(v*e/1000) for v,e in zip(self.region,(width,height,width,height))]
+            self.motion=MotionSegment(img,seed)
+        mode,number,box=self.motion.step(img,stamp)
+        self.segment=max(1,number)
+        if box is None:
+            if mode in ("stop:source","ended"):return self.result("stopped","gap")
+            reason={"competing":"ambiguous","confirming":"triple","weak":"uncertain"}.get(mode,"obscured")
+            return self.result("searching",reason)
+        region=[round(v*1000/e) for v,e in zip(box,(width,height,width,height))]
+        return self.result("candidate","reappeared" if number>1 else "candidateOnly",region)

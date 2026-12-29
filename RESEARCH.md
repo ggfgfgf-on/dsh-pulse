@@ -10,7 +10,7 @@
 
 [第 51 版白皮书](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/pulse-hybrid/WHITEPAPER-v0.55.zh.md) · [响应顺序实测与失败记录](https://github.com/ggfgfgf-on/dsh-pulse/tree/research/pulse-ui-lab/causal-reads) · [当期报告与复盘](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.55)
 
-**个人用户和获得书面商业许可的用户使用同一份程序。** 研究分支是实验记录，不会因为获得商业许可自动启用，也无需复制到插件目录。项目权利人保留著作权；使用 Pulse 原创研究代码、模型及资料从事商业活动，也须事先明确取得覆盖相应范围的书面授权。第三方材料遵从各自许可。
+**Pulse 插件允许个人和组织内部办公免费使用。** 独立发布的研究分支、档案、数据卷和独立模型包适用各自随附条款，不因[插件许可](LICENSE)调整而自动改授。研究分支目前的[来源与许可说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/ATTRIBUTION.md)对商业使用另有限制。使用第三方材料还须遵守其各自许可。
 
 | 位置 | 能找到什么 |
 |---|---|

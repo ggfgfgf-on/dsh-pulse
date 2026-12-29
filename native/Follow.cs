@@ -175,9 +175,23 @@ sealed partial class Studio {
     void ForgetSelection(){
         pickStart=pickEnd=null;localSelection=null;pickUntil=0;pickedPatch=null;image.Capture=false;image.Invalidate();
     }
-    sealed class FollowMark {internal int slot;internal int[] region;internal bool provisional;}
+    static RectangleF LabelRect(RectangleF area,RectangleF box,SizeF size,List<RectangleF> used){
+        float w=Math.Min(area.Width,Math.Max(22,size.Width+5)),h=Math.Min(area.Height,Math.Max(18,size.Height+2));
+        float bestCost=Single.MaxValue;var best=RectangleF.Empty;
+        foreach(float y in new[]{box.Top-h-1,box.Bottom+1,box.Top,box.Top-2*h-2,box.Bottom+h+2}){
+            foreach(float x in new[]{box.Left,box.Right-w,box.Right+1,box.Left-w-1}){
+                var r=new RectangleF(Math.Max(area.Left,Math.Min(area.Right-w,x)),Math.Max(area.Top,Math.Min(area.Bottom-h,y)),w,h);
+                float cost=used.Sum(t=>{var joint=RectangleF.Intersect(t,r);return joint.Width*joint.Height;});
+                if(cost<bestCost){bestCost=cost;best=r;}
+                if(cost==0)return r;
+            }
+        }
+        return best;
+    }
+    sealed class FollowMark {internal int slot,generation;internal int[] region;internal bool provisional;}
     sealed class FollowLease {
         internal FollowMark[] marks;
+        internal Surface.TrackBook book;internal Surface.TrackPair pair;internal string evidenceFailure;
         internal FastColors colors;
         internal PreviewPace pace;
         internal string source;internal int epoch,samples;
@@ -200,6 +214,7 @@ sealed partial class Studio {
         var f=follow;var pic=image.Image;
         if(f==null||pic==null||ClockMs()-f.shown>=f.expiry)return;
         if(f.marks!=null){
+            var used=new List<RectangleF>();
             var bounds=PreviewArea();
             foreach(var mark in f.marks){
                 var box=mark.region;float left=bounds.X+bounds.Width*box[0]/1000,top=bounds.Y+bounds.Height*box[1]/1000;
@@ -207,8 +222,9 @@ sealed partial class Studio {
                 using(var pen=new Pen(color,2))using(var brush=new SolidBrush(color)){
                     if(mark.provisional)pen.DashStyle=System.Drawing.Drawing2D.DashStyle.Dash;
                     g.DrawRectangle(pen,left,top,bounds.Width*(box[2]-box[0])/1000,bounds.Height*(box[3]-box[1])/1000);
-                    float labelY=Math.Max(bounds.Top,top-18);
-                    g.FillRectangle(brush,left,labelY,19,18);g.DrawString(mark.slot.ToString(),image.Font,Brushes.Black,left+2,labelY);
+                    string label=mark.generation>0?mark.generation+":"+mark.slot:mark.slot.ToString();
+                    var rect=LabelRect(bounds,new RectangleF(left,top,bounds.Width*(box[2]-box[0])/1000,bounds.Height*(box[3]-box[1])/1000),g.MeasureString(label,image.Font),used);
+                    used.Add(rect);g.FillRectangle(brush,rect);g.DrawString(label,image.Font,Brushes.Black,rect.Left+2,rect.Top+1);
                 }
             }
             InspectTrackPaint(f.shown,f.marks.Length);
@@ -228,6 +244,7 @@ sealed partial class Studio {
     partial void FollowAcquiring(double acquired){
         var f=follow;if(f==null||!f.visual||acquired<f.origin)return;
         f.newest=acquired;f.candidate=null;f.marks=null;image.Invalidate();
+        if(f.colors!=null&&f.colors.Gather)info.Text="正在核对新画面 · 暂无当前位置 · Esc 停止";
         Send(new{kind="follow-replace",source=f.source,id,acquired});
     }
     partial void FollowBegin(double stamp);
@@ -269,7 +286,19 @@ sealed partial class Studio {
             bool paired=(bool)packet["uia"];
             bool visual=packet.ContainsKey("visual")&&(bool)packet["visual"];
             int seconds=visual?Convert.ToInt32(packet["seconds"]):4;
-            if(seconds<4||seconds>60||visual&&paired){Send(new{kind="follow-error",id,source,reason="protocol"});return;}
+            bool scene=packet.ContainsKey("scene")&&true.Equals(packet["scene"]);
+            bool recover=packet.ContainsKey("recover")&&true.Equals(packet["recover"]);
+            bool sustained=packet.ContainsKey("longTracks")&&true.Equals(packet["longTracks"]);
+            bool recordsForBlobs=packet.ContainsKey("trackUia")&&true.Equals(packet["trackUia"]);
+            if(recordsForBlobs&&!sustained){Send(new{kind="follow-error",id,source,reason="protocol"});return;}
+            if(sustained&&(!visual||scene||recover||!packet.ContainsKey("tracks")||!true.Equals(packet["tracks"])||!packet.ContainsKey("hz")||paired)){
+                Send(new{kind="follow-error",id,source,reason="protocol"});return;
+            }
+            if(seconds<4||seconds>(sustained?1800:(scene||recover)?300:60)||visual&&paired||
+                recover&&(!visual||scene||true.Equals(packet["find"])||packet.ContainsKey("hz"))||
+                scene&&(!visual||alarm==null||!packet.ContainsKey("find")||!true.Equals(packet["find"])||packet.ContainsKey("pickId")||packet.ContainsKey("hz"))){
+                Send(new{kind="follow-error",id,source,reason="protocol"});return;
+            }
             int hz=packet.ContainsKey("hz")?Convert.ToInt32(packet["hz"]):0;
             bool adaptive=packet.ContainsKey("adaptive")&&packet["adaptive"] is bool&&(bool)packet["adaptive"];
             bool even=packet.ContainsKey("even")&&true.Equals(packet["even"]);
@@ -278,15 +307,16 @@ sealed partial class Studio {
             }
             if(adaptive&&hz!=60){Send(new{kind="follow-error",id,source,reason="protocol"});return;}
             FastColors fast=null;
+            if(sustained&&hz==0){Send(new{kind="follow-error",id,source,reason="protocol"});return;}
             if(hz!=0){
                 if(alarm==null){Send(new{kind="follow-error",id,source,reason="clock"});return;}
                 try{
-                    if(!visual||paired||!(bool)packet["find"]||(!adaptive&&seconds>12)||(hz!=12&&hz!=30&&hz!=60)||packet.ContainsKey("pickId"))throw new ArgumentException();
+                    if(!visual||paired||!(bool)packet["find"]||(!adaptive&&!sustained&&seconds>12)||sustained&&(hz!=30&&hz!=60||adaptive)||(hz!=12&&hz!=30&&hz!=60)||packet.ContainsKey("pickId"))throw new ArgumentException();
                     var colors=((System.Collections.IEnumerable)packet["colors"]).Cast<string>().ToArray();
                     var shapes=((System.Collections.IEnumerable)packet["shapes"]).Cast<string>().ToArray();
                     bool gather=packet.ContainsKey("tracks")&&true.Equals(packet["tracks"]);
                     if(gather&&(adaptive||colors.Length!=1||shapes.Length!=1))throw new ArgumentException();
-                    fast=new FastColors(colors,shapes,false,false,gather);
+                    fast=new FastColors(colors,shapes,false,false,gather,sustained);
                 }catch(Exception){Send(new{kind="follow-error",id,source,reason="protocol"});return;}
             }
             LocalAppearance initial=null;
@@ -300,9 +330,9 @@ sealed partial class Studio {
             recallUntil=0;recallHint=null;
             var pin=new Surface.FollowPin{region=paired?region:null,processBirth=(string)packet["birth"]};
             closedFollow=null;
-            follow=new FollowLease{even=even,colors=fast,pace=adaptive?new PreviewPace():null,find=packet.ContainsKey("find")&&(bool)packet["find"],initial=initial,region=region,duration=seconds*1000,limit=(hz==0?12:hz)*seconds,expiry=visual?120:190,visual=visual,epoch=id,target=win,source=source,pin=pin,origin=ClockMs()};
+            follow=new FollowLease{book=recordsForBlobs?new Surface.TrackBook():null,even=even,colors=fast,pace=adaptive?new PreviewPace():null,find=packet.ContainsKey("find")&&(bool)packet["find"],initial=initial,region=region,duration=seconds*1000,limit=(hz==0?12:hz)*seconds,expiry=visual?120:190,visual=visual,epoch=id,target=win,source=source,pin=pin,origin=ClockMs()};
             if(even||hz!=0){FastClock(even?12:hz,seconds);if(follow==null)return;}
-            info.Text=paired?"实时观察 · 正在核对 UIA 记录。Esc 停止。":"实时观察 · 仅核对外观。Esc 停止。";
+            info.Text=recordsForBlobs?"同貌观察 · 核对取帧前后的窗口记录。Esc 停止。":paired?"实时观察 · 正在核对 UIA 记录。Esc 停止。":"实时观察 · 仅核对外观。Esc 停止。";
             bool records=packet.ContainsKey("records")&&true.Equals(packet["records"]);
             object owner=null;
             if(records){
@@ -320,6 +350,13 @@ sealed partial class Studio {
         }
         if(follow==null||follow.source!=source)return;
         if(kind=="follow-stop"){ClearFollow();FollowNotice(packet);return;}
+        if(kind=="follow-regroup"&&follow.colors!=null&&follow.colors.Gather&&follow.book==null){
+            var selection=packet.ContainsKey("slots")?packet["slots"] as System.Collections.IEnumerable:null;
+            int[] slots=selection==null?null:selection.Cast<object>().Select(Convert.ToInt32).ToArray();
+            if(slots!=null&&(slots.Length<1||slots.Length>8||slots.Any(v=>v<1||v>8)||slots.Distinct().Count()!=slots.Length))return;
+            if(follow.marks!=null)follow.marks=slots==null?null:follow.marks.Where(m=>!slots.Contains(m.slot)).ToArray();
+            follow.candidate=null;image.Invalidate();info.Text=slots==null?"重新编号中 · 已撤销原组位置。":"仅为失联项重新编号，等待分离。";return;
+        }
         if(kind=="follow-feedback"){
             double acquired=Convert.ToDouble(packet["acquired"]),age=ClockMs()-acquired;
             if(age<0||age>=follow.expiry||follow.visual&&acquired<follow.newest||acquired<follow.shown){
@@ -334,7 +371,7 @@ sealed partial class Studio {
                     if(entry["region"]==null)continue;
                     var b=((System.Collections.IEnumerable)entry["region"]).Cast<object>().Select(Convert.ToInt32).ToArray();
                     if(b.Length!=4||b.Any(x=>x<0||x>1000)||b[0]>=b[2]||b[1]>=b[3])return;
-                    marks.Add(new FollowMark{slot=Convert.ToInt32(entry["slot"]),region=b,provisional=(string)entry["state"]=="candidate"});
+                    marks.Add(new FollowMark{generation=entry.ContainsKey("generation")?Convert.ToInt32(entry["generation"]):0,slot=Convert.ToInt32(entry["slot"]),region=b,provisional=(string)entry["state"]=="candidate"});
                 }
                 follow.marks=marks.ToArray();
             }
@@ -393,6 +430,7 @@ sealed partial class Studio {
     async void ReadColors(FollowLease f,Bitmap copy,double acquired,double ready,int ordinal){
         try{
             FastColors.Item[] rows=null;
+            var pair=f.pair;f.pair=null;
             string why=await Task.Run(()=>{
                 using(copy){
                     if(closing||f.epoch!=id||ClockMs()-acquired>=f.expiry)return "stale";
@@ -409,7 +447,14 @@ sealed partial class Studio {
                 CloseFollowReport();Send(new{kind="follow-error",id,source=f.source,reason=why??"stale"});return;
             }
             if(f.colors.Gather){
-                Send(new{kind="follow-blobs",id,source=f.source,ordinal,acquired,ready,sent=ClockMs(),
+                bool clipped=f.colors.Boundary;
+                if(f.book!=null){
+                    if(pair==null){CloseFollowReport();Send(new{kind="follow-error",id,source=f.source,reason="trackMarkers"});return;}
+                    var anchors=pair.Join(f.colors.Blobs);
+                    Send(new{kind="follow-blobs",id,source=f.source,ordinal,acquired,ready,sent=ClockMs(),anchors,clipped,
+                        overflow=f.colors.Overflow,blobs=f.colors.Blobs.ToArray()});return;
+                }
+                Send(new{kind="follow-blobs",id,source=f.source,ordinal,acquired,ready,sent=ClockMs(),clipped,
                     overflow=f.colors.Overflow,blobs=f.colors.Blobs.ToArray()});return;
             }
             bool seen=rows.Any(t=>t.region!=null);

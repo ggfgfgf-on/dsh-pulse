@@ -134,7 +134,7 @@ class Slot:
 
 class SceneBank:
     def __init__(self,views,groups,partial=True,extended=False):
-        if not 2<=len(groups)<=4 or not all(type(n) is int and 1<=n<=3 for n in groups) or sum(groups)!=len(views) or len(views)>6:raise ValueError("invalid")
+        if not 2<=len(groups)<=8 or not all(type(n) is int and 1<=n<=3 for n in groups) or sum(groups)!=len(views) or len(views)>12:raise ValueError("invalid")
         self.slots=[];offset=0;self.shape=None;self.clock=None;self.failed=None;self.partial=partial;self.extended=extended
         for n in groups:
             self.slots.append(Slot(views[offset:offset+n]));offset+=n
@@ -184,8 +184,8 @@ class SceneBank:
 if __name__=="__main__":
     cv2.setNumThreads(1);cv2.ocl.setUseOpenCL(False)
     if sys.argv[1:]==["--warm"]:print("primed",flush=True)
-    args=json.loads(sys.stdin.buffer.readline(24576))
-    if set(args)!={"views","groups","seconds"} or type(args["seconds"]) is not int or not 4<=args["seconds"]<=60:raise ValueError("request")
+    args=json.loads(sys.stdin.buffer.readline(49152))
+    if set(args)!={"views","groups","seconds"} or type(args["seconds"]) is not int or not 4<=args["seconds"]<=300:raise ValueError("request")
     tracker=SceneBank(args["views"],args["groups"],extended=args["seconds"]>12);print("ready",flush=True)
     for _ in range(12*args["seconds"]):
         line=sys.stdin.buffer.readline(1000000)

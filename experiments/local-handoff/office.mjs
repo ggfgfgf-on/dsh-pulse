@@ -9,7 +9,7 @@ import assert from "node:assert/strict"
 
 assert.equal(process.argv[2],"--isolated-office")
 const {exe,clear}=await compile("--delivery-check"),dir=dirname(exe),run=promisify(execFile)
-const out=new URL("../../results/field-62/",import.meta.url),stats={}
+const out=new URL("../../results/field-64/",import.meta.url),stats={}
 const hashes=()=>Promise.all(["original","new"].map(async n=>createHash("sha256").update(await readFile(join(dir,n+".xlsx"))).digest("hex")))
 async function check(action,expected=0){
   try{
@@ -36,11 +36,16 @@ try{
   stats.receipts={intents:4,completed:1,metadataOnly:true}
   await check("history")
   await check("ui-cancel")
+  await check("sources");assert.deepEqual(await hashes(),before)
+  if(process.argv.includes("--review-evidence")){
+    const root=new URL("../../../pulse-research-release/dev64/review-final/",import.meta.url);await mkdir(root,{recursive:true})
+    for(const n of ["review.png","changed.png"])await copyFile(join(dir,n),new URL(n,root),constants.COPYFILE_EXCL)
+  }
   if(process.argv.includes("--record")){
-    await mkdir(out,{recursive:true});await writeFile(new URL("delivery.json",out),JSON.stringify(stats,null,2)+"\n",{flag:"wx"})
+    await mkdir(out,{recursive:true});await writeFile(new URL("delivery-review.json",out),JSON.stringify(stats,null,2)+"\n",{flag:"wx"})
   }
   if(process.argv.includes("--samples")){
-    const root=new URL("../../../pulse-research-release/dev62/delivery/",import.meta.url);await mkdir(root,{recursive:true})
+    const root=new URL("../../../pulse-research-release/dev64/delivery/",import.meta.url);await mkdir(root,{recursive:true})
     for(const n of ["original.xlsx","new.xlsx","preview.png","result.docx"])await copyFile(join(dir,n),new URL(n,root),constants.COPYFILE_EXCL)
   }
 }finally{await clear()}

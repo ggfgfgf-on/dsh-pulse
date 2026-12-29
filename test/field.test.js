@@ -42,10 +42,83 @@ test("ambiguity, anonymous keys and replacement even after a lost frame suppress
   assert.equal(s.read(frame()).reason,"missing");assert.equal(s.read(frame({...obj,instance:"new"})).reason,"replaced")
   assert.equal(s.read(frame(obj)).reason,"replaced")
 })
+test("language variants are compared as whole labels; identity hints cannot hide name collisions",()=>{
+  const caption=(label,other)=>{
+    const r=frame(obj,...(other?[{...obj,key:"other",instance:"second"}]:[]))
+    r.values.text[0].label=label
+    if(other)r.values.text[1].label=other
+    return r
+  }
+  for(const [label,rendered] of [["Réviser","RÉVISER"],["check now","ＣＨＥＣＫ　Now"],["確認","確認"],["مراجعة","مراجعة"]]){
+    const pair=new SemanticPair({...selector,label,key:obj.key,instance:obj.instance})
+    assert.equal(pair.read(caption(rendered,label)).reason,"ambiguous")
+    assert.equal(pair.read(caption(rendered)).reason,"need-second-read")
+    assert.equal(pair.read(caption(rendered+" 2")).reason,"missing")
+    assert.equal(pair.read(caption(label)).reason,"need-second-read")
+    const r=pair.read(caption(rendered));assert.equal(r.status,"candidate");assert.equal(r.authorized,false)
+  }
+})
 test("grant clock allows bounded drift, but not resets, backward samples, drift jumps or silent domain changes",()=>{
   const mark=(k,off=35)=>({sentMs:k,receivedMs:k+2,remoteMs:k+off,sampleMs:k+off-1})
   for(const invalid of [c=>c.read(mark(90),90,95,1),c=>c.read(mark(165),165,168,2),c=>c.read(null,200,205,1),c=>c.read(mark(180,60),180,182,1),c=>c.read(mark(1700),1700,1703,1)]){
     const c=new GrantClock();c.read(mark(0),0,4,1);c.read(mark(100,35.01),100,105,1);assert.throws(()=>invalid(c))
     assert.throws(()=>c.read(mark(250),250,253,1))
   }
+})
+
+function liveKit(t){
+  const agent={id:"orders"},root="work",scope={sessionId:agent.id,workspaceRoot:root}
+  const feeds=new Observations(),s=new Senses(feeds,{workspaceFiles:{scopeOf:()=>scope}})
+  const source={binding:{instance:"desk",version:"v1",context:"grid"},generation:1,revision:1,items:[
+    {key:"r2",instance:"v3",role:"order",state:"open",box:[20,50,220,100],label:"受控订单"},
+    {key:"r3",instance:"v7",role:"order",state:"private",box:[220,50,420,100],label:"不得回传"}]}
+  let count=0,hook=()=>{}
+  s.readers.register({name:"orders",open:()=>({binding:source.binding,get generation(){return source.generation},
+    read({text}){assert.equal(text,true);hook(++count);const {binding,revision,items}=source;return {binding,revision,items}}})})
+  t.after(async()=>{feeds.close();await s.close()})
+  const {current,...input}=traces().input
+  const grant=async(text=true)=>{
+    await s.command("listen api orders"+(text?" text":""),null,agent,root,AbortSignal.timeout(2000))
+    return {action:"planLive",source:feeds.list(agent,root)[0].source,target:{role:"order",label:"受控订单"},input}
+  }
+  return {source,grant,s,feeds,agent,get count(){return count},hook:fn=>{hook=fn},
+    call:(args,ctl=AbortSignal.timeout(3000))=>s.invoke(args,agent,root,ctl)}
+}
+
+test("live planning uses a single text grant and two host reads, never caller state or sibling content",async t=>{
+  const x=liveKit(t);const raw=await x.grant()
+  await assert.rejects(x.call({...raw,input:{...raw.input,current:readState("stored")}}));assert.equal(x.count,0)
+  const advice=await x.call(raw);assert.equal(advice.status,"candidate");assert.equal(advice.observations,2);assert.equal(x.count,2)
+  assert.equal(advice.authorized,false);assert.equal(advice.verified,false);assert.ok(advice.continuation)
+  assert.doesNotMatch(JSON.stringify(advice),/受控订单|不得回传|private|r2|v3|box|op-1-/)
+  await assert.rejects(x.call(raw));await assert.rejects(x.call(await x.grant(false)));assert.equal(x.count,2)
+})
+test("live replan after correction excludes the rejected action and consumes the prior proposal",async t=>{
+  const x=liveKit(t),a=await x.call(await x.grant());x.source.revision++
+  const b=await x.grant();b.continueFrom=a.continuation;b.input.blocked=[a.steps[0].action]
+  const alt=await x.call(b);assert.equal(alt.status,"candidate");assert.equal(alt.replanned,true)
+  assert.notEqual(a.steps[0].action,alt.steps[0].action);assert.notEqual(a.continuation,alt.continuation)
+  const reused=await x.call({...await x.grant(),continueFrom:a.continuation});assert.equal(reused.reason,"expired-plan")
+})
+test("live replan refuses stale or replaced objects, change of producer or user revocation",async t=>{
+  for(const change of ["stale","new-id","generation","revoke"]){
+    const x=liveKit(t),first=await x.call(await x.grant())
+    if(change!=="stale")x.source.revision++
+    if(change==="new-id")x.source.items[0].instance="different"
+    if(change==="generation")x.source.generation++
+    if(change==="revoke")x.s.revoke(x.agent)
+    const r=await x.call({...await x.grant(),continueFrom:first.continuation})
+    assert.equal(r.status,"abstain",change);assert.equal(r.authorized,false);assert.deepEqual(r.steps,[])
+  }
+})
+test("an unstable or cancelled second read cannot create a plan",async t=>{
+  const x=liveKit(t);x.hook(k=>{if(k===2)x.source.revision++})
+  assert.equal((await x.call(await x.grant())).reason,"changing-snapshot")
+  const y=liveKit(t),ctl=new AbortController();y.hook(()=>ctl.abort());await assert.rejects(y.call(await y.grant(),ctl.signal));assert.equal(y.count,1)
+})
+
+test("changing producer between grant and first read invalidates the entire window",async t=>{
+  const x=liveKit(t),req=await x.grant();x.source.generation++
+  await assert.rejects(x.call(req),/来源/);assert.equal(x.count,1)
+  await assert.rejects(x.call(req),/expired/)
 })

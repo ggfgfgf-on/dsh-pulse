@@ -1,6 +1,12 @@
+import {randomUUID} from "node:crypto"
 import {readFileSync} from "node:fs"
 import {deliverySession} from "./authoring/delivery-session.js"
-const release="0.3.0-preview.12"
+import {inboxSession} from "./authoring/inbox.js"
+import {clockWorkspace,processClock} from "./authoring/sense/process-clock.js"
+import {flowSession,flowTool} from "./authoring/workbench.js"
+import {SceneChannel} from "./authoring/task-channel.js"
+import {flowChannel} from "./authoring/flow-channel.js"
+const release="0.3.0-beta.30"
 import {clockLink} from "./servo.js"
 import { makePlanner } from "./planner.js"
 import { launch, bench } from "./bridge.js"
@@ -55,11 +61,35 @@ function previewGuidance(msg){
 
 export function installPulse(ctx,openPanel,modelOptions) {
   let owner, disposed = false
+  const find = agent => owner && owner.agent === agent ? owner : null
   const delivery=deliverySession(openPanel)
-  const cancelSkill = mountAuthoring(ctx)
+  const inbox=inboxSession(openPanel)
+  const cancelSkill = mountAuthoring(ctx,inbox,(agent,workspace)=>owner?.timing?.at(agent,workspace)??null,find,requestScreen)
   const rules=mountRules(ctx)
   const switchPanel = "当前面板不支持采样。请先 /pulse close，再 /pulse servo，选择并预览窗口，然后回到聊天框输入 /pulse story 看分镜，或 /pulse observe 只读变化比例。"
-  const find = agent => owner && owner.agent === agent ? owner : null
+  async function requestScreen(agent,workspace,query,signal,waitMs=0){
+    const busy=find(agent)
+    if(busy?.scene?.available)return {requested:false,shared:true}
+    if(busy?.visual||busy?.feed||busy&&!busy.app)throw Error("已有其他模式或面板正在启动。先处理当前面板。")
+    if(!busy)await open(agent,signal,"rule")
+    signal.throwIfAborted()
+    const panel=find(agent)
+    if(!panel?.app||!panel.scene||panel.roleRoot!==workspace)throw Error("未能连接本会话面板，请检查 Windows 与工作区。")
+    if(panel.scene.available)return {requested:false,shared:true}
+    if(["selecting","opening"].includes(panel.access?.state))return {requested:false,state:panel.access.state}
+    const request=randomUUID()
+    const entry=panel.access={request,state:"opening"}
+    return new Promise(resolve=>{
+      const done=()=>{
+        if(!signal.aborted&&entry.state==="selecting"&&waitMs)return
+        clearTimeout(timer);entry.done=null;signal.removeEventListener("abort",done)
+        resolve({requested:true,state:entry.state,shared:panel.scene.views().length>0})
+      }
+      const timer=setTimeout(()=>{if(entry.state==="opening")entry.state="no-reply";waitMs=0;done()},waitMs||3000);entry.done=done
+      signal.addEventListener("abort",done,{once:true})
+      panel.app.send({kind:"flow-open",access:true,request,query})
+    })
+  }
   function control(agent, op) {
     const s = find(agent)
     const cancelled = (op === "stop" || op === "close") && cancelSkill(agent)
@@ -68,8 +98,9 @@ export function installPulse(ctx,openPanel,modelOptions) {
     if (!s && cancelled) return "已停止本会话观察，撤销未使用的来源和播报权限。"
     const detail=cancelSkill.describe(agent)
     if (!s && detail) return detail
-    if (!s) return `Pulse ${release} · 此会话没有面板。/pulse 打开预览，/pulse handoff 比较工作簿，/pulse models 查看本地采样。`
+    if (!s) return `Pulse ${release} · 此会话没有面板。/pulse 打开预览，/pulse inbox 本机待办，/pulse handoff 比较工作簿，/pulse models 查看本地采样。`
     if (op === "stop" || op === "close") {
+      s.flow?.invalidate();s.links?.cancel();s.scene?.close()
       const eventReceipt=s.follow?.eventReceipt()??""
       s.pendingRule?.abort()
       s.story?.drop()
@@ -110,7 +141,42 @@ export function installPulse(ctx,openPanel,modelOptions) {
       s.metrics.record(msg);s.app?.send(msg)
     }
     s.planner = visual ? makeSightPlanner(ctx,agent,emit) : makePlanner(ctx,agent,emit,18000,policy)
+    const voiceAdvice=async msg=>{
+      const grant=s.scene?.advisor
+      if(!grant?.talk||s.scene.link!==msg.lease)return
+      if(msg.kind==="flow-scene-silence"){grant.cancel?.();s.reply?.abort();return}
+      const local=["progress","next","changes"].includes(msg.local)
+      if(typeof msg.question!=="string"||!local&&!msg.question.trim()||msg.question.length>1600||typeof msg.turn!=="string"||!/^[a-f0-9]{32}$/.test(msg.turn))return
+      if(local||msg.episode===true)grant.conversation=null
+      s.reply?.abort();const turn=s.reply=new AbortController()
+      let answer="本次问答未完成。请确认现场共享仍有效，待当前操作结束后再问。",source="system"
+      try{
+        const result=await cancelSkill.askScene(agent,msg,AbortSignal.any([life.signal,turn.signal,grant.life.signal]))
+        const first=result.views?.[0]
+        const hints={"no-episode":"请先在会话对照一次声画，再在 15 秒内说「问声画」和完整问题。","expired-question":"上次回答已过期或现场变化，请重新说「问现场」和完整问题。","scene-changed":"现场变化，回答已作废。","task-waiting":"请先处理待核对操作或改口。",
+          "draft-waiting":"已有待采纳的建议。请先采纳或撤回，再问现场。","read-budget":"观察额度不足，请重新共享。",
+          "model-budget":"模型请求额度不足，请重新共享。","reviewer-unavailable":"第二模型不可用，请重新共享并核对模型编号。"}
+        if(local&&result.local){answer=result.local;source="local"}
+        else if(result.reason==="expired-question")answer=hints[result.reason]
+        else if(result.reason==="partial-catalog")answer="当前控件过多，证据不完整。请缩小共享范围。"
+        else if(result.reason==="incomplete-evidence")answer="没有可核对的完整控件证据，本次不播报回答。"
+        else if(result.arbitration==="facts"&&result.readback){answer=result.readback;source="facts"}
+        else if(first?.why&&["agreement","single"].includes(result.arbitration)){answer=first.why;source=result.arbitration}
+        else if(result.views?.[1]?.unavailable)answer="第二模型未给出有效回答，未能比较。"
+        else if(first?.unavailable)answer="会话模型未返回可核对的回答。"
+        else if(result.arbitration==="withheld")answer="回答或依据不一致，无法确认。请在原窗口核对。"
+        else if(hints[result.reason])answer=hints[result.reason]
+      }catch(error){if(error?.name==="TimeoutError")answer="现场问答超时，请核对窗口再问。"}
+      if(!turn.signal.aborted&&s.reply===turn&&s.scene?.advisor===grant&&s.scene.link===msg.lease)
+        s.app?.send({kind:"flow-scene-answer",turn:msg.turn,lease:msg.lease,answer,source})
+      if(s.reply===turn)s.reply=null
+    }
+    if(!visual)s.scene=new SceneChannel(msg=>s.app?.send(msg))
+    if(!visual)s.flow=flowSession(ctx,agent,msg=>s.app?.send(msg),()=>s.roleRoot)
+    if(!visual)s.links=flowChannel(agent,s.life.signal,msg=>s.app?.send(msg),cancelSkill.flowLink)
     const dispose = () => {
+      s.timing?.close()
+      s.flow?.invalidate();s.links?.cancel();s.scene?.close()
       const closed=Promise.all([s.model?.close(),s.story?.close(),s.follow?.close()]);s.bus.invalidate();s.feed?.revoke();s.planner.cancel();if(owner===s)owner=undefined
       return closed
     }
@@ -131,8 +197,42 @@ export function installPulse(ctx,openPanel,modelOptions) {
         }
       }
       const start=visual ? launchSight : openPanel
+      const clockRoot=visual?null:clockWorkspace(ctx,agent,life.signal)
+      life.signal.throwIfAborted()
       s.app = await start(s.model?"--dsh-model":precise?"--dsh-precise":cadence?"--dsh-clock":"--dsh", msg=>{
         if (life.signal.aborted || owner!==s) return
+        if(msg.kind==="flow-access"){
+          if(s.access?.request===msg.request&&["selecting","cancelled","granted","busy","unavailable","small-screen"].includes(msg.state)){
+            s.access.state=msg.state;s.access.done?.()
+          }
+          return
+        }
+        if(msg.kind==="clock-reply"){s.timing?.receive(msg);return}
+        if(msg.kind==="flow-scene-close"&&s.access?.state==="granted")s.access.state="closed"
+        if(msg.kind==="flow-scene-revision"||msg.kind==="flow-scene-file"||msg.kind==="flow-scene-business"||msg.kind==="flow-scene-reviewed"||msg.kind==="flow-scene-stored")return cancelSkill.reviewScene(agent,msg)
+        if(msg.kind==="flow-scene-question"||msg.kind==="flow-scene-silence")return void voiceAdvice(msg)
+        if(msg.kind?.startsWith("flow-scene-")){
+          s.scene?.receive(msg)
+          if(msg.kind==="flow-scene-open"&&s.scene?.group&&s.scene.link===msg.lease){
+            if(s.access){s.access.state="granted";s.access.done?.()}
+            const summary="Pulse · 窗口组已就绪，模型可按需取图"
+            const ready={id:randomUUID(),role:"user",source:{kind:"pulse-local-loop",form:"notice",summary},
+              content:[{type:"text",text:summary+"。请用 pulse_program sources 核对来源，按当前任务选择窗口。没有新的执行授权。"}]}
+            if(ctx.get("agents")?.get(agent.id)===agent){
+              try{if(agent.status==="idle"&&s.scene.spendWake())agent.followup(ready);else agent.inject(ready)}catch{s.scene.note("notice-missed")}
+            }
+          }
+          if(["flow-scene-open","flow-scene-extend"].includes(msg.kind)&&s.scene?.advisor)s.scene.adviceBudget(agent.model?.current())
+          if(msg.kind==="flow-scene-progress"&&["matched","same"].includes(msg.status)&&s.scene?.advisor?.followThrough&&s.scene.link===msg.lease){
+            const report=state=>{if(s.scene?.link===msg.lease&&!life.signal.aborted)s.app?.send({kind:"flow-scene-next",lease:msg.lease,id:msg.id,state})}
+            const pending=cancelSkill.continueReview(agent,msg,AbortSignal.any([life.signal,s.scene.advisor.life.signal]))
+            pending?.then(result=>{if(result&&!result.ignored)report(result.conductor?.stop??"inspect")}).catch(()=>report("inspect"))
+          }
+          return
+        }
+        if(msg.kind==="flow-link-query"||msg.kind==="flow-link-abort")return s.links?.receive(msg)
+        if(msg.kind==="flow-cut"||msg.kind==="flow-state"&&msg.phase==="closed")s.links?.cancel()
+        if(msg.kind?.startsWith("flow-"))return s.flow?.receive(msg)
         // Remove the opt-in thumbnail before any other subscriber sees preview telemetry.
         const rgb=msg.modelRgb;delete msg.modelRgb
         s.bus.event(msg)
@@ -172,6 +272,10 @@ export function installPulse(ctx,openPanel,modelOptions) {
       },life.signal)
       s.finished=s.app.finished.then(dispose)
       if (life.signal.aborted) return "已取消"
+      const scope=await clockRoot
+      if(scope&&!life.signal.aborted&&owner===s)s.roleRoot=scope
+      if(scope&&!life.signal.aborted&&owner===s)s.timing=processClock(agent,scope,life.signal,s.app.send)
+      if(life.signal.aborted||owner!==s)return "已取消"
       if(s.model){
         s.app.send({kind:"model-intro",rgb:usesPixels(model.route)})
         return s.modelIntro
@@ -188,25 +292,55 @@ export function installPulse(ctx,openPanel,modelOptions) {
       }
       if(cadence==="predict")s.status="局部变化预测：点击「仅预览所选窗口」。同一格至少四次规律变亮后预测下次采样；不稳定则按固定间隔。只调整预览时间，不能据此点击。"
       if(cadence){
-        const high=cadence==="fixed80"&&precise?"拖框记复杂外观：/pulse learn badge view，/pulse patterns 查视图和跟随命令。多对象：/pulse follow scene 甲=完整编号 乙=完整编号，可选 records=来源名、pace=even，可追加 when=甲与乙持续靠近。同色多目标：/pulse follow tracks 红色方块 count=2。拖框后可用 /pulse learn badge 保存明暗轮廓，追加 detail 保存色差与边缘计数，/pulse patterns 查看。/pulse rules 查看版本命令。短闪：/pulse flash 红色圆形（默认帧事件）；局部直接读回示例：/pulse flash 红色圆形 source=direct area=0,0,700,1000（左侧 70%，省略 area 看整个客户区）。自动调速：/pulse follow fast 红色圆形 fps=auto（默认 4 秒）。固定 30 档用 fps=30。":"快速查找需先 /pulse close，再 /pulse uniform precise。"
+        const high=cadence==="fixed80"&&precise?"拖框记复杂外观：/pulse learn badge view，/pulse patterns 查视图和跟随命令。多对象：/pulse follow scene 甲=完整编号 乙=完整编号，可选 records=来源名、pace=even，可追加 when=甲与乙持续靠近。同色多目标：/pulse follow tracks 红色方块 count=3 recover seconds=60。分离后自动新编号可用 recover auto。重叠后可 /pulse follow regroup 1,2 只重编撤框项；/pulse follow review 查历史。拖框后可用 /pulse learn badge 保存明暗轮廓，追加 detail 保存色差与边缘计数，/pulse patterns 查看。/pulse rules 查看版本命令。短闪：/pulse flash 红色圆形（默认帧事件）；局部直接读回示例：/pulse flash 红色圆形 source=direct area=0,0,700,1000（左侧 70%，省略 area 看整个客户区）。自动调速：/pulse follow fast 红色圆形 fps=auto（默认 4 秒）。固定 30 档用 fps=30。":"快速查找需先 /pulse close，再 /pulse uniform precise。"
         const follow="选窗并点「仅预览所选窗口」，在预览图拖框，回 DSH 聊天框输入 /pulse follow visual。默认 12 秒，只看图，不需要 UIA。也可不拖框，直接输入 /pulse follow find 蓝色方块、红色圆形，或 /pulse follow find 文字“保存”。"+high+"严格跟随 4 秒：/pulse follow 130,333,280,555。四边为客户区千分值，处理后长宽须为 20–250 像素。"
         s.status=cadence==="fixed80"?follow+" 支持记录的窗口可加 uia；/pulse stats 查采样，/pulse story motion 查历史。":s.status+" "+follow
       }
       return s.status
     } catch (e) {dispose(); throw e} finally {signal?.removeEventListener("abort",stop)}
   }
-  ctx.on("agent/disposed",({agent})=>{ if (find(agent)) control(agent,"close");else delivery.control(agent,"close") })
+  ctx.on("agent/disposed",({agent})=>{ inbox.close(agent);if (find(agent)) control(agent,"close");else delivery.control(agent,"close") })
   ctx.effect(()=>()=>delivery.dispose())
+  ctx.effect(()=>()=>inbox.dispose())
   ctx.effect(()=>()=>{
     disposed = true
     if (owner) { control(owner.agent,"close"); return owner.finished }
   })
   ctx.effect(()=>ctx.commands.register({
-    name:"pulse", description:"Pulse · 窗口预览、模型采样与工作簿交接（Windows）", input:{hint:"open | handoff | version | models | model <auto|auto-rgb|名称> [cpu|cuda] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..12] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [fps=30|60] [seconds=4..12] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow visual [左,上,右,下] [seconds=N] | follow [uia] 左,上,右,下 | observe | story [track] [detail] [app] | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
+    name:"pulse", description:"Pulse · 连续任务、窗口预览、待办和工作簿交接（Windows）", input:{hint:"open | flow [status|stop] | inbox [status|close] | handoff | version | models | model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..300] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [recover [uia|auto]] [fps=30|60] [seconds=4..1800] | follow regroup [1,2] | follow review [slot=2] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow recover [左,上,右,下] [seconds=4..300] | follow visual [左,上,右,下] [seconds=N] | follow [uia] 左,上,右,下 | observe | story [track] [detail] [app] | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen clock 来源名 [最多四个] [seconds=3..30 [resync=each]] 或 seconds=3..180 resync=watch | listen clock-report | listen web [open|next|prev 编号] | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
     async handler({agent,rawInput,signal}) {
       try {
         const op = rawInput.trim() || "open"
-        if(op==="version")return {kind:"success",text:`Pulse ${release} · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
+        if(op==="version")return {kind:"success",text:`Pulse ${release} · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
+        if(op==="inbox"||op.startsWith("inbox "))return {kind:"success",text:await cancelSkill.command(op,find(agent),agent,signal)}
+        if(op==="flow"||op==="flow status"||op==="flow stop"){
+          if(op==="flow")await open(agent,signal,"rule")
+          const panel=find(agent)
+          if(!panel?.app||!panel.flow)throw Error("请在本会话打开 /pulse flow，纯视觉模式请先关闭。")
+          if(op==="flow"){
+            panel.app.send({kind:"flow-open"})
+            return {kind:"success",text:"连续任务 · 说出目标，模型可发起选窗请求。也可点「共享给模型」→「授权程序窗口组」。核对程序再执行；随时按 Esc 停止。手工编排可先读控件，更多功能见「操作说明」。"}
+          }
+          if(op==="flow stop"){panel.links?.cancel();panel.flow.cancel();panel.scene?.close();return {kind:"success",text:"已请求停止后续步骤，请核对已派发的操作。"}}
+          const state=panel.flow.run({action:"status"})
+          const label={signal:"等待画面或声音信号",stream:"已放行固定步骤，等待推进",closed:"未打开",ready:"可编辑",reading:"读取中",planning:"生成建议中",staged:"待预演",review:"等待确认",running:"执行中",partial:"部分完成",complete:"回读完成",guiding:"只读引导",learning:"正在示范",uncertain:"请在原应用核对上次操作",stopped:"已停止"}
+          const evidence={"canvas-feedback":"结果区已见变化，需核对原号","canvas-sequence":"画面序列进行中","canvas-active":"等待橙框反馈","inbox-registered":"本机待办已登记，未向外部平台提交","inbox-duplicate":"来源编号重复，未新增本机待办","inbox-refused":"收件箱明确拒绝登记","inbox-reopen":"请在原会话、原工作区重开 /pulse inbox 后查原号","web-checking":"正在逐项复读网页与输入框","web-boundary":"本段已核对，等待单独确认换页","web-segment":"已记录新页位置，等待重新配对","web-moving":"正在核对网页位置","web-landed":"网页落点已双读，未核验业务","web-unknown":"网页导航结果未知","web-row":"等待选择网页行","web-review":"网页行已预演，待单步确认","field-match":"字段已读回，未证明保存或提交","field-equal":"字段原值相同，没有写入","button-sent":"按钮已派发，结果未核实","dialog-check":"正在核对原另存弹窗","dialog-ready":"弹窗已核对，待选新路径","file-observed":"文件已双读，未证明业务提交","file-unknown":"文件结果待核对","business-wait":"待按原号查业务回执","business-applied":"业务流水与两读相符","business-refused":"原应用已明确拒绝","business-pending":"原业务仍在处理","business-unknown":"业务结果未知"}
+          const hold={"web-unknown":"请在原网页核对导航结果","dialog":"请点「继续另存」或结束核对","business":"未结业务阻塞新写入，请按原号查询","unknown":"请核对上次操作","checkpoint":"有未完成的加密断点","record":"最近操作记录不可用"}
+          if(state.roleAdvice){
+            const r=state.roleAdvice
+            return {kind:"success",text:`协作配对 · 已选 ${r.resolved} / ${r.total} 个字段，${r.disputed} 项分歧待核对。${r.parked?"暂存中，请在面板点「继续配对」。":r.waiting?"正在等待主模型。":"请在面板逐项核对。"}尚未执行。`}
+          }
+          const page=state.webGroup
+          const stepHint=page?({depart:"请点「继续换网页」",landed:"已到新页，重新预演",bound:"在原页核对未写项",unknown:"待核对上次"})[page.phase]:null
+          const group=page?`网页第 ${page.part}/${page.total} 段，未派发 ${page.left} 步 · ${stepHint}`:null
+          const b=state.rowBatch
+          const batch=b?`表格已核对 ${b.done}/${b.total} 条输入框，${b.state==="next"?"请保存后点下一条":"当前条待核对"}`:null
+          const detail=[batch,page?null:evidence[state.evidence],group??hold[state.hold]].filter(Boolean).map(v=>" · "+v).join("")
+          const inputLabel={mic:"正在听写",paired:"正在听写 · 系统声参考开启",closing:"正在释放音频设备",off:"麦克风关闭"}
+          const note={starting:"等待采样",voice:"声音起点已暂停",playback:"有播放 · 仅停发",voices:"疑似多人 · 等安静后重说",overlap:"疑似叠声 · 仅停发",missing:"扬声器参考缺失 · 仅停发",clipped:"削波 · 仅停发",settling:"校准中"}[state.voice.guard]
+          const speech=state.phase==="closed"?"":" · "+inputLabel[state.voice.capture]+(state.voice.status==="paused"?" · 插话暂停":state.voice.status==="draft"?" · 有待核对听写":"")+(note?" · "+note:"")
+          return {kind:"success",text:`连续任务 · ${label[state.phase]??"未连接"}${state.evidence==="canvas-sequence"?" · 已见反馈 "+state.readBack+"/"+state.steps+" 项":state.steps?" · 本页已核对 "+state.readBack+"/"+state.steps+" 步":""}${state.waitingPage?" · 正在核对新页面":""}${state.later?" · 后续页 "+state.later+" 步待预演":""}${detail}${speech}`}
+        }
         if(op==="handoff"){
           if(disposed||owner)throw Error("请先在原会话 /pulse close 关闭预览面板。")
           return {kind:"success",text:await delivery.open(agent,signal)}
@@ -222,9 +356,10 @@ export function installPulse(ctx,openPanel,modelOptions) {
             active.status="本地模型已卸载。"
             return {kind:"success",text:"已卸载本地模型。后续预览按固定节拍运行；/pulse close 关闭面板。"}
           }
-          const match=/^model ([a-z]+(?:-rgb)?)(?: (cpu|cuda))?$/.exec(op)
-          if(!match||!supportsMode(match[1]))throw Error("用法：/pulse model auto 或 /pulse model auto-rgb cuda。输入 /pulse models 查看列表。")
+          const match=/^model ([a-z]+(?:-rgb)?)(?: (cpu|cuda|adaptive))?$/.exec(op)
+          if(!match||!supportsMode(match[1]))throw Error("用法：/pulse model auto 或 /pulse model auto-rgb adaptive。输入 /pulse models 查看列表。")
           const route=match[1],device=match[2]??"cpu"
+          if(route==="pair"&&device!=="cpu")throw Error("双路采样仅支持 CPU。请用 /pulse model pair。")
           if(owner&&!active)throw Error("其他会话正在使用面板，请先在原会话关闭。")
           if(active&&!active.model)throw Error("请先 /pulse close 关闭原面板，再输入 /pulse "+op+"。")
           if(active){
@@ -317,10 +452,11 @@ export function installPulse(ctx,openPanel,modelOptions) {
         if (["open","net","rule","serial"].includes(op)) return {kind:"success",text:await open(agent,signal,op==="net"?"net":op==="serial"?"off":"rule")}
         if (op === "bench") return {kind:"success",text:"离线合成场景，非游戏成绩："+JSON.stringify(await bench())}
         if (["stats","stop","close","status"].includes(op)) return {kind:"success",text:await control(agent,op)}
-        return {kind:"error",text:"用法：/pulse [handoff|version|models|model <auto|auto-rgb|名称> [cpu|cuda]|model off|recommend [speed|balanced|quiet] [context]|patterns|learn 名称 [detail|view]|forget 样本编号|rules|react 规则版本 [api 来源名] [seconds=N]|flash 色形 [source=event|direct|rapid|60|auto]|open|vision|net|rule|serial|servo|liquid|uniform|discover|predict [precise]|uniform precise|auto [cell=1..16] [precise]|follow visual [选区] [seconds=N]|follow [uia] 左,上,右,下|observe|story [track] [detail] [app]|story inspect|story motion [api 名称]|verify|listen|voice|speak|stats|status|stop|close|bench]"}
+        return {kind:"error",text:"用法：/pulse [flow [status|stop]|inbox [status|close]|handoff|version|models|model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive]|model off|recommend [speed|balanced|quiet] [context]|patterns|learn 名称 [detail|view]|forget 样本编号|rules|react 规则版本 [api 来源名] [seconds=N]|flash 色形 [source=event|direct|rapid|60|auto]|open|vision|net|rule|serial|servo|liquid|uniform|discover|predict [precise]|uniform precise|auto [cell=1..16] [precise]|follow recover [seconds=4..300]|follow visual [选区] [seconds=N]|follow [uia] 左,上,右,下|observe|story [track] [detail] [app]|story inspect|story motion [api 名称]|verify|listen|voice|speak|stats|status|stop|close|bench]"}
       } catch (err) {return {kind:"error",text:String(err.message).slice(0,850)}}
     }
   }))
+  ctx.effect(()=>ctx.tools.register(flowTool(find)))
   ctx.effect(()=>ctx.tools.register(storyTool(find)))
   ctx.effect(()=>ctx.tools.register(followTool(find)))
   ctx.effect(()=>ctx.tools.register({

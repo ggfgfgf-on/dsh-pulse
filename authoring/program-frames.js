@@ -1,0 +1,150 @@
+import {randomUUID} from "node:crypto"
+import {timingWindow} from "./program-budget.js"
+import {PixelCompiler} from "../bridge.js"
+
+// Images originate in the caller’s already available transport. Never accept
+// a host file path, a URL, a display handle or an input capability here.
+function picture(raw){
+  if(typeof raw!=="string"||raw.length>5592408||raw.length%4||!/^[a-zA-Z0-9+/]+={0,2}$/.test(raw))throw Error("需要一张不超过 4 MiB 的 PNG（base64）。")
+  const data=Buffer.from(raw,"base64")
+  return {png:data,...pngInfo(data)}
+}
+export function pngInfo(data){
+  if(data.length<45||data.length>4194304||data.subarray(0,16).toString("hex")!=="89504e470d0a1a0a0000000d49484452")throw Error("PNG 头无效。")
+  const width=data.readUInt32BE(16),height=data.readUInt32BE(20)
+  if(width<20||height<20||width>2560||height>1600||data[24]!==8||![2,6].includes(data[25])||data[26]||data[27]||data[28])throw Error("需要 8 位 RGB 或 RGBA 非交错截图，最大 2560 × 1600。")
+  let offset=33,sawData=false,count=0
+  while(offset+12<=data.length&&++count<=2048){
+    const size=data.readUInt32BE(offset),kind=data.toString("latin1",offset+4,offset+8);offset+=12+size
+    if(kind==="IEND"&&size===0&&sawData&&offset===data.length)return {width,height}
+    if(kind==="IDAT")sawData=true
+    else if(!["pHYs","sRGB","gAMA","cHRM","sBIT"].includes(kind)||size>64)break
+  }
+  throw Error("截图包含不支持的区块或不完整，请使用普通 PNG 截图。")
+}
+
+export function stat(values){
+  if(!values.length)return null
+  const recent=Array.isArray(values)?values:values.values
+  const a=recent.toSorted((x,y)=>x-y),q=p=>Math.round(a[Math.ceil(p*a.length)-1]*100)/100
+  return {n:values.length,...(values.length>a.length?{recent:a.length}:{}),p50:q(.5),p95:q(.95),p99:q(.99),
+    max:values.peak==null?q(1):Math.round(values.peak*100)/100}
+}
+
+const scopeInfo={external:true,advisory:true,authorized:false,dispatched:false,businessConfirmed:false}
+export class FrameRuns {
+  #runs=new Map();#workers=new Set();#closed=false
+  compiler=new PixelCompiler()
+  status(agent,workspace){
+    const r=this.#runs.get(agent)
+    return r&&r.workspace===workspace?this.#status(r):null
+  }
+  #status(r){
+    const pending=r.pending||(r.proposed??0)>r.seen
+    return {...scopeInfo,attempt:r.id,phase:r.phase,transfer:r.report?{decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify)}:null,pending,proposed:r.proposed??0,applied:r.applied??0,processing:!!r.processing,frames:r.frames,seen:r.seen,turn:r.turn,
+      startupMs:r.child?.startupMs,warm:r.child?.warm,bytes:r.bytes??0,wireBytes:r.wireBytes??0,identical:r.identical??0,parseSaved:r.parseSaved??0,next:r.processing?"wait":pending?"check-original":r.phase==="finished"?"inspect-result":r.phase==="closed"?"closed":"feed",
+      stageBudget:r.report?.stageBudget??(r.phase==="stream"?this.#budget(r):null),
+      ...(r.report?{report:r.report}:{}),reason:r.reason}
+  }
+  active(agent){return ["starting","stream"].includes(this.#runs.get(agent)?.phase)}
+  #end(r,reason){
+    if(!r||r.life.signal.aborted)return
+    clearTimeout(r.timer);r.life.abort();r.reason=reason
+    r.processing=false;r.phase=r.report?"finished":"closed";r.program=null;r.token=null;r.lastImage=null;r.lastEncoded=null
+    if(r.wait){const done=r.wait;r.wait=null;done.reject(Error("画面会话结束："+reason+"。若已有输入，核对原结果，勿重发。"))}
+  }
+  cancel(agent,forget=false){
+    const r=this.#runs.get(agent),was=this.active(agent);if(was)this.#end(r,"interrupted")
+    if(forget)this.#runs.delete(agent);return was
+  }
+  async close(){
+    this.#closed=true;for(const a of this.#runs.keys())this.cancel(a,true)
+    await Promise.allSettled([...this.#workers]);await this.compiler.close()
+  }
+  #expiry(r,ms){
+    clearTimeout(r.timer);r.timer=setTimeout(()=>this.#end(r,"expired"),Math.max(1,ms));r.timer.unref?.()
+  }
+  #budget(r){
+    const remainingMs=r.until?Math.max(0,Math.floor(r.until-900-performance.now())):r.ms
+    return {ms:r.ms,limit:r.limit,remainingMs,remainingInputs:Math.max(0,r.limit-(r.proposed??0))}
+  }
+  #reply(r){
+    return {...scopeInfo,phase:r.phase,attempt:r.id,turn:r.turn,token:r.token,next:"feed",frames:r.frames,seen:r.seen,
+      stageBudget:this.#budget(r)}
+  }
+  async begin(program,context,signal){
+    const {agent,workspace,verify}=context
+    signal.throwIfAborted()
+    if(this.#closed||this.active(agent)||this.#workers.size>=3)throw Error("请先结束前一个画面会话。")
+    if(program.capture)throw Error("供图模式不选择窗口采集后端。")
+    if(Object.values(program.watch).some(s=>s[0]==="sound"))throw Error("供图模式没有音频或采集权限。")
+    const r={id:randomUUID(),life:new AbortController(),workspace,program,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
+    this.#runs.set(agent,r)
+    const abort=()=>this.#end(r,"cancelled");signal.addEventListener("abort",abort,{once:true})
+    const started=this.compiler.start("--program-frames",msg=>{
+      if(r.life.signal.aborted||!r.wait)return
+      if(msg.kind==="finished"||msg.kind==="failed")r.receivedFinal=true
+      const done=r.wait;r.wait=null;done.resolve(msg)
+    },r.life.signal)
+    const settled=started.then(async child=>{await child.finished;if(!r.receivedFinal)this.#end(r,"worker-closed")},()=>this.#end(r,"startup")).catch(()=>this.#end(r,"worker-closed"))
+    this.#workers.add(settled);settled.finally(()=>this.#workers.delete(settled))
+    try{
+      r.child=await started;await verify();signal.throwIfAborted();r.life.signal.throwIfAborted()
+      r.phase="stream";r.token=randomUUID();this.#expiry(r,15000)
+      return {...this.#reply(r),warm:r.child.warm,startupMs:r.child.startupMs,notice:"仅处理调用方提供的图像，不会采集或输入。建议不代表授权或成功。"}
+    }catch(error){this.#end(r,"startup");throw error}finally{signal.removeEventListener("abort",abort)}
+  }
+  async advance(a,context,signal){
+    const {agent,workspace,verify}=context,r=this.#runs.get(agent)
+    if(!r||r.workspace!==workspace||a.attempt!==r.id)throw Error("画面会话不匹配。")
+    if(a.action==="endFrames"){this.cancel(agent);if(r.child)await r.child.finished;return this.#status(r)}
+    signal.throwIfAborted()
+    if(r.phase!=="stream"||r.processing||r.wait||!r.token||a.turn!==r.turn||a.token!==r.token)throw Error("帧序号或一次性令牌已失效；请勿重放。")
+    if(r.pending!==(a.applied===true)){this.#end(r,"unconfirmed");throw Error("上次建议缺少独立派发记录或收到多余确认，已停。")}
+    const abort=()=>this.#end(r,"cancelled");signal.addEventListener("abort",abort,{once:true})
+    try{
+      r.processing=true;r.token=null
+      if(a.applied)r.applied=(r.applied??0)+1
+      // Only bypass PNG parsing after a full byte-for-byte base64 comparison.
+      // The caller still supplies a complete image and a new one-use token.
+      const opened=performance.now(),encodedSame=r.lastEncoded!==undefined&&a.png===r.lastEncoded
+      const data=encodedSame?{png:r.lastImage,width:r.width,height:r.height}:picture(a.png)
+      if(encodedSame)r.parseSaved=(r.parseSaved??0)+1
+      r.bytes=(r.bytes??0)+data.png.length
+      if(r.width&&(r.width!==data.width||r.height!==data.height))throw Error("画面尺寸改变，重新观察和标定。")
+      if(r.turn===0){r.width=data.width;r.height=data.height;r.until=performance.now()+r.ms+900}
+      if(performance.now()>=r.until)throw Error("画面会话已到期。")
+      this.#expiry(r,Math.min(6500,r.until-performance.now()))
+      const wait=Promise.withResolvers()
+      const same=encodedSame||r.lastImage?.equals(data.png)===true
+      r.lastEncoded=a.png
+      const fields={turn:r.turn,width:data.width,height:data.height}
+      if(same){fields.same=true;r.identical=(r.identical??0)+1}
+      else {r.wireBytes=(r.wireBytes??0)+data.png.length;r.lastImage=data.png}
+      if(r.program)fields.program=r.program
+      if(a.applied)fields.applied=true
+      const sent=performance.now();r.decode.push(sent-opened)
+      r.child.writePacket(fields,same?undefined:data.png);r.wait=wait;r.program=null
+      const m=await wait.promise,arrived=performance.now();r.worker.push(arrived-sent)
+      await verify();signal.throwIfAborted();r.life.signal.throwIfAborted();r.verify.push(performance.now()-arrived)
+      const proposed=r.proposed??0,receipt=m.report??m
+      if(m.kind!=="failed"||m.report){
+        if(!Number.isSafeInteger(receipt.frames)||receipt.frames<r.frames||!Number.isSafeInteger(receipt.seen)||
+           receipt.seen<r.seen||receipt.seen>(r.applied??0)||receipt.seen>proposed)throw Error("帧数或反馈计数不连续。")
+      }
+      if(m.kind==="finished"||m.kind==="failed"){
+        if(m.kind==="finished"&&!m.report||m.report&&(m.report.sent!==proposed||m.report.pending!==(proposed!==m.report.seen)))
+          throw Error("终态计数不符，先核对原号。")
+        if(m.report){r.report=m.report;r.pending=m.report.pending;r.frames=m.report.frames;r.seen=m.report.seen}
+        this.#end(r,m.report?.reason??m.reason??"stopped");await r.child.finished;return this.#status(r)
+      }
+      if(!["frame","suggestion"].includes(m.kind)||m.turn!==r.turn+1||m.kind==="suggestion"&&(m.seen!==proposed||proposed>=r.limit))throw Error("画面回报不连续。")
+      r.pending=m.kind==="suggestion";r.turn=m.turn;r.frames=m.frames;r.seen=m.seen;r.processing=false;r.token=randomUUID()
+      if(r.pending)r.proposed=(r.proposed??0)+1
+      this.#expiry(r,Math.min(r.pending?1800:4500,r.until-performance.now()))
+      if(!r.pending)return this.#reply(r)
+      if(!["tap","move"].includes(m.gesture)||![m.x,m.y].every(Number.isSafeInteger)||m.x<0||m.y<0||m.x>=r.width||m.y>=r.height)throw Error("未知建议或坐标越界。")
+      return {...this.#reply(r),next:"review-suggestion",suggestion:{gesture:m.gesture,x:m.x,y:m.y,zone:m.zone,width:r.width,height:r.height}}
+    }catch(error){this.#end(r,"interrupted");throw error}finally{signal.removeEventListener("abort",abort)}
+  }
+}

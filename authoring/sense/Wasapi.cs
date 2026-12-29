@@ -65,7 +65,7 @@ static class PulseCapture {
     static extern int ActivateAudioInterfaceAsync(string path,ref Guid iid,ref Prop options,Completion handler,out Operation operation);
     static long Clock(){return (long)(Stopwatch.GetTimestamp()*(10000000.0/Stopwatch.Frequency));}
     static string phase="initial";
-    static Client ForProcess(int pid){
+    internal static Client ForProcess(int pid,Func<bool> keep=null){
         var iid=typeof(Client).GUID;var callback=new Ready();Operation op;
         // AUDIOCLIENT_ACTIVATION_TYPE_PROCESS_LOOPBACK, target pid, INCLUDE_TARGET_PROCESS_TREE.
         var options=new Prop{type=65,size=12,data=Marshal.AllocCoTaskMem(12)};
@@ -74,12 +74,18 @@ static class PulseCapture {
             phase="activate";
             int hr=ActivateAudioInterfaceAsync(@"VAD\Process_Loopback",ref iid,ref options,callback,out op);
             Marshal.ThrowExceptionForHR(hr);
-            if(!callback.done.WaitOne(2300))throw new TimeoutException();
+            var activation=Stopwatch.StartNew();
+            while(!callback.done.WaitOne(25)){
+                if(keep!=null&&!keep())throw new OperationCanceledException();
+                if(activation.ElapsedMilliseconds>=2300)throw new TimeoutException();
+            }
+            callback.done.Dispose();
             phase="complete";
             GC.KeepAlive(op);Marshal.ThrowExceptionForHR(callback.result);
             return (Client)callback.client;
         } finally { Marshal.FreeCoTaskMem(options.data); GC.KeepAlive(callback); }
     }
+#if !PULSE_LIVE_INPUT
     static Device Default(Devices devices,int flow,out string key){
         Device dev;devices.Default(flow,1,out dev);dev.Id(out key);return dev;
     }
@@ -161,4 +167,5 @@ static class PulseCapture {
             Console.WriteLine("error "+e.GetType().Name+"-"+phase+" "+e.HResult.ToString("X8"));return 1;
         }
     }
+#endif
 }

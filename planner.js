@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs"
 import {hintStream} from "./sensor.js"
 const model = JSON.parse(readFileSync(new URL("./sensor-model.json",import.meta.url),"utf8"))
+export const watchAction=notify=>hintStream("net",model.weights,model.threshold,notify)
 
 // Streaming adapter. No executable code, key events or coordinates reach the OS.
 const exact = /^(?:track (?:green|orange)|speed [123]|point (?:0|[1-9]\d{0,2}) (?:0|[1-9]\d{0,2})|press [1-9]\d?|scroll [1-9]\d? (?:up|down)|fill [1-9]\d? [^\x00-\x1f]{1,160}|say [^\x00-\x1f]{1,180}|refresh|done)$/u
@@ -38,18 +39,18 @@ async function reviewRecord(e, llm, route, sessionId, signal) {
   return lines.length === 1 && lines[0] === expected
 }
 
-export async function* decode(chunks, signal, partial, allowed = isAction) {
+export async function* decode(chunks, signal, partial, allowed = isAction, limit = 6, maxChars = 2048) {
   let buffer = "", total = 0, count = 0, finished = false
   const blocks = new Map()
   function* add(delta) {
-    if ((total += delta.length) > 2048) throw Error("output limit")
+    if ((total += delta.length) > maxChars) throw Error("output limit")
     buffer += delta
     while (buffer.includes("\n")) {
       let at = buffer.indexOf("\n"), line = buffer.slice(0, at).trim()
       buffer = buffer.slice(at + 1)
       if (!line) continue
       signal.throwIfAborted()
-      if (++count > 6 || !allowed(line)) throw Error("invalid action")
+      if (++count > limit || !allowed(line)) throw Error("invalid action")
       yield line
     }
   }

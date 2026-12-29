@@ -1,7 +1,11 @@
+import {spokenProgress} from "./task-assurance.js"
 import { Library, domainSpec } from "./library.js"
 import { Observations } from "./streams.js"
 import { Senses, senseTool } from "./sense/hub.js"
 import { Chains, chainDomain } from "./chains.js"
+import {Tasks,taskTool} from "./task-board.js"
+import {Programs,programTool} from "./program.js"
+import {pageSource} from "./browser.js"
 
 function chainTool(invoke){
   return {name:"pulse_chain",host:"independent",timeoutMs:7500,
@@ -47,12 +51,16 @@ function skillTool(invoke) {
 }
 
 // The panel still works in hosts that lack workspace-scoped storage.
-export function mountAuthoring(ctx) {
-  let current, grant, command, status, motionReaders
+export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScreen) {
+  let current, grant, command, status, motionReaders, reviewScene
   ctx.inject(["tools", "storageDomain", "workspaceFiles"], scope => {
     const life = new AbortController()
     const feeds = new Observations()
-    const senses = new Senses(feeds,scope)
+    const tasks=new Tasks()
+    const programs=new Programs(scope,tasks,requestScreen)
+    const review=(agent,msg)=>{if(msg.kind==="flow-scene-revision")return programs.voice(agent,msg).catch(()=>{});programs.reviewed(agent,msg);tasks.reviewed(agent,msg)}
+    reviewScene=review
+    const senses = new Senses(feeds,scope,inbox,panelClock)
     motionReaders=senses.readers
     const granting = new Map()
     const offer = async (agent,description,subscribe,readOnce) => {
@@ -72,14 +80,20 @@ export function mountAuthoring(ctx) {
     }
     grant = offer
     // Only trusted host code receives the producer endpoint, never guest JS.
-    scope.provide("pulseObservations", {offer,registerAudio:entry=>senses.routes.register(entry),
+    scope.provide("pulseObservations", {offer,offerPage:(agent,source)=>programs.attach(agent,source),
+      async offerBrowser(agent,page,options){
+        const source=pageSource(page,options)
+        try{return await programs.attach(agent,source)}catch(e){source.close();throw e}
+      },registerAudio:entry=>senses.routes.register(entry),
       registerReader:adapter=>senses.readers.register(adapter)})
     let opening,chainOpening
     const pending = new Map()
     const cancel = agent => {
       granting.get(agent)?.abort()
-      const armed=!!senses.describe(agent)
+      const running=programs.clear(agent)
+      const armed=tasks.clear(agent)||running||!!senses.describe(agent)
       senses.revoke(agent)
+      inbox?.stop(agent)
       feeds.revoke(agent)
       const jobs = pending.get(agent)
       if (!jobs) return armed
@@ -89,6 +103,9 @@ export function mountAuthoring(ctx) {
     current = cancel
     scope.effect(() => async () => {
       life.abort()
+      tasks.close()
+      await programs.close()
+      if(reviewScene===review)reviewScene=undefined
       feeds.close()
       if (command === invoke) {command = undefined;status = undefined}
       if(motionReaders===senses.readers)motionReaders=undefined
@@ -106,6 +123,9 @@ export function mountAuthoring(ctx) {
       }
     })
     scope.on("agent/disposed", ({agent}) => cancel(agent))
+    scope.on("agent/inbox/inserted",({agent,message})=>{
+      if(message?.source?.kind==="user")programs.interrupt(agent)
+    })
     async function invoke(request, agent, signal, kind="skill", session) {
       if (!agent?.id) throw Error("Missing session")
       const controller = new AbortController()
@@ -115,7 +135,10 @@ export function mountAuthoring(ctx) {
       jobs.add(controller)
       try {
         const verify=kind==="command"&&(request==="verify"||request.startsWith("verify "))
-        if(verify)return await senses.verification.command(request,agent,undefined,stop)
+        if(verify){
+          senses.revokeLink(agent);senses.receipts.revoke(agent);senses.webSteps.revoke(agent)
+          return await senses.verification.command(request,agent,undefined,stop)
+        }
         if(kind==="sense"&&request?.action==="list"){
           const deadline=AbortSignal.timeout(2500)
           const root=await senses.verification.preflight(agent,stop,deadline)
@@ -128,6 +151,57 @@ export function mountAuthoring(ctx) {
         if (address?.sessionId !== agent.id || !address.workspaceRoot) throw Error("No session workspace")
         stop.throwIfAborted()
         if (kind==="command") return await senses.command(request,session,agent,address.workspaceRoot,stop)
+        if(kind==="flow-link"&&(request.action==="scene-check"||request.action.startsWith("task-"))){
+          const panel=panelFor(agent)
+          if(!panel?.scene||panel.roleRoot!==address.workspaceRoot)return {data:{issue:"binding"}}
+          return {data:tasks.local(agent,address.workspaceRoot,panel.scene,request)}
+        }
+        if(kind==="flow-link")return await senses.link(request,agent,address.workspaceRoot,stop)
+        if(kind==="program"||kind==="task"||kind==="voice-advice"||kind==="continue-review"){
+          const verify=async()=>{
+            const fresh=await scope.workspaceFiles.scopeOf(agent.id,stop)
+            stop.throwIfAborted()
+            if(fresh?.sessionId!==agent.id||fresh.workspaceRoot!==address.workspaceRoot){
+              programs.clear(agent);tasks.clear(agent);throw Error("任务所属工作区已变化。")
+            }
+          }
+          const panel=panelFor(agent)
+          if(panel?.scene?.available&&panel.roleRoot!==address.workspaceRoot){
+            tasks.clear(agent);panel.scene.close();throw Error("面板不属于当前工作区，请重新打开并共享。")
+          }
+          const owned={agent,workspace:address.workspaceRoot,feeds,session:panel,verify,currentPanel:()=>panelFor(agent),
+            sample:(spec,signal)=>senses.invoke(spec,agent,address.workspaceRoot,signal),llm:scope.get("llm"),attachments:scope.get("attachments")}
+          if(kind==="program")return await programs.invoke(request,owned,stop)
+          if(programs.observing(agent)&&request.action!=="status")throw Error("画面程序已占用当前通道。请先核对运行结果。")
+          if(kind==="continue-review"){
+            if(!panel?.scene?.advisor?.followThrough||panel.scene.link!==request.lease)return {ignored:true}
+            return await tasks.invoke({action:"pursue"},{...owned,resume:request},stop)
+          }
+          if(kind==="voice-advice"){
+            if(panel?.scene?.link!==request.lease||!panel.scene.advisor?.talk)throw Error("问答共享已结束。")
+            const state=await tasks.invoke({action:"status"},owned,stop)
+            if(request.local==="changes"){
+              if(state.editing||state.advisor?.thinking||state.needsReview?.length||state.progress?.canFollow)
+                return {local:"请先核对上次操作或当前草稿。",requests:0,dispatched:false}
+              const report=await tasks.invoke({action:"survey",...(state.version?{version:state.version}:{})},owned,stop)
+              const c=report.changes
+              await verify();stop.throwIfAborted()
+              if(panel.scene.link!==request.lease||!panel.scene.advisor?.talk)throw Error("原语音共享已结束。")
+              const local=report.warning||report.alertCount?"现场有提示或警示，请先检查原窗口。":
+                c.baseline?"刚建立当前控件基线，再说问变化可对照下一次读数。":
+                !c.added&&!c.removed&&!c.changed&&!c.renumbered?"本次共享控件未发现变化，不能据此判断业务结果。":
+                "与上次控件读数相比，新增 "+c.added+" 项，消失 "+c.removed+" 项，状态或描述变化 "+c.changed+" 项，重新编号 "+c.renumbered+" 项。"
+              return {local,requests:0,dispatched:false}
+            }
+            if(["progress","next"].includes(request.local)){
+              await verify();stop.throwIfAborted()
+              if(panel.scene.link!==request.lease||!panel.scene.advisor?.talk)throw Error("原语音共享已结束。")
+              return {local:spokenProgress(state,request.local),requests:0,authorized:false,dispatched:false}
+            }
+            return await tasks.invoke({action:"reason",intent:request.question,...(state.version?{version:state.version}:{})},{...owned,voice:true,voiceEpisode:request.episode===true,turn:request.turn,followUp:request.followUp??null},stop)
+          }
+          return await tasks.invoke(request,owned,stop)
+        }
         if (kind==="sense") {
           const response=await senses.invoke(request,agent,address.workspaceRoot,stop)
           stop.throwIfAborted()
@@ -158,9 +232,11 @@ export function mountAuthoring(ctx) {
         if (!jobs.size) pending.delete(agent)
       }
     }
-    status=agent=>senses.describe(agent)
+    status=agent=>programs.observing(agent)?"Pulse · 画面程序运行中或有未决输入。请查 pulse_program status；/pulse stop 仅停发后续动作。":senses.describe(agent)
     command = invoke
     scope.effect(() => scope.tools.register(senseTool(invoke)))
+    scope.effect(() => scope.tools.register(taskTool(invoke)))
+    scope.effect(() => scope.tools.register(programTool(invoke)))
     scope.effect(() => scope.tools.register(chainTool(invoke)))
     scope.effect(() => scope.tools.register(skillTool(invoke)))
   })
@@ -173,7 +249,14 @@ export function mountAuthoring(ctx) {
     if(!motionReaders)throw Error("只读应用接口不可用。")
     return motionReaders.bind(name,agent,workspace,signal,observation,false,aliases)
   }
+  cancel.reviewScene=(agent,msg)=>reviewScene?.(agent,msg)
   cancel.describe=agent=>status?.(agent)??""
+  cancel.continueReview=(agent,request,signal)=>command?.(request,agent,signal,"continue-review")
+  cancel.askScene=(agent,request,signal)=>command?.(request,agent,signal,"voice-advice")
+  cancel.flowLink=(agent,request,signal)=>{
+    if(!command)throw Error("Pulse observation service is not available")
+    return command(request,agent,signal,"flow-link")
+  }
   cancel.command = (raw,session,agent,signal) => {
     if (!command) throw Error("Pulse sensing unavailable")
     return command(raw,agent,signal,"command",session)

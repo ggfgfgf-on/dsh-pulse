@@ -1,0 +1,48 @@
+import {planRepair,stableProgram} from "./program-recovery.js"
+
+const lookup={
+  "anchor-changed":"rebind-anchor","target-changed":"locate-again","track-changed":"reacquire","track-uncertain":"reacquire",
+  "guard":"recheck-guard","guard-changed":"recheck-guard","veto":"inspect-veto","outcome-changed":"audit-result",
+  "handoff-expired":"refresh-both","handoff-mismatch":"inspect-both","reacquire-timeout":"reacquire","entry-timeout":"inspect-destination","handoff-changed":"inspect-both","gap":"reduce-capture-cost","stale":"capture-again",
+  "deadline":"divide-remaining","finish-timeout":"audit-result","wait-timeout":"inspect-signal","yield":"next-segment"
+}
+export function handoff(r){
+  const f=r.report??{},stage=f.stage??1,history=f.history??[],pending=r.phase==="unknown"||!!f.pending||f.sent!==f.seen
+  const used=(f.sent??0)-history.reduce((n,x)=>n+x.sent,0),done=f.reason==="complete"&&r.phase==="finished"
+  const remaining=done?[]:r.parts.slice(stage-1).map(({view,program,carry},i)=>({stage:stage+i,view,
+    sent:i?0:used,available:Math.max(0,(program.limit??0)-(i?0:used)),needFrame:true,
+    compare:program.compare??null,dependsOn:i?carry:[],goal:program.finish?.slice(0,2)??null,guard:program.guard??null,veto:program.veto??[]}))
+  const awaiting=!!f.sent&&!r.review,valid=r.phase==="finished"&&!pending&&!awaiting&&!done&&!r.discard&&r.review!=="retired"&&!r.auditConflict
+  const reason=f.reason??r.phase,canRevise=valid&&r.parts[stage-1]?.program?.code?.[0]?.[0]!=="pursue"&&!r.parts[stage-1]?.program?.compare&&(!used||!!f.point)
+  return {attempt:r.attempt,reason,stage,view:r.view,completed:history.map(s=>s.stage).concat(done?[stage]:[]),remaining,
+    input:{sent:f.sent??0,seen:f.seen??0,pending,review:r.review??null},checkpoint:f.point?{label:f.point.label,names:Object.keys(f.point.memory)}:null,
+    problem:pending?"uncertain-input":r.auditConflict?"audit-conflict":Object.hasOwn(lookup,reason)?lookup[reason]:done?"inspect-result":"review-context",
+    attemptedBranches:f.metrics?.mission?.taken??[],confirmedBranches:f.metrics?.mission?.confirmed??[],
+    pendingBranches:f.metrics?.mission?.pending??[],evidence:f.outcome??null,lastAudit:r.audit??null,canRevise,authorized:false,businessConfirmed:false,
+    next:pending||awaiting||r.auditConflict?"check-original":done?"audit-or-finish":canRevise?"frame-then-replan":"diagnose"}
+}
+
+// Preserve the original sequence and remaining budgets. The model edits the
+// first unfinished program, and may trim later stages, never their permissions.
+export function reviseSeries(r,stages,scene){
+  const info=handoff(r),offset=info.stage-1
+  if(!info.canRevise||!scene?.available||r.lease!==scene.link||stages.length>info.remaining.length)throw Error("请先核对原号、剩余段和原共享。")
+  const frozen=r.parts.slice(offset)
+  for(const [i,s] of stages.entries()){
+    const old=frozen[i]
+    if(old.view!==s.view||scene.view(s.view)?.tag!==old.tag||s.frame===old.frame)throw Error("按原顺序为各个剩余窗口取得新图。")
+    if(i===0&&s.carry?.length||i&&stableProgram(s.carry??[])!==stableProgram(old.carry??[]))throw Error("不能从完成段重放旧值或新增跨段传值。")
+    if(i&&stableProgram(old.program)!==stableProgram(s.program))throw Error("后续段只能重绑帧。需要改写时先单独修订当前段。")
+  }
+  return {change:planRepair(r,stages[0].program),preserved:stages.slice(1).map(s=>s.view),
+    deferred:info.remaining.slice(stages.length).map(s=>s.stage),prior:info.attempt,completed:info.completed}
+}
+
+export function auditSpec(p){
+  if(!p.finish||Object.values(p.watch).some(a=>a[0]==="sound"))throw Error("复看需要已声明的纯画面 finish 目标。")
+  const wanted=new Set([p.finish[0],p.guard,...(p.also??[]).map(x=>x[0]),...(p.veto??[])])
+  const watch=Object.fromEntries(Object.entries(p.watch).filter(([k])=>wanted.has(k)))
+  if(Object.values(watch).some(v=>["motion","diff","sound"].includes(v[0])))throw Error("时序否决证据不能离线复用，请重新观察。")
+  return {zones:p.zones,watch,code:[["frame"]],ms:2000,gap:1000,finish:[...p.finish.slice(0,2),1800,40],
+    ...(p.anchor?{anchor:p.anchor}:{}),...(p.guard?{guard:p.guard}:{}),...(p.veto?{veto:p.veto}:{}),...(p.also?{also:p.also}:{})}
+}

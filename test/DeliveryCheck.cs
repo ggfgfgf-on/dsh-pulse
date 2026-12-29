@@ -8,6 +8,53 @@ using System.Drawing;
 using System.Web.Script.Serialization;
 
 sealed partial class DeliveryForm {
+    void ReviewOne(string a,string b){
+        SetSource(true,a);SetSource(false,b);compare.PerformClick();
+        DeliveryCheck.Assert(plan!=null&&grid.Rows.Count==2&&!publish.Enabled);
+        grid.Rows[0].Cells[0].Value=true;DeliveryCheck.Assert(publish.Enabled&&Selection().Length==1);
+    }
+    void Capture(string name){
+        using(var img=new Bitmap(Width,Height)){DrawToBitmap(img,new Rectangle(Point.Empty,Size));img.Save(name,System.Drawing.Imaging.ImageFormat.Png);}
+    }
+    async System.Threading.Tasks.Task<long> WaitCleared(){
+        var wait=System.Diagnostics.Stopwatch.StartNew();
+        while(plan!=null&&wait.ElapsedMilliseconds<6000)await System.Threading.Tasks.Task.Delay(25);
+        DeliveryCheck.Assert(plan==null&&sourceWatch==null&&grid.Rows.Count==0&&!publish.Enabled&&compare.Enabled);
+        DeliveryCheck.Assert(note.Text.Contains("选择已清空")&&note.Text.Contains("比较两表")&&note.Text.Contains("未生成")&&count.Text==""&&probe.Text=="");
+        return wait.ElapsedMilliseconds;
+    }
+    internal async System.Threading.Tasks.Task CheckSources(string a,string b){
+        string left="review-a.xlsx",right="review-b.xlsx";File.Copy(a,left);File.Copy(b,right);
+        ReviewOne(left,right);Capture("review.png");
+        var oldReview=plan;var oldSelection=Selection();Expire();
+        DeliveryCheck.Assert(!ConfirmOutput(oldReview,oldSelection)&&note.Text.Contains("未生成")&&note.Text.Contains("比较两表"));
+        ReviewOne(left,right);
+        var observed=sourceWatch;var edited=new System.Threading.Tasks.TaskCompletionSource<bool>();
+        var thread=new Thread(()=>{
+            try{DeliveryCheck.Office(true,Path.GetFullPath(right),()=>DeliveryCheck.Assert(!observed.Changed));edited.SetResult(true);}
+            catch(Exception ex){edited.SetException(ex);}
+        });
+        thread.IsBackground=true;thread.SetApartmentState(ApartmentState.STA);thread.Start();
+        await edited.Task;DeliveryCheck.Assert(observed.Changed);await WaitCleared();Capture("changed.png");
+        ReviewOne(left,right);DeliveryCheck.Assert(plan.Changes[0].After.Value=="重新保存 2");
+        var shown=plan;var chosen=Selection();inDialog=true;
+        File.AppendAllText(left,"x");long rewrite=await WaitCleared();
+        inDialog=false;DeliveryCheck.Assert(!ConfirmOutput(shown,chosen)&&note.Text.Contains("未生成"));
+        File.Copy(a,left,true);ReviewOne(left,right);
+        File.Copy(right,"replacement.xlsx");File.Replace("replacement.xlsx",right,null);
+        long swap=await WaitCleared();ReviewOne(left,right);
+        using(var busy=new FileStream(left,FileMode.Open,FileAccess.Read,FileShare.None)){await WaitCleared();}
+        ReviewOne(left,right);File.Move(left,"moved.xlsx");await WaitCleared();
+        File.Move("moved.xlsx",left);ReviewOne(left,right);
+        File.Copy(b,"next.xlsx");var prior=sourceWatch;File.AppendAllText(right,"x");ReviewOne(left,"next.xlsx");
+        File.Copy(a,"unrelated.xlsx");await System.Threading.Tasks.Task.Delay(2100);
+        DeliveryCheck.Assert(sourceWatch!=prior&&publish.Enabled&&Selection().Length==1&&plan!=null&&!sourceWatch.Changed);
+        File.AppendAllText(left,"x");await Publish("stale-output.docx",Selection());
+        DeliveryCheck.Assert(!File.Exists("stale-output.docx")&&plan==null&&Selection().Length==0);
+        DeliveryCheck.Assert(note.Text.Contains("来源")&&note.Text.Contains("比较两表"));
+        DeliveryCheck.Emit(new{excelSave=true,rereadUpdatedCell=true,originalRewritten=true,identicalReplacement=true,exclusiveLock=true,
+            expiredDialogBlocked=true,changedDialogBlocked=true,rename=true,unrelatedKept=true,freshReviewKept=true,staleOutputAbsent=true,rewriteWaitMs=rewrite,swapWaitMs=swap});
+    }
     internal async System.Threading.Tasks.Task CheckSaving(string a,string b,string path,bool late){
         SetSource(true,a);SetSource(false,b);compare.PerformClick();grid.Rows[0].Cells[0].Value=true;
         bool received=false;
@@ -18,7 +65,7 @@ sealed partial class DeliveryForm {
         };
         await Publish(path,Selection());
         DeliveryCheck.Assert(received&&!saving&&grid.Enabled&&File.Exists(path)==late);
-        DeliveryCheck.Assert(late?writer.Verify(path)=="verified":note.Text.Contains("取消"));
+        DeliveryCheck.Assert(late?writer.Verify(path)=="verified":note.Text.Contains("取消")&&note.Text.Contains("比较两表"));
     }
     internal void TestPreview(string a,string b,string shot){
         SetSource(true,a);SetSource(false,b);compare.PerformClick();
@@ -36,7 +83,7 @@ class DeliveryCheck {
     internal static void Assert(bool ok){if(!ok)throw new InvalidOperationException("delivery check failed");}
     static string root=AppDomain.CurrentDomain.BaseDirectory;
     static string FileAt(string n){return Path.Combine(root,n);}
-    static void Emit(object o){Console.WriteLine(new JavaScriptSerializer().Serialize(o));Console.Out.Flush();}
+    internal static void Emit(object o){Console.WriteLine(new JavaScriptSerializer().Serialize(o));Console.Out.Flush();}
     static void Sheet(dynamic excel,string name,bool changed){
         dynamic doc=excel.Workbooks.Add(-4167);
         try{
@@ -74,7 +121,7 @@ class DeliveryCheck {
         }finally{doc.Close(false);}
     }
     static string[] bad={"formula","merged","hidden","duplicate","changed-id","added","numeric","empty"};
-    static void Office(bool create){
+    internal static void Office(bool create,string edit=null,Action beforeSave=null){
         string prog=create?"Excel":"Word";
         Assert(System.Diagnostics.Process.GetProcessesByName("EXCEL").Length==0&&System.Diagnostics.Process.GetProcessesByName("WINWORD").Length==0);
         System.Diagnostics.Process session=null;
@@ -82,7 +129,14 @@ class DeliveryCheck {
         try{
             Assert(!app.Visible&&(create?app.Workbooks.Count:app.Documents.Count)==0);app.AutomationSecurity=3;
             var owned=System.Diagnostics.Process.GetProcessesByName(create?"EXCEL":"WINWORD");Assert(owned.Length==1);session=owned[0];
-            if(create){
+            if(edit!=null){
+                app.DisplayAlerts=false;app.EnableEvents=false;
+                dynamic book=app.Workbooks.Open(Filename:edit,UpdateLinks:0,ReadOnly:false,AddToMru:false);
+                try{
+                    Assert(!book.ReadOnly);book.Worksheets[1].Cells[4,1].Value2="重新保存 2";
+                    beforeSave();book.Save();Assert(book.Saved);
+                }finally{book.Close(false);}
+            }else if(create){
                 app.DisplayAlerts=false;app.EnableEvents=false;Sheet(app,"original",false);Sheet(app,"new",true);
                 foreach(var name in bad)Sheet(app,name,true);
                 Sheet(app,"wide-a",false);Sheet(app,"wide-b",true);Sheet(app,"wide-edited",true);
@@ -94,7 +148,7 @@ class DeliveryCheck {
                     for(int i=0;i<4;i++)Assert(((string)doc.Tables[1].Cell(2,i+1).Range.Text).TrimEnd((char)13,(char)7)==row[i]);
                 }finally{doc.Close(false);}
             }
-            Emit(new{office=prog,version=app.Version,checkedRows=create?52:1});
+            Emit(new{office=prog,version=app.Version,checkedRows=create&&edit==null?52:1});
         }finally{
             try{if(!app.Visible&&(create?app.Workbooks.Count:app.Documents.Count)==0)app.Quit();}
             finally{System.Runtime.InteropServices.Marshal.FinalReleaseComObject(app);GC.Collect();GC.WaitForPendingFinalizers();}
@@ -115,6 +169,15 @@ class DeliveryCheck {
             return 0;
         }
         if(action=="create"||action=="word"){try{Office(action=="create");return 0;}catch(Exception e){Emit(new{error=e.GetType().Name,code=e.HResult});return 1;}}
+        if(action=="sources"){
+            Assert(Path.GetFullPath(".").TrimEnd((char)92)==root.TrimEnd((char)92));
+            Exception problem=null;using(var form=new DeliveryForm(new Delivery(FileAt("source-receipts")))){
+                form.Shown+=async(s,e)=>{try{await form.CheckSources(a,b);}catch(Exception ex){problem=ex;}finally{form.Close();}};
+                Application.Run(form);
+            }
+            if(problem!=null){Emit(new{error=problem.GetType().Name,method=problem.TargetSite.Name,code=problem.HResult});return 7;}
+            return 0;
+        }
         if(action=="ui-cancel"){
             Exception problem=null;
             using(var form=new DeliveryForm(new Delivery(FileAt("cancel-receipts")))){

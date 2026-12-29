@@ -1,6 +1,7 @@
 import {z} from "zod"
-import {proposeRequest,selector} from "../field.js"
+import {proposeRequest,livePlanRequest,forecastRequest,selector} from "../field.js"
 import {restrictClip} from "./front-evidence.js"
+import {Moments} from "./moments.js"
 import {AudioTrack} from "./acoustics.js"
 import {EchoReducer} from "./echo.js"
 import {optionalClock} from "./advisors.js"
@@ -15,10 +16,17 @@ const tick=z.strictObject({atMs:ms,receivedMs:ms.optional(),text:z.string().max(
   pcm16:z.string().min(4).max(128000).optional(),stereo:z.boolean().optional(),origin:z.enum(["app","mix","mic"]).optional()})
 const select=z.array(z.enum(channels)).min(1).max(4).optional()
 const modes=z.enum(["once","event","window"])
+const cueTone=z.strictObject({hz:z.number().int().min(125).max(7500),minMs:z.number().int().min(45).max(3000),
+  maxMs:z.number().int().min(45).max(3000)}).refine(v=>v.minMs<=v.maxMs)
+const cues=z.array(z.strictObject({label:z.string().trim().min(1).max(40).regex(/^[^\p{Cc}\p{Cf}]+$/u),
+  tones:z.array(cueTone).min(1).max(6),gapMs:z.number().int().min(35).max(1200).default(450)})).min(1).max(8)
+const event=z.strictObject({source:z.string().min(1).max(64),stampMs:z.number().finite().nonnegative().max(1e13),
+  uncertaintyMs:z.number().finite().min(0).max(1000).default(0)})
 export const request=z.discriminatedUnion("action",[
-  proposeRequest,
+  proposeRequest,livePlanRequest,forecastRequest,
+  z.strictObject({action:z.literal("align"),input:z.strictObject({events:z.array(event).min(2).max(16)})}),
   z.strictObject({action:z.literal("list")}),
-  z.strictObject({action:z.literal("sample"),target:selector.optional(),source:z.string().uuid(),mode:modes.default("window"),
+  z.strictObject({action:z.literal("sample"),cues:cues.optional(),target:selector.optional(),source:z.string().uuid(),mode:modes.default("window"),
     channels:select,durationMs:z.number().int().min(100).max(3000).default(1200),tags:z.boolean().optional(),native:z.boolean().optional()}),
   z.strictObject({action:z.literal("replay"),input:z.strictObject({cell:z.number().int().min(1).max(16).optional(),frames:z.array(tick).min(1).max(128),
     frontDegrees:z.number().int().min(10).max(45).optional(),spacingMm:z.number().min(35).max(300).optional()}),channels:select,policy:z.enum(["fixed","auto","discover","predict"]).default("fixed"),tags:z.boolean().optional()}),
@@ -40,6 +48,7 @@ function motion(now,old,dt){
 export class Timeline {
   constructor({origin,channels:enabled,spacingMm,frontDegrees,policy="fixed",epoch,started,cell}){
     this.enabled=new Set(enabled);this.origin=origin;this.epoch=epoch;this.started=started
+    this.moments=new Moments(started)
     this.track=new AudioTrack({spacingMm:origin==="mic"?spacingMm:null,frontDegrees})
     this.cadence=null;this.unavailable=false;this.policy=policy
     if(policy==="auto"||policy==="discover"||policy==="predict"){
@@ -70,6 +79,7 @@ export class Timeline {
       const {at:unused,...audio}=value
       value={...audio,origin:this.origin,role:"evidence"}
     }
+    this.moments.put(channel,value,at,received,previous)
     this.latest[channel]={at,grid:value?.grid,center:change?.center,value}
     const seq=++this.sequence
     this.rows.push({channel,seq,atMs:round(at-this.started),receivedMs:round(received-this.started),delayMs:round(age),
@@ -131,15 +141,18 @@ export class Timeline {
       if(tailEvent)reason="event"
       else report.status=report.audioHistory?.eventCount?"unpaired-event":"no-event"
     }
+    if(report.audioHistory)report.events=this.moments.report(this.origin,this.rejected===0&&report.status!=="incomplete"&&
+      report.audioHistory.coverage.complete&&report.audioHistory.quality.signal==="usable")
     return {reason,...report}
   }
   report(at){
     const result=this.snapshot(at)
+    const audio=this.enabled.has("audio")?this.track.summary(this.started):null
     return {...result,sequence:this.sequence,elapsedMs:round(at-this.started),timing:this.rows.slice(-12),
-      ...(this.enabled.has("audio")?{audioHistory:{...this.track.summary(this.started),
-        current:!result.missing.includes("audio")}}:{})}
+      ...(audio?{audioHistory:{...audio,current:!result.missing.includes("audio")},
+        events:this.moments.report(this.origin,this.rejected===0&&!result.missing.length&&audio.quality.signal==="usable")}:{})}
   }
-  close(){this.closed=true;this.track.close();this.latest={};this.rows=[];this.cadence?.reset()}
+  close(){this.closed=true;this.moments.clear();this.track.close();this.latest={};this.rows=[];this.cadence?.reset()}
 }
 
 export async function replay(args,signal){

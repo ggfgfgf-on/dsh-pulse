@@ -1,5 +1,5 @@
 import {InstanceCheck} from "./identity-memory.js"
-import {SceneMemory} from "./visual-scene.js"
+import {SceneMemory,maxSceneSeconds,maxSceneFrames} from "./visual-scene.js"
 import {SceneRecords} from "./scene-records.js"
 import {eventText,recentEvent} from "./time-events.js"
 import {randomUUID} from "node:crypto"
@@ -13,14 +13,14 @@ import {firstFlashMs,parseFlash,flashEvent,flashReport,flashStart,flashText} fro
 import {LocalReaction,ruleInput} from "./reaction.js"
 import {patchSpec,viewSpec} from "./patterns.js"
 import {parseFind,parseFast,findDecision,preparePhrase} from "./find.js"
-import {parseTracks,trackFrame,VisualTracks} from "./visual-tracks.js"
+import {parseTracks,trackFrame,maximumTrackSeconds,VisualTracks,RecoveryTracks} from "./visual-tracks.js"
 const finder=fileURLToPath(new URL("../visual/find_targets.py",import.meta.url))
 const script=fileURLToPath(new URL("../visual/live_follow.py",import.meta.url))
 const viewScript=fileURLToPath(new URL("../visual/view_bank.py",import.meta.url))
 const sceneScript=fileURLToPath(new URL("../visual/scene_bank.py",import.meta.url))
 const pos=z.number().int().min(0).max(1000)
 const rect=z.tuple([pos,pos,pos,pos]).refine(([l,t,r,b])=>l<r&&t<b)
-const frame=z.object({ordinal:z.number().int().min(1).max(720),acquired:z.number().finite(),ready:z.number().finite(),sent:z.number().finite(),
+const frame=z.object({ordinal:z.number().int().min(1).max(maxSceneFrames),acquired:z.number().finite(),ready:z.number().finite(),sent:z.number().finite(),
   width:z.number().int().min(20).max(640),height:z.number().int().min(20).max(400),
   jpeg:z.string().startsWith("/9j/").max(900000),state:z.enum(["same","visual"]),box:rect.nullable()})
 const pacing=z.strictObject({rate:z.union([z.literal(15),z.literal(30),z.literal(60)]),reason:z.enum(["motion","settle","idle","search","load"])})
@@ -29,10 +29,10 @@ const nativeResult=z.strictObject({kind:z.literal("follow-colors"),id:z.number()
   policy:pacing.optional(),
   acquired:z.number().finite(),ready:z.number().finite(),sent:z.number().finite(),result:findDecision})
 const decision=z.strictObject({status:z.enum(["stopped","resumed","suspended","following","searching","candidate"]),reason:z.string().max(36),
-  region:rect.nullable(),segment:z.number().int().min(1).max(720),switches:z.number().int().min(0).max(720).optional(),scale:z.enum(["small","full"]).nullable()})
+  region:rect.nullable(),segment:z.number().int().min(1).max(maxSceneFrames),switches:z.number().int().min(0).max(720).optional(),scale:z.enum(["small","full"]).nullable()})
 const viewResult=decision.extend({view:z.number().int().min(1).max(3).nullable(),angle:z.number().int().min(-30).max(30).nullable(),
   ratio:z.number().min(.7).max(1.4).nullable(),updates:z.number().int().min(0).max(144)})
-const guidance={binding:"控件或业务标记已变",unbound:"首帧选区未对应唯一记录控件",provider:"窗口缺少完整的 UIA 记录或读取失败",
+const guidance={trackEdge:"目标触边，请移回画面后再开始",trackMarkers:"窗口没有完整的匹配记录，或标记未能对应首帧。请核对记录协议，未自动改为纯视觉",binding:"控件或业务标记已变",unbound:"首帧选区未对应唯一记录控件",provider:"窗口缺少完整的 UIA 记录或读取失败",
   association:"实例来源不可用、已撤销或与选窗不符。请重新预览并指定已注册的同窗来源。",
   replaced:"同窗记录显示实例、容器或代次已经改变，已撤框。请核对对象后重新开始。",
   draining:"上次取图或读取正在收尾，请稍后再试",storyBusy:"分镜仍在采集，请等它完成，或停止后重新预览",
@@ -53,9 +53,42 @@ const guidance={binding:"控件或业务标记已变",unbound:"首帧选区未�
   ambiguous:"有多个相似目标，请补充方位或拖框",appearance:"外观不匹配",motion:"运动不连续",size:"选框的处理边长须为 20–250 像素",
   lost:"找不到原图案",jump:"目标位移过大",clipped:"目标超出画面",scope:"工作区已变",worker:"请检查 Python、OpenCV 和 NumPy",
   cancelled:"跟随已撤销",selection:"选区过期或图案已变，请重新拖框",capture:"预览画面读取失败，请重新选窗",
+  triple:"连续三帧重新确认中，当前不报位置",candidateOnly:"外观候选，未确认身份",
   reappeared:"发现相似图案，另起候选段",confirming:"发现相似图案，等待第二帧",uncertain:"纹理不确定，暂停位置",
   protocol:"帧顺序或格式无效",obscured:"画面不清，暂停给出位置",match:"正在跟随",end:"本段结束","new-segment":"已重新对应，开始新段"}
 const text=why=>Object.hasOwn(guidance,why)?guidance[why]:"证据不足"
+const evidenceNames={edge:"目标触边",observed:"可见",reappeared:"重现候选","motion-change":"轨迹变化",recheck:"复核中",
+  "record-match":"标记相符","record-return":"标记重现","no-record":"标记不全","appearance-change":"外观变化",
+  "distinct-return":"纹理重现",absent:"缺失",expired:"已失联",contested:"竞争",overflow:"候选过多",
+  "auto-check":"等待稳定分离","auto-renumbered":"自动新代次","twin-conflict":"同貌混淆",regroup:"重编中",renumbered:"新编号","regroup-timeout":"重编超时",gap:"断帧"}
+const badgeName=row=>`${row.generation}:${row.slot}`
+function describeMotion(v){
+  return v.samples?`连续采纳 ${v.samples} 对 · 平均偏差 ${v.meanResidual}，沿用上一位置 ${v.meanStationary}（客户区千分坐标距离） · 轨迹变化撤框 ${v.changes} 次`:
+    `尚无可比较的相邻观测 · 轨迹变化撤框 ${v.changes} 次`
+}
+function reviewTracks(report,slot,ended){
+  const select=row=>slot===null||slot===row.slot
+  const current=report.slots.filter(select)
+  if(!current.length)throw Error("这个编号没有已记录的轨迹。请核对 count 和首帧状态。")
+  const previous=report.priorSlots.filter(select)
+  const history=report.events.filter(select).slice(-12)
+  const totals=`全组统计：全部有框 ${report.completeFrames}、部分有框 ${report.mixedFrames}、无框 ${report.unconfirmedFrames} 帧；部分重编 ${report.partialRegroups} 次，自动新代次 ${report.automaticGroups??0} 次（其中整组缩放 ${report.rescaledGroups??0} 次），触边 ${report.edgeFrames} 帧，重编超时 ${report.regroupTimeouts} 次。`
+  const describe=s=>`${badgeName(s)} · 可见 ${s.visible} 帧，撤框 ${s.withheld} 帧，重现 ${s.recoveries} 次，最长未确认间隔 ${s.longestGapMs} ms`
+  const status=ended?`观察结束：${ended} · 只读历史，不含当前位置。`:"本轮历史，不含当前位置。"
+  const title=slot===null?"全部槽位":`槽位 ${slot} · 各代次记录`
+  return [title+" · "+status,report.mode==="uia-records"?"同窗标记与外观复盘 · 记录相符不代表身份认证。":"同貌复盘 · 代次:槽位。重新编号不认证身份。",
+    ...current.flatMap(s=>[describe(s),describeMotion(s.motion)]),totals,
+    ...(report.mode==="appearance-auto"?[`自适应预测采纳：趋势 ${report.motion.modelUse.linear}、静止 ${report.motion.modelUse.stationary}、近期方向 ${report.motion.modelUse.recent} 对。新代次不继承旧身份。`]:[]),
+    ...(previous.length?["重编前记录（最近 6 条）",...previous.slice(-6).map(describe)]:[]),
+    ...(history.length?["最近状态变化",...history.map(e=>`${e.ms} ms · ${badgeName(e)} · 第 ${e.segment} 段 · ${e.state==="candidate"?"候选 · ":""}${evidenceNames[e.evidence]??"未确认"}`)]:[]),
+    "历史只含计数和状态。偏差只比较已通过筛选的相邻观测，不能代表跟踪精度。"].join("\n")
+}
+function segmentCounts(t){
+  return (t.scene?.windows??t.trackStats?.windows??t.tracker?.windows??[]).slice(-10).map(w=>{
+    const until=Math.min(t.seconds,Math.floor(w.lastMs/1000)+1,w.fromMs/1000+30)
+    return `${w.fromMs/1000}–${until} 秒：全部有框 ${w.complete}、部分有框 ${w.mixed}、无框 ${w.withheld}，中断 ${w.breaks} 帧`
+  })
+}
 function endReason(t){
   if(t.viewCount&&t.reason==="ruleChanged")return "外观视图已被移除，观察结束。请用 /pulse patterns 核对编号。"
   if(t.viewCount&&t.reason==="timeout")return "2.5 秒内未重新核到唯一外观，已停止。"
@@ -90,7 +123,7 @@ export class LiveFollow {
     const epoch=bus.epoch,binding=bus.binding,root=await this.scope()
     signal.throwIfAborted()
     if(!root||life.signal.aborted||this.warm||!bus.binding||epoch!==bus.epoch||binding.pid!==bus.binding.pid||binding.birth!==bus.binding.birth||this.current&&!this.current.done)throw Error("预览或工作区已改变。")
-    const child=spawn("python.exe",["-I","-B","-u",sceneScript,"--warm"],{windowsHide:true,timeout:89000})
+    const child=spawn("python.exe",["-I","-B","-u",sceneScript,"--warm"],{windowsHide:true,timeout:maxSceneSeconds*1000+29000})
     const ready=Promise.withResolvers(),closed=Promise.withResolvers(),warm=this.warm={epoch,root,child,ready,available:false}
     const fail=()=>{if(this.warm===warm)this.clearWarm()}
     this.children.add(closed.promise);child.stderr.resume();child.on("error",fail);child.stdin.on("error",fail)
@@ -203,6 +236,7 @@ export class LiveFollow {
     }
     if(msg.kind==="follow-replace"&&t.visual){
       if(!Number.isFinite(msg.acquired)||msg.acquired<t.origin||msg.acquired<=t.newest||msg.acquired>now()+3)return this.finish(t,"protocol")
+      if(t.extended)t.visible=0
       t.newest=msg.acquired;return
     }
     if(msg.kind==="follow-blobs"){
@@ -212,9 +246,11 @@ export class LiveFollow {
       if(ordinal!==t.received+1||ordinal>t.limit||acquired<t.origin||acquired<=t.last||ready<acquired||sent<ready||sent>now()+3)return this.finish(t,"protocol")
       if(now()-t.origin>=t.duration)return this.finish(t,"end")
       t.received++;t.last=acquired
-      if(acquired!==t.newest){t.skipped++;return}
+      if(acquired!==t.newest||t.rebaseAt!==undefined&&acquired<=t.rebaseAt){t.skipped++;t.trackGap=true;return}
       if(now()-acquired>=120)return this.finish(t,"stale")
-      const decision=t.tracker.step(acquired-t.origin,blobs,overflow)
+      if(!!t.marked!==(row.data.anchors!==undefined)||t.extended&&blobs.some(o=>!o.detail))return this.finish(t,"protocol")
+      const decision=t.tracker.step(acquired-t.origin,blobs,overflow,!!t.trackGap,row.data.anchors,row.data.clipped===true)
+      t.trackGap=false
       return this.publishTargets(t,decision,{ordinal,acquired})
     }
     if(msg.kind==="follow-colors"){
@@ -239,7 +275,7 @@ export class LiveFollow {
     const row=frame.safeParse(msg)
     if(!row.success||t.origin===undefined)return this.finish(t,"protocol")
     const f=row.data,at=f.acquired-t.origin
-    if(f.ordinal!==t.received+1||t.even&&f.ordinal>t.limit||at<0||at<=t.last||f.ready<f.acquired||f.sent<f.ready||f.sent>now()+3||
+    if(f.ordinal!==t.received+1||f.ordinal>t.limit||at<0||at<=t.last||f.ready<f.acquired||f.sent<f.ready||f.sent>now()+3||
       (t.uia?(f.state!=="same"||!f.box):(f.state!=="visual"||f.box)))return this.finish(t,"protocol")
     if(at>=t.duration)return this.finish(t,"end")
     t.received++;t.last=at
@@ -299,15 +335,15 @@ export class LiveFollow {
     const seen=data.targets.filter(x=>x.region),provisional=seen.some(x=>x.state==="candidate")
     const waiting=data.targets.filter(x=>!x.region)
     const segment=Math.max(...data.targets.map(x=>x.segment)),counts=`可见 ${seen.length}/${data.targets.length}`
-    const desc={crowded:"候选过多",unresolved:"待排除竞争",partial:"仅见局部",contested:"位置争用",ambiguous:"同形冲突",confirming:"等下一帧",missing:"暂时消失",expired:"超时，请重新查找",different:"外观变化"}
+    const desc={crowded:"候选过多",unresolved:"待排除竞争",partial:"仅见局部",contested:"位置争用",ambiguous:"同形冲突",confirming:"等下一帧",missing:"暂时消失",expired:t.extended?"已失联，可重新编号":"超时，请重新查找",different:"外观变化"}
     if(t.scene&&seen.length){
       data.status="candidate"
       if(seen.some(x=>!x.switchFrom&&x.segment>1&&t.tracks?.[x.slot-1]?.segment<x.segment))data.reason="reappeared"
     }else if(provisional&&seen.every(x=>x.state==="candidate")){data.status="candidate";data.reason="reappeared"}
     t.tracks=data.targets.map((x,i)=>{
-      const before=t.tracks?.[i]
-      const recovered=x.state==="candidate"&&before?.segment!==x.segment&&(!t.scene||!!before?.segment&&!x.switchFrom)
-      return {slot:x.slot,segment:x.segment,lastState:x.state,visible:(before?.visible??0)+Number(!!x.region),
+      const last=t.tracks?.[i],before=t.extended&&last?.generation!==x.generation?null:last
+      const recovered=x.state==="candidate"&&(!t.extended||!!before)&&before?.segment!==x.segment&&(!t.scene||!!before?.segment&&!x.switchFrom)
+      return {slot:x.slot,...(t.extended?{generation:x.generation}:{}),segment:x.segment,lastState:x.state,visible:(before?.visible??0)+Number(!!x.region),
         withheld:(before?.withheld??0)+Number(!x.region),recoveries:(before?.recoveries??0)+Number(recovered)}
     })
     const detail=data.targets.map(x=>`${x.slot} 号${x.state==="candidate"?`候选（第 ${x.segment} 段）`:x.region?"跟随":desc[x.state]}`).join("、")
@@ -320,6 +356,13 @@ export class LiveFollow {
     else if(t.records)t.caption=data.recordState==="matched"?"外观与同窗记录相符 · "+counts:
       data.recordState==="stale"?"同窗记录过期，已撤框":data.recordState==="ambiguous"?"同窗记录不唯一，已撤框":"等候完整外观和同窗记录，暂不显示位置"
     else if(t.scene)t.caption="虚线候选 · 身份未核实 · "+data.targets.map(x=>`${x.slot} ${t.terms[x.slot-1].name}：${x.view?t.terms[x.slot-1].views[x.view-1]:desc[x.state]}`).join(" · ")
+    else if(t.extended){
+      const q=t.tracker,marks=data.targets.map(row=>`${badgeName(row)}${row.region?row.state==="candidate"?"候选":"可见":evidenceNames[row.evidence]??"撤框"}`).join(" · ")
+      const blocked=waiting.filter(v=>["ambiguous","expired"].includes(v.state))
+      const help=waiting.some(r=>r.evidence==="edge")?"请将完整目标移回画面":waiting.some(r=>r.evidence==="overflow")?"请减少同色候选":
+        t.marked?"同窗标记复核":q.rebase?"等待三帧分离":q.zoom?`缩放复核 ${q.zoom.frames} 帧`:q.probe?`分离复核 ${q.probe.frames} 帧`:blocked.length?`可用 /pulse follow regroup ${waiting.map(r=>r.slot).join(",")}`:"仅外观"
+      t.caption=`${counts} · ${marks} · ${help}`
+    }
     else if(t.tracker)t.caption=`同色轨迹 ${t.hz} · `+t.caption
     else if(t.hz)t.caption=`快速 ${t.hz} · `+t.caption
     if(t.scene?.time.alarms)t.caption=`事件已满足 ${t.scene.time.alarms} 次 · `+t.caption
@@ -334,7 +377,7 @@ export class LiveFollow {
     if(!this.valid(t)||t.done)return
     if(t.hz)return this.finish(t,"protocol")
     if(!t.sent&&line==="ready"){
-      t.sent=true;this.session.app.send({kind:"follow-start",find:!!t.terms,id:t.id,source:t.source,region:t.region,uia:t.uia,birth:t.birth,visual:t.visual,seconds:t.seconds,...(t.scene&&t.reader?{records:true}:{}),...(t.even?{even:true}:{}),...(t.pickId?{pickId:t.pickId}:{})});return
+      t.sent=true;this.session.app.send({kind:"follow-start",find:!!t.terms,id:t.id,source:t.source,region:t.region,uia:t.uia,birth:t.birth,visual:t.visual,seconds:t.seconds,...(t.recover?{recover:true}:{}),...(t.scene?{scene:true}:{}),...(t.scene&&t.reader?{records:true}:{}),...(t.even?{even:true}:{}),...(t.pickId?{pickId:t.pickId}:{})});return
     }
     const pending=t.pending;t.pending=null
     if(t.origin===undefined||now()-t.origin>=t.duration)return this.finish(t,"end")
@@ -358,7 +401,7 @@ export class LiveFollow {
       t.reported+=Number(!!data.region);t.twins+=Number(data.reason==="ambiguous");t.adjusted=data.updates
       if(t.processed===1)t.started.resolve()
     }
-    const caption=t.viewCount?(data.region?`外观候选 ${data.view}/${t.viewCount} · ${data.angle}° · ${data.ratio} 倍，身份未知`:data.reason==="ambiguous"?"多个相似位置，暂停给框":data.reason==="confirming"?"等待第二帧确认":"正在重找外观，暂无位置"):t.visual&&data.status==="searching"?"暂停位置 · 正在找相似图案":t.visual&&data.segment>1?"外观候选 · 身份未确认":text(data.reason)
+    const caption=t.recover?text(data.reason):t.viewCount?(data.region?`外观候选 ${data.view}/${t.viewCount} · ${data.angle}° · ${data.ratio} 倍，身份未知`:data.reason==="ambiguous"?"多个相似位置，暂停给框":data.reason==="confirming"?"等待第二帧确认":"正在重找外观，暂无位置"):t.visual&&data.status==="searching"?"暂停位置 · 正在找相似图案":t.visual&&data.segment>1?"外观候选 · 身份未确认":text(data.reason)
     if(data.status==="suspended"||data.status==="searching")t.paused++
     this.session.app.send({kind:"follow-feedback",source:t.source,id:t.id,ordinal:pending.ordinal,acquired:pending.acquired,
       ...data,text:`实时观察 · ${caption} · 第 ${data.segment} 段 · ${Math.round(age)} ms · 面板 Esc 停止`})
@@ -393,16 +436,21 @@ export class LiveFollow {
     t.endedBy=t.reason==="end"?limit:t.reason
     clearTimeout(t.recordTimer);if(t.recordQueue)t.recordQueue.length=0
     t.reader?.lifetime.removeEventListener("abort",t.onReader);t.instance?.close();t.instance=null;t.reader=null;t.readerLife?.abort()
-    if(t.tracker){t.trackStats={...t.tracker.stats};t.tracker.reset()}
+    if(t.tracker){
+      t.trackStats=t.extended?t.tracker.report():{...t.tracker.stats}
+      if(t.extended){t.trackStats.relabelPending=false;t.trackStats.pendingSlots=[]}
+      t.tracker.reset()
+    }
     t.records?.close()
     t.scene?.clear()
     if(t.viewPin){t.viewPin.signal.removeEventListener("abort",t.onChange);t.viewPin.release();t.viewPin=null}
     if(t.rule){t.rule.signal.removeEventListener("abort",t.onChange);t.rule.release()}
     const label=t.reason==="end"?(limit==="budget"?"帧预算用完":"时间到"):endReason(t)
     const records=t.records?.counts
-    this.lastSummary={expires:now()+60000,text:
+    t.historyUntil=now()+60000
+    this.lastSummary={root:t.root,epoch:t.id,pid:t.pid,birth:t.birth,expires:t.historyUntil,text:
       `上次观察已结束 · ${label} · ${t.elapsedMs} ms，${t.processed??0} 帧，跳过 ${t.skipped??0} 次。`+
-      (records?`同窗记录相符 ${records.matched} 帧，证据不足 ${records.missing}，歧义 ${records.ambiguous}，过期 ${records.stale}，变更 ${records.changed}。`:"")}
+      (records?`同窗记录相符 ${records.matched} 帧，证据不足 ${records.missing}，歧义 ${records.ambiguous}，过期 ${records.stale}，变更 ${records.changed}。`:"")+segmentCounts(t).map(s=>"\n"+s).join("")}
     t.seed=null;t.ocrLife?.abort()
     const canRecall=t.reason==="end"&&t.latest?.acquired===t.newest&&t.memo&&t.visible===t.terms?.length&&!t.again
     if(!canRecall)t.memo=null
@@ -432,19 +480,48 @@ export class LiveFollow {
     this.learning?.pending.reject(Error(text("selection")))
     this.selection=null
     const t=this.current;if(!t)return
-    this.finish(t,"cancelled");t.memo=null;clearTimeout(t.timer);this.current=null
+    this.finish(t,"cancelled");t.memo=null;clearTimeout(t.timer);this.current=null;this.lastSummary=null
   }
   async close(){this.drop();await Promise.all([...this.children])}
   async arm(raw,signal,pin){
     if(this.learning)throw Error("正在保存示范，请稍后重试。")
+    if(!pin&&/^follow review(?: |$)/.test(raw)){
+      const match=/^follow review(?: slot=([1-8]))?$/.exec(raw)
+      if(!match)throw Error("用法：/pulse follow review 或 /pulse follow review slot=2。只读本轮同貌观察的历史。")
+      const t=this.current
+      if(!t?.extended||!await this.checkScope(t)||!this.valid(t)||t.done&&now()>=t.historyUntil)throw Error("没有可复盘的同貌观察。请先开启 follow tracks … recover；原窗口内结束后最多保留 60 秒，撤销即清除。")
+      signal.throwIfAborted()
+      return reviewTracks(t.trackStats??t.tracker.report(),match[1]?Number(match[1]):null,t.done?endReason(t):null)
+    }
+    if(!pin&&/^follow regroup(?: |$)/.test(raw)){
+      const match=/^follow regroup(?: ([1-8](?:,[1-8]){0,7}))?$/.exec(raw)
+      if(!match)throw Error("用法：/pulse follow regroup 1,2（仅失联项），或 /pulse follow regroup（整组）。")
+      const slots=match[1]?.split(",").map(Number)??null
+      const t=this.current
+      if(!t?.extended||!t.processed||t.done||!await this.checkScope(t))throw Error("请先在已选窗口开启 follow tracks … recover。")
+      signal.throwIfAborted()
+      if(t.marked)throw Error("当前按同窗记录核对，不能更换原标记。请等待原目标重现，或停止后重新选择。")
+      if(t!==this.current||t.done||!this.valid(t)||now()-t.origin>=t.duration||freshness(t)||t.tracker.rebase)throw Error("本次已结束、画面已过期或正在重编，请先查看 /pulse stats。")
+      if(!t.latest||t.latest.acquired!==t.newest)throw Error("正在核对新画面，旧位置已撤销。请等本帧读回后重编。")
+      if(t.latest.targets.some(r=>r.evidence==="edge"||r.evidence==="overflow"))throw Error("当前画面存在触边或过多候选，请先让所有目标完整进入画面。")
+      if(!t.tracker.requestRebase(slots))throw Error("请只列出当前全部撤框项的槽位，不要重复编号。用 /pulse stats 查看状态，或去掉编号重新分配整组。")
+      t.rebaseAt=now();t.caption=slots?`等候 ${slots.join("、")} 号重新分离`:"整组重编中 · 暂停旧位置"
+      if(t.latest){
+        const targets=t.latest.targets.map(row=>slots&&!slots.includes(row.slot)?row:{...row,state:"ambiguous",evidence:"regroup",region:null})
+        t.visible=targets.filter(r=>r.region).length
+        t.latest={...t.latest,status:t.visible?"following":"searching",reason:t.visible?"match":"uncertain",targets,region:null}
+      }
+      this.session.app.send({kind:"follow-regroup",id:t.id,source:t.source,...(slots?{slots}:{})})
+      return (slots?`仅重编 ${slots.join("、")} 号，其他轨迹继续独立核对。`:"已撤销整组旧位置。")+"5 秒内等分离且连续三帧相符，按从左到右分配新代次，不继承身份或延长观察。"
+    }
     const views=pin?.views
     const find=views?{seconds:pin.seconds,terms:pin.objects}:pin?ruleInput(pin):parseFlash(raw)??parseTracks(raw)??parseFast(raw)??parseFind(raw),prior=this.current
     if(find?.again&&(!this.valid(prior)||!prior?.done||!prior.memo||now()>=prior.recallUntil))
       throw Error("没有有效的同窗外观记录。请先用 /pulse follow find 查找色形目标，正常结束后 60 秒内复查。")
     const memory=find?.again?prior.memo:null
     const terms=find?.again?prior.terms:find?.terms
-    const match=/^follow(?: (uia|visual))?(?: ([0-9]{1,4},[0-9]{1,4},[0-9]{1,4},[0-9]{1,4}))?(?: seconds=([1-9][0-9]?))?$/.exec(raw)
-    const visual=!!find||match?.[1]==="visual",seconds=find?.seconds??Number(match?.[3]??(visual?12:4))
+    const match=/^follow(?: (uia|visual|recover))?(?: ([0-9]{1,4},[0-9]{1,4},[0-9]{1,4},[0-9]{1,4}))?(?: seconds=([1-9][0-9]{0,2}))?$/.exec(raw)
+    const recover=match?.[1]==="recover",visual=!!find||recover||match?.[1]==="visual",seconds=find?.seconds??Number(match?.[3]??(visual?12:4))
     const picked=this.selection
     const region=find?[0,0,1000,1000]:match?.[2]?.split(",").map(Number)??(visual&&picked?.id===this.session.bus.epoch&&picked.expires>now()?picked.region:null)
     const area=rect.safeParse(region)
@@ -452,18 +529,18 @@ export class LiveFollow {
     if(find&&!this.session.bus.binding)throw Error("请先选窗并点「仅预览所选窗口」，然后再按描述查找。")
     if(visual&&!this.session.bus.binding)throw Error("请先选窗并点「仅预览所选窗口」，再在预览图拖框。")
     if(visual&&!region)throw Error("请在所选窗口的预览图上拖框，20 秒内再输入 /pulse follow visual，或追加左,上,右,下千分坐标。")
-    if((!find&&!match)||!area.success||(!visual&&match?.[3])||seconds<4||seconds>60)throw Error("用法：/pulse follow [uia] 左,上,右,下，或 /pulse follow visual [左,上,右,下] [seconds=4–60]。客户区千分坐标，例：/pulse follow visual 130,333,280,555。")
+    if((!find&&!match)||!area.success||(!visual&&match?.[3])||!Number.isInteger(seconds)||seconds<4||seconds>(find?.extended?maximumTrackSeconds:recover||views&&pin.objects?maxSceneSeconds:60))throw Error("用法：/pulse follow [uia] 左,上,右,下，或 /pulse follow visual [左,上,右,下] [seconds=4–60]。/pulse follow recover [左,上,右,下] [seconds=4–300] 只报告外观候选。客户区千分坐标，例：/pulse follow visual 130,333,280,555。")
     const {bus,life,app}=this.session
     if(!app||!bus.binding||life.signal.aborted)throw Error("请先在采样面板选窗并点「仅预览所选窗口」。")
     if(this.current&&!this.current.done)throw Error("正在观察。请待本段结束，或先 /pulse stop。")
     const even=!!(pin?.objects&&pin.even)
     this.drop(even);this.lastSummary=null;signal.throwIfAborted()
-    const t=this.current={...bus.binding,id:bus.epoch,source:randomUUID(),requestAt:now(),hz:find?.hz,flash:find?.flash,area:find?.area,appearances:0,conflicts:0,adaptive:!!find?.adaptive,region:area.data,terms,again:!!memory,phrase:terms?.find(q=>q.text)?.text,pickId:!find&&visual&&!match[2]?picked.pickId:null,uia:match?.[1]==="uia",visual,seconds,duration:1000*seconds,limit:(find?.flash?(["event","direct","rapid"].includes(find.flash)?120:60):find?.hz??12)*seconds,last:-1,newest:-1,
-      tracker:find?.count?new VisualTracks(find.count):null,switchCount:0,limited:0,counts:{15:0,30:0,60:0},
+    const t=this.current={recover,...bus.binding,id:bus.epoch,source:randomUUID(),requestAt:now(),hz:find?.hz,flash:find?.flash,area:find?.area,appearances:0,conflicts:0,adaptive:!!find?.adaptive,region:area.data,terms,again:!!memory,phrase:terms?.find(q=>q.text)?.text,pickId:!find&&visual&&!match[2]?picked.pickId:null,uia:match?.[1]==="uia",visual,seconds,duration:1000*seconds,limit:(find?.flash?(["event","direct","rapid"].includes(find.flash)?120:60):find?.hz??12)*seconds,last:-1,newest:-1,
+      extended:!!find?.extended,marked:!!find?.marked,tracker:find?.extended?new RecoveryTracks(find.count,{marked:!!find.marked,auto:!!find.auto}):find?.count?new VisualTracks(find.count):null,switchCount:0,limited:0,counts:{15:0,30:0,60:0},
       started:Promise.withResolvers(),received:0,skipped:0,processed:0,segments:0,paused:0}
     if(views){
       t.viewPin=pin;t.viewCount=views.length;t.reported=t.twins=t.adjusted=0
-      if(pin.objects){t.scene=new SceneMemory(pin.objects,pin.condition);t.even=even}
+      if(pin.objects){t.scene=new SceneMemory(pin.objects,pin.condition,seconds);t.even=even}
       t.onChange=()=>{if(this.current===t){this.finish(t,"ruleChanged");this.drop()}}
       pin.signal.addEventListener("abort",t.onChange,{once:true})
     }else if(pin){
@@ -510,7 +587,7 @@ export class LiveFollow {
       }else if(t.hz){
         t.sent=true
         app.send({kind:"follow-start",id:t.id,source:t.source,birth:t.birth,visual:true,uia:false,find:true,region:t.region,
-          seconds,hz:t.hz,adaptive:t.adaptive,...(t.tracker?{tracks:true,colors:[terms[0].color],shapes:[terms[0].shape]}:{colors:terms.map(q=>q.color),shapes:terms.map(q=>q.shape)})})
+          seconds,hz:t.hz,adaptive:t.adaptive,...(t.tracker?{tracks:true,...(t.extended?{longTracks:true,...(t.marked?{trackUia:true}:{})}:{}),colors:[terms[0].color],shapes:[terms[0].shape]}:{colors:terms.map(q=>q.color),shapes:terms.map(q=>q.shape)})})
       }else{
         const warm=t.even?this.takeWarm(t):null;t.primed=!!warm
         const p=t.child=warm??spawn("python.exe",["-I","-B","-u",t.scene?sceneScript:views?viewScript:terms?finder:script],{windowsHide:true,timeout:t.duration+5000})
@@ -518,18 +595,22 @@ export class LiveFollow {
         p.on("error",failed);p.stdin.on("error",failed);p.stderr.resume()
         const output=createInterface({input:p.stdout,crlfDelay:Infinity});output.on("line",l=>this.accept(t,l))
         p.once("close",()=>{output.close();failed();this.children.delete(closed.promise);closed.resolve()})
-        const request=t.scene?{views,seconds,groups:pin.objects.map(o=>o.views.length)}:views?{views,seconds}:terms?{queries:terms.map(q=>q.text?{glyph:true}:q),previous:memory}:{region:t.region,uia:t.uia,visual,seconds}
+        const request=t.scene?{views,seconds,groups:pin.objects.map(o=>o.views.length)}:views?{views,seconds}:terms?{queries:terms.map(q=>q.text?{glyph:true}:q),previous:memory}:{region:t.region,uia:t.uia,visual,seconds,...(recover?{recover:true}:{})}
         p.stdin.write(JSON.stringify(request)+"\n")
       }
       await t.started.promise;signal.throwIfAborted()
       if(!this.valid(t)||t.done)throw Error(endReason(t))
       if(t.flash)return flashStart(t)
-      if(t.scene)return `已开始观察 ${t.terms.map((t,i)=>`${i+1} 号 ${t.name}`).join("、")}，最多 ${seconds} 秒。${seconds>12?"长遮挡后只作为新片段，不延续旧身份。":""}${t.even?`匀帧 12 档 · ${t.primed?"已用预热":"冷启动"}。`:""}${t.scene.time.rule?`时间条件：${eventText(t.scene.time.rule,t.terms.map(x=>x.name))}。满足时在面板提醒。`:""}${t.records?"已要求匹配同窗记录。缺证据撤框，实例变化终止本轮。":"虚线表示外观候选。仅见局部或位置争用时撤框。"}/pulse stats 查看，Esc 或 /pulse stop 停止。`
+      if(t.scene)return `已开始观察 ${t.terms.map((t,i)=>`${i+1} 号 ${t.name}`).join("、")}，最多 ${seconds} 秒。${seconds>60?"每 30 秒分段汇总有框和撤框帧。":""}${seconds>12?"长遮挡后只作为新片段，不延续旧身份。":""}${t.even?`匀帧 12 档 · ${t.primed?"已用预热":"冷启动"}。`:""}${t.scene.time.rule?`时间条件：${eventText(t.scene.time.rule,t.terms.map(x=>x.name))}。满足时在面板提醒。`:""}${t.records?"已要求匹配同窗记录。缺证据撤框，实例变化终止本轮。":"虚线表示外观候选。仅见局部或位置争用时撤框。"}/pulse stats 查看，Esc 或 /pulse stop 停止。`
       if(t.viewCount)return `已加载 ${t.viewCount} 个视图，观察 ${t.seconds} 秒。两帧匹配后显示虚线候选；多个位置或遮挡时撤框。2.5 秒无匹配即停。/pulse stats 查看，Esc 或 /pulse stop 停止。`
       if(t.adaptive)return `已开始 ${seconds} 秒自适应查找，按描述顺序观察 ${terms.length} 个目标。静止时降至 15 档，移动时最高 60 档，忙时限速。仅看外观，虚线为未确认候选。/pulse stats 查实际反馈；面板 Esc 或 /pulse stop 停止。`
+      if(t.extended)return `同貌观察 · ${terms.length} 个目标，最多 ${seconds} 秒，${t.hz} 档。`+
+        (t.tracker.auto?"纯视觉自适应。混淆或超时后 30 秒内，完整分离且稳定五帧并满 100 毫秒才按左右顺序另编候选，不继承旧身份。":t.marked?"已选择同窗标记双读。失联后用原标记和三个分离画面复核，换件即停。":"失联撤框；唯一外观最多重找 4 秒。分开后可用 /pulse follow regroup 1,2 仅重编撤框项，或不写编号整组重编。")+
+        "编号为代次:槽位。/pulse follow review 可看历史，身份未认证。Esc 或 /pulse stop 停止。"
       if(t.tracker)return `首帧已编号：${terms.length} 个，${seconds} 秒，${t.hz} 档。按首帧从左到右编号。虚线为重现候选，合并或不确定时不报位置。仅看外观，不能证明身份。Esc 或 /pulse stop 停止。`
       if(t.hz)return `快速查找已开始：${terms.length} 个目标，${seconds} 秒，上限 ${t.hz} 帧/秒，仅看外观，不读 UIA。快速模式不能用 again 续查，虚线为未确认候选。面板 Esc 或 /pulse stop 停止，/pulse stats 查实际反馈。`
       if(terms)return `开始 ${seconds} 秒纯视觉${memory?"复查":"查找"}，${terms.length===1?"编号 1":`按描述顺序编号 1–${terms.length}`}，不查 UIA。${t.phrase?"用本机 OCR 定位文字，随后只跟踪字形。":""}失联撤框，金色虚线是未核实身份的外观候选。Esc 或 /pulse stop 停止，pulse_follow 只读。`
+      if(recover)return `已开始 ${seconds} 秒外观重找。三帧确认，失配时撤框，重现另计新段。不能识别身份或点击。Esc 或 /pulse stop 停止。`
       return `开始 ${seconds} 秒只读跟随，客户区选框 ${t.region.join(",")}。${visual?"只看画面，不查 UIA；失联时可重找相似图案并另起候选段，不能证明身份":t.uia?"按同窗 UIA 记录与外观复核，遮挡后仅在两者一致时另开新段":"仅按外观，失联后停止"}。面板内 Esc 或 /pulse stop 停止。模型可用 pulse_follow 查询候选或结束原因，不发送画面或控件内容。结束后约 60 秒内可查摘要，不能获取旧位置。`
     }catch(e){abort();throw e}finally{signal.removeEventListener("abort",abort)}
   }
@@ -543,30 +624,40 @@ export class LiveFollow {
   finalSummary(){
     const value=this.lastSummary
     if(!value)return ""
+    const {bus,life}=this.session
+    if(life.signal.aborted||!value.root||bus.epoch!==value.epoch||bus.binding?.pid!==value.pid||bus.binding?.birth!==value.birth){this.lastSummary=null;return ""}
     if(value.expires<=now()){this.lastSummary=null;return ""}
     return value.text
   }
   async checkedSummary(){
     const t=this.current
-    if(!t)return this.finalSummary()
-    if(!await this.checkScope(t)||!this.valid(t))return this.finalSummary()
+    if(!t){
+      const cached=this.lastSummary
+      if(!cached||!this.finalSummary())return ""
+      const scope=await this.scope().catch(()=>null)
+      if(scope!==cached.root||cached!==this.lastSummary||this.current){if(cached===this.lastSummary)this.lastSummary=null;return ""}
+      return this.finalSummary()
+    }
+    if(!await this.checkScope(t)||!this.valid(t)||t.done&&now()>=t.historyUntil)return ""
     return this.summary()
   }
   async read(signal){
     const t=this.current;if(!this.valid(t)||!t.root)return empty()
     if(!await this.checkScope(t))return empty()
     signal.throwIfAborted()
-    if(!this.valid(t))return empty()
+    if(!this.valid(t)||t.done&&now()>=t.historyUntil)return empty()
     if(t.flash)return flashReport(t)
     const data=t.latest,age=data?now()-data.acquired:Infinity,superseded=t.visual&&data&&data.acquired<t.newest
     const valid=age>=0&&age<(t.visual?120:190)&&!superseded&&!t.done
     const status=t.done?(t.reason==="end"?"ended":"stopped"):freshness(t)??(!data||superseded?"waiting":valid?data.status:"stale")
-    return {status,reason:t.done?t.reason:valid?data.reason:status,uia:t.uia,ageMs:valid?Math.round(age):null,
-      ...(t.visual?{mode:t.scene?"scene":t.viewCount?"views":t.tracker?"tracks":t.hz?"fast":t.terms?"find":"visual",limitSeconds:t.seconds,scale:valid?data.scale??null:null,switches:t.switches??0,elapsedMs:t.elapsedMs??null,endedBy:t.endedBy??null,appearanceOnly:true}:{}),
+    return {status,reason:t.done?t.reason:valid?data.reason:status,uia:t.uia||!!t.marked,ageMs:valid?Math.round(age):null,
+      ...(t.visual?{mode:t.recover?"recover":t.scene?"scene":t.viewCount?"views":t.tracker?"tracks":t.hz?"fast":t.terms?"find":"visual",limitSeconds:t.seconds,scale:valid?data.scale??null:null,switches:t.switches??0,elapsedMs:t.elapsedMs??null,endedBy:t.endedBy??null,appearanceOnly:!t.marked}:{}),
       ...(t.scene?{scene:{...t.scene.describe(valid?data:null),...(t.records?{records:t.records.report(valid?data.recordState:null)}:{})},...(t.even?{scenePace:"even",preheated:!!t.primed}:{})}:{}),
       ...(t.viewCount&&!t.scene?{appearance:{count:t.viewCount,reported:t.reported,ambiguous:t.twins,updates:t.adjusted,
         view:valid?data.view:null,angle:valid?data.angle:null,ratio:valid?data.ratio:null}}:{}),
-      ...(t.tracker?{tracking:{...(t.trackStats??t.tracker.stats)}}:{}),
+      ...(t.extended&&valid&&!t.tracker.rebase&&t.tracker.relative?.length?{relativeMotion:t.tracker.relative.map(row=>({...row,
+        slots:[...row.slots],tracks:[...row.tracks]}))}:{}),
+      ...(t.tracker?{tracking:t.extended?(t.trackStats?structuredClone(t.trackStats):t.tracker.report()):{...(t.trackStats??t.tracker.stats)}}:{}),
       ...(t.hz?{requestedHz:t.hz,budget:t.limit,received:t.received,feedbackHz:this.rate(t)}:{}),
       ...(t.adaptive?{adaptive:true,scheduledHz:valid?t.pacing?.rate??null:null,paceReason:valid?t.pacing?.reason??null:null,
         paceCounts:{...t.counts},paceSwitches:t.switchCount,loadLimited:t.limited}:{}),
@@ -574,14 +665,14 @@ export class LiveFollow {
         summary:(t.tracks??[]).map(item=>({...item})),
         rechecked:t.again,canRecheck:!!t.memo&&t.done===true&&t.recallUntil>now(),localText:!!t.phrase}:{}),
       frames:t.processed,skipped:t.skipped,segments:t.segments,paused:t.paused,region:valid?data.region:null,
-      actionable:false,identityVerified:false,notice:t.records?"仅在本帧完整外观与应用记录一致时提供候选。应用证据不是身份认证，不授权操作。":"最近一次窗口观察，区域为千分坐标。失联期间无位置，恢复另计，不能核实身份或执行。"}
+      actionable:false,identityVerified:false,notice:t.marked?"只给出本帧画面与两次同窗标记相符的候选。无身份或点击许可。":t.records?"仅在本帧完整外观与应用记录一致时提供候选。应用证据不是身份认证，不授权操作。":"最近一次窗口观察，区域为千分坐标。失联期间无位置，恢复另计，不能核实身份或执行。"}
   }
   rate(t){
     const elapsed=t.done&&t.reason==="end"?t.duration:t.done?t.elapsedMs:now()-t.origin
     return elapsed>=250?Math.round(Math.min(t.hz,t.processed*1000/elapsed)*10)/10:null
   }
   summary(){
-    const t=this.current;if(!this.valid(t))return this.finalSummary()
+    const t=this.current;if(!this.valid(t)||t.done&&now()>=t.historyUntil)return ""
     if(t.flash)return flashText(t,t.done&&t.reason==="end"?(t.endedBy==="budget"?"帧预算用完":"时间到"):endReason(t))
     const why=freshness(t)
     if(t.hz){
@@ -592,6 +683,13 @@ export class LiveFollow {
         const avg=rate===null?"平均反馈计算中":`平均反馈 ${rate} 次/秒`
         return `快速查找 · ${label} · 自动调速 · 切换 ${t.switchCount} 次 · 限速建议 ${t.limited} 次 · 已反馈 ${t.processed} 帧（全程上限 ${t.limit}） · ${avg}${visible?" · "+visible:""}`
       }
+      if(t.extended){
+        const q=t.trackStats??t.tracker.report()
+        const slots=q.slots.map(r=>`${badgeName(r)} 可见 ${r.visible} 帧，撤框 ${r.withheld} 帧`).join("；")
+        return [`同貌跟踪 · ${label} · 反馈 ${t.processed} 帧，${q.mode==="uia-records"?"原标记候选 "+q.recordRecoveries:"长遮挡候选 "+q.longRecoveries} 次`,
+          slots,`重编 ${q.renumbered} 次（部分 ${q.partialRegroups} 次），超时 ${q.regroupTimeouts} 次。身份未核验。`,
+          describeMotion(q.motion),"/pulse follow review 查分代记录。以下为最近十个 30 秒窗口。",...segmentCounts(t)].join("\n")
+      }
       if(t.tracker){const q=t.trackStats??t.tracker.stats;return `同色轨迹 · ${label} · ${t.processed} 帧 · 候选恢复 ${q.recovered} 次 · 未报位置 ${q.unknown} 次（逐目标逐帧） · ${visible||"暂无位置"} · 仅看外观`}
       const pace=`上限 ${t.hz} 帧/秒`
       return `快速查找 · ${label} · ${pace} · 反馈 ${t.processed}/${t.limit} 帧${rate===null?"":` · ${rate} 次/秒`}${visible?" · "+visible:""}`
@@ -600,7 +698,8 @@ export class LiveFollow {
       const info=t.scene.describe(null)
       const recent=info.time.history.events.slice(-6).map(e=>recentEvent(e,t.terms.map(x=>x.name))).join("、")
       const visible=t.done?endReason(t):why?text(why):t.latest?.acquired===t.newest&&t.latest?t.caption:"等待当前画面"
-      return [`多对象 · ${visible} · ${t.processed} 帧`,...(t.records?[`记录相符 ${t.records.counts.matched} 帧 · 证据不足 ${t.records.counts.missing} · 歧义 ${t.records.counts.ambiguous} · 过期 ${t.records.counts.stale} · 变更 ${t.records.counts.changed}`]:[]),...info.history.map((q,i)=>`${q.name}：有框 ${t.tracks?.[i]?.visible??0}，局部 ${q.partial}，竞争 ${q.conflicts}，换外观 ${q.changes}`),...info.advice,`事件提醒 ${info.time.history.alerts} 次 · 近期 ${recent||"暂无"}`].join("\n")
+      const periods=segmentCounts(t)
+      return [`多对象 · ${visible} · ${t.processed} 帧`,...periods,...(t.records?[`记录相符 ${t.records.counts.matched} 帧 · 证据不足 ${t.records.counts.missing} · 歧义 ${t.records.counts.ambiguous} · 过期 ${t.records.counts.stale} · 变更 ${t.records.counts.changed}`]:[]),...info.history.map((q,i)=>`${q.name}：有框 ${t.tracks?.[i]?.visible??0}，局部 ${q.partial}，竞争 ${q.conflicts}，换外观 ${q.changes}`),...info.advice,`事件提醒 ${info.time.history.alerts} 次 · 近期 ${recent||"暂无"}`].join("\n")
     }
     if(t.viewCount)return `外观视图 ${t.viewCount} 个 · ${t.done?endReason(t):why?text(why):t.latest?.acquired!==t.newest?"等待新帧":t.latest?.region?"外观候选，身份未知":"暂不报位置"} · ${t.processed} 帧 · 给框 ${t.reported} 次 · 竞争 ${t.twins} 次 · 临时校准 ${t.adjusted} 次`
     if(!why&&t.visual&&t.latest&&t.latest.acquired<t.newest)return "实时跟随 · 正在核对新画面，暂无位置"
@@ -613,7 +712,7 @@ export class LiveFollow {
 }
 
 export function followTool(find){
-  return {name:"pulse_follow",description:"Read a user-started observation. /pulse flash 红色圆形 reports historical appearances only; /pulse react reports counts only. source=direct or rapid supports an optional area in client thousandths. No capture, app writes or click permission. /pulse follow find 蓝色方块、红色圆形 [seconds=N] shows up to 4 numbered targets; only active targets have positions. Same hue: /pulse follow tracks 红色方块 count=2 (2..4); only measured frames, no identity or actions. Optional /pulse follow fast with distinct colors, fps=auto for 15/30/60 target rates: stats report actual feedbackHz, no identity or actions. User /pulse follow scene A=key,alternate B=key [records=NAME] [pace=even] associates 2 to 4 objects; targets and scene.relations need fresh same-frame evidence. scene.time.current needs fresh evidence. scene.time.history includes at most 64 historical changes and alerts. scene.history and advice are historical. Optional scene.records reports per-frame corroboration, never authorization. Saved views: /pulse follow views key[,key] after preview; only appearance candidates. Visual (no UIA): drag on preview, /pulse follow visual [seconds=4..60]. A reappearance is a new candidate. Strict: /pulse follow [uia] left,top,right,bottom (0..1000).",
+  return {name:"pulse_follow",description:"Read a user-started observation. /pulse flash 红色圆形 reports historical appearances only; /pulse react reports counts only. source=direct or rapid supports an optional area in client thousandths. No capture, app writes or click permission. /pulse follow find 蓝色方块、红色圆形 [seconds=N] shows up to 8 numbered targets; only active targets have positions. Same hue: /pulse follow tracks 红色方块 count=2 (2..8); recover [uia|auto] before fps/seconds extends to 1800 s; auto may reseed lost slots as a new generation after 5 disjoint frames and 100 ms; uia requires native record markers, no fallback. User follow regroup [1,2] relabels all or only withheld slots. Labels are generation:slot. follow review [slot=N] reports history. relativeMotion is same-frame only; tracking.relations/events/windows are historical; motion is measured on accepted consecutive observations only, no forecast boxes, identity or actions. Optional /pulse follow fast with distinct colors, fps=auto for 15/30/60 target rates: stats report actual feedbackHz, no identity or actions. User /pulse follow scene A=key,alternate B=key [records=NAME] [pace=even] [seconds=4..300] associates 2 to 8 objects; targets and scene.relations need fresh same-frame evidence. scene.time.current needs fresh evidence. scene.time.history includes at most 64 historical changes and alerts. scene.history, scene.windows (30s frame counts for durations over 60s) and advice are historical. Optional scene.records reports per-frame corroboration, never authorization. Saved views: /pulse follow views key[,key] after preview; only appearance candidates. Visual (no UIA): drag on preview, /pulse follow visual [seconds=4..60]. A reappearance is a new candidate. Optional /pulse follow recover [seconds=4..300] requires three matches. Strict: /pulse follow [uia] left,top,right,bottom (0..1000).",
     parameters:{type:"object",additionalProperties:false,properties:{}},output:{schema:{type:"object"},render:(_,v)=>[{type:"text",text:JSON.stringify(v)}]},
     async execute(input,{agent,signal}){
       if(!input||Array.isArray(input)||typeof input!=="object"||Object.keys(input).length)throw Error("只能读取现有跟随，不能从模型发起或更改选窗。")

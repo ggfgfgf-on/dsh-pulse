@@ -1,8 +1,8 @@
 {
  "name": "dsh-pulse",
- "version": "0.3.0-preview.12",
+ "version": "0.3.0-beta.30",
  "private": true,
- "description": "Pulse for DSH on Windows — free for personal non-commercial use; separate commercial license required.",
+ "description": "Pulse for DSH on Windows — free for personal and internal business use. Commercial integration, cross-project code reuse and redistribution require prior written permission.",
  "type": "module",
  "engines": {
   "dsh": "^0.3.0-rc.2",
@@ -12,6 +12,7 @@
   ".": "./index.js",
   "./chat-audio": "./authoring/sense/chat-audio.js",
   "./business": "./authoring/business.js",
+  "./browser": "./authoring/browser.js",
   "./field": "./authoring/field.js",
   "./icon": "./icon.svg",
   "./locale/*.json": "./locale/*.json",
@@ -42,7 +43,11 @@
   "LICENSE",
   "COMMERCIAL.md",
   "PROGRESS.zh.md",
+  "RELEASES.zh.md",
+  "WHITEPAPER.zh.md",
   "experiments",
+  "!experiments/road-replay/**",
+  "!experiments/table-transfer/**",
   "MODELS.zh.md",
   "RESEARCH.md"
  ],
@@ -64,7 +69,7 @@
   "test:batch-clocks": "node experiments/batch-clocks.mjs",
   "bench:predict": "node experiments/predict.mjs",
   "bench:predict:holdout": "node experiments/predict.mjs --holdout",
-  "test:field": "node --no-warnings --test --test-concurrency=1 test/business.test.js test/field.test.js test/delivery-session.test.js",
+  "test:field": "node --no-warnings --test --test-concurrency=1 test/business.test.js test/field.test.js test/delivery-session.test.js test/clock-probe.test.js test/front-evidence.test.js test/visual-scene.test.js test/scene-clock.test.js test/scene-records.test.js",
   "test:office-fixture": "python -I -B experiments/office/audit.py --isolated-office"
  },
  "dsh": {

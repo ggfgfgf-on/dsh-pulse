@@ -52,8 +52,8 @@ const MAX_STEP=180,PAUSE=420,ORDER=1100,EDGE=8
 const objectName=z.string().regex(/^[a-zA-Z\u4e00-\u9fff][a-zA-Z0-9_\u4e00-\u9fff-]{0,15}$/)
 const coordinate=z.number().int().min(0).max(1000)
 const point=z.union([z.tuple([coordinate,coordinate]),z.literal("partial"),z.literal("conflict"),z.null()])
-export const eventProbe=z.strictObject({action:z.literal("eventProbe"),names:z.array(objectName).min(2).max(4).refine(v=>new Set(v).size===v.length),condition:z.string().min(1).max(180),
-  frames:z.array(z.strictObject({ms:z.number().min(0).max(12000),points:z.array(point).min(2).max(4),gap:z.boolean().optional()})).max(144).optional()})
+export const eventProbe=z.strictObject({action:z.literal("eventProbe"),names:z.array(objectName).min(2).max(8).refine(v=>new Set(v).size===v.length),condition:z.string().min(1).max(180),
+  frames:z.array(z.strictObject({ms:z.number().min(0).max(12000),points:z.array(point).min(2).max(8),gap:z.boolean().optional()})).max(144).optional()})
 
 function trend(samples){
   if(samples.length<3||samples.at(-1).ms-samples[0].ms<120)return "unknown"

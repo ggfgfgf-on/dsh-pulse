@@ -1,16 +1,76 @@
 # Pulse for Windows
 
-在 DeepSeek Harness（DSH）里输入 `/pulse`，打开本地面板。可以先预览窗口、读取可见内容、跟随图形，或在确认后进行受支持的控件操作。
+**0.3.0 Beta 30 · 说目标，让模型按需接入窗口。** 例如：“用 Pulse 观察订单窗口，找到状态变化时告诉我，先不要操作。”模型可在本机发起选窗请求。一次勾选所需窗口后，模型可以在授权期内选窗、取图、标定、检查并提交程序；每组输入仍需核对。简洁任务视图可单独暂停、查看结果或切回手工面板。也可用 `/pulse flow` →「共享给模型」→「授权程序窗口组」。[使用指南](GUIDE.zh.md#本地程序)
 
-**个人非商业使用免费，商业使用须另行书面授权。** 本项目保留版权，源码可查阅，不采用允许自由商用的开源许可证。详见 [许可协议](LICENSE) 和 [商业授权](COMMERCIAL.md)。
+**个人使用、企业及其他组织内部办公免费，可批量部署。** 员工可以用 Pulse 处理公司业务，也可以向客户交付收费的报表、文档等独立工作成果。无需购买席位或申请激活。
 
-所有用户下载同一份程序。个人非商业使用无需登记或激活。取得书面商业许可后，按双方约定的范围使用。
+**商业插件集成、将受保护的源码复用到其他项目、对外再分发，均须事先取得书面授权。** 改名、改界面或保留署名不等于获准复用。源码可查阅，版权归原权利人。详见 [使用许可 2.0（含适用版本）](LICENSE) 和 [企业办公与授权示例](COMMERCIAL.md)。
 
-[下载 Windows 安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-preview.12/dsh-pulse-0.3.0-preview.12-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 Beta 30 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-beta.30/dsh-pulse-0.3.0-beta.30-windows-x64.zip) · [校验和与更新说明](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.30) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-**preview.12** · `/pulse handoff` 支持 3–12 列纯文本工作簿、只读历史恢复和保存时取消。`/pulse version` 查看已加载版本。[现场能力与试验条件](experiments/field/README.md)。
+**第一次使用**：将完整包解压到独立目录，在 DSH「插件 → 添加插件」选择里面的 `dsh-pulse`，用 `/pulse version` 核对 `0.3.0-beta.30`。输入 `/pulse`，在自己的测试窗口先点「仅预览所选窗口」。已有旧版请先看[切换步骤](RELEASES.zh.md#升级与回退)。
 
-已授权的结构化来源支持连续两读定位，场景跟踪可延长至 60 秒。`pulse_sense plan` 提供只读多步建议，不能代替应用回执。
+Beta 30 是预发布版。任务中断后，请先看原号下的操作记录。未确认的输入不能靠重发来验证。现场短测范围与正式版还缺的证据见[发布说明](RELEASES.zh.md#验证范围)。
+
+**按结果推进。** 可以说：“先看是否已经完成；如果未完成，只在看清当前是哪一步时执行已确认的操作。两个窗口的标志不一致就停。”模型可用多个候选区域处理布局差异，按状态选择已核对的分支。每个分支最多执行一次。[目标、纠错与交接](GUIDE.zh.md#按状态推进任务)
+
+**移动目标和跨窗任务。** 例如：“先确认来源窗口的状态，再检查目标窗口。两边对不上就停；目标移动时只重看尚未发出的移动。”模型按实际画面设置信号、结束条件和复看范围。语音已授权时可在本机问反馈和交接进度。[连续执行与纠错](GUIDE.zh.md#重新定位与交接复核)
+
+**连续任务。** 可以说：“按顺序观察这几个窗口，记录最近 20 次变化，结束后汇报，先不要操作。”模型按任务选择观察时间、采样节奏和结束条件。需要输入时会列出时间、范围和次数供核对。画面帧数不会单独截断任务；共享到期或反馈未确认会停下。明确选择等待重找时，冲突期间不输入，恢复唯一后可按已核对计划继续。会话已停时发“继续”查看，自动唤醒需另行勾选。[运行预算与续接](GUIDE.zh.md#运行预算与续接)
+
+一般操作用常规，短时响应可选快速反应，移动目标用跟随，只观察用监控。模型按授权画面标定。也可以输入 `/pulse` 打开手工面板。
+
+**需要连续观察、跨窗协作或纠错时**，告诉模型最终要看到什么。例如：“等 A 显示完成，再看 B 是否出现一条新记录。遇到两个候选先停。”模型选择采集方式、标定和编写条件。可以在本机逐段核对，检查每段使用的上一步变量，随时暂停。已核对的多段任务可按角色保存和迁移，每次换环境都要用新图重新绑定。[新版控制、核对与复用](GUIDE.zh.md#连续控制与路线复用)
+
+连续操作可等目标中心和图案稳定后再点。普通点击会独立取图复核；重要操作可要求每次重新取图。快速双帧复核默认关闭，仅限受信页面明确允许、本次已核对且不按住的稳定目标中心点击。窗口始终独立复看，点击后仍等待可见反馈。详见[性能与取图方式](GUIDE.zh.md#性能与取图方式)。
+
+页面提供方可把已授权的浏览器局部画面直接接到本机运行器。连续操作优先使用已授权页面直连或窗口。逐帧供图每张图另有工具往返，插件只给建议，由调用方核对并输入。模型可查询旧模板，重新取图、标定后再提议。需要连续跟随时，遇到遮挡或交叉会暂时不给出该目标的位置。[接入方式与限制](GUIDE.zh.md#浏览器局部画面)
+
+无标准控件时可直接共享画面，查找图案、比较两帧或另选区域时序。 在 `/pulse flow` 中选择窗口、读取控件，通过「共享给模型 → 现场推理」按目标生成方案。第一次用某款软件时，可先查找控件、预览入口，再逐项确认。可用已授权的 DOM 或应用 API 连续对照结果，在本机核对文件原文是否新出现，或为已有步骤查找新窗口的对应对象。外部业务需独立回执。第二模型及供应商、图片、语音和声画摘要均需单独选择，模型调用可能计费。详见[操作指南](GUIDE.zh.md)和[核验说明](VERIFY.zh.md)。
+
+输入 `/pulse flow`，选择窗口并读取控件。用「共享给模型」提供任务所需的控件；多窗补看、声音和画面操作都需单独选择。主模型可以按当前读数组织步骤，检查阻塞、预算和结果，并对可逆的状态更改提出补偿。画面序列可在多个固定位置滚动。面板会列出待核对的动作，按 Esc 停止后续派发。
+
+「本机数据 → 通用任务断点与经验」可分别保留四项进度，另行保存、载入或清除导航、动作反馈和状态操作草稿。`/pulse model pair` 可选择本机 CPU 双路采样，仅调整预览节拍。见[操作说明](GUIDE.zh.md)和[本地模型](MODELS.zh.md)。本版只做静态复审、编译及安装核对，实际效果待验收。
+
+`/pulse inbox` 打开本机待办收件箱。用 `/pulse flow` 读取它的输入框，把「登记待办」作为业务核验末步。核对五项内容后，程序用原操作号比对待办表、独立登记流水和再次读回。支持来源编号去重、加密草稿、查找和办结。登记只作用于本机，不发通知或提交外部系统。
+
+多行交接：在 `/pulse flow` 点「网页来源 / 示范」查看受控页。也可先点「示范路线」，按需逐次确认同站导航，再点「带回路线」。在清单开头连续添加 `A1<-web`、`A2<-web`，预演时按行列配对。逐项确认或选「网页 · 成组转填」。每个目标写入前都复读原网页，检测到变化就停止。
+
+多页取值：在 `/pulse flow` 勾选「加密保留余项」。第一页用 `A1<-web`，下一段首项用 `B2<-web:next`。完成当前段后点「继续换网页」，单独确认导航，再重新配对。原窗口及已填字段须仍可核对；未决只查原号。
+
+随后可转填 `B2<-A1`，末步按需选 `B5!save` 或 `C7!receipt`。打开另存和提交新路径分两次确认；业务核验须由应用提供独立来源。点「核对上次 / 任务记录」查看各阶段。
+
+清单为空时，底部仍可独立转填或核对业务。「本机数据」可备份单份技能、恢复为新名称或清理已结束记录。主模型和本机解析不一致时可比较后选择。
+
+在 `/pulse flow` 的「本机数据」点「批量备份、选择恢复与切版核对」，可以备份最多 32 份技能，按技能和版本恢复为独立名称。备份不含回执、断点和执行许可；切版核对与实际切换分开。详见[使用说明](GUIDE.zh.md)。
+
+本页字段名和应用标签不同，可在「任务描述」写 `A的收货城市填为上海；把A的收货城市转填到B的收货地区`，点「协作配对」。本机根据你已确认的标签调整排序；也可仅就未定字段查看候选并询问主模型。逐项核对后才进入只读预演。
+
+「动作示范」可逐页记录勾选字段、滚动方向、页签和末步按钮调用。切回起始页、重读控件再载入。出现原值偏差时，用「诊断余项偏差」比较并重排尚未派发的步骤。
+
+同色目标：`/pulse follow tracks 红色方块 count=3 recover fps=30 seconds=60`。冲突时撤框，`/pulse follow regroup 1,2` 可只重编失联槽位，`/pulse follow review slot=3` 查看对应历史。原生窗口有明确记录标记时可选 `recover uia` 同时核对。
+
+在 `/pulse flow` 的「改口与回看」选择尚未派发的固定文字、勾选或滑块，检查改动及后续转填。可用“先停一下，把城市改成南京”“取消勾选A的提醒”或“把音量调到四十”。可直接键入。已载入的技能可在匹配条件下把余项值更正合并到完整新版本。
+
+麦克风默认关闭。主动开麦后，普通听写和降回声模式均在本机识别前检查声音起点，先暂停后续动作。只有开启降回声才会读取系统声参考。缺参考、播放或疑似重叠时不采用相应语句。
+
+`/pulse listen web` 读取受控浏览器的可见同源链接和列表。`open/next/prev` 使用一次性编号，页面改变后重新读。`/pulse flow` 可在 A–Z 分组中选择窗口和父子弹窗，支持按页浏览单选列表、按操作号复核另存文件、重绑本机加密断点。
+
+跨页任务可在本地规划中写 `选中标签页A的配送；下一页：A的城市填为上海`。标签页选中后自动重读，下一页先预演，不能直接复用旧编号和授权。
+
+新增「续做剩余」：保留尚未派发的步骤；已核对或结果未知的步骤不自动重放。复选框、单选项、标签页、列表项和滑块可指定目标状态，须在本机逐步确认。
+
+**示范与纠错** · 「开始示范」勾选输入框，出现记录后再演示下一步。同批可排顺序，重填同一输入框也能保留。点「版本与改绑」可选最近五版，或把字段指向其他窗口的同类控件。
+
+使用 `/pulse version` 核对实际版本。复核期间改写或替换工作簿会撤销旧勾选。`/pulse listen sources` 可查独立校时入口。[现场能力与试验条件](experiments/field/README.md)。
+
+结构观察按可用时间安排复读。给出语义候选前，最近两次读取均须有效；停止或读取失败时会拒绝结果。可用[隔离 Excel 工作表](experiments/sheet-labels/README.zh.md)复验。
+
+`/pulse follow recover [左,上,右,下] [seconds=4..300]` 仅重找外观，连续三帧确认。`/pulse listen clock 来源甲 来源乙` 可选 1–4 个已注册时钟，加 `seconds=6` 查看时差、漂移和重新同步情况。
+
+`/pulse listen sources` 列出本会话可校时的来源。已打开的普通面板和收件箱可用 `/pulse listen clock local:panel local:inbox seconds=6 resync=each`。一路暂时中断时，其他来源继续；`/pulse listen clock-report` 查看共同末段。进程时差不是音画延迟。
+
+`/pulse follow scene` 多目标场景支持 4–300 秒。`pulse_sense planLive` 只在一次新的结构和文字授权中连读两次，重名或换件时不给出候选。建议不代替独立审批和业务回执。
 
 输入 `/pulse models` 查看 13 条手选路线和 2 种自动采样模式。`/pulse model auto` 只用亮度格；`/pulse model auto-rgb` 允许本机缩略图。自动模式未显示稳定的额外收益，默认关闭。参阅[配置与退出](MODELS.zh.md)。
 
@@ -18,13 +78,14 @@
 
 需要 Windows x64、交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或以上以及兼容 DSH。验证环境为 DSH 0.3.0-rc.2、Node 24。中文语音另需系统 zh-CN 桌面语音引擎；跟踪外部窗口里的复杂图案需要能通过 `python -I` 导入 NumPy 和 OpenCV。
 
-1. 在 [Pulse 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-preview.12) 下载以 `windows-x64.zip` 结尾的附件并完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎，GitHub 自动生成的 Source code 包需要自行安装依赖。
+1. 从 [Beta 30 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.30) 下载 `dsh-pulse-0.3.0-beta.30-windows-x64.zip`，对照页面的 SHA-256 后完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎。GitHub 自动生成的 Source code 包需要自行安装依赖。
 2. 在 DSH 的“插件 → 添加插件”中选择包含 `package.json` 的解压目录。使用本地链接期间保留该目录。
 3. 输入 `/pulse`。先选一个自己的测试窗口，点“仅预览所选窗口”。预览不需要 Python。安装视觉依赖后再尝试复杂图案跟踪。
 
 | 想做什么 | 命令 |
 |---|---|
 | 打开面板 | `/pulse` |
+| 多窗连续任务与进度 | `/pulse flow`、`/pulse flow status`、`/pulse flow stop` |
 | 只读看图，不依赖控件树 | `/pulse vision` |
 | 比较工作簿并输出交接单 | `/pulse handoff` |
 | 查看插件版本和本地采样组件 | `/pulse version`、`/pulse models` |
@@ -58,7 +119,7 @@
 
 ## 预览版范围
 
-仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；preview.12 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
+仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；Beta 30 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
 
 运行 `node experiments/reproduce.mjs` 可在本机用合成数据重建两套参数、核实数值夹具。参见[实验资料清单和复现方式](experiments/README.md)。
 
@@ -73,4 +134,4 @@ npm test
 
 完整测试会编译临时 Windows 程序，部分测试会显示自有测试窗。无需真实用户文档、麦克风录音或模型账户。卸载前输入 `/pulse close`，在插件管理器中禁用或移除，再处理本地目录。
 
-**English.** Pulse is a Windows plugin for DSH. Personal, non-commercial use is free. Business use, client work, monetized services and commercial integration require a separate written license. See [LICENSE](LICENSE) and [commercial terms](COMMERCIAL.md).
+**English.** Pulse is a Windows plugin for DSH. Personal and internal business use, including company-wide deployment and paid work producing independent deliverables, is free. Commercial integration, reusing protected Pulse code in other projects, and external redistribution require prior written permission. See [LICENSE](LICENSE) for version coverage and [examples](COMMERCIAL.md).

@@ -99,3 +99,99 @@ test("semantic search consumes a text grant, requires two observations, and neve
   assert.ok(sample.sequence>=2);assert.equal(sample.semantic.status,"candidate");assert.equal(sample.semantic.authorized,false)
   await assert.rejects(x.sample(id,{target,mode:"window"}))
 })
+
+// Charge time to a fake monotonic clock, leaving the real cancellation timer armed.
+// This avoids relying on millisecond scheduler precision near the end of the window.
+function controlledTime(t){
+  let now=0
+  t.mock.method(performance,"now",()=>now)
+  return ms=>{now+=ms}
+}
+
+for(const mode of ["window","event"])test(`structured ${mode}: leave a read budget after the last pause`,async t=>{
+  const x=rig(t),advance=controlledTime(t)
+  x.install((_,n)=>{
+    if(n>2)throw Error("third probe would cross the deadline")
+    advance(n===1?13:278)
+    return {...x.read(),items:[{...x.row,instance:"r",box:[0,0,20,10]}]}
+  })
+  const id=await x.allow("listen api queue text")
+  const value=await x.sample(id,{mode,durationMs:390,target:{role:"row",label:"one"}})
+  assert.equal(x.reads(),2);assert.equal(value.sequence,2)
+  assert.equal(value.semantic.status,"candidate");assert.equal(value.semantic.authorized,false)
+  assert.equal(value.status,mode==="event"?"no-event":"observed")
+  await assert.rejects(x.sample(id))
+})
+
+test("structured window rechecks time after a late wake and does not invent a second observation",async t=>{
+  const x=rig(t),advance=controlledTime(t)
+  x.install((_,n)=>{
+    if(n!==1)throw Error("cannot read when only 5 ms remain")
+    setTimeout(()=>advance(245),10)
+    return {...x.read(),items:[{...x.row,instance:"r",box:[0,0,20,10]}]}
+  })
+  const id=await x.allow("listen api queue text")
+  const r=await x.sample(id,{mode:"window",durationMs:250,target:{role:"row",label:"one"}})
+  assert.equal(r.sequence,1);assert.equal(r.semantic.reason,"need-second-read")
+  assert.equal(r.semantic.authorized,false);assert.equal(x.reads(),1)
+})
+
+test("structured window never returns a prior sample on a failed or revoked next read",async t=>{
+  for(const fault of ["source","expired","revoked","timeout"]){
+    const x=rig(t),pending=Promise.withResolvers();let aborted=false
+    const release=x.install(async({signal},n)=>{
+      if(n===1)return x.read()
+      if(fault==="source")throw Error("unavailable")
+      if(fault==="expired"){
+        const at=performance.now()
+        return {...x.read(),clock:{sentMs:at,receivedMs:at,remoteMs:4000,sampleMs:3500}}
+      }
+      pending.resolve()
+      try{await sleep(1000,null,{signal})}finally{aborted=signal.aborted}
+      return x.read()
+    })
+    const id=await x.allow(),read=assert.rejects(x.sample(id,{mode:"window",durationMs:260}))
+    if(fault==="revoked"){await pending.promise;release()}
+    await read;assert.equal(x.reads(),2,fault)
+    if(fault==="revoked"||fault==="timeout")assert.ok(aborted,fault)
+    release();await assert.rejects(x.sample(id))
+  }
+})
+
+test("late wake cannot return a stale remote observation or a window past its hard limit",async t=>{
+  for(const remote of [false,true]){
+    const x=rig(t),advance=controlledTime(t)
+    x.install(()=>{
+      const at=performance.now()
+      setTimeout(()=>advance(remote?295:320),10)
+      return {...x.read(),...(remote?{clock:{sentMs:at,receivedMs:at,remoteMs:700,sampleMs:600}}:{})}
+    })
+    const id=await x.allow()
+    await assert.rejects(x.sample(id,{mode:"event",durationMs:300}))
+    assert.equal(x.reads(),1);t.mock.restoreAll()
+  }
+})
+
+test("a fresh second reading cannot renew a stale semantic witness",async t=>{
+  const x=rig(t),advance=controlledTime(t)
+  x.install((_,n)=>{
+    if(n===2)advance(300)
+    const at=performance.now()
+    return {...x.read(),items:[{...x.row,instance:"r",box:[0,0,20,10]}],
+      clock:{sentMs:at,receivedMs:at,remoteMs:at+100,sampleMs:n===1?at:at+100}}
+  })
+  const id=await x.allow("listen api queue text")
+  await assert.rejects(x.sample(id,{mode:"window",durationMs:350,target:{role:"row",label:"one"}}),/来源/)
+  assert.equal(x.reads(),2)
+})
+
+test("stop and reader disposal abort a pause without serving an earlier reading",async t=>{
+  for(const action of ["stop","dispose"]){
+    const x=rig(t),started=Promise.withResolvers()
+    const remove=x.install(()=>{started.resolve();return x.read()})
+    const id=await x.allow(),pending=assert.rejects(x.sample(id,{mode:"window",durationMs:390}))
+    await started.promise;await sleep(10)
+    if(action==="stop")x.feeds.revoke(agent);else remove()
+    await pending;assert.equal(x.reads(),1);remove()
+  }
+})

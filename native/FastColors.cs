@@ -12,10 +12,11 @@ internal sealed class FastColors {
         public int[] region;
         public string state;
     }
-    internal sealed class Blob {public int[] box;public string shade;}
+    internal sealed class Blob {public int[] box;public string shade,detail;}
     internal readonly List<Blob> Blobs=new List<Blob>();
     internal readonly bool Gather;
     internal bool Overflow {get;private set;}
+    internal bool Boundary {get;private set;}
     sealed class Track {
         internal string shape;
         internal Rectangle last,initial,next,pending;
@@ -31,12 +32,13 @@ internal sealed class FastColors {
     int[] queue;
     int width,height;
     double previous=-1;
-    readonly bool snapshot,guardEdges;
+    readonly bool snapshot,guardEdges,detailed;
     internal bool Screened {get;private set;}
-    internal FastColors(string[] colors,string[] shapes,bool snapshot=false,bool guardEdges=false,bool gather=false){
+    internal FastColors(string[] colors,string[] shapes,bool snapshot=false,bool guardEdges=false,bool gather=false,bool detailed=false){
+        if(detailed&&!gather)throw new ArgumentException();this.detailed=detailed;
         Gather=gather;if(gather&&(colors.Length!=1||snapshot))throw new ArgumentException();
         this.snapshot=snapshot;this.guardEdges=guardEdges;
-        if(colors.Length<1||colors.Length>4||colors.Length!=shapes.Length)throw new ArgumentException();
+        if(colors.Length<1||colors.Length>8||colors.Length!=shapes.Length)throw new ArgumentException();
         tracks=new Track[colors.Length];
         for(int i=0;i<colors.Length;i++){
             int hue=Array.IndexOf(names,colors[i]);string shape=shapes[i];
@@ -66,7 +68,7 @@ internal sealed class FastColors {
         if(Double.IsNaN(stamp)||Double.IsInfinity(stamp)||stamp<0||previous>=0&&(stamp<=previous||!snapshot&&stamp-previous>240))return "gap";
         previous=stamp;
         if(SceneChanged(pixels))return "scene";
-        if(Gather){Blobs.Clear();Overflow=false;}
+        if(Gather){Blobs.Clear();Overflow=Boundary=false;}
         foreach(var t in tracks){t.count=0;t.clipped=false;t.next=Rectangle.Empty;}
         int possible=0;
         for(int i=0,j=0;i<mask.Length;i++,j+=4){
@@ -120,6 +122,7 @@ internal sealed class FastColors {
             if(y>0)Add(j-width,id,ref n);if(y+1<height)Add(j+width,id,ref n);
         }
         int w=right-left+1,h=bottom-top+1;
+        if(detailed&&n>=75&&(left==0||top==0||right==width-1||bottom==height-1)){Boundary=true;return;}
         if(guardEdges&&n>=75&&(left==0||top==0||right==width-1||bottom==height-1)){tracks[id-1].clipped=true;return;}
         if(w<14||h<14||w>280||h>280||n<.38*w*h)return;
         var obj=tracks[id-1];bool equal=w>=.81*h&&w<=1.24*h;
@@ -136,7 +139,7 @@ internal sealed class FastColors {
             if(obj.shape=="circle"?!round:!square)return;
         }
         if(Gather){
-            if(Blobs.Count>=6||left==0||top==0||right==width-1||bottom==height-1){Overflow=true;return;}
+            if(Blobs.Count>=10||left==0||top==0||right==width-1||bottom==height-1){Overflow=true;return;}
             var q=new char[64];
             for(int v=0;v<8;v++)for(int u=0;u<8;u++){
                 int x0=left+u*w/8,x1=left+(u+1)*w/8,y0=top+v*h/8,y1=top+(v+1)*h/8,light=0;
@@ -145,9 +148,27 @@ internal sealed class FastColors {
                 }
                 q[v*8+u]="0123456789abcdef"[light/(64*(x1-x0)*(y1-y0))];
             }
-            Blobs.Add(new Blob{box=new[]{Unit(left,width),Unit(top,height),Unit(right+1,width),Unit(bottom+1,height)},shade=new string(q)});return;
+            Blobs.Add(new Blob{box=new[]{Unit(left,width),Unit(top,height),Unit(right+1,width),Unit(bottom+1,height)},shade=new string(q),detail=detailed?Detail(pixels,n,left,top,w,h):null});return;
         }
         obj.count++;obj.next=new Rectangle(left,top,w,h);
+    }
+    // Coarse hue differences plus connected fill per tile; luminance alone
+    // cannot distinguish several colours with the same apparent brightness.
+    string Detail(byte[] pixels,int count,int left,int top,int w,int h){
+        var code=new char[48];int[] bins=new int[16],red=new int[16],blue=new int[16];
+        for(int k=0;k<count;k++){
+            int p=queue[k],y=p/width,x=p-y*width;
+            int tile=((y-top)*4/h)*4+(x-left)*4/w,at=4*p;
+            red[tile]+=pixels[at+2]-pixels[at+1];blue[tile]+=pixels[at]-pixels[at+1];bins[tile]++;
+        }
+        const string levels="0123456789abcdef";
+        for(int i=0;i<16;i++){
+            int row=i/4,col=i%4,n=Math.Max(1,bins[i]);
+            int area=(((col+1)*w+3)/4-(col*w+3)/4)*(((row+1)*h+3)/4-(row*h+3)/4);
+            code[3*i]=levels[(red[i]/n+256)/32];code[3*i+1]=levels[(blue[i]/n+256)/32];
+            code[3*i+2]=levels[Math.Min(15,(bins[i]*15+area/2)/area)];
+        }
+        return new string(code);
     }
     static double Dist(Rectangle a,Rectangle b){
         int x=a.Left+a.Right-b.Left-b.Right,y=a.Top+a.Bottom-b.Top-b.Bottom;

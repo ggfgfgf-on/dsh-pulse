@@ -53,6 +53,7 @@ export class HandoffLedger {
       db.exec([
         "PRAGMA busy_timeout=1500; PRAGMA synchronous=FULL;",
         "CREATE TABLE IF NOT EXISTS handoff_stop(id TEXT PRIMARY KEY) STRICT;",
+        "CREATE TABLE IF NOT EXISTS handoff_journal(id TEXT PRIMARY KEY,journal TEXT NOT NULL) STRICT;",
         "CREATE TABLE IF NOT EXISTS handoff_window(scope TEXT PRIMARY KEY,seen INTEGER NOT NULL CHECK(seen>=0)) STRICT;",
         "CREATE TABLE IF NOT EXISTS handoff_attempt(scope TEXT NOT NULL,at INTEGER NOT NULL,revision TEXT NOT NULL) STRICT;",
         "CREATE INDEX IF NOT EXISTS handoff_recent ON handoff_attempt(scope,at);",
@@ -75,6 +76,75 @@ export class HandoffLedger {
     for(const stop of this.#active.get(id)??[])stop.abort()
   }
   #stopped(id){return !!this.#db.prepare("SELECT 1 FROM handoff_stop WHERE id=?").get(id)}
+  #journal(plan,adapter){
+    const prior=this.#db.prepare("SELECT journal FROM handoff_journal WHERE id=?").get(plan.id)
+    if(!prior&&adapter?.journal===undefined)return null
+    const token=adapter?.journal
+    requireState(typeof token==="string"&&/^[0-9a-f-]{36}$/.test(token)&&adapter.signature===plan.signature&&
+      (!prior||prior.journal===token),"journal-changed")
+    return token
+  }
+  // A stop is durable locally before any transport work. Only requestStop can
+  // establish a new fence. inspectStop is read-only; retryStop cannot dispatch.
+  async acknowledgeStop({scope,operation,owner,tables,adapter,signal},mode){
+    let local=false,fenced=false
+    const pending=reason=>({status:local?"pending":"blocked",local,fenced,dispatched:false,reason})
+    try{
+      const plan=prepare({scope,operation,owner,tables})
+      this.#history(plan) // Validate the registered plan before recording a new stop.
+      if(mode==="request")this.stop(plan)
+      local=this.#stopped(plan.id)
+      if(!local)return pending("no-stop-request")
+      const journal=this.#journal(plan,adapter)
+      if(!journal||typeof adapter.inspectStop!=="function")return pending("stop-not-supported")
+      // Read again after the durable stop; a different process could have
+      // reserved a step between the first read and the stop transaction.
+      if(!this.#history(plan).rows.length)return {status:"stopped",local:true,fenced:false,dispatched:false,reason:"no-reservation",completed:0,total:plan.total}
+      if(!this.#db.prepare("SELECT 1 FROM handoff_journal WHERE id=?").get(plan.id))return pending("legacy-journal-unbound")
+      const limit=AbortSignal.timeout(this.#timeout)
+      const stop=AbortSignal.any([signal,limit].filter(Boolean))
+      const ask=async method=>{
+        const challenge=randomUUID()
+        const reply=await bounded(stop,()=>adapter[method]({scope,operation,signature:plan.signature,journal,challenge,signal:stop}))
+        stop.throwIfAborted()
+        if(reply===null||reply===undefined)return false
+        requireState(isDeepStrictEqual(reply,{journal,signature:plan.signature,challenge,state:"fenced"}),"stop-receipt-mismatch")
+        return true
+      }
+      if(mode==="request"||mode==="retry"){
+        if(typeof adapter.requestStop!=="function")return pending("stop-not-supported")
+        if(!await ask("requestStop"))return pending("stop-unconfirmed")
+      }
+      if(!await ask("inspectStop"))return pending("stop-unconfirmed")
+      fenced=true
+      // Reconcile every local reservation against the app, even if this call
+      // follows a restart with a previously settled ledger. No approval path.
+      const read=async()=>{
+        const snapshot=await bounded(stop,()=>adapter.read({signal:stop}))
+        requireState(snapshot?.owner===owner,"owner-changed")
+        return inspectHandoff(snapshot.tables)
+      }
+      const first=await read(),history=this.#history(plan)
+      let done=0,lastState
+      for(const row of history.rows){
+        const {step,attempt}=row,intent=plan.intent(step,attempt),challenge=randomUUID()
+        const reply=await bounded(stop,()=>adapter.resolve({scope,operation,step,attempt,challenge,signal:stop}))
+        if(!reply)return pending("missing-receipt")
+        const state=reply.state
+        requireState(["applied","refused"].includes(state)&&(row.state==="intent"||state===row.state)&&
+          isDeepStrictEqual(reply,{...receiptOf(intent,state),challenge}),"receipt-mismatch")
+        if(state==="applied")done++
+        lastState=state
+      }
+      const expected=plan.expected(done)
+      requireState(isDeepStrictEqual(first,expected)&&isDeepStrictEqual(await read(),expected),"readback-mismatch")
+      stop.throwIfAborted()
+      requireState(this.#db&&this.#stopped(plan.id)&&this.#journal(plan,adapter)===journal,"journal-changed")
+      const tail=history.rows.at(-1)
+      if(tail.state==="intent")this.#settle(plan,plan.intent(tail.step,tail.attempt),lastState)
+      return {status:"stopped",local:true,fenced:true,reason:done?"already-applied":"no-application",completed:done,total:plan.total,dispatched:false}
+    }catch(e){return pending(errors.get(e)??(signal?.aborted?"cancelled":"stop-unavailable"))}
+  }
   #rows(id){
     return this.#db.prepare("SELECT * FROM handoff_intent WHERE id=? ORDER BY step,attempt").all(id)
   }
@@ -100,7 +170,7 @@ export class HandoffLedger {
     return {rows,done,attempt}
   }
   // No application call runs inside this transaction. An approval racing another process expires.
-  #reserve(plan,history,intent){
+  #reserve(plan,history,intent,journal){
     const db=this.#db
     db.exec("BEGIN IMMEDIATE")
     try{
@@ -109,6 +179,10 @@ export class HandoffLedger {
       const now=this.#now()
       this.#budget(history,now)
       this.#limit(plan,intent,now,true)
+      if(journal){
+        db.prepare("INSERT OR IGNORE INTO handoff_journal VALUES(?,?)").run(plan.id,journal)
+        requireState(db.prepare("SELECT journal FROM handoff_journal WHERE id=?").get(plan.id).journal===journal,"journal-changed")
+      }
       db.prepare("INSERT INTO handoff_intent(id,signature,step,attempt,intent,created,state) VALUES(?,?,?,?,?,?,'intent')")
         .run(plan.id,plan.signature,intent.step,intent.attempt,hash(intent),now)
       db.exec("COMMIT")
@@ -158,6 +232,7 @@ export class HandoffLedger {
     try{
       plan=prepare(request);total=plan.total
       const {adapter,approve}=request
+      const journal=this.#journal(plan,adapter)
       stop=new AbortController();limit=AbortSignal.timeout(this.#timeout)
       signal=AbortSignal.any([request.signal,stop.signal,limit].filter(Boolean))
       jobs=this.#active.get(plan.id)??new Set();jobs.add(stop);this.#active.set(plan.id,jobs)
@@ -218,7 +293,8 @@ export class HandoffLedger {
       if(await bounded(signal,()=>approve(structuredClone(intent),{signal}))!==true)return result("stopped","not-approved")
       requireState(isDeepStrictEqual(await read(),expected),"snapshot-changed")
       signal.throwIfAborted()
-      this.#reserve(plan,rows,intent);outstanding=true
+      requireState(this.#journal(plan,adapter)===journal,"journal-changed")
+      this.#reserve(plan,rows,intent,journal);outstanding=true
       await bounded(signal,()=>{
         requireState(!this.#stopped(plan.id),"stopped")
         dispatched=true

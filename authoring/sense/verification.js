@@ -141,6 +141,62 @@ async function beginWindow(app,signal){
     throw error
   }
 }
+
+const flowTarget=z.strictObject({pid:z.number().int().positive(),birth:z.string().regex(/^[0-9]{1,20}$/),window:z.string().regex(/^-?[0-9]{1,20}$/)})
+const localAction=z.strictObject({owner:flowTarget,control:z.string().regex(/^[A-Za-z0-9_.:-]{1,120}$/),
+  operation:token,link:token,state:z.enum(["prepared","recorded"])})
+// The producer supplies both the application operation and its native button
+// binding. The saved digest names this exact operation, never a latest-record alias.
+export class FlowReceipts {
+  #pending=new WeakMap()
+  revoke(agent){this.#pending.delete(agent)}
+  async check(ctx,registry,agent,workspace,request,signal){
+    if(request.action==="issuers")return {issuers:registry.flowNames(agent,workspace,request.owner,request.control).slice(0,32)}
+    const {action,issuer}=request,stored=this.#pending.get(agent)
+    this.revoke(agent)
+    const lifetime=registry.flowSignal(issuer),id=agent.id,now=()=>performance.now()
+    if(!lifetime)return {issue:"source"}
+    const stop=AbortSignal.any([signal,lifetime,AbortSignal.timeout(2500)])
+    const scope=async()=>{
+      const place=await bounded(stop,()=>ctx.workspaceFiles.scopeOf(id,stop));stop.throwIfAborted()
+      if(agent.id!==id||place?.sessionId!==id||place.workspaceRoot!==workspace||registry.flowSignal(issuer)!==lifetime)throw Error()
+    }
+    const resolving=action==="resolve",confirming=action==="confirm"
+    if(confirming&&(!stored||stored.until<=now()||stored.workspace!==workspace||stored.ticket!==request.ticket||stored.life!==lifetime||stored.issuer!==issuer))throw Error()
+    const run=resolving?request.operation:confirming?stored.operation:null
+    if(!resolving&&!registry.flowNames(agent,workspace,request.owner,request.control).includes(issuer))return {issue:"source"}
+    await scope()
+    const app=await registry.bind(issuer,agent,workspace,stop,undefined,true,null,{phase:action,operation:run})
+    if(app.lifetime!==lifetime)throw Error()
+    const p=plan.parse(app.verification),origin=localAction.parse(app.flowOrigin)
+    if(p.batch||p.operation!==origin.operation||run!==null&&p.operation!==run||p.before===p.wanted||(p.clock==="remote")!==!!p.streamId)throw Error()
+    const seal=fingerprint(["flow-verification/1",workspace,id,issuer,app.binding,p,origin.owner,origin.control,origin.link])
+    const clock=auditClock(now,p.streamId,confirming?stored.cursor:null)
+    if(resolving){
+      if(request.seal!==seal||origin.state!=="recorded")return {issue:"binding"}
+      const {result}=await readCycle({app,p,scope,stop,now,clock,mark:()=>{}})
+      await scope();clock.finish();stop.throwIfAborted()
+      const reason=issuer==="local-inbox"?app.inboxResult():null
+      return {operation:p.operation,seal,...(reason?{reason}:{}),verdict:["applied","refused","pending"].includes(result.status)?result.status:"unknown"}
+    }
+    if(origin.state!=="prepared"||origin.control!==request.control||
+      !["pid","birth","window"].every(k=>origin.owner[k]===request.owner[k])||confirming&&stored.seal!==seal)throw Error()
+    for(let i=0;i<2;i++){
+      await scope();const start=now(),challenge=p.streamId?randomUUID():undefined
+      const data=parseReply(apiSnapshot,await bounded(stop,()=>app.read({text:false,signal:stop,...(challenge?{challenge}:{})})))
+      clock.observe(data.clock,start,p.clock==="remote",data.evidence,challenge)
+      if(!bound(app.binding,data.binding)||data.owner!==p.epoch||data.revision!==p.initialRevision||lookup(data,p.target).state!==p.before)throw Error()
+    }
+    await scope();clock.finish();stop.throwIfAborted()
+    if(confirming){
+      if(stored.until<=now())throw Error()
+      return {ticket:stored.ticket,operation:p.operation,seal,...(issuer==="local-inbox"?{link:origin.link}:{}),remaining:Math.floor(stored.until-now())}
+    }
+    const ticket=randomUUID()
+    this.#pending.set(agent,{workspace,issuer,life:lifetime,ticket,seal,operation:p.operation,cursor:clock.cursor(),until:now()+30000})
+    return {operation:p.operation,ticket,seal,...(issuer==="local-inbox"?{link:origin.link}:{}),target:p.target.key,before:p.before,wanted:p.wanted,kind:p.kind}
+  }
+}
 const seal=z.strictObject({binding:snapshot.shape.binding,owner:revision,revision,unchanged:z.literal(true)})
 
 // The same read/journal/read checks, including cleanup, apply to every member of a batch.

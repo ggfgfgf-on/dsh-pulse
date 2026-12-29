@@ -1,5 +1,7 @@
 # 核对上一次操作
 
+本地程序：按 `attempt` 查 `pulse_program status`。`pending` 表示存在未决输入或丢失回报。`seen` 只是指定的反馈出现，`complete` 只表示程序走完，`review:confirmed` 是用户判断，三者均不等于独立业务回执。停止或失联后先核对上次，不能重发。
+
 核验只读。它不会点击、写入、补发请求，也不会把人工选择当作执行许可。输入 `/pulse verify` 查看当前环境已注册的来源。有受控浏览器接口时，不注册应用适配器也能核对带标识的网页。
 
 ## 只看当前网页
@@ -109,3 +111,49 @@ async function openReadWindow({signal}) {
 - 350 ms 从打开前算起，包括再次读取、核对关闭和最终工作区检查。不会跳过回执、降低时效要求或替普通文档推断操作归属。Office 只在隔离试验中通过测试适配器接入，不自动访问本机文件。
 
 [返回使用说明](GUIDE.zh.md) · [许可协议](LICENSE)
+
+## 版本验收记录（单独运行）
+
+Beta 26 检查 `metrics.mission` 的分支选择、重找和终态及 `metrics.link` 的多证据时间与差异。历史失败不当作成功，未派发、已发未决、核实的画面反馈和独立业务回执要分列。
+
+Beta 20 分开核实 `transport.stream.shared/overwritten`、`multiSpans/regionsSent`、`earlyReceipts`、`metrics.source.direct` 和 `report.environment`。共享帧采用数不是零拷贝证明，订阅不代表显示硬件帧率。
+
+Beta 16 分开记录 `metrics.link`、`metrics.recovery`、跟踪暂失/交叉/抖动、`cadence` 以及来源和当前段的计时。区分：找到目标、未发先重看、已派发、看见反馈和业务回执。只读重找超时不能算命中。页面交接不得替代真实跨应用验证。
+
+Beta 15 记录 `stream.reviews`、`spans`、`savedBytes`、`parseSaved` 和 `metrics.observations`。有效新图才能计入；节省管道传输不代表桌面采集提速。区分新观察、完整独立复看和双帧中心点击。
+
+Beta 14 按 `stageBudget` 区分可用时间、输入次数、无进度停发和显式滚动淘汰。原生与浏览器耗时表中的 `n` 是全部样本数，`max` 是全程最大值；出现 `recent` 时分位只覆盖最近这些样本（最多 4096）。跨门槛任务应同时记录程序预算和实际观察帧数、步骤、反馈及停机原因。预检通过不等于实际使用全部时间或派发所有动作。
+
+Beta 13 将 `transport.pipeline`（开始、采用、用于复看、丢弃、退让、重叠时间）、`paired`、`observationAgeMs`、`reviewAgeMs` 与 `report.metrics.focus` 分列。`pixelsAvoided` 只计避免重算的边缘像素，仍需比较像素和消歧。双帧复核不计入独立取图次数。先用同一程序、相同范围比较原生与页面，再单列更改等待条件的探索结果；保留中止与未决，区分画面、输入派发和业务回执。
+
+Beta 12 单列 `transport.stream` 的消费、丢弃、原始帧、回退及帧龄，`report.metrics` 的采集来源、分支次数、控制步长及节流数据。`outcome` 记录画面目标，`proof` 的额外读数不等同于独立业务回执。`timeline` 是最多 24 条历史边沿。受信浏览器通道、DSH 逐帧工具、WGC 实机帧和语音设备的结果不可互换；应用音量与画面接近不证明因果。
+
+Beta 7 使用同一版本的原生进程、同一调用方和取图区、同一程序与时限分别记录：页面从图片返回到投递的开销、`liveCaptureMs` / `confirmCaptureMs`、复看像素面积、`decisionUs`（程序采样后的判断，微秒）、`reviewMs`（进入派发至输入标记，含动作前复看）、`deliveryMs`（标记到提供方返回，逐帧建议模式含等待下一张外部图）。`feedbackMs` 包含派发及观察指定变化，不能再与 `deliveryMs` 相加。`sameFrames` 是相邻程序帧共享像素次数，`cachedProbes` 是跳过的纯像素探针次数。回传 `transfer` 仅在外部供图完成时提供，`workerMs` 还包含程序要求的等待时间。冷编译与热运行、网站得分与原生阶段计时、操作系统真实窗口须分开比较。
+
+Beta 6 分开记录调用方供图、浏览器来源、实机窗口。`transport.frames` 含标定、采样、派发前复看；`report.frames` 只计程序采样。`bytes` 是 PNG 总量，`wireBytes` 只计送到运行器的 PNG 有效载荷，不含协议头。`identical` 只跳过与前一张逐字节相同且同段的解码。`warm` 指复用同一编译任务或产物，每次运行都有新进程。`readyToInputMs` 仅从最后一次复看截图返回算到向提供方发出调用，不含截屏、注入或反馈。`pending` 时先核对原操作。设备调度、窗口键消息、停发延迟、跨窗口身份和语音必须单独实测。
+
+Beta 4 的 `report.metrics` 按段分别给出 `acquireMs`、`decisionMs`、`feedbackMs` 和 `gapMs`（样本数、P50、P95、P99、最大值）。`feedbackMs` 从本段动作标记到指定信号被观察到，含等待稳定；`decisionMs` 是该帧探针和规则核查，不含完整输入。`cpuMs` 是本机进程的 CPU 时间差，`peakSampledMiB` 仅为采样峰值。供图模式包含传输等待，`applied` 为自报，不计作实机正确回执。
+
+Beta 3 的跨段报告按同一 `attempt` 累计 `sent` 和 `seen`；`history` 是已结束段，`stage` 是当前或末段。`finish`、信号、模板候选和原生预检都不产生独立业务回执。另核对原应用的效果、切换窗口身份、停止后的实际派发、旧图失效和未决项。
+
+网站纯画面测量须区分网页屏显、取图、图像解码、原生计算、鼠标注入和应用反馈。只使用截图定位时不得读取网页结构或内部变量。没有最终可见回执不能只凭点击数判成功。使用独立适配器时单列其结果，不替代完整插件、设备、长测或实际业务回执验收。
+
+`audit` 默认连续核对当前完整界面条件；`files` 单列本次原文件对照，`applied` 单列业务号对应的已生效步骤，`missing` 列出尚无该证据的步骤。`unknown`、`unchanged` 和 `replaced` 均不能当作文件写入成功。独立对照时须另查内容、业务标识和未授权字段。
+
+带 `source` 的 `audit` 需要最新 `observe`、原桌面总目标和另授的结构与文字条件。一个来源号只消耗一次，所有轮次共享最长 3 秒的观察窗口。每轮分别双读、核对身份、否决条件、版本和时间重叠，不能合并不同轮次的局部命中。`stable` 只表示所列条件连续成立。`textCheck:appeared` 只表示本机指定的 UTF-8 原文或 Office 存储文字从无到有，不能单独计为写入正确。
+
+`metrics` 中 `scoutVisits` 与 `scoutFinds` 分别计已核对的向前探路和其后看见目标的次数，不含返回；`forecasts` 只计真正作出预测且取得可比较反馈的次数。`pairedAudits`、`inconclusiveAudits` 计已经产出报告的核验；超时或被撤销的调用要另记，不能当作通过。`question`、`survey`、`audit` 分别统计问答、目录和成组复读的耗时。原始评测仍需记录无法回答、选错对象与未完成的任务。
+
+现场记录请逐行保留 `wrongTarget`、`wrongWindow`、`duplicateWrite`、`falseCompletion`、`dispatchAfterStop` 五项非负整数。`reactionTrials` 是全部有效机会，`within50` 是其中 50 ms 内有正确回执的次数。`firstFeedbackMs`、`reactionMs`、`stopMs` 分别表示首个有效反馈、可操作到正确回执、停止到旧计划失效的毫秒数；另可填 `modelMs`、`userWaitMs`、`appMs`。任一阻断计数为正、指标缺失或没有有效机会会提示不满足核查条件。
+
+延迟报告样本数与 P50、P95、P99。配对差值按“对照系统减 Pulse”计算，先按任务和重复号配对，每个任务内部取均值，再按任务等权汇总。至少 30 个独立任务才给正态近似 95% 区间；独立性及原始数据来源由审阅者另行确认。工具不会自行给出正式发布结论。
+
+`pulse_task` 的 `metrics` 加当前版本返回脱敏的原生状态和时延汇总。`counts.attempts` 是进入派发检查的次数，`matched` 只计首次得到预期反馈的记录，含人工等待的 `timing.feedback` 不是设备延迟。`counts.applied` 仅限带业务回执的原号；不能把局部计数当作整任务通过率。
+
+已有证据可在完整包根目录用 `node experiments/field/release-evidence.mjs --worker 工作进程目录 --host 宿主目录 --field 现场记录.json --deployment 部署记录.json` 汇总。此工具只读已有记录，不开启设备、不运行任务。缺项退出码 2；输入不兼容直接报错。
+
+工作进程和宿主目录分别来自原有 `soak.mjs` 和 `host-soak.mjs` 的独立 72 小时记录，需匹配当前源码及组件，并在同次连续运行中取得 8、24、72 小时检查点和结束记录。每个检查点必须对应首次跨过该时限的样本，回查累计计数、独立停止记录与结束耗时。合成输入不能证明真实桌面表现。不要把烟测、断续记录或旧版本数据拼作成绩。
+
+现场记录须提供 `version, protocol, currency, runs`。`currency` 为三位大写币种，`protocol` 为本轮协议代号。每个实际任务一行，`system` 为 `pulse` 或对照系统代号；`caseId, run` 是匿名任务和重复号；`real:true`；`result` 为 `confirmed/failed/unknown`，确认时须 `independentReceipt:true`；`correction` 为 `none/confirmed/failed/unknown`；`elapsedMs` 为完整耗时。可给 `inputMs, feedbackMs, voiceStopMs, stopMs, cpuPct, gpuPct, peakMiB, modelCalls, cost`。只比较同协议同编号的交集，缺测不按零计。没有与 Pulse 同编号的对照记录时，标记为缺少配对，不用自身充当对照。纠错确认也须有独立证据。
+
+部署记录含同一 `version` 及 `cleanMachine, upgrade, migration, rollback, restoreAfterRestart, parallelOwnership` 的实测布尔结果。上述记录须另附审阅依据，脚本只对格式和一致性把关，不能自行批准发布。可在「本机数据 → 通用任务断点与经验 → 检查四份断点与回退条件」复查当前工作区，原有技能与备份另查「切版核对」。

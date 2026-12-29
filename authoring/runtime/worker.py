@@ -5,12 +5,15 @@ from pathlib import Path
 def send(**packet):
     print(json.dumps(packet,allow_nan=False,separators=(",",":")),flush=True)
 
+# Defining a ctypes structure per sample creates cyclic type metadata. Keep one layout.
+if os.name=="nt":
+    class Counters(ctypes.Structure):
+        _fields_=[("size",ctypes.c_uint32),("faults",ctypes.c_uint32)]+[("m"+str(i),ctypes.c_size_t) for i in range(8)]
+
 def rss_mib():
     if os.name!="nt":
         import resource
         return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2 if sys.platform=="darwin" else 1024),1)
-    class Counters(ctypes.Structure):
-        _fields_=[("size",ctypes.c_uint32),("faults",ctypes.c_uint32)]+[("m"+str(i),ctypes.c_size_t) for i in range(8)]
     stats=Counters();stats.size=ctypes.sizeof(stats)
     if not ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(-1),ctypes.byref(stats),stats.size):
         raise RuntimeError("working set unavailable")

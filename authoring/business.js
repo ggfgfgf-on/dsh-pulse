@@ -23,8 +23,11 @@ export class BusinessJournal {
     this.#db=db;this.#read=read;this.#write=apply;this.#now=now
     db.exec(["PRAGMA busy_timeout=2000;PRAGMA synchronous=FULL;",
       "CREATE TABLE IF NOT EXISTS pulse_journal(request TEXT PRIMARY KEY,operation TEXT NOT NULL,ticket TEXT UNIQUE NOT NULL,issued INTEGER NOT NULL,deadline INTEGER NOT NULL,intent TEXT,proof TEXT NOT NULL,snapshot TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('queued','applied','refused'))) STRICT;",
+      "CREATE TABLE IF NOT EXISTS pulse_service(id INTEGER PRIMARY KEY CHECK(id=1),journal TEXT NOT NULL) STRICT;",
+      "CREATE TABLE IF NOT EXISTS pulse_plan(operation TEXT PRIMARY KEY,signature TEXT NOT NULL) STRICT;",
       "CREATE TABLE IF NOT EXISTS pulse_cancelled(operation TEXT PRIMARY KEY) STRICT;",
       "CREATE TABLE IF NOT EXISTS pulse_watermark(id INTEGER PRIMARY KEY,at INTEGER NOT NULL) STRICT;"].join(" "))
+    db.prepare("INSERT OR IGNORE INTO pulse_service VALUES(1,?)").run(randomUUID())
   }
   #atomic(fn){
     const db=this.#db;db.exec("BEGIN IMMEDIATE")
@@ -43,18 +46,39 @@ export class BusinessJournal {
     return {owner,tables:inspectHandoff(tables)}
   }
   #stopped(key){return !!this.#db.prepare("SELECT 1 FROM pulse_cancelled WHERE operation=?").get(key)}
-  cancel(job){
-    return this.#atomic(()=>{
-      const key=opKey(job)
-      this.#db.prepare("INSERT OR IGNORE INTO pulse_cancelled VALUES(?)").run(key)
-      return this.#db.prepare("UPDATE pulse_journal SET intent=NULL,state='refused' WHERE operation=? AND state='queued'").run(key).changes
-    })
+  // Bind cancellation to one application store and the exact reviewed plan.
+  // A missing operation row is never taken as evidence that a write failed.
+  #pin(operation,signature){
+    const prior=this.#db.prepare("SELECT signature FROM pulse_plan WHERE operation=?").get(operation)
+    if(prior){assert(prior.signature===signature);return}
+    assert(!this.#db.prepare("SELECT 1 FROM pulse_journal WHERE operation=? LIMIT 1").get(operation))
+    this.#db.prepare("INSERT INTO pulse_plan VALUES(?,?)").run(operation,signature)
   }
+  #fence(key){
+    this.#db.prepare("INSERT OR IGNORE INTO pulse_cancelled VALUES(?)").run(key)
+    return this.#db.prepare("UPDATE pulse_journal SET intent=NULL,state='refused' WHERE operation=? AND state='queued'").run(key).changes
+  }
+  cancel(job){return this.#atomic(()=>this.#fence(opKey(job)))}
   // Capture a snapshot for the whole application view, not just the changed cell.
   adapter(job,{queueOnly=false,ttlMs=15000}={}){
     const {scope,operation,owner}=job,base=inspectHandoff(job.tables),changes=planHandoff(base).changes
     assert(good(owner)&&good(ttlMs)&&ttlMs>0&&ttlMs<=60000)
     assert(changes.length<=32&&good(base.target.revision+changes.length))
+    const journal=this.#db.prepare("SELECT journal FROM pulse_service WHERE id=1").get().journal
+    const signature=fingerprint([fingerprint([scope,operation]),owner,base]),key=opKey({scope,operation})
+    const fence=(q,write)=>{
+      q.signal?.throwIfAborted()
+      assert(q.scope===scope&&q.operation===operation&&q.journal===journal&&q.signature===signature)
+      assert(typeof q.challenge==="string"&&q.challenge.length===36)
+      return this.#atomic(()=>{
+        assert(this.#db.prepare("SELECT journal FROM pulse_service WHERE id=1").get()?.journal===journal)
+        if(write){this.#pin(key,signature);q.signal?.throwIfAborted();this.#fence(key)}
+        const plan=this.#db.prepare("SELECT signature FROM pulse_plan WHERE operation=?").get(key)
+        if(!plan||!this.#stopped(key))return null
+        assert(plan.signature===signature)
+        return {journal,signature,challenge:q.challenge,state:"fenced"}
+      })
+    }
     const expected=step=>{
       assert(step<=changes.length);const tables=structuredClone(base)
       for(const change of changes.slice(0,step-1)){
@@ -68,6 +92,7 @@ export class BusinessJournal {
       signal?.throwIfAborted();const request=keyOf(intent),op=opKey(intent)
       assert(equal(intent,intentOf(intent)))
       const ticket=this.#atomic(()=>{
+        this.#pin(op,signature)
         const prior=this.#db.prepare("SELECT ticket,proof FROM pulse_journal WHERE request=?").get(request)
         if(prior){assert(prior.proof===proofOf(intent));return prior.ticket}
         const snapshot=expected(intent.step),now=this.#stamp()
@@ -97,7 +122,7 @@ export class BusinessJournal {
       assert(row.proof===proofOf(intent))
       return {...intent,state,changes:applied?1:0,observed:applied?intent.wanted:intent.before,afterRevision:intent.revision+(applied?1:0),challenge:query.challenge}
     }
-    return {read,dispatch,resolve}
+    return {read,dispatch,resolve,journal,signature,requestStop:q=>fence(q,true),inspectStop:q=>fence(q,false)}
   }
   #lookup(k){return this.#db.prepare("SELECT * FROM pulse_journal WHERE request=?").get(keyOf(k))}
   receipt(key){

@@ -5,7 +5,7 @@ import {compileSight} from "../visual/compile.js"
 const directions={左:"left",右:"right",上:"top",下:"bottom"}
 const colors={红:"red",橙:"orange",黄:"yellow",绿:"green",青:"cyan",蓝:"blue",紫:"purple",粉:"pink"}
 const shapes={圆:"circle",圆形:"circle",圆点:"circle",方块:"square",正方形:"square",矩形:"rect",长方形:"rect",按钮:"rect",色块:"any",图案:"any"}
-const usage="用法：/pulse follow find 蓝色方块、红色圆形，或 /pulse follow find 文字“保存”。可加最左边的、最右边的等方位，最多四项。"
+const usage="用法：/pulse follow find 蓝色方块、红色圆形，或 /pulse follow find 文字“保存”。可加最左边的、最右边的等方位，最多八项。"
 function shape(raw){
   const m=/^([红橙黄绿青蓝紫粉])色?(?:的)?(圆形|圆点|圆|方块|正方形|矩形|长方形|按钮|色块|图案)?$/.exec(raw)
   if(!m)throw Error(usage)
@@ -43,18 +43,18 @@ export function parseFind(raw){
   }
   if(close)throw Error(usage)
   terms.push(selector(piece))
-  if(terms.length>4||terms.filter(t=>t.text).length>1||new Set(terms.map(q=>JSON.stringify(q))).size!==terms.length)throw Error("请给出一至四个不同的目标，一次最多一个文字短语。")
+  if(terms.length>8||terms.filter(t=>t.text).length>1||new Set(terms.map(q=>JSON.stringify(q))).size!==terms.length)throw Error("请给出一至八个不同的目标，一次最多一个文字短语。")
   return {terms,seconds,again:false}
 }
 
 const coord=z.number().int().min(0).max(1000)
 const box=z.tuple([coord,coord,coord,coord]).refine(([x,y,r,b])=>x<r&&y<b)
-const target=z.strictObject({slot:z.number().int().min(1).max(4),region:box.nullable(),segment:z.number().int().min(0).max(3600),
+const target=z.strictObject({slot:z.number().int().min(1).max(8),region:box.nullable(),segment:z.number().int().min(0).max(3600),
   state:z.enum(["following","candidate","confirming","missing","ambiguous","expired","different"])})
   .refine(t=>!!t.region===["following","candidate"].includes(t.state)&&(!t.region||t.segment>0)&&(t.state!=="following"||t.segment===1)&&(t.state!=="candidate"||t.segment>=2))
 export const findDecision=z.strictObject({status:z.enum(["following","searching","stopped"]),
   reason:z.enum(["match","uncertain","scene","missing","ambiguous","invalid","gap","geometry","different","collision"]),
-  targets:z.array(target).max(4),memory:z.string().regex(/^[a-zA-Z0-9+/=]{1,2304}$/).optional()})
+  targets:z.array(target).max(8),memory:z.string().regex(/^[a-zA-Z0-9+/=]{1,2304}$/).optional()})
   .refine(r=>r.targets.every((t,i)=>t.slot===i+1)&&(r.status==="stopped"?r.targets.length===0:
     r.targets.length>0&&r.targets.some(t=>t.region)===(r.status==="following")))
 

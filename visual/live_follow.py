@@ -78,11 +78,16 @@ class LiveTracker:
 if __name__=="__main__":
     args=json.loads(sys.stdin.buffer.readline(512));visual=args.get("visual") is True
     duration=args.get("seconds",4)
-    if not isinstance(duration,int) or not 4<=duration<=60 or (not visual and duration!=4):raise ValueError("duration")
+    recover=visual and args.get("recover") is True
+    if type(duration) is not int or not 4<=duration<=(300 if recover else 60) or (not visual and duration!=4):raise ValueError("duration")
     if visual:
         if args["uia"]:raise ValueError("mode")
-        from pixel_follow import PixelFollow
-        tracker=PixelFollow(args["region"])
+        if recover:
+            from recovery import Recovery
+            tracker=Recovery(args["region"])
+        else:
+            from pixel_follow import PixelFollow
+            tracker=PixelFollow(args["region"])
     else:tracker=LiveTracker(args["region"],args["uia"])
     print("ready",flush=True)
     for i in range(12*duration):

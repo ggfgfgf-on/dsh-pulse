@@ -17,6 +17,7 @@ sealed partial class DeliveryForm : Form {
     readonly CancellationTokenSource stop=new CancellationTokenSource();
     bool saving,closeAfterSave;CancellationTokenSource cancelSave;
     readonly Delivery writer;SheetReview plan;string first,second;bool inDialog;
+    SheetReview.SourceWatch sourceWatch;
     static Label Caption(string t){return new Label{Text=t,Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true,UseMnemonic=false};}
     static Button ButtonOf(string t){return new Button{Text=t,AutoSize=true,UseVisualStyleBackColor=true,Padding=new Padding(7,3,7,3),Margin=new Padding(0,2,10,2)};}
     static FlowLayoutPanel Line(params Control[] controls){
@@ -53,16 +54,27 @@ sealed partial class DeliveryForm : Form {
         grid.CellValueChanged+=(s,e)=>{if(e.ColumnIndex==0&&e.RowIndex>=0)UpdateSelection();};
         box.Controls.Add(grid,0,5);box.Controls.Add(count,0,6);box.Controls.Add(Line(publish,verify,manage),0,7);InstallMenu();
         note.Font=new Font(Font,FontStyle.Bold);box.Controls.Add(note,0,8);
-        box.Controls.Add(Caption("本机回执只存随机编号、文件身份与摘要。中断后可核验原件。Esc 或 /pulse stop 关闭交接。"),0,9);
+        box.Controls.Add(Caption("Esc：主窗口退出，另存对话框返回复核，生成期间尝试取消。/pulse stop 退出，已发布的文件会保留。"),0,9);
         pickA.Click+=(s,e)=>Pick(true);pickB.Click+=(s,e)=>Pick(false);compare.Click+=(s,e)=>Compare();reset.Click+=(s,e)=>ResetAll();
         publish.Click+=(s,e)=>ChooseOutput();verify.Click+=(s,e)=>ChooseCheck();
         KeyPreview=true;KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Escape){e.Handled=true;CancelOrClose();}};
-        clock.Tick+=(s,e)=>{if(plan!=null){if(Expired())Expire();else UpdateSelection();}};
+        clock.Tick+=(s,e)=>{
+            if(plan==null||saving)return;
+            if(Expired()){Expire();return;}
+            if(SourcesCurrent()){sourceWatch.Probe();UpdateSelection();}
+        };
         FormClosing+=(s,e)=>{
             stop.Cancel();clock.Stop();if(saving){e.Cancel=true;closeAfterSave=true;cancelSave.Cancel();}
-        };FormClosed+=(s,e)=>clock.Dispose();ResetAll();
+        };FormClosed+=(s,e)=>{ReleaseWatch();clock.Dispose();};ResetAll();
     }
-    void ClearReview(){clock.Stop();age.Reset();previous=-1;plan=null;grid.Rows.Clear();count.Text="";probe.Text="";publish.Enabled=false;}
+    void ReleaseWatch(){if(sourceWatch!=null){sourceWatch.Dispose();sourceWatch=null;}}
+    bool SourcesCurrent(){
+        if(plan==null)return false;
+        if(sourceWatch!=null&&!sourceWatch.Changed)return true;
+        ClearReview();note.Text="来源已变化或暂不可读，选择已清空，未生成交接单。确认来源可读后，点“比较两表”重新勾选。";
+        Send("source-changed");return false;
+    }
+    void ClearReview(){clock.Stop();ReleaseWatch();age.Reset();previous=-1;plan=null;grid.Rows.Clear();count.Text="";probe.Text="";publish.Enabled=false;}
     void ResetAll(){
         ClearReview();first=second=null;baseline.Text="未选择原表";update.Text="未选择新表";compare.Enabled=false;
         note.Text="先选择原表和新表，或直接核验此前生成的交接单。";
@@ -84,36 +96,49 @@ sealed partial class DeliveryForm : Form {
             foreach(var d in result.Changes)grid.Rows.Add(false,d.Before.Key,d.Before.Instance,d.Before.Value,d.After.Value);
             grid.ClearSelection();probe.Text="共 "+result.Rows+" 行，"+result.Changes.Count+" 项差异";
             if(result.Changes.Count==0){note.Text="两表内容一致，无需生成交接单。";Send("same");return;}
-            plan=result;age.Restart();clock.Start();UpdateSelection();note.Text="方向键移动，空格勾选，Tab 可切到“另存交接单”。仅保存已选行。";
+            sourceWatch=new SheetReview.SourceWatch(result);
+            plan=result;age.Restart();clock.Start();
+            note.Text="方向键移动，空格勾选，Tab 可切到“另存交接单”。来源变更会清空选择。";
+            if(SourcesCurrent())UpdateSelection();
         }catch(Exception e){Fail(e,false);}finally{UseWaitCursor=false;}
     }
     int[] Selection(){return grid.Rows.Cast<DataGridViewRow>().Where(r=>true.Equals(r.Cells[0].Value)).Select(r=>r.Index).ToArray();}
     int previous=-1;
     void UpdateSelection(){
-        if(plan==null)return;int n=Selection().Length;publish.Enabled=n>0&&!Expired()&&!inDialog;
+        if(saving||plan==null)return;
+        // CellValueChanged may still be committing a checkbox. Clear the grid on the next tick.
+        if(sourceWatch==null||sourceWatch.Changed){publish.Enabled=false;return;}
+        int n=Selection().Length;publish.Enabled=n>0&&!Expired()&&!inDialog;
         count.Text="已选 "+n+" / "+plan.Changes.Count+" 项    ·    还可复核 "+Math.Max(0,120-(int)age.Elapsed.TotalSeconds)+" 秒";
         if(n!=previous){previous=n;Send("review",plan.Changes.Count,n);}
     }
     bool Expired(){return age.Elapsed.TotalSeconds>=120;}
-    void Expire(){ClearReview();note.Text="复核已超过 2 分钟，选择已清空。请重新比较。";Send("expired");}
+    void Expire(){ClearReview();note.Text="复核已超过 2 分钟，选择已清空，未生成交接单。请点“比较两表”重新勾选。";Send("expired");}
     void CancelOrClose(){
         if(saving){cancelSave.Cancel();note.Text="正在取消；若文件已经生成，将先完成核验。";return;}
         Close();
     }
+    bool ConfirmOutput(SheetReview reviewed,int[] selection){
+        if(plan!=reviewed||!SourcesCurrent())return false;
+        if(Expired()||!Selection().SequenceEqual(selection)){Expire();return false;}
+        return true;
+    }
     async void ChooseOutput(){
-        if(plan==null||Expired()){Expire();return;}
+        if(!SourcesCurrent())return;
+        if(Expired()){Expire();return;}
         var reviewed=plan;var selection=Selection();if(selection.Length==0)return;
-        using(var d=new SaveFileDialog{Title="确认所选 "+selection.Length+" 项，另存为新交接单",FileName="差异交接单-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".docx",
+        using(var d=new SaveFileDialog{Title="另存为新交接单（确认时将重新核对来源）",FileName="差异交接单-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".docx",
             Filter="Word 交接单|*.docx",DefaultExt="docx",RestoreDirectory=true,OverwritePrompt=false}){
-            inDialog=true;try{if(d.ShowDialog(this)!=DialogResult.OK||stop.IsCancellationRequested)return;}finally{inDialog=false;}
-            if(plan!=reviewed||Expired()||!Selection().SequenceEqual(selection)){Expire();return;}
+            inDialog=true;try{if(d.ShowDialog(this)!=DialogResult.OK||stop.IsCancellationRequested)return;}finally{inDialog=false;if(SourcesCurrent())UpdateSelection();}
+            if(!ConfirmOutput(reviewed,selection))return;
             await Publish(d.FileName,selection);
         }
     }
     async System.Threading.Tasks.Task Publish(string path,int[] selection){
         if(saving)return;
         try{
-            if(plan==null||Expired()){Expire();return;}
+            if(!SourcesCurrent())return;
+            if(Expired()){Expire();return;}
             if(File.Exists(path)||Directory.Exists(path)){
                 note.Text="文件名已占用，勾选已保留。请另存为新名称。";Send("collision");return;
             }
@@ -125,12 +150,17 @@ sealed partial class DeliveryForm : Form {
             cancelSave.CancelAfter(Math.Max(1,120000-(int)age.ElapsedMilliseconds));
             using(stop.Token.Register(cancelSave.Cancel)){
                 var token=cancelSave.Token;
-                await System.Threading.Tasks.Task.Run(()=>writer.Save(snapshot,selection,path,token));
+                var watch=sourceWatch;
+                await System.Threading.Tasks.Task.Run(()=>writer.Save(snapshot,selection,path,token,watch));
             }
             ClearReview();note.Text="已保存并核验 "+selection.Length+" 项："+path;Send("saved",selection.Length,selection.Length);
         }catch(OperationCanceledException){
-            bool timed=Expired();ClearReview();note.Text=timed?"复核已过期，未生成目标文件。":"已取消，未生成目标文件。";Send(timed?"expired":"cancelled");
-        }catch(Exception e){Fail(e,writer.Published);}finally{
+            if(Expired())Expire();
+            else{ClearReview();note.Text="已取消，未生成交接单。选择已清空，请点“比较两表”重新勾选。";Send("cancelled");}
+        }catch(Exception e){
+            if(writer.Published||sourceWatch==null||!sourceWatch.Changed)Fail(e,writer.Published);
+            else SourcesCurrent();
+        }finally{
             if(saving){
                 saving=false;cancelSave.Dispose();cancelSave=null;
                 foreach(var control in new Control[]{grid,pickA,pickB,compare,verify,reset,manage})control.Enabled=true;

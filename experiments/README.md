@@ -20,7 +20,7 @@ node experiments/reproduce.mjs
 
 本目录和普通程序不含历史研究档案，也不内置 `dual1.f32`、`dual2.f32`、`clock.f32`、`voice-head.npz`。公开测试针对本仓库版本；研究版能力不能据此推断。
 
-个人非商业使用和商业授权使用共用同一公开安装包。另有[研究分支及数据卷](../RESEARCH.md)供独立查阅与复现。许可范围见[商业授权](../COMMERCIAL.md)和[协议](../LICENSE)。
+个人和企业内部办公均可按[使用许可](../LICENSE)免费使用 Pulse；商业插件集成、将受保护的源码复用到其他项目和对外再分发需[事先取得书面授权](../COMMERCIAL.md)。独立发布的[研究分支及数据卷](../RESEARCH.md)适用各自条款。
 
 ## 核对远端顺序
 
@@ -46,7 +46,7 @@ node experiments/ordered.mjs
 | `npm run test:windows-fields` | 两个自建 Windows 窗体，控制标识、同值跳过、跳过字段变化、错误序号、来源重用和中途撤销。 | 驱动级测试，不替代人工确认界面体验或第三方应用测试。 |
 | `npm run test:batch-clocks` | 同机线程分别使用不同时间原点，测试批次校时、重复序号和突然跳时。 | 没有测物理设备漂移。 |
 | `npm run bench:predict`、`npm run bench:predict:holdout` | 16 格合成亮度流，对照固定 80 ms。在第二组更换周期、脉宽和相位并加入唤醒抖动。`lossCases` 按周期和脉宽合计，不代表每个随机相位都无损。 | 不代表实际窗口或业务操作时延；未更换默认策略。 |
-| `npm run verify:package` | 需要本地 `v0.3.0-preview.11` 标签、npm 离线缓存和 tar。临时目录分别解包旧源码与候选 npm 包（另拷贝锁文件），离线安装、交换目录、运行候选测试、回退并重新导入。 | 不激活 DSH 个人配置，不是独立机器或正式升级器验收。 |
+| `npm run verify:package` | 需要本地 `v0.3.0-preview.12` 标签、npm 离线缓存和 tar。临时目录分别解包旧源码与候选 npm 包（另拷贝锁文件），离线安装、交换目录、运行候选测试、回退并重新导入。 | 不激活 DSH 个人配置，不是独立机器或正式升级器验收。 |
 
 ## 实时模型候选
 

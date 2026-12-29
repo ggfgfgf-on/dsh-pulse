@@ -3,11 +3,12 @@ import {randomUUID} from "node:crypto"
 import {checkOwner} from "./motion-journal.js"
 import {instanceRow,instanceSample,sameBinding,sameOwner,sameItem,overlaps} from "./identity-memory.js"
 import {now} from "./sense/native.js"
+import {maxSceneFrames} from "./visual-scene.js"
 
 const alias=z.string().regex(/^[a-zA-Z\u4e00-\u9fff][a-zA-Z0-9_\u4e00-\u9fff-]{0,15}$/)
 const record=instanceRow.omit({box:true}).extend({name:alias})
-const expected=z.array(record).min(2).max(4)
-const evidence=instanceSample.extend({challenge:z.string().uuid(),ordinal:z.number().int().positive().max(720)})
+const expected=z.array(record).min(2).max(8)
+const evidence=instanceSample.extend({challenge:z.string().uuid(),ordinal:z.number().int().positive().max(maxSceneFrames)})
 const distinct=items=>new Set(items.map(v=>v.key)).size===items.length&&new Set(items.map(v=>JSON.stringify([v.container,v.instance]))).size===items.length
 
 // A record may veto a visual candidate. It cannot add a region or replace a lost track.

@@ -26,7 +26,7 @@ test("explicit scene groups cannot mix workspaces, handles or implied permission
   const op=`follow scene 星=${a},${b} 叶=${c} seconds=5`,pin=await book.pin("A",op)
   assert.equal(pin.seconds,5);assert.deepEqual(pin.objects,group);assert.equal(pin.views.length,3)
   await assert.rejects(book.pin("B",op));await assert.rejects(book.call("A",{action:"scene",op}))
-  for(const s of [`a=${a}`,`a=${a} a=${b}`,`a=${a} b=${a}`,`a=${a} b=${b} api web`,`a=${a} b=${b} seconds=61`,`x=${a}, y=${b}`,"x=test y=other"])assert.throws(()=>sceneRequest("follow scene "+s))
+  for(const s of [`a=${a}`,`a=${a} a=${b}`,`a=${a} b=${a}`,`a=${a} b=${b} api web`,`a=${a} b=${b} seconds=301`,`x=${a}, y=${b}`,"x=test y=other"])assert.throws(()=>sceneRequest("follow scene "+s))
   await drop(b);assert.ok(pin.signal.aborted);pin.release();await assert.rejects(book.pin("A",op));await book.close()
 })
 
@@ -81,4 +81,17 @@ test("long scenes count a reacquisition without a view change or preserved dwell
   const report=scene.observe([{...live,segment:2},seen(2,right)],false,4800)
   assert.equal(scene.describe(null).history[0].afterLongLoss,1);assert.deepEqual(report.changes,[])
   scene.clear();assert.equal(scene.lastSeen.length,0)
+})
+
+test("five minute summaries retain only after-veto counts and measured intervals",()=>{
+  const m=new SceneMemory(group,null,300),both=[seen(1,left),seen(2,right)],none=[held(1,"missing"),held(2,"missing")]
+  for(let i=0;i<3600;i++){
+    const at=i*1000/12
+    m.observe(i%3===0?both:i%3===1?[both[0],none[1]]:none,i%3===2,at,both)
+  }
+  m.clear();const d=m.describe(null)
+  assert.equal(d.windows.length,10);assert.deepEqual(d.relations,[])
+  for(const [i,w] of d.windows.entries())assert.deepEqual(w,{fromMs:i*30000,lastMs:i*30000+29916,frames:360,complete:120,mixed:120,withheld:120,breaks:120})
+  d.windows[0].complete=0;assert.equal(m.describe(null).windows[0].complete,120)
+  assert.equal(new SceneMemory(group).describe(null).windows,undefined)
 })

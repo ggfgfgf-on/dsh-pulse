@@ -65,6 +65,27 @@ test("timeout releases a stuck child and does not accept its late suggestion",as
   assert.equal(x.out.filter(m=>m.kind==="period").length,1);assert.equal(x.clock.snapshot().used,0)
 })
 
+test("one unanswered inference emits one timeout notice, switches RGB off, and counts only that request",async t=>{
+  for(const route of ["gru","vision"]){
+    const x=fixture(t,{budgetMs:8});await x.open(route);x.respond=()=>new Promise(()=>{})
+    await x.clock.receive(x.frame(1),Buffer.alloc(4608).toString("base64"));await x.clock.settled()
+    x.clock.receive(x.frame(2))
+    const notices=x.out.filter(v=>v.kind==="model-pacing"&&v.text.includes("推理超时"))
+    assert.equal(notices.length,1);assert.equal(notices[0].rgb,false)
+    assert.equal(x.clock.snapshot().timeouts,1);assert.equal(x.inputs.length,1);assert.equal(x.closed,1)
+    assert.deepEqual(x.out.filter(v=>v.kind==="period").map(v=>[v.seq,v.timeouts,v.model]),[[1,1,false],[2,1,false]])
+  }
+})
+
+test("per-frame totals distinguish consecutive late replies even when the status text is unchanged",async t=>{
+  const x=fixture(t);await x.open();x.respond=()=>({interval:48,reason:"ok",ms:90})
+  for(const seq of [1,2,3])assert.equal((await x.clock.receive(x.frame(seq))).reason,"late")
+  await x.clock.settled();assert.equal(x.closed,1)
+  assert.deepEqual(x.out.filter(v=>v.kind==="period").map(v=>v.timeouts),[1,2,3])
+  x.clock.cut(2);x.clock.bind(2);await x.clock.settled();x.respond=()=>({interval:48,reason:"ok",ms:1})
+  await x.clock.receive(x.frame(1,{id:2}));assert.equal(x.out.filter(v=>v.kind==="period").at(-1).timeouts,0)
+})
+
 test("cut and stop invalidate outstanding inference without a stale period or new startup",async t=>{
   const x=fixture(t);await x.open();const slow=Promise.withResolvers();x.respond=()=>slow.promise
   const a=x.clock.receive(x.frame(1));x.clock.receive({kind:"cut",id:2});await a
