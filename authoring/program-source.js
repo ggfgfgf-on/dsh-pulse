@@ -6,7 +6,7 @@ import {accessPixels} from "./program-shared.js"
 export function latestFrames(port,signal,counts,fail){
   const life=new AbortController(),live=AbortSignal.any([life.signal,signal,port.signal])
   let slot,seq=-1,stamp=-1,wake,dispose,fault,closed=false,period=0,missedReviews=0,skipReviews=0
-  let minimum=0,latency=0
+  let minimum=0,latency=0,deviation=0,consecutive=0
   function regulate(interval,urgent){
     minimum=urgent?0:Math.max(0,Math.min(80,interval*.45))
   }
@@ -33,6 +33,7 @@ export function latestFrames(port,signal,counts,fail){
       if(slot&&!slot.read&&format!=="shared-bgrx"&&minimum&&at-stamp<minimum&&now-slot.at<minimum){counts.coalesced++;return false}
       if(stamp>=0){
         const delta=Math.min(120,at-stamp)
+        deviation=period?deviation*.75+Math.abs(delta-period)*.25:0
         period=period?period*.75+delta*.25:delta
       }
       latency=latency?latency*.75+(now-at)*.25:now-at
@@ -77,6 +78,25 @@ export function latestFrames(port,signal,counts,fail){
     if(budget>0&&++missedReviews===2){skipReviews=8;missedReviews=0}
     return null
   }
+  async function observe(after,cap,urgent){
+    let wait=cap
+    if(urgent&&period>0&&latency>0){
+      const now=performance.now(),turns=Math.max(1,Math.ceil((after-stamp)/period))
+      const eta=stamp+turns*period+latency-now
+      const reserve=Math.max(6,period*.65+deviation*2)
+      // Do not queue behind a stalled subscription for another full period.
+      // Still consume an eligible ready slot, and keep the original age cap.
+      wait=Math.min(cap,Math.max(22,Math.ceil(eta+reserve)))
+      if(consecutive)wait=Math.min(wait,Math.max(12,Math.ceil(period+deviation)))
+      if(wait<cap)counts.shortWaits++
+    }
+    const start=performance.now(),v=await read(after,wait,false,Math.min(80,cap+15))
+    const elapsed=performance.now()-start
+    if(v)consecutive=0
+    else {consecutive++;counts.longestMisses=Math.max(counts.longestMisses,consecutive)}
+    counts.waitPeakMs=Math.max(counts.waitPeakMs,Math.round(elapsed*100)/100)
+    return v
+  }
   async function read(after,budget,reviewing=false,maxAge=Math.min(80,budget+15)){
     const deadline=performance.now()+budget
     for(;;){
@@ -95,7 +115,7 @@ export function latestFrames(port,signal,counts,fail){
       })
     }
   }
-  return {close,review,read,regulate}
+  return {close,review,read,observe,regulate}
 }
 // The private source snapshots have fixed dimensions. Compare every strip,
 // coalesce adjacent edits and transmit disjoint changes as one payload.

@@ -22,6 +22,11 @@ sealed partial class ProgramMachine {
     LinkPair[] links=new LinkPair[0];int linkReads,maxLinkAge;bool boundLink;
     long linkAge,sourceRequestedAt;
     internal string HereSignal {get{return links.Length==0?null:links[0].Here;}}
+    internal string FailedPair {get{
+        if(Reason!="handoff-mismatch")return null;
+        var pair=links.FirstOrDefault(l=>l.Here==failedProbe);
+        return pair==null?null:pair.From+" → "+pair.Here;
+    }}
     internal string LinkLabel {get{return links.Length==0?null:String.Join("；",links.Select(l=>l.From+" → "+l.Here+" 差 ≤ "+l.Tolerance+"‰"))+
         (maxLinkAge>0?" · 来源限 "+maxLinkAge+" 毫秒":"");}}
     void ConfigureLinks(object raw){

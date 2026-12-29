@@ -27,6 +27,7 @@ export class BrowserPorts {
       label:String(provider.label??"Browser").replace(/[\p{Cc}\p{Cf}]/gu,"").slice(0,80),gestures:[...new Set(provider.gestures)],limit:provider.limit,
       pairedReview:provider.pairedReview===true,streamReview:provider.streamReview===true&&!!provider.subscribe,lookahead:provider.lookahead===true,
       subscribe:typeof provider.subscribe==="function"?(push,s)=>provider.subscribe(push,s):undefined,
+      captureAhead:typeof provider.captureAhead==="function"?(s,ms)=>provider.captureAhead(s,ms):undefined,
       captureRegion:typeof provider.captureRegion==="function"?(area,s)=>provider.captureRegion(area,s):undefined,
       captures:0,imageLimit,close:()=>stop.abort(),review:(r,s)=>provider.review(r,s),capture:s=>provider.capture(s),input:(cmd,s)=>provider.input(cmd,s)}
     const timer=setTimeout(row.close,Math.ceil(expires-now));timer.unref?.()
@@ -86,6 +87,7 @@ export class BrowserPorts {
     const requiresReview=this.unreviewed(agent)
     return {attempt:run.id,phase:run.phase,requiresReview,
       next:run.pending?"pageStatus":requiresReview?"check-original-page":"inspect-result",
+      recheck:run.pending?null:run.result?.chain?.recheck??null,
       ...(requiresReview?{notice:"请由 reviewSources 中列出的原提供方按原号核对，勿重发。"}:{}),
       totalMs:run.totalMs,totalInputs:run.totalInputs,
       leaseRemainingMs:run.pending?Math.max(0,Math.floor(run.deadline-performance.now())):0,reviewSources:(run.reviewSources??[]).filter(id=>!run.resolved?.has(id)),progress:run.latest??null,result:run.result??null,authorized:false}

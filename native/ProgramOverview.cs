@@ -59,8 +59,8 @@ sealed partial class FlowDesk {
         return why=="no-progress"?"程序连续运算没有取得新画面，已暂停。请让模型检查循环。":
             why=="drive-release"?"未确认按键或鼠标释放，请检查原窗口。":
             why=="route-timeout"?"尚未达到目标，请先核对已发操作，勿重复执行。":
-            why=="handoff-expired"?"来源证据已过期，未继续输入。请重新核对两个窗口。":
-            why=="handoff-mismatch"?"两段观察结果不一致，已拦住输入。请核对来源和当前窗口。":
+            why=="handoff-expired"?"来源画面已过期。请重取上一段和当前段画面，不要重做上一步。":
+            why=="handoff-mismatch"?"两段标志不一致。请核对来源和当前目标，不要重复操作。":
             why=="reacquire-timeout"?"目标未能及时重新锁定，本次移动未发出。":
             why=="memory"?"记录容量不足。请检查数组；只需近期样本时可明确保留条数。":
             why=="lease-short"?"授权时间不足以完成整组，请缩短计划或续时。":

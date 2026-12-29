@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Linq;
 
 sealed partial class ProgramMachine {
-    internal string Strategy;internal bool PairedAllowed;
+    internal string Strategy;internal bool PairedAllowed,NeedsIndependent;
     int pairUses,fullChecks,focusResets,lookups,localStarts,localHits,globalStarts;
     readonly CanvasRegions.SearchIndex focusIndex=new CanvasRegions.SearchIndex();
     internal string StrategyLabel {get{
@@ -63,13 +63,15 @@ sealed partial class ProgramMachine {
         Purpose=purpose;
         bool interactive=Strategy=="react"||Strategy=="track"||Strategy=="auto"&&(Profile=="fast"||Profile=="auto");
         CanUseAhead=interactive&&events&&delay==0&&purpose!="read"&&Tick<=32;
-        bool likelyPair=PairedAllowed&&Strategy=="react"&&probes.Values.Any(p=>p.WatchFocus&&p.Settled>0);
+        // Overlapping frames can help find the first candidate, but a
+        // potential confirming observation must start after that one arrived.
+        NeedsIndependent=PairedAllowed&&Strategy=="react"&&probes.Values.Any(p=>p.WatchFocus&&p.Settled>0);
         // Fixed-zone inputs usually cost less to recheck as a crop.
         bool cheap=Limit>0&&!probes.Values.Any(p=>p.Kind=="find"||p.Kind=="track");
         // An ack already lies beyond the input fence. A full independent
         // successor can cover the next moving-target search without a gap.
         bool receiptAhead=purpose=="ack"&&!cheap&&Frames>0&&lastWork<=Math.Min(55,Gap/4);
-        AllowAhead=CanUseAhead&&PrefetchSafe&&!likelyPair&&(purpose!="ack"||receiptAhead)&&spacing<=32&&
+        AllowAhead=CanUseAhead&&PrefetchSafe&&!NeedsIndependent&&(purpose!="ack"||receiptAhead)&&spacing<=32&&
             (!cheap||Strategy=="react"||purpose=="wait"&&!Pending);
     }
 }

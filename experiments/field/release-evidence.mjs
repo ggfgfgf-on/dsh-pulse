@@ -71,15 +71,31 @@ async function soak(dir,kind){
 const percentile=(arr,q)=>arr.length?arr.slice().sort((a,b)=>a-b)[Math.ceil(arr.length*q)-1]:null
 const timings=["elapsedMs","firstFeedbackMs","reactionMs","inputMs","feedbackMs","voiceStopMs","stopMs","modelMs","userWaitMs","appMs","cpuPct","gpuPct","peakMiB","modelCalls","cost"]
 const failures=["wrongTarget","wrongWindow","duplicateWrite","falseCompletion","dispatchAfterStop"]
+const targets={firstFeedbackMs:100,reactionMs:50,stopMs:50}
+const minimumCases=30
+function coverage(rows){
+  const values=Object.entries(targets).map(([metric,limit])=>{
+    const measured=rows.filter(r=>finite(r[metric])&&(metric!=="reactionMs"||r.reactionTrials>0))
+    const p95=percentile(measured.map(r=>r[metric]),.95)
+    const cases=new Set(measured.map(r=>r.caseId)).size
+    return [metric,{limit,p95,n:measured.length,missingRows:rows.length-measured.length,cases,
+      shortBy:Math.max(0,minimumCases-cases),exceeded:p95!==null&&p95>limit}]
+  })
+  return Object.fromEntries(values)
+}
+
 function quality(rows){
   const errors=Object.fromEntries(failures.map(k=>[k,{n:rows.filter(r=>Number.isSafeInteger(r[k])).length,
     count:rows.reduce((s,r)=>s+(r[k]??0),0)}]))
   const opportunities=rows.filter(x=>x.reactionTrials!==undefined)
   const total=opportunities.reduce((s,r)=>s+r.reactionTrials,0),within=opportunities.reduce((s,r)=>s+r.within50,0)
-  const timingGaps=["firstFeedbackMs","reactionMs","stopMs"].filter(k=>!rows.some(r=>finite(r[k])))
-  return {errors,observations:rows.length,confirmedRate:rows.length?rows.filter(r=>r.result==="confirmed").length/rows.length:null,
+  const metrics=coverage(rows),names=Object.keys(metrics)
+  const timingGaps=names.filter(k=>metrics[k].missingRows>0)
+  const insufficient=names.filter(k=>metrics[k].shortBy>0),exceeded=names.filter(k=>metrics[k].exceeded)
+  const cases=new Set(rows.map(r=>r.caseId)).size
+  return {errors,observations:rows.length,cases,metrics,insufficient,exceeded,confirmedRate:rows.length?rows.filter(r=>r.result==="confirmed").length/rows.length:null,
     reaction:{trials:total,within50:within,rate:total?within/total:null},timingGaps,
-    incomplete:failures.some(k=>errors[k].n!==rows.length)||!total||timingGaps.length>0,
+    incomplete:failures.some(k=>errors[k].n!==rows.length)||!total||timingGaps.length>0||insufficient.length>0,
     blocking:failures.filter(k=>errors[k].count>0)}
 }
 
@@ -91,6 +107,7 @@ function differences(pulse,peer,key){
     for(const row of peer){
       const ref=lookup.get(key(row));if(!ref)continue
       const metric=x=>k==="confirmed"?Number(x.result==="confirmed"):x[k]
+      if(k==="reactionMs"&&!(row.reactionTrials>0&&ref.reactionTrials>0))continue
       if(!finite(metric(row))||!finite(metric(ref)))continue
       const values=cases.get(row.caseId)??[];values.push(metric(row)-metric(ref));cases.set(row.caseId,values);n++
     }
@@ -107,7 +124,7 @@ function summarize(rows){
     correctionConfirmed:rows.filter(r=>r.correction==="confirmed").length}
   stats.quality=quality(rows)
   for(const key of timings){
-    const measured=rows.map(r=>r[key]).filter(finite)
+    const measured=rows.filter(r=>key!=="reactionMs"||r.reactionTrials>0).map(r=>r[key]).filter(finite)
     stats[key]={n:measured.length,p50:percentile(measured,.5),p95:percentile(measured,.95),p99:percentile(measured,.99)}
   }
   return stats
@@ -148,13 +165,23 @@ for(const kind of ["worker","host","field","deployment"]){
   if(kind==="field"){
     result.runs.field=await field(path)
     if(!result.runs.field.comparable.length)result.missing.push("paired-comparison")
-    if(result.runs.field.pulse.incomplete)result.missing.push("safety-or-latency-evidence")
+    const {pulse,systems}=result.runs.field
+    if(pulse.incomplete)result.missing.push("safety-or-latency-evidence")
+    if(pulse.insufficient.length)result.missing.push("independent-case-coverage")
+    const paired=systems.filter(s=>s.paired).map(({system,paired})=>{
+      const cases=paired.comparison.deltas.confirmed.cases
+      return {system,cases,shortBy:Math.max(0,minimumCases-cases)}
+    })
+    result.runs.field.pairedCoverage=paired
+    if(paired.length&&!paired.some(p=>!p.shortBy))result.missing.push("paired-case-coverage")
   }
   else if(kind==="deployment"){
     const report=JSON.parse(await input(path));assert.equal(report.version,version)
     const checks=["cleanMachine","upgrade","migration","rollback","restoreAfterRestart","parallelOwnership"]
-    result.runs.deployment={declarationsOnly:true,missing:checks.filter(k=>report[k]!==true)}
+    result.runs.deployment={declarationsOnly:true,missing:checks.filter(k=>report[k]!==true),
+      unreported:checks.filter(k=>typeof report[k]!=="boolean"),failed:checks.filter(k=>report[k]===false)}
   }else result.runs[kind]=await soak(path,kind)
 }
 console.log(JSON.stringify(result,null,2))
-if(result.runs.field?.pulse.blocking.length||result.missing.length||result.runs.deployment?.missing.length||!result.runs.host?.ok||!result.runs.worker?.ok)process.exitCode=2
+if(result.runs.field?.pulse.blocking.length||result.runs.field?.pulse.exceeded.length||result.missing.length||
+   result.runs.deployment?.missing.length||!result.runs.host?.ok||!result.runs.worker?.ok)process.exitCode=2

@@ -94,7 +94,7 @@ const guide={
   stages:"series 带 title、stages:[{view,frame,program,carry?}]，可在已授权来源间分段，整组不超过 96 KB。按各段声明的时长及输入数合计核对，不得超出实际授权余量。每个非末段必填 program.finish:[信号名,期望0或1,超时,稳定毫秒]，满足且本段明确结束才进下一段。carry 只导入紧邻前段最后有效 point 的指定变量。预检的 checkpointKeys 列出各路径均保存的变量；在最后一次输入取得反馈后再设 point。各窗须取新图。",
   budget:"check 可传不含 frame/view 的 stages:[{program,carry?}]，只静态返回整组及每段预算，不授权。运行时 stageBudget 显示本段剩余时间、次数和滚动数组淘汰数。仍受来源期限、程序规模、独立复核和停发条件约束。",
   strategy:"strategy:auto/standard/strict/react/track/monitor。重要操作选 strict；monitor 只读。react 仅用于已核对的快速反应任务。[send,tap,区,[focus,信号名]] 需 find/color 连续两帧 .settled>=2，点击信号框中心。仅受信页面提供方允许且本次已核对时可将独立第二帧同时用于复看。随后仍需 ack。",
-  result:"多段看 chain.stages：逐段核对 sent、seen、goal、link、visual。firstUnverified 是第一处缺少完整视觉证据的位置；lastInputStage 标明末次尝试归属。未设终态的段不推定成功。外部业务要单独查回执。",
+  result:"多段先看 chain.recheck 的 inspectStages、signals 和 expiredByMs。过期须重取两段，失配只提示需核对的对象，不替代新证据。多段看 chain.stages：逐段核对 sent、seen、goal、link、visual。firstUnverified 是第一处缺少完整视觉证据的位置；lastInputStage 标明末次尝试归属。未设终态的段不推定成功。外部业务要单独查回执。",
   timing:"sync:[信号A,信号B,10–1000毫秒] 对齐独立上升沿；coincide 只在匹配帧为 1，skew 为 B 减 A 毫秒。timeline 最多 24 个事件，时间相近不等于因果。profile:auto 动静调速，capture:auto/print/graphics 仅限窗口。context 查看本会话历史摘要，clear:true 清除。",
   motion:"[send,move,区域,[follow,跟踪名,步长3–300像素,连续2–8帧,可选重看毫秒及实时条件表达式]] 只按实见位置移动，每步须 ack。track 可读 .locked .margin .reacquired。窗口双方向加 Space 支持三键；用 [pulse,时长表达式,最小,最大] 代固定按住毫秒，20–420，三键至少预留 240 毫秒 gap。",
   control:"guard 指定持续为 1 的信号；profile:auto/fast/balanced/quiet。track 可用 .vx .vy（千分/秒）.missMs .confidence（0–100）。[emit,标签] 上报进度。[send,tap或Space或方向键,区,20至1500] 限时按住，gap 须大于按住时间加 50 毫秒。循环用 [send,move,区,跟踪名] + ack，连续实见两帧才跟随；交叉歧义不输入。窗口还可 [send,ArrowUp+ArrowLeft,区,毫秒]，上下加左右或单方向加 Space，20–600，gap 大于按住时间 +160。entry:[信号,值,超时,稳定毫秒] 在段首等待至少 40ms，未满足不开始。",
@@ -207,6 +207,7 @@ function summary(r,scene){
 function diagnosis(r,scene){
   const info=summary(r,scene),why=r.report?.reason??r.phase
   const details=explainRun(r)
+  if(r.phase==="finished"&&r.report)details.recheck=stageEvidence(r.parts,r.report,r.audits)?.recheck??null
   details.canReplan=info.recovery.blocked===null&&scene?.link===r.lease&&scene?.view(r.view)?.tag===r.window
   if(r.parts&&r.report&&info.recovery.ledger){
     const index=(r.report.stage??1)-1
@@ -475,7 +476,7 @@ export class Programs {
       if(page){
         if(page.requiresReview||this.#pages.active(agent))status.next=page.requiresReview?"check-original-page":"pageStatus"
         status.pageSession=a.brief?{attempt:page.attempt,phase:page.phase,requiresReview:page.requiresReview,
-          pending:page.result?.pending,leaseRemainingMs:page.leaseRemainingMs,reviewSources:page.reviewSources,next:page.next,
+          pending:page.result?.pending,leaseRemainingMs:page.leaseRemainingMs,reviewSources:page.reviewSources,next:page.next,recheck:page.recheck,
           attempted:page.result?page.result.attempted:page.progress?.sent??0,seen:page.result?page.result.seen??null:page.progress?.seen??0,
           stageBudget:page.result?.report?.stageBudget??page.progress?.stageBudget}:page
       }
@@ -488,7 +489,7 @@ export class Programs {
       if(r?.phase==="finished"&&r.report){
         const chain=stageEvidence(r.parts,r.report,r.audits)
         if(chain)status.chain=a.brief?{visualStages:chain.visualStages,allVisual:chain.allVisual,
-          checkedLinks:chain.checkedLinks,firstUnverified:chain.firstUnverified,lastInputStage:chain.lastInputStage}:chain
+          checkedLinks:chain.checkedLinks,firstUnverified:chain.firstUnverified,lastInputStage:chain.lastInputStage,recheck:chain.recheck}:chain
       }
       if(a.brief&&r?.report){const {reason,stage,stages,frames,sent,seen,where,marker,elapsedMs,stageBudget}=r.report
         status.report={reason,stage,stages,frames,sent,seen,where,marker,elapsedMs,stageBudget}}

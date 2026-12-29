@@ -29,10 +29,18 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     active.throwIfAborted();life.throwIfAborted();const v=page.viewportSize()
     if(deadline!==undefined&&performance.now()>=deadline||page.isClosed()||v?.width!==viewport.width||v?.height!==viewport.height||check()!==true){detach();throw Error("page-changed")}
   }
-  async function acquire(active,clip){
+  async function acquire(active,clip,budget){
     valid(active)
-    const data=await page.screenshot({clip,type:"png",scale:"css",timeout:3000})
-    valid(active);return data
+    try{
+      const data=await page.screenshot({clip,type:"png",scale:"css",timeout:budget??3000})
+      valid(active);return data
+    }catch(e){
+      // A speculative timeout is a miss, never a usable picture. A page
+      // change, cancellation or failure of a required read still stops us.
+      valid(active)
+      if(budget!==undefined&&e?.name==="TimeoutError")return null
+      throw e
+    }
   }
   const buttons=Object.freeze([...new Set(gestures)])
   const source=Object.freeze({clip:rect,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,streamReview,lookahead:lookahead&&!subscribe,
@@ -45,6 +53,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       },active,rect)
     }:undefined,
     async capture(active){return acquire(active,rect)},
+    async captureAhead(active,ms){return acquire(active,rect,Math.max(1,Math.min(72,Math.floor(ms))))},
     async captureRegion(area,active){
       const r=clipOf(area)
       if(r.x+r.width>rect.width||r.y+r.height>rect.height)throw Error("out-of-zone")

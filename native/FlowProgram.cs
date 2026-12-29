@@ -290,10 +290,16 @@ sealed partial class FlowDesk {
                         string count="尝试 "+batch.Sent+" 次，画面反馈 "+batch.Seen+" 次。";
                         string last="末次输入在窗口 "+job.LastInputWindow+"。"+(m.Sent==0?"当前段未输入。":"");
                         string nextStep=batch.Pending?"上次输入仍待核对，勿重发。":"请在原应用核对结果。";
-                        message=nextStep+last+Environment.NewLine+count+message;
+                        message=nextStep+last+Environment.NewLine+count+Environment.NewLine+message;
                     }
                     if(started&&!batch.Pending&&m.Reason!="complete"){
-                        if(m.HereSignal!=null)message+=" 请重新取两窗画面，重建交接证据，不重放已完成段。";
+                        if(m.HereSignal!=null&&batch.Index>0){
+                            string origin=job.Windows[batch.Index-1].Slot;
+                            string pair="第 "+batch.Index+" 段（"+origin+"）和第 "+(batch.Index+1)+" 段（"+programSlot+"）";
+                            if(m.Reason=="handoff-mismatch")
+                                message+=" 请比对"+pair+"的标志"+(m.FailedPair==null?"":"（"+m.FailedPair+"）")+"，确认是同一对象后再安排余项。";
+                            else message+=" 请重取"+pair+"的画面，不重放已完成段。";
+                        }
                         else if(m.RouteInfo.Length>0)message+=" 核对已执行分支后，仅为余项新建计划。";
                         else if(m.HasCheckpoint)message+=" 已保留检查点，核对后可让模型只续余项。";
                         else if(m.Sent>0)message+=" 当前段没有可续检查点，请核实原结果后另列余项。";

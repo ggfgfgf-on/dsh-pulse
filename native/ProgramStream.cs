@@ -15,7 +15,7 @@ sealed class ProgramStream {
         if(crop.HasValue){var r=crop.Value;region=new{x=r.X,y=r.Y,width=r.Width,height=r.Height};}
         var live=phase=="live"?group.Current:null;
         pipe.Write(new{kind="picture",turn=++turn,index,phase,region,
-            interval=live==null?0:live.RequestInterval,purpose=live==null?null:live.Purpose,strategy=live==null?null:live.Strategy,ahead=live!=null&&live.AllowAhead,acceptAhead=live!=null&&live.CanUseAhead});
+            needsIndependent=live==null||live.NeedsIndependent,interval=live==null?0:live.RequestInterval,purpose=live==null?null:live.Purpose,strategy=live==null?null:live.Strategy,ahead=live!=null&&live.AllowAhead,acceptAhead=live!=null&&live.CanUseAhead});
         byte[] body;var msg=pipe.Read(turn,true,out body);
         object usable;canPair=phase=="live"&&msg.TryGetValue("canPair",out usable)&&true.Equals(usable);
         object whole;fullReview=msg.TryGetValue("whole",out whole)&&true.Equals(whole);

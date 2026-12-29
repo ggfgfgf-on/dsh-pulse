@@ -34,7 +34,13 @@ export function reviseSeries(r,stages,scene){
     if(i===0&&s.carry?.length||i&&stableProgram(s.carry??[])!==stableProgram(old.carry??[]))throw Error("不能从完成段重放旧值或新增跨段传值。")
     if(i&&stableProgram(old.program)!==stableProgram(s.program))throw Error("后续段只能重绑帧。需要改写时先单独修订当前段。")
   }
-  return {change:planRepair(r,stages[0].program),preserved:stages.slice(1).map(s=>s.view),
+  const protectNext=stages.slice(1).some(s=>(s.program.limit??0)>0)
+  const change=planRepair(r,stages[0].program,protectNext)
+  // A read-only replacement may still steer a later write through carry.
+  // Its new values must be reviewed separately from the old downstream plan.
+  if(protectNext&&stages[1].carry?.length&&change.changed.length)
+    throw Error("本段改动可能影响后段输入使用的变量。先单独核对本段，再根据新值安排余项。")
+  return {change,preserved:stages.slice(1).map(s=>s.view),
     deferred:info.remaining.slice(stages.length).map(s=>s.stage),prior:info.attempt,completed:info.completed}
 }
 

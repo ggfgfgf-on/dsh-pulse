@@ -46,7 +46,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   let sent=0,ticket=0,total=0,lastFrame,frameNumber=0,frameUsed=0,step=-1,worker,until=0,startedAt=0,reply,reason,ended=false,busy=false,status,latest=null
   const done=Promise.withResolvers(),abort=()=>finish("interrupted")
   let cropped=0,reviewPixels=0,fullReviewPixels=0,stream,streamIndex=-1,prevFormat,afterInput=0,lastEvidenceAt=0
-  const feed={consumed:0,dropped:0,raw:0,fallback:0,reviews:0,shared:0,overwritten:0,reviewMisses:0,reviewFastFallback:0,coalesced:0},ages=timingWindow()
+  const feed={consumed:0,dropped:0,raw:0,fallback:0,reviews:0,shared:0,overwritten:0,reviewMisses:0,reviewFastFallback:0,coalesced:0,shortWaits:0,longestMisses:0,waitPeakMs:0,overlapReads:0,independentReads:0},ages=timingWindow()
   const lane=captureLane(active,why=>finish(why))
   let aligned=0,priorLive,latestLive;const decisionAge=timingWindow(),reviewAge=timingWindow()
   let pendingIO,prevIndex=-1,prevFrame,identical=0,wireBytes=0,verifiedAt=0,linkDeadline=Infinity
@@ -106,9 +106,17 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
             stream?.close();stream=null;streamIndex=i;afterInput=t
             if(p.subscribe)stream=latestFrames(p,active,feed,why=>finish(why))
           }
-          if(stream)stream.regulate(msg.interval??tick,entry.program.limit>0||msg.purpose==="ack"||msg.strategy==="track")
-          const oldest=msg.acceptAhead?Math.max(afterInput,t-32,lastEvidenceAt+tick,p.pairedReview?latestLive?.received??0:0):t
-          if(stream)pushed=await stream.read(oldest,Math.min(65,Math.floor((entry.program.gap??450)/3)))
+          const urgent=entry.program.limit>0||msg.purpose==="ack"||msg.strategy==="track"
+          if(stream)stream.regulate(msg.interval??tick,urgent)
+          const independent=p.pairedReview&&(!stream||msg.needsIndependent!==false)
+          const oldest=msg.acceptAhead?Math.max(afterInput,t-32,lastEvidenceAt+tick,independent?latestLive?.received??0:0):t
+          if(stream){
+            pushed=await stream.observe(oldest,Math.min(65,Math.floor((entry.program.gap??450)/3)),urgent)
+            if(pushed&&latestLive){
+              if(pushed.at<latestLive.received)feed.overlapReads++
+              else feed.independentReads++
+            }
+          }
           else if(msg.acceptAhead)ahead=await withLease(active,()=>lane.take(i,oldest,Math.min(72,(entry.program.gap??450)/2)))
           else await withLease(active,()=>lane.discard())
           if(msg.purpose==="ack"&&ahead?.receipt&&ahead.at>=afterInput)earlyReceipts++
@@ -167,7 +175,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         }
         // The worker suppresses ahead when the preceding target could form a pair.
         // Ordered timestamps by themselves do not imply a possible click.
-        if(msg.phase==="live"&&msg.ahead&&clock()-acquired>=tick&&clock()-verifiedAt<280&&valid()&&clock()<until)lane.offer(p,i)
+        if(msg.phase==="live"&&msg.ahead&&clock()-acquired>=tick&&clock()-verifiedAt<280&&valid()&&clock()<until)lane.offer(p,i,false,Math.min(72,(entry.program.gap??450)/2))
         return
       }
       fail(msg.kind==="input"&&step===i&&lastFrame?.i===i&&frameUsed<lastFrame.id,"duplicate")
@@ -203,7 +211,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       const strategy=entry.program.strategy??"auto",profile=entry.program.profile
       if((strategy==="react"||strategy==="track"||strategy==="auto"&&["fast","auto"].includes(profile))&&
          (entry.program.tick??16)<=32&&clock()-lastEvidenceAt>=(entry.program.tick??16)&&
-         clock()-verifiedAt<280&&valid()&&clock()<until)lane.offer(p,i,true)
+         clock()-verifiedAt<280&&valid()&&clock()<until)lane.offer(p,i,true,Math.min(72,(entry.program.gap??450)/2))
     }catch(error){finish(active.aborted?"interrupted":/^[a-z-]{2,32}$/.test(error?.message??"")?error.message:"provider")}
     finally{busy=false}
   }

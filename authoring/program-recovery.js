@@ -49,6 +49,24 @@ export function stageLedger(parts,f,previous){
   return {stage,used,seen,available:limit-used,prior,frames:f.frames-frames}
 }
 
+function recoveryHint(f,rows,lastInputStage,firstUnverified){
+  const last=rows[f.stage-1],conflict=rows.find(s=>s.audit?.conflict)
+  const previous=rows[f.stage-2],link=f.metrics?.link,failed=f.failure?.signal
+  const action=f.pending?"check-original":conflict?"resolve-conflict":
+    f.reason==="handoff-expired"?"refresh-pair":f.reason==="handoff-mismatch"?"compare-pair":
+    f.reason==="handoff-changed"?"check-source":f.reason==="complete"?
+      (firstUnverified?"inspect-unverified":"inspect-result"):last.sent?"review-attempts":"inspect-stage"
+  const pair=action==="refresh-pair"||action==="compare-pair"
+  const target=f.pending?lastInputStage:conflict?.stage??(f.reason==="complete"?firstUnverified:f.stage)
+  const inspectStages=pair&&previous?[previous.stage,last.stage]:target?[target]:[]
+  const signals=pair?(link?.pairs??[]).filter(p=>!failed||p.here===failed||p.largestDelta>p.tolerance)
+    .map(p=>({from:p.from,here:p.here,tolerance:p.tolerance,largestDelta:action==="refresh-pair"?null:p.largestDelta})):[]
+  return {action,inspectStages,signals,
+    expiredByMs:action==="refresh-pair"&&link?.maxAgeMs?Math.max(0,link.ageMs-link.maxAgeMs):null,
+    laterUnstarted:rows.length-f.stage,hasPriorInput:f.sent>0,
+    mayReplay:false,authorized:false,dispatched:false}
+}
+
 export function stageEvidence(parts,f,audits){
   const ledger=stageLedger(parts,f)
   if(!ledger)return null
@@ -69,6 +87,7 @@ export function stageEvidence(parts,f,audits){
       ...(audit?{audit}:{})}
   })
   return {stages,visualStages,checkedLinks,firstUnverified,lastInputStage,
+    recheck:recoveryHint(f,stages,lastInputStage,firstUnverified),
     allVisual:visualStages===parts.length,businessConfirmed:false}
 }
 
@@ -83,7 +102,7 @@ export function recoveryState(run){
   return {ledger,pending,blocked,canRevise:!blocked}
 }
 
-export function planRepair(run,program){
+export function planRepair(run,program,protectNext=false){
   const f=run.report,stage=f?.stage??1,current=run.parts?.[stage-1]
   const state=recoveryState(run)
   if(!current||!state.canRevise)throw Error("没有可修订的已核对余项。请按原号核对反馈和检查点。")
@@ -92,14 +111,15 @@ export function planRepair(run,program){
   const prior=current.program,{used,available:capacity}=state.ledger
   if((program.limit??0)>capacity||(program.ms??10000)>(prior.ms??10000))throw Error("修订超出本段剩余输入额度或原时限，请缩小范围。")
   if(used&&stableProgram(prior.code)===stableProgram(program.code))throw Error("本段已经执行过输入。请只写剩余指令。")
-  if((program.limit??0)>0&&(program.gap??450)>(prior.gap??450))throw Error("修订不可放宽允许的画面间隔。")
+  const protect=protectNext||(program.limit??0)>0
+  if(protect&&(program.gap??450)>(prior.gap??450))throw Error("修订不可放宽允许的画面间隔。")
   const before=explainEffects(prior,true).map(stableProgram),after=explainEffects(program,true)
   if(after.some(e=>!before.includes(stableProgram(e))))throw Error("修订不能新增动作、输入区名称、按住时间或动态目标。")
   const sameGoal=(a,b)=>!a||b&&a[0]===b[0]&&a[1]===b[1]&&b[3]>=a[3]
-  if(after.length&&(prior.strategy??"auto")!==(program.strategy??"auto"))throw Error("修订不能切换执行策略。")
-  if(after.length&&stableProgram(prior.sync)!==stableProgram(program.sync))throw Error("修订不能改变原时序信号组合。")
-  if(after.length&&(prior.capture!==program.capture||!prior.capture&&["fast","auto"].includes(prior.profile)!==["fast","auto"].includes(program.profile)))throw Error("修订须保留采集方式。")
-  if(after.length){
+  if(protect&&(prior.strategy??"auto")!==(program.strategy??"auto"))throw Error("修订不能切换执行策略。")
+  if(protect&&stableProgram(prior.sync)!==stableProgram(program.sync))throw Error("修订不能改变原时序信号组合。")
+  if(protect&&(prior.capture!==program.capture||!prior.capture&&["fast","auto"].includes(prior.profile)!==["fast","auto"].includes(program.profile)))throw Error("修订须保留采集方式。")
+  if(protect){
     const same=(a,b)=>stableProgram(a)===stableProgram(b)
     if(prior.anchor!==program.anchor||!same(prior.zones[prior.anchor],program.zones[program.anchor]))
       throw Error("修订须保留原参照和标定位置。")
@@ -125,12 +145,12 @@ export function planRepair(run,program){
       if(!previous||!box||box[0]<previous[0]||box[1]<previous[1]||box[2]>previous[2]||box[3]>previous[3])throw Error("修订不可扩大已核对的输入范围。")
     }
   }
-  if(after.length&&prior.proof&&(!program.proof||program.proof[0]<prior.proof[0]||program.proof[1]<prior.proof[1]))throw Error("修订不可减少结果复读次数或间隔。")
-  if(after.length&&((prior.veto??[]).some(k=>!program.veto?.includes(k))||prior.guard&&program.guard!==prior.guard||
+  if(protect&&prior.proof&&(!program.proof||program.proof[0]<prior.proof[0]||program.proof[1]<prior.proof[1]))throw Error("修订不可减少结果复读次数或间隔。")
+  if(protect&&((prior.veto??[]).some(k=>!program.veto?.includes(k))||prior.guard&&program.guard!==prior.guard||
     !sameGoal(prior.entry,program.entry)||!sameGoal(prior.finish,program.finish)||
     (prior.also??[]).some(([k,v])=>!program.also?.some(([name,state])=>name===k&&state===v))))throw Error("修订须保留原守卫、否决和交接条件。")
   const fields=["zones","watch","init","code","fn","on","tick","gap","profile","strategy","capture","proof","sync","guard","veto","entry","finish","also","anchor","limit","ms"]
-  return {stage,used,remainingLimit:capacity,changed:fields.filter(k=>stableProgram(prior[k])!==stableProgram(program[k])),
+  return {stage,used,remainingLimit:capacity,protectsFollowingInputs:protectNext,changed:fields.filter(k=>stableProgram(prior[k])!==stableProgram(program[k])),
     laterStages:run.parts.slice(stage).map((s,i)=>({stage:stage+i+1,view:s.view,requiresNewFrame:true})),
     effects:after,authorized:false,dispatched:false}
 }

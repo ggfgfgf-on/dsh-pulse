@@ -144,6 +144,8 @@ Beta 3 的跨段报告按同一 `attempt` 累计 `sent` 和 `seen`；`history` �
 
 `metrics` 中 `scoutVisits` 与 `scoutFinds` 分别计已核对的向前探路和其后看见目标的次数，不含返回；`forecasts` 只计真正作出预测且取得可比较反馈的次数。`pairedAudits`、`inconclusiveAudits` 计已经产出报告的核验；超时或被撤销的调用要另记，不能当作通过。`question`、`survey`、`audit` 分别统计问答、目录和成组复读的耗时。原始评测仍需记录无法回答、选错对象与未完成的任务。
 
+Beta 39 起，正式资料的 `field.pulse.metrics` 对首反馈、局部正确回执和停止三项分别报告 P95、样本数、缺测行、不同 `caseId` 数和 `shortBy`。目标依次为 100、50、50 ms。有效机会为零或未填时，局部反应不计时；缺测不补零。任一项超时、缺行或不同任务不足 30 个，或未找到至少一个覆盖 30 个相同任务的对照系统时，汇总命令以 2 退出。按任务编号去重不等于证明样本独立；仍需检查任务来源及实际回执。部署记录单列未报告和明确未通过。无论是否齐备，`releaseApproved` 恒为假。
+
 Beta 35：`metrics.peakInterval` 分列最长间隔内的 `beforeRequestMs`（上帧返回后的工作和等待）与 `acquireMs`（取图、传输、解码和校验），用 `frame` 定位本段。浏览器 `transport.peakCapture` 用 `stage` 和 `frame` 定位最长一次现场取图请求，`waitBeforeFreshMs` 包含补取前等待，`ageMs` 自采集起点计。若非同一帧，不能把两个峰值相加。`transfer.callerMs` 从逐图令牌发出计到下次调用开始。时间窗口保留最近 4096 项，最大值覆盖全程。
 
 现场记录请逐行保留 `wrongTarget`、`wrongWindow`、`duplicateWrite`、`falseCompletion`、`dispatchAfterStop` 五项非负整数。`reactionTrials` 是全部有效机会，`within50` 是其中 50 ms 内有正确回执的次数。`firstFeedbackMs`、`reactionMs`、`stopMs` 分别表示首个有效反馈、可操作到正确回执、停止到旧计划失效的毫秒数；另可填 `modelMs`、`userWaitMs`、`appMs`。任一阻断计数为正、指标缺失或没有有效机会会提示不满足核查条件。
