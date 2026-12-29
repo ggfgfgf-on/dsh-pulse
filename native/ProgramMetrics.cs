@@ -16,7 +16,7 @@ sealed partial class ProgramMachine {
             count++;
         }
         internal object Describe(){
-            if(samples.Count==0)return null;var a=samples.OrderBy(n=>n).ToArray();
+            if(samples.Count==0)return null;var a=samples.ToArray();Array.Sort(a);
             Func<int,int> q=p=>a[(int)Math.Ceiling(a.Length*p/100.0)-1];
             if(count>a.Length)return new{n=count,recent=a.Length,p50=q(50),p95=q(95),p99=q(99),max=peak};
             return new{n=count,p50=q(50),p95=q(95),p99=q(99),max=peak};
@@ -25,8 +25,21 @@ sealed partial class ProgramMachine {
     readonly Durations acquire=new Durations(),decision=new Durations(),feedback=new Durations(),spacingStats=new Durations();
     readonly Durations verifyFrame=new Durations(),delivery=new Durations(),decisionUs=new Durations();
     int repeatedFrames,probeReuses,receiptFrame=-1,reusedReceipts;
+    int peakFrame,peakAcquire,peakBefore,peakSpacing,peakSent;string peakPurpose;
+    void NoteInterval(int gap,int read){
+        if(Frames==0)return;
+        spacingStats.Note(gap);
+        if(peakFrame!=0&&gap<=gapMax)return;
+        peakFrame=Frames+1;peakAcquire=read-step;peakBefore=step-lastFrame;
+        peakSpacing=spacing;peakSent=Sent;peakPurpose=Purpose;
+    }
+    object PeakInterval(){
+        if(peakFrame==0)return null;
+        return new{frame=peakFrame,gapMs=gapMax,beforeRequestMs=peakBefore,acquireMs=peakAcquire,
+            spacingMs=peakSpacing,purpose=peakPurpose,sent=peakSent};
+    }
     int actionAt,lastActionFrame=-1,highLoad,backoff,peakMiB,currentMiB;long cpuAt=-1,cpuMs=-1;string failedProbe;
-    internal object Metrics(){return new{acquireMs=acquire.Describe(),decisionMs=decision.Describe(),feedbackMs=feedback.Describe(),gapMs=spacingStats.Describe(),
+    internal object Metrics(){return new{acquireMs=acquire.Describe(),decisionMs=decision.Describe(),feedbackMs=feedback.Describe(),gapMs=spacingStats.Describe(),peakInterval=PeakInterval(),
         mission=MissionReport(),link=LinkReport(),recovery=new{attempts=refreshAttempts,reads=reacquireReads,repositioned=refreshed,searchAttempts,searchSuccess,searchMisses},
         observations=new{windows=observationWindows,frames=observationFrames,episodes=observationHits,uncertain=observationUncertain},
         focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches},

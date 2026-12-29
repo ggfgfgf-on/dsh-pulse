@@ -24,17 +24,75 @@ export function explainEffects(program,detail=false){
   return rows
 }
 
+// Native totals span the whole run; checkpoint and budget counters do not.
+// Refuse to infer the remaining allowance from an incomplete stage history.
+export function stageLedger(parts,f,previous){
+  const stage=f?.stage,history=f?.history
+  if(!Array.isArray(parts)||!Number.isSafeInteger(stage)||stage<1||stage>parts.length||
+      f.stages!==parts.length||!Array.isArray(history)||history.length!==stage-1||
+      ![f.sent,f.seen,f.frames].every(n=>Number.isSafeInteger(n)&&n>=0)||f.sent<f.seen||
+      f.pending!==(f.sent!==f.seen)||typeof f.reason!=="string"||
+      previous&&(stage<previous.stage||f.sent<previous.sent||f.seen<previous.seen||f.frames<previous.frames))return null
+  let prior=0,frames=0
+  for(const [i,h] of history.entries()){
+    if(!h||h.stage!==i+1||h.reason!=="complete"||!Number.isSafeInteger(h.sent)||h.sent<0||
+       h.sent!==h.seen||h.sent>(parts[i].program.limit??0)||!Number.isSafeInteger(h.frames)||h.frames<0)return null
+    const old=previous?.history?.[i]
+    if(old&&(old.sent!==h.sent||old.frames!==h.frames))return null
+    prior+=h.sent;frames+=h.frames
+    if(previous?.stage===i+1&&(prior<previous.sent||frames<previous.frames))return null
+  }
+  const used=f.sent-prior,seen=f.seen-prior,limit=parts[stage-1].program.limit??0
+  if(used>limit||seen<0||f.frames<frames||used-seen>1||f.reason==="complete"&&(f.pending||stage!==parts.length)||
+     f.point&&(f.pending||f.point.seen!==seen||!f.point.memory)||
+     f.stageBudget&&(f.stageBudget.limit!==limit||f.stageBudget.remainingInputs!==limit-used))return null
+  return {stage,used,seen,available:limit-used,prior,frames:f.frames-frames}
+}
+
+export function stageEvidence(parts,f,audits){
+  const ledger=stageLedger(parts,f)
+  if(!ledger)return null
+  let visualStages=0,checkedLinks=0,firstUnverified=null,lastInputStage=null
+  const stages=parts.map((part,i)=>{
+    const stage=i+1,arrived=stage<=ledger.stage,now=stage===ledger.stage
+    const row=now?f:f.history[i],goal=!!part.program.finish,compare=!!part.program.compare
+    const sent=now?ledger.used:row?.sent??0,seen=now?ledger.seen:row?.seen??0
+    if(sent)lastInputStage=stage
+    const audit=audits?.get(stage),link=compare?row?.metrics?.link?.verified===true:null
+    const completed=arrived&&row.reason==="complete"&&sent===seen
+    const visual=completed&&goal&&row.outcome?.visual===true&&link!==false&&!audit?.conflict
+    if(visual)visualStages++
+    else if(firstUnverified===null)firstUnverified=stage
+    if(link)checkedLinks++
+    return {stage,view:part.view??null,sourceIndex:part.slot??null,sent,seen,goal,link,visual,
+      phase:!arrived?"not-started":completed?"complete":sent!==seen?"pending":row.reason,
+      ...(audit?{audit}:{})}
+  })
+  return {stages,visualStages,checkedLinks,firstUnverified,lastInputStage,
+    allVisual:visualStages===parts.length,businessConfirmed:false}
+}
+
+export function recoveryState(run){
+  const f=run.report,ledger=stageLedger(run.parts,f),program=run.parts?.[ledger?.stage-1]?.program
+  const pending=run.phase==="unknown"||!!f?.pending||!!f&&(!ledger||f.sent!==f.seen)
+  const blocked=pending?"uncertain-input":run.auditConflict?"audit-conflict":run.auditing?"audit-in-progress":run.discard?"discarded":
+    run.review==="retired"?"retired":!ledger||run.phase!=="finished"?"not-final":
+    f.sent&&run.review!=="confirmed"?"review-original":f.reason==="complete"?"complete":
+    program.compare?"refresh-both":program.code[0][0]==="pursue"?"review-branches":
+    ledger.used&&!f.point?"missing-checkpoint":null
+  return {ledger,pending,blocked,canRevise:!blocked}
+}
+
 export function planRepair(run,program){
   const f=run.report,stage=f?.stage??1,current=run.parts?.[stage-1]
-  if(!current||!f||f.pending||f.sent!==f.seen||run.discard||run.phase!=="finished"||f.reason==="complete")throw Error("没有可修订的已核对余项。")
+  const state=recoveryState(run)
+  if(!current||!state.canRevise)throw Error("没有可修订的已核对余项。请按原号核对反馈和检查点。")
   if(current.program.code?.[0]?.[0]==="pursue"||program.code?.[0]?.[0]==="pursue")throw Error("请按原号核对各分支的已发记录，另提仅含余项的新计划。")
   if(current.program.compare||program.compare)throw Error("含跨段对照时，需以新画面重新建立交接证据；不能从中间重放。")
-  const prior=current.program,history=f.history??[],used=f.sent-history.reduce((n,h)=>n+h.sent,0)
-  if(used<0||history.length!==stage-1||history.some((h,i)=>h.stage!==i+1||h.reason!=="complete"||h.sent!==h.seen))throw Error("段间历史不完整，请核对原号。")
-  const capacity=(prior.limit??0)-used
+  const prior=current.program,{used,available:capacity}=state.ledger
   if((program.limit??0)>capacity||(program.ms??10000)>(prior.ms??10000))throw Error("修订超出本段剩余输入额度或原时限，请缩小范围。")
   if(used&&stableProgram(prior.code)===stableProgram(program.code))throw Error("本段已经执行过输入。请只写剩余指令。")
-  if(used&&!f.point)throw Error("已执行的段缺少可用检查点。")
+  if((program.limit??0)>0&&(program.gap??450)>(prior.gap??450))throw Error("修订不可放宽允许的画面间隔。")
   const before=explainEffects(prior,true).map(stableProgram),after=explainEffects(program,true)
   if(after.some(e=>!before.includes(stableProgram(e))))throw Error("修订不能新增动作、输入区名称、按住时间或动态目标。")
   const sameGoal=(a,b)=>!a||b&&a[0]===b[0]&&a[1]===b[1]&&b[3]>=a[3]
@@ -46,6 +104,12 @@ export function planRepair(run,program){
     if(prior.anchor!==program.anchor||!same(prior.zones[prior.anchor],program.zones[program.anchor]))
       throw Error("修订须保留原参照和标定位置。")
     const keys=new Set([prior.guard,prior.entry?.[0],prior.finish?.[0],...(prior.also??[]).map(x=>x[0]),...(prior.veto??[]),...(prior.sync?.slice(0,2)??[])])
+    // A computed destination or pulse may depend indirectly on memory or
+    // on an event handler, not just on the name in the send instruction.
+    if(after.some(e=>e.coordinates||e.control?.[0]==="pulse"||e.control?.[0]==="follow"&&e.control.length===6)){
+      if(!same(prior.init,program.init)||!same(prior.on,program.on))throw Error("动态输入的初始值和事件规则需保留，变更请另行核对。")
+      for(const k of Object.keys(prior.watch))keys.add(k)
+    }
     for(const {control,track,receipt} of after){
       keys.add(receipt?.[0]);keys.add(track)
       if(["focus","follow"].includes(control?.[0]))keys.add(control[1])

@@ -40,9 +40,14 @@ export class FrameRuns {
     return r&&r.workspace===workspace?this.#status(r):null
   }
   #status(r){
-    const pending=r.pending||(r.proposed??0)>r.seen
-    return {...scopeInfo,attempt:r.id,phase:r.phase,transfer:r.report?{decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify)}:null,pending,proposed:r.proposed??0,applied:r.applied??0,processing:!!r.processing,frames:r.frames,seen:r.seen,turn:r.turn,
-      startupMs:r.child?.startupMs,warm:r.child?.warm,bytes:r.bytes??0,wireBytes:r.wireBytes??0,identical:r.identical??0,parseSaved:r.parseSaved??0,next:r.processing?"wait":pending?"check-original":r.phase==="finished"?"inspect-result":r.phase==="closed"?"closed":"feed",
+    const pending=r.pending||(r.proposed??0)>r.seen,stream=r.phase==="stream"
+    const next=r.phase==="starting"||r.processing?"wait":stream?r.pending?"review-suggestion":"feed":
+      pending?"check-original":r.phase==="finished"?"inspect-result":"closed"
+    const notice=next==="review-suggestion"?"先核对建议；已独立派发才回传 applied，未执行请结束供图。":
+      next==="check-original"?(r.applied>r.seen?"调用方报告已派发，尚缺对应画面反馈。请查原结果，勿重发。":"建议没有派发证明。先核对外部通道记录，勿补发。"):
+      stream&&(r.applied??0)>r.seen?"已记录派发，请只给新图等待反馈。":undefined
+    return {...scopeInfo,attempt:r.id,phase:r.phase,transfer:r.caller?{callerMs:stat(r.caller),decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify)}:null,pending,proposed:r.proposed??0,applied:r.applied??0,processing:!!r.processing,frames:r.frames,seen:r.seen,turn:r.turn,
+      startupMs:r.child?.startupMs,warm:r.child?.warm,bytes:r.bytes??0,wireBytes:r.wireBytes??0,identical:r.identical??0,parseSaved:r.parseSaved??0,next,...(notice?{notice}:{}),
       stageBudget:r.report?.stageBudget??(r.phase==="stream"?this.#budget(r):null),
       ...(r.report?{report:r.report}:{}),reason:r.reason}
   }
@@ -90,7 +95,7 @@ export class FrameRuns {
     this.#workers.add(settled);settled.finally(()=>this.#workers.delete(settled))
     try{
       r.child=await started;await verify();signal.throwIfAborted();r.life.signal.throwIfAborted()
-      r.phase="stream";r.token=randomUUID();this.#expiry(r,15000)
+      r.phase="stream";r.token=randomUUID();r.offeredAt=performance.now();r.caller=timingWindow();this.#expiry(r,15000)
       return {...this.#reply(r),warm:r.child.warm,startupMs:r.child.startupMs,notice:"仅处理调用方提供的图像，不会采集或输入。建议不代表授权或成功。"}
     }catch(error){this.#end(r,"startup");throw error}finally{signal.removeEventListener("abort",abort)}
   }
@@ -107,7 +112,9 @@ export class FrameRuns {
       if(a.applied)r.applied=(r.applied??0)+1
       // Only bypass PNG parsing after a full byte-for-byte base64 comparison.
       // The caller still supplies a complete image and a new one-use token.
-      const opened=performance.now(),encodedSame=r.lastEncoded!==undefined&&a.png===r.lastEncoded
+      const opened=performance.now()
+      r.caller.push(opened-r.offeredAt)
+      const encodedSame=r.lastEncoded!==undefined&&a.png===r.lastEncoded
       const data=encodedSame?{png:r.lastImage,width:r.width,height:r.height}:picture(a.png)
       if(encodedSame)r.parseSaved=(r.parseSaved??0)+1
       r.bytes=(r.bytes??0)+data.png.length
@@ -139,7 +146,7 @@ export class FrameRuns {
         this.#end(r,m.report?.reason??m.reason??"stopped");await r.child.finished;return this.#status(r)
       }
       if(!["frame","suggestion"].includes(m.kind)||m.turn!==r.turn+1||m.kind==="suggestion"&&(m.seen!==proposed||proposed>=r.limit))throw Error("画面回报不连续。")
-      r.pending=m.kind==="suggestion";r.turn=m.turn;r.frames=m.frames;r.seen=m.seen;r.processing=false;r.token=randomUUID()
+      r.pending=m.kind==="suggestion";r.turn=m.turn;r.frames=m.frames;r.seen=m.seen;r.processing=false;r.token=randomUUID();r.offeredAt=performance.now()
       if(r.pending)r.proposed=(r.proposed??0)+1
       this.#expiry(r,Math.min(r.pending?1800:4500,r.until-performance.now()))
       if(!r.pending)return this.#reply(r)

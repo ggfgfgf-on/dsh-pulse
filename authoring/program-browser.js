@@ -1,5 +1,6 @@
 import {randomUUID} from "node:crypto"
 import {pageBudget,programNumber,seedPixelBudget,timingWindow} from "./program-budget.js"
+import {stageLedger,stageEvidence} from "./program-recovery.js"
 import {captureLane} from "./program-pipeline.js"
 import {latestFrames,changedSpan} from "./program-source.js"
 import {pngInfo,stat as summary} from "./program-frames.js"
@@ -37,9 +38,11 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   // Progress can lag a dispatched input. Keep the last serial per source even
   // when the worker closes before it can acknowledge the input.
   const lastSerial=ports.map(()=>0)
-  const validReport=r=>r&&Number.isSafeInteger(r.sent)&&Number.isSafeInteger(r.seen)&&
-    r.sent>=0&&r.sent<=sent&&r.sent>=(latest?.sent??0)&&r.seen>=(latest?.seen??0)&&
-    r.seen<=r.sent&&r.pending===(r.sent!==r.seen)
+  const validReport=r=>{
+    const ledger=stageLedger(parts,r,latest)
+    return ledger&&r.sent<=sent&&ledger.used===perStage[ledger.stage-1]&&
+      r.history.every((row,i)=>row.sent===perStage[i])
+  }
   let sent=0,ticket=0,total=0,lastFrame,frameNumber=0,frameUsed=0,step=-1,worker,until=0,startedAt=0,reply,reason,ended=false,busy=false,status,latest=null
   const done=Promise.withResolvers(),abort=()=>finish("interrupted")
   let cropped=0,reviewPixels=0,fullReviewPixels=0,stream,streamIndex=-1,prevFormat,afterInput=0,lastEvidenceAt=0
@@ -48,6 +51,8 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   let aligned=0,priorLive,latestLive;const decisionAge=timingWindow(),reviewAge=timingWindow()
   let pendingIO,prevIndex=-1,prevFrame,identical=0,wireBytes=0,verifiedAt=0,linkDeadline=Infinity
   let spans=0,savedBytes=0,multiSpans=0,regionsSent=0,earlyReceipts=0
+  const demand=timingWindow(),fallback=timingWindow()
+  let peakCapture=null,liveOrdinal=0
   function finish(why,msg){
     if(ended)return
     ended=true;reason=why;reply=msg;life.abort();done.resolve()
@@ -88,7 +93,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
           const ttl=entry.program.compare?.maxAgeMs
           linkDeadline=ttl==null?Infinity:lastEvidenceAt+ttl
           if(ttl!=null)fail(step===i-1&&lastEvidenceAt>0,"handoff-expired")
-          priorLive=latestLive=null;lastEvidenceAt=0;step=i
+          priorLive=latestLive=null;lastEvidenceAt=0;step=i;liveOrdinal=0
         }
         let patch=msg.region==null?null:clipOf(msg.region)
         if(patch)fail(msg.phase==="confirm"&&typeof p.captureRegion==="function"&&
@@ -127,6 +132,13 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         }
         fail(width===scope.width&&height===scope.height,"geometry")
         const now=clock(),duration=now-t
+        if(msg.phase==="live"){
+          liveOrdinal++
+          const queued=acquired-t,method=pushed?"subscription":ahead?"prefetch":"direct"
+          if(!ahead&&!pushed){demand.push(now-acquired);if(queued>=1)fallback.push(queued)}
+          if(!peakCapture||duration>peakCapture.totalMs)peakCapture={stage:i+1,frame:liveOrdinal,method,
+            purpose:msg.purpose,totalMs:round(duration),waitBeforeFreshMs:round(Math.max(0,queued)),ageMs:round(now-acquired)}
+        }
         if(seed)seeds.push(i)
         else {
           lastFrame={i,confirmed:msg.phase==="confirm",at:acquired,received:now,id:++frameNumber}
@@ -206,12 +218,12 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   }catch(error){finish(active.aborted?"interrupted":error?.message==="page-lease"?"page-lease":"startup")}
   finally{stream?.close();clearTimeout(timer);active.removeEventListener("abort",abort);life.abort();await lane.close();if(worker)await worker.finished;if(pendingIO)await withLease(AbortSignal.timeout(2000),()=>pendingIO).catch(()=>{})}
   status=reply?.report??latest
-  const seen=status?.seen??0
+  const seen=status?.seen??0,chain=reply?.report?stageEvidence(parts,reply.report):null
   const pendingSlots=lastSerial.flatMap((n,i)=>n>seen?[i]:[])
   return {phase:reason==="complete"?"finished":"stopped",reason,report:status,events,attempted:sent,seen,bySource:counts,
-    pendingSlots,pending:sent!==seen||!!status?.pending,observedComplete:reason==="complete"&&sent===seen,visualVerified:reason==="complete"&&status?.outcome?.visual===true&&sent===seen,businessConfirmed:false,
+    chain,pendingSlots,pending:sent!==seen||!!status?.pending,observedComplete:reason==="complete"&&sent===seen&&!!chain,visualVerified:reason==="complete"&&chain?.allVisual===true&&sent===seen,businessConfirmed:false,
     transport:{warm:!!worker?.warm,startupMs:worker?.startupMs??null,totalMs:round(clock()-start),frames:images.length,bytes:total,wireBytes,identical,spans,savedBytes,multiSpans,regionsSent,earlyReceipts,
-      captureMs:summary(images),liveCaptureMs:summary(liveTimes),confirmCaptureMs:summary(checks),cropped,reviewPixels,fullReviewPixels,
+      captureMs:summary(images),liveCaptureMs:summary(liveTimes),directMs:summary(demand),fallbackWaitMs:summary(fallback),peakCapture,confirmCaptureMs:summary(checks),cropped,reviewPixels,fullReviewPixels,
       paired:aligned,observationAgeMs:summary(decisionAge),reviewAgeMs:summary(reviewAge),pipeline:lane.stats(),stream:{...feed,ageMs:summary(ages)},ownershipMs:summary(ownership),readyToInputMs:summary(decisions),inputMs:summary(inputs)}}
 }
 

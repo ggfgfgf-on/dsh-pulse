@@ -20,7 +20,7 @@ sealed partial class ProgramMachine {
 
     sealed class LinkPair {internal string From,Here;internal int Tolerance;internal double Baseline,Deviation;}
     LinkPair[] links=new LinkPair[0];int linkReads,maxLinkAge;bool boundLink;
-    System.Diagnostics.Stopwatch linkClock;long linkAge,sourceAge;
+    long linkAge,sourceRequestedAt;
     internal string HereSignal {get{return links.Length==0?null:links[0].Here;}}
     internal string LinkLabel {get{return links.Length==0?null:String.Join("；",links.Select(l=>l.From+" → "+l.Here+" 差 ≤ "+l.Tolerance+"‰"))+
         (maxLinkAge>0?" · 来源限 "+maxLinkAge+" 毫秒":"");}}
@@ -47,17 +47,18 @@ sealed partial class ProgramMachine {
         if(links.Length==0)return;ValidateLink(from);
         Need(!from.Pending&&from.Reason=="complete"&&from.Outgoing&&from.image!=null,"handoff-changed");
         foreach(var l in links){var p=from.probes[l.From];Need(p.State==1&&p.Why==null,"handoff-changed");l.Baseline=p.Ratio;}
-        sourceAge=Math.Max(from.image.Age,from.Elapsed-from.step);
-        linkClock=System.Diagnostics.Stopwatch.StartNew();boundLink=true;
+        // Include capture, history serialization and the switch itself.
+        // The prior machine stopwatch has already stopped at this point.
+        sourceRequestedAt=from.requestedAt;boundLink=true;
     }
     void CheckLinkAge(){
         if(links.Length==0||Sent>0)return;Need(boundLink,"handoff-spec");
-        linkAge=sourceAge+linkClock.ElapsedMilliseconds;
+        linkAge=(System.Diagnostics.Stopwatch.GetTimestamp()-sourceRequestedAt)*1000/System.Diagnostics.Stopwatch.Frequency;
         Need(maxLinkAge==0||linkAge<=maxLinkAge,"handoff-expired");
     }
     void VerifyLink(){
         if(links.Length==0)return;CheckLinkAge();Location="compare";
-        for(int i=0;i<2;i++){Sample(i==0?0:Math.Min(40,Tick),false);linkReads++;}
+        for(int i=0;i<2;i++){Sample(i==0?0:Math.Min(40,Tick),false);CheckLinkAge();linkReads++;}
     }
     void CompareLinks(CanvasPixels fresh,System.Drawing.Point origin){
         if(links.Length==0||Sent>0)return;CheckLinkAge();

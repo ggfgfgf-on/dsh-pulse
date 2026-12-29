@@ -6,7 +6,8 @@ import {timingWindow} from "./program-budget.js"
 export function captureLane(signal,stop){
   let pending,started=0,used=0,dropped=0,forReview=0,closed=false,bytes=0
   const overlap=timingWindow(),age=timingWindow(),cost=timingWindow()
-  let asleep=0,misses=0,skip=0,penalty=0,stage=-1,expired=0,late=0
+  let asleep=0,misses=0,skip=0,penalty=0,stage=-1,expired=0,late=0,slow=0
+  const wait=timingWindow(),wasted=timingWindow()
   const now=()=>performance.now()
   function offer(port,index,receipt=false){
     if(closed||signal.aborted||pending||!port.lookahead||port.subscribe)return
@@ -28,11 +29,16 @@ export function captureLane(signal,stop){
     const item=pending;if(!item)return null
     const request=now(),frame=await item.work
     if(pending===item)pending=null
-    signal.throwIfAborted()
+    signal.throwIfAborted();wait.push(now()-request)
     if(!frame||item.index!==index||frame.at<earliest||now()-frame.at>maxAge){
       if(frame&&frame.at<earliest)late++;else expired++
       dropped++
-      if(++misses>=2){penalty=Math.min(6,penalty+1);asleep=2**penalty;misses=0}
+      wasted.push(now()-request)
+      // A capture that exceeded its own lifetime cannot be rescued by
+      // asking earlier. Use demand reads until the next short probe.
+      const slowCapture=frame&&frame.end-frame.at>maxAge
+      if(slowCapture)slow++
+      if(slowCapture||++misses>=2){penalty=Math.min(6,penalty+1);asleep=2**penalty;misses=0}
       return null
     }
     misses=0;penalty=Math.max(0,penalty-1)
@@ -53,5 +59,5 @@ export function captureLane(signal,stop){
         finally{clearTimeout(timer)}
       }
     },
-    stats:()=>({started,used,dropped,forReview,skip,expired,tooEarly:late,bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
+    stats:()=>({started,used,dropped,forReview,skip,expired,tooEarly:late,slow,waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
 }

@@ -240,7 +240,7 @@ sealed partial class FlowDesk {
             if(!live()||!grant.TryGetValue("active",out allowed)||!true.Equals(allowed))return;
             if(ExpiredPart(batch)>=0){batch.Current.Reason="stale";return;}
             if(batch.Millis+batch.Parts.Length*500L>scope.Until-clock.ElapsedMilliseconds){batch.Current.Reason="lease-short";return;}
-            programReview=null;programComparison=null;EndDialogue();
+            programReview=null;programComparison=null;lastProgramInput=null;EndDialogue();
             started=busy=true;building=false;status="finished";executingProgram=programSpeech=request;programParts=batch.Parts.Length;programPart=1;programCap=batch.Parts[0].Limit;stageTimeLeft=batch.Parts[0].Millis;stageInputsLeft=programCap;programReason="";programSlot=job.Windows[0].Slot;programSent=programSeen=programFrames=0;
             LayoutDesk();State("running","程序已开始。按 Esc 或点「停止」中断；待核对项不会重发。");
             emit(new{kind="flow-scene-program",lease,id=request,status="running",report=batch.Status(false)});
@@ -265,7 +265,7 @@ sealed partial class FlowDesk {
                 if(started){
                     stageTimeLeft=Math.Max(0,batch.Current.Millis-batch.Current.Elapsed);
                     stageInputsLeft=Math.Max(0,batch.Current.Limit-batch.Current.Sent);
-                    programReading=batch.Current.ObservationText;
+                    lastProgramInput=job.LastInputWindow;programReading=batch.Current.ObservationText;
                     programComparison=batch.Current.ComparisonText;programReason=batch.Current.Reason;programPart=batch.Index+1;programSeen=batch.Seen;programSent=batch.Sent;programFrames=batch.Frames;programSlot=job.Windows[batch.Index].Slot;}
                 executingProgram=null;canvasReview=null;if(entered){building=false;busy=false;}if(!ended)LayoutDesk();
                 if(!ended){
@@ -273,21 +273,32 @@ sealed partial class FlowDesk {
                     string message=m.Reason=="lease-short"&&!started?TimeShort(batch,scope):
                         m.Reason=="stale"&&!started?"标定图已过期，未派发。请让模型取新图重新标定。":
                         m.Reason=="small-screen"?"显示区域不足，未启动。请扩大桌面可用区域再取图。":!started?(status=="cancelled"?"已退回，未运行。":"原窗口或共享已变化，未运行。请重新取图。"):
-                        m.Reason=="complete"?"程序已结束。":m.Reason=="yield"?"已保存检查点，交回模型。":
+                        m.Reason=="complete"?(m.FinishLabel==null?"程序结束，未指定最终画面条件。":"程序结束，请核对实际结果。"):
+                        m.Reason=="yield"?"已保存检查点，交回模型。":
                         m.Reason=="focus"||m.Reason=="handoff-changed"?"前台或交接条件已变，已拦住下一段。":
                         ProgramCause(m.Reason)??(
                         m.Reason=="gap"||m.Reason=="crossing"||m.Reason.StartsWith("track-")?"采样中断或目标不清，请让模型重新定位。":
                         m.Reason=="interrupted"?"已中断。回会话说明新目标。":m.Reason=="deadline"?"本次时限已到。":
                         m.Reason=="input-limit"?"已达到输入上限。":m.Reason=="drive-release"?"未确认按键或鼠标释放，请检查原窗口。":
                         m.Reason=="halt"?"已按程序条件停下。":"运行暂停（"+m.Reason+"）。请让模型检查程序。");
-                    if(started)message="窗口 "+programSlot+" · 已完成 "+(batch.Index+(m.Reason=="complete"?1:0))+" / "+batch.Parts.Length+" 段。"+message;
-                    if(started)message+=" "+m.ObservationText;
-                    if(batch.Sent>0){message+="末次输入窗口 "+job.LastInputWindow+"。"+(m.Sent==0?"本段未输入。":"")+"已尝试 "+batch.Sent+" 次，见反馈 "+batch.Seen+" 次。"+(batch.Pending?"末次未决。":"")+"请核对上次，勿重发。";RememberSceneResult(request,message);}
+                    if(started){
+                        int completed=batch.Index+(m.Reason=="complete"?1:0);
+                        string progressLine="当前窗口 "+programSlot+" · "+completed+" / "+batch.Parts.Length+" 段已结束。";
+                        message+=Environment.NewLine+progressLine+m.ObservationText;
+                    }
+                    if(batch.Sent>0){
+                        string count="尝试 "+batch.Sent+" 次，画面反馈 "+batch.Seen+" 次。";
+                        string last="末次输入在窗口 "+job.LastInputWindow+"。"+(m.Sent==0?"当前段未输入。":"");
+                        string nextStep=batch.Pending?"上次输入仍待核对，勿重发。":"请在原应用核对结果。";
+                        message=nextStep+last+Environment.NewLine+count+message;
+                    }
                     if(started&&!batch.Pending&&m.Reason!="complete"){
                         if(m.HereSignal!=null)message+=" 请重新取两窗画面，重建交接证据，不重放已完成段。";
                         else if(m.RouteInfo.Length>0)message+=" 核对已执行分支后，仅为余项新建计划。";
                         else if(m.HasCheckpoint)message+=" 已保留检查点，核对后可让模型只续余项。";
+                        else if(m.Sent>0)message+=" 当前段没有可续检查点，请核实原结果后另列余项。";
                     }
+                    if(batch.Sent>0)RememberSceneResult(request,message);
                     if(started)programSummary=message;
                     emit(new{kind="flow-scene-program",lease,id=request,status,report=batch.Status(true)});
                     if(escape!=Surface.EscapeGeneration&&sharedScene==scope)EndScene("");

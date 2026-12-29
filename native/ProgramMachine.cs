@@ -34,6 +34,7 @@ sealed partial class ProgramMachine {
     internal bool Pending {get{return Seen!=Sent;}}
     internal bool HasCheckpoint {get{return memory!=null&&pointSeen==Seen&&!Pending;}}
     long instructions,evicted;int unobservedSteps;
+    long requestedAt;
     int lastFrame,lastProgress=-500,step,gapMax,cost,spacing,pointAt=-1,pointSeen=-1;
     string marker,stopped;Map memory;CanvasPixels image,before,previous;
     readonly Dictionary<string,double> pre=new Dictionary<string,double>();
@@ -70,10 +71,10 @@ sealed partial class ProgramMachine {
         ScheduleNext(delay,dispatchEvents,purpose);
         Test();
         int start=Frames==0?Now:step+spacing;
-        Wait(Math.Max(delay,start-Now));step=Now;
+        Wait(Math.Max(delay,start-Now));step=Now;requestedAt=Stopwatch.GetTimestamp();
         var next=Capture();Test();CheckImage(next);int read=Now;acquire.Note(read-step);
-        int gap=Frames==0?0:read-lastFrame;gapMax=Math.Max(gapMax,gap);
-        if(Frames>0)spacingStats.Note(gap);Need(gap<=Gap,"gap");lastFrame=read;previous=image;image=next;Frames++;
+        int gap=Frames==0?0:read-lastFrame;NoteInterval(gap,read);gapMax=Math.Max(gapMax,gap);
+        Need(gap<=Gap,"gap");lastFrame=read;previous=image;image=next;Frames++;
         long decisionAt=clock.ElapsedTicks;values["frames"]=Frames;values["gap"]=gap;
         if(previous!=null&&ReferenceEquals(previous.ColorData,image.ColorData))repeatedFrames++;
         StartAssociations(read);CheckAssociations();

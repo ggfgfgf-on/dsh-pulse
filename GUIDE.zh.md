@@ -1,8 +1,21 @@
-# Pulse 使用说明 · 0.3.0 Beta 30
+# Pulse 使用说明 · 0.3.0 Beta 35
 
-使用 `/pulse version` 查看运行中的版本。
+`/pulse version` 查看当前版本 · [安装与回退](RELEASES.zh.md) · [中断后核对](#任务停下后怎么处理)
 
 第一次安装或从旧版升级，先看[安装与回退](RELEASES.zh.md)。遇到反馈不明，先停下查看原号，核对目标应用中的结果再决定是否只做剩余步骤。
+
+## 任务停下后怎么处理
+
+在原会话问：“Pulse 现在到第几段？最后一次操作在哪个窗口？先核对结果，不要重发。”已打开连续任务面板时也可用 `/pulse flow status`。检查原应用时，先看实际对象和结果，再决定下一步。
+
+| 看到的状态 | 下一步 |
+|---|---|
+| 待核对，或尝试多于反馈 | 回到末次尝试的窗口或页面查原号。切换后的窗口可能不是操作发生处。 |
+| 原目标变了、两处不一致或来源过期 | 重新观察两端。列出已做和未做的部分，仅为未做部分重新核对。 |
+| 已保留检查点，且已发操作已核对 | 请模型取原窗口新图，只为余项预检。停止并放弃检查点后不能直接续接。 |
+| 程序已结束 | 分别核对各段的画面条件。涉及保存或提交时，仍需检查原应用的独立回执。 |
+
+可要求模型查看 `status`、`handoff` 或 `diagnose`。`chain` 中 `lastInputStage` 指末次输入尝试所在段；`firstUnverified` 指第一段缺少完整视觉证明的位置（可能只是没有设置 `finish`）。`allVisual` 为真也不表示业务已完成。一次复看不一致会保留冲突，需要按原记录人工核对。
 
 ## 本地程序
 
@@ -1004,7 +1017,7 @@ python -I -B experiments/live-models/stage-release.py --package <当前ZIP> --sh
 
 **中断或换页时。** `pageStatus` 的 `attempted` 以页面输入尝试计，`seen` 只计观察到的反馈。汇总在 `result` 中；`progress` 可能早于最后一次尝试。若 `requiresReview` 为真，按 `reviewSources` 找原提供方核对；传输中断、来源无法区分时保留全部相关来源。`pageStop` 不能撤销已发动作。
 
-逐图会话在 `status` 的 `frameSession` 下分别列出 `proposed`（程序建议）、`applied`（调用方声明已执行）、`seen`（观察到反馈）。`next:wait` 时等待当前请求结束，`check-original` 时核对原操作。反馈只说明局部信号成立，业务结果要另查。
+逐图会话在 `status` 的 `frameSession` 下分别列出 `proposed`（程序建议）、`applied`（调用方声明已执行）、`seen`（观察到反馈）。`next:wait` 时等待当前请求结束，`review-suggestion` 时核对待处理建议；没有执行就结束供图。已经声明派发而尚在等画面反馈时，只传新图，不再附上旧确认。`check-original` 时核对原操作。反馈只说明局部信号成立，业务结果要另查。
 
 **外部供图。** 仅在另有相应图像与操作权限的通道使用。`beginFrames` 传已标定 `program`，`feed` 带最新 `attempt`、`turn`、一次性 `token`、8 位 RGB/RGBA PNG 的 base64 `png`（不含前缀，非交错，≤4 MiB，≤2560×1600）。`review-suggestion` 只给图内像素坐标和 tap/move 建议。外部通道独立核对并实际执行后，下一帧加 `applied:true`，没有执行就用 `endFrames` 结束。仅支持单段供图，不接收路径、音频或设备句柄。绑定尺寸和顺序，不保证供图方的时间、内容和操作真实；同一画面不能当新证据。程序不代发操作。处理中避免把图像放入文字输出。
 

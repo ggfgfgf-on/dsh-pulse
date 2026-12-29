@@ -3,7 +3,7 @@ import {planBytes,programBudget,programNumber} from "./program-budget.js"
 import {z} from "zod"
 import {canvasObservation} from "./task-canvas.js"
 import {BrowserPorts} from "./program-ports.js"
-import {planRepair,stableProgram,explainEffects} from "./program-recovery.js"
+import {planRepair,stableProgram,explainEffects,recoveryState,stageLedger,stageEvidence} from "./program-recovery.js"
 import {analyzeExperience,taskShape,rankTemplates,rebind} from "./program-experience.js"
 import {Routines} from "./program-routines.js"
 import {handoff,reviseSeries,auditSpec} from "./program-outcomes.js"
@@ -91,9 +91,10 @@ const guide={
   flow:"prepare 可带标题 query 直接请求接入或取图。sources 列已授权窗口、观察来源；没有画面用 connect 可带 query 在本机建议唯一窗口，由用户确认。frame 用 view 或标题 query 取图。check 仅静态分析，带 frame 另作原生预检。offer 送审。",
   signals:"sample 仅用 sources 给出的独立单次 source 和 channels；不能开启来源。events 可按 after 增量读。diagnose 带 attempt，picture:true 附一张新图。wait、pause、stop 均带原号。",
   comparison:"多项可传 compare:{pairs:[[来源,目标,容差],…],maxAgeMs:100–60000}，1–6 对一一对应；兼容 compare:[上段颜色名,本段颜色名,最大占比差千分值]。上段 finish 或 also 须要求该颜色为真；下一段在入口后用两张新图确认且首个操作前再次核对，条件变化停发。",
-  stages:"series 带 title、stages:[{view,frame,program,carry?}]，可在已授权来源间分段，整组不超过 96 KB。按各段声明的时长及输入数合计核对，不得超出实际授权余量。每个非末段必填 program.finish:[信号名,期望0或1,超时,稳定毫秒]，满足且本段明确结束才进下一段。carry 只导入紧邻前段最后有效 point 的指定变量，各窗取最新图。",
+  stages:"series 带 title、stages:[{view,frame,program,carry?}]，可在已授权来源间分段，整组不超过 96 KB。按各段声明的时长及输入数合计核对，不得超出实际授权余量。每个非末段必填 program.finish:[信号名,期望0或1,超时,稳定毫秒]，满足且本段明确结束才进下一段。carry 只导入紧邻前段最后有效 point 的指定变量。预检的 checkpointKeys 列出各路径均保存的变量；在最后一次输入取得反馈后再设 point。各窗须取新图。",
   budget:"check 可传不含 frame/view 的 stages:[{program,carry?}]，只静态返回整组及每段预算，不授权。运行时 stageBudget 显示本段剩余时间、次数和滚动数组淘汰数。仍受来源期限、程序规模、独立复核和停发条件约束。",
   strategy:"strategy:auto/standard/strict/react/track/monitor。重要操作选 strict；monitor 只读。react 仅用于已核对的快速反应任务。[send,tap,区,[focus,信号名]] 需 find/color 连续两帧 .settled>=2，点击信号框中心。仅受信页面提供方允许且本次已核对时可将独立第二帧同时用于复看。随后仍需 ack。",
+  result:"多段看 chain.stages：逐段核对 sent、seen、goal、link、visual。firstUnverified 是第一处缺少完整视觉证据的位置；lastInputStage 标明末次尝试归属。未设终态的段不推定成功。外部业务要单独查回执。",
   timing:"sync:[信号A,信号B,10–1000毫秒] 对齐独立上升沿；coincide 只在匹配帧为 1，skew 为 B 减 A 毫秒。timeline 最多 24 个事件，时间相近不等于因果。profile:auto 动静调速，capture:auto/print/graphics 仅限窗口。context 查看本会话历史摘要，clear:true 清除。",
   motion:"[send,move,区域,[follow,跟踪名,步长3–300像素,连续2–8帧,可选重看毫秒及实时条件表达式]] 只按实见位置移动，每步须 ack。track 可读 .locked .margin .reacquired。窗口双方向加 Space 支持三键；用 [pulse,时长表达式,最小,最大] 代固定按住毫秒，20–420，三键至少预留 240 毫秒 gap。",
   control:"guard 指定持续为 1 的信号；profile:auto/fast/balanced/quiet。track 可用 .vx .vy（千分/秒）.missMs .confidence（0–100）。[emit,标签] 上报进度。[send,tap或Space或方向键,区,20至1500] 限时按住，gap 须大于按住时间加 50 毫秒。循环用 [send,move,区,跟踪名] + ack，连续实见两帧才跟随；交叉歧义不输入。窗口还可 [send,ArrowUp+ArrowLeft,区,毫秒]，上下加左右或单方向加 Space，20–600，gap 大于按住时间 +160。entry:[信号,值,超时,稳定毫秒] 在段首等待至少 40ms，未满足不开始。",
@@ -143,12 +144,16 @@ export function checkPrograms(items,checkpoint){
     const carry=z.array(key).max(16).parse(s.carry??[])
     if(carry.length&&(!i||new Set(carry).size!==carry.length||carry.some(n=>!checks[i-1].writes.includes(n))))
       return {ok:false,stage:i+1,issues:[{where:"carry",reason:"只列紧邻上段写入的不同变量名。"}],dispatched:false}
+    if(carry.length){
+      const missing=carry.filter(k=>!checks[i-1].checkpointKeys.includes(k))
+      if(missing.length)return {ok:false,stage:i+1,issues:[{where:"carry",reason:"第 "+i+" 段的有效检查点缺少："+missing.join("、")+"。请在最后一次反馈后、分支合流处写入 point。"}],dispatched:false}
+    }
     const known=i?carry:Object.keys(checkpoint??{}),test=lint(p,known);checks.push(test)
     if(test.ok){
       test.budget=programBudget(p)
       test.actions=explainEffects(p)
       if(p.code[0][0]==="pursue")test.branches=p.code[0][1].map(([when,fn])=>({when,zone:p.fn[fn][0][2],ack:p.fn[fn][1].slice(1),maxUses:1}))
-      const extra=reviewCode(p,known);test.issues.push(...extra.issues);test.notes=extra.notes;test.effects=extra.effects
+      const extra=reviewCode(p,known);test.issues.push(...extra.issues);test.notes=extra.notes;test.effects=extra.effects;test.checkpointKeys=extra.checkpointKeys
     }
     if(p.compare){
       const pairs=p.compare.pairs??[p.compare],prior=items[i-1]?.program
@@ -176,26 +181,38 @@ function pauseUntil(r,time,signal){
     const timer=setTimeout(done,time);r.listeners.add(done);signal.addEventListener("abort",done,{once:true})
   })
 }
+const stopAdvice={
+  "audit-conflict":"复看与原记录不符。请核对原应用，原号不能直接续接。",
+  "audit-in-progress":"正在复看原窗口。请等待本次读回结束。",
+  "missing-checkpoint":"本段已发输入，缺少对应检查点。请先核对原结果，再另列未做部分。",
+  "refresh-both":"对照依赖旧画面。重新观察两端，检查交接条件，勿重放已完成段。",
+  "review-branches":"请按原号核对已走的分支，只为还没做的部分另提计划。",
+  retired:"原号已结束核对，不可复用原授权。",
+  discarded:"已停止并放弃原检查点。已发操作仍需在原应用核对。",
+  complete:"程序已结束。画面反馈与实际保存、提交结果需分别核对。"
+}
+
 function summary(r,scene){
   const canvas=!!scene?.canvas&&!scene.system&&!scene.timeline,remainingMs=scene?.remaining??0
   if(!r)return {phase:"idle",canvas,remainingMs,leaseRemainingMs:remainingMs,next:canvas?"frame":"connect"}
-  const {attempt,phase,report,review}=r,pending=phase==="unknown"||!!report?.pending
+  const {attempt,phase,report,review}=r,{pending,blocked,canRevise,ledger}=recoveryState(r)
   const verify=!!report?.sent&&!review&&!active(r)
-  const canResume=!!(phase==="finished"&&report?.reason!=="complete"&&!r.auditConflict&&report?.point&&r.parts?.[(report.stage??1)-1]?.program?.code?.[0]?.[0]!=="pursue"&&!r.parts?.[(report.stage??1)-1]?.program?.compare&&!pending&&!verify&&review!=="retired"&&!r.discard&&canvas&&scene.view(r.view)?.tag===r.window)
+  const canResume=!!(canRevise&&report?.point&&canvas&&scene.link===r.lease&&scene.view(r.view)?.tag===r.window)
   const recorded=pending&&!active(r)&&!!review
-  return {phase,attempt,view:r.view,canvas,recentStop:r.lessonStop??null,...(r.tuning?{tuning:r.tuning}:{}),remainingMs,leaseRemainingMs:remainingMs,outcome:report?.outcome??null,lastAudit:r.audit??null,...(r.noticeMissing?{noticeMissing:true}:{}),review:review??null,canResume,pending,businessConfirmed:false,...(report?{report}:{}),
-    next:active(r)?"wait":recorded?"inspect-result":pending||verify?"check-original":canResume?"frame-and-resume":canvas?"frame":"connect",
+  return {phase,attempt,view:r.view,canvas,recentStop:r.lessonStop??null,...(r.tuning?{tuning:r.tuning}:{}),remainingMs,leaseRemainingMs:remainingMs,outcome:report?.outcome??null,lastAudit:r.audit??null,...(r.noticeMissing?{noticeMissing:true}:{}),review:review??null,canResume,pending,recovery:{blocked,ledger},businessConfirmed:false,...(report?{report}:{}),
+    next:active(r)||r.auditing?"wait":r.auditConflict?"check-original":recorded?"inspect-result":pending||verify?"check-original":canResume?"frame-and-resume":blocked==="complete"?"inspect-result":canvas?"frame":"connect",
     notice:phase==="stopping"?"正在停止，请核对已发操作。":active(r)&&pending?"等待反馈，满足条件后自动继续。":
-      recorded?"已记录人工核对；原程序仍缺反馈，不可重发或自动续接。":pending||verify?"按原号核对上次，不能重发。信号变化不等于业务成功。":active(r)?"可随时暂停。面板收到提议不等于已执行。":"程序数值和事件是历史观察。"}
+      r.auditing?stopAdvice["audit-in-progress"]:r.auditConflict?stopAdvice["audit-conflict"]:recorded?"已记录人工核对；原程序仍缺反馈，不可重发或自动续接。":pending||verify?"按原号核对上次，不能重发。信号变化不等于业务成功。":active(r)?"可随时暂停。面板收到提议不等于已执行。":stopAdvice[blocked]??(canResume?"先在原窗口取新图，再从已核对的检查点只续余项。":"程序数值和事件是历史观察。")}
 }
 function diagnosis(r,scene){
   const info=summary(r,scene),why=r.report?.reason??r.phase
   const details=explainRun(r)
-  if(r.parts&&r.report){
+  details.canReplan=info.recovery.blocked===null&&scene?.link===r.lease&&scene?.view(r.view)?.tag===r.window
+  if(r.parts&&r.report&&info.recovery.ledger){
     const index=(r.report.stage??1)-1
-    details.remaining=r.parts.slice(index).map((s,i)=>({stage:index+i+1,view:s.view,needsNewFrame:true,alreadySent:i?0:Math.max(0,r.report.sent-(r.report.history??[]).reduce((n,h)=>n+h.sent,0))}))
+    details.remaining=why==="complete"&&!info.pending?[]:r.parts.slice(index).map((s,i)=>({stage:index+i+1,view:s.view,needsNewFrame:true,alreadySent:i?0:info.recovery.ledger.used,remainingInputs:info.pending?null:i?s.program.limit??0:info.recovery.ledger.available}))
   }
-  return {...info,...details,recentStop:r.lessonStop??null,where:r.report?.where,reason:why,advice:info.pending?"先核对原号，不允许自动重发。":why==="complete"?"请将目标与效果对照。":details.guidance??advice(why),
+  return {...info,...details,recentStop:r.lessonStop??null,where:r.report?.where,reason:why,advice:info.pending?"先核对原号，不允许自动重发。":stopAdvice[info.recovery.blocked]??details.guidance??advice(why),
     canSave:r.phase==="finished"&&why==="complete"&&!r.auditConflict&&!info.pending&&!r.multi&&!r.continuation&&!r.discard&&(!r.report.sent||r.review==="confirmed")}
 }
 export class Programs {
@@ -251,7 +268,7 @@ export class Programs {
   }
   reviewed(agent,msg){
     const r=this.#runs.get(agent)
-    if(r&&msg.kind==="flow-scene-reviewed"&&msg.id===r.attempt&&["confirmed","retired"].includes(msg.outcome)){r.review=msg.outcome;if(r.historyRow)r.historyRow.review=msg.outcome;this.#learn(agent,r);changed(r)}
+    if(r&&msg.kind==="flow-scene-reviewed"&&msg.id===r.attempt&&["confirmed","retired"].includes(msg.outcome)){r.review=msg.outcome;r.preparing=null;r.repair=null;if(r.historyRow)r.historyRow.review=msg.outcome;this.#learn(agent,r);changed(r)}
   }
   clear(agent){
     this.#epochs.set(agent,Symbol());this.#recent.delete(agent);this.#routines.forget(agent);this.#routes.delete(agent);this.#lessons.delete(agent);this.#cadence.delete(agent)
@@ -380,19 +397,26 @@ export class Programs {
       const number=a.stage??r.report?.stage??1,part=r.parts[number-1]
       if(!part||number>(r.report?.stage??0)||r.phase!=="finished"||r.discard||!scene?.available||scene.link!==r.lease||
         scene.view(part.view)?.tag!==part.tag)throw Error("只能复看原共享中已经到达的窗口。")
-      await verify();const result=await scene.picture({canvasAction:"program-audit",attempt:r.attempt,view:part.view,tag:part.tag,
-        frame:part.frame,program:auditSpec(part.program)},signal)
-      await verify();if(this.#runs.get(agent)!==r||r.discard||scene.link!==r.lease||result?.audit?.frames!==2)throw Error("复看已失效。")
-      r.audit={stage:number,consistent:result.audit.consistent===true,elapsedMs:result.audit.elapsedMs}
-      if(!r.audit.consistent){r.auditConflict=true;r.repair=null;r.preparing=null;this.#routes.delete(agent)}
-      return {attempt:r.attempt,stage:number,visual:result.audit,pending:!!r.report?.pending,review:r.review??null,
-        untrusted:true,dispatched:false,businessConfirmed:false,notice:"这是两次新读图的结果，不替代原号核对或独立业务回执。"}
+      if(r.auditing)throw Error("上次复看尚未结束，请查 status 后再核对下一段。")
+      r.auditing=number;r.preparing=null;r.repair=null;this.#routes.delete(agent)
+      try{
+        await verify();const result=await scene.picture({canvasAction:"program-audit",attempt:r.attempt,view:part.view,tag:part.tag,
+          frame:part.frame,program:auditSpec(part.program)},signal)
+        await verify();if(this.#runs.get(agent)!==r||r.discard||scene.link!==r.lease||scene.view(part.view)?.tag!==part.tag||result?.audit?.frames!==2)throw Error("复看已失效。")
+        r.audits??=new Map()
+        const consistent=result.audit.consistent===true
+        r.audit={stage:number,consistent,elapsedMs:result.audit.elapsedMs,conflict:!consistent||!!r.audits.get(number)?.conflict}
+        r.audits.set(number,r.audit)
+        if(!r.audit.consistent){r.auditConflict=true;if(r.historyRow)r.historyRow.visual=false;r.repair=null;r.preparing=null;this.#routes.delete(agent)}
+        return {attempt:r.attempt,stage:number,visual:result.audit,chain:stageEvidence(r.parts,r.report,r.audits),pending:!!r.report?.pending,review:r.review??null,
+          untrusted:true,dispatched:false,businessConfirmed:false,notice:"这是两次新读图的结果，不替代原号核对或独立业务回执。"}
+      }finally{r.auditing=null}
     }
     if(a.action==="replan"){
       const info=handoff(r),binding=scene?.link,revision=randomUUID();r.repair=null;r.preparing=revision
       const valid=checkPrograms(a.stages,r.report?.point?.memory);if(!valid.ok)return valid
       const delta=reviseSeries(r,a.stages,scene)
-      const plan={action:"series",title:a.title,stages:a.stages},draft={prior:r,preview:true}
+      const plan={action:"series",title:a.title,stages:a.stages},draft={prior:r,preview:true,series:true}
       const check=await this.invoke(plan,context,signal,draft);if(!check.ok)return check
       if(this.#runs.get(agent)!==r||r.preparing!==revision||binding!==scene.link||r.discard)throw Error("修订状态已变化。")
       r.repair={id:revision,link:binding,until:performance.now()+30000,offer:plan,series:true}
@@ -400,12 +424,13 @@ export class Programs {
     }
     if(a.action==="repair"||a.action==="submitRepair"){
       const prior=diagnosis(r,scene),tag=scene?.view(r.view)?.tag
+      if(a.action==="repair"&&a.frame===r.parts?.[prior.current-1]?.frame)throw Error("修订必须重新取图。")
       if(r.auditConflict||!prior.canReplan||!tag||r.window!==tag||prior.remaining?.[0]?.alreadySent&&!prior.canResume||a.view&&a.view!==r.view)
         throw Error("仅可调整已核对的同窗余项。若有未决输入或检查点不可靠，请先查原号。")
       if(a.action==="submitRepair"){
         const draft=r.repair;r.repair=null
         if(!draft||draft.id!==a.repairId||draft.link!==scene.link||performance.now()>=draft.until)throw Error("修订预检已过期，请在新帧重新检查。")
-        return this.invoke(draft.offer,context,signal,draft.series?{prior:r,preview:false}:null)
+        return this.invoke(draft.offer,context,signal,{prior:r,preview:false,series:!!draft.series,until:draft.until,revision:r.preparing})
       }
       const revision=randomUUID(),binding=scene.link;r.repair=null;r.preparing=revision
       const next={view:r.view,program:a.program,frame:a.frame,...(prior.canResume?{attempt:a.attempt}:{})}
@@ -450,10 +475,21 @@ export class Programs {
       if(page){
         if(page.requiresReview||this.#pages.active(agent))status.next=page.requiresReview?"check-original-page":"pageStatus"
         status.pageSession=a.brief?{attempt:page.attempt,phase:page.phase,requiresReview:page.requiresReview,
-          pending:page.result?.pending,leaseRemainingMs:page.leaseRemainingMs,
+          pending:page.result?.pending,leaseRemainingMs:page.leaseRemainingMs,reviewSources:page.reviewSources,next:page.next,
+          attempted:page.result?page.result.attempted:page.progress?.sent??0,seen:page.result?page.result.seen??null:page.progress?.seen??0,
           stageBudget:page.result?.report?.stageBudget??page.progress?.stageBudget}:page
       }
       if(external)status.frameSession=a.brief?{phase:external.phase,attempt:external.attempt,pending:external.pending,proposed:external.proposed,applied:external.applied,seen:external.seen,next:external.next,frames:external.frames,stageBudget:external.stageBudget}:external
+      if(this.#frames.active(agent)){
+        status.next=external?.next??"wait";status.notice=external?.notice??"逐图处理中。用原号和最新令牌给新图，或结束供图。"
+      }else if(page?.requiresReview)status.notice=page.notice
+      else if(this.#pages.active(agent))status.notice="页面任务运行中。按原号查看进度或停止。"
+      else if(external?.pending&&!active(r)&&!status.pending){status.next="check-original";status.notice=external.notice}
+      if(r?.phase==="finished"&&r.report){
+        const chain=stageEvidence(r.parts,r.report,r.audits)
+        if(chain)status.chain=a.brief?{visualStages:chain.visualStages,allVisual:chain.allVisual,
+          checkedLinks:chain.checkedLinks,firstUnverified:chain.firstUnverified,lastInputStage:chain.lastInputStage}:chain
+      }
       if(a.brief&&r?.report){const {reason,stage,stages,frames,sent,seen,where,marker,elapsedMs,stageBudget}=r.report
         status.report={reason,stage,stages,frames,sent,seen,where,marker,elapsedMs,stageBudget}}
       return status
@@ -469,6 +505,7 @@ export class Programs {
       return summary(r,scene)
     }
     const ready=()=>{
+      if(r?.auditing)throw Error("请先等原号复看结束。")
       if(!scene?.canvas||scene.system||scene.timeline||!scene.windowA)throw Error("请用 connect 请求窗口组。已有其他共享时请先结束，再用 sources 查看。");
       if(this.#frames.active(agent)||active(r)||!this.#tasks.canProgram(agent)||scene.programActive)throw Error("有任务或提议未结束。先查 status，处理原任务后再送审。")
     }
@@ -513,12 +550,12 @@ export class Programs {
     if(a.stages&&(a.frame||a.view||program||a.attempt)||!a.stages&&(!program||!a.frame))throw Error("请选择 stages 或一份 program、frame。")
     const items=a.stages??[{view:a.view??"A",program,frame:a.frame}]
     const source=bounded(items[0].program)
-    if(approvedDraft){
+    if(approvedDraft?.series){
       if(approvedDraft.prior!==r)throw Error("原任务已失效。")
       reviseSeries(r,items,scene);checkpoint=r.report.point?.memory
     }
     if(a.attempt){
-      if(!summary(r,scene).canResume||scene.view(items[0].view)?.tag!==r.window||stableProgram(program)===stableProgram(JSON.parse(r.source)))throw Error("请核对原号和检查点，用原窗口的新帧编写余项，不能重放。")
+      if(!summary(r,scene).canResume||items[0].frame===r.parts[r.report.stage-1].frame||scene.view(items[0].view)?.tag!==r.window||stableProgram(program)===stableProgram(JSON.parse(r.source)))throw Error("请核对原号和检查点，用原窗口的新帧编写余项，不能重放。")
       if(a.action==="resume")planRepair(r,program)
       checkpoint=r.report.point.memory
     }
@@ -531,6 +568,13 @@ export class Programs {
     const {totalMs,totalInputs}=analysis
     await verify();ready();signal.throwIfAborted()
     if(generation!==this.#epochs.get(agent)||lease!==scene.link||this.#runs.get(agent)!==(r??undefined))throw Error("原窗口或程序已变化。")
+    if(approvedDraft&&!approvedDraft.preview){
+      if(approvedDraft.prior!==r||approvedDraft.revision!==r.preparing||performance.now()>=approvedDraft.until||
+         scene.link!==r.lease||!recoveryState(r).canRevise)throw Error("修订期间原号或核对状态已变化，请重新预检。")
+      if(approvedDraft.series)reviseSeries(r,items,scene)
+      else planRepair(r,items[0].program)
+    }
+    if(a.action==="resume"&&!summary(r,scene).canResume)throw Error("原号状态已变化，请先核对。")
     const fields={title:a.title??"预检",parts,...(tuning?.eligible?{cadence:{prior:tuning.tick,samples:tuning.observations}}:{}),...(checkpoint?{memory:checkpoint}:{})}
     if(approvedDraft?.preview||a.action==="check"||a.action==="reuse"&&a.preview){
       const checked=await scene.picture({canvasAction:"preflight",...fields},signal)
@@ -542,13 +586,14 @@ export class Programs {
     const run={scene,workspace,title:a.title,source,tuning,requested:tuning?.eligible?{...program,tick:tuning.tick}:null,tuned:tuning?.eligible===true,parts:parts.map(({program,view,frame,tag,carry})=>({program,view,frame,tag,carry:carry??[]})),phase:"review",listeners:new Set(),continuation:!!checkpoint||!!approvedDraft,multi:parts.length>1,
       window:parts[0].tag,view:parts[0].view,lease}
     const notify=(phase,id,report)=>{
-      if(this.#runs.get(agent)!==run)return
+      if(this.#runs.get(agent)!==run||run.badReceipt)return
       if(phase==="bound"){run.attempt=id;return}
       if(id&&run.attempt!==id)return
       if(report){
-        if(!Number.isSafeInteger(report.sent)||!Number.isSafeInteger(report.seen)||report.sent<report.seen||report.sent>totalInputs||report.seen<0||
-          report.sent<(run.report?.sent??0)||typeof report.reason!=="string"||report.pending!==(report.sent!==report.seen)){
-          scene.withdraw();run.phase="unknown";changed(run);return
+        if(!stageLedger(parts,report,run.report)||report.sent>totalInputs){
+          run.badReceipt=true;run.phase="unknown";run.repair=null;run.preparing=null
+          if(run.report)run.report.point=null
+          scene.withdraw();changed(run);return
         }
         if(run.discard||phase==="unknown")report.point=null
         if(report.stage&&parts[report.stage-1]){run.view=parts[report.stage-1].view;run.window=parts[report.stage-1].tag;run.source=bounded(parts[report.stage-1].program)}
@@ -570,7 +615,7 @@ export class Programs {
         this.#learn(agent,run)
         const rows=this.#recent.get(agent)??[]
         run.historyRow={workspace,time:performance.now(),attempt:run.attempt,stage:report.stage,route:parts.map(p=>p.view),
-          reason:report.reason,sent:report.sent,seen:report.seen,pending:report.pending,visual:report.outcome?.visual===true,
+          reason:report.reason,sent:report.sent,seen:report.seen,pending:report.pending,visual:stageEvidence(parts,report)?.allVisual===true,
           elapsedMs:report.elapsedMs,review:run.review??null,
           continuity:{recoveries:report.metrics?.recovery?.repositioned??0,
             relocks:Object.values(report.signals??{}).reduce((n,p)=>n+(p.reacquired??0),0),

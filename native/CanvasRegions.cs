@@ -41,7 +41,8 @@ static class CanvasRegions {
         bool Same(int[] pixels,int left,int top,int right,int bottom){
             int x0=left==0?0:left-1;
             for(int y=top==0?0:top-1;y<bottom;y++){
-                int end=y*width+right;for(int i=y*width+x0;i<end;i++)if(prior[i]!=pixels[i])return false;
+                int offset=y*width+x0,n=right-x0;
+                if(CanvasPixels.EqualPrefix(prior,offset,pixels,offset,n)!=n)return false;
             }
             return true;
         }

@@ -105,6 +105,15 @@ sealed class CanvasPixels {
         if(left==right)return 0;
         return Math.Max(Math.Abs((left&255)-(right&255)),Math.Max(Math.Abs(((left>>8)&255)-((right>>8)&255)),Math.Abs(((left>>16)&255)-((right>>16)&255))));
     }
+    // Skip equal runs in immutable snapshots. A changed group is always
+    // rechecked pixel by pixel, including its first and last columns.
+    internal static int EqualPrefix(int[] a,int i,int[] b,int j,int count){
+        int k=0;
+        while(k<=count-4&&a[i+k]==b[j+k]&&a[i+k+1]==b[j+k+1]&&
+            a[i+k+2]==b[j+k+2]&&a[i+k+3]==b[j+k+3])k+=4;
+        while(k<count&&a[i+k]==b[j+k])k++;
+        return k;
+    }
     internal double Change(CanvasPixels other,Rectangle r){
         if(!SameSize(other))throw new InvalidOperationException("窗口尺寸已变，请重新取图。");
         return ChangeAt(other,r,Point.Empty);
@@ -115,6 +124,9 @@ sealed class CanvasPixels {
         int changed=0;var a=ColorData;var b=other.ColorData;
         for(int y=r.Top;y<r.Bottom;y++){
             int i=y*Width+r.Left,end=i+r.Width,j=(y-origin.Y)*other.Width+r.Left-origin.X;
+            if(r.Width>=64&&a[i]==b[j]){
+                int skip=EqualPrefix(a,i,b,j,r.Width);i+=skip;j+=skip;
+            }
             for(;i<end;i++,j++)if(a[i]!=b[j]&&Gap(a[i],b[j])>=26)changed++;
         }
         return (double)changed/(r.Width*r.Height);

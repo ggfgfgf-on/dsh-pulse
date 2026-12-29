@@ -83,8 +83,12 @@ export class BrowserPorts {
   }
   status(agent,workspace){
     const run=this.#runs.get(agent);if(!run||run.workspace!==workspace)return null
-    return {attempt:run.id,phase:run.phase,totalMs:run.totalMs,totalInputs:run.totalInputs,
-      leaseRemainingMs:run.pending?Math.max(0,Math.floor(run.deadline-performance.now())):0,requiresReview:this.unreviewed(agent),reviewSources:(run.reviewSources??[]).filter(id=>!run.resolved?.has(id)),progress:run.latest??null,result:run.result??null,authorized:false}
+    const requiresReview=this.unreviewed(agent)
+    return {attempt:run.id,phase:run.phase,requiresReview,
+      next:run.pending?"pageStatus":requiresReview?"check-original-page":"inspect-result",
+      ...(requiresReview?{notice:"请由 reviewSources 中列出的原提供方按原号核对，勿重发。"}:{}),
+      totalMs:run.totalMs,totalInputs:run.totalInputs,
+      leaseRemainingMs:run.pending?Math.max(0,Math.floor(run.deadline-performance.now())):0,reviewSources:(run.reviewSources??[]).filter(id=>!run.resolved?.has(id)),progress:run.latest??null,result:run.result??null,authorized:false}
   }
   async start(a,ctx,signal,check){
     signal.throwIfAborted();const agent=ctx.agent,workspace=ctx.workspace

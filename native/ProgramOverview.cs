@@ -18,6 +18,7 @@ sealed partial class FlowDesk {
     string overviewLease;bool manualDesk;int programPart,programParts;string programReason="",programSummary="";
     bool ProgramStopping {get{return executingProgram!=null&&stoppedProgram==executingProgram;}}
     bool GroupOpen {get{return sharedScene!=null&&sharedScene.Canvas!=null&&sharedScene.Canvas.Pool!=null;}}
+    string lastProgramInput;
     void SetupOverview(){
         Controls.Add(overview);programTitle.Font=new Font(Font.FontFamily,14,FontStyle.Bold);programTitle.ForeColor=green;
         programViews.SelectionMode=SelectionMode.None;programViews.BorderStyle=BorderStyle.FixedSingle;
@@ -88,11 +89,12 @@ sealed partial class FlowDesk {
         pauseProgram.Enabled=executingProgram!=null&&!ProgramStopping;pauseProgram.Text=ProgramStopping?"正在停止":"暂停 · 保留共享";
         if(!GroupOpen||manualDesk)return;var s=sharedScene;var c=s.Canvas;
         if(overviewLease!=s.Id){
-            overviewLease=s.Id;programReason=programSummary="";programPart=programParts=programSeen=programSent=programFrames=0;
+            overviewLease=s.Id;lastProgramInput=null;programReason=programSummary="";programPart=programParts=programSeen=programSent=programFrames=0;
             programViews.Items.Clear();foreach(var w in c.Pool.Values)programViews.Items.Add(w.Slot+"     "+w.App.SafeCaption);
         }
         bool running=executingProgram!=null,unresolved=programReview==null&&programSent>programSeen;
         var cause=ProgramCause(programReason);var reviewed=ReviewedHint();
+        string lastWindow=lastProgramInput==null?"原应用":"窗口 "+lastProgramInput;
         bool paused=!running&&programReason!=""&&programReason!="complete";
         programTitle.ForeColor=ProgramStopping||unresolved||running&&programCap>0?Color.FromArgb(146,53,30):
             paused||held?Color.FromArgb(142,87,0):green;
@@ -101,12 +103,13 @@ sealed partial class FlowDesk {
             programReason=="complete"?"程序已结束":programReason!=""?"程序已暂停":"已连接 · "+c.Pool.Count+" 个窗口";
         programGuide.Text=ProgramStopping?"已拦住后续操作。末次输入可能没有反馈，请勿重复操作。":running?
                 "本段约剩 "+((stageTimeLeft+999)/1000)+" 秒"+(programCap>0?"，本段剩余额度 "+stageInputsLeft+" 次":"，只读")+"。暂停保留共享，Esc 结束共享。已发动作不能撤销。":held?
-            (cause??"")+(programSent==0?"请在手工面板点「待核对上次」。":"先查原应用，再点「核对本次操作」。")+(unresolved?"末次输入未决，不要重发。":"看到变化不代表业务成功。"):
+            (programSent==0?"请在手工面板点「待核对上次」。":"先查"+lastWindow+"，再点「核对本次操作」。")+
+            (unresolved?"末次输入未决，不要重发。":"画面反馈不是业务回执。")+(cause??""):
             reviewed!=null?(cause??"")+reviewed:cause!=null?cause:
-            programReason=="complete"?"请在原窗口查看结果。看到画面变化不代表操作成功。":
+            programReason=="complete"?(programSent==0?"本次只观察，没有输入。可查看观察摘要。":"请在"+lastWindow+"核对结果。画面变化不证明已保存或提交。"):
             programReason!=""?"回会话检查结果或调整目标。如需接续，模型会重新取图，只提议余项。":
             "在会话里说目标即可，模型会看图并提出程序。"+(c.Wake?"已允许有限唤醒。":"若会话已停，发「继续」。");
-        programCount.Text=(programParts>0?"第 "+programPart+" / "+programParts+" 段   ·   ":"")+"累计观察 "+programFrames+" 帧"+(programSent==0&&programCap==0?"":"   ·   尝试 "+programSent+" 次   ·   见反馈 "+programSeen+" 次");
+        programCount.Text=(programParts>0?"窗口 "+programSlot+" · 第 "+programPart+" / "+programParts+" 段 · ":"")+"累计观察 "+programFrames+" 帧"+(programSent==0&&programCap==0?"":"   ·   尝试 "+programSent+" 次   ·   见反馈 "+programSeen+" 次");
         programBar.Visible=programParts>1;
         programBar.Maximum=Math.Max(1,programParts);programBar.Value=Math.Max(0,programPart-(programReason=="complete"?0:1));
         auditProgram.Text=reviewed!=null?"查看核对结果":programSent==0?"查看观察摘要":"核对本次操作";

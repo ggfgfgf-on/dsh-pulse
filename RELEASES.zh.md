@@ -1,16 +1,16 @@
-# Pulse 0.3.0 Beta 30 · Windows x64
+# Pulse 0.3.0 Beta 35 · Windows x64
 
-[预发布与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.30) · [完整包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-beta.30/dsh-pulse-0.3.0-beta.30-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [功能进度](PROGRESS.zh.md) · [白皮书](WHITEPAPER.zh.md)
+[预发布与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.35) · [完整包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-beta.35/dsh-pulse-0.3.0-beta.35-windows-x64.zip) · [使用说明](GUIDE.zh.md) · [功能进度](PROGRESS.zh.md) · [白皮书](WHITEPAPER.zh.md)
 
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 `dsh-pulse-0.3.0-beta.30-windows-x64.zip`。用下面的 PowerShell 命令算摘要，和**发布页正文**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 `dsh-pulse-0.3.0-beta.35-windows-x64.zip`。用下面的 PowerShell 命令算摘要，和**发布页正文**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.3.0-beta.30`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.3.0-beta.35`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-beta.30-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-beta.35-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -25,7 +25,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-beta.30-windows-x
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.3.0-beta.30-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.3.0-beta.35-windows-x64.zip'
 $sha = '替换为发布页正文中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录
@@ -37,7 +37,7 @@ python -B $script --check --base $base --package $zip --sha256 $sha
 
 ## 验证范围
 
-Beta 27–30 的改动见[开发进度](PROGRESS.zh.md)。本次发布只报告实际完成的检查和短测；版本对应的现场数字、失败项和附件摘要以[该版本发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.30)为准。页面计时不是输入设备延迟。目录一致、静态检查成功、程序拿到局部视觉反馈都不能代替业务完成证明。
+Beta 31–35 的改动见[开发进度](PROGRESS.zh.md)。本次发布只报告实际完成的检查和短测；版本对应的现场数字、失败项和附件摘要以[该版本发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.35)为准。页面计时不是输入设备延迟。目录一致、静态检查成功、程序拿到局部视觉反馈都不能代替业务完成证明。
 
 仍需独立验证真实桌面与跨应用任务、麦克风和语音打断、可选 GPU 设备、并行归属、用户数据迁移、回退和重启恢复，补足独立样本与双端长测。详见[验收口径](VERIFY.zh.md)。
 

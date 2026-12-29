@@ -144,6 +144,8 @@ Beta 3 的跨段报告按同一 `attempt` 累计 `sent` 和 `seen`；`history` �
 
 `metrics` 中 `scoutVisits` 与 `scoutFinds` 分别计已核对的向前探路和其后看见目标的次数，不含返回；`forecasts` 只计真正作出预测且取得可比较反馈的次数。`pairedAudits`、`inconclusiveAudits` 计已经产出报告的核验；超时或被撤销的调用要另记，不能当作通过。`question`、`survey`、`audit` 分别统计问答、目录和成组复读的耗时。原始评测仍需记录无法回答、选错对象与未完成的任务。
 
+Beta 35：`metrics.peakInterval` 分列最长间隔内的 `beforeRequestMs`（上帧返回后的工作和等待）与 `acquireMs`（取图、传输、解码和校验），用 `frame` 定位本段。浏览器 `transport.peakCapture` 用 `stage` 和 `frame` 定位最长一次现场取图请求，`waitBeforeFreshMs` 包含补取前等待，`ageMs` 自采集起点计。若非同一帧，不能把两个峰值相加。`transfer.callerMs` 从逐图令牌发出计到下次调用开始。时间窗口保留最近 4096 项，最大值覆盖全程。
+
 现场记录请逐行保留 `wrongTarget`、`wrongWindow`、`duplicateWrite`、`falseCompletion`、`dispatchAfterStop` 五项非负整数。`reactionTrials` 是全部有效机会，`within50` 是其中 50 ms 内有正确回执的次数。`firstFeedbackMs`、`reactionMs`、`stopMs` 分别表示首个有效反馈、可操作到正确回执、停止到旧计划失效的毫秒数；另可填 `modelMs`、`userWaitMs`、`appMs`。任一阻断计数为正、指标缺失或没有有效机会会提示不满足核查条件。
 
 延迟报告样本数与 P50、P95、P99。配对差值按“对照系统减 Pulse”计算，先按任务和重复号配对，每个任务内部取均值，再按任务等权汇总。至少 30 个独立任务才给正态近似 95% 区间；独立性及原始数据来源由审阅者另行确认。工具不会自行给出正式发布结论。

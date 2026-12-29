@@ -1,3 +1,5 @@
+import {recoveryState} from "./program-recovery.js"
+
 // No image access, evaluation or writes. Keep the analysis bounded even when
 // many call sites expand the same function. Unknown carries are runtime-typed.
 export function reviewCode(p,carry=[]){
@@ -10,7 +12,7 @@ export function reviewCode(p,carry=[]){
   }
   const built=new Set(["ms","frames","sent","seen","gap","cost","coincide","skew"])
   for(const [k,v] of Object.entries(p.init??{}))if(Array.isArray(v))fixed.add(k)
-  const start={types:new Map(Object.keys(p.init??{}).map(k=>[k,fixed.has(k)?"array":"number"])),sample:false,point:false}
+  const start={types:new Map(Object.keys(p.init??{}).map(k=>[k,fixed.has(k)?"array":"number"])),sample:false,saved:null}
   for(const k of carry)start.types.set(k,"carry")
   const clone=s=>({...s,types:new Map(s.types)})
   const read=(x,s,at,type="number")=>{
@@ -45,8 +47,11 @@ export function reviewCode(p,carry=[]){
         if(op==="while"&&!y.length)report(at,"循环体为空，无法推进")
         if(op==="if"){
           for(const [key,val] of yes.types)if(no.types.get(key)===val)s.types.set(key,val)
-          s.sample=yes.sample&&no.sample;s.point=yes.point&&no.point
+          s.sample=yes.sample&&no.sample
         }
+        // A loop may execute zero times. Only a checkpoint available on
+        // both paths can supply a value to the next stage.
+        s.saved=yes.saved&&no.saved?new Set([...yes.saved].filter(k=>no.saved.has(k))):null
       }else if(op==="frame"){
         if(x!==undefined)read(x,s,at)
         if(typeof x==="number"&&(!Number.isInteger(x)||x<0||x>2000))report(at,"frame 延迟应为 0–2000 的整数")
@@ -56,7 +61,7 @@ export function reviewCode(p,carry=[]){
         for(const [key,fn] of x){
           refs.add(key);const branch=clone(s);branch.sample=true;visit(p.fn[fn],branch,fn,depth+1)
         }
-        s.sample=false
+        s.saved=null;s.sample=false
       }else if(op==="locate"){
         if(s.types.get(x)==="array")report(at,"定位结果必须是数值变量")
         s.types.set(x,"number");refs.add(y);s.sample=true
@@ -76,14 +81,15 @@ export function reviewCode(p,carry=[]){
         if(t===undefined&&Array.isArray(z)&&z[0]==="focus")refs.add(z[1])
         if(t===undefined&&Array.isArray(z)&&z[0]==="pulse")read(z[1],s,at)
         if(x==="drag"&&y===z)report(at,"拖动起点和终点不能相同")
-        s.point=false;s.sample=false
+        s.saved=null;s.sample=false
       }else if(op==="ack"){
         s.sample=true;refs.add(x)
         if(["diff","change","motion"].includes(p.watch[x][0]))report(at,"只看到变化，不能确认业务成功。建议增加独立 finish 条件。",true)
-      }else if(op==="point"||op==="yield")s.point=true
+      }else if(op==="point")s.saved=new Set(s.types.keys())
+      else if(op==="yield"||op==="halt")s.saved=null
     }
   }
-  visit(p.code,clone(start),"code")
+  const exit=clone(start);visit(p.code,exit,"code")
   for(const [event,body] of Object.entries(p.on??{})){
     const s=clone(start);s.sample=true;visit(body,s,event)
   }
@@ -91,17 +97,18 @@ export function reviewCode(p,carry=[]){
   for(const k of [p.sync?.[0],p.sync?.[1],p.guard,p.entry?.[0],p.finish?.[0],...(p.veto??[]),...(p.also??[]).map(x=>x[0])])if(k)refs.add(k)
   for(const k of Object.keys(p.watch))if(!refs.has(k)&&!handlerNames.has(k))report("watch."+k,"当前未引用，可减少采样开销",true)
   if((p.limit??0)>0&&!p.finish)report("finish","未设置末段目标条件，请核对实际结果",true)
-  return {issues,notes,effects:[...effects],expanded:work}
+  return {issues,notes,effects:[...effects],expanded:work,checkpointKeys:[...(exit.saved??[])]}
 }
 
 export function explainRun(r){
-  const f=r.report??{},cursor=f.stage??1,uncertain=!!f.pending||r.phase==="unknown"
-  const completed=(f.history??[]).map(s=>s.stage)
+  const f=r.report??{},{ledger,blocked,pending:uncertain,canRevise}=recoveryState(r),cursor=ledger?.stage??1
+  const completed=ledger?f.history.map(s=>s.stage):[]
+  if(ledger&&!uncertain&&r.phase==="finished"&&f.reason==="complete")completed.push(cursor)
   const linked=!!r.parts?.[cursor-1]?.program?.compare
   const guidance=linked&&f.reason!=="complete"?"重新读取来源和目标画面，重建交接证据，不能重放已完成步骤。":f.reason==="veto"?"检测到否决条件，请核对报错或取消。":f.reason==="guard"?"持续条件中断，检查目标窗口与参照。":
     f.reason==="handoff-changed"?"切换前的来源条件已失效，请重新观察两个窗口。":f.reason==="finish-timeout"?"结束条件未共同稳定，请核对结果和否决信号。":null
   const stoppedAt=f.failure??null
   return {completed,current:cursor,unattempted:Math.max(0,(f.stages??1)-cursor),uncertain,stoppedAt,guidance,
     missing:Object.entries(f.signals??{}).filter(([,v])=>v.issue).map(([key,v])=>({key,issue:v.issue})).slice(0,8),
-    canReplan:!linked&&r.parts?.[cursor-1]?.program?.code?.[0]?.[0]!=="pursue"&&!r.auditConflict&&!uncertain&&r.phase==="finished"&&!r.discard&&(!f.sent||r.review==="confirmed")&&f.reason!=="complete"}
+    blocked,canReplan:canRevise}
 }
