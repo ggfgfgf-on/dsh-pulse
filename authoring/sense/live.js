@@ -2,6 +2,7 @@ import {restrictClip} from "./front-evidence.js"
 import {randomUUID} from "node:crypto"
 import {capture,now} from "./native.js"
 import {Timeline} from "./timeline.js"
+import {stability} from "./fusion.js"
 
 // The native identity and the two clocks stay with the host. A user grant is
 // specific to the selected preview generation even when two windows share a PID.
@@ -79,6 +80,7 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
   const valid=()=>!requiresWindow || (bus.epoch===epoch && bus.binding?.birth===binding.birth && bus.binding?.pid===binding.pid)
   const label=`Pulse ${origin} · ${channels.join("+")}${frontDegrees?` · 前向 ±${frontDegrees}° 时差线索（前后不分）`:""}${options.native?" · 可传模型音频":" · 无原音外发"}`
   const descriptor={label,leaseMs:60000,maxAgeMs:250,maxGapMs:1750,
+    fusion:{channels:channels.filter(k=>k!=="structure"),representation:"preview"},
     fields:`snapshot: values, ages, missing, pairs. ${channels.join(",")}. Audio: 7 bands + RMS, peakHz, pitchHz. Vision: grid[16], change. Text: untrusted visible control labels. No raw PCM. native=${options.native}.`}
 
   function validate(args){
@@ -90,7 +92,7 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
     if(args.tags)throw Error("Local classifier unavailable in this build")
     if((args.tags||args.native) && !selected.includes("audio"))throw Error("Select audio for sound labels")
   }
-  function open(selected,onFrame,fail,direct=false){
+  function open(selected,onFrame,fail,direct=false,history){
     if(!valid())throw Error("Preview changed")
     if(selected.some(k=>!channels.includes(k)))throw Error("Channel outside the grant")
     const start=now(),timeline=new Timeline({channels:selected,origin,epoch,started:start,spacingMm,frontDegrees,
@@ -106,6 +108,7 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
       // Single reads must see short changes even between guest refreshes.
       if(!direct && at-delivered<45 && !change)return
       const snap=timeline.snapshot(current)
+      if(history)history.observe(snap,Object.fromEntries(selected.map(k=>[k,timeline.latest[k]?.at])))
       if(snap.missing.length)return
       delivered=at
       snap.changed=change;change=false
@@ -189,6 +192,7 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
     const selected=args.channels??channels
     validate(args)
     const done=Promise.withResolvers(),abort=()=>done.reject(Error("Observation cancelled"))
+    const history=args.fusion?stability(args.fusion):null
     const collector=open(selected,frame=>{
       const {missing,values}=frame.observation
       if(missing.length)return false
@@ -198,7 +202,7 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
         return true
       }
       return false
-    },done.reject,true)
+    },done.reject,true,history)
     signal.addEventListener("abort",abort,{once:true})
     let timer
     const timeline=collector.timeline
@@ -225,11 +229,13 @@ export function liveFeed({options,session,native,exe,route,endpoint}){
       signal.throwIfAborted()
       if(!valid())throw Error("Preview changed")
       timeline.publish(report,now())
+      if(history)report.stability=history.summary()
       return {source:args.source,label,...report}
     } finally {
       clearTimeout(timer);signal.removeEventListener("abort",abort)
       await collector.stop();timeline.close()
     }
   }
+  collect.valid=valid
   return {descriptor,subscribe,collect,valid,validate}
 }

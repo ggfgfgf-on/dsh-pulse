@@ -1,6 +1,6 @@
 {
  "name": "dsh-pulse",
- "version": "0.3.0-beta.85",
+ "version": "0.3.0-beta.100",
  "private": true,
  "description": "Pulse for DSH on Windows — free for personal and internal business use. Commercial integration, cross-project code reuse and redistribution require prior written permission.",
  "type": "module",
@@ -14,6 +14,8 @@
   "./business": "./authoring/business.js",
   "./browser": "./authoring/browser.js",
   "./field": "./authoring/field.js",
+  "./perception": "./authoring/sense/assess.js",
+  "./environment": "./authoring/sense/environment.js",
   "./icon": "./icon.svg",
   "./locale/*.json": "./locale/*.json",
   "./package.json": "./package.json"
@@ -36,6 +38,7 @@
   "servo.js",
   "servo-model.json",
   "GUIDE.zh.md",
+  "MULTIMODAL.zh.md",
   "VERIFY.zh.md",
   "SOURCES.zh.md",
   "SECURITY.md",

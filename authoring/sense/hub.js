@@ -1,5 +1,8 @@
 import {createHash} from "node:crypto"
 import {AudioRoutes} from "./classify.js"
+import {planFusion,requested,EvidenceJournal} from "./fusion.js"
+import {evaluateGrant} from "./assess.js"
+import {planEnvironment,Environments} from "./environment.js"
 import {Native,pinEndpoint} from "./native.js"
 import {liveFeed,parseListen} from "./live.js"
 import {replay,request} from "./timeline.js"
@@ -16,6 +19,13 @@ import {HistoryStore} from "./history.js"
 import {samplingCatalog} from "./advisors.js"
 
 const guide=[
+  "simulateStep needs source and proposal. Only a host-created in-memory simulator with explicit owner review can update one scalar once. A new read invalidates the draft. Never dispatches physical actions.",
+  "list.environments is host-provided. environmentRead takes source. environmentPropose takes source and input:{action,unit,value}; a device is always observation only. environmentStatus is historical.",
+  "environmentPlan takes input:{contract:{kind:device|simulation,label,fields:[{name,unit,min,max}],actions?:[{name,field,maxDelta,tolerance,guards?:[{field,min,max}]}]},goal?:{action,unit,value}}. Validates units and ranges only. No sensor or actuator access.",
+  "fusionStatus returns up to 8 verdicts from the last 30 seconds, never live evidence. clear:true removes them.",
+  "input.confirmations:1..5 requires distinct advances of ALL selected channels in this one grant. One veto latches. A later sample needs a new grant.",
+  "input.panel:{count:1..8,timeoutMs?:10..250,maxUnits?:0..8000} requests already granted advisors only. All must support an existing local match. No provider routing or raw audio is implied.",
+  "planFusion / fuse: input:{text?:{contains,caseSensitive?},vision?:{cell:1..16,atLeast:0..1},audio?:{minDb:-100..0,active?},maxAgeMs?:10..250,maxSkewMs?:0..250}. Optional reject:{text?,vision?,audio?} adds vetoes; any hit withholds. Missing, expired, ambiguous and conflicting inputs are unknown, never permission.",
   "Live audio windows include episode: coarse voice-like, transient or tone-like bursts and measured cross-channel ordering. Not a speaker identity, command, or cause.",
   "sample target:{role,label,state?,key?,instance?}: after /pulse listen dom text or /pulse listen api NAME text, call sample ONCE with mode:window and durationMs >=200. The host automatically compares successive reads. No stable unique identity means no candidate.",
   "plan: advice only, no execution. input:{current,goal,blocked?,previous?,training,holdout}. current/prior/after:{key,instance,role,state,revision}; previous omits role. Each example:{run,layout,action,prior,after,outcome:applied|refused|unknown,ticket,observer}. Two training runs per step, separate holdout layout and run. Supply only recorded observations; never infer a receipt.",
@@ -41,9 +51,9 @@ const guide=[
 
 export function senseTool(execute){
   return {name:"pulse_sense",host:"independent",timeoutMs:16000,
-    description:"Read a granted DOM, app API or sensor source; or replay explicit input. plan/forecast: explicit data. planLive: two fresh structure+text reads for advice only. Start with list. Cannot enable sources.",
+    description:"先 list。planFusion 预检文字、画面、声音；fuse 用一次授权融合判定，可选已登记评估器。fusionStatus 只读历史。environmentPlan 做范围检查，environmentRead 只读设备，environmentPropose 生成建议，simulateStep 限宿主审核的内存仿真。sample、align、replay、plan、planLive、forecast 等不授予操作权限。",
     parameters:{type:"object",additionalProperties:false,required:["action"],properties:{
-      action:{type:"string",enum:["list","sample","align","replay","speak","plan","planLive","forecast"]},source:{type:"string"},
+      action:{type:"string",enum:["list","planFusion","fuse","fusionStatus","environmentPlan","environmentRead","environmentPropose","environmentStatus","simulateStep","sample","align","replay","speak","plan","planLive","forecast"]},source:{type:"string"},
       mode:{type:"string",enum:["once","event","window"]},durationMs:{type:"integer"},
       channels:{type:"array",items:{type:"string",enum:["text","vision","structure","audio"]}},
       continueFrom:{type:"string",description:"Last one-use planLive proposal id. Still requires a new grant."},input:{type:"object"},target:{type:"object",description:"Stable structure+text target: {role,label,state?,key?,instance?}. No actions."},policy:{type:"string",enum:["fixed","auto","discover","predict"]},
@@ -51,7 +61,7 @@ export function senseTool(execute){
         items:{type:"object",additionalProperties:false,required:["label","tones"],properties:{label:{type:"string"},gapMs:{type:"integer",minimum:35,maximum:1200},
           tones:{type:"array",minItems:1,maxItems:6,items:{type:"object",required:["hz","minMs","maxMs"],additionalProperties:false,
             properties:{hz:{type:"integer",minimum:125,maximum:7500},minMs:{type:"integer"},maxMs:{type:"integer"}}}}}}},
-      native:{type:"boolean"},text:{type:"string"}
+      proposal:{type:"string",description:"Only the latest one-use, in-memory simulation proposal"},clear:{type:"boolean"},native:{type:"boolean"},text:{type:"string"}
     }},
     output:{schema:{type:"object"},render:(_,v)=>[{type:"text",text:JSON.stringify(v)}]},
     execute:(args,{agent,signal})=>execute(args,agent,signal,"sense")}
@@ -60,6 +70,8 @@ export function senseTool(execute){
 export class Senses {
   native=new Native()
   routes=new AudioRoutes()
+  journal=new EvidenceJournal()
+  environments=new Environments()
   voice=new WeakMap()
   plans=new LivePlans()
   webSteps=new WebSteps()
@@ -122,12 +134,12 @@ export class Senses {
     this.inbox=inbox;this.panelClock=panelClock
     if(inbox)this.readers.register(inbox.reader)
   }
-  revoke(agent){this.revokeLink(agent);this.receipts.revoke(agent);this.webSteps.revoke(agent);this.plans.revoke(agent);this.probes.revoke(agent);this.verification.revoke(agent);this.voice.delete(agent);this.granting.delete(agent)}
-  async close(){for(const key of this.linkLeases.keys())this.revokeLink(key);this.webSteps.close();this.plans.close();this.probes.close();this.readers.close();this.routes.close();await Promise.all([this.native.close(),this.history.close()])}
+  revoke(agent){this.environments.revoke(agent);this.journal.forget(agent);this.revokeLink(agent);this.receipts.revoke(agent);this.webSteps.revoke(agent);this.plans.revoke(agent);this.probes.revoke(agent);this.verification.revoke(agent);this.voice.delete(agent);this.granting.delete(agent)}
+  async close(){this.environments.close();for(const key of this.linkLeases.keys())this.revokeLink(key);this.webSteps.close();this.plans.close();this.probes.close();this.readers.close();this.routes.close();await Promise.all([this.native.close(),this.history.close()])}
   describe(agent){
     const v=this.voice.get(agent)
     const speech=v && !v.session.life.signal.aborted && v.session.bus.epoch===v.epoch && performance.now()<v.until
-    return [this.probes.running(agent)?"正在校时":"",this.feeds.describe(agent),this.verification.describe(agent),speech?"一次播报待用":""].filter(Boolean).join(" · ")
+    return [this.environments.active(agent)?"外部环境已绑定":"",this.probes.running(agent)?"正在校时":"",this.feeds.describe(agent),this.verification.describe(agent),speech?"一次播报待用":""].filter(Boolean).join(" · ")
   }
   #say(text,session,signal){
     if(!session?.app || !session.bus || session.visual || session.life.signal.aborted)throw Error("请先打开普通 Pulse 面板。")
@@ -248,6 +260,16 @@ export class Senses {
     const parsed=request.safeParse(raw)
     if(!parsed.success)throw Error(`Invalid ${parsed.error.issues[0].path.join(".")||"input"}. Start with list.`)
     const args=parsed.data
+    if(args.action==="environmentPlan")return planEnvironment(args.input.contract,args.input.goal)
+    if(args.action==="fusionStatus"){
+      if(args.clear)this.journal.forget(agent)
+      return this.journal.read(agent,workspace)
+    }
+    if(args.action==="planFusion"){
+      const item=args.source?this.feeds.list(agent,workspace).find(x=>x.source===args.source):null
+      if(args.source&&!item?.fusion)throw Error("请用当前工作区 list 中带 fusion 的来源。")
+      return planFusion(args.input,item?.fusion?.channels,item?.fusion?.advisors,item?.fusion?.maxReads)
+    }
     if(args.action==="plan"){signal.throwIfAborted();return propose(args)}
     if(args.action==="align"){signal.throwIfAborted();return alignEvents(this.probes.last(agent,workspace),args.input.events)}
     if(args.action==="forecast"){signal.throwIfAborted();return forecast(args)}
@@ -257,7 +279,7 @@ export class Senses {
       voice.epoch===voice.session.bus.epoch && !voice.session.life.signal.aborted)
     if(args.action==="list")return {guide,canSpeak,localLabels:false,nativeAudio:!!this.routes.current(agent),
       clocks:this.clockDirectory(agent,workspace).names,clockProgress:this.probes.progress(agent,workspace),lastClockCheck:this.probes.last(agent,workspace),lastVerificationFailure:this.verification.lastFailure(agent,workspace),
-      liveAdvisors:samplingCatalog(),
+      environments:this.environments.list(agent,workspace),liveAdvisors:samplingCatalog(),
       structured:{webRoute:webRoute(this.ctx,agent),browser:!!this.ctx?.tools?.get("browser_evaluate",agent),adapters:this.readers.names(),scene:this.readers.sceneNames(),verification:this.readers.verificationNames(),flowReceipts:this.readers.flowNames(agent,workspace),...(this.inbox?{localInbox:this.inbox.describe(agent,workspace)}:{})},
       sources:this.feeds.list(agent,workspace).filter(f=>f.direct)}
     if(args.action==="speak"){
@@ -267,6 +289,28 @@ export class Senses {
     if(this.running>=4)throw Error("Busy. Retry when a read completes.")
     this.running++
     try {
+      if(["environmentRead","environmentPropose","environmentStatus","simulateStep"].includes(args.action))return await this.environments.invoke(agent,workspace,args,signal,async()=>{
+        const current=await this.ctx.workspaceFiles.scopeOf(agent.id,signal)
+        if(current?.sessionId!==agent.id||current.workspaceRoot!==workspace||this.ctx.get("agents")?.get(agent.id)!==agent)
+          throw Error("environment-workspace")
+      })
+      if(args.action==="fuse"){
+        const channels=requested(args.input),item=this.feeds.list(agent,workspace).find(s=>s.source===args.source)
+        if(!item?.direct||!item.fusion||channels.some(k=>!item.fusion.channels.includes(k)))throw Error("原授权没有提供全部所需通道。")
+        if(args.input.confirmations>item.fusion.maxReads)throw Error("该来源允许的独立观测次数不足。")
+        const spec={action:"sample",source:args.source,mode:"window",durationMs:args.durationMs,channels,fusion:args.input}
+        const {panel}=planFusion(args.input,item.fusion.channels,item.fusion.advisors)
+        if(panel?.status==="unavailable")throw Error("授权评估器不足、缺通道或超过预算。未消费来源。")
+        const result=await this.feeds.use(agent,workspace,spec,signal,async(feed,stop)=>{
+          return evaluateGrant(feed,spec,stop,panel,async()=>{
+            const location=await this.ctx.workspaceFiles.scopeOf(agent.id,stop)
+            if(location?.sessionId!==agent.id||location.workspaceRoot!==workspace||this.ctx.get("agents")?.get(agent.id)!==agent)
+              throw Error("Observation workspace changed")
+          })
+        })
+        signal.throwIfAborted();this.journal.add(agent,workspace,result)
+        return result
+      }
       if(args.action==="replay")return await replay(args,signal)
       if(args.action==="planLive"){
         const spec={action:"sample",mode:"window",source:args.source,durationMs:1200,channels:["structure","text"],target:args.target}

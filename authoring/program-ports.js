@@ -2,6 +2,7 @@ import {randomUUID} from "node:crypto"
 import {defaultPageLeaseMs,pageBudget,programNumber} from "./program-budget.js"
 import {clipOf,reviewStreams,runStream,withLease,observationView,bindDelivery} from "./program-browser.js"
 import {pngInfo} from "./program-frames.js"
+import {imageGrid} from "./frame-encoder.js"
 
 // Only a trusted, owning Host integration can attach a page. An ID read by
 // the model has no meaning outside the original Agent and workspace.
@@ -24,7 +25,7 @@ export class BrowserPorts {
     const now=performance.now(),expires=provider.expires??now+defaultPageLeaseMs
     if(!Number.isFinite(expires)||expires<=now||expires-now>programNumber)throw Error("Invalid page lease")
     const row={id,provider,signal,workspace:addr.workspaceRoot,clip:clipOf(provider.clip),expires,
-      latest:provider.latest===true&&provider.lookahead===true&&!provider.subscribe&&typeof provider.captureAhead==="function",
+      sharedRead:provider.sharedRead===true,latest:provider.latest===true&&provider.lookahead===true&&!provider.sharedRead&&!provider.subscribe&&typeof provider.captureAhead==="function",
       label:String(provider.label??"Browser").replace(/[\p{Cc}\p{Cf}]/gu,"").slice(0,80),gestures:[...new Set(provider.gestures)],limit:provider.limit,
       pairedReview:provider.pairedReview===true,streamReview:provider.streamReview===true&&!!provider.subscribe,lookahead:provider.lookahead===true,
       subscribe:typeof provider.subscribe==="function"?(push,s)=>provider.subscribe(push,s):undefined,
@@ -45,7 +46,7 @@ export class BrowserPorts {
   }
   list(agent,workspace){
     return [...(this.#ports.get(agent)?.values()??[])].filter(p=>p.workspace===workspace&&!p.signal.aborted&&performance.now()<p.expires&&!p.used).map(p=>({
-      source:p.id,label:p.label,clip:p.clip,stream:!!p.subscribe,latest:p.latest,pairedReview:p.pairedReview,streamReview:p.streamReview,lookahead:p.lookahead,region:!!p.captureRegion,gestures:p.gestures,limit:p.limit,remainingMs:Math.floor(p.expires-performance.now()),remainingImages:p.imageLimit-p.captures}))
+      source:p.id,label:p.label,clip:p.clip,stream:!!p.subscribe,sharedRead:p.sharedRead,latest:p.latest,pairedReview:p.pairedReview,streamReview:p.streamReview,lookahead:p.lookahead,region:!!p.captureRegion,gestures:p.gestures,limit:p.limit,remainingMs:Math.floor(p.expires-performance.now()),remainingImages:p.imageLimit-p.captures}))
   }
   #get({agent,workspace},id){
     const p=this.#ports.get(agent)?.get(id)
@@ -58,18 +59,20 @@ export class BrowserPorts {
     p.reading=true;p.captures++;p.last=null
     try{
       const stop=AbortSignal.any([signal,p.signal,AbortSignal.timeout(4200)])
+      const taken=performance.now()
       const data=Buffer.from(await withLease(stop,()=>p.capture(stop)));stop.throwIfAborted();const size=pngInfo(data)
       if(size.width!==p.clip.width||size.height!==p.clip.height)throw Error("页面尺寸已变化。")
+      const grid=a.grid?imageGrid(data,size.width,size.height):null
       await ctx.verify();this.#get(ctx,a.source)
       const attachment=await ctx.attachments.saveImage({data,mediaType:"image/png",name:"Pulse-page.png"})
       await ctx.verify();stop.throwIfAborted();this.#get(ctx,a.source)
-      p.last={id:randomUUID(),time:performance.now(),data}
+      p.last={id:randomUUID(),time:taken,data}
       // Compile during calibration only. Never start a worker or grant input here.
       if(p.captures===1){
         const prep=this.#compiler.prepare(p.signal).catch(()=>{});this.#all.add(prep)
         prep.finally(()=>this.#all.delete(prep))
       }
-      return {frame:p.last.id,source:p.id,clip:p.clip,untrusted:true,dispatched:false,image:{type:"image",attachment},coordinates:"0..1000 relative to clip"}
+      return {frame:p.last.id,source:p.id,clip:p.clip,...(grid?{grid,ageMs:Math.ceil(performance.now()-taken),actionable:false}:{}),untrusted:true,dispatched:false,image:{type:"image",attachment},coordinates:"0..1000 relative to clip"}
     }finally{p.reading=false}
   }
   unreviewed(agent){const r=this.#runs.get(agent);return !!r?.result?.pending&&!r.reviewSources.every(s=>r.resolved?.has(s))}

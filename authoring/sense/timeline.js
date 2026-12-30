@@ -1,4 +1,6 @@
 import {z} from "zod"
+import {fusionRequests} from "./fusion.js"
+import {environmentRequests} from "./environment.js"
 import {proposeRequest,livePlanRequest,forecastRequest,selector} from "../field.js"
 import {restrictClip} from "./front-evidence.js"
 import {Moments} from "./moments.js"
@@ -23,6 +25,8 @@ const cues=z.array(z.strictObject({label:z.string().trim().min(1).max(40).regex(
 const event=z.strictObject({source:z.string().min(1).max(64),stampMs:z.number().finite().nonnegative().max(1e13),
   uncertaintyMs:z.number().finite().min(0).max(1000).default(0)})
 export const request=z.discriminatedUnion("action",[
+  ...fusionRequests,
+  ...environmentRequests,
   proposeRequest,livePlanRequest,forecastRequest,
   z.strictObject({action:z.literal("align"),input:z.strictObject({events:z.array(event).min(2).max(16)})}),
   z.strictObject({action:z.literal("list")}),

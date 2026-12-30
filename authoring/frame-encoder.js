@@ -126,3 +126,20 @@ export function adaptiveEncoder({width,height,sourceCropped=false}){
     close(){closed=true;encoder?.close()}
   }
 }
+
+// Same-frame luminance, never a proposal to act. Partitions cover every pixel
+// once, including the uneven right and bottom cells of an odd-sized image.
+export function imageGrid(data,width,height){
+  if(!Buffer.isBuffer(data))throw Error("Expected PNG buffer")
+  const pixels=opaquePixels(data,width,height)
+  if(!pixels)throw Error("Grid requires an opaque PNG")
+  const sums=new Float64Array(16),counts=new Uint32Array(16)
+  for(let y=0;y<height;y++){
+    const row=Math.floor(y*4/height)*4
+    for(let x=0,i=y*width*4;x<width;x++,i+=4){
+      const k=row+Math.floor(x*4/width)
+      sums[k]+=54*pixels[i+2]+183*pixels[i+1]+19*pixels[i];counts[k]++
+    }
+  }
+  return Array.from(sums,(v,i)=>Math.round(v*1e5/(counts[i]*256*255))/1e5)
+}

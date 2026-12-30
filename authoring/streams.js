@@ -11,6 +11,8 @@ export const streamSpec = z.union([
   z.strictObject({...common, frames:z.array(z.json()).min(1).max(64), periodMs:z.number().int().min(10).max(500)})
 ])
 const descriptor = z.strictObject({
+  fusion:z.strictObject({channels:z.array(z.enum(["text","vision","audio"])).min(1).max(3).refine(v=>new Set(v).size===v.length),
+    maxReads:z.number().int().min(1).max(5).default(5),representation:z.enum(["preview","features"]) }).optional(),
   label:z.string().min(1).max(100), fields:z.string().min(1).max(400),
   leaseMs:z.number().int().min(100).max(60000), maxAgeMs:z.number().int().min(5).max(500),
   maxGapMs:z.number().int().min(20).max(2000)
@@ -49,7 +51,7 @@ export class Observations {
     const entry=this.#offers.get(owner)
     if (!entry || entry.workspace!==workspace || entry.expires<=performance.now()) return []
     const {source,label,fields,maxAgeMs,maxGapMs,expires}=entry
-    return [{source,label,fields,direct:!!entry.collect,reviewMode:entry.readOnce?"pull":"stream",
+    return [{source,label,fields,...(entry.fusion?{fusion:{...structuredClone(entry.fusion),advisors:structuredClone(entry.advisors)}}:{}),direct:!!entry.collect,reviewMode:entry.readOnce?"pull":"stream",
       ...(entry.readOnce?.scene?{scene:entry.readOnce.scene,practice:!!entry.readOnce.attest}:{}),
       maxAgeMs,maxGapMs,remainingMs:Math.floor(expires-performance.now())}]
   }
@@ -64,6 +66,7 @@ export class Observations {
   grant(owner,workspace,options,subscribe,collect,validate,readOnce,lifetime) {
     if(readOnce!==undefined && typeof readOnce!=="function")throw Error("Invalid review reader")
     const spec=descriptor.parse(options)
+    const advisors=collect?.advisors?.map(a=>structuredClone(a.meta))??[]
     if (this.#closed || !owner || !workspace || typeof subscribe!=="function") throw Error("Invalid observation scope")
     this.revoke(owner)
     lifetime?.throwIfAborted()
@@ -73,7 +76,7 @@ export class Observations {
     timer.unref()
     const cleanup=()=>{clearTimeout(timer);lifetime?.removeEventListener("abort",revoke)}
     lifetime?.addEventListener("abort",revoke,{once:true})
-    this.#offers.set(owner,{...spec,source,workspace,subscribe,collect,validate,readOnce,cleanup,expires:performance.now()+spec.leaseMs})
+    this.#offers.set(owner,{...spec,advisors,source,workspace,subscribe,collect,validate,readOnce,cleanup,expires:performance.now()+spec.leaseMs})
     return {source,revoke}
   }
 

@@ -6,6 +6,8 @@ import { Chains, chainDomain } from "./chains.js"
 import {Tasks,taskTool} from "./task-board.js"
 import {Programs,programTool} from "./program.js"
 import {pageSource} from "./browser.js"
+import {featureFeed} from "./sense/features.js"
+import {bindAdvisors} from "./sense/ensemble.js"
 
 function chainTool(invoke){
   return {name:"pulse_chain",host:"independent",timeoutMs:7500,
@@ -79,15 +81,33 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
       }
     }
     grant = offer
+    const scopedOffer=async(agent,signal,bind)=>{
+      if(!(signal instanceof AbortSignal)||!agent?.id||scope.get("agents")?.get(agent.id)!==agent)throw Error("Missing owner or lifetime")
+      granting.get(agent)?.abort()
+      const guard=new AbortController(),live=AbortSignal.any([signal,life.signal,guard.signal])
+      granting.set(agent,guard)
+      try{
+        const address=await scope.workspaceFiles.scopeOf(agent.id,live);live.throwIfAborted()
+        if(address?.sessionId!==agent.id||!address.workspaceRoot||scope.get("agents")?.get(agent.id)!==agent)throw Error("Missing workspace")
+        return bind(address.workspaceRoot,live)
+      }finally{if(granting.get(agent)===guard)granting.delete(agent)}
+    }
     // Only trusted host code receives the producer endpoint, never guest JS.
     scope.provide("pulseObservations", {offer,offerPage:(agent,source)=>programs.attach(agent,source),
+      offerEnvironment:(agent,registration)=>scopedOffer(agent,registration.signal,(workspace,life)=>
+        senses.environments.offer(agent,workspace,registration,life)),
+      offerFeatures:(agent,{contract,read,valid,signal,advisors})=>scopedOffer(agent,signal,(workspace,life)=>{
+        const feed=featureFeed(contract,read,valid)
+        feed.collect.advisors=bindAdvisors(advisors)
+        return feeds.grant(agent,workspace,feed.descriptor,feed.subscribe,feed.collect,feed.validate,undefined,life)
+      }),
       async offerBrowser(agent,page,options){
         const source=pageSource(page,options)
         try{return await programs.attach(agent,source)}catch(e){source.close();throw e}
       },registerAudio:entry=>senses.routes.register(entry),
       registerReader:adapter=>senses.readers.register(adapter)})
     let opening,chainOpening
-    const pending = new Map()
+    const pending = new Map(),evaluating=new WeakMap()
     const cancel = agent => {
       granting.get(agent)?.abort()
       const running=programs.clear(agent)
@@ -124,7 +144,7 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
     })
     scope.on("agent/disposed", ({agent}) => cancel(agent))
     scope.on("agent/inbox/inserted",({agent,message})=>{
-      if(message?.source?.kind==="user")programs.interrupt(agent)
+      if(message?.source?.kind==="user"){programs.interrupt(agent);evaluating.get(agent)?.abort();senses.environments.interrupt(agent)}
     })
     async function invoke(request, agent, signal, kind="skill", session) {
       if (!agent?.id) throw Error("Missing session")
@@ -203,9 +223,14 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
           return await tasks.invoke(request,owned,stop)
         }
         if (kind==="sense") {
-          const response=await senses.invoke(request,agent,address.workspaceRoot,stop)
-          stop.throwIfAborted()
-          return response
+          if(["fuse","simulateStep","environmentPropose","environmentRead"].includes(request.action)){
+            if(evaluating.has(agent))throw Error("当前观察或仿真仍在处理。")
+            evaluating.set(agent,controller)
+          }
+          try{
+            const response=await senses.invoke(request,agent,address.workspaceRoot,stop)
+            stop.throwIfAborted();return response
+          }finally{if(evaluating.get(agent)===controller)evaluating.delete(agent)}
         }
         // Register synchronously; one lazy open serves all callers in this plugin lifetime.
         opening ??= scope.storageDomain.open(domainSpec).then(domain => ({
