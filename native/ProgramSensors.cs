@@ -30,6 +30,7 @@ sealed partial class ProgramMachine {
             }
         }
         internal int LockStreak,PeakLock,Interruptions,LongGaps;
+        internal int DirectionHold,DirectionResets;
         internal int RecheckResets,RecheckStart,TwinBlocks;internal double RecheckW,RecheckH;
         internal int RecentMask,Recent,Transitions,VisibleSince=-1,LastSeenAt=-1;internal bool LastVisible,MissingOnly;
         internal double AccelX,AccelY;internal int Reversals,RecheckAt,Continued;internal string RecheckSignature;
@@ -40,7 +41,7 @@ sealed partial class ProgramMachine {
         internal bool Occluded;internal int Reacquired,RecoveryNeed;internal string Why,Signature,NextSignature;internal double NextW,NextH,Margin;internal int Crossings;
         internal double CandidateX,CandidateY;internal bool Found;internal int Rechecks,Blocked,Matched;
         internal double Vx,Vy,Confidence,W,H,AwaitX,AwaitY;internal int Confirm,MissMs;
-        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,recheckResets=RecheckResets,twinBlocks=TwinBlocks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),tracking=Kind!="track"?null:(object)new{lockedFrames=LockedFrames,lockedMs=LockedMs,longestMs=LongestLock,searching=SearchAt>=0,lastRecoveryMs=RecheckMs,maxRecoveryMs=MaxRecheckMs},streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin,landmarkBlocks=LandmarkBlocks};}
+        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,recheckResets=RecheckResets,twinBlocks=TwinBlocks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),tracking=Kind!="track"?null:(object)new{directionHold=DirectionHold,directionResets=DirectionResets,lockedFrames=LockedFrames,lockedMs=LockedMs,longestMs=LongestLock,searching=SearchAt>=0,lastRecoveryMs=RecheckMs,maxRecoveryMs=MaxRecheckMs},streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin,landmarkBlocks=LandmarkBlocks};}
     }
     Probe ReadProbe(string name,object[] a){
         Need(a.Length>=2&&a[0] is string,"sensor");var p=new Probe{Kind=(string)a[0]};
@@ -220,11 +221,14 @@ sealed partial class ProgramMachine {
                 double vx=p.Dx*1000/t,vy=p.Dy*1000/t;
                 bool turn=p.Vx*vx+p.Vy*vy<0&&Math.Abs(p.Dx)+Math.Abs(p.Dy)>2;
                 double gain=turn ? .85 : Math.Max(.35,Math.Min(.8,t/(t+16)));
-                if(turn)p.Reversals++;
+                if(turn){
+                    p.Reversals++;
+                    if(p.Kind=="track"){p.DirectionHold=2;p.DirectionResets++;}
+                }else if(p.DirectionHold>0)p.DirectionHold--;
                 p.AccelX=turn?0:.6*p.AccelX+.4*(vx-p.Vx)*1000/t;
                 p.AccelY=turn?0:.6*p.AccelY+.4*(vy-p.Vy)*1000/t;
                 p.Vx+=gain*(vx-p.Vx);p.Vy+=gain*(vy-p.Vy);
-            }else{p.Vx=p.Vy=p.AccelX=p.AccelY=0;}
+            }else{p.Vx=p.Vy=p.AccelX=p.AccelY=0;p.DirectionHold=0;}
             p.LastHit=at;p.MissMs=0;
             p.X=x;p.Y=y;p.Miss=0;
         }else if(moving){p.Miss++;p.MissMs=at-p.LastHit;p.Confidence=0;}

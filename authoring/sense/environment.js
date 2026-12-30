@@ -8,7 +8,7 @@ const number=z.number().finite().min(-1e9).max(1e9)
 const field=z.strictObject({name,unit:name,min:number,max:number}).refine(p=>p.min<p.max)
 const guard=z.strictObject({field:name,min:number,max:number}).refine(p=>p.min<=p.max)
 const motion=z.strictObject({name,field:name,maxDelta:number.positive(),tolerance:number.nonnegative(),
-  guards:z.array(guard).max(8).default([])}).refine(p=>p.tolerance<p.maxDelta)
+  guards:z.array(guard).max(8).default([]),confirmReads:z.number().int().min(1).max(4).default(1)}).refine(p=>p.tolerance<p.maxDelta)
 const unique=items=>items.length===new Set(items.map(x=>x.name)).size
 export const envelope=z.strictObject({kind:z.enum(["device","simulation"]),label:name,
   fields:z.array(field).min(1).max(24).refine(unique),actions:z.array(motion).max(12).refine(unique).default([]),
@@ -43,8 +43,9 @@ export function planEnvironment(contract,goal){
   if(goal.value<field.min||goal.value>field.max)return {...out,ok:false,reason:"outside-envelope"}
   if(actuator.guards.some(g=>g.field===field.name&&(goal.value<g.min||goal.value>g.max)))
     return {...out,ok:false,reason:"target-violates-guard"}
-  if(contract.kind==="simulation"&&contract.maxReads<3)return {...out,ok:false,reason:"verification-budget"}
-  return {...out,ok:true,field:field.name,unit:field.unit,maxDelta:actuator.maxDelta,
+  const confirmReads=actuator.confirmReads??1,minimumReads=confirmReads+(contract.kind==="simulation"?2:0)
+  if(contract.maxReads<minimumReads)return {...out,ok:false,minimumReads,reason:"verification-budget"}
+  return {...out,ok:true,minimumReads,confirmReads,field:field.name,unit:field.unit,maxDelta:actuator.maxDelta,
     tolerance:actuator.tolerance,guards:actuator.guards.map(g=>g.field),
     next:contract.kind==="device"?"observe-only":"review-in-simulator"}
 }
@@ -186,11 +187,22 @@ export class Environments {
         row.proposal=null;row.phase="checking"
         const check=planEnvironment(row.contract,args.input)
         if(!check.ok){row.phase="blocked";return check}
-        if(kind==="simulation"&&row.used+3>row.contract.maxReads){
+        if(row.used+check.minimumReads>row.contract.maxReads){
           row.phase="blocked";return {...noEffect,observed:false,physicalDispatch:false,ok:false,reason:"verification-budget"}
         }
-        const frame=await this.#sample(row,active,verify),review=inspectGoal(row.contract,args.input,frame)
-        const state={...review,...publicReading(frame),target:args.input.value}
+        const initial=await this.#sample(row,active,verify)
+        let frame=initial,reads=1
+        const review=inspectGoal(row.contract,args.input,frame)
+        while(reads<check.confirmReads){
+          frame=await this.#sample(row,active,verify);reads++
+          if(!sameReadings(initial,frame)||frame.at-initial.at>row.contract.maxAgeMs){
+            row.phase="blocked"
+            return {...noEffect,physicalDispatch:false,observed:true,ok:false,reads,
+              reason:"unstable-readings",next:"inspect-reading",mayReplay:false}
+          }
+        }
+        if(performance.now()-initial.at>row.contract.maxAgeMs)throw Error("environment-stale")
+        const state={...review,...publicReading(frame),reads,target:args.input.value}
         row.phase=!review.ok?"blocked":kind==="device"?"observe-only":"preview"
         if(!review.ok||kind==="device")return state
         const id=randomUUID(),expires=Math.min(row.until,performance.now()+10000)

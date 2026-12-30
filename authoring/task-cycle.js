@@ -25,6 +25,7 @@ export async function cycle(args,board,channel,signal,invoke,current){
   for(let i=0;i<=2;i++){
     if(board.waiting()||board.channel||result.hold||board.hasRetired()||result.needsReview?.length||
       result.steps?.some(s=>protect.has(s.status)))return wrap(result,"check-original")
+    if(result.program?.hold)return wrap(result,result.program.hold)
     if(result.allObserved||board.stopReason||result.program?.partObserved){
       if(board.objective&&!board.waiting()&&board.stopReason==="already-at-goal"&&board.reads<board.readLimit&&channel.remainingReads){
         const proof=await call({action:"verify",version:board.version})

@@ -290,8 +290,13 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   status=reply?.report??latest
   const seen=status?.seen??0,chain=reply?.report?stageEvidence(parts,reply.report):null
   const pendingSlots=lastSerial.flatMap((n,i)=>n>seen?[i]:[])
+  const programComplete=reason==="complete"&&sent===seen&&!status?.pending&&!!chain
+  const needsResultCheck=!!sent&&(!programComplete||!chain.allVisual||!!chain.resultReview.length)
   return {phase:reason==="complete"?"finished":"stopped",reason,report:status,events,attempted:sent,seen,bySource:counts,
-    resultReview:chain?.resultReview??null,chain,pendingSlots,pending:sent!==seen||!!status?.pending,observedComplete:reason==="complete"&&sent===seen&&!!chain,visualVerified:reason==="complete"&&chain?.allVisual===true&&sent===seen,businessConfirmed:false,
+    resultReview:chain?.resultReview??null,chain,pendingSlots,pending:sent!==seen||!!status?.pending,programComplete,
+    observedComplete:programComplete&&!needsResultCheck,needsResultCheck,
+    visualVerified:programComplete&&chain.allVisual&&!needsResultCheck,businessConfirmed:false,
+    next:sent!==seen||status?.pending?"check-original":needsResultCheck?"inspect-result-signal":chain?.recheck?.action??"inspect-stage",
     transport:{byPayload:costs.report(summary),latest:pump?.stats()??null,slowReads:slow.report(),pixels:reply?.pixels??null,warm:!!worker?.warm,startupMs:worker?.startupMs??null,totalMs:round(clock()-start),frames:images.length,bytes:total,wireBytes,identical,spans,savedBytes,multiSpans,regionsSent,earlyReceipts,
       captureMs:summary(images),liveCaptureMs:summary(liveTimes),directMs:summary(demand),fallbackWaitMs:summary(fallback),peakCapture,confirmCaptureMs:summary(checks),cropped,reviewPixels,fullReviewPixels,
       paired:aligned,inputTail,firstEvidenceAgeMs:summary(firstEvidence),observationAgeMs:summary(decisionAge),reviewAgeMs:summary(reviewAge),pipeline:lane.stats(),stream:{...feed,ageMs:summary(ages)},ownershipMs:summary(ownership),readyToInputMs:summary(decisions),inputMs:summary(inputs)}}

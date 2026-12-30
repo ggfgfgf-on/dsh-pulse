@@ -150,33 +150,45 @@ export function captureLane(signal,stop){
 export function latestCapture(port,signal,valid,fail){
   const clock=()=>performance.now(),age=timingWindow(),cost=timingWindow(),drain=timingWindow()
   const stats={started:0,delivered:0,overwritten:0,discarded:0,timedOut:0,stale:0,
-    demand:0,afterInput:0,review:0,pauses:0,recoveries:0,deferrals:0,producerYields:0,bytes:0}
+    demand:0,afterInput:0,review:0,pauses:0,recoveries:0,deferrals:0,producerYields:0,backoffLevel:0,avoidedLateStarts:0,skipReplacements:0,longDrains:0,bytes:0}
   let slot,work,timer,closed=false,blocked=false,good=0,until=0,next=0,period=0,limit=0
-  // Allow one replacement while the consumer is busy. After two unread
-  // frames yield the lane; never leave an expired slot parked indefinitely.
-  let unread=0
+  let estimate=0,deviation=0,steady=0
   function halt(){clearTimeout(timer);timer=undefined;until=0}
-  function discard(){if(slot)stats.discarded++;slot=undefined;unread=0}
+  function discard(){if(slot)stats.discarded++;slot=undefined}
   function pace(elapsed,maxAge){
     if(elapsed>=maxAge*.88){
-      if(!blocked)stats.pauses++
-      blocked=true;good=0;halt()
-    }else if(blocked){
+      if(!blocked){stats.pauses++;stats.backoffLevel=Math.min(3,stats.backoffLevel+1)}
+      blocked=true;good=steady=0;halt()
+      return
+    }
+    deviation=estimate?deviation*.75+Math.abs(elapsed-estimate)*.25:0
+    estimate=estimate?estimate*.75+elapsed*.25:elapsed
+    if(blocked){
       good=elapsed<=maxAge*.65?good+1:0
-      if(good>=2){stats.recoveries++;blocked=false;good=0}
+      if(good>=2**stats.backoffLevel){stats.recoveries++;blocked=false;good=0}
+    }else if(++steady>=6){
+      steady=0;stats.backoffLevel=Math.max(0,stats.backoffLevel-1)
     }
   }
   function schedule(){
     if(closed||signal.aborted||blocked||work||timer!==undefined||clock()>=until)return
-    if(slot&&unread>=2){
-      const spare=limit-(clock()-slot.at)
-      if(spare>period){
-        stats.producerYields++
-        timer=setTimeout(()=>{timer=undefined;schedule()},Math.ceil(Math.min(24,spare-period)))
+    // A fresh unread slot already covers the next live request. Defer its
+    // replacement until it approaches the 32 ms eligibility boundary.
+    // take() cancels this timer synchronously, including on an input fence.
+    if(slot){
+      const spare=Math.min(limit,32)-(clock()-slot.at)
+      if(spare>0){
+        stats.skipReplacements++;stats.producerYields++
+        timer=setTimeout(()=>{timer=undefined;schedule()},Math.ceil(spare))
         timer.unref?.();return
       }
     }
     const delay=next-clock()
+    // Never let speculative work near the end of the offer delay the next
+    // required capture. Use the measured cost for this source only.
+    if(estimate&&clock()+Math.max(0,delay)+estimate+deviation>=until){
+      stats.avoidedLateStarts++;halt();return
+    }
     if(delay>0){timer=setTimeout(()=>{timer=undefined;schedule()},Math.ceil(delay));timer.unref?.();return}
     try{if(!valid()){halt();return}}catch{halt();fail("capture-failed");return}
     const maxAge=limit
@@ -192,7 +204,7 @@ export function latestCapture(port,signal,valid,fail){
       stats.bytes+=bytes.length;pace(ms,maxAge)
       if(ms>maxAge){stats.stale++;return}
       if(slot)stats.overwritten++
-      slot={bytes,at,end,latest:true};unread++
+      slot={bytes,at,end,latest:true}
     }).catch(()=>{halt();if(!closed&&!signal.aborted)fail("capture-failed")})
       .finally(()=>{work=undefined;schedule()})
   }
@@ -205,7 +217,11 @@ export function latestCapture(port,signal,valid,fail){
   }
   async function settle(){
     halt()
-    if(work){const start=clock();await work;drain.push(clock()-start)}
+    if(work){
+      const start=clock();await work
+      const elapsed=clock()-start;drain.push(elapsed)
+      if(elapsed>limit)stats.longDrains++
+    }
   }
   async function fence(){await settle();discard()}
   async function take(earliest,maxAge,review=false,receipt=false){
@@ -216,7 +232,7 @@ export function latestCapture(port,signal,valid,fail){
     if(review||!eligible())await settle()
     signal.throwIfAborted()
     if(!eligible()){if(slot)stats.stale++;discard();return null}
-    const image=slot;slot=undefined;unread=0;age.push(clock()-image.at);stats.delivered++
+    const image=slot;slot=undefined;age.push(clock()-image.at);stats.delivered++
     if(review)stats.review++
     if(receipt)stats.afterInput++
     return image

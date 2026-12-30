@@ -40,7 +40,7 @@ export async function observeFeatures({contract,read,valid,signal,advisors,input
   if(!(signal instanceof AbortSignal)||!Number.isInteger(durationMs)||durationMs<100||durationMs>3000)throw Error("feature-window")
   const feed=featureFeed(contract,read,valid),fusion=fusionSpec.parse(input),d=feed.descriptor
   feed.collect.advisors=bindAdvisors(advisors)
-  const plan=planFusion(fusion,d.fusion.channels,feed.collect.advisors.map(r=>r.meta),d.fusion.maxReads)
+  const plan=planFusion(fusion,d.fusion.channels,feed.collect.advisors.map(r=>r.meta),d.fusion.maxReads,d.fusion.representation)
   if(fusion.minSpanMs>=durationMs)throw Error("feature-window-too-short")
   if(plan.next!=="fuse")return plan
   const stop=AbortSignal.any([signal,AbortSignal.timeout(d.leaseMs)])

@@ -1,4 +1,5 @@
 import {setTimeout as delay} from "node:timers/promises"
+import {partHold} from "./task-holds.js"
 import {compare} from "./task-world.js"
 import {assess,assessContract} from "./task-outcome.js"
 import {inspectChanges} from "./task-changes.js"
@@ -125,10 +126,12 @@ export async function audit(board,channel,args,context,signal,current){
       if(o)board.lastObjective=proof
       if(item.verdict!=="met"||i===rounds-1){
         const stable=item.verdict==="met"&&history.length===rounds
+        const hold=!series?partHold(board):null
         const report={...base,scope:pair?"paired":inferred?"state-steps":"objective",verdict:item.verdict,stable,rounds:history.length,
           lastRead:board.reads,history:history.map(({refs,...r})=>r),elapsedMs:Math.ceil(performance.now()-started),
-          next:!stable?"inspect":fileReview.length?"review-file":missing.length?"review-receipt":!all?"observe":base.moreParts?"proceed":"review-effect",
-          hint:pair&&!stable&&item.verdict!=="waiting"?"联合结果冲突或不确定，已暂停自动推进。核实后请重新观察并用新来源联合核验。":
+          next:!stable?"inspect":hold??(fileReview.length?"review-file":missing.length?"review-receipt":!all?"observe":base.moreParts?"proceed":"review-effect"),
+          hint:hold==="check-paired-evidence"?"原联合核验仍未通过。单一窗口回读不能解除冲突，请重新核对两个来源。":
+            pair&&!stable&&item.verdict!=="waiting"?"联合结果冲突或不确定，已暂停自动推进。核实后请重新观察并用新来源联合核验。":
             !stable?"未取得连续一致的整组证据。请先核对变化，不重发。":fileReview.length?"界面条件已满足，原文件或指定原文仍需核对。":
             missing.length?"界面条件已满足，仍缺原业务回执。":pair?"控件与另一来源连续达标。仅代表所列条件，不代表业务已提交。":
             "所列界面条件连续成立。实际保存或提交需另查对应证据。"}

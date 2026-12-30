@@ -63,7 +63,7 @@ sealed partial class ProgramMachine {
         slowIntervals=new{over100,over200,recent=slowIntervals.ToArray()},
         mission=MissionReport(),link=LinkReport(),recovery=new{attempts=refreshAttempts,reads=reacquireReads,repositioned=refreshed,searchAttempts,searchSuccess,searchMisses},
         observations=new{windows=observationWindows,frames=observationFrames,episodes=observationHits,uncertain=observationUncertain},
-        focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches,capture=CaptureDetail()},
+        focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice,debouncedChoices,choiceResets},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches,capture=CaptureDetail()},
         responses=responseTail.ToArray(),reviewMs=verifyFrame.Describe(),deliveryMs=delivery.Describe(),decisionUs=decisionUs.Describe(),
         colorGroups=new{uniformReads,uniformSignals,mixedReads},
         sameFrames=repeatedFrames,cachedProbes=probeReuses,reusedReceipts,control=ControlReport(),

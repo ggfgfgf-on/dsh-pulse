@@ -5,9 +5,10 @@ const modalities=["text","vision","audio"]
 const id=z.string().regex(/^[A-Za-z][A-Za-z0-9_.:-]{0,47}$/)
 export const panelRequest=z.strictObject({count:z.number().int().min(1).max(8),
   minPerChannel:z.number().int().min(1).max(8).default(1),
+  minGroups:z.number().int().min(1).max(8).optional(),
   timeoutMs:z.number().int().min(10).max(250).default(100),
   maxUnits:z.number().int().min(0).max(8000).default(8000)})
-const descriptor=z.strictObject({id,channels:z.array(z.enum(modalities)).min(1).max(3).refine(v=>v.length===new Set(v).size),
+const descriptor=z.strictObject({id,group:id.optional(),channels:z.array(z.enum(modalities)).min(1).max(3).refine(v=>v.length===new Set(v).size),
   latencyMs:z.number().int().min(1).max(250),units:z.number().int().min(0).max(1000)})
 export function bindAdvisors(entries=[]){
   if(!Array.isArray(entries)||entries.length>8)throw Error("advisor-count")
@@ -28,6 +29,11 @@ export function matchPanel(spec,options,entries=[]){
   const minimum=options.minPerChannel??1
   const supply=Object.fromEntries(channels.map(k=>[k,entries.filter(r=>r.channels.includes(k)).length]))
   const short=channels.filter(k=>supply[k]<minimum||options.count<minimum)
+  // Unlabelled providers cannot meet an explicit diversity requirement.
+  const byGroup=rows=>Object.fromEntries(channels.map(k=>[k,
+    new Set(rows.filter(r=>r.group&&r.channels.includes(k)).map(r=>r.group)).size]))
+  const groups=byGroup(entries)
+  const shortGroups=options.minGroups?channels.filter(k=>groups[k]<options.minGroups||options.count<options.minGroups):[]
   let best=null
   for(let bits=1;bits<(1<<entries.length);bits++){
     const rows=entries.filter((e,i)=>bits&(1<<i))
@@ -35,13 +41,15 @@ export function matchPanel(spec,options,entries=[]){
     const members=rows.map(r=>({id:r.id,channels:channels.filter(k=>r.channels.includes(k))}))
     const coverage=Object.fromEntries(channels.map(k=>[k,members.filter(m=>m.channels.includes(k)).length]))
     if(members.some(m=>!m.channels.length)||channels.some(k=>coverage[k]<minimum))continue
+    const diversity=byGroup(rows)
+    if(options.minGroups&&channels.some(k=>diversity[k]<options.minGroups))continue
     const units=rows.reduce((t,r)=>t+r.units,0),latencyMs=Math.max(...rows.map(r=>r.latencyMs))
     if(units>options.maxUnits||latencyMs>budget)continue
-    if(!best||units<best.units||units===best.units&&latencyMs<best.latencyMs)best={members,units,latencyMs,coverage}
+    if(!best||units<best.units||units===best.units&&latencyMs<best.latencyMs)best={members,units,latencyMs,coverage,groups:diversity}
   }
   return best?{...best,status:"planned",minimum,budgetMs:budget}:
-    {status:"unavailable",members:[],minimum,short,budgetMs:budget,
-      reason:short.length?"channel-coverage":entries.length<options.count?"member-count":"combined-constraints"}
+    {status:"unavailable",members:[],minimum,short,shortGroups,budgetMs:budget,
+      reason:short.length?"channel-coverage":shortGroups.length?"group-coverage":entries.length<options.count?"member-count":"combined-constraints"}
 }
 
 export async function consultPanel(plan,entries,report,spec,signal,valid){

@@ -1,6 +1,12 @@
-# Pulse Beta 120｜多模态观察与非屏幕接入
+# Pulse Beta 140｜多模态观察与非屏幕接入
 
 [返回首页](README.md) · [窗口操作](GUIDE.zh.md) · [来源与时钟](SOURCES.zh.md) · [验收口径](VERIFY.zh.md)
+
+## B140 新增条件
+
+- `planFusion` 的 `minimumIndependentReads` 根据持续时间及相邻更新所允许的最大间隔给出下限。若现场特征请求的确认次数不够，先返回 `check-span-budget`。同一通道计时倒退会重新开始连续计数。`stability.heldBy` 按通道记录未独立更新的次数。
+- 例如 `panel:{count:2,minPerChannel:2,minGroups:2}` 要求两名成员且每个选中通道由两个不同的 `group` 覆盖。标识由受信集成登记；同组多个别名只算一组，没有分组不计入。这不能证明实际模型的独立性。
+- 环境动作可指定 `confirmReads:1..4`（默认 1）。同一时间窗内连续独立读数必须完全相同，包括非目标字段。预检返回 `minimumReads`，内存仿真另计变更前后两次复读。实体设备只读。
 
 ## B120 新增条件
 

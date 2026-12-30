@@ -17,14 +17,17 @@ export const fusionSpec=conditions.extend({
 export const requested=spec=>modalities.filter(k=>spec[k]||spec.reject?.[k])
 export const noEffect=Object.freeze({authorized:false,dispatched:false,actionable:false,businessConfirmed:false})
 const kind={text:"visible-text",vision:"luminance-grid",audio:"acoustic-features"}
-export function planFusion(spec,available=[],advisors=[],maxReads=5){
+export function planFusion(spec,available=[],advisors=[],maxReads=5,representation){
   const channels=requested(spec),missing=channels.filter(k=>!available.includes(k))
   const panel=matchPanel(spec,spec.panel,advisors)
+  const requiredReads=Math.max(spec.confirmations,1+Math.ceil(spec.minSpanMs/spec.maxAgeMs))
+  const shortSpan=representation==="features"&&requiredReads>spec.confirmations
   return {...noEffect,mode:"plan",panel,channels,representations:channels.map(k=>kind[k]),missing,
     required:modalities.filter(k=>spec[k]),rejectOn:modalities.filter(k=>spec.reject?.[k]),
-    coverage:available.length?missing.length||maxReads<spec.confirmations?"unavailable":"supported":"unbound",
+    minimumIndependentReads:requiredReads,
+    coverage:available.length?missing.length||maxReads<spec.confirmations||shortSpan?"unavailable":"supported":"unbound",
     confirmations:spec.confirmations,minSpanMs:spec.minSpanMs,maxAgeMs:spec.maxAgeMs,maxSkewMs:spec.maxSkewMs,observed:false,
-    next:missing.length?"choose-source":maxReads<spec.confirmations?"check-read-budget":panel?.status==="unavailable"?"check-advisors":"fuse"}
+    next:missing.length?"choose-source":shortSpan?"check-span-budget":maxReads<spec.confirmations?"check-read-budget":panel?.status==="unavailable"?"check-advisors":"fuse"}
 }
 export const fusionRequests=[
   z.strictObject({action:z.literal("fusionStatus"),clear:z.literal(true).optional()}),
@@ -79,19 +82,30 @@ export function assess(spec,report,elapsed=0){
 // confirm a prior observation of a slower channel. Vetoes latch for the grant.
 export function stability(spec){
   const channels=requested(spec),vetoes=new Set()
+  const blocked=Object.fromEntries(channels.map(k=>[k,0]))
+  let lastReset=null
   let prior=null,first=null,streak=0,independent=0,resets=0,duplicates=0,lateChannels=[]
   function observe(report,stamps){
     const r=assess(spec,report)
     for(const k of r.rejectedBy)vetoes.add(k)
     if(r.state!=="match"||channels.some(k=>!Number.isFinite(stamps[k]))){
-      if(streak)resets++
+      if(streak){resets++;lastReset=r.state==="match"?"missing-stamp":r.state}
       streak=0;prior=null;return
     }
-    if(prior&&channels.some(k=>stamps[k]<=prior[k])){duplicates++;return}
+    if(prior){
+      const held=channels.filter(k=>stamps[k]<=prior[k])
+      if(held.length){
+        duplicates++;for(const k of held)blocked[k]++
+        if(held.some(k=>stamps[k]<prior[k])){
+          streak=0;resets++;lastReset="clock-regressed";prior=null
+        }
+        return
+      }
+    }
     // A fast channel cannot mask a long gap on another required source.
     if(streak){
       const late=channels.filter(k=>stamps[k]-prior[k]>spec.maxAgeMs)
-      if(late.length){streak=0;resets++;lateChannels=late}
+      if(late.length){streak=0;resets++;lateChannels=late;lastReset="source-gap"}
     }
     if(!streak)first={...stamps}
     prior={...stamps};streak++;independent++
@@ -99,7 +113,7 @@ export function stability(spec){
   function summary(){
     // Use the least advanced channel, never total elapsed wall time.
     const spanMs=streak?Math.floor(Math.min(...channels.map(k=>prior[k]-first[k]))):0
-    return {required:spec.confirmations,streak,independent,resets,duplicates,lateChannels,spanMs,minSpanMs:spec.minSpanMs??0,vetoes:[...vetoes]}
+    return {required:spec.confirmations,streak,independent,resets,duplicates,heldBy:{...blocked},lastReset,lateChannels,spanMs,minSpanMs:spec.minSpanMs??0,vetoes:[...vetoes]}
   }
   return {observe,summary}
 }
@@ -120,7 +134,8 @@ export class EvidenceJournal {
     const events=old?.workspace===workspace?old.events.filter(e=>at-e.at<=30000).slice(-7):[]
     events.push({at,state:result.state,origin:result.origin,channels:[...result.channels],
       misses:result.missing.length,expired:result.expired.length,skewMs:result.skewMs,
-      independent:result.stability?.independent??0,review:result.review?.state??null,next:result.next})
+      independent:result.stability?.independent??0,lastReset:result.stability?.lastReset??null,
+      spanMs:result.stability?.spanMs??null,review:result.review?.state??null,next:result.next})
     this.#entries.set(agent,{workspace,at,events})
   }
 }

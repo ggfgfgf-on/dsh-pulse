@@ -26,7 +26,7 @@ import {exportLessons,importLessons,lessonSummary,patternAdvice,filterLessons} f
 import {measure,delay,allocation,waitSpan,planNext,readCost} from "./task-pilot.js"
 import {captureInverse,compensation,corroborate} from "./task-corroborate.js"
 import {beforeAction,beginEffect,closeEffect,methodCheck} from "./task-dynamics.js"
-import {newMetrics,transition,metricsReport} from "./task-metrics.js"
+import {evidenceTime,newMetrics,transition,metricsReport} from "./task-metrics.js"
 import {cycle} from "./task-cycle.js"
 import {pursue} from "./task-conductor.js"
 import {audit,evidenceSummary} from "./task-assurance.js"
@@ -66,6 +66,13 @@ const request=z.strictObject({action:z.enum(actions),standalone:z.boolean().opti
   reject:z.array(check).max(6).optional(),goalSource:z.enum(["desktop","dom","api"]).optional(),route:z.string().uuid().optional(),preferred:z.literal(true).optional(),
   attest:z.literal(true).optional(),view:z.enum(flowSlots).optional(),secondView:z.enum(flowSlots).optional(),swatch:swatch.optional(),frame:z.string().regex(/^[a-f0-9]{32}$/).optional(),region:box.optional(),feedback:box.optional(),
   id:name.optional(),waitMs:z.number().int().min(250).max(taskCap.waitMs).optional(),windowPage:z.number().int().min(1).max(10000).optional(),target:target.optional(),source:z.union([z.literal("desktop"),z.literal("vision"),z.string().uuid()]).optional()})
+export function parseTaskParameters(raw){
+  const parsed=request.safeParse(raw)
+  if(parsed.success)return parsed.data
+  const problem=parsed.error.issues[0],path=problem.path.join(".")
+  const duplicate=problem.code==="custom"&&["focusSlots","ids","searchWindows","needs","use"].includes(problem.path.at(-1))
+  throw Error((duplicate?"数组中有重复项：":"任务参数无效：")+path)
+}
 const finish=new Set(["observed","matched","same","postcondition","user-confirmed"])
 const pending=new Set(["proposing","preview","waiting-signal","started","unknown","check-result","visual-change"])
 const now=()=>performance.now()
@@ -713,6 +720,7 @@ export class Tasks {
       if(n?.step.fileEvidence&&n.status==="started"&&n.attempt===msg.id&&n.proposedScope===msg.lease&&
         !n.fileObservation&&["changed","replaced","unchanged","unknown"].includes(msg.verdict)){
         n.fileObservation=msg.verdict
+        evidenceTime(board.metrics,n,"file")
         const ok=msg.textCheck==="not-requested"||["changed","unchanged"].includes(msg.verdict)&&
           (["already-present","missing"].includes(msg.textCheck)||msg.verdict==="changed"&&msg.textCheck==="appeared")
         n.fileText=ok?msg.textCheck:"unknown"
@@ -723,6 +731,7 @@ export class Tasks {
       const n=[...board.nodes.values()].find(x=>x.attempt===msg.id&&x.step.receipt)
       if(!n||!["check-result","unknown"].includes(n.status)||!["applied","refused","pending","unknown"].includes(msg.verdict)||
         ["applied","refused"].includes(n.receipt))return
+      if(["applied","refused"].includes(msg.verdict))evidenceTime(board.metrics,n,"receipt")
       if(msg.verdict==="applied")board.metrics.applied++
       n.receipt=msg.verdict;board.fresh=null;board.epoch++
       if(n.receipt==="refused"){board.retired.add(n.step.id);board.update(n,"retired");board.submission=null;board.saveProgress()}
@@ -750,9 +759,7 @@ export class Tasks {
   clear(agent){const b=this.#active.get(agent);if(!b)return false;this.#active.delete(agent);clearTimeout(b.timer);b.cancel();return true}
   close(){for(const agent of this.#active.keys())this.clear(agent)}
   async invoke(raw,context,signal,owner=null){
-    const parsed=request.safeParse(raw)
-    if(!parsed.success)throw Error("任务参数无效："+parsed.error.issues[0].path.join("."))
-    const args=parsed.data,{action}=args,{agent,workspace,feeds,session,verify}=context
+    const args=parseTaskParameters(raw),{action}=args,{agent,workspace,feeds,session,verify}=context
     let board=this.#active.get(agent)
     if(board&&(board.workspace!==workspace||now()>=board.until)){this.clear(agent);board=null}
     if(session?.scene?.programActive&&action!=="status")throw Error("有本地程序正在核对或运行。请用 pulse_program status、pause 或 stop。")

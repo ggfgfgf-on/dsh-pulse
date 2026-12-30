@@ -9,6 +9,7 @@ import {takeoverPreview,inspectTakeover} from "./takeover-preview.js"
 import {networkPreview,inspectNetwork} from "./network-preview.js"
 import {outcomePreview,inspectOutcome} from "./outcome-preview.js"
 import {policyChoice,policyText,preference} from "./policy-choice.js"
+import {ruleTool} from "./panel-tools.js"
 import {contextAdvice} from "./context-policy.js"
 
 const id=z.string().regex(/^[a-z][a-z0-9_-]{0,31}$/),rev=z.number().int().min(1).max(32),tag=z.string().uuid()
@@ -333,14 +334,7 @@ export function mountRules(ctx){
         }
       }
     })
-    scope.effect(()=>scope.tools.register({name:"pulse_rule",host:"independent",timeoutMs:5000,
-      description:"Read-only historical advice: recommend with profile speed, balanced or quiet. For workspace rules start with list; Synthetic diagnostics: receiptProbe, takeoverProbe, networkProbe (reconnect), outcomeProbe (no receipt); eventProbe tests timed Chinese conditions, optionally stress:dropOne. No capture or actions; user starts after preview.",
-      parameters:{type:"object",required:["action"],additionalProperties:false,properties:{
-        action:{type:"string",enum:["list","recommend","read","eventProbe","receiptProbe","takeoverProbe","networkProbe","outcomeProbe","probe","draft","test","activate","rollback","disable","remove"]},
-        sample:{type:"object"},names:{type:"array",items:{type:"string"}},condition:{type:"string"},stress:{type:"string",enum:["dropOne"]},context:{type:"boolean",description:"For recommend only: include the guarded timing policy."},profile:{type:"string",enum:["speed","balanced","quiet"]},id:{type:"string"},base:{type:"string"},rev:{type:"integer"},rule:{type:"object"},frames:{type:"array",items:{type:"object"}},tests:{type:"array",items:{type:"object"}}}},
-      output:{schema:{type:"object"},render:(_,v)=>[{type:"text",text:JSON.stringify(v)}]},
-      execute:(args,{agent,signal})=>invoke(args,agent,signal)
-    }))
+    scope.effect(()=>scope.tools.register(ruleTool(invoke)))
   })
   return async(raw,agent,signal,follow)=>{
     if(raw==="recommend")return ["speed","balanced","quiet"].map(p=>policyText(p).split("\n")[0]+` /pulse recommend ${p}`).join("\n")+"\n仅提供历史建议，不改规则。加 context 查看情境门槛，如 /pulse recommend speed context。"

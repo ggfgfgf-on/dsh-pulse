@@ -36,7 +36,7 @@ sealed partial class ProgramMachine {
         // clean observation; later frames cannot drift the reference forever.
         double horizon=Math.Max(28,130-3*p.Jitter);
         // Past a crossing the last velocity could belong to either candidate.
-        double forecast=p.Occluded?0:Math.Min(horizon,dt)/1000.0;
+        double forecast=p.Occluded||p.DirectionHold>0?0:Math.Min(horizon,dt)/1000.0;
         double tx=first||expired&&p.HasPin?p.PinX:p.X+forecast*p.Vx,ty=first||expired&&p.HasPin?p.PinY:p.Y+forecast*p.Vy;
         if(!first&&!expired&&!p.Occluded&&p.Miss==0&&p.Stable>=3&&p.Jitter<=12){
             // Bounded acceleration only orders observed candidates; never emit a forecast.
@@ -121,7 +121,16 @@ sealed partial class ProgramMachine {
         if(framingHistory.Count==16)framingHistory.Dequeue();
         framingHistory.Enqueue(new{afterFrame=Frames,ms=Now,mode,why});
     }
-    int ledWindows,maxLead;
+    int ledWindows,maxLead,edgePreventions,edgeCandidates,emptySearches;
+    // After leaving the small viewport, a pin may be far from the last real
+    // observation. Only offer a nearby return as a new read-only segment.
+    bool ReturnAtEdge(Probe p,CurrentHit h,int at){
+        if(p!=followProbe||Limit!=0||localHitsNow!=null||p.Miss<1||!p.HasPin||
+           p.Segment==0||at-p.LastHit<=480||at-p.LastHit>1500||p.Appearance==null)return false;
+        double dx=(h.X-p.X)*Seed.Width/1000,dy=(h.Y-p.Y)*Seed.Height/1000;
+        return dx*dx+dy*dy<=42*42&&AppearanceGap(p.Appearance,h.Signature)<=1.5&&
+            Math.Abs(p.BaseW-h.W)+Math.Abs(p.BaseH-h.H)<=Math.Max(5,.18*(p.BaseW+p.BaseH));
+    }
     // Lead only the read-only viewport. Keep the last observed blob and its
     // safety margin in frame even if the target immediately reverses.
     static int ViewLead(double velocity,int extent,int span,double size,int horizon){
@@ -140,15 +149,25 @@ sealed partial class ProgramMachine {
             FramingChange("full",refresh?"refresh":"search");return null;
         }
         int cx=(int)Math.Round(p.X*Seed.Width/1000),cy=(int)Math.Round(p.Y*Seed.Height/1000);
-        if(p.LockStreak>=3&&p.Jitter<9&&p.Confidence>=55&&p.Margin>=15){
+        int lead=0;
+        if(p.DirectionHold==0&&p.LockStreak>=3&&p.Jitter<9&&p.Confidence>=55&&p.Margin>=15){
             int horizon=Math.Min(55,Math.Max(8,recentLocalMs+Math.Max(0,Now-p.LastHit)));
             int u=ViewLead(p.Vx,Seed.Width,windowWidth,p.W,horizon);
             int v=ViewLead(p.Vy,Seed.Height,windowHeight,p.H,horizon);
-            int lead=Math.Max(Math.Abs(u),Math.Abs(v));
-            if(lead>0){cx+=u;cy+=v;ledWindows++;maxLead=Math.Max(maxLead,lead);}
+            lead=Math.Max(Math.Abs(u),Math.Abs(v));cx+=u;cy+=v;
         }
         int x=Math.Max(p.Box.Left,Math.Min(p.Box.Right-windowWidth,cx-windowWidth/2));
         int y=Math.Max(p.Box.Top,Math.Min(p.Box.Bottom-windowHeight,cy-windowHeight/2));
+        // A clamped crop can put the real edge behind the velocity estimate.
+        // Keep the observed box as well as a short motion allowance inside.
+        double px=p.X*Seed.Width/1000,py=p.Y*Seed.Height/1000;
+        double padX=Math.Max(5,.04*windowWidth)+Math.Min(10,Math.Abs(p.Dx)*Seed.Width/1000);
+        double padY=Math.Max(5,.04*windowHeight)+Math.Min(10,Math.Abs(p.Dy)*Seed.Height/1000);
+        if(px-p.W/2-padX<x||px+p.W/2+padX>x+windowWidth||
+           py-p.H/2-padY<y||py+p.H/2+padY>y+windowHeight){
+            edgePreventions++;FramingChange("full","low-clearance");return null;
+        }
+        if(lead>0){ledWindows++;maxLead=Math.Max(maxLead,lead);}
         FramingChange("local","locked");return new Rectangle(x,y,windowWidth,windowHeight);
     }
     internal void FullRead(){
@@ -203,7 +222,7 @@ sealed partial class ProgramMachine {
     internal object FramingReport(){
         if(followProbe==null)return null;
         return new{mode="follow",readOnly=true,fullReads,smallReads,keptLocal,localFailures,refreshes,refreshDiscards,lateLocal,foundAgain,
-            ledWindows,maxLead,fullHolds,fullChecksDue,localRejects,areaRead,wholeEquivalent=(long)(fullReads+smallReads)*Seed.Width*Seed.Height,
+            ledWindows,maxLead,edgePreventions,edgeCandidates,emptySearches,fullHolds,fullChecksDue,localRejects,areaRead,wholeEquivalent=(long)(fullReads+smallReads)*Seed.Width*Seed.Height,
             lastScope=localHitsNow==null?"full":"local",history=framingHistory.ToArray()};
     }
     CurrentHit[] MapBlobs(FastColors detector,Rectangle r){
@@ -228,8 +247,24 @@ sealed partial class ProgramMachine {
                 p.LongGaps++;p.Occluded=true;p.Confirm=0;p.RecheckSignature=null;
                 p.Vx=p.Vy=p.AccelX=p.AccelY=p.Dx=p.Dy=0;
             }
-            int n=g.Rows.Count,m=candidates.Length;var costs=new double[n,m];
+            int n=g.Rows.Count,m=candidates.Length;
+            if(m==0){
+                emptySearches++;
+                foreach(var row in g.Rows){row.Count=0;Miss(row,detector.Overflow?"overflow":detector.Boundary?"boundary":"missing");}
+                continue;
+            }
+            var costs=new double[n,m];
             for(int i=0;i<n;i++)for(int j=0;j<m;j++)costs[i,j]=Cost(g.Rows[i],candidates[j],at,m==1);
+            if(followProbe!=null&&n==1&&Limit==0&&localHitsNow==null&&!detector.Boundary&&!detector.Overflow){
+                int near=-1,inside=0;
+                for(int j=0;j<m;j++){
+                    if(costs[0,j]<94)inside++;
+                    if(ReturnAtEdge(followProbe,candidates[j],at))near=near==-1?j:-2;
+                }
+                if(near>=0&&inside==0){
+                    costs[0,near]=58;followProbe.Occluded=true;edgeCandidates++;
+                }
+            }
             double[] margins;var match=Assign(costs,out margins);
             for(int i=0;i<n;i++){
                 var p=g.Rows[i];p.Count=m;p.Found=false;p.Margin=0;int k=match[i];

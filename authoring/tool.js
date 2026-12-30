@@ -9,7 +9,7 @@ import {pageSource} from "./browser.js"
 import {featureFeed} from "./sense/features.js"
 import {bindAdvisors} from "./sense/ensemble.js"
 
-function chainTool(invoke){
+export function chainTool(invoke){
   return {name:"pulse_chain",host:"independent",timeoutMs:7500,
     description:"Compose tested read-only Pulse skills. Start with list. Bound steps require fresh observations and a single grant; no writes.",
     parameters:{type:"object",required:["action"],additionalProperties:false,properties:{
@@ -27,7 +27,7 @@ function chainTool(invoke){
     execute:(args,{agent,signal})=>invoke(args,agent,signal,"chain")}
 }
 
-function skillTool(invoke) {
+export function skillTool(invoke) {
   return {
     name: "pulse_skill", host: "independent", timeoutMs: 5000,
     description: "Author read-only skills, watch a grant, or review evidence with bounded rechecks. Start with list. No desktop actions.",

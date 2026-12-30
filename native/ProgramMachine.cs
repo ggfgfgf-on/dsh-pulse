@@ -114,19 +114,29 @@ sealed partial class ProgramMachine {
         }while(Now<end);
         throw new Fault(receipt?"feedback-timeout":n==endCheck?"finish-timeout":n==entryCheck?"entry-timeout":"wait-timeout");
     }
-    int choices,timedOutChoices,lastChoice;
+    int choices,timedOutChoices,lastChoice,debouncedChoices,choiceResets;
+    // A choice followed by input needs another fresh, unambiguous sample.
+    // Read-only detection and explicit longer holds keep their own semantics.
     void Choose(Node n){
         Need(!Pending&&!lists.ContainsKey(n.Name),"choice");int end=Now+n.Time,from=-1,prior=-1;
         choices++;lastChoice=0;
+        bool actuating=Limit>0&&n.Choices.All(k=>probes[k].Kind=="color");
+        int dwell=actuating?Math.Max(n.Hold,65):n.Hold,priorAt=-1;
+        if(dwell>n.Hold)debouncedChoices++;
         do{
             Sample(0,true,"choice");if(Now>end)break;int pick=-1;
             for(int i=0;i<n.Choices.Length;i++){
                 var p=probes[n.Choices[i]];if(p.State!=1||p.Why!=null||p.Kind=="track"&&!Locked(p))continue;
                 Need(pick<0,"choice-conflict");pick=i;
             }
-            if(pick<0){prior=from=-1;continue;}
-            if(prior!=pick){prior=pick;from=Now;}
-            if(Now-from>=n.Hold){values[n.Name]=lastChoice=pick+1;return;}
+            if(pick<0){if(prior>=0)choiceResets++;prior=from=priorAt=-1;continue;}
+            int at=Now;
+            if(prior!=pick||actuating&&at-priorAt>Math.Min(160,Gap)){
+                if(prior>=0)choiceResets++;
+                prior=pick;from=at;
+            }
+            priorAt=at;
+            if(at<=end&&at-from>=dwell){values[n.Name]=lastChoice=pick+1;return;}
         }while(Now<end);
         timedOutChoices++;values[n.Name]=0;lastActionFrame=Frames;
     }

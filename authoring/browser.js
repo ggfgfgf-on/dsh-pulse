@@ -229,7 +229,7 @@ export function browserRunner(){
         const result=await runStream({parts:view?.parts??parts,ports:view?.ports??ports,delivery,compiler,signal:groupSignal,verify:async s=>s.throwIfAborted(),valid:()=>active===cancel,progress})
         if(view?.area)result.transport.captureArea=view.area
         if(framing)result.transport.framing=view.choice
-        if(binding&&(result.pending||!result.observedComplete)){
+        if(binding&&(result.pending||!result.programComplete)){
           coach.issue(original,binding,result)
           result.cadence={...coach.suggest(original,binding),applied:tune===true&&cadence?.eligible===true}
         }

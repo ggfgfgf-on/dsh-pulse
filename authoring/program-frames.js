@@ -105,18 +105,27 @@ const reviewNotice="请先核对原图与目标。来不及核对就不要派发
 const scopeInfo={external:true,advisory:true,authorized:false,dispatched:false,businessConfirmed:false}
 // Advice for an external producer; never substitute a stale picture,
 // change a bound area, or use caller timing to authorize an action.
-function noteCaller(r,elapsed,reported){
-  if(!Number.isFinite(reported)||reported<0||reported>elapsed+2||!r.turn||r.pending){r.stalls=r.healthy=0;return}
-  if(reported>=45&&reported>=elapsed*.70){
-    r.healthy=0;r.stalls=(r.stalls??0)+1
-    if(r.stalls>=3&&!r.sourceHint){
-      r.stallEvents=(r.stallEvents??0)+1
-      r.sourceHint={reason:"capture-bound",next:"check-same-scope-source",
-        areaChangeAllowed:false,mayReplay:false,authorized:false}
-    }
-  }else{
+function noteCaller(r,elapsed,timing){
+  const clear=()=>{r.stalls=r.healthy=0;r.bottleneck=null;r.sourceHint=null}
+  if(!r.turn||r.pending||!timing){clear();return}
+  const {captureMs,readMs=0,encodeMs}=timing
+  const costs=[captureMs,readMs,encodeMs]
+  if(!costs.every(n=>Number.isFinite(n)&&n>=0)||captureMs+readMs+encodeMs>elapsed+2){
+    r.invalidTimings=(r.invalidTimings??0)+1;clear();return
+  }
+  const peak=Math.max(...costs),i=costs.indexOf(peak)
+  if(peak<45||peak<elapsed*.70){
     r.stalls=0;r.healthy=(r.healthy??0)+1
-    if(r.healthy>=3)r.sourceHint=null
+    if(r.healthy>=3)clear()
+    return
+  }
+  const kind=["capture","read","encode"][i]
+  if(r.bottleneck!==kind){clear();r.bottleneck=kind}
+  r.healthy=0;r.stalls++
+  if(r.stalls===3&&!r.sourceHint){
+    r.delayEpisodes[kind]++
+    r.sourceHint={reason:kind+"-bound",next:["check-same-scope-source","check-image-transport","check-png-encoder"][i],
+      areaChangeAllowed:false,mayReplay:false,authorized:false}
   }
 }
 
@@ -129,16 +138,18 @@ export class FrameRuns {
   }
   #status(r){
     const pending=r.pending||(r.proposed??0)>r.seen,stream=r.phase==="stream"
+    const needsResultCheck=!!r.applied&&r.phase==="finished"&&(r.report?.reason!=="complete"||
+      r.resultCheck.needsResultSignal||r.report?.outcome?.visual!==true)
     const next=r.phase==="starting"||r.processing?"wait":stream?r.pending?"review-suggestion":"feed":
-      pending?"check-original":r.phase==="finished"?"inspect-result":"closed"
+      pending?"check-original":needsResultCheck?"inspect-result-signal":r.phase==="finished"?"inspect-result":"closed"
     const notice=next==="review-suggestion"?reviewNotice:
       next==="check-original"?(r.applied>r.seen?"调用方报告已派发，尚缺对应画面反馈。请查原结果，勿重发。":"建议没有派发证明。先核对外部通道记录，勿补发。"):
       stream&&(r.applied??0)>r.seen?"已记录派发，请只给新图等待反馈。":undefined
-    return {...scopeInfo,attempt:r.id,phase:r.phase,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),transfer:r.caller?{captureStalls:r.stallEvents??0,byPayload:r.costs.report(stat),callerMs:stat(r.caller),nextImageMs:stat(r.nextImage),afterSuggestionMs:stat(r.afterSuggestion),decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify),pixels:r.pixels??null,slowTurns:r.slow?.report()??null,
+    return {...scopeInfo,attempt:r.id,phase:r.phase,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),transfer:r.caller?{captureStalls:r.delayEpisodes.capture,delayEpisodes:{...r.delayEpisodes},invalidTimings:r.invalidTimings??0,byPayload:r.costs.report(stat),callerMs:stat(r.caller),nextImageMs:stat(r.nextImage),afterSuggestionMs:stat(r.afterSuggestion),decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify),pixels:r.pixels??null,slowTurns:r.slow?.report()??null,
       ...(r.timings?{reportedMs:{capture:stat(r.timings.capture),read:stat(r.timings.read),encode:stat(r.timings.encode),dispatch:stat(r.timings.dispatch)}}:{})}:null,pending,proposed:r.proposed??0,applied:r.applied??0,processing:!!r.processing,frames:r.frames,seen:r.seen,turn:r.turn,
       startupMs:r.child?.startupMs,warm:r.child?.warm,bytes:r.bytes??0,wireBytes:r.wireBytes??0,identical:r.identical??0,parseSaved:r.parseSaved??0,next,...(notice?{notice}:{}),
       stageBudget:r.report?.stageBudget??(r.phase==="stream"?this.#budget(r):null),
-      resultCheck:r.resultCheck,...(r.report?{report:r.report}:{}),reason:r.reason}
+      needsResultCheck,resultCheck:r.resultCheck,...(r.report?{report:r.report}:{}),reason:r.reason}
   }
   active(agent){return ["starting","stream"].includes(this.#runs.get(agent)?.phase)}
   #end(r,reason){
@@ -174,7 +185,7 @@ export class FrameRuns {
     if(this.#closed||this.active(agent)||this.#workers.size>=3)throw Error("请先结束前一个画面会话。")
     if(program.capture)throw Error("供图模式不选择窗口采集后端。")
     if(Object.values(program.watch).some(s=>s[0]==="sound"))throw Error("供图模式没有音频或采集权限。")
-    const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
+    const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,delayEpisodes:{capture:0,read:0,encode:0},costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
     this.#runs.set(agent,r)
     const abort=()=>this.#end(r,"cancelled");signal.addEventListener("abort",abort,{once:true})
     const started=this.compiler.start("--program-frames",msg=>{
@@ -216,7 +227,7 @@ export class FrameRuns {
       // The caller still supplies a complete image and a new one-use token.
       const opened=performance.now()
       const callerMs=opened-r.offeredAt;r.caller.push(callerMs)
-      noteCaller(r,callerMs,a.timing?.captureMs)
+      noteCaller(r,callerMs,a.timing)
       if(r.turn>0)(a.applied?r.afterSuggestion:r.nextImage).push(callerMs)
       const encodedSame=r.lastEncoded!==undefined&&a.png===r.lastEncoded
       const data=encodedSame?{png:r.lastImage,width:r.width,height:r.height}:picture(a.png)
@@ -230,7 +241,9 @@ export class FrameRuns {
       if(performance.now()>=r.until)throw Error("画面会话已到期。")
       this.#expiry(r,Math.min(6500,r.until-performance.now()))
       const wait=Promise.withResolvers()
-      const same=encodedSame||r.lastImage?.equals(data.png)===true
+      // picture() accepts exactly one canonical spelling per byte sequence.
+      // Different strings cannot decode to the same PNG, so no second scan.
+      const same=encodedSame
       r.lastEncoded=a.png
       const fields={turn:r.turn,width:data.width,height:data.height}
       if(same){fields.same=true;r.identical=(r.identical??0)+1}
@@ -272,7 +285,7 @@ export class FrameRuns {
         // It cannot refer to a different location in either cache.
         if(!sameArea(r.feedArea,next)){
           r.feedArea=next;r.lastEncoded=r.lastImage=undefined
-          r.stalls=r.healthy=0;r.sourceHint=null
+          r.stalls=r.healthy=0;r.sourceHint=r.bottleneck=null
           const target=next??r.original;r.width=target.width;r.height=target.height
         }
       }else if(m.region!=null)throw Error("本次程序未约定动态取景。")

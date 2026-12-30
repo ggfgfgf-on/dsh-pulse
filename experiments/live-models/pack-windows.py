@@ -77,6 +77,14 @@ def collect():
         d=Path(tmp)
         for n in ("package.json","package-lock.json"):shutil.copyfile(root/n,d/n)
         subprocess.run([npm,"ci","--offline","--omit=dev","--ignore-scripts","--no-audit","--no-fund"],cwd=d,check=True,timeout=50)
+        # Load the exact files to ship against the offline install, not the
+        # source tree or a developer dependency that will not be bundled.
+        for name,content in files.items():
+            if name not in ("package.json","package-lock.json"):
+                target=d/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(content)
+        audit=json.loads(subprocess.check_output(["node","experiments/inspect-tools.mjs"],cwd=d,timeout=25))
+        assert audit["ok"] and {t["name"] for t in audit["tools"]}=={
+            "pulse_"+key for key in ("control","flow","follow","story","rule","chain","skill","program","sense","task")}
         for n,info in lock["packages"].items():
             if not n:continue
             assert n.startswith("node_modules/") and info["license"]=="MIT" and (d/n/"LICENSE").is_file()

@@ -112,6 +112,16 @@ async function openReadWindow({signal}) {
 
 [返回使用说明](GUIDE.zh.md) · [许可协议](LICENSE)
 
+## Beta 140 的复查边界
+
+修订 3：`chain.stages[].conditionObserved` 表示程序列出的视觉条件通过；`visual` 和 `allVisual` 在只有动作回声或返回入口时不再通过。没有独立终态的有输入程序可以正常结束，`programComplete:true` 同时 `needsResultCheck:true`。动作后的读数不代表业务流水。
+
+`framing.edgeCandidates` 仅指单目标只读模式下在原授权区域内找到的近邻候选。必须通过多次新图复核，按新段计，不推断身份连续。没有候选或有歧义就保持失锁。`skipReplacements` 为本来可取下一帧但因高波动且仍有可用图而退让的次数。
+
+- 同一工作簿交接可由应用适配器 `reconcile({signal})` 在同一读事务内比较流水、所有者、两张来源表和完整目标快照。`observedPrefix` 仅表示已应用前缀一致；`currentValuesVerified` 还需要完整的原操作流水。只返回问题类型、计数和状态；数据库适配器必须使用约定的同一连接及只读读取器。
+- 只有回到原入口时，`entryOnly` 和 `back-at-entry` 提示另读独立结果。跨段 `program.hold` 分开表示原号、双来源、文件和回执问题。`timing.receipt`、`timing.file` 是已发原号到观察到结论的耗时，不代表申请授权、模型或设备本身的时延。
+- `tracking.directionHold` 表明暂缓按速度外推，`framing.edgePreventions` 记录目标靠近边界时主动改用原授权全图的次数。计数与身份准确率分列。
+
 ## 现场复核补充（Beta 120）
 
 - `BusinessJournal.adapter(job).inspectReceipts({signal})` 供应用方在既有绑定上只读查询。它在同一数据库快照按原计划逐项核对签名、尝试顺序和状态。`unknown` 代表缺记录，`queued` 代表待处理，`refused` 不能自动补发。`allReceipted` 仅表示逐项有生效流水；仍需独立复查当前数据。不会写入或返回原始业务值。

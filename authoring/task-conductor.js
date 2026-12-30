@@ -77,6 +77,7 @@ export async function pursue(args,ctx,signal,invoke,current){
     state=await call({action:wait?"wait":"observe",version:board.version,...(wait?{waitMs:Math.max(250,Math.min(4000,Math.floor(17500-(clock()-start))))}:{})})
     if(board.waiting()||board.channel||board.changePaused||board.group||board.savedFailed||state.hold||board.hasRetired()||
        state.steps?.some(s=>stopState.has(s.status)))return done(state,"check-original")
+    if(state.program?.hold)return done(state,state.program.hold)
     if(state.allObserved||state.program?.partObserved||board.stopReason==="already-at-goal"){
       if(!has(2,4500))return done(state,"audit-needed")
       const report=await call({action:"audit",version:board.version})

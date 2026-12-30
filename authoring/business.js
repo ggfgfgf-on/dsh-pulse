@@ -157,7 +157,31 @@ export class BusinessJournal {
         fenced:snapshot[0].stopped!==null,allReceipted:steps.length>0&&applied===steps.length,
         currentValuesVerified:false,dispatched:false,mayReplay:false}
     }
-    return {read,dispatch,resolve,inspectReceipts,journal,signature,requestStop:q=>fence(q,true),inspectStop:q=>fence(q,false)}
+    // Pin the application view and the original receipts to one read transaction.
+    // Only status and counts leave this adapter; no rows, keys or tickets.
+    const reconcile=({signal}={})=>{
+      signal?.throwIfAborted()
+      const db=this.#db;db.exec("BEGIN DEFERRED")
+      try{
+        const receipts=inspectReceipts({signal}),live=this.#current()
+        const snapshot=structuredClone(base)
+        for(const change of changes.slice(0,receipts.applied)){
+          snapshot.target.rows.find(r=>r.key===change.key).value=change.wanted
+          snapshot.target.revision++
+        }
+        const issue=owner!==live.owner?"owner-changed":
+          !equal(live.tables.left,base.left)||!equal(live.tables.right,base.right)?"source-changed":
+          !equal(live.tables.target.binding,base.target.binding)?"binding-changed":
+          live.tables.target.revision!==snapshot.target.revision?"revision-changed":
+          !equal(live.tables.target.rows,snapshot.target.rows)?"row-changed":null
+        signal?.throwIfAborted()
+        db.exec("COMMIT")
+        return {...receipts,issue,observedPrefix:!issue,
+          currentValuesVerified:receipts.allReceipted&&!issue,
+          next:issue?"inspect-change":!receipts.allReceipted?"review-original":"inspect-result"}
+      }catch(error){db.exec("ROLLBACK");throw error}
+    }
+    return {read,dispatch,resolve,inspectReceipts,reconcile,journal,signature,requestStop:q=>fence(q,true),inspectStop:q=>fence(q,false)}
   }
   #lookup(k){return this.#db.prepare("SELECT * FROM pulse_journal WHERE request=?").get(keyOf(k))}
   receipt(key){

@@ -1,3 +1,4 @@
+import {partHold} from "./task-holds.js"
 import {taskCap,reserveCapacity} from "./task-capacity.js"
 import {z} from "zod"
 import {outcomes,outcomeObjective,prepareOutcomes,bindOutcomes} from "./task-frontier.js"
@@ -27,11 +28,12 @@ export function extendQueue(board,chapters){
 export function progressOf(board,done){
   const p=board.program;if(!p)return {}
   const history=p.history,part=(p.earlier??0)+history.length+1,remaining=p.remaining.length
-  const met=board.lastObjective?.verdict==="met"&&board.lastObjective.read===board.reads&&!board.lastHold&&!board.waiting()&&
+  const hold=partHold(board)
+  const met=!hold&&board.lastObjective?.verdict==="met"&&board.lastObjective.read===board.reads&&!board.lastHold&&!board.waiting()&&
     !board.changePaused&&!board.hasRetired()&&[...board.nodes.values()].every(n=>done.has(n.status))
   return {program:{part,total:part+remaining,history,earlier:p.earlier??0,remaining,queueSlots:taskCap.queued-remaining,
     queueBytesLeft:Math.max(0,taskCap.queuedBytes-Buffer.byteLength(JSON.stringify(p.remaining))),partObserved:met,
-    next:met&&remaining?"proceed":met?"verify":"observe",historicalOnly:true},allObserved:!!met&&!remaining}
+    ...(hold?{hold}:{}),next:hold??(met&&remaining?"proceed":met?"verify":"observe"),historicalOnly:true},allObserved:!!met&&!remaining}
 }
 
 // A new segment is built off-board. Failure leaves the previous graph intact.
@@ -44,6 +46,8 @@ export async function advance(board,args,context,signal,alive,make,done){
      !chain?.length||starting&&board.version||!starting&&(!board.version||board.version!==args.version||!board.objective?.links||
        board.objective.binding!==lease||[...board.nodes.values()].some(n=>!done.has(n.status)))||board.awaitStore||board.savedFailed)
     throw Error("需要原控件共享、已核对的本段及完整断点回执。初次 program 使用空任务，续接用 proceed 和当前版本。")
+  const hold=starting?null:partHold(board)
+  if(hold)return {...board.status(channel),reason:hold,changed:false,dispatched:false,mayReplay:false}
   if(board.reads>=board.readLimit||channel.remainingReads<3)throw Error("需要本段最终核对和新段读取余量。")
   if(starting)for(const c of chain)outcomeObjective(c.outcomes,c.reject)
   board.reads++;board.fresh=null;board.routes=[]
@@ -58,6 +62,9 @@ export async function advance(board,args,context,signal,alive,make,done){
     const proof=assessContract(scene,board.objective,new Map(board.objective.pins),board.reads)
     board.lastObjective=proof;board.lastHold=null
     if(proof.verdict!=="met")return {...board.status(channel),reason:"part-drift",proof,dispatched:false}
+    const afterRead=partHold(board)
+    if(afterRead||board.changePaused||board.awaitStore||board.savedFailed||board.channel||board.bridge)
+      return {...board.status(channel),reason:afterRead??"recheck-checkpoint",changed:false,dispatched:false,mayReplay:false}
     history.push({part:earlier+history.length+1,goals:board.objective.goals.length,reads:board.reads,offers:board.offers,verified:true})
   }
   const next=make(),c=chain[0],objective=outcomeObjective(c.outcomes,c.reject,scene)

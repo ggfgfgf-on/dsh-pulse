@@ -1,24 +1,24 @@
-# Pulse 0.3.0 Beta 120 · Windows x64
+# Pulse 0.3.0 Beta 140 · Windows x64
 
-**[Beta 120 修订 3 · 预发布](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.120-r3)**。下载安装包并对照发布页正文与配套校验文件中的 SHA-256。需要回退时保留 [Beta 100](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.100) 的独立目录。
+**[Beta 140 · 预发布](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.140)**。下载安装包并对照发布页正文与配套校验文件中的 SHA-256。需要回退时保留 [Beta 120 修订 3](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.120-r3) 的独立目录。
 
 [公开版本列表](https://github.com/ggfgfgf-on/dsh-pulse/releases) · [使用说明](GUIDE.zh.md) · [功能进度](PROGRESS.zh.md) · [白皮书](WHITEPAPER.zh.md)
 
-## 工具兼容修订
+## 工具兼容检查
 
-修订 3 解决部分模型在收到 `pulse_task` 定义后直接拒绝请求的问题。发给模型的数组不再含 `uniqueItems`；重复的窗口槽位、步骤号和依赖编号仍在本机拒绝。无需更改预设或精简工具。安装后在新的请求中重新加载工具。
+用 `/pulse compatibility` 核对当前运行版十项工具的实际参数格式。离线也可以在安装目录运行 `node experiments/inspect-tools.mjs`。只构造公开定义，不发送请求、不读取个人数据、不启动应用。这个检查覆盖本项目声明的兼容范围，不能替代具体模型端验证。
 
-同一版本号也用于[修订 2](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.120)，请按标签和 ZIP 摘要区分，使用单独的解压目录。修订 3 只调整工具参数和文档，沿用修订 2 的测量范围，不宣称已在所有模型端通过。
+本地仍拒绝重复窗口、步骤和依赖编号。版本号直接来自安装包；旧的 B120 命令可能误显 B100，回退前请核实旧目录和 ZIP 摘要。
 
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-beta.120-r3/dsh-pulse-0.3.0-beta.120-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-beta.140/dsh-pulse-0.3.0-beta.140-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.3.0-beta.120`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.3.0-beta.140`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-beta.120-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-beta.140-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -33,7 +33,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-beta.120-windows-
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.3.0-beta.120-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.3.0-beta.140-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录
@@ -45,7 +45,7 @@ python -B $script --check --base $base --package $zip --sha256 $sha
 
 ## 验证范围
 
-修订 2 把已显式开启的全幅快速无损通道用于预取，增加直接传图和采集耗时提示。本版改进图像传输、动态观察、操作后的结果核对和[多通道复核](MULTIMODAL.zh.md)。预检只核对规则和来源约束。真实短测与尚未验证的部分见[本次发布说明](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.120-r3)。桌面程序的视觉反馈与外部系统的业务回执分开计。
+B140 修订 4 在有效新图未消费期间延后替换，避免额外截图拖慢必要新读。修订 3 基于实测纠正双选过早响应和结果证据不足、局部离开后重找、供图编码和连续预取争用。B140 增加调用方耗时分类、转向后重新定位与跨段证据阻断。本版改进图像传输、动态观察、操作后的结果核对和[多通道复核](MULTIMODAL.zh.md)。预检只核对规则和来源约束。真实短测与尚未验证的部分见[本次发布说明](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.140)。桌面程序的视觉反馈与外部系统的业务回执分开计。
 
 仍需独立验证真实桌面与跨应用任务、麦克风和语音打断、可选 GPU 设备、并行归属、用户数据迁移、回退和重启恢复，补足独立样本与双端长测。详见[验收口径](VERIFY.zh.md)。
 

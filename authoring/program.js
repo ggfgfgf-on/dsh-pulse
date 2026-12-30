@@ -139,7 +139,7 @@ const guide={
   resolve:"[resolve,结果变量,[主信号,备用信号,…],限时,可选连续帧数]。只选择持续唯一的当前图案、颜色或跟踪信号，冲突先等，超时写 0 并使该帧失去输入资格。",
   locate:"[locate,结果变量,探针,限时毫秒,可选连续帧数2至8] 主动重找 find/color/track；成功为 1，超时 0 且旧图不能派发。跟随允许显式指定重看上限 40–2000 毫秒和需重新成立的表达式；只有移动尚未发出且仍是同一段目标时可重算一次。",
   observation:"[observe,次数变量,视觉信号名,观察毫秒,可选稳定毫秒] 统计连续成立的片段（含起始段）；中途不确定不当作重新出现。结束后只保留计数，需要操作时必须先重新取图。",
-  branch:"[choose,变量,[信号A,信号B,…],超时,稳定毫秒] 在 2–6 个互斥信号中等唯一成立者，写 1 起序号。冲突停止，超时写 0，旧帧不能输入；用 if 分支或 yield 交回模型。",
+  branch:"[choose,变量,[信号A,信号B,…],超时,稳定毫秒] 在 2–6 个互斥信号中等唯一成立者，写 1 起序号。有输入额度的纯颜色选择至少复看 65 ms，超时不会放宽。冲突停止，超时写 0，旧帧不能输入；用 if 分支或 yield 交回模型。",
   outcome:"finish 后可选 proof:[额外读数1–5,间隔20–500毫秒]。handoff 带 attempt 查原任务已完成与待处理范围；audit 带 attempt 和可选 stage 额外复读两帧，不代替业务回执。replan 带 attempt/title/stages，仅改第一未完成段，后段重绑，预检后 submitRepair 一次送审。",
   replan:"handoff + attempt + preview:true 只对明确顶层 yield 的直线程序尝试生成当前段余项；不会续跑。核对入口及终态后用原窗口新帧 repair。diagnose + attempt + picture:true 获取新图及失败位置。repair + attempt/title/frame/program 仅预检剩余项。已派发后仅接受可证明的直线余项顺序，带输入修订保留目标和参照区域；分支与循环不能按计数推断已执行路径。submitRepair + attempt/repairId 一次送审。veto 为最多 6 个否决信号名，also 为 finish 附加最多 5 组 [信号名,0或1]，同一窗口连续满足才推进。",
   routes:"learn 可提取已核对的多段路线；saveRoute 传 attempt、id、base（初次 new）。routes 查工作区，readRoute 取 tag。bindRoute 带 id/base/title/bindings，每段按角色重绑 view/frame/zones，可补 init/sensors；submitRoute 按 routeId 限时送审。removeRoute/rollbackRoute 传 id/base。",
@@ -620,7 +620,7 @@ export class Programs {
         const chain=stageEvidence(r.parts,r.report,r.audits)
         if(chain)status.chain=a.brief?{visualStages:chain.visualStages,allVisual:chain.allVisual,
           checkedLinks:chain.checkedLinks,firstUnverified:chain.firstUnverified,lastInputStage:chain.lastInputStage,
-          firstReview:chain.firstReview,reviewCount:chain.reviewCount,recheck:chain.recheck}:chain
+          resultReview:chain.resultReview,firstReview:chain.firstReview,reviewCount:chain.reviewCount,recheck:chain.recheck}:chain
       }
       if(a.brief&&r?.report){const {reason,stage,stages,frames,sent,seen,where,marker,elapsedMs,stageBudget}=r.report
         status.report={reason,stage,stages,frames,sent,seen,where,marker,elapsedMs,stageBudget}}

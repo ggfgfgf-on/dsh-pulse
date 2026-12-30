@@ -38,8 +38,12 @@ export function resultContract(program){
   const feedback=new Set(actions.map(e=>signal(e.receipt[0])))
   const separate=goals.filter(([name,value])=>value===1&&!feedback.has(signal(name))&&probes[name]?.[0]!=="diff")
   const level=!actions.length?"observe":!program.finish?"no-end-test":!separate.length?"transition-only":"distinct-signal"
+  const entry=program.entry
+  const resets=!!actions.length&&!!entry&&separate.length>0&&separate.every(([name,value])=>
+    value===entry[1]&&signal(name)===signal(entry[0]))
   return {level,requiresResultCheck:actions.length>0,distinctPositive:separate.map(([name])=>name),
-    needsResultSignal:level==="no-end-test"||level==="transition-only",businessConfirmed:false}
+    entryOnly:resets,needsResultSignal:resets||level==="no-end-test"||level==="transition-only",
+    businessConfirmed:false}
 }
 
 // Native totals span the whole run; checkpoint and budget counters do not.
@@ -99,13 +103,14 @@ export function stageEvidence(parts,f,audits){
     if(sent)lastInputStage=stage
     const audit=audits?.get(stage),link=compare?row?.metrics?.link?.verified===true:null
     const completed=arrived&&row.reason==="complete"&&sent===seen
-    const visual=completed&&goal&&row.outcome?.visual===true&&link!==false&&!audit?.conflict
+    const resultCheck=resultContract(part.program)
+    const conditionObserved=completed&&goal&&row.outcome?.visual===true&&link!==false&&!audit?.conflict
+    const visual=conditionObserved&&(!sent||!resultCheck.needsResultSignal)
     if(visual)visualStages++
     else if(firstUnverified===null)firstUnverified=stage
     if(link)checkedLinks++
-    const resultCheck=resultContract(part.program)
-    return {stage,view:part.view??null,sourceIndex:part.slot??null,sent,seen,goal,link,visual,resultCheck,
-      resultSignalObserved:visual&&resultCheck.level==="distinct-signal",
+    return {stage,view:part.view??null,sourceIndex:part.slot??null,sent,seen,goal,link,visual,conditionObserved,resultCheck,
+      resultSignalObserved:visual&&resultCheck.level==="distinct-signal"&&!resultCheck.entryOnly,
       phase:!arrived?"not-started":completed?"complete":sent!==seen?"pending":row.reason,
       ...(audit?{audit}:{})}
   })
@@ -115,8 +120,12 @@ export function stageEvidence(parts,f,audits){
     const part=parts[row.stage-1],prior=stages[row.stage-2]
     if(row.stage>ledger.stage||!prior||(!part.carry?.length&&!part.program.compare))continue
     const root=prior.reviewFrom??(prior.audit?.conflict||prior.link===false||prior.sent!==prior.seen||
-      prior.sent&&!prior.visual?prior.stage:null)
-    if(root){row.reviewFrom=root;row.resultSignalObserved=false}
+      prior.sent&&!prior.resultSignalObserved?prior.stage:null)
+    if(root){
+      if(row.visual)visualStages--
+      firstUnverified=Math.min(firstUnverified??row.stage,row.stage)
+      row.reviewFrom=root;row.resultSignalObserved=row.visual=false
+    }
   }
   // Group unresolved facts by stage, never by window label alone: two visits
   // to one application may refer to different records. This is not a replay list.
@@ -130,6 +139,7 @@ export function stageEvidence(parts,f,audits){
     if(row.reviewFrom)issues.push("recheck-upstream")
     if(row.sent&&(!row.goal||!row.visual))issues.push("no-visual-proof")
     if(row.sent&&row.resultCheck.needsResultSignal)issues.push("inspect-result-signal")
+    if(row.sent&&row.resultCheck.entryOnly)issues.push("back-at-entry")
     if(row.sent)issues.push("check-business-receipt")
     if(issues.length)review.push({stage:row.stage,view:row.view,sourceIndex:row.sourceIndex,issues,
       previousStage:row.link===false&&row.stage>1?row.stage-1:null,reviewFrom:row.reviewFrom??null,
@@ -137,7 +147,7 @@ export function stageEvidence(parts,f,audits){
   }
   review.sort((a,b)=>Number(b.issues.includes("check-original"))-Number(a.issues.includes("check-original"))||
     Number(b.issues.includes("audit-conflict"))-Number(a.issues.includes("audit-conflict"))||a.stage-b.stage)
-  const resultReview=stages.filter(r=>r.sent&&!r.resultSignalObserved).map(r=>r.stage)
+  const resultReview=stages.filter(r=>r.reviewFrom||r.sent&&!r.resultSignalObserved).map(r=>r.stage)
   const recheck=recoveryHint(f,stages,lastInputStage,firstUnverified)
   if(f.reason==="complete"&&!f.pending&&resultReview.length&&!stages.some(s=>s.audit?.conflict)){
     recheck.action="inspect-result-signal";recheck.inspectStages=resultReview
