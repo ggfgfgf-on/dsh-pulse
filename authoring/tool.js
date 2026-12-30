@@ -223,7 +223,8 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
           return await tasks.invoke(request,owned,stop)
         }
         if (kind==="sense") {
-          if(["fuse","simulateStep","environmentPropose","environmentRead"].includes(request.action)){
+          if(request.action==="fuse"||request.action==="simulateStep"||
+             typeof request.action==="string"&&request.action.startsWith("environment")&&!["environmentPlan","environmentStatus"].includes(request.action)){
             if(evaluating.has(agent))throw Error("当前观察或仿真仍在处理。")
             evaluating.set(agent,controller)
           }

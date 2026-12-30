@@ -1,4 +1,8 @@
-# Pulse 0.3.0 Beta 141 · Windows x64
+# Pulse for Windows x64 · 版本与安装
+
+## B142 主分支
+
+源码版本 `0.3.0-beta.142`。合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMODAL.zh.md)。以下公开安装包及校验示例属于 Beta 141，不要用其校验值检查 B142。
 
 **[Beta 141 · 预发布](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.141)**。下载安装包并对照发布页正文与配套校验文件中的 SHA-256。需要回退时保留 [Beta 140 修订 5](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.140-r5) 的独立目录。
 

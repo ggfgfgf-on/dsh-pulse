@@ -1,6 +1,117 @@
-# Pulse Beta 141｜多模态观察与非屏幕接入
+# Pulse Beta 142｜多模态观察与非屏幕接入
 
 [返回首页](README.md) · [窗口操作](GUIDE.zh.md) · [来源与时钟](SOURCES.zh.md) · [验收口径](VERIFY.zh.md)
+
+## B142｜通用环境闭环
+
+`pulse_sense` 区分三件事：离线推算、在已授权来源上读取和比较、由宿主逐步批准的内存状态变更。没有设备绑定时可以完整预检，不能凭预检结果宣布动作成功。
+
+### 先检查目标与资源
+
+例如两个字段，先满足 `mode` 的约束，再把 `level` 调整到目标。下面的请求只计算，不需要来源，不创建执行票据。
+
+```json
+{
+  "action": "environmentPlan",
+  "input": {
+    "contract": {
+      "kind": "simulation",
+      "label": "LevelDemo",
+      "maxReads": 24,
+      "fields": [
+        {
+          "name": "level",
+          "unit": "pct",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "mode",
+          "unit": "index",
+          "min": 0,
+          "max": 2
+        }
+      ],
+      "actions": [
+        {
+          "name": "adjust",
+          "field": "level",
+          "maxDelta": 10,
+          "tolerance": 0.5,
+          "confirmReads": 2,
+          "guards": [
+            {
+              "field": "mode",
+              "min": 1,
+              "max": 2
+            }
+          ]
+        },
+        {
+          "name": "select",
+          "field": "mode",
+          "maxDelta": 1,
+          "tolerance": 0
+        }
+      ]
+    },
+    "goals": [
+      {
+        "action": "adjust",
+        "unit": "pct",
+        "value": 25
+      },
+      {
+        "action": "select",
+        "unit": "index",
+        "value": 1
+      }
+    ],
+    "initial": [
+      {
+        "name": "level",
+        "unit": "pct",
+        "value": 0
+      },
+      {
+        "name": "mode",
+        "unit": "index",
+        "value": 0
+      }
+    ],
+    "order": "guards",
+    "maxSteps": 6
+  }
+}
+```
+
+上例按条件顺序得到 `sequence:[2,1]`，预测 4 步：`mode:1`，然后 `level:10 → 20 → 25`。按每步 2 次稳定读、更新前后各 1 次新读计，最少 16 次读取。使用默认 `order:"listed"` 时不会擅自换序，第一项目标会因 `guard` 被拒绝。`order:"guards"` 才会在待处理目标中依次选择第一个条件满足的目标；不能解决的依赖返回 `blocked-dependencies`，不会生成额外目标来解锁。
+
+- 目标 1–8 项，每项对应不同字段；同一字段的中间值由单步最大变化量拆分。`maxSteps` 1–12，实际能力还受宿主步数上限、时效和原剩余读取额度约束。检查每步及最终全部守卫。
+- `initial` 是离线假设，不是实测。省略它只检查配置；绑定实际来源后，规划使用新读数。`observed:false` 和 `predictionOnly:true` 不能用于提交。
+- `environmentStatus` 使用 `source` 查看当前绑定内的短期历史、预算、未决和复核状态；不返回可再次派发的草稿。
+
+### 实体来源只读
+
+`environmentRead` 可加 `input:{horizonMs:20}`。同一授权下保留最近三张合格读数；用前两次的变化率预测第三次，返回与第三次实测的误差，再按最近变化率估计短时趋势。数据过期、观测不足、间隔失衡或预测超出时间跨度时不估计；越界或转向的字段不输出预测值。这是有限区间的数值估计，未建立真实动力学或因果关系。
+
+`environmentRoute` 传 `source` 和 `input:{goals,order?,maxSteps?}`。实体来源只生成建议，有足够读数时附带一次性 `continueFrom`。用 `environmentCompare` 和原 `source,continueFrom` 重新观察第一步涉及的字段、其他字段和守卫，区分未变化、偏差、反向、超出目标和旁路变化。不能从一次变化推断是本次建议导致。实体来源不能取得 `proposal`，也不能注册写入回调。
+
+### 受控内存闭环
+
+宿主显式使用 `createSimulation({contract,initial,approve,signal,maxSteps:6,memoryKey:"level-v1",response:{adjust:0.8}})`。`initial` 是字段名到初值的映射；`response` 可选，为每个动作指定 0.25–1 的实际响应比例，未指定为 1。`memoryKey` 由宿主控制，相同含义和模拟器版本才应复用。默认最多一步且不存储。旧 `environmentPropose` 仍是直接设值的单步通道，不会打开多步能力。
+
+1. `environmentRoute` 取得预测和**下一步** `proposal`，只有当前草稿可用。
+2. `simulateStep` 带原 `source,proposal`。每一步单独请求宿主核对，核对后重新读取全部字段，变化、拒绝、超期或中断都不能沿用原批准。只更新内存中的一个字段，随后读回。
+3. `comparison` 报告预测、实际、误差和目标剩余量。`deviation` 表示观察到有界同向偏差，只能基于新读数重新规划；`step-verified` 表示已核对一次进展；`simulationVerified:true` 仅表示所有目标同时达到容差且满足守卫。
+4. 有有效 `continueFrom` 时，`environmentNext` 带 `source,continueFrom` 再读并只生成下一份草稿。无进展、意外方向、其他字段异常、读取或步数不足会停止；没有循环派发。用户改口、额外读取或授权撤销使旧草稿和继续标识失效。
+5. 若更新后回读中断且 `environmentStatus.canReconcile` 为真，用 `environmentReconcile` 和原 `source` 只读核对原结果，不能重复上一步。来源到期后不恢复授权、票据或任务。
+
+### 经验边界
+
+只有宿主提供了 `memoryKey` 且整个内存任务核验成功时，显式调用 `environmentLearn` 才会保存按动作区分的有界响应系数。`environmentMemory` 可查询，`clear:true` 清除同一分区。新绑定主动设置 `useExperience:true` 后，才将这些系数用于预测。分区按工作区、宿主键、字段定义和动作约束隔离，最多保留相当于 64 个样本的权重；不会持久化原读数、目标、来源标识、动作序列或批准。授权内的新读数优先于历史。没有可用经验时返回 `no-experience`。
+
+当前不包括物理控制、真实硬件在环、三维动力学或通用世界模型。
 
 ## B141 时间戳检查
 
@@ -92,6 +203,6 @@ const grant = await service.offerFeatures(agent, {contract, signal, valid,
 
 `list.environments` 列出短期绑定。`environmentRead` 使用 `source` 读取；`environmentPropose` 使用 `source` 和 `input:{action,unit,value}`，按新值检查最大变化和 `guards:[{field,min,max}]`。真实设备最多返回观察与建议，不能得到仿真票据。`environmentStatus` 是历史查询，不取新值。
 
-仅宿主可从 `dsh-pulse/environment` 导入 `createSimulation({contract,initial,approve,signal})`，使用 `kind:"simulation"`，`initial` 为字段名到初值的映射。把返回的对象原样交给 `offerEnvironment`，一个对象只绑定一次。`simulateStep` 需要最新 `source` 与 `proposal`。宿主的 `approve` 必须让所有者核对并明确返回 true，随后重新取值、核对守卫，仅更新内部 Map 中的一个数并再次读回。至少需要三次读数额度。单个绑定至多一次变更，草稿最长 10 秒，新指令、再次取值或撤销使旧草稿失效。`simulationVerified` 只说明内存状态，`physicalDispatch` 永远为 false。
+仅宿主可从 `dsh-pulse/environment` 导入 `createSimulation({contract,initial,approve,signal})`，使用 `kind:"simulation"`，`initial` 为字段名到初值的映射。把返回的对象原样交给 `offerEnvironment`，一个对象只绑定一次。`simulateStep` 需要最新 `source` 与 `proposal`。宿主的 `approve` 必须让所有者核对并明确返回 true，随后重新取值、核对守卫，仅更新内部 Map 中的一个数并再次读回。至少需要三次读数额度。旧单步接口每个绑定至多一次变更；多步接口需宿主另设上限并每次批准。草稿最长 10 秒，新指令、再次取值或撤销使旧草稿失效。`simulationVerified` 只说明内存状态，`physicalDispatch` 永远为 false。
 
 这不是机器人控制器或物理仿真。深度、位姿、力反馈、驱动、独立急停与硬件在环均须另行设计及验证。软件的超时或停止不能替代设备安全控制。

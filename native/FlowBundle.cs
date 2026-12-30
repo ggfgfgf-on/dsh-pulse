@@ -126,7 +126,7 @@ static partial class FlowStore {
         if(selected.Length<1||selected.Length>BundleLimit||selected.Any(s=>!s.Valid)||
            selected.Select(x=>x.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=selected.Length)throw new InvalidDataException();
         var path=SetPath(file,true);
-        var index=new SetIndex{Batch=Guid.NewGuid().ToString("N"),Format=1,Producer="beta.141",
+        var index=new SetIndex{Batch=Guid.NewGuid().ToString("N"),Format=1,Producer="beta.142",
             Created=DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss",System.Globalization.CultureInfo.InvariantCulture)+" UTC",Entries=new PartInfo[selected.Length]};
         var bodies=new List<byte[]>();
         using(Lock()){

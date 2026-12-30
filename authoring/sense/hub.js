@@ -2,7 +2,7 @@ import {createHash} from "node:crypto"
 import {AudioRoutes} from "./classify.js"
 import {planFusion,requested,EvidenceJournal} from "./fusion.js"
 import {evaluateGrant} from "./assess.js"
-import {planEnvironment,Environments} from "./environment.js"
+import {preflightEnvironment,Environments} from "./environment.js"
 import {Native,pinEndpoint} from "./native.js"
 import {liveFeed,parseListen} from "./live.js"
 import {replay,request} from "./timeline.js"
@@ -19,9 +19,11 @@ import {HistoryStore} from "./history.js"
 import {samplingCatalog} from "./advisors.js"
 
 const guide=[
-  "simulateStep needs source and proposal. Only a host-created in-memory simulator with explicit owner review can update one scalar once. A new read invalidates the draft. Never dispatches physical actions.",
-  "Environment actions may require confirmReads:1..4 identical independent readings in the freshness window. list.environments is host-provided. environmentRead takes source. environmentPropose takes source and input:{action,unit,value}; a device is always observation only. environmentStatus is historical.",
-  "environmentPlan takes input:{contract:{kind:device|simulation,label,fields:[{name,unit,min,max}],actions?:[{name,field,maxDelta,tolerance,guards?:[{field,min,max}]}]},goal?:{action,unit,value}}. Validates units and ranges only. No sensor or actuator access.",
+  "environmentPlan checks input:{contract,goal} or {contract,goals,initial?,maxSteps?,order?:listed|guards} offline. goals: 1..8 unique target fields via {action,unit,value}. initial is an optional list of {name,unit,value}.",
+  "environmentRead observes a host-bound source. Optional input:{horizonMs} uses three recent device observations for a held-out error and a bounded trend, never an action. environmentPropose takes source and input:{action,unit,value}. Devices are always read-only. No physical actions or authority.",
+  "environmentRoute: source and input:{goals,maxSteps?:1..12,order?:listed|guards,useExperience?:true}. Devices: compare the next prediction with new readings via environmentCompare + source + continueFrom; no approval, no causal claims.",
+  "Simulation only: simulateStep with source and latest proposal requests owner review for ONE update. environmentNext with source and continueFrom reads again and issues a new draft only. If status.canReconcile, environmentReconcile reads the outstanding result only; never repeat an update.",
+  "environmentStatus shows a bounded history. environmentLearn saves response coefficients of a verified host-opted-in simulation. environmentMemory reads these for the same scope, or clear:true removes them. Neither stores raw readings, routes or permissions.",
   "fusionStatus returns up to 8 verdicts from the last 30 seconds, never live evidence. clear:true removes them.",
   "input.minSpanMs:0..2000 requires a minimum observed span on each channel when confirmations>=2. input.confirmations:1..5 requires distinct advances of ALL selected channels in this one grant. One veto latches. A later sample needs a new grant.",
   "input.panel:{count:1..8,minPerChannel?:1..8,minGroups?:1..8,timeoutMs?:10..250,maxUnits?:0..8000} requests already granted advisors only. Each selected channel needs minPerChannel members and optionally minGroups explicitly declared groups. All must support an existing local match. No provider routing or raw audio is implied.",
@@ -51,12 +53,12 @@ const guide=[
 
 export function senseTool(execute){
   return {name:"pulse_sense",host:"independent",timeoutMs:16000,
-    description:"先 list。planFusion 预检文字、画面、声音；fuse 用一次授权融合判定，可选已登记评估器。fusionStatus 只读历史。environmentPlan 做范围检查，environmentRead 只读设备，environmentPropose 生成建议，simulateStep 限宿主审核的内存仿真。sample、align、replay、plan、planLive、forecast 等不授予操作权限。",
+    description:"先 list。planFusion、fuse 核对声画和文字。environmentPlan 预检，environmentRoute 预测多步，environmentCompare 只读比较。实体不派发；simulateStep 限逐步审核的内存仿真，environmentNext 只出新草稿。environmentReconcile 只查未决结果。environmentLearn 和 environmentMemory 仅保存与读取核验后的仿真系数。",
     parameters:{type:"object",additionalProperties:false,required:["action"],properties:{
-      action:{type:"string",enum:["list","planFusion","fuse","fusionStatus","environmentPlan","environmentRead","environmentPropose","environmentStatus","simulateStep","sample","align","replay","speak","plan","planLive","forecast"]},source:{type:"string"},
+      action:{type:"string",enum:["list","planFusion","fuse","fusionStatus","environmentPlan","environmentRead","environmentPropose","environmentStatus","environmentRoute","environmentNext","environmentReconcile","environmentCompare","environmentLearn","environmentMemory","simulateStep","sample","align","replay","speak","plan","planLive","forecast"]},source:{type:"string"},
       mode:{type:"string",enum:["once","event","window"]},durationMs:{type:"integer"},
       channels:{type:"array",items:{type:"string",enum:["text","vision","structure","audio"]}},
-      continueFrom:{type:"string",description:"Last one-use planLive proposal id. Still requires a new grant."},input:{type:"object"},target:{type:"object",description:"Stable structure+text target: {role,label,state?,key?,instance?}. No actions."},policy:{type:"string",enum:["fixed","auto","discover","predict"]},
+      continueFrom:{type:"string",description:"One-use planLive id or environment comparison/continuation handle. Never a dispatch permission."},input:{type:"object"},target:{type:"object",description:"Stable structure+text target: {role,label,state?,key?,instance?}. No actions."},policy:{type:"string",enum:["fixed","auto","discover","predict"]},
       cues:{type:"array",maxItems:8,minItems:1,description:"Optional recorded sound patterns for an audio window. No actions or identity.",
         items:{type:"object",additionalProperties:false,required:["label","tones"],properties:{label:{type:"string"},gapMs:{type:"integer",minimum:35,maximum:1200},
           tones:{type:"array",minItems:1,maxItems:6,items:{type:"object",required:["hz","minMs","maxMs"],additionalProperties:false,
@@ -71,7 +73,7 @@ export class Senses {
   native=new Native()
   routes=new AudioRoutes()
   journal=new EvidenceJournal()
-  environments=new Environments()
+  environments
   voice=new WeakMap()
   plans=new LivePlans()
   webSteps=new WebSteps()
@@ -130,12 +132,13 @@ export class Senses {
   running=0
   readers=new ReaderRegistry()
   constructor(feeds,ctx,inbox,panelClock){
+    this.environments=new Environments(ctx?.storageDomain)
     this.feeds=feeds;this.ctx=ctx;this.history=new HistoryStore(ctx);this.verification=new Verification(ctx,this.readers)
     this.inbox=inbox;this.panelClock=panelClock
     if(inbox)this.readers.register(inbox.reader)
   }
   revoke(agent){this.environments.revoke(agent);this.journal.forget(agent);this.revokeLink(agent);this.receipts.revoke(agent);this.webSteps.revoke(agent);this.plans.revoke(agent);this.probes.revoke(agent);this.verification.revoke(agent);this.voice.delete(agent);this.granting.delete(agent)}
-  async close(){this.environments.close();for(const key of this.linkLeases.keys())this.revokeLink(key);this.webSteps.close();this.plans.close();this.probes.close();this.readers.close();this.routes.close();await Promise.all([this.native.close(),this.history.close()])}
+  async close(){const environments=this.environments.close();for(const key of this.linkLeases.keys())this.revokeLink(key);this.webSteps.close();this.plans.close();this.probes.close();this.readers.close();this.routes.close();await Promise.all([environments,this.native.close(),this.history.close()])}
   describe(agent){
     const v=this.voice.get(agent)
     const speech=v && !v.session.life.signal.aborted && v.session.bus.epoch===v.epoch && performance.now()<v.until
@@ -260,7 +263,7 @@ export class Senses {
     const parsed=request.safeParse(raw)
     if(!parsed.success)throw Error(`Invalid ${parsed.error.issues[0].path.join(".")||"input"}. Start with list.`)
     const args=parsed.data
-    if(args.action==="environmentPlan")return planEnvironment(args.input.contract,args.input.goal)
+    if(args.action==="environmentPlan")return preflightEnvironment(args.input)
     if(args.action==="fusionStatus"){
       if(args.clear)this.journal.forget(agent)
       return this.journal.read(agent,workspace)
@@ -289,8 +292,8 @@ export class Senses {
     if(this.running>=4)throw Error("Busy. Retry when a read completes.")
     this.running++
     try {
-      if(["environmentRead","environmentPropose","environmentStatus","simulateStep"].includes(args.action))return await this.environments.invoke(agent,workspace,args,signal,async()=>{
-        const current=await this.ctx.workspaceFiles.scopeOf(agent.id,signal)
+      if(args.action.startsWith("environment")||args.action==="simulateStep")return await this.environments.invoke(agent,workspace,args,signal,async active=>{
+        const current=await this.ctx.workspaceFiles.scopeOf(agent.id,active)
         if(current?.sessionId!==agent.id||current.workspaceRoot!==workspace||this.ctx.get("agents")?.get(agent.id)!==agent)
           throw Error("environment-workspace")
       })

@@ -112,6 +112,10 @@ async function openReadWindow({signal}) {
 
 [返回使用说明](GUIDE.zh.md) · [许可协议](LICENSE)
 
+## Beta 142
+
+环境接口以读数、建议、内存核对和真实业务结果分开记录。检查目标单位、范围、守卫依赖、预测越界、剩余步数和读数预算；未连接来源的 `environmentPlan` 不代表现场观测。`environmentCompare` 的结果不证明因果；`simulationVerified` 不表示设备执行。参见[环境说明](MULTIMODAL.zh.md)。
+
 ## Beta 141
 
 固定区域直供要同时保留原尺寸、审核矩形、原始建议坐标及实际取图大小。不同视口、局部和全幅读数分开报告。
