@@ -41,7 +41,7 @@ sealed partial class ProgramMachine {
             double t=.5*forecast*forecast;
             tx+=Math.Max(-8,Math.Min(8,p.AccelX*t));ty+=Math.Max(-8,Math.Min(8,p.AccelY*t));
         }
-        if(p.Confirm>0&&at-p.RecheckAt<=150){
+        if(p.Confirm>0&&at-p.RecheckAt<=Math.Min(ContinuityMs,Math.Max(150,Tick*2))){
             tx=.4*tx+.6*p.AwaitX;ty=.4*ty+.6*p.AwaitY;
         }
         double x=(hit.X-tx)*image.Width/1000,y=(hit.Y-ty)*image.Height/1000;
@@ -94,6 +94,7 @@ sealed partial class ProgramMachine {
         }
         return picks;
     }
+    int ContinuityMs {get{return Math.Min(Gap,Math.Min(480,Math.Max(180,2*Math.Max(Tick,spacing))));}}
     void StartAssociations(int at){
         foreach(var g in groups){
             Test();var r=g.Rows[0].Box;var data=g.Pixels;FastColors.Item[] unused;
@@ -104,6 +105,12 @@ sealed partial class ProgramMachine {
                 X=(r.Left*1000.0+(b.box[0]+b.box[2])*.5*r.Width)/image.Width,
                 Y=(r.Top*1000.0+(b.box[1]+b.box[3])*.5*r.Height)/image.Height,
                 W=(b.box[2]-b.box[0])*r.Width/1000.0,H=(b.box[3]-b.box[1])*r.Height/1000.0,Signature=b.detail+b.shade}).ToArray();
+            // A stalled source may skip an entire crossing. Never carry an
+            // actionable lock or velocity through a blind interval.
+            foreach(var p in g.Rows)if(p.Segment>0&&p.Miss==0&&at-p.LastHit>ContinuityMs){
+                p.LongGaps++;p.Occluded=true;p.Confirm=0;p.RecheckSignature=null;
+                p.Vx=p.Vy=p.AccelX=p.AccelY=p.Dx=p.Dy=0;
+            }
             int n=g.Rows.Count,m=candidates.Length;var costs=new double[n,m];
             for(int i=0;i<n;i++)for(int j=0;j<m;j++)costs[i,j]=Cost(g.Rows[i],candidates[j],at,m==1);
             double[] margins;var match=Assign(costs,out margins);
@@ -117,11 +124,11 @@ sealed partial class ProgramMachine {
                 // A merged blob must not inherit either identity solely by row order.
                 if(m<n)for(int j=0;j<n;j++)if(j!=i&&costs[j,k]<72&&costs[j,k]-score<25)margin=0;
                 if(margin<(p.Occluded?15:9)){Miss(p,"ambiguous");continue;}p.Margin=margin;
-                if(p.Segment!=0&&p.Miss>0){
+                if(p.Segment!=0&&(p.Miss>0||p.Occluded)){
                     double shift=Math.Abs(p.AwaitX-h.X)*image.Width/1000+Math.Abs(p.AwaitY-h.Y)*image.Height/1000;
                     p.RecoveryNeed=p.Occluded||at-p.LastHit>350?3:2;
                     double step=Math.Max(24,Math.Min(76,(at-p.RecheckAt)*.75));
-                    if(p.Confirm==0||at-p.RecheckAt>180||shift>step||AppearanceGap(p.RecheckSignature,h.Signature)>3)p.Confirm=1;
+                    if(p.Confirm==0||at-p.RecheckAt>ContinuityMs||shift>step||AppearanceGap(p.RecheckSignature,h.Signature)>3)p.Confirm=1;
                     else p.Confirm++;
                     p.RecheckAt=at;p.RecheckSignature=h.Signature;
                     p.AwaitX=h.X;p.AwaitY=h.Y;
@@ -150,7 +157,7 @@ sealed partial class ProgramMachine {
         foreach(var p in tracks)if(p.Found){
             if(p.Miss>0&&p.Segment!=0)p.Reacquired++;
             if(p.Miss>0||p.Segment==0){
-                p.Segment++;p.Jitter=0;p.Continued=1;
+                p.Segment++;p.Jitter=0;p.Continued=1;p.LockStreak=0;
                 p.Appearance=p.NextSignature;p.BaseW=p.NextW;p.BaseH=p.NextH;
             }else{
                 p.Continued++;double dt=Math.Min(.13,Math.Max(0,Now-p.LastHit)/1000.0);

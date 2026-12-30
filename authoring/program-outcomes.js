@@ -44,6 +44,38 @@ export function reviseSeries(r,stages,scene){
     deferred:info.remaining.slice(stages.length).map(s=>s.stage),prior:info.attempt,completed:info.completed}
 }
 
+// A saved label alone is ambiguous inside a branch, loop or function.
+// Only cut a straight-line program at the exact native yield location.
+export function remainingDraft(r,scene,check){
+  const no=reason=>({ok:false,reason,authorized:false,dispatched:false})
+  const state=recoveryState(r),f=r.report
+  if(!state.canRevise)return no(state.blocked)
+  const part=r.parts[state.ledger.stage-1],old=part.program
+  if(!scene?.available||scene.link!==r.lease||scene.view(part.view)?.tag!==part.tag)return no("refresh-source")
+  const cut=yieldSuffix(old,f,state.ledger,check)
+  if(!cut.ok)return cut
+  const change=planRepair(r,cut.program)
+  return {...cut,stage:state.ledger.stage,view:part.view,change,
+    laterStages:r.parts.length-state.ledger.stage,needsNewFrame:true,next:"repair",
+    notice:"只包含当前段未执行的后缀。请核对入口和目标，用原窗口新图预检并重新送审。后续段需另行安排。"}
+}
+
+export function yieldSuffix(old,f,ledger,check){
+  const no=reason=>({ok:false,reason,authorized:false,dispatched:false})
+  if(f.reason!=="yield"||!f.point||f.point.label!==f.stopped)return no("need-explicit-yield")
+  const at=old.code.findIndex((cmd,i)=>cmd[0]==="yield"&&cmd[1]===f.point.label&&f.where==="code."+(i+1))
+  if(at<0||Object.keys(old.fn??{}).length||Object.keys(old.on??{}).length||
+      old.code.some(cmd=>["while","if","call","pursue","halt"].includes(cmd[0])))return no("manual-control-flow")
+  const prefix=old.code.slice(0,at),code=old.code.slice(at+1)
+  if(!code.length||prefix.some(cmd=>cmd[0]==="yield")||prefix.filter(cmd=>cmd[0]==="send").length!==ledger.used)return no("check-cut")
+  const sends=code.filter(cmd=>cmd[0]==="send").length
+  if(sends>ledger.available)return no("insufficient-budget")
+  const program={...old,limit:sends,code}
+  const valid=check([{program}],f.point.memory)
+  if(!valid.ok)return {...no("check-remainder"),issues:valid.issues}
+  return {ok:true,cutAfter:at+1,program,authorized:false,dispatched:false}
+}
+
 export function auditSpec(p){
   if(!p.finish||Object.values(p.watch).some(a=>a[0]==="sound"))throw Error("复看需要已声明的纯画面 finish 目标。")
   const wanted=new Set([p.finish[0],p.guard,...(p.also??[]).map(x=>x[0]),...(p.veto??[])])

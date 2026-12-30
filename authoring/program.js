@@ -6,7 +6,7 @@ import {BrowserPorts} from "./program-ports.js"
 import {planRepair,stableProgram,explainEffects,recoveryState,stageLedger,stageEvidence} from "./program-recovery.js"
 import {analyzeExperience,taskShape,rankTemplates,rebind} from "./program-experience.js"
 import {Routines} from "./program-routines.js"
-import {handoff,reviseSeries,auditSpec} from "./program-outcomes.js"
+import {handoff,reviseSeries,auditSpec,remainingDraft} from "./program-outcomes.js"
 import {cadenceCoach} from "./program-cadence.js"
 import {FrameRuns,fitFrameArea} from "./program-frames.js"
 import {reviewCode,explainRun} from "./program-analysis.js"
@@ -45,7 +45,15 @@ const dimension=max=>z.number().int().min(20).max(max)
 const frameSize=z.strictObject({width:dimension(1280),height:dimension(900)})
 const feedArea=frameSize.extend({x:z.number().int().min(0).max(1279),y:z.number().int().min(0).max(899),
   fullWidth:dimension(1280),fullHeight:dimension(900)})
+const statePlan=spec.pick({zones:true,watch:true,anchor:true,ms:true,limit:true,tick:true,gap:true,
+  profile:true,strategy:true,entry:true,guard:true,veto:true,finish:true,also:true,proof:true}).extend({
+  anchor:key,finish:spec.shape.finish.unwrap(),limit:z.number().int().min(1).max(6),
+  decisionMs:z.number().int().min(40).max(programNumber),stableMs:z.number().int().min(20).max(programNumber),
+  branches:z.array(z.strictObject({when:key,zone:key,
+    ack:z.tuple([key,z.number().int().min(0).max(1),z.number().int().min(1).max(programNumber),z.number().int().min(0).max(programNumber)])})).min(1).max(6)
+})
 const req=z.discriminatedUnion("action",[
+  z.strictObject({action:z.literal("compose"),scene:statePlan}),
   z.strictObject({action:z.literal("routes"),query:title.optional()}),
   z.strictObject({action:z.literal("saveRoute"),attempt:uuid,id:key,base:z.union([uuid,z.literal("new")])}),
   z.strictObject({action:z.literal("readRoute"),id:key,previous:z.literal(true).optional()}),
@@ -67,7 +75,7 @@ const req=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("series"),title,stages:sequence}),
   z.strictObject({action:z.literal("diagnose"),attempt:uuid,picture:z.literal(true).optional()}),
   z.strictObject({action:z.literal("context"),clear:z.literal(true).optional()}),
-  z.strictObject({action:z.literal("handoff"),attempt:uuid}),
+  z.strictObject({action:z.literal("handoff"),attempt:uuid,preview:z.literal(true).optional()}),
   z.strictObject({action:z.literal("audit"),attempt:uuid,stage:z.number().int().min(1).optional()}),
   z.strictObject({action:z.literal("replan"),attempt:uuid,title,stages:sequence}),
   z.strictObject({action:z.literal("repair"),attempt:uuid,title,...single}),
@@ -90,6 +98,7 @@ const req=z.discriminatedUnion("action",[
     sensors:z.record(key,z.array(z.unknown()).min(2).max(6)).optional(),preview:z.literal(true).optional()})
 ])
 const guide={
+  compose:"compose 仅生成单段草稿。scene 包含 zones、watch、anchor、limit、finish、decisionMs、stableMs、branches，另可指定 entry、guard、veto、also、proof、ms、tick、gap、profile、strategy。每个分支 {when:颜色信号,zone:固定区域,ack:[反馈信号,0或1,超时,稳定毫秒]}。先检查终态，唯一稳定才选分支；每个分支最多点一次。状态分支不自动截取余项。成功返回 program；仍须用当前实际画面核对并另行送审。",
   browser:"sources.pages 来自受信 Host 的短期授权。remainingImages 是交给模型的标定图额度，运行中内部观察不扣该额度。stream 支持续帧，streamReview 允许使用观察返回后才开始采集的独立整帧作复看，lookahead 支持预取，region 支持局部复看，pairedReview 仅表示提供方可复用符合条件的独立第二帧。pageFrame 带 source 读取最新局部 PNG，用 pageRun + title + pages:[{source,frame,program,carry?}] 请求提供方核对，按 pageStatus/pageStop 查询或停止。requiresReview 为真时，先按 reviewSources 找原提供方逐项核实；没有回执不能重发。页面来源与窗口仅能选一种；空目录不能自动获得浏览器权限。",
   localFrames:"可选：check 和 beginFrames 同传原图 frameSize:{width,height}，最大 1280×900。固定区域单段可得 feedArea。每次 feed 按原像素取该矩形的新 PNG，回传同一 feedArea。建议已换回原图坐标，不要再次加偏移。缩放、窗口或原图尺寸变化须停止并重标。动态坐标及全图重找使用完整供图。",
   external:"外部纯画面：beginFrames 传单段 program；每次 feed 带上次的 attempt、turn、token 和调用方自己的新 png。review-suggestion 为候选 tap/move，replyWithinMs 是生成响应时本轮应答剩余毫秒，需扣除传输及核对时间，超时不派发。只有外部通道实际执行后才以 applied:true 交下一帧；否则 endFrames。原号可查 proposed（已建议）、applied（调用方报告已派发）、seen（观察到反馈）。中断后先核对原结果，不能把计数当成授权或业务回执。",
@@ -112,7 +121,7 @@ const guide={
     "[if,条件,块,可选否则块]；[while,条件,块]；[call,函数名] 共用变量。on 只用 set/push/clear/if/halt，含反馈帧。point,名 存数值；yield,名 存后交回；halt,名 停止。",
     "[send,动作,区,可选x,y] 后须紧接 [ack,信号名,0或1,超时,可选稳定毫秒]，要求新帧跳变或 diff 变为1，超时不重发。tap/move 可动态定位；drag 用第4项指定终点区；wheelUp/Down、Arrow方向、PageUp/Down、Home、End、Space、标准编辑框 Ctrl+A/Home/End。"],
   expressions:"数字或变量名；[运算符,左,右] + - * / % min max == != < <= > >= && ||；一元 ! abs floor round len；[at,数组名,零起索引]。内置 ms frames sent seen gap cost。256条；连续无新观察最多15万步，正常观察不按固定帧数截断。数组96项、总256项。",
-  relations:"[distance,目标A,目标B] 当前同帧确认的像素距离，缺失为 -1；[closing,A,B] 同一段内逐帧接近量，缺失或断段为 0。最多 16 对，历史见 report.environment。",
+  relations:"[distance,目标A,目标B] 当前同帧确认的像素距离，缺失为 -1；[closing,A,B] 同一段内逐帧接近量，缺失或断段为 0。[joint,A,B] 当前连续共同确认帧数，少于 2 时不要推断运动；trendAvailable 表示有连续证据，不证明身份；track.streak 为连续锁定帧数，失锁清零。最多 16 对，历史见 report.environment。",
   continuity:"信号可读 .recent（近 8 帧实见次数）、.changes、.visibleMs、.sinceSeen（未见过为 -1），跟踪另有 .jitter（像素）。历史值只作判断。",
   objective:"主程序仅 [pursue,[[颜色名,函数名],…],超时,稳定毫秒] 一条；函数只含单个固定区域 tap 和紧随的 ack。每分支至多一次，当前状态唯一且稳定才执行，终态优先，需稳定颜色 finish。供图模式不支持。",
   resolve:"[resolve,结果变量,[主信号,备用信号,…],限时,可选连续帧数]。只选择持续唯一的当前图案、颜色或跟踪信号，冲突先等，超时写 0 并使该帧失去输入资格。",
@@ -120,7 +129,7 @@ const guide={
   observation:"[observe,次数变量,视觉信号名,观察毫秒,可选稳定毫秒] 统计连续成立的片段（含起始段）；中途不确定不当作重新出现。结束后只保留计数，需要操作时必须先重新取图。",
   branch:"[choose,变量,[信号A,信号B,…],超时,稳定毫秒] 在 2–6 个互斥信号中等唯一成立者，写 1 起序号。冲突停止，超时写 0，旧帧不能输入；用 if 分支或 yield 交回模型。",
   outcome:"finish 后可选 proof:[额外读数1–5,间隔20–500毫秒]。handoff 带 attempt 查原任务已完成与待处理范围；audit 带 attempt 和可选 stage 额外复读两帧，不代替业务回执。replan 带 attempt/title/stages，仅改第一未完成段，后段重绑，预检后 submitRepair 一次送审。",
-  replan:"diagnose + attempt + picture:true 获取新图及失败位置。repair + attempt/title/frame/program 仅预检剩余项。submitRepair + attempt/repairId 一次送审。veto 为最多 6 个否决信号名，also 为 finish 附加最多 5 组 [信号名,0或1]，同一窗口连续满足才推进。",
+  replan:"handoff + attempt + preview:true 只对明确顶层 yield 的直线程序尝试生成当前段余项；不会续跑。核对入口及终态后用原窗口新帧 repair。diagnose + attempt + picture:true 获取新图及失败位置。repair + attempt/title/frame/program 仅预检剩余项。submitRepair + attempt/repairId 一次送审。veto 为最多 6 个否决信号名，also 为 finish 附加最多 5 组 [信号名,0或1]，同一窗口连续满足才推进。",
   routes:"learn 可提取已核对的多段路线；saveRoute 传 attempt、id、base（初次 new）。routes 查工作区，readRoute 取 tag。bindRoute 带 id/base/title/bindings，每段按角色重绑 view/frame/zones，可补 init/sensors；submitRoute 按 routeId 限时送审。removeRoute/rollbackRoute 传 id/base。",
   coaching:"最近执行停止后可查 diagnose.recentStop，原调速样本清空。learn 的 cadence 为当前窗口近期的实测节奏。显式 reuse + tune:true 才可对合格的只读 monitor 放慢采样，最多为原间隔两倍，仍需重新绑定与核对。context clear 清除本会话经验。",
   templates:"match + query + 可选 signals（信号种类）检索当前工作区已保存模板。reuse 需完整 zones，sensors 仅可替换原区颜色或跟踪定义，有起点的 track 必须重新选点，preview:true 只预检。",
@@ -140,6 +149,66 @@ function bounded(program){
   if(Buffer.byteLength(source)>24000)throw Error("程序超过 24 KB，请分段。")
   return source
 }
+// Compile only the reviewed visual grammar. No tool dispatch, source discovery
+// or inference of extra clicks from a goal description takes place here.
+export function composeProgram(input){
+  const result={native:false,authorized:false,dispatched:false}
+  const parsed=statePlan.safeParse(input)
+  if(!parsed.success)return {...result,ok:false,issues:parsed.error.issues.slice(0,8).map(e=>({where:e.path.join("."),reason:e.message}))}
+  const {branches,decisionMs,stableMs,...base}=parsed.data
+  const issues=[],fn={},routes=[],signals=new Set(),centers=new Set()
+  const signature=k=>{
+    const [,zone,shade,ratio,tolerance=32]=base.watch[k]
+    return stableProgram([base.zones[typeof zone==="string"?zone:""],typeof shade==="string"?shade.toUpperCase():null,ratio,tolerance])
+  }
+  const problem=(where,reason)=>{if(issues.length<8)issues.push({where,reason})}
+  const goals=[base.finish,...(base.also??[])]
+  const color=k=>Object.hasOwn(base.watch,k)&&base.watch[k][0]==="color"
+  if(base.limit>branches.length)problem("limit","额度不能大于分支数；每个状态最多使用一次。")
+  if(Object.values(base.watch).some(spec=>spec[0]!=="color"))problem("watch","状态草稿只使用颜色信号。其他探针请直接编写程序。")
+  const guards=[...(base.guard?[[base.guard,1]]:[]),...(base.veto??[]).map(k=>[k,0])]
+  const conflicts=claims=>{
+    const known=new Map()
+    for(const [k,state] of claims){
+      if(!color(k))continue
+      const probe=signature(k)
+      if(known.has(probe)&&known.get(probe)!==state)return true
+      known.set(probe,state)
+    }
+    return false
+  }
+  if(conflicts([...guards,...goals]))problem("finish","结束条件与守卫或其他目标互相矛盾。")
+  if(base.entry&&conflicts([...guards,base.entry]))problem("entry","入口与守卫或否决条件互相矛盾。")
+  for(const [i,{when,zone,ack}] of branches.entries()){
+    const at="branches."+i,key="path"+(i+1),box=base.zones[zone]
+    if(!color(when)||!color(ack[0]))problem(at,"触发和回执须引用已定义的颜色信号。")
+    if(!Object.hasOwn(base.zones,zone)||!Array.isArray(box))problem(at+".zone","先为此分支标定点击区域。")
+    else {
+      const center=(box[0]+box[2])+":"+(box[1]+box[3])
+      if(centers.has(center))problem(at+".zone","两个分支指向同一中心，请分别核对目标。")
+      centers.add(center)
+    }
+    if(conflicts([...guards,[when,1]])||conflicts([...guards,[ack[0],1-ack[1]]])||conflicts([...guards,ack]))
+      problem(at,"触发状态、反馈跳变与守卫或否决条件冲突。")
+    if(color(when)&&color(ack[0])){
+      const trigger=signature(when)
+      if(signals.has(trigger))problem(at+".when","多个分支使用相同的颜色条件，无法唯一选择。")
+      signals.add(trigger)
+      if(trigger===signature(ack[0])&&ack[1]===1)problem(at+".ack","反馈在点击前已成立，需指定点击后才出现的变化。")
+    }
+    if(color(when)&&goals.every(([k,v])=>color(k)&&signature(k)===signature(when)&&v===1))problem(at+".when","该状态已经满足终态，不会执行这个分支。")
+    fn[key]=[["send","tap",zone],["ack",...ack]];routes.push([when,key])
+  }
+  if(issues.length)return {...result,ok:false,issues}
+  const program={...base,fn,code:[["pursue",routes,decisionMs,stableMs]]}
+  let analysis
+  try{analysis=checkPrograms([{program}])}catch{return {...result,ok:false,issues:[{where:"scene",reason:"草稿无法预检，请检查信号和规模。"}]}}
+  if(!analysis.ok)return {...analysis,...result}
+  const [check]=analysis.checks
+  return {...result,ok:true,program,budget:check.budget,branches:check.branches,notes:check.notes,
+    next:"check",notice:"仅生成草稿，未获取窗口或输入权限。用新图核对每个分支、反馈和终态。"}
+}
+
 export function checkPrograms(items,checkpoint){
   const checks=[];let totalMs=0,totalInputs=0
   if(!items.length)throw Error("程序至少需要一段。")
@@ -158,7 +227,10 @@ export function checkPrograms(items,checkpoint){
       test.budget=programBudget(p)
       test.actions=explainEffects(p)
       if(p.code[0][0]==="pursue")test.branches=p.code[0][1].map(([when,fn])=>({when,zone:p.fn[fn][0][2],ack:p.fn[fn][1].slice(1),maxUses:1}))
-      const extra=reviewCode(p,known);test.issues.push(...extra.issues);test.notes=extra.notes;test.effects=extra.effects;test.checkpointKeys=extra.checkpointKeys
+      const types=i?checks[i-1].checkpointTypes:Object.fromEntries(Object.entries(checkpoint??{}).map(([k,v])=>[k,Array.isArray(v)?"array":"number"]))
+      const extra=reviewCode(p,known,types);test.issues.push(...extra.issues);test.notes=extra.notes
+      test.effects=extra.effects;test.checkpointKeys=extra.checkpointKeys;test.checkpointTypes=extra.checkpointTypes
+      if(i&&carry.length)test.imports=Object.fromEntries(carry.map(k=>[k,types[k]]))
     }
     if(p.compare){
       const pairs=p.compare.pairs??[p.compare],prior=items[i-1]?.program
@@ -329,11 +401,12 @@ export class Programs {
   async invoke(raw,context,signal,approvedDraft=null){
     const parsed=req.safeParse(raw)
     if(!parsed.success){
-      if(raw?.action==="check")return {ok:false,native:false,dispatched:false,issues:parsed.error.issues.slice(0,8).map(e=>({where:e.path.join("."),reason:e.message}))}
+      if(raw?.action==="check"||raw?.action==="compose")return {ok:false,native:false,authorized:false,dispatched:false,issues:parsed.error.issues.slice(0,8).map(e=>({where:e.path.join("."),reason:e.message}))}
       throw Error("程序参数错误："+parsed.error.issues[0].path.join(".")+"。用 guide 查看格式。")
     }
     const a=parsed.data,{agent,session,workspace,verify}=context,scene=session?.scene,generation=this.#epochs.get(agent)
     if(a.action==="guide")return guide
+    if(a.action==="compose")return composeProgram(a.scene)
     if(["save","list","read","remove","rollback","match"].includes(a.action))return this.#skills(a,context,signal)
     let r=this.#runs.get(agent)
     if(r&&r.workspace!==workspace){this.clear(agent);r=null}
@@ -399,7 +472,10 @@ export class Programs {
       const rows=(this.#recent.get(agent)??[]).filter(x=>x.workspace===workspace&&performance.now()-x.time<1800000)
       return {history:rows.map(({workspace,time,...item})=>({...item,ageMs:Math.round(performance.now()-time)})),historical:true,authorized:false,dispatched:false}
     }
-    if(a.action==="handoff")return {...handoff(r),shared:scene?.link===r.lease&&scene?.available===true}
+    if(a.action==="handoff"){
+      const info=handoff(r),shared=scene?.link===r.lease&&scene?.available===true
+      return {...info,shared,...(a.preview?{draft:remainingDraft(r,scene,checkPrograms)}:{})}
+    }
     if(a.action==="audit"){
       const number=a.stage??r.report?.stage??1,part=r.parts[number-1]
       if(!part||number>(r.report?.stage??0)||r.phase!=="finished"||r.discard||!scene?.available||scene.link!==r.lease||
@@ -583,6 +659,8 @@ export class Programs {
     const {totalMs,totalInputs}=analysis
     await verify();ready();signal.throwIfAborted()
     if(generation!==this.#epochs.get(agent)||lease!==scene.link||this.#runs.get(agent)!==(r??undefined))throw Error("原窗口或程序已变化。")
+    const unchanged=()=>parts.every(p=>scene.view(p.view)?.tag===p.tag)
+    if(!unchanged())throw Error("核对期间有窗口被替换。请为对应段重新取图，不要重放已完成段。")
     if(approvedDraft&&!approvedDraft.preview){
       if(approvedDraft.prior!==r||approvedDraft.revision!==r.preparing||performance.now()>=approvedDraft.until||
          scene.link!==r.lease||!recoveryState(r).canRevise)throw Error("修订期间原号或核对状态已变化，请重新预检。")
@@ -593,7 +671,7 @@ export class Programs {
     const fields={title:a.title??"预检",parts,...(tuning?.eligible?{cadence:{prior:tuning.tick,samples:tuning.observations}}:{}),...(checkpoint?{memory:checkpoint}:{})}
     if(approvedDraft?.preview||a.action==="check"||a.action==="reuse"&&a.preview){
       const checked=await scene.picture({canvasAction:"preflight",...fields},signal)
-      await verify();if(scene.link!==lease||!checked||typeof checked.ok!=="boolean")throw Error("预检过期。")
+      await verify();if(scene.link!==lease||!unchanged()||!checked||typeof checked.ok!=="boolean")throw Error("预检过期，原号或窗口已变化。")
       return {...checked,native:true,tuning,notes:analysis.checks.flatMap(c=>c.notes??[]).slice(0,8),dispatched:false,authorized:false}
     }
     const requiredMs=totalMs+items.length*500
@@ -662,9 +740,10 @@ export class Programs {
 export function programTool(invoke){
   const text={type:"string"},object={type:"object"}
   return {name:"pulse_program",host:"independent",timeoutMs:20000,
-    description:"主模型编写实时程序。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查已授权来源，connect 发起选窗，frame 按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
+    description:"主模型编写实时程序。compose 按 scene 生成状态分支草稿，不授权或执行。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查已授权来源，connect 发起选窗，frame 按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算，preview:true 可为直线 yield 生成余项草稿；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
     parameters:{type:"object",additionalProperties:false,required:["action"],properties:{
-      action:{type:"string",enum:["pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
+      action:{type:"string",enum:["compose","pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
+      scene:{type:"object",description:"仅 compose：固定区、颜色条件、分支反馈、明确终态和总额度；详见 guide.compose。"},
       clear:{type:"boolean"},routeId:text,bindings:{type:"array",items:object,minItems:2},stage:{type:"integer",minimum:1},question:text,answer:text,signals:{type:"array",items:text},sensors:object,preview:{type:"boolean"},
       frameSize:{type:"object",description:"仅 check 和 beginFrames：固定图区原始 width、height，按原像素局部供图。"},
       feedArea:{type:"object",description:"仅 feed：逐项回传 beginFrames 的取景位置、尺寸及原图尺寸。"},

@@ -2,10 +2,10 @@ import {randomUUID} from "node:crypto"
 import {programNumber} from "./program-budget.js"
 
 const unary=new Set(["!","abs","floor","round","len"])
-const binary=new Set(["+","-","*","/","%","min","max","==","!=","<","<=",">",">=","&&","||","at","distance","closing"])
+const binary=new Set(["+","-","*","/","%","min","max","==","!=","<","<=",">",">=","&&","||","at","distance","closing","joint"])
 const builtins=["frames","ms","sent","seen","gap","cost","coincide","skew"]
 const id=/^[A-Za-z][A-Za-z0-9_]{0,23}$/
-const field=/^(rise|fall|stable|still|settled|age|ratio|x|y|dx|dy|r|g|b|count|lost|segment|vx|vy|missMs|confidence|locked|margin|reacquired|recent|changes|visibleMs|sinceSeen|jitter)$/
+const field=/^(rise|fall|stable|still|settled|age|ratio|x|y|dx|dy|r|g|b|count|lost|segment|vx|vy|missMs|confidence|locked|margin|reacquired|recent|changes|visibleMs|sinceSeen|jitter|streak)$/
 const senses=new Set(["color","pixel","find","track","change","motion","diff","text","sound"])
 const pairs=new Set(["ArrowUp+ArrowLeft","ArrowUp+ArrowRight","ArrowDown+ArrowLeft","ArrowDown+ArrowRight","ArrowLeft+Space","ArrowRight+Space","ArrowUp+Space","ArrowDown+Space","ArrowUp+ArrowLeft+Space","ArrowUp+ArrowRight+Space","ArrowDown+ArrowLeft+Space","ArrowDown+ArrowRight+Space"])
 const buttons=new Set(["tap","move","drag","wheelUp","wheelDown","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","PageUp","PageDown","Home","End","Space","Ctrl+A","Ctrl+End","Ctrl+Home"])
@@ -57,11 +57,12 @@ export function lint(p,carry=[]){
       const [k,f,...rest]=v.split(".")
       if((v==="coincide"||v==="skew")&&!p.sync)bad(at,"需先声明 sync 的两个信号和时间窗")
       if(!id.test(k)||rest.length||f!==undefined&&(!field.test(f)||!maps(p.watch,k)||["still","settled"].includes(f)&&!["find","color"].includes(p.watch[k][0])))bad(at,"信号字段无效："+v)
+      else if(f==="streak"&&p.watch[k][0]!=="track")bad(at,"streak 只用于 track 连续锁定帧数")
       else read.push([k,at]);return
     }
     if(typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<=1e9)return
     if(!Array.isArray(v)||!(v.length===2&&unary.has(v[0])||v.length===3&&binary.has(v[0])))return bad(at,"表达式需数字、变量或一元/二元指令")
-    if(["distance","closing"].includes(v[0])){
+    if(["distance","closing","joint"].includes(v[0])){
       const names=v.slice(1)
       if(names[0]===names[1]||names.some(n=>typeof n!=="string"||!maps(p.watch,n)||!["find","track"].includes(p.watch[n][0])))
         return bad(at,"关系需要两个不同的 find 或 track 探针")

@@ -38,7 +38,7 @@ sealed partial class ProgramMachine {
     int nodes,terms;internal string Location="schema";
     static readonly string[] Gestures={"tap","move","drag","wheelUp","wheelDown","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","PageUp","PageDown","Home","End","Space","Ctrl+A","Ctrl+Home","Ctrl+End"};
     static readonly string[] Builtins={"ms","frames","sent","seen","gap","cost","coincide","skew"};
-    static readonly string[] Fields={"rise","fall","stable","still","settled","age","ratio","x","y","dx","dy","r","g","b","count","lost","segment","vx","vy","confidence","missMs","locked","margin","reacquired","recent","changes","visibleMs","sinceSeen","jitter"};
+    static readonly string[] Fields={"rise","fall","stable","still","settled","age","ratio","x","y","dx","dy","r","g","b","count","lost","segment","vx","vy","confidence","missMs","locked","margin","reacquired","recent","changes","visibleMs","sinceSeen","jitter","streak"};
     static void Need(bool ok,string code="syntax"){if(!ok)throw new Fault(code);}
     static string Id(object x){var s=x as string;Need(s!=null&&Regex.IsMatch(s,@"\A[A-Za-z][A-Za-z0-9_]{0,23}\z"),"name");return s;}
     static Map ObjectMap(object x){Need(x is Map);return (Map)x;}
@@ -238,11 +238,12 @@ sealed partial class ProgramMachine {
             Need(f.Length==1||f.Length==2&&probes.ContainsKey(f[0])&&Fields.Contains(f[1]),"field");Id(f[0]);
             if(s=="coincide"||s=="skew")Need(PairWindow>0,"sync");
             if(f.Length==2&&f[1]=="settled"){var p=probes[f[0]];Need((p.Kind=="color"||p.Kind=="find")&&p.Box.Width>=5&&p.Box.Height>=5,"field");p.WatchFocus=true;}
+            if(f.Length==2&&f[1]=="streak")Need(probes[f[0]].Kind=="track","field");
             if(f.Length==2&&f[1]=="still"){var p=probes[f[0]];Need(p.Kind=="color"||p.Kind=="find","field");p.WatchStill=true;}
             return ()=>Value(s);}
         if(!(raw is IList)){double literal=Num(raw);return ()=>literal;}
         var a=ListOf(raw);Need(a.Length>=2&&a[0] is string);string op=(string)a[0];
-        if(op=="distance"||op=="closing"){Need(a.Length==3,"relation");return RelationValue(op,Id(a[1]),Id(a[2]));}
+        if(op=="distance"||op=="closing"||op=="joint"){Need(a.Length==3,"relation");return RelationValue(op,Id(a[1]),Id(a[2]));}
         if(op=="len"){Need(a.Length==2);string k=Variable(a[1]);return ()=>ArrayValue(k).Count;}
         if(op=="at"){Need(a.Length==3);string k=Variable(a[1]);var i=Expression(a[2],level+1);return ()=>{var list=ArrayValue(k);return list[Index(i(),list.Count)];};}
         var x=Expression(a[1],level+1);

@@ -2,7 +2,7 @@ import {recoveryState} from "./program-recovery.js"
 
 // No image access, evaluation or writes. Keep the analysis bounded even when
 // many call sites expand the same function. Unknown carries are runtime-typed.
-export function reviewCode(p,carry=[]){
+export function reviewCode(p,carry=[],carryTypes={}){
   const issues=[],notes=[],warnings=new Set(),fixed=new Set(),refs=new Set(),effects=new Set()
   let work=0
   function report(where,reason,warning=false){
@@ -13,7 +13,12 @@ export function reviewCode(p,carry=[]){
   const built=new Set(["ms","frames","sent","seen","gap","cost","coincide","skew"])
   for(const [k,v] of Object.entries(p.init??{}))if(Array.isArray(v))fixed.add(k)
   const start={types:new Map(Object.keys(p.init??{}).map(k=>[k,fixed.has(k)?"array":"number"])),sample:false,saved:null}
-  for(const k of carry)start.types.set(k,"carry")
+  for(const k of carry){
+    const type=Object.hasOwn(carryTypes,k)?carryTypes[k]:"carry"
+    if(type!=="carry"&&start.types.has(k)&&start.types.get(k)!==type)
+      report("init."+k,"检查点和初始值类型不同："+k+" 是"+(type==="array"?"数组":"数值"))
+    start.types.set(k,type)
+  }
   const clone=s=>({...s,types:new Map(s.types)})
   const read=(x,s,at,type="number")=>{
     if(typeof x==="string"){
@@ -51,7 +56,7 @@ export function reviewCode(p,carry=[]){
         }
         // A loop may execute zero times. Only a checkpoint available on
         // both paths can supply a value to the next stage.
-        s.saved=yes.saved&&no.saved?new Set([...yes.saved].filter(k=>no.saved.has(k))):null
+        s.saved=yes.saved&&no.saved?new Map([...yes.saved].filter(([k,type])=>no.saved.get(k)===type)):null
       }else if(op==="frame"){
         if(x!==undefined)read(x,s,at)
         if(typeof x==="number"&&(!Number.isInteger(x)||x<0||x>2000))report(at,"frame 延迟应为 0–2000 的整数")
@@ -85,7 +90,7 @@ export function reviewCode(p,carry=[]){
       }else if(op==="ack"){
         s.sample=true;refs.add(x)
         if(["diff","change","motion"].includes(p.watch[x][0]))report(at,"只看到变化，不能确认业务成功。建议增加独立 finish 条件。",true)
-      }else if(op==="point")s.saved=new Set(s.types.keys())
+      }else if(op==="point")s.saved=new Map(s.types)
       else if(op==="yield"||op==="halt")s.saved=null
     }
   }
@@ -97,7 +102,7 @@ export function reviewCode(p,carry=[]){
   for(const k of [p.sync?.[0],p.sync?.[1],p.guard,p.entry?.[0],p.finish?.[0],...(p.veto??[]),...(p.also??[]).map(x=>x[0])])if(k)refs.add(k)
   for(const k of Object.keys(p.watch))if(!refs.has(k)&&!handlerNames.has(k))report("watch."+k,"当前未引用，可减少采样开销",true)
   if((p.limit??0)>0&&!p.finish)report("finish","未设置末段目标条件，请核对实际结果",true)
-  return {issues,notes,effects:[...effects],expanded:work,checkpointKeys:[...(exit.saved??[])]}
+  return {issues,notes,effects:[...effects],expanded:work,checkpointKeys:[...(exit.saved?.keys()??[])],checkpointTypes:Object.fromEntries(exit.saved??[])}
 }
 
 export function explainRun(r){

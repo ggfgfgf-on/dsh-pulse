@@ -26,7 +26,7 @@ sealed partial class ProgramMachine {
         Need(endCheck!=null&&Settle>=40&&goals.All(g=>probes[g.Key].Kind=="color")&&
             rows.Length>0&&rows.Length<=6&&rows.Length==functions.Count&&Limit>0,"route-spec");
         node.Time=Int(time,40,Millis);node.Hold=Int(stable,20,node.Time);
-        var names=new List<string>();var actions=new List<string>();var zones=new HashSet<Rectangle>();
+        var names=new List<string>();var actions=new List<string>();var centers=new HashSet<Point>();
         foreach(var row in rows){
             var pair=ListOf(row);Need(pair.Length==2,"route-spec");
             string key=Id(pair[0]),fn=Id(pair[1]);
@@ -34,7 +34,9 @@ sealed partial class ProgramMachine {
                 functions.ContainsKey(fn),"route-spec");
             var body=functions[fn];
             Need(body.Length==2&&body[0].Op=="send"&&body[0].Name=="tap"&&body[0].Hold==0&&
-                body[0].A==null&&body[0].Focus==null&&body[1].Op=="ack"&&zones.Add(Zones[body[0].Other]),"route-spec");
+                body[0].A==null&&body[0].Focus==null&&body[1].Op=="ack","route-spec");
+            var box=Zones[body[0].Other];
+            Need(centers.Add(Seed.ClientPoint(box.Left+box.Width/2,box.Top+box.Height/2)),"route-spec");
             PrepareChoice(key);names.Add(key);actions.Add(fn);
             routeLabels.Add(key+" 成立 → 点击 "+body[0].Other+"，核对 "+body[1].Name+" = "+body[1].Expected);
         }

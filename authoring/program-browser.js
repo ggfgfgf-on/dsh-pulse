@@ -143,7 +143,10 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         if(msg.phase==="live"){
           liveOrdinal++
           const queued=acquired-t,method=pushed?"subscription":ahead?"prefetch":"direct"
-          if(!ahead&&!pushed){demand.push(now-acquired);if(queued>=1)fallback.push(queued)}
+          if(!ahead&&!pushed){
+            demand.push(now-acquired);if(queued>=1)fallback.push(queued)
+            if(!stream&&p.lookahead)lane.observeRead(i,now-acquired,Math.min(72,(entry.program.gap??450)/2))
+          }
           if(!peakCapture||duration>peakCapture.totalMs)peakCapture={stage:i+1,frame:liveOrdinal,method,
             purpose:msg.purpose,totalMs:round(duration),waitBeforeFreshMs:round(Math.max(0,queued)),ageMs:round(now-acquired)}
         }

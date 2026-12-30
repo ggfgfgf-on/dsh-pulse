@@ -3,6 +3,8 @@ export {sharedPixels,publishPixels} from "./program-shared.js"
 import {pageBudget,programNumber} from "./program-budget.js"
 import {clipOf,runStream,reviewStreams,withLease} from "./program-browser.js"
 import {checkPrograms} from "./program.js"
+import {yieldSuffix} from "./program-outcomes.js"
+import {stageLedger} from "./program-recovery.js"
 import {cadenceCoach} from "./program-cadence.js"
 
 const sourcePages=new WeakMap(),runningPages=new WeakSet()
@@ -150,6 +152,23 @@ export function browserRunner(){
         if(binding&&!result.pending&&result.observedComplete){
           if(parts[0].program===original)coach.note(original,binding,result.report)
           result.cadence={...cadence,applied:parts[0].program!==original}
+        }
+        // Only a real, single-stage read-only yield may produce a standalone
+        // remainder. Its next invocation still needs a new source and review.
+        if(original&&!original.limit&&result.reason==="yield"&&!result.pending&&result.report?.point){
+          const ledger=stageLedger(parts,result.report)
+          if(ledger){
+            const cut=yieldSuffix(original,result.report,ledger,checkPrograms)
+            if(cut.ok){
+              const program={...cut.program,init:{...cut.program.init,...result.report.point.memory}}
+              // A populated checkpoint may exceed the original program size.
+              // Keep the actual yield result even when no new draft can fit.
+              if(Buffer.byteLength(JSON.stringify(program))<=24000){
+                const test=checkPrograms([{program}])
+                if(test.ok)result.remainder={...cut,program,needsNewFrame:true,readOnly:true}
+              }
+            }
+          }
         }
         if(result.pending)outstanding=result.reviewId=crypto.randomUUID()
         return result

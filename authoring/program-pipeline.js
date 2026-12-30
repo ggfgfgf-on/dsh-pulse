@@ -10,6 +10,26 @@ export function captureLane(signal,stop){
   const wait=timingWindow(),wasted=timingWindow(),limits=timingWindow()
   let timedOut=0,nearExpiry=0,estimate=0,spread=0,limited=0
   let timer,scheduled=0,dueReads=0,cancelled=0
+  let suspended=false,healthy=0,deferrals=0,suspensions=0,recoveries=0
+  function select(index){
+    if(stage===index)return
+    asleep=misses=penalty=estimate=spread=healthy=0;stage=index;suspended=false
+  }
+  function observeRead(index,elapsed,maxAge){
+    select(index)
+    // Once actual captures cannot fit the next frame age budget, stop
+    // speculating. Demand reads remain mandatory and demonstrate recovery.
+    if(elapsed>=maxAge*.88){
+      if(!suspended)suspensions++
+      suspended=true;healthy=0
+    }else if(suspended){
+      healthy=elapsed<=maxAge*.65?healthy+1:0
+      if(healthy>=2){
+        suspended=false;recoveries++;healthy=asleep=misses=penalty=0
+        estimate=elapsed;spread=0
+      }
+    }
+  }
   const now=()=>performance.now()
   // For a short capture the next eligible tick can fall while the native
   // reader is still waiting. Keep one timer, never a second pending read.
@@ -20,7 +40,9 @@ export function captureLane(signal,stop){
     if(closed||signal.aborted||pending||timer!==undefined||!port.lookahead||port.subscribe)return
     const delay=notBefore-now()
     if(delay<=0){offer(port,index,false,maxAge);return}
-    if(delay>12||asleep>0)return
+    if(delay>12)return
+    select(index)
+    if(asleep>0||suspended){if(asleep>0)asleep--;if(suspended)deferrals++;skip++;return}
     scheduled++
     const dispatch=()=>{
       timer=undefined
@@ -35,7 +57,8 @@ export function captureLane(signal,stop){
   function offer(port,index,receipt=false,maxAge=72){
     cancelTimer()
     if(closed||signal.aborted||pending||!port.lookahead||port.subscribe)return
-    if(stage!==index){asleep=misses=penalty=estimate=spread=0;stage=index}
+    select(index)
+    if(suspended){deferrals++;skip++;return}
     if(asleep>0){asleep--;skip++;return}
     const at=now();started++
     const bounded=typeof port.captureAhead==="function"
@@ -53,6 +76,7 @@ export function captureLane(signal,stop){
       const size=pngInfo(buffer)
       if(size.width!==port.clip.width||size.height!==port.clip.height)throw Error("geometry")
       const end=now(),elapsed=end-at;cost.push(elapsed);bytes+=buffer.length
+      if(elapsed>=maxAge*.88)observeRead(index,elapsed,maxAge)
       spread=estimate?spread*.75+Math.abs(elapsed-estimate)*.25:0
       estimate=estimate?estimate*.75+elapsed*.25:elapsed
       return {bytes:buffer,at,end,receipt}
@@ -93,7 +117,7 @@ export function captureLane(signal,stop){
     const item=pending;await item.work
     if(pending===item){pending=null;dropped++}
   }
-  return {offer,take,discard,schedule,cancelTimer,async close(){
+  return {offer,take,discard,schedule,cancelTimer,observeRead,async close(){
       closed=true;cancelTimer()
       if(pending){
         let timer
@@ -101,5 +125,5 @@ export function captureLane(signal,stop){
         finally{clearTimeout(timer)}
       }
     },
-    stats:()=>({started,used,dropped,forReview,scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
+    stats:()=>({started,used,dropped,forReview,suspensions,deferrals,recoveries,scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
 }

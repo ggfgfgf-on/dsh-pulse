@@ -16,6 +16,7 @@ sealed partial class ProgramMachine {
     sealed class Probe {
         internal string Kind,Text,Zone,Shade,Shape;internal Rectangle Box;internal ColorRun SharedColor;
         internal int Threshold,Tolerance,Rgb,Since,Stable,State=-1,Count,Segment,Miss,LastHit;
+        internal int LockStreak,PeakLock,Interruptions,LongGaps;
         internal int RecentMask,Recent,Transitions,VisibleSince=-1,LastSeenAt=-1;internal bool LastVisible,MissingOnly;
         internal double AccelX,AccelY;internal int Reversals,RecheckAt,Continued;internal string RecheckSignature;
         internal double Jitter,BaseW,BaseH;internal string Appearance;internal int DriftBlocks,Adjusted;
@@ -24,7 +25,7 @@ sealed partial class ProgramMachine {
         internal bool Occluded;internal int Reacquired,RecoveryNeed;internal string Why,Signature,NextSignature;internal double NextW,NextH,Margin;internal int Crossings;
         internal double CandidateX,CandidateY;internal bool Found;internal int Rechecks,Blocked,Matched;
         internal double Vx,Vy,Confidence,W,H,AwaitX,AwaitY;internal int Confirm,MissMs;
-        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),assignmentGap=(int)Margin};}
+        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin};}
     }
     Probe ReadProbe(string name,object[] a){
         Need(a.Length>=2&&a[0] is string,"sensor");var p=new Probe{Kind=(string)a[0]};
@@ -178,7 +179,13 @@ sealed partial class ProgramMachine {
             p.LastHit=at;p.MissMs=0;
             p.X=x;p.Y=y;p.Miss=0;
         }else if(moving){p.Miss++;p.MissMs=at-p.LastHit;p.Confidence=0;}
-        values[name+".locked"]=p.Kind=="track"&&Locked(p)?1:0;values[name+".margin"]=yes?p.Margin:0;
+        bool locked=p.Kind=="track"&&Locked(p);
+        if(p.Kind=="track"){
+            if(!locked&&p.LockStreak>0)p.Interruptions++;
+            p.LockStreak=locked?p.LockStreak+1:0;p.PeakLock=Math.Max(p.PeakLock,p.LockStreak);
+            values[name+".streak"]=p.LockStreak;
+        }
+        values[name+".locked"]=locked?1:0;values[name+".margin"]=yes?p.Margin:0;
         values[name+".reacquired"]=p.Reacquired;
         values[name+".vx"]=yes?p.Vx:0;values[name+".vy"]=yes?p.Vy:0;values[name+".missMs"]=p.MissMs;values[name+".confidence"]=p.Confidence;
         values[name]=state;values[name+".rise"]=yes&&p.State==0?1:0;values[name+".fall"]=!yes&&p.State==1?1:0;

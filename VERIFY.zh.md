@@ -144,6 +144,8 @@ Beta 3 的跨段报告按同一 `attempt` 累计 `sent` 和 `seen`；`history` �
 
 `metrics` 中 `scoutVisits` 与 `scoutFinds` 分别计已核对的向前探路和其后看见目标的次数，不含返回；`forecasts` 只计真正作出预测且取得可比较反馈的次数。`pairedAudits`、`inconclusiveAudits` 计已经产出报告的核验；超时或被撤销的调用要另记，不能当作通过。`question`、`survey`、`audit` 分别统计问答、目录和成组复读的耗时。原始评测仍需记录无法回答、选错对象与未完成的任务。
 
+Beta 50：读 `report.environment.relations` 时，`joint`、`peakJoint`、`breaks` 表示当前连续共同确认数、峰值与中断次数。`signals` 中的 `longGaps` 只计跟踪已建立且没有先前缺帧时遇到的长间隔。连续性窗口受 `gap` 约束，使用两倍当前节拍并限于 180–480 ms。浏览器 `pipeline.suspensions` 为暂停预取次数，`deferrals` 为因此跳过的预约，`recoveries` 为连续两次按需读取足够快后恢复的次数。配对报告要标明顺序，不能用最大值替代总体 P95。
+
 Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序号；`firstAgeMs` 从首张证据图的采集开始算到输入调用，`lastAgeMs` 从末张算起。`betweenMs` 是首张交付至复核图开始间隔。`deliveryMs` 仅在输入方回传匹配原号后写入。原生 `metrics.responses` 每段只保存最近 12 条有反馈记录，用本段 `serial` 对照。`firstMatchMs` 从标记尝试到最终连续匹配区间起点，`stableMs` 为此后等待时间，二者相加为 `feedbackMs`。建议不等于派发，缺失回执请查原号。
 
 `transfer.nextImageMs` 不含首图和声明派发后的图，`afterSuggestionMs` 包括调用方核对、操作和下一张图的耗时。局部与全幅必须标明实际采集方式、尺寸和裁剪开销。`scheduled` 为短图延迟预取预约数，`dueReads` 为到达预约时间的次数，实际读图仍看 `started`。
