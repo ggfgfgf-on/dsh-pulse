@@ -150,7 +150,7 @@ export function captureLane(signal,stop){
 export function latestCapture(port,signal,valid,fail){
   const clock=()=>performance.now(),age=timingWindow(),cost=timingWindow(),drain=timingWindow()
   const stats={started:0,delivered:0,overwritten:0,discarded:0,timedOut:0,stale:0,
-    demand:0,afterInput:0,review:0,pauses:0,recoveries:0,deferrals:0,producerYields:0,backoffLevel:0,avoidedLateStarts:0,skipReplacements:0,longDrains:0,bytes:0}
+    demand:0,afterInput:0,review:0,pauses:0,recoveries:0,deferrals:0,producerYields:0,backoffLevel:0,avoidedLateStarts:0,skipReplacements:0,longDrains:0,lateByBudget:0,budgetBypass:0,bytes:0}
   let slot,work,timer,closed=false,blocked=false,good=0,until=0,next=0,period=0,limit=0
   let estimate=0,deviation=0,steady=0
   function halt(){clearTimeout(timer);timer=undefined;until=0}
@@ -194,15 +194,23 @@ export function latestCapture(port,signal,valid,fail){
     const maxAge=limit
     work=Promise.resolve().then(async()=>{
       if(closed||signal.aborted||clock()>=until||!valid())return
-      const at=clock();stats.started++;next=at+period
-      const raw=await port.captureAhead(signal,Math.max(1,Math.floor(maxAge-3)))
+      const at=clock(),budget=Math.floor(Math.min(maxAge-3,until-at))
+      // Recheck the offer after the timer and microtask. Do not start a
+      // request whose own deadline is later than the offer it serves.
+      if(budget<1||estimate&&budget<=estimate+deviation){
+        stats.budgetBypass++;halt();return
+      }
+      stats.started++;next=at+period
+      const raw=await port.captureAhead(signal,budget)
       if(closed||signal.aborted)return
       const end=clock(),ms=end-at;cost.push(ms)
       if(raw===null){stats.timedOut++;pace(maxAge,maxAge);return}
+      if(ms>=budget){
+        stats.stale++;stats.lateByBudget++;pace(ms,maxAge);halt();return
+      }
       const bytes=Buffer.from(raw),size=pngInfo(bytes)
       if(size.width!==port.clip.width||size.height!==port.clip.height)throw Error("geometry")
       stats.bytes+=bytes.length;pace(ms,maxAge)
-      if(ms>maxAge){stats.stale++;return}
       if(slot)stats.overwritten++
       slot={bytes,at,end,latest:true}
     }).catch(()=>{halt();if(!closed&&!signal.aborted)fail("capture-failed")})
@@ -220,7 +228,14 @@ export function latestCapture(port,signal,valid,fail){
     if(work){
       const start=clock();await work
       const elapsed=clock()-start;drain.push(elapsed)
-      if(elapsed>limit)stats.longDrains++
+      if(elapsed>limit){
+        stats.longDrains++
+        // A drain already consumed an entire frame lifetime. Do not leave
+        // a stale slot or go back to speculative reads after one fast sample.
+        stats.backoffLevel=Math.max(2,stats.backoffLevel)
+        if(!blocked)stats.pauses++
+        blocked=true;good=steady=0;discard()
+      }
     }
   }
   async function fence(){await settle();discard()}

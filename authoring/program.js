@@ -607,16 +607,17 @@ export class Programs {
       if(page){
         if(page.requiresReview||this.#pages.active(agent))status.next=page.requiresReview?"check-original-page":"pageStatus"
         status.pageSession=a.brief?{attempt:page.attempt,phase:page.phase,requiresReview:page.requiresReview,
-          pending:page.result?.pending,leaseRemainingMs:page.leaseRemainingMs,reviewSources:page.reviewSources,next:page.next,recheck:page.recheck,
+          pending:page.result?.pending,needsResultCheck:page.result?.needsResultCheck,resultReview:page.result?.resultReview,leaseRemainingMs:page.leaseRemainingMs,reviewSources:page.reviewSources,next:page.next,recheck:page.recheck,
           attempted:page.result?page.result.attempted:page.progress?.sent??0,seen:page.result?page.result.seen??null:page.progress?.seen??0,
           stageBudget:page.result?.report?.stageBudget??page.progress?.stageBudget}:page
       }
-      if(external)status.frameSession=a.brief?{phase:external.phase,attempt:external.attempt,replyWithinMs:external.replyWithinMs,...(external.feedArea?{feedArea:external.feedArea}:{}),freshRequired:external.freshRequired,freshness:external.transfer?.freshness,pending:external.pending,proposed:external.proposed,applied:external.applied,seen:external.seen,next:external.next,frames:external.frames,stageBudget:external.stageBudget}:external
+      if(external)status.frameSession=a.brief?{phase:external.phase,attempt:external.attempt,replyWithinMs:external.replyWithinMs,...(external.feedArea?{feedArea:external.feedArea}:{}),freshRequired:external.freshRequired,freshness:external.transfer?.freshness,reason:external.reason,needsResultCheck:external.needsResultCheck,pending:external.pending,proposed:external.proposed,applied:external.applied,seen:external.seen,next:external.next,frames:external.frames,stageBudget:external.stageBudget}:external
       if(this.#frames.active(agent)){
         status.next=external?.next??"wait";status.notice=external?.notice??"逐图处理中。用原号和最新令牌给新图，或结束供图。"
       }else if(page?.requiresReview)status.notice=page.notice
       else if(this.#pages.active(agent))status.notice="页面任务运行中。按原号查看进度或停止。"
       else if(external?.pending&&!active(r)&&!status.pending){status.next="check-original";status.notice=external.notice}
+      else if(external?.needsResultCheck&&!r&&!page&&!status.pending)status.next="inspect-result-signal"
       if(r?.phase==="finished"&&r.report){
         const chain=stageEvidence(r.parts,r.report,r.audits)
         if(chain)status.chain=a.brief?{visualStages:chain.visualStages,allVisual:chain.allVisual,

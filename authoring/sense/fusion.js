@@ -83,11 +83,23 @@ export function assess(spec,report,elapsed=0){
 export function stability(spec){
   const channels=requested(spec),vetoes=new Set()
   const blocked=Object.fromEntries(channels.map(k=>[k,0]))
-  let lastReset=null
+  // A gap or a mismatch resets the streak, not the clocks of the grant.
+  const high=Object.fromEntries(channels.map(k=>[k,-Infinity]))
+  let lastReset=null,regressions=0
   let prior=null,first=null,streak=0,independent=0,resets=0,duplicates=0,lateChannels=[]
   function observe(report,stamps){
     const r=assess(spec,report)
     for(const k of r.rejectedBy)vetoes.add(k)
+    let regressed=false
+    for(const k of channels){
+      const t=stamps[k];if(!Number.isFinite(t))continue
+      if(t<high[k]){regressed=true;blocked[k]++}
+      else high[k]=t
+    }
+    if(regressed){
+      if(streak)resets++
+      regressions++;streak=0;prior=null;lastReset="clock-regressed";return
+    }
     if(r.state!=="match"||channels.some(k=>!Number.isFinite(stamps[k]))){
       if(streak){resets++;lastReset=r.state==="match"?"missing-stamp":r.state}
       streak=0;prior=null;return
@@ -96,9 +108,6 @@ export function stability(spec){
       const held=channels.filter(k=>stamps[k]<=prior[k])
       if(held.length){
         duplicates++;for(const k of held)blocked[k]++
-        if(held.some(k=>stamps[k]<prior[k])){
-          streak=0;resets++;lastReset="clock-regressed";prior=null
-        }
         return
       }
     }
@@ -113,7 +122,7 @@ export function stability(spec){
   function summary(){
     // Use the least advanced channel, never total elapsed wall time.
     const spanMs=streak?Math.floor(Math.min(...channels.map(k=>prior[k]-first[k]))):0
-    return {required:spec.confirmations,streak,independent,resets,duplicates,heldBy:{...blocked},lastReset,lateChannels,spanMs,minSpanMs:spec.minSpanMs??0,vetoes:[...vetoes]}
+    return {required:spec.confirmations,streak,independent,resets,duplicates,regressions,heldBy:{...blocked},lastReset,lateChannels,spanMs,minSpanMs:spec.minSpanMs??0,vetoes:[...vetoes]}
   }
   return {observe,summary}
 }

@@ -68,6 +68,17 @@ sealed partial class ProgramMachine {
     // of forbidding each selected edge via forward and backward mask tables.
     static int[] Assign(double[,] cost,out double[] separation){
         int n=cost.GetLength(0),m=cost.GetLength(1),width=1<<m;
+        // With one track the alternative is just the second best blob or
+        // the unmatched cost. Preserve ties as zero separation.
+        if(n==1){
+            double first=94,second=94;int index=-1;
+            for(int j=0;j<m;j++){
+                double score=cost[0,j];
+                if(score<first){second=first;first=score;index=j;}
+                else if(score<second)second=score;
+            }
+            separation=new[]{index<0?0.0:second-first};return new[]{index};
+        }
         var choice=new int[n,width];var tail=new double[n+1,width];
         for(int i=n-1;i>=0;i--)for(int mask=0;mask<width;mask++){
             double best=94+tail[i+1,mask];int pick=-1;

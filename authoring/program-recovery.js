@@ -33,10 +33,13 @@ export function resultContract(program){
     const probe=probes[name]
     if(!Array.isArray(probe))return String(name)
     const [kind,zone,...rest]=probe
+    // A stricter threshold or different spelling of the same colour is
+    // still the same observed event, not an independent result.
+    if(kind==="color")return stableProgram([kind,program.zones?.[zone]??zone,String(rest[0]).toLowerCase()])
     return stableProgram([kind,program.zones?.[zone]??zone,...rest])
   }
   const feedback=new Set(actions.map(e=>signal(e.receipt[0])))
-  const separate=goals.filter(([name,value])=>value===1&&!feedback.has(signal(name))&&probes[name]?.[0]!=="diff")
+  const separate=goals.filter(([name,value])=>value===1&&!feedback.has(signal(name))&&probes[name]&&!["diff","change","motion"].includes(probes[name][0]))
   const level=!actions.length?"observe":!program.finish?"no-end-test":!separate.length?"transition-only":"distinct-signal"
   const entry=program.entry
   const resets=!!actions.length&&!!entry&&separate.length>0&&separate.every(([name,value])=>

@@ -22,6 +22,12 @@ export function viewportPng(page,viewport,valid,life){
     if(inFlight)throw Error("concurrent-viewport-read")
     inFlight=true;const began=performance.now()
     let timer,deadline,retiring,miss=false
+    const retire=client=>{
+      if(miss||closed||session!==client)return
+      session=opening=null;miss=true;expired++;cutoffs++
+      // A failed detach cannot be treated as successful cancellation.
+      retiring=Promise.resolve().then(()=>client.detach()).then(()=>true,()=>false)
+    }
     const late=()=>budget!==undefined&&performance.now()-began>=budget
     if(budget!==undefined)preloads++
     try{
@@ -32,11 +38,12 @@ export function viewportPng(page,viewport,valid,life){
         if(budget!==undefined){
           // Retire only the hook we opened. The caller waits for both the
           // original send and detach; a stale callback can never win a retry.
-          deadline=setTimeout(()=>{
-            if(closed||session!==client)return
-            session=opening=null;miss=true;expired++;cutoffs++
-            retiring=detach(client)
-          },Math.ceil(Math.max(1,budget-(performance.now()-began))))
+          const expire=()=>{
+            const remaining=budget-(performance.now()-began)
+            if(remaining>0){deadline=setTimeout(expire,Math.ceil(remaining));return}
+            retire(client)
+          }
+          deadline=setTimeout(expire,Math.ceil(Math.max(1,budget-(performance.now()-began))))
         }
         const shot=await client.send("Page.captureScreenshot",{format:"png",optimizeForSpeed:true,
           fromSurface:true,captureBeyondViewport:false})
@@ -66,7 +73,10 @@ export function viewportPng(page,viewport,valid,life){
       try{
         if(retiring&&!closed){
           const shutdown=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("viewport-drain")),650)})
-          try{await Promise.race([retiring,shutdown]);valid(active)}catch(error){close();throw error}
+          try{
+            const retired=await Promise.race([retiring,shutdown]);valid(active)
+            if(!retired)throw Error("viewport-detach")
+          }catch(error){close();throw error}
         }
       }finally{clearTimeout(timer);inFlight=false}
     }

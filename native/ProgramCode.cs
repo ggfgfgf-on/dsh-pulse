@@ -179,7 +179,9 @@ sealed partial class ProgramMachine {
                     Need(n==4||n==5,"choice");c.Name=Variable(a[1]);c.Choices=ListOf(a[2]).Select(Id).ToArray();
                     Need(c.Choices.Length>=2&&c.Choices.Length<=6&&c.Choices.Distinct().Count()==c.Choices.Length&&
                         c.Choices.All(k=>probes.ContainsKey(k)&&!new[]{"sound","pixel","diff","motion"}.Contains(probes[k].Kind)),"choice");
-                    c.Time=Int(a[3],1,Millis);if(n==5)c.Hold=Int(a[4],0,c.Time);break;
+                    c.Time=Int(a[3],1,Millis);if(n==5)c.Hold=Int(a[4],0,c.Time);
+                    if(Limit>0&&c.Choices.All(k=>probes[k].Kind=="color"))Need(c.Time>Math.Max(65,c.Hold),"choice");
+                    break;
                 case "await":Need(n>=3&&n<=5);c.A=Expression(a[1],0);c.Time=Int(a[2],1,ProgramNumber);
                     if(n>=4)c.Hold=Int(a[3],0,c.Time);
                     if(n==5){Need(c.Hold==0&&a[4] as string=="afterAck","wait");c.AfterAck=true;}break;

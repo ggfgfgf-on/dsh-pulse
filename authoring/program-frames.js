@@ -151,11 +151,11 @@ export class FrameRuns {
   }
   #status(r){
     const pending=r.pending||(r.proposed??0)>r.seen,stream=r.phase==="stream"
-    const needsResultCheck=!!r.applied&&r.phase==="finished"&&(r.report?.reason!=="complete"||
+    const needsResultCheck=!!r.applied&&!stream&&(r.report?.reason!=="complete"||
       r.resultCheck.needsResultSignal||r.report?.outcome?.visual!==true)
     const next=r.phase==="starting"||r.processing?"wait":stream?r.pending?"review-suggestion":"feed":
       pending?"check-original":needsResultCheck?"inspect-result-signal":r.phase==="finished"?"inspect-result":"closed"
-    const notice=r.reason==="capture-stalled"?"重取仍未得到及时画面，已停止。核对来源后重新观察，不补发已执行输入。":
+    const notice=r.reason==="capture-stalled"?"未及时得到新画面，已停止。核对来源后重新观察，不补发已执行输入。":
       next==="review-suggestion"?reviewNotice:
       next==="check-original"?(r.applied>r.seen?"调用方报告已派发，尚缺对应画面反馈。请查原结果，勿重发。":"建议没有派发证明。先核对外部通道记录，勿补发。"):
       stream&&(r.applied??0)>r.seen?"已记录派发，请只给新图等待反馈。":undefined
@@ -166,8 +166,14 @@ export class FrameRuns {
       freshRequired:!!r.retrying&&stream,needsResultCheck,resultCheck:r.resultCheck,...(r.report?{report:r.report}:{}),reason:r.reason}
   }
   active(agent){return ["starting","stream"].includes(this.#runs.get(agent)?.phase)}
+  #settleRefresh(r,accepted){
+    if(!r.retrying)return
+    r.freshness[accepted?"recovered":"notAccepted"]++
+    r.retrying=false
+  }
   #end(r,reason){
     if(!r||r.life.signal.aborted)return
+    this.#settleRefresh(r,false)
     clearTimeout(r.timer);r.life.abort();r.reason=reason
     r.processing=false;r.phase=r.report?"finished":"closed";r.program=null;r.token=null;r.lastImage=null;r.lastEncoded=null
     if(r.wait){const done=r.wait;r.wait=null;done.reject(Error("画面会话结束："+reason+"。若已有输入，核对原结果，勿重发。"))}
@@ -203,7 +209,7 @@ export class FrameRuns {
     if(Object.values(program.watch).some(s=>s[0]==="sound"))throw Error("供图模式没有音频或采集权限。")
     const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,
       freshLimit:maxFrameWaitMs===undefined&&!program.limit?Infinity:Math.min(maxFrameWaitMs??180,program.gap??450),
-      freshness:{dropped:0,recovered:0,repeated:0,peakWaitMs:0},retrying:false,delayEpisodes:{capture:0,read:0,encode:0},costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
+      freshness:{dropped:0,recovered:0,repeated:0,notAccepted:0,peakWaitMs:0},retrying:false,delayEpisodes:{capture:0,read:0,encode:0},costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
     this.#runs.set(agent,r)
     const abort=()=>this.#end(r,"cancelled");signal.addEventListener("abort",abort,{once:true})
     const started=this.compiler.start("--program-frames",msg=>{
@@ -265,13 +271,14 @@ export class FrameRuns {
           this.#end(r,"capture-stalled");await r.child.finished;return this.#status(r)
         }
         await verify();signal.throwIfAborted();r.life.signal.throwIfAborted()
-        if(performance.now()>=Math.min(r.replyBy,r.until)){this.#end(r,"expired");return this.#status(r)}
+        const remaining=Math.min(r.replyBy,r.until)-performance.now()
+        if(remaining<=r.freshLimit){this.#end(r,"capture-stalled");await r.child.finished;return this.#status(r)}
         r.retrying=true;r.processing=false;r.token=randomUUID();r.offeredAt=performance.now()
         r.stalls=r.healthy=0;r.sourceHint=r.bottleneck=null
         return {...this.#reply(r),freshRequired:true,discarded:"late-picture",
           notice:"本帧到达太晚，未判定、未派发。用新令牌按相同范围重新取图一次，禁止重发输入。"}
       }
-      if(r.retrying){r.freshness.recovered++;r.retrying=false}
+      // An offered replacement is not a recovery until the native frame count advances.
       if(r.turn===0){checkTrackingArea(r.program,data);r.width=data.width;r.height=data.height;r.until=performance.now()+r.ms+900}
       if(performance.now()>=r.until)throw Error("画面会话已到期。")
       this.#expiry(r,Math.min(6500,r.until-performance.now()))
@@ -309,6 +316,7 @@ export class FrameRuns {
         r.pixels=m.pixels
         if(m.kind==="finished"&&!m.report||m.report&&(m.report.sent!==proposed||m.report.pending!==(proposed!==m.report.seen)))
           throw Error("终态计数不符，先核对原号。")
+        this.#settleRefresh(r,m.kind==="finished"&&m.report?.frames>r.frames)
         if(m.report){r.report=m.report;r.pending=m.report.pending;r.frames=m.report.frames;r.seen=m.report.seen}
         this.#end(r,m.report?.reason??m.reason??"stopped");await r.child.finished;return this.#status(r)
       }
@@ -324,6 +332,7 @@ export class FrameRuns {
           const target=next??r.original;r.width=target.width;r.height=target.height
         }
       }else if(m.region!=null)throw Error("本次程序未约定动态取景。")
+      this.#settleRefresh(r,m.frames>r.frames)
       r.pending=m.kind==="suggestion";r.turn=m.turn;r.frames=m.frames;r.seen=m.seen;r.processing=false;r.token=randomUUID();r.slow.start();r.offeredAt=performance.now()
       const left=r.until-performance.now()
       if(r.pending&&left<=900){

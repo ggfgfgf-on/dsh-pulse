@@ -38,21 +38,21 @@ export function evidenceSummary(board,channel){
   const current=!!proof&&!!channel?.link&&channel.link===board.auditLease&&board.reads===proof.read&&board.epoch===proof.epoch&&!board.changePaused&&!board.waiting()
   // A finished control read cannot settle an already dispatched write.
   // Do not send the operator looking for receipts for unstarted future steps.
-  const reviewQueue=[]
+  const reviewQueue=[],originalSet=new Set(original),fileSet=new Set(files),uncertainSet=new Set(uncertain),unverifiedSet=new Set(unverified)
   for(const n of items){
     const id=n.step.id,needs=[]
-    if(uncertain.includes(id))needs.push("check-original")
-    if(n.attempt&&original.includes(id))needs.push("review-receipt")
-    if(n.attempt&&files.includes(id))needs.push("review-file")
-    if(unverified.includes(id))needs.push("review-effect")
+    if(uncertainSet.has(id))needs.push("check-original")
+    if(n.attempt&&originalSet.has(id))needs.push("review-receipt")
+    if(n.attempt&&fileSet.has(id))needs.push("review-file")
+    if(unverifiedSet.has(id))needs.push("review-effect")
     if(needs.length)reviewQueue.push({id,needs,mayReplay:false})
   }
   const priority=["check-original","review-receipt","review-file","review-effect"]
   reviewQueue.sort((a,b)=>priority.indexOf(a.needs[0])-priority.indexOf(b.needs[0]))
-  const blocked=reviewQueue[0]?.needs[0]
+  const blocked=partHold(board)??reviewQueue[0]?.needs[0]
   return {pending:waiting.length,uncertain,receiptOutstanding:original,fileReview:files,externalEffectUnverified:unverified,
     reviewQueue,firstReview:reviewQueue[0]??null,audit:!current?"needs-recheck":proof.stable?"observed":"unconfirmed",pairedReview:!!paired?.review,
-    next:uncertain.length?"check-original":paired?.review?"check-paired-evidence":blocked&&blocked!=="review-effect"?blocked:waiting.length?"observe":
+    next:blocked&&blocked!=="review-effect"?blocked:waiting.length?"observe":
       original.length?"review-receipt":files.length?"review-file":!current||!proof.stable?"audit":
       blocked||!board.program?.remaining?.length?"review-effect":"proceed",automaticSuccess:false}
 }

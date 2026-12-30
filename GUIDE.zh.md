@@ -1,4 +1,4 @@
-# Pulse 使用说明 · 0.3.0 Beta 140
+# Pulse 使用说明 · 0.3.0 Beta 141
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
@@ -6,9 +6,15 @@
 
 第一次安装或从旧版升级，先看[安装与回退](RELEASES.zh.md)。这里的“原号”指本次操作或运行的原始编号。反馈不明时，先让模型按这个编号查记录，再回原应用核对业务对象和结果，例如订单号及提交回执。
 
+## B141 的接续条件
+
+收到迟到提示时，只用刚返回的那一轮请求继续。调用方不得拼接历史令牌、修改下一步或延长截止时间。`status` 的简报也保留关闭原因、是否需要核对和丢弃计数。`freshness.recovered` 仅计原生接受且帧号前进的替代图，未被接受的重取另列 `notAccepted`。
+
+带输入的互斥颜色 `choose`，超时时间须严格大于 65 毫秒与所设稳定时间中的较大者，还要给首次取图留出时间。判定任务完成时，不能只把原颜色换个大小写、阈值或名称当作新的结果证据。
+
 ## 内存供图与超时处理
 
-受信调用方若已持有合规的 1:1 Chromium 视口，可从 `dsh-pulse/browser` 使用 `bindFrameFeed(source, deliver, signal)`。`source` 必须只读、从原点起算，启用快速截图仍需明确 `fastPng:true`。`deliver` 仅负责将新包交给原宿主 `pulse_program`，不得替换会话。调用方式：
+受信调用方若已持有合规的 1:1 Chromium 视口，可从 `dsh-pulse/browser` 使用 `bindFrameFeed(source, deliver, signal)`。`source` 必须只读，默认从原点起算；只有完整视口才可显式启用 `fastPng:true`。`deliver` 仅负责将新包交给原宿主 `pulse_program`，不得替换会话。调用方式：
 
 ```js
 const next = bindFrameFeed(source, deliver, signal)
@@ -30,6 +36,12 @@ try {
 `/pulse version` 与 `/pulse compatibility` 读取当前安装包的版本。后者只核对本插件十项工具参数，若模型服务另有限制，请按返回的工具名与具体字段核对。
 
 外部逐图 `feed` 的 `sourceHint` 按连续三次占比和时长识别 `capture-bound`、`read-bound`、`encode-bound`。对应时间来自调用方，仅供诊断。换范围或出现不合理的计时会中断计数。`transfer.delayEpisodes` 统计各类段数，不按慢帧数重复累加。
+
+### 固定区域内存直供
+
+若只使用固定小区，先以 `check` 和 `beginFrames` 指定同一原图尺寸及 `framing:"auto"`。仅当选择 `fixed` 且两次 `feedArea` 完全相同，并经调用方确认后，才可用 `bindFrameFeed(source, deliver, signal, {feedArea})`。把取图源本身限制为该矩形；不支持先截整图再声称只取局部。不要对局部源启用 `fastPng`。
+
+`feedArea` 含 `x, y, width, height, fullWidth, fullHeight`。返回建议使用原图坐标，切勿再次加偏移。绑定会逐轮核对范围、图幅和上一轮建议的坐标，变更后需停止并重新标定。内存助手只供图，不产生输入授权。
 
 ## 互斥颜色选择与动作结果
 

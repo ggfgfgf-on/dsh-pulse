@@ -23,14 +23,24 @@ sealed partial class ProgramMachine {
                 LockedFrames++;
                 if(LockStreak==0||LockedAt<0){LockedAt=at;LockedMs=0;}
                 LockedMs=at-LockedAt;LongestLock=Math.Max(LongestLock,LockedMs);
-                if(SearchAt>=0){RecheckMs=at-SearchAt;MaxRecheckMs=Math.Max(MaxRecheckMs,RecheckMs);SearchAt=-1;}
+                if(SearchAt>=0){
+                    RecheckMs=at-SearchAt;MaxRecheckMs=Math.Max(MaxRecheckMs,RecheckMs);
+                    MaxSearchMs=Math.Max(MaxSearchMs,RecheckMs);SearchAt=-1;SearchMs=0;
+                }
             }else{
                 if(LockedAt>=0&&SearchAt<0)SearchAt=at;
+                if(SearchAt>=0){SearchMs=Math.Max(0,at-SearchAt);MaxSearchMs=Math.Max(MaxSearchMs,SearchMs);}
+                if(Why=="missing")MissingFrames++;
+                else if(Why=="ambiguous"||Why=="crossing")AmbiguousFrames++;
+                else if(Why=="boundary"||Why=="overflow")BoundaryFrames++;
+                else if(Why=="rechecking")VerifyFrames++;
+                else OtherUncertain++;
                 LockedAt=-1;LockedMs=0;
             }
         }
         internal int LockStreak,PeakLock,Interruptions,LongGaps;
-        internal int DirectionHold,DirectionResets;
+        internal int DirectionHold,DirectionResets,SearchMs,MaxSearchMs;
+        internal int MissingFrames,AmbiguousFrames,BoundaryFrames,VerifyFrames,OtherUncertain;
         internal int RecheckResets,RecheckStart,TwinBlocks;internal double RecheckW,RecheckH;
         internal int RecentMask,Recent,Transitions,VisibleSince=-1,LastSeenAt=-1;internal bool LastVisible,MissingOnly;
         internal double AccelX,AccelY;internal int Reversals,RecheckAt,Continued;internal string RecheckSignature;
@@ -41,7 +51,7 @@ sealed partial class ProgramMachine {
         internal bool Occluded;internal int Reacquired,RecoveryNeed;internal string Why,Signature,NextSignature;internal double NextW,NextH,Margin;internal int Crossings;
         internal double CandidateX,CandidateY;internal bool Found;internal int Rechecks,Blocked,Matched;
         internal double Vx,Vy,Confidence,W,H,AwaitX,AwaitY;internal int Confirm,MissMs;
-        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,recheckResets=RecheckResets,twinBlocks=TwinBlocks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),tracking=Kind!="track"?null:(object)new{directionHold=DirectionHold,directionResets=DirectionResets,lockedFrames=LockedFrames,lockedMs=LockedMs,longestMs=LongestLock,searching=SearchAt>=0,lastRecoveryMs=RecheckMs,maxRecoveryMs=MaxRecheckMs},streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin,landmarkBlocks=LandmarkBlocks};}
+        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,recheckResets=RecheckResets,twinBlocks=TwinBlocks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),tracking=Kind!="track"?null:(object)new{directionHold=DirectionHold,directionResets=DirectionResets,lockedFrames=LockedFrames,lockedMs=LockedMs,longestMs=LongestLock,searching=SearchAt>=0,searchMs=SearchMs,maxSearchMs=MaxSearchMs,unlocked=new{missing=MissingFrames,ambiguous=AmbiguousFrames,boundary=BoundaryFrames,rechecking=VerifyFrames,other=OtherUncertain},lastRecoveryMs=RecheckMs,maxRecoveryMs=MaxRecheckMs},streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin,landmarkBlocks=LandmarkBlocks};}
     }
     Probe ReadProbe(string name,object[] a){
         Need(a.Length>=2&&a[0] is string,"sensor");var p=new Probe{Kind=(string)a[0]};

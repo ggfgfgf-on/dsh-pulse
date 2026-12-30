@@ -112,6 +112,14 @@ async function openReadWindow({signal}) {
 
 [返回使用说明](GUIDE.zh.md) · [许可协议](LICENSE)
 
+## Beta 141
+
+固定区域直供要同时保留原尺寸、审核矩形、原始建议坐标及实际取图大小。不同视口、局部和全幅读数分开报告。
+
+`transfer.freshness.notAccepted` 对应收到重取请求后未形成有效新帧的情况，包括被取消、再次迟到或未获工作进程确认。连续采集的 `budgetBypass` 是剩余时间不足以开始预取，`lateByBudget` 是来源回包已超过实际预算。两者都不增加有效帧数。
+
+`signals` 的单目标跟踪新增 `tracking.unlocked` 及 `searchMs`、`maxSearchMs`。`maxSearchMs` 含尚未结束的搜索时间，不能当作已成功重获所用时间。正式验收仍需独立标注和实测。
+
 ## Beta 140 修订 5
 
 `transfer.freshness` 分别列出迟到丢弃、重取后接收、连续失效及峰值等待。已发送的回执另处理，重取不增加派发数。快速全幅 `pngStats` 的 `cutoffs` 统计超预算中止的专用预取，`lateDecodeAvoided` 为返回时已经超时而免解码的帧。仍需等待原发起的取图完成或取消；不把丢帧当成加速。原生跟踪单区 20×20 至 640×400 像素。

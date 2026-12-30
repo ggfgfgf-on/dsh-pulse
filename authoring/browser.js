@@ -136,37 +136,79 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
 
 // Bind once to a caller-owned, observation-only source. No path, device,
 // stored frame or execution callback is accepted from a model.
-export function bindFrameFeed(source,deliver,signal){
+export function bindFrameFeed(source,deliver,signal,{feedArea}={}){
   const {clip}=source
-  if(!clip||clip.x!==0||clip.y!==0||source.limit!==0||source.gestures?.length||
+  if(!clip||source.limit!==0||source.gestures?.length||
     !(source.signal instanceof AbortSignal)||!(signal instanceof AbortSignal)||
     typeof source.capturePacket!=="function"||typeof deliver!=="function")throw Error("feed-scope")
   const life=AbortSignal.any([signal,source.signal]),size=clipOf(clip)
-  let busy=false,attempt,lastTurn=-1,used,ended=false
-  return async function next(request,applied){
+  const area=feedArea===undefined?undefined:Object.freeze({...feedArea})
+  const sameRect=(a,b)=>!!a&&a.x===b.x&&a.y===b.y&&a.width===b.width&&a.height===b.height
+  const matches=a=>area?sameRect(a,area)&&a.fullWidth===area.fullWidth&&a.fullHeight===area.fullHeight:a===undefined
+  const width=area?.fullWidth??size.width,height=area?.fullHeight??size.height
+  if(area){
+    if(!sameRect(size,area)||![area.fullWidth,area.fullHeight].every(Number.isSafeInteger)||
+       width>1280||height>900||size.x+size.width>width||size.y+size.height>height||
+       Object.keys(area).some(k=>!["x","y","width","height","fullWidth","fullHeight"].includes(k)))throw Error("feed-area")
+    const view=sourcePages.get(source)?.viewportSize()
+    if(view&&(view.width!==width||view.height!==height))throw Error("feed-area")
+  }else if(size.x||size.y)throw Error("feed-area")
+  function within(s){
+    return s?.width===width&&s.height===height&&(!area||s.coordinates==="original-image")&&
+      Number.isSafeInteger(s.x)&&Number.isSafeInteger(s.y)&&s.x>=size.x&&s.y>=size.y&&
+      s.x<size.x+size.width&&s.y<size.y+size.height&&["tap","move"].includes(s.gesture)
+  }
+  let busy=false,attempt,lastTurn=-1,used,ended=false,expected
+  function scope(){
     life.throwIfAborted()
-    if(busy||ended||request.phase!=="stream"||!request.token||!request.attempt||
-       !Number.isSafeInteger(request.turn)||request.turn<0||request.feedArea||request.freshRequired&&!attempt||
+    if(!sameRect(source.clip,size)||
+       source.limit!==0||source.gestures?.length)throw Error("feed-scope")
+  }
+  return async function next(request,applied){
+    scope()
+    if(busy||ended||request.phase!=="stream"||typeof request.token!=="string"||!request.token||
+       typeof request.attempt!=="string"||!request.attempt||!Number.isFinite(request.replyWithinMs)||request.replyWithinMs<=0||
+       !Number.isSafeInteger(request.turn)||request.turn<0||!matches(request.feedArea)||request.freshRequired&&!attempt||
        request.token===used||attempt&&attempt!==request.attempt||
        request.turn!==(request.freshRequired?lastTurn:lastTurn+1))throw Error("feed-order")
+    // Persist only the exact next request, never an old picture or input.
+    if(expected&&(request.turn!==expected.turn||request.token!==expected.token||
+        request.next!==expected.next||!!request.freshRequired!==expected.refresh))throw Error("feed-order")
+    if(!expected&&request.next!=="feed")throw Error("feed-order")
     const needsAck=request.next==="review-suggestion"
     if((!needsAck&&request.next!=="feed")||needsAck!==!!applied||
        needsAck&&(applied.applied!==true||applied.turn!==request.turn||applied.attempt!==request.attempt||
-         request.suggestion?.width!==size.width||request.suggestion?.height!==size.height))throw Error("feed-receipt")
+         !within(request.suggestion)||request.suggestion.x!==expected.x||request.suggestion.y!==expected.y||
+         request.suggestion.gesture!==expected.gesture))throw Error("feed-receipt")
     const {turn,token,replyWithinMs}=request;attempt=request.attempt;used=token;lastTurn=turn;busy=true
     try{
-      const at=performance.now(),packet=await source.capturePacket(life)
-      life.throwIfAborted()
-      if(source.clip.width!==size.width||source.clip.height!==size.height||source.clip.x||source.clip.y||
-        typeof packet?.png!=="string"||packet.png.length>5592408)throw Error("feed-geometry")
+      const at=performance.now(),due=Math.min(at+replyWithinMs,expected?.due??Infinity)
+      if(at>=due)throw Error("feed-expired")
+      const packet=await source.capturePacket(life)
+      scope()
+      if(typeof packet?.png!=="string"||packet.png.length<60||packet.png.length>5592408)throw Error("feed-geometry")
+      const header=Buffer.from(packet.png.slice(0,32),"base64")
+      if(header.length!==24||header.readUInt32BE(16)!==size.width||header.readUInt32BE(20)!==size.height)
+        throw Error("feed-geometry")
       const captureMs=performance.now()-at
-      if(!Number.isFinite(replyWithinMs)||captureMs>=replyWithinMs)throw Error("feed-expired")
+      if(performance.now()>=due)throw Error("feed-expired")
       const timing={captureMs,encodeMs:0}
       if(needsAck&&Number.isFinite(applied.dispatchMs)&&applied.dispatchMs>=0)timing.dispatchMs=applied.dispatchMs
-      const reply=await deliver({action:"feed",attempt,turn,token,png:packet.png,timing,...(needsAck?{applied:true}:{})})
-      life.throwIfAborted()
+      const reply=await deliver({action:"feed",attempt,turn,token,png:packet.png,timing,
+        ...(area?{feedArea:area}:{}),...(needsAck?{applied:true}:{})})
+      scope()
       if(!reply||reply.attempt!==attempt)throw Error("feed-binding")
       ended=reply.phase!=="stream"
+      if(!ended){
+        const refresh=!!reply.freshRequired,review=reply.next==="review-suggestion"
+        if(!matches(reply.feedArea)||review&&!within(reply.suggestion)||
+           !reply.token||reply.token===token||!Number.isFinite(reply.replyWithinMs)||reply.replyWithinMs<=0||
+           reply.turn!==(refresh?turn:turn+1)||refresh&&(review||needsAck||request.freshRequired)||
+           review!==!!reply.suggestion||!review&&reply.next!=="feed")throw Error("feed-order")
+        expected={token:reply.token,turn:reply.turn,next:reply.next,refresh,
+          ...(review?{x:reply.suggestion.x,y:reply.suggestion.y,gesture:reply.suggestion.gesture}:{}),
+          due:Math.min(refresh?due:Infinity,performance.now()+reply.replyWithinMs)}
+      }
       return reply
     }catch(error){ended=true;throw error}finally{busy=false}
   }

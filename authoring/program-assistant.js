@@ -126,6 +126,8 @@ export function lint(p,carry=[]){
         name(x,at);writes.add(x)
         if(!Array.isArray(y)||!integer(y.length,2,6)||new Set(y).size!==y.length||y.some(k=>typeof k!=="string"||!maps(p.watch,k)||["sound","pixel","diff","motion"].includes(p.watch[k][0]))||
           !integer(z,1,p.ms??10000)||t!==undefined&&!integer(t,0,z))bad(at,"choose 需 2–6 个互斥的持续信号和有效时限")
+        else if(p.limit>0&&y.every(k=>p.watch[k][0]==="color")&&z<=Math.max(65,t??0))
+          bad(at,"带输入的互斥颜色选择需留出首次取图时间，超时必须大于稳定时间和 65 毫秒。")
       }
       if(op==="await"){exp(x,at);if(!integer(y,1,programNumber)||z!==undefined&&!integer(z,0,y)||a.length===5&&(z!==0||t!=="afterAck"))bad(at,"检查等待时限；afterAck 只支持稳定时间为 0 的条件")}
       if(op==="send"){
