@@ -17,7 +17,20 @@ sealed partial class ProgramMachine {
     sealed class Probe {
         internal string Kind,Text,Zone,Shade,Shape;internal Rectangle Box;internal ColorRun SharedColor;
         internal int Threshold,Tolerance,Rgb,Since,Stable,State=-1,Count,Segment,Miss,LastHit;
+        internal int LockedFrames,LockedAt=-1,LongestLock,LockedMs,SearchAt=-1,RecheckMs,MaxRecheckMs;
+        internal void LockTiming(bool locked,int at){
+            if(locked){
+                LockedFrames++;
+                if(LockStreak==0||LockedAt<0){LockedAt=at;LockedMs=0;}
+                LockedMs=at-LockedAt;LongestLock=Math.Max(LongestLock,LockedMs);
+                if(SearchAt>=0){RecheckMs=at-SearchAt;MaxRecheckMs=Math.Max(MaxRecheckMs,RecheckMs);SearchAt=-1;}
+            }else{
+                if(LockedAt>=0&&SearchAt<0)SearchAt=at;
+                LockedAt=-1;LockedMs=0;
+            }
+        }
         internal int LockStreak,PeakLock,Interruptions,LongGaps;
+        internal int RecheckResets,RecheckStart,TwinBlocks;internal double RecheckW,RecheckH;
         internal int RecentMask,Recent,Transitions,VisibleSince=-1,LastSeenAt=-1;internal bool LastVisible,MissingOnly;
         internal double AccelX,AccelY;internal int Reversals,RecheckAt,Continued;internal string RecheckSignature;
         internal double Jitter,BaseW,BaseH;internal string Appearance;internal int DriftBlocks,Adjusted;
@@ -27,7 +40,7 @@ sealed partial class ProgramMachine {
         internal bool Occluded;internal int Reacquired,RecoveryNeed;internal string Why,Signature,NextSignature;internal double NextW,NextH,Margin;internal int Crossings;
         internal double CandidateX,CandidateY;internal bool Found;internal int Rechecks,Blocked,Matched;
         internal double Vx,Vy,Confidence,W,H,AwaitX,AwaitY;internal int Confirm,MissMs;
-        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin,landmarkBlocks=LandmarkBlocks};}
+        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,recheckResets=RecheckResets,twinBlocks=TwinBlocks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),tracking=Kind!="track"?null:(object)new{lockedFrames=LockedFrames,lockedMs=LockedMs,longestMs=LongestLock,searching=SearchAt>=0,lastRecoveryMs=RecheckMs,maxRecoveryMs=MaxRecheckMs},streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin,landmarkBlocks=LandmarkBlocks};}
     }
     Probe ReadProbe(string name,object[] a){
         Need(a.Length>=2&&a[0] is string,"sensor");var p=new Probe{Kind=(string)a[0]};
@@ -217,6 +230,7 @@ sealed partial class ProgramMachine {
         }else if(moving){p.Miss++;p.MissMs=at-p.LastHit;p.Confidence=0;}
         bool locked=p.Kind=="track"&&Locked(p);
         if(p.Kind=="track"){
+            p.LockTiming(locked,at);
             if(!locked&&p.LockStreak>0)p.Interruptions++;
             p.LockStreak=locked?p.LockStreak+1:0;p.PeakLock=Math.Max(p.PeakLock,p.LockStreak);
             values[name+".streak"]=p.LockStreak;

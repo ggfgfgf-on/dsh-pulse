@@ -1,3 +1,4 @@
+import {setTimeout as delay} from "node:timers/promises"
 import {z} from "zod"
 import {bounded} from "./structured.js"
 import {modalities,stability} from "./fusion.js"
@@ -33,9 +34,15 @@ export function featureFeed(contract,read,valid){
     const stop=AbortSignal.any([signal,AbortSignal.timeout(args.durationMs)])
     const history=args.fusion?stability(args.fusion):null
     const deadline=performance.now()+args.durationMs
-    let previous=0,last
+    let previous=0,last,start=0
     for(let i=0;i<(args.fusion?.confirmations??1);i++){
+      if(i&&args.fusion?.minSpanMs){
+        const due=start+i*args.fusion.minSpanMs/(args.fusion.confirmations-1)
+        const remaining=due-performance.now()
+        if(remaining>0)await delay(Math.ceil(remaining),undefined,{signal:stop})
+      }
       const at=performance.now()
+      stop.throwIfAborted();if(at>=deadline)throw Error("feature-timeout")
       const row=observation.safeParse(await bounded(stop,()=>{
         if(valid()!==true)throw Error("feature-changed")
         return read({signal:stop,channels:[...selected]})
@@ -53,6 +60,7 @@ export function featureFeed(contract,read,valid){
       last={source:args.source,clock:"monotonic-ms",sequence:frame.sequence,values,ages,missing,
         status:missing.length?"incomplete":"observed",untrusted:true,authorized:false,dispatched:false}
       previous=frame.sequence
+      if(!i)start=now
       if(history)history.observe(last,Object.fromEntries(selected.map(k=>[k,frame[k]?.at])))
     }
     if(history)last.stability=history.summary()

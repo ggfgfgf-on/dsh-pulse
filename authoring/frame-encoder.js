@@ -114,12 +114,12 @@ export function adaptiveEncoder({width,height,sourceCropped=false}){
       const a=feedArea
       if(a!==undefined&&(a?.fullWidth!==width||a?.fullHeight!==height))throw Error("Source size changed")
       const geometry=a&&sourceCropped?a:{width,height}
-      const size=pngInfo(bytes)
-      if(size.width!==geometry.width||size.height!==geometry.height)throw Error("Source size changed")
-      const id=a?[a.x,a.y,a.width,a.height].join(":"):"full"
-      if(id!==key){
+      // Check geometry even on a byte-identical packet. frameEncoder validates
+      // the entire PNG on cache misses, including the first frame of a crop.
+      if(bytes.length<24||bytes.readUInt32BE(16)!==geometry.width||bytes.readUInt32BE(20)!==geometry.height)throw Error("Source size changed")
+      if(!encoder||!!a!==!!key||a?.x!==key?.x||a?.y!==key?.y||a?.width!==key?.width||a?.height!==key?.height){
         const next=frameEncoder({feedArea:a,sourceCropped:!!a&&sourceCropped})
-        encoder?.close();encoder=next;key=id
+        encoder?.close();encoder=next;key=a?{...a}:undefined
       }
       return encoder.encode(bytes)
     },

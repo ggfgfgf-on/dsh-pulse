@@ -22,7 +22,7 @@ export async function evaluateGrant(feed,spec,stop,panel,verify){
   let verdict=current(),review=null
   const stability=report.stability??null
   if(stability?.vetoes?.length)verdict={...verdict,state:verdict.state==="conflict"?"conflict":"rejected",matched:null,next:"inspect-conflict"}
-  else if(verdict.state==="match"&&(!stability||stability.streak<input.confirmations))
+  else if(verdict.state==="match"&&(!stability||stability.streak<input.confirmations||(stability.spanMs??0)<input.minSpanMs))
     verdict={...verdict,state:"unstable",matched:null,next:"fresh-observation"}
   if(panel&&verdict.state==="match"){
     review=await consultPanel(panel,feed.collect.advisors,{...report,ages:verdict.ages},input,stop,feed.collect.valid)
@@ -41,6 +41,7 @@ export async function observeFeatures({contract,read,valid,signal,advisors,input
   const feed=featureFeed(contract,read,valid),fusion=fusionSpec.parse(input),d=feed.descriptor
   feed.collect.advisors=bindAdvisors(advisors)
   const plan=planFusion(fusion,d.fusion.channels,feed.collect.advisors.map(r=>r.meta),d.fusion.maxReads)
+  if(fusion.minSpanMs>=durationMs)throw Error("feature-window-too-short")
   if(plan.next!=="fuse")return plan
   const stop=AbortSignal.any([signal,AbortSignal.timeout(d.leaseMs)])
   const spec={action:"sample",mode:"window",channels:requested(fusion),durationMs,fusion}

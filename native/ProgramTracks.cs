@@ -35,9 +35,10 @@ sealed partial class ProgramMachine {
         // Shape evidence is compared with both the previous and the first
         // clean observation; later frames cannot drift the reference forever.
         double horizon=Math.Max(28,130-3*p.Jitter);
-        double forecast=Math.Min(horizon,dt)/1000.0;
+        // Past a crossing the last velocity could belong to either candidate.
+        double forecast=p.Occluded?0:Math.Min(horizon,dt)/1000.0;
         double tx=first||expired&&p.HasPin?p.PinX:p.X+forecast*p.Vx,ty=first||expired&&p.HasPin?p.PinY:p.Y+forecast*p.Vy;
-        if(!first&&!expired&&p.Miss==0&&p.Stable>=3&&p.Jitter<=12){
+        if(!first&&!expired&&!p.Occluded&&p.Miss==0&&p.Stable>=3&&p.Jitter<=12){
             // Bounded acceleration only orders observed candidates; never emit a forecast.
             double t=.5*forecast*forecast;
             tx+=Math.Max(-8,Math.Min(8,p.AccelX*t));ty+=Math.Max(-8,Math.Min(8,p.AccelY*t));
@@ -102,6 +103,8 @@ sealed partial class ProgramMachine {
     int windowWidth,windowHeight,fullAt,runLocal,fullReads,smallReads,keptLocal,localFailures,refreshes,lateLocal,foundAgain;
     bool recovering,returningFromCrop;long areaRead;string lastSwitch;
     int recentLocalMs,refreshDiscards;
+    int localRetry,fullChecksDue,fullHolds,clearedLocal;
+    readonly System.Collections.Generic.Dictionary<string,int> localRejects=new System.Collections.Generic.Dictionary<string,int>();
     readonly System.Collections.Generic.Queue<object> framingHistory=new System.Collections.Generic.Queue<object>();
     internal void EnableFollow(){
         Need(Limit==0&&probes.Count==1&&groups.Count==1&&groups[0].Rows.Count==1&&Anchor==null&&
@@ -118,10 +121,18 @@ sealed partial class ProgramMachine {
         if(framingHistory.Count==16)framingHistory.Dequeue();
         framingHistory.Enqueue(new{afterFrame=Frames,ms=Now,mode,why});
     }
+    int ledWindows,maxLead;
+    // Lead only the read-only viewport. Keep the last observed blob and its
+    // safety margin in frame even if the target immediately reverses.
+    static int ViewLead(double velocity,int extent,int span,double size,int horizon){
+        double room=Math.Max(0,Math.Min(span*.22,(span-size)*.5-12));
+        return (int)Math.Round(Math.Max(-room,Math.Min(room,velocity*extent*horizon/1000000.0)));
+    }
     internal Rectangle? NextCrop(){
         var p=followProbe;if(p==null)return null;Test();
         // Start a full check before the next crop is likely to run past
         // the refresh deadline. This is not an interruption of the track.
+        if(fullChecksDue>0){fullHolds++;FramingChange("full","verify-area");return null;}
         bool refresh=runLocal>=6||Now-fullAt+Math.Min(120,recentLocalMs)>=240;
         if(!Locked(p)||p.LockStreak<2||p.Occluded||p.Miss>0||recovering||Now-p.LastHit>ContinuityMs||
            p.W+24>windowWidth||p.H+24>windowHeight||refresh){
@@ -129,6 +140,13 @@ sealed partial class ProgramMachine {
             FramingChange("full",refresh?"refresh":"search");return null;
         }
         int cx=(int)Math.Round(p.X*Seed.Width/1000),cy=(int)Math.Round(p.Y*Seed.Height/1000);
+        if(p.LockStreak>=3&&p.Jitter<9&&p.Confidence>=55&&p.Margin>=15){
+            int horizon=Math.Min(55,Math.Max(8,recentLocalMs+Math.Max(0,Now-p.LastHit)));
+            int u=ViewLead(p.Vx,Seed.Width,windowWidth,p.W,horizon);
+            int v=ViewLead(p.Vy,Seed.Height,windowHeight,p.H,horizon);
+            int lead=Math.Max(Math.Abs(u),Math.Abs(v));
+            if(lead>0){cx+=u;cy+=v;ledWindows++;maxLead=Math.Max(maxLead,lead);}
+        }
         int x=Math.Max(p.Box.Left,Math.Min(p.Box.Right-windowWidth,cx-windowWidth/2));
         int y=Math.Max(p.Box.Top,Math.Min(p.Box.Bottom-windowHeight,cy-windowHeight/2));
         FramingChange("local","locked");return new Rectangle(x,y,windowWidth,windowHeight);
@@ -139,6 +157,7 @@ sealed partial class ProgramMachine {
         // continuity on a long interval. A crop is a different viewport.
         if(returningFromCrop)groups[0].Detector.ResumeArea(false);
         returningFromCrop=false;
+        if(fullChecksDue>0)fullChecksDue--;
         fullReads++;runLocal=0;fullAt=Now;localHitsNow=null;areaRead+=(long)Seed.Width*Seed.Height;
         FramingChange("full","search");
     }
@@ -167,6 +186,7 @@ sealed partial class ProgramMachine {
                     // due. Discard it without changing identity or velocity.
                     refreshes++;refreshDiscards++;FramingChange("full","refresh");return false;
                 }
+                if(++clearedLocal>=4){localRetry=0;clearedLocal=0;}
                 localHitsNow=proposal;keptLocal++;runLocal++;return true;
             }
             why="mismatch";
@@ -174,6 +194,8 @@ sealed partial class ProgramMachine {
         // Do not signal absence, dispatch handlers or satisfy a wait until a
         // fresh full search has run. Break velocity continuity across the gap.
         localFailures++;recovering=true;FramingChange("full",why);
+        int count;localRejects.TryGetValue(why,out count);localRejects[why]=count+1;
+        clearedLocal=0;localRetry=Math.Min(3,localRetry+1);fullChecksDue=1<<localRetry;
         p.Occluded=true;p.Confirm=0;p.RecheckSignature=null;
         p.Vx=p.Vy=p.AccelX=p.AccelY=p.Dx=p.Dy=0;
         return false;
@@ -181,7 +203,7 @@ sealed partial class ProgramMachine {
     internal object FramingReport(){
         if(followProbe==null)return null;
         return new{mode="follow",readOnly=true,fullReads,smallReads,keptLocal,localFailures,refreshes,refreshDiscards,lateLocal,foundAgain,
-            areaRead,wholeEquivalent=(long)(fullReads+smallReads)*Seed.Width*Seed.Height,
+            ledWindows,maxLead,fullHolds,fullChecksDue,localRejects,areaRead,wholeEquivalent=(long)(fullReads+smallReads)*Seed.Width*Seed.Height,
             lastScope=localHitsNow==null?"full":"local",history=framingHistory.ToArray()};
     }
     CurrentHit[] MapBlobs(FastColors detector,Rectangle r){
@@ -218,13 +240,28 @@ sealed partial class ProgramMachine {
                 var h=candidates[k];double score=costs[i,k],margin=p.Margin=margins[i];
                 // A merged blob must not inherit either identity solely by row order.
                 if(m<n)for(int j=0;j<n;j++)if(j!=i&&costs[j,k]<72&&costs[j,k]-score<25)margin=0;
+                // Even a globally unique assignment can be locally ambiguous
+                // when near-identical candidates touch during a crossing.
+                if(p.Segment!=0)for(int j=0;j<m;j++){
+                    if(j==k||costs[i,j]>=10000||costs[i,j]-score>=14)continue;
+                    var other=candidates[j];
+                    if(Math.Abs(other.X-h.X)*Seed.Width/1000<=.6*(h.W+other.W)&&
+                       Math.Abs(other.Y-h.Y)*Seed.Height/1000<=.6*(h.H+other.H)&&
+                       AppearanceGap(h.Signature,other.Signature)<=2){margin=0;p.TwinBlocks++;break;}
+                }
                 if(margin<(p.Occluded?15:9)){Miss(p,"ambiguous");continue;}p.Margin=margin;
                 if(p.Segment!=0&&(p.Miss>0||p.Occluded)){
                     double shift=Math.Abs(p.AwaitX-h.X)*Seed.Width/1000+Math.Abs(p.AwaitY-h.Y)*Seed.Height/1000;
                     p.RecoveryNeed=p.Occluded||at-p.LastHit>350?3:2;
                     double step=Math.Max(24,Math.Min(76,(at-p.RecheckAt)*.75));
-                    if(p.Confirm==0||at-p.RecheckAt>ContinuityMs||shift>step||AppearanceGap(p.RecheckSignature,h.Signature)>3)p.Confirm=1;
-                    else p.Confirm++;
+                    // A chain of individually plausible hits must still describe
+                    // a single object over a bounded span, not an alternating pair.
+                    bool changed=Math.Abs(p.RecheckW-h.W)+Math.Abs(p.RecheckH-h.H)>Math.Max(6,.28*(p.RecheckW+p.RecheckH));
+                    if(p.Confirm==0||at<=p.RecheckAt||at-p.RecheckAt>ContinuityMs||at-p.RecheckStart>2*ContinuityMs||
+                        shift>step||changed||AppearanceGap(p.RecheckSignature,h.Signature)>3){
+                        if(p.Confirm>0)p.RecheckResets++;
+                        p.Confirm=1;p.RecheckStart=at;p.RecheckW=h.W;p.RecheckH=h.H;
+                    }else p.Confirm++;
                     p.RecheckAt=at;p.RecheckSignature=h.Signature;
                     p.AwaitX=h.X;p.AwaitY=h.Y;
                     if(p.Confirm<p.RecoveryNeed){p.Rechecks++;p.Why="rechecking";continue;}

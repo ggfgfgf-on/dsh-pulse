@@ -1,6 +1,14 @@
-# Pulse Beta 100｜多模态观察与非屏幕接入
+# Pulse Beta 120｜多模态观察与非屏幕接入
 
 [返回首页](README.md) · [窗口操作](GUIDE.zh.md) · [来源与时钟](SOURCES.zh.md) · [验收口径](VERIFY.zh.md)
+
+## B120 新增条件
+
+需要持续而非瞬时命中时，可在 `input` 设 `confirmations:3, minSpanMs:100`。各通道必须独立前进，按最慢通道的实际跨度核对。`minSpanMs` 范围为 0–2000，非零时至少确认两次，并留出足够采集时间；相邻采集间隔不能超过 `maxAgeMs`。不以等待本身替代新读数。`stability.lateChannels` 记录最近一次超过确认间隔的通道，单路超时也会重置连续计数。
+
+可传 `panel:{count:2,minPerChannel:2,maxUnits:4,timeoutMs:120}`，即两名已登记评估器都须覆盖所有选中通道，包括否决项。`minPerChannel` 默认 1，范围 1–8。成员标识不同不保证底层模型不同。返回每个通道的成员意见分布；有反对、弃权、超时均不能据此行动。
+
+非屏幕预检拒绝交集为空的守卫及不符合自身守卫的目标。内存仿真至少预留三次新读。实体只读，当前版本未完成外部模型、音频、设备和仿真执行的现场验收。
 
 ## 先检查条件，再读取一次
 
@@ -77,4 +85,3 @@ const grant = await service.offerFeatures(agent, {contract, signal, valid,
 仅宿主可从 `dsh-pulse/environment` 导入 `createSimulation({contract,initial,approve,signal})`，使用 `kind:"simulation"`，`initial` 为字段名到初值的映射。把返回的对象原样交给 `offerEnvironment`，一个对象只绑定一次。`simulateStep` 需要最新 `source` 与 `proposal`。宿主的 `approve` 必须让所有者核对并明确返回 true，随后重新取值、核对守卫，仅更新内部 Map 中的一个数并再次读回。至少需要三次读数额度。单个绑定至多一次变更，草稿最长 10 秒，新指令、再次取值或撤销使旧草稿失效。`simulationVerified` 只说明内存状态，`physicalDispatch` 永远为 false。
 
 这不是机器人控制器或物理仿真。深度、位姿、力反馈、驱动、独立急停与硬件在环均须另行设计及验证。软件的超时或停止不能替代设备安全控制。
-

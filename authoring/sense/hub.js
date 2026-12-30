@@ -23,8 +23,8 @@ const guide=[
   "list.environments is host-provided. environmentRead takes source. environmentPropose takes source and input:{action,unit,value}; a device is always observation only. environmentStatus is historical.",
   "environmentPlan takes input:{contract:{kind:device|simulation,label,fields:[{name,unit,min,max}],actions?:[{name,field,maxDelta,tolerance,guards?:[{field,min,max}]}]},goal?:{action,unit,value}}. Validates units and ranges only. No sensor or actuator access.",
   "fusionStatus returns up to 8 verdicts from the last 30 seconds, never live evidence. clear:true removes them.",
-  "input.confirmations:1..5 requires distinct advances of ALL selected channels in this one grant. One veto latches. A later sample needs a new grant.",
-  "input.panel:{count:1..8,timeoutMs?:10..250,maxUnits?:0..8000} requests already granted advisors only. All must support an existing local match. No provider routing or raw audio is implied.",
+  "input.minSpanMs:0..2000 requires a minimum observed span on each channel when confirmations>=2. input.confirmations:1..5 requires distinct advances of ALL selected channels in this one grant. One veto latches. A later sample needs a new grant.",
+  "input.panel:{count:1..8,minPerChannel?:1..8,timeoutMs?:10..250,maxUnits?:0..8000} requests already granted advisors only. Each required or veto channel needs minPerChannel distinct members. All must support an existing local match. No provider routing or raw audio is implied.",
   "planFusion / fuse: input:{text?:{contains,caseSensitive?},vision?:{cell:1..16,atLeast:0..1},audio?:{minDb:-100..0,active?},maxAgeMs?:10..250,maxSkewMs?:0..250}. Optional reject:{text?,vision?,audio?} adds vetoes; any hit withholds. Missing, expired, ambiguous and conflicting inputs are unknown, never permission.",
   "Live audio windows include episode: coarse voice-like, transient or tone-like bursts and measured cross-channel ordering. Not a speaker identity, command, or cause.",
   "sample target:{role,label,state?,key?,instance?}: after /pulse listen dom text or /pulse listen api NAME text, call sample ONCE with mode:window and durationMs >=200. The host automatically compares successive reads. No stable unique identity means no candidate.",
@@ -297,6 +297,7 @@ export class Senses {
       if(args.action==="fuse"){
         const channels=requested(args.input),item=this.feeds.list(agent,workspace).find(s=>s.source===args.source)
         if(!item?.direct||!item.fusion||channels.some(k=>!item.fusion.channels.includes(k)))throw Error("原授权没有提供全部所需通道。")
+        if(args.input.minSpanMs>=args.durationMs)throw Error("观测窗口必须长于要求的连续证据时长。")
         if(args.input.confirmations>item.fusion.maxReads)throw Error("该来源允许的独立观测次数不足。")
         const spec={action:"sample",source:args.source,mode:"window",durationMs:args.durationMs,channels,fusion:args.input}
         const {panel}=planFusion(args.input,item.fusion.channels,item.fusion.advisors)

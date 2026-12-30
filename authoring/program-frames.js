@@ -1,12 +1,17 @@
 import {randomUUID} from "node:crypto"
-import {timingWindow,slowFrames} from "./program-budget.js"
+import {timingWindow,slowFrames,frameCosts} from "./program-budget.js"
+import {resultContract} from "./program-recovery.js"
 import {PixelCompiler} from "../bridge.js"
 
 // Images originate in the caller’s already available transport. Never accept
 // a host file path, a URL, a display handle or an input capability here.
 function picture(raw){
-  if(typeof raw!=="string"||raw.length>5592408||raw.length%4||!/^[a-zA-Z0-9+/]+={0,2}$/.test(raw))throw Error("需要一张不超过 4 MiB 的 PNG（base64）。")
+  if(typeof raw!=="string"||raw.length<60||raw.length>5592408||raw.length%4||!raw.startsWith("iVBORw0KGgo"))
+    throw Error("需要一张不超过 4 MiB 的 PNG（base64）。")
   const data=Buffer.from(raw,"base64")
+  // Native decoding accepts whitespace and URL-safe symbols. Require a
+  // canonical round trip before this frame can enter the equality cache.
+  if(data.length>4194304||data.toString("base64")!==raw)throw Error("PNG 需要标准 base64 编码。")
   return {png:data,...pngInfo(data)}
 }
 export function pngInfo(data){
@@ -98,6 +103,23 @@ function nextArea(region,size){
 
 const reviewNotice="请先核对原图与目标。来不及核对就不要派发；已派发但超时请查原结果，勿重发。"
 const scopeInfo={external:true,advisory:true,authorized:false,dispatched:false,businessConfirmed:false}
+// Advice for an external producer; never substitute a stale picture,
+// change a bound area, or use caller timing to authorize an action.
+function noteCaller(r,elapsed,reported){
+  if(!Number.isFinite(reported)||reported<0||reported>elapsed+2||!r.turn||r.pending){r.stalls=r.healthy=0;return}
+  if(reported>=45&&reported>=elapsed*.70){
+    r.healthy=0;r.stalls=(r.stalls??0)+1
+    if(r.stalls>=3&&!r.sourceHint){
+      r.stallEvents=(r.stallEvents??0)+1
+      r.sourceHint={reason:"capture-bound",next:"check-same-scope-source",
+        areaChangeAllowed:false,mayReplay:false,authorized:false}
+    }
+  }else{
+    r.stalls=0;r.healthy=(r.healthy??0)+1
+    if(r.healthy>=3)r.sourceHint=null
+  }
+}
+
 export class FrameRuns {
   #runs=new Map();#workers=new Set();#closed=false
   compiler=new PixelCompiler()
@@ -112,11 +134,11 @@ export class FrameRuns {
     const notice=next==="review-suggestion"?reviewNotice:
       next==="check-original"?(r.applied>r.seen?"调用方报告已派发，尚缺对应画面反馈。请查原结果，勿重发。":"建议没有派发证明。先核对外部通道记录，勿补发。"):
       stream&&(r.applied??0)>r.seen?"已记录派发，请只给新图等待反馈。":undefined
-    return {...scopeInfo,attempt:r.id,phase:r.phase,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),transfer:r.caller?{callerMs:stat(r.caller),nextImageMs:stat(r.nextImage),afterSuggestionMs:stat(r.afterSuggestion),decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify),pixels:r.pixels??null,slowTurns:r.slow?.report()??null,
+    return {...scopeInfo,attempt:r.id,phase:r.phase,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),transfer:r.caller?{captureStalls:r.stallEvents??0,byPayload:r.costs.report(stat),callerMs:stat(r.caller),nextImageMs:stat(r.nextImage),afterSuggestionMs:stat(r.afterSuggestion),decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify),pixels:r.pixels??null,slowTurns:r.slow?.report()??null,
       ...(r.timings?{reportedMs:{capture:stat(r.timings.capture),read:stat(r.timings.read),encode:stat(r.timings.encode),dispatch:stat(r.timings.dispatch)}}:{})}:null,pending,proposed:r.proposed??0,applied:r.applied??0,processing:!!r.processing,frames:r.frames,seen:r.seen,turn:r.turn,
       startupMs:r.child?.startupMs,warm:r.child?.warm,bytes:r.bytes??0,wireBytes:r.wireBytes??0,identical:r.identical??0,parseSaved:r.parseSaved??0,next,...(notice?{notice}:{}),
       stageBudget:r.report?.stageBudget??(r.phase==="stream"?this.#budget(r):null),
-      ...(r.report?{report:r.report}:{}),reason:r.reason}
+      resultCheck:r.resultCheck,...(r.report?{report:r.report}:{}),reason:r.reason}
   }
   active(agent){return ["starting","stream"].includes(this.#runs.get(agent)?.phase)}
   #end(r,reason){
@@ -144,7 +166,7 @@ export class FrameRuns {
   }
   #reply(r){
     return {...scopeInfo,phase:r.phase,attempt:r.id,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),turn:r.turn,token:r.token,next:"feed",frames:r.frames,seen:r.seen,
-      stageBudget:this.#budget(r)}
+      ...(r.sourceHint&&!r.pending?{sourceHint:r.sourceHint}:{}),stageBudget:this.#budget(r)}
   }
   async begin(program,context,signal,feedArea,framing,original){
     const {agent,workspace,verify}=context
@@ -152,7 +174,7 @@ export class FrameRuns {
     if(this.#closed||this.active(agent)||this.#workers.size>=3)throw Error("请先结束前一个画面会话。")
     if(program.capture)throw Error("供图模式不选择窗口采集后端。")
     if(Object.values(program.watch).some(s=>s[0]==="sound"))throw Error("供图模式没有音频或采集权限。")
-    const r={id:randomUUID(),life:new AbortController(),workspace,program,feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
+    const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
     this.#runs.set(agent,r)
     const abort=()=>this.#end(r,"cancelled");signal.addEventListener("abort",abort,{once:true})
     const started=this.compiler.start("--program-frames",msg=>{
@@ -194,6 +216,7 @@ export class FrameRuns {
       // The caller still supplies a complete image and a new one-use token.
       const opened=performance.now()
       const callerMs=opened-r.offeredAt;r.caller.push(callerMs)
+      noteCaller(r,callerMs,a.timing?.captureMs)
       if(r.turn>0)(a.applied?r.afterSuggestion:r.nextImage).push(callerMs)
       const encodedSame=r.lastEncoded!==undefined&&a.png===r.lastEncoded
       const data=encodedSame?{png:r.lastImage,width:r.width,height:r.height}:picture(a.png)
@@ -223,6 +246,7 @@ export class FrameRuns {
       await verify();signal.throwIfAborted();r.life.signal.throwIfAborted()
       const done=performance.now();r.verify.push(done-arrived)
       const ms=x=>Math.round(x*100)/100
+      r.costs.add(data.png.length,done-r.offeredAt,a.timing?.captureMs)
       r.slow.add(r.offeredAt,done,{turn:r.turn,frameBefore:r.frames,frameAfter:(m.report??m).frames??null,
         kind:m.kind,initial:r.turn===0,afterInput:!!a.applied,same,bytes:data.png.length,
         callerMs:ms(callerMs),reportedCaptureMs:a.timing?.captureMs??null,reportedReadMs:a.timing?.readMs??null,
@@ -248,6 +272,7 @@ export class FrameRuns {
         // It cannot refer to a different location in either cache.
         if(!sameArea(r.feedArea,next)){
           r.feedArea=next;r.lastEncoded=r.lastImage=undefined
+          r.stalls=r.healthy=0;r.sourceHint=null
           const target=next??r.original;r.width=target.width;r.height=target.height
         }
       }else if(m.region!=null)throw Error("本次程序未约定动态取景。")

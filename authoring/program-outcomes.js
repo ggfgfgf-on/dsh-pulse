@@ -15,13 +15,16 @@ export function handoff(r){
   const remaining=done?[]:r.parts.slice(stage-1).map(({view,program,carry},i)=>({stage:stage+i,view,
     sent:i?0:used,available:!ledger||pending?null:i?program.limit??0:ledger.available,needFrame:true,
     compare:program.compare??null,dependsOn:i?carry:[],goal:program.finish?.slice(0,2)??null,guard:program.guard??null,veto:program.veto??[]}))
+  const chain=r.phase==="finished"?stageEvidence(r.parts,f,r.audits):null
+  const review=chain?.review.filter(s=>s.reviewFrom||s.issues.includes("audit-conflict")||s.issues.includes("refresh-both"))??[]
+  const upstream=[...new Set(review.map(r=>r.reviewFrom??r.previousStage??r.stage))]
   const awaiting=!!f.sent&&!r.review,reason=f.reason??r.phase
   return {attempt:r.attempt,reason,stage,view:r.view,blocked,ledger,completed:history.map(s=>s.stage).concat(done?[stage]:[]),remaining,
     input:{sent:f.sent??0,seen:f.seen??0,pending,review:r.review??null},checkpoint:f.point&&canRevise?{label:f.point.label,names:Object.keys(f.point.memory)}:null,
     problem:pending?"uncertain-input":r.auditConflict?"audit-conflict":Object.hasOwn(lookup,reason)?lookup[reason]:done?"inspect-result":"review-context",
     attemptedBranches:f.metrics?.mission?.taken??[],confirmedBranches:f.metrics?.mission?.confirmed??[],
-    pendingBranches:f.metrics?.mission?.pending??[],chain:r.phase==="finished"?stageEvidence(r.parts,f,r.audits):null,evidence:f.outcome??null,lastAudit:r.audit??null,canRevise,authorized:false,businessConfirmed:false,
-    next:blocked==="not-final"?"status":pending||awaiting||r.auditConflict?"check-original":done?"audit-or-finish":canRevise?"frame-then-replan":"diagnose"}
+    pendingBranches:f.metrics?.mission?.pending??[],chain,upstream,evidence:f.outcome??null,lastAudit:r.audit??null,canRevise,authorized:false,businessConfirmed:false,
+    next:blocked==="not-final"?"status":pending||awaiting||r.auditConflict?"check-original":upstream.length?"recheck-upstream":done&&chain?.resultReview.length?"inspect-result-signal":done?"audit-or-finish":canRevise?"frame-then-replan":"diagnose"}
 }
 
 // Preserve the original sequence and remaining budgets. The model edits the

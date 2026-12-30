@@ -24,6 +24,24 @@ export function explainEffects(program,detail=false){
   return rows
 }
 
+// An action going quiet is often just the interval between two prompts.
+// Compare signal definitions as well as names so aliases cannot strengthen proof.
+export function resultContract(program){
+  const goals=[program.finish,...(program.also??[])].filter(Boolean)
+  const probes=program.watch??{},actions=Array.isArray(program.code)?explainEffects(program,true):[]
+  const signal=name=>{
+    const probe=probes[name]
+    if(!Array.isArray(probe))return String(name)
+    const [kind,zone,...rest]=probe
+    return stableProgram([kind,program.zones?.[zone]??zone,...rest])
+  }
+  const feedback=new Set(actions.map(e=>signal(e.receipt[0])))
+  const separate=goals.filter(([name,value])=>value===1&&!feedback.has(signal(name))&&probes[name]?.[0]!=="diff")
+  const level=!actions.length?"observe":!program.finish?"no-end-test":!separate.length?"transition-only":"distinct-signal"
+  return {level,requiresResultCheck:actions.length>0,distinctPositive:separate.map(([name])=>name),
+    needsResultSignal:level==="no-end-test"||level==="transition-only",businessConfirmed:false}
+}
+
 // Native totals span the whole run; checkpoint and budget counters do not.
 // Refuse to infer the remaining allowance from an incomplete stage history.
 export function stageLedger(parts,f,previous){
@@ -85,10 +103,21 @@ export function stageEvidence(parts,f,audits){
     if(visual)visualStages++
     else if(firstUnverified===null)firstUnverified=stage
     if(link)checkedLinks++
-    return {stage,view:part.view??null,sourceIndex:part.slot??null,sent,seen,goal,link,visual,
+    const resultCheck=resultContract(part.program)
+    return {stage,view:part.view??null,sourceIndex:part.slot??null,sent,seen,goal,link,visual,resultCheck,
+      resultSignalObserved:visual&&resultCheck.level==="distinct-signal",
       phase:!arrived?"not-started":completed?"complete":sent!==seen?"pending":row.reason,
       ...(audit?{audit}:{})}
   })
+  // Follow only actual value transfers and cross-checks. A conflict in
+  // an unrelated segment does not invalidate a separately observed stage.
+  for(const row of stages){
+    const part=parts[row.stage-1],prior=stages[row.stage-2]
+    if(row.stage>ledger.stage||!prior||(!part.carry?.length&&!part.program.compare))continue
+    const root=prior.reviewFrom??(prior.audit?.conflict||prior.link===false||prior.sent!==prior.seen||
+      prior.sent&&!prior.visual?prior.stage:null)
+    if(root){row.reviewFrom=root;row.resultSignalObserved=false}
+  }
   // Group unresolved facts by stage, never by window label alone: two visits
   // to one application may refer to different records. This is not a replay list.
   const review=[]
@@ -98,18 +127,25 @@ export function stageEvidence(parts,f,audits){
     if(row.sent!==row.seen)issues.push("check-original")
     if(row.audit?.conflict)issues.push("audit-conflict")
     if(row.link===false)issues.push("refresh-both")
+    if(row.reviewFrom)issues.push("recheck-upstream")
     if(row.sent&&(!row.goal||!row.visual))issues.push("no-visual-proof")
+    if(row.sent&&row.resultCheck.needsResultSignal)issues.push("inspect-result-signal")
     if(row.sent)issues.push("check-business-receipt")
     if(issues.length)review.push({stage:row.stage,view:row.view,sourceIndex:row.sourceIndex,issues,
-      previousStage:row.link===false&&row.stage>1?row.stage-1:null,
+      previousStage:row.link===false&&row.stage>1?row.stage-1:null,reviewFrom:row.reviewFrom??null,
       requiresIndependentReceipt:row.sent>0,mayReplay:false})
   }
   review.sort((a,b)=>Number(b.issues.includes("check-original"))-Number(a.issues.includes("check-original"))||
     Number(b.issues.includes("audit-conflict"))-Number(a.issues.includes("audit-conflict"))||a.stage-b.stage)
+  const resultReview=stages.filter(r=>r.sent&&!r.resultSignalObserved).map(r=>r.stage)
+  const recheck=recoveryHint(f,stages,lastInputStage,firstUnverified)
+  if(f.reason==="complete"&&!f.pending&&resultReview.length&&!stages.some(s=>s.audit?.conflict)){
+    recheck.action="inspect-result-signal";recheck.inspectStages=resultReview
+  }
   return {stages,visualStages,checkedLinks,firstUnverified,lastInputStage,review,
     firstReview:review[0]??null,reviewCount:review.length,
-    recheck:recoveryHint(f,stages,lastInputStage,firstUnverified),
-    allVisual:visualStages===parts.length,businessConfirmed:false}
+    recheck,resultReview,
+    allVisual:visualStages===parts.length&&!stages.some(r=>r.reviewFrom),businessConfirmed:false}
 }
 
 export function recoveryState(run){

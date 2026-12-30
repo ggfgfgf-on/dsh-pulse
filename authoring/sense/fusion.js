@@ -8,10 +8,12 @@ const vision=z.strictObject({cell:z.number().int().min(1).max(16),atLeast:thresh
 const audio=z.strictObject({minDb:z.number().min(-100).max(0),active:z.boolean().default(true)})
 const conditions=z.strictObject({text:text.optional(),vision:vision.optional(),audio:audio.optional()})
 export const fusionSpec=conditions.extend({
+  minSpanMs:z.number().int().min(0).max(2000).default(0),
   reject:conditions.optional(),panel:panelRequest.optional(),confirmations:z.number().int().min(1).max(5).default(1),
   maxAgeMs:z.number().int().min(10).max(250).default(250),maxSkewMs:z.number().int().min(0).max(250).default(120)
 }).refine(p=>modalities.some(k=>p[k]),"at least one observation required")
   .refine(p=>!p.reject||modalities.some(k=>p.reject[k]),"empty rejection rule")
+  .refine(p=>!p.minSpanMs||p.confirmations>1,"a span requires at least two independent observations")
 export const requested=spec=>modalities.filter(k=>spec[k]||spec.reject?.[k])
 export const noEffect=Object.freeze({authorized:false,dispatched:false,actionable:false,businessConfirmed:false})
 const kind={text:"visible-text",vision:"luminance-grid",audio:"acoustic-features"}
@@ -21,7 +23,7 @@ export function planFusion(spec,available=[],advisors=[],maxReads=5){
   return {...noEffect,mode:"plan",panel,channels,representations:channels.map(k=>kind[k]),missing,
     required:modalities.filter(k=>spec[k]),rejectOn:modalities.filter(k=>spec.reject?.[k]),
     coverage:available.length?missing.length||maxReads<spec.confirmations?"unavailable":"supported":"unbound",
-    confirmations:spec.confirmations,maxAgeMs:spec.maxAgeMs,maxSkewMs:spec.maxSkewMs,observed:false,
+    confirmations:spec.confirmations,minSpanMs:spec.minSpanMs,maxAgeMs:spec.maxAgeMs,maxSkewMs:spec.maxSkewMs,observed:false,
     next:missing.length?"choose-source":maxReads<spec.confirmations?"check-read-budget":panel?.status==="unavailable"?"check-advisors":"fuse"}
 }
 export const fusionRequests=[
@@ -59,7 +61,7 @@ export function assess(spec,report,elapsed=0){
     if(realAge>spec.maxAgeMs){expired.push(k);continue}
     if(k==="audio"&&(report.interpretationWithheld||report.audioHistory?.quality&&report.audioHistory.quality.signal!=="usable"||
       report.audioHistory?.coverage?.complete===false))ambiguous.push(k)
-    if(channels.includes("audio")&&report.ambiguous?.some(p=>p.channel===k))ambiguous.push(k)
+    if(!ambiguous.includes(k)&&report.ambiguous?.some(p=>p.channel===k))ambiguous.push(k)
     if(spec.reject?.[k]&&condition(k,spec.reject[k],value))rejectedBy.push(k)
     if(spec[k])facts[k]=hit
   }
@@ -77,7 +79,7 @@ export function assess(spec,report,elapsed=0){
 // confirm a prior observation of a slower channel. Vetoes latch for the grant.
 export function stability(spec){
   const channels=requested(spec),vetoes=new Set()
-  let prior=null,streak=0,independent=0,resets=0,latest=-1
+  let prior=null,first=null,streak=0,independent=0,resets=0,duplicates=0,lateChannels=[]
   function observe(report,stamps){
     const r=assess(spec,report)
     for(const k of r.rejectedBy)vetoes.add(k)
@@ -85,12 +87,20 @@ export function stability(spec){
       if(streak)resets++
       streak=0;prior=null;return
     }
-    if(prior&&channels.some(k=>stamps[k]<=prior[k]))return
-    const instant=Math.max(...channels.map(k=>stamps[k]))
-    if(streak&&instant-latest>spec.maxAgeMs){streak=0;resets++}
-    latest=instant;prior={...stamps};streak++;independent++
+    if(prior&&channels.some(k=>stamps[k]<=prior[k])){duplicates++;return}
+    // A fast channel cannot mask a long gap on another required source.
+    if(streak){
+      const late=channels.filter(k=>stamps[k]-prior[k]>spec.maxAgeMs)
+      if(late.length){streak=0;resets++;lateChannels=late}
+    }
+    if(!streak)first={...stamps}
+    prior={...stamps};streak++;independent++
   }
-  function summary(){return {required:spec.confirmations,streak,independent,resets,vetoes:[...vetoes]}}
+  function summary(){
+    // Use the least advanced channel, never total elapsed wall time.
+    const spanMs=streak?Math.floor(Math.min(...channels.map(k=>prior[k]-first[k]))):0
+    return {required:spec.confirmations,streak,independent,resets,duplicates,lateChannels,spanMs,minSpanMs:spec.minSpanMs??0,vetoes:[...vetoes]}
+  }
   return {observe,summary}
 }
 

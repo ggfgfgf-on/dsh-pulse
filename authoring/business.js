@@ -122,7 +122,42 @@ export class BusinessJournal {
       assert(row.proof===proofOf(intent))
       return {...intent,state,changes:applied?1:0,observed:applied?intent.wanted:intent.before,afterRevision:intent.revision+(applied?1:0),challenge:query.challenge}
     }
-    return {read,dispatch,resolve,journal,signature,requestStop:q=>fence(q,true),inspectStop:q=>fence(q,false)}
+    // One SQLite statement gives the whole plan the same snapshot. No pin,
+    // clock update, business write or settlement is performed by this query.
+    const inspectReceipts=({signal}={})=>{
+      signal?.throwIfAborted()
+      const snapshot=this.#db.prepare([
+        "SELECT s.journal,p.signature,j.request,j.proof,j.state,c.operation AS stopped",
+        "FROM pulse_service s LEFT JOIN pulse_plan p ON p.operation=?",
+        "LEFT JOIN pulse_journal j ON j.operation=? LEFT JOIN pulse_cancelled c ON c.operation=?",
+        "WHERE s.id=1 LIMIT 65"
+      ].join(" ")).all(key,key,key)
+      assert(snapshot.length>0&&snapshot.length<=64)
+      const rows=new Map()
+      for(const row of snapshot){
+        assert(row.journal===journal&&(row.signature===null||row.signature===signature))
+        if(row.request===null)continue
+        assert(row.signature===signature&&!rows.has(row.request));rows.set(row.request,row)
+      }
+      let applied=0,blocked=false
+      const steps=changes.map((_,index)=>{
+        const step=index+1,find=attempt=>{
+          const intent=intentOf({step,attempt}),id=keyOf(intent),row=rows.get(id)
+          if(!row)return null
+          assert(!blocked&&row.proof===proofOf(intent));rows.delete(id);return row.state
+        }
+        const first=find(1),second=find(2)
+        assert(second===null||first==="refused")
+        const state=second??first??"unknown"
+        if(state==="applied")applied++;else blocked=true
+        return {step,observations:Number(!!first)+Number(!!second),state,mayReplay:false}
+      })
+      assert(!rows.size);signal?.throwIfAborted()
+      return {steps,applied,firstUnresolved:steps.find(r=>r.state!=="applied")?.step??null,
+        fenced:snapshot[0].stopped!==null,allReceipted:steps.length>0&&applied===steps.length,
+        currentValuesVerified:false,dispatched:false,mayReplay:false}
+    }
+    return {read,dispatch,resolve,inspectReceipts,journal,signature,requestStop:q=>fence(q,true),inspectStop:q=>fence(q,false)}
   }
   #lookup(k){return this.#db.prepare("SELECT * FROM pulse_journal WHERE request=?").get(keyOf(k))}
   receipt(key){

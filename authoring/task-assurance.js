@@ -35,11 +35,25 @@ export function evidenceSummary(board,channel){
   const uncertain=items.filter(n=>n.rejected||["unknown","visual-change","retired"].includes(n.status)).map(n=>n.step.id)
   const unverified=items.filter(n=>n.attempt&&(n.step.do==="press"&&!n.step.receipt||n.step.do==="tap")).map(n=>n.step.id)
   const current=!!proof&&!!channel?.link&&channel.link===board.auditLease&&board.reads===proof.read&&board.epoch===proof.epoch&&!board.changePaused&&!board.waiting()
+  // A finished control read cannot settle an already dispatched write.
+  // Do not send the operator looking for receipts for unstarted future steps.
+  const reviewQueue=[]
+  for(const n of items){
+    const id=n.step.id,needs=[]
+    if(uncertain.includes(id))needs.push("check-original")
+    if(n.attempt&&original.includes(id))needs.push("review-receipt")
+    if(n.attempt&&files.includes(id))needs.push("review-file")
+    if(unverified.includes(id))needs.push("review-effect")
+    if(needs.length)reviewQueue.push({id,needs,mayReplay:false})
+  }
+  const priority=["check-original","review-receipt","review-file","review-effect"]
+  reviewQueue.sort((a,b)=>priority.indexOf(a.needs[0])-priority.indexOf(b.needs[0]))
+  const blocked=reviewQueue[0]?.needs[0]
   return {pending:waiting.length,uncertain,receiptOutstanding:original,fileReview:files,externalEffectUnverified:unverified,
-    audit:!current?"needs-recheck":proof.stable?"observed":"unconfirmed",pairedReview:!!paired?.review,
-    next:uncertain.length?"check-original":paired?.review?"check-paired-evidence":waiting.length?"observe":
+    reviewQueue,firstReview:reviewQueue[0]??null,audit:!current?"needs-recheck":proof.stable?"observed":"unconfirmed",pairedReview:!!paired?.review,
+    next:uncertain.length?"check-original":paired?.review?"check-paired-evidence":blocked&&blocked!=="review-effect"?blocked:waiting.length?"observe":
       original.length?"review-receipt":files.length?"review-file":!current||!proof.stable?"audit":
-      board.program?.remaining?.length?"proceed":"review-effect",automaticSuccess:false}
+      blocked||!board.program?.remaining?.length?"review-effect":"proceed",automaticSuccess:false}
 }
 
 // A final state claim is narrower than a causal or transactional claim. Re-evaluate

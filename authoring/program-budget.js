@@ -14,6 +14,30 @@ export function timingWindow(){
     push(ms){values[count++%4096]=ms;peak=Math.max(peak,ms)}}
 }
 
+// Bucket by actual payload, not site, monitor name or source identifier.
+// Keep one window per byte band and split capture out of the total turn.
+export function frameCosts(){
+  const buckets=new Map()
+  return {
+    add(bytes,total,capture){
+      const band=bytes<=65536?"small":bytes<=262144?"medium":"large"
+      let row=buckets.get(band)
+      if(!row){row={total:timingWindow(),capture:timingWindow(),other:timingWindow(),over100:0};buckets.set(band,row)}
+      row.total.push(total)
+      if(total>100)row.over100++
+      if(Number.isFinite(capture)&&capture>=0){
+        row.capture.push(capture)
+        // A provider clock or a prefetch can start before this turn.
+        if(capture<=total)row.other.push(total-capture)
+      }
+    },
+    report(stat){
+      return Object.fromEntries(Array.from(buckets,([band,row])=>[band,{totalMs:stat(row.total),
+        captureMs:stat(row.capture),remainderMs:stat(row.other),over100:row.over100}]))
+    }
+  }
+}
+
 export function programBudget(program){
   const ms=program.ms??10000,limit=program.limit??0
   const profile=program.profile??(program.strategy==="react"?"fast":"balanced")

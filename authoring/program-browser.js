@@ -1,5 +1,5 @@
 import {randomUUID} from "node:crypto"
-import {pageBudget,programNumber,seedPixelBudget,timingWindow,slowFrames} from "./program-budget.js"
+import {pageBudget,programNumber,seedPixelBudget,timingWindow,slowFrames,frameCosts} from "./program-budget.js"
 import {stageLedger,stageEvidence} from "./program-recovery.js"
 import {captureLane,latestCapture} from "./program-pipeline.js"
 import {latestFrames,demandPixels,changedSpan} from "./program-source.js"
@@ -46,7 +46,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   const allowances=reviewStreams(parts,ports).flatMap(p=>p.stages).sort((a,b)=>a.stage-b.stage),perStage=parts.map(()=>0)
   const limits=parts.reduce((n,p)=>n+(p.program.limit??0),0)
   const {duration,setup,deadline}=pageBudget(parts,ports)
-  const images=timingWindow(),checks=timingWindow(),liveTimes=timingWindow()
+  const images=timingWindow(),checks=timingWindow(),liveTimes=timingWindow(),costs=frameCosts()
   const inputs=timingWindow(),decisions=timingWindow(),ownership=timingWindow()
   const seeds=[],events=[],bound=parts.map(s=>ports[s.slot]),counts=ports.map(()=>0)
   // Progress can lag a dispatched input. Keep the last serial per source even
@@ -61,7 +61,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   const done=Promise.withResolvers(),abort=()=>finish("interrupted")
   let cropped=0,reviewPixels=0,fullReviewPixels=0,stream,streamIndex=-1,prevFormat,afterInput=0,lastEvidenceAt=0
   const feed={consumed:0,dropped:0,raw:0,fallback:0,reviews:0,shared:0,overwritten:0,copyExpired:0,stallBypass:0,
-    pullReads:0,lateCapture:0,lateDecode:0,nonOpaque:0,decodeSkipped:0,capturePeakMs:0,decodePeakMs:0,retired:0,latePublish:0,reviewMisses:0,reviewFastFallback:0,coalesced:0,shortWaits:0,longestMisses:0,waitPeakMs:0,overlapReads:0,independentReads:0},ages=timingWindow()
+    pullReads:0,lateCapture:0,lateDecode:0,nonOpaque:0,decodeSkipped:0,copySkipped:0,capturePeakMs:0,decodePeakMs:0,retired:0,latePublish:0,reviewMisses:0,reviewFastFallback:0,coalesced:0,shortWaits:0,longestMisses:0,waitPeakMs:0,overlapReads:0,independentReads:0},ages=timingWindow()
   const lane=captureLane(active,why=>finish(why))
   const slow=slowFrames(active)
   let aligned=0,priorLive,latestLive;const decisionAge=timingWindow(),reviewAge=timingWindow()
@@ -174,6 +174,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         fail(width===scope.width&&height===scope.height,"geometry")
         const now=clock(),duration=now-t
         const age=now-acquired
+        costs.add(bytes.length,duration,pushed||ahead||seed&&entry.seed?undefined:age)
         slow.add(t,now,{stage:i+1,phase:msg.phase,ordinal:msg.phase==="live"?liveOrdinal+1:null,
           purpose:msg.purpose,method:pushed?.pulled?"shared-read":pushed?"subscription":ahead?.latest?"latest":ahead?"prefetch":patch?"region":"direct",
           beforeReadMs:round(Math.max(0,acquired-t)),ageMs:round(age),bytes:bytes.length})
@@ -290,8 +291,8 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   const seen=status?.seen??0,chain=reply?.report?stageEvidence(parts,reply.report):null
   const pendingSlots=lastSerial.flatMap((n,i)=>n>seen?[i]:[])
   return {phase:reason==="complete"?"finished":"stopped",reason,report:status,events,attempted:sent,seen,bySource:counts,
-    chain,pendingSlots,pending:sent!==seen||!!status?.pending,observedComplete:reason==="complete"&&sent===seen&&!!chain,visualVerified:reason==="complete"&&chain?.allVisual===true&&sent===seen,businessConfirmed:false,
-    transport:{latest:pump?.stats()??null,slowReads:slow.report(),pixels:reply?.pixels??null,warm:!!worker?.warm,startupMs:worker?.startupMs??null,totalMs:round(clock()-start),frames:images.length,bytes:total,wireBytes,identical,spans,savedBytes,multiSpans,regionsSent,earlyReceipts,
+    resultReview:chain?.resultReview??null,chain,pendingSlots,pending:sent!==seen||!!status?.pending,observedComplete:reason==="complete"&&sent===seen&&!!chain,visualVerified:reason==="complete"&&chain?.allVisual===true&&sent===seen,businessConfirmed:false,
+    transport:{byPayload:costs.report(summary),latest:pump?.stats()??null,slowReads:slow.report(),pixels:reply?.pixels??null,warm:!!worker?.warm,startupMs:worker?.startupMs??null,totalMs:round(clock()-start),frames:images.length,bytes:total,wireBytes,identical,spans,savedBytes,multiSpans,regionsSent,earlyReceipts,
       captureMs:summary(images),liveCaptureMs:summary(liveTimes),directMs:summary(demand),fallbackWaitMs:summary(fallback),peakCapture,confirmCaptureMs:summary(checks),cropped,reviewPixels,fullReviewPixels,
       paired:aligned,inputTail,firstEvidenceAgeMs:summary(firstEvidence),observationAgeMs:summary(decisionAge),reviewAgeMs:summary(reviewAge),pipeline:lane.stats(),stream:{...feed,ageMs:summary(ages)},ownershipMs:summary(ownership),readyToInputMs:summary(decisions),inputMs:summary(inputs)}}
 }

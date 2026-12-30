@@ -16,7 +16,12 @@ export const envelope=z.strictObject({kind:z.enum(["device","simulation"]),label
   maxReads:z.number().int().min(1).max(64).default(8)
 }).refine(p=>p.actions.every(a=>{
   const target=p.fields.find(f=>f.name===a.field)
-  return !!target&&a.maxDelta<=target.max-target.min&&a.guards.every(g=>p.fields.some(f=>
+  // Guards are simultaneous. An empty intersection can never be satisfied.
+  const feasible=p.fields.every(field=>{
+    const ranges=a.guards.filter(g=>g.field===field.name)
+    return !ranges.length||Math.max(...ranges.map(g=>g.min))<=Math.min(...ranges.map(g=>g.max))
+  })
+  return !!target&&feasible&&a.maxDelta<=target.max-target.min&&a.guards.every(g=>p.fields.some(f=>
     f.name===g.field&&g.min>=f.min&&g.max<=f.max))
 }),"invalid target or guard range")
 const goal=z.strictObject({action:name,unit:name,value:number})
@@ -36,6 +41,9 @@ export function planEnvironment(contract,goal){
   const field=contract.fields.find(f=>f.name===actuator.field)
   if(field.unit!==goal.unit)return {...out,ok:false,reason:"unit-mismatch"}
   if(goal.value<field.min||goal.value>field.max)return {...out,ok:false,reason:"outside-envelope"}
+  if(actuator.guards.some(g=>g.field===field.name&&(goal.value<g.min||goal.value>g.max)))
+    return {...out,ok:false,reason:"target-violates-guard"}
+  if(contract.kind==="simulation"&&contract.maxReads<3)return {...out,ok:false,reason:"verification-budget"}
   return {...out,ok:true,field:field.name,unit:field.unit,maxDelta:actuator.maxDelta,
     tolerance:actuator.tolerance,guards:actuator.guards.map(g=>g.field),
     next:contract.kind==="device"?"observe-only":"review-in-simulator"}
@@ -155,7 +163,8 @@ export class Environments {
     sim.update(plan.field,draft.goal.value)
     const after=await this.#sample(row,signal,verify)
     const result=inspectGoal(row.contract,draft.goal,after)
-    const confirmed=result.reason==="already-in-range"
+    const confirmed=result.reason==="already-in-range"&&after.readings.every(r=>r.name===plan.field?
+      r.value===draft.goal.value:current.readings.some(v=>v.name===r.name&&v.value===r.value&&v.unit===r.unit))
     row.pending=!confirmed;row.phase=confirmed?"verified":"pending"
     return {...noEffect,kind:"simulation",physicalDispatch:false,simulated:true,simulationVerified:confirmed,
       phase:row.phase,pending:row.pending,mayReplay:false,after:publicReading(after)}
@@ -177,6 +186,9 @@ export class Environments {
         row.proposal=null;row.phase="checking"
         const check=planEnvironment(row.contract,args.input)
         if(!check.ok){row.phase="blocked";return check}
+        if(kind==="simulation"&&row.used+3>row.contract.maxReads){
+          row.phase="blocked";return {...noEffect,observed:false,physicalDispatch:false,ok:false,reason:"verification-budget"}
+        }
         const frame=await this.#sample(row,active,verify),review=inspectGoal(row.contract,args.input,frame)
         const state={...review,...publicReading(frame),target:args.input.value}
         row.phase=!review.ok?"blocked":kind==="device"?"observe-only":"preview"

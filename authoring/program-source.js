@@ -6,7 +6,7 @@ import {Worker} from "node:worker_threads"
 // cannot trigger another acquisition, even when the last frame is late.
 export function demandPixels(port,signal,counts){
   const {width,height}=port.clip
-  let closed=false,seq=0,pending,misses=0,pause=0,stopping
+  let closed=false,seq=0,pending,misses=0,pause=0,stopping,accepted
   const worker=new Worker(new URL("./observation-worker.js",import.meta.url),{workerData:{width,height}})
   const receive=()=>new Promise((resolve,reject)=>{pending={resolve,reject}})
   const boot=receive()
@@ -14,7 +14,7 @@ export function demandPixels(port,signal,counts){
   const close=()=>{
     if(!closed){
       closed=true;signal.removeEventListener("abort",close)
-      pending?.reject(Error("pixel-reader-stopped"));pending=null
+      pending?.reject(Error("pixel-reader-stopped"));pending=accepted=null
       stopping=worker.terminate().catch(()=>{})
     }
     return stopping
@@ -24,6 +24,7 @@ export function demandPixels(port,signal,counts){
   signal.addEventListener("abort",close,{once:true})
   if(signal.aborted)close()
   function miss(kind){
+    accepted=null
     counts[kind]++;counts.dropped++;counts.fallback++
     if(++misses>=2){pause=4;misses=0}
     return null
@@ -49,19 +50,25 @@ export function demandPixels(port,signal,counts){
     if(shotMs>maxAge)return miss("lateCapture")
     if(!(raw instanceof Uint8Array)||raw.buffer instanceof SharedArrayBuffer||raw.length>4194304)throw Error("pixel-format")
     const data=new Uint8Array(raw),sequence=++seq,ready=receive()
-    try{worker.postMessage({data,sequence,at},[data.buffer])}catch(e){pending=null;throw e}
+    try{worker.postMessage({data,sequence,at,base:accepted?.sequence},[data.buffer])}catch(e){pending=null;throw e}
     const result=await ready;signal.throwIfAborted()
-    if(result.sequence!==sequence)throw Error("pixel-order")
+    if(result.sequence!==sequence||result.at!==at)throw Error("pixel-order")
     if(result.same)counts.decodeSkipped++
     counts.decodePeakMs=Math.max(counts.decodePeakMs,Math.round(result.decodeMs*100)/100)
     const frame=result.frame
-    if(!frame)return miss("nonOpaque")
-    if(frame.sequence!==sequence||frame.at!==at||frame.format!=="shared-bgrx")throw Error("pixel-order")
+    if(result.reuse){
+      if(!result.same||frame||accepted?.sequence!==sequence-1)throw Error("pixel-order")
+    }else{
+      if(!frame)return miss("nonOpaque")
+      if(frame.sequence!==sequence||frame.at!==at||frame.format!=="shared-bgrx")throw Error("pixel-order")
+    }
     if(performance.now()-at>maxAge)return miss("lateDecode")
-    const bytes=accessPixels(frame,width,height)()
+    const bytes=result.reuse?accepted.bytes:accessPixels(frame,width,height)()
     if(!bytes)return miss("overwritten")
     if(performance.now()-at>maxAge)return miss("copyExpired")
-    signal.throwIfAborted();misses=0;counts.consumed++;counts.raw++;counts.shared++
+    signal.throwIfAborted();misses=0;counts.consumed++;counts.raw++
+    accepted={bytes,sequence}
+    if(result.reuse)counts.copySkipped++;else counts.shared++
     return {bytes,at,raw:true,pulled:true}
   }
   return {observe,close,regulate(){}}

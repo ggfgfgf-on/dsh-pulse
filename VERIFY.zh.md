@@ -112,6 +112,12 @@ async function openReadWindow({signal}) {
 
 [返回使用说明](GUIDE.zh.md) · [许可协议](LICENSE)
 
+## 现场复核补充（Beta 120）
+
+- `BusinessJournal.adapter(job).inspectReceipts({signal})` 供应用方在既有绑定上只读查询。它在同一数据库快照按原计划逐项核对签名、尝试顺序和状态。`unknown` 代表缺记录，`queued` 代表待处理，`refused` 不能自动补发。`allReceipted` 仅表示逐项有生效流水；仍需独立复查当前数据。不会写入或返回原始业务值。
+- `transport.byPayload` 和 `transfer.byPayload` 以 ≤64 KiB、≤256 KiB 和更大三档报告单次取图或供图往返的分布。来源未提供耗时的样本不补零。`stream.shared` 为实际拷贝共享像素次数，`copySkipped` 是新图与上次等字节，直接使用私有已解码像素的次数。两者分列。
+- `signals` 内的 `tracking` 记录当前及最长锁定时长和重获耗时；`searching` 表示尚未重获。`framing.localRejects` 与 `fullHolds` 说明局部观察被弃用的原因与补看范围。不同场景下不能将这些数值当成身份准确率。
+
 ## 版本验收记录（单独运行）
 
 Beta 26 检查 `metrics.mission` 的分支选择、重找和终态及 `metrics.link` 的多证据时间与差异。历史失败不当作成功，未派发、已发未决、核实的画面反馈和独立业务回执要分列。

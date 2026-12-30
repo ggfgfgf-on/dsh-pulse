@@ -1,10 +1,16 @@
-# Pulse 使用说明 · 0.3.0 Beta 100
+# Pulse 使用说明 · 0.3.0 Beta 120
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 `/pulse version` 查看当前版本 · [安装与回退](RELEASES.zh.md) · [中断后核对](#任务停下后怎么处理)
 
 第一次安装或从旧版升级，先看[安装与回退](RELEASES.zh.md)。这里的“原号”指本次操作或运行的原始编号。反馈不明时，先让模型按这个编号查记录，再回原应用核对业务对象和结果，例如订单号及提交回执。
+
+## 如何判断是否真的完成
+
+例如“把待办逐项处理，直到页面显示全部完成”。每次点击后颜色消失，只是局部反馈。先在 `pulse_program check` 的 `checks[].resultCheck` 查看：`no-end-test` 没有结束条件，`transition-only` 只检查过渡，`distinct-signal` 另有不同于动作反馈的正向条件。这个分类检查规则结构，不能判定条件选得是否正确。
+
+为“全部完成”设置单独的稳定信号，并在结束后读回实际结果。`chain.resultReview` 按段提示仍需检查的结果，`reviewFrom` 指向影响该段的上游读数。`observedComplete` 只表示程序按预定规则走完；跨窗口写入或支付、提交等仍要核对原号业务回执。控制台出现 `check-original` 时不要重复发送。
 
 ## 任务停下后怎么处理
 
@@ -1067,6 +1073,8 @@ try {
 修订 2 提供两项独立、显式的选择。它们不改变采集范围、输入预算或图龄上限。
 
 - 仅对受信集成已经持有的 Chromium 整视口，`pageSource` 可用 `fastPng:true`。集成承诺 1:1 像素并负责页面生命周期；仅发起公开的 `Page.captureScreenshot` 无损 PNG 命令，开启速度优先编码，限制在可见视口。图幅不符或不支持时停用该路径，再用普通 PNG 截图。超时停止。局部取图仍走原区域，不能给局部授权启用此开关。`source.pngStats()` 可核对调用和回退。逐图模式由持有页面的调用者用 `source.capture(signal)` 抓图后再交给编码器；插件无法缩短已在调用者内部发生的等待。
+- Beta 120 修订 2：开启上述选项后，整视口预取也使用相同无损路径，过预算的预取图丢弃，`pngStats()` 分报 `preloads`、`expired` 和 `directPackets`。逐图集成可对同一已绑定来源执行 `const {png}=await source.capturePacket(signal)`，将这一轮的新图直接传给 `feed`。只有整视口的快速路径能省去再次编码。
+- 对外部供图，连续三次有效计时均显示截图 ≥45 ms 且占调用侧等待至少七成时，`sourceHint` 仅建议检查同范围采集源。健康三次后清除，`transfer.captureStalls` 统计出现次数。不能凭它扩大取图、重用旧帧、调整动作授权或改变区域；宿主自带截图的耗时仍由宿主决定。
 - 对同一取图端，零输入、无手势的 `pageSource` 可启用 `sharedRead:true`，也可用于独立提供 PNG 的可信来源。每次观察只发一个采集请求，独立线程无损解码后向双槽写入原始像素，消费端核对序号、来源时钟和槽代次。完全相同的新 PNG 只省去重复解码。图龄自取图开始，仍不超过 80 ms，并受帧间隔约束。过龄或有透明通道内容时，弃用本次共享结果、另取新图；连续两次失败后暂时直读。不能与 `subscribe`、`delivery:latest`、输入复看混用。
 
 `transport.stream` 区分 `pullReads`、`shared`、`lateCapture`、`lateDecode`、`copyExpired`、`decodeSkipped`、`stallBypass` 和 `fallback`。旧式推送来源同时连续发生两次迟到和两次读取落空时，本段取消订阅并改用直读，`retired` 计数。上游仍须响应撤销。以共享实际采用数为准，不能把直读完成算作共享成功。

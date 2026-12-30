@@ -3,7 +3,7 @@ import {viewportPng} from "./viewport-png.js"
 export {sharedPixels,publishPixels,pairedPublisher} from "./program-shared.js"
 export {frameEncoder,adaptiveEncoder,imageGrid} from "./frame-encoder.js"
 import {pageBudget,programNumber,timingWindow} from "./program-budget.js"
-import {stat} from "./program-frames.js"
+import {stat,pngInfo} from "./program-frames.js"
 import {clipOf,runStream,reviewStreams,withLease,observationView,bindDelivery} from "./program-browser.js"
 import {checkPrograms} from "./program.js"
 import {yieldSuffix} from "./program-outcomes.js"
@@ -45,8 +45,9 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
   async function acquire(active,clip,budget){
     valid(active)
     // Never enlarge a cropped request or substitute an earlier acquisition.
-    if(fast&&clip===rect&&budget===undefined){
-      const data=await fast.read(active);valid(active);if(data)return data
+    if(fast?.available()&&clip===rect){
+      const data=await fast.read(active,{budget});valid(active)
+      if(data||budget!==undefined)return data
     }
     try{
       const data=await page.screenshot({clip,type:"png",scale:"css",timeout:budget??3000})
@@ -71,6 +72,16 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       },active,rect)
     }:undefined,
     async capture(active){return acquire(active,rect)},
+    async capturePacket(active){
+      valid(active)
+      if(fast?.available()){
+        const packet=await fast.read(active,{packet:true});valid(active)
+        if(packet)return packet
+      }
+      const bytes=await acquire(active,rect),shape=pngInfo(bytes)
+      if(shape.width!==rect.width||shape.height!==rect.height)throw Error("viewport-size")
+      valid(active);return Object.freeze({png:bytes.toString("base64")})
+    },
     async captureAhead(active,ms){return acquire(active,rect,Math.max(1,Math.min(72,Math.floor(ms))))},
     async captureRegion(area,active,budget){
       const r=clipOf(area)

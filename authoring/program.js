@@ -3,7 +3,7 @@ import {planBytes,programBudget,programNumber} from "./program-budget.js"
 import {z} from "zod"
 import {canvasObservation} from "./task-canvas.js"
 import {BrowserPorts} from "./program-ports.js"
-import {planRepair,stableProgram,explainEffects,recoveryState,stageLedger,stageEvidence} from "./program-recovery.js"
+import {planRepair,stableProgram,explainEffects,recoveryState,stageLedger,stageEvidence,resultContract} from "./program-recovery.js"
 import {analyzeExperience,taskShape,rankTemplates,rebind} from "./program-experience.js"
 import {Routines} from "./program-routines.js"
 import {handoff,reviseSeries,auditSpec,remainingDraft} from "./program-outcomes.js"
@@ -252,6 +252,7 @@ export function checkPrograms(items,checkpoint){
     if(test.ok){
       test.budget=programBudget(p)
       test.actions=explainEffects(p)
+      test.resultCheck=resultContract(p)
       if(p.code[0][0]==="pursue")test.branches=p.code[0][1].map(([when,fn])=>({when,zone:p.fn[fn][0][2],ack:p.fn[fn][1].slice(1),maxUses:1}))
       const types=i?checks[i-1].checkpointTypes:Object.fromEntries(Object.entries(checkpoint??{}).map(([k,v])=>[k,Array.isArray(v)?"array":"number"]))
       const extra=reviewCode(p,known,types);test.issues.push(...extra.issues);test.notes=extra.notes
