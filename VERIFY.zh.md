@@ -118,7 +118,13 @@ async function openReadWindow({signal}) {
 
 `transfer.freshness.notAccepted` 对应收到重取请求后未形成有效新帧的情况，包括被取消、再次迟到或未获工作进程确认。连续采集的 `budgetBypass` 是剩余时间不足以开始预取，`lateByBudget` 是来源回包已超过实际预算。两者都不增加有效帧数。
 
+外部逐图重取同时受原生下一采样间隔剩余时间、原始会话和当前请求期限限制。`transfer.freshness.budgetStops` 计入没有足够时间再取一张的情况。窗口 `capture:auto` 会为普通截图保留最近耗时及波动余量；`metrics.source.capture.budgetCuts` 记录收短等待，`budgetFallbacks` 记录直接回普通截图。显式 `graphics` 仍要求图形来源可用。
+
 `signals` 的单目标跟踪新增 `tracking.unlocked` 及 `searchMs`、`maxSearchMs`。`maxSearchMs` 含尚未结束的搜索时间，不能当作已成功重获所用时间。正式验收仍需独立标注和实测。
+
+`framing.nearbyRefreshes` 只统计已在原授权范围内看到另一候选会落入下一局部区域、因此继续全区复查的次数。它不是命中率，也不证明身份未变。
+
+声音与画面交替更新时，每个通道都须比上个已接受样本更新。时钟倒退或失配打断连续性，不把前一轮旧样本重算作新证据。识别回调如果能确定整句音频早于当前语句起点，不能取消或修改正在处理的新语句；明确停止指令仍优先。
 
 ## Beta 140 修订 5
 

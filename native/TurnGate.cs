@@ -38,6 +38,16 @@ sealed class RecognitionWindow {
         current=token;previous=detected;detectedTicks=audioTicks;playback=speaking;
         return speaking?"playback":"listening";
     }
+    // Callbacks may finish after the next SpeechDetected. Only discard an
+    // old result if its whole audio interval predates the current utterance.
+    internal bool Earlier(int token,System.Speech.Recognition.RecognitionResult result){
+        if(token!=current||current<=0||result==null)return false;
+        try{
+            var audio=result.Audio;if(audio==null)return false;
+            long start=audio.AudioPosition.Ticks,length=audio.Duration.Ticks;
+            return start>=0&&length>0&&start<=detectedTicks&&length<=detectedTicks-start;
+        }catch(InvalidOperationException){return false;}catch(NotSupportedException){return false;}
+    }
     // Recognition positions are relative to the input stream, not the form stopwatch.
     internal bool SameUtterance(int token,long audioStart,long duration){
         return current>0&&current==token&&audioStart>=0&&duration>0&&audioStart<=long.MaxValue-duration&&

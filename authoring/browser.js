@@ -15,10 +15,12 @@ const timingSources=new WeakMap()
 
 // Bind a caller-owned page to a fixed viewport region. A browser integration
 // supplies its own approval and lifetime. Only screen pixels enter the machine.
-export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,subscribe,lookahead=true,pairedReview=false,streamReview=false,leaseMs,calibrationImages=8,allowStreamTiming=false,fastPng=false,sharedRead=false}={}){
+export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,subscribe,lookahead=true,pairedReview=false,choiceReview=false,streamReview=false,leaseMs,calibrationImages=8,allowStreamTiming=false,fastPng=false,sharedRead=false}={}){
   const rect=clipOf(clip),viewport=page.viewportSize()
-  if(typeof fastPng!=="boolean"||fastPng&&(!viewport||rect.x||rect.y||rect.width!==viewport.width||rect.height!==viewport.height||allowStreamTiming))
-    throw Error("fast-png-scope")
+  if(typeof choiceReview!=="boolean"||choiceReview&&(!lookahead||subscribe||sharedRead||!limit))throw Error("choice-review-scope")
+  const adaptive=fastPng==="auto"
+  if(!adaptive&&typeof fastPng!=="boolean"||fastPng&&(!viewport||rect.x||rect.y||rect.width!==viewport.width||rect.height!==viewport.height||allowStreamTiming)||
+     adaptive&&(limit!==0||gestures?.length||subscribe||sharedRead))throw Error("fast-png-scope")
   if(typeof sharedRead!=="boolean"||sharedRead&&(limit!==0||gestures?.length||subscribe||pairedReview||streamReview||allowStreamTiming||
     rect.width>1280||rect.height>900||rect.width*rect.height>1048576))throw Error("shared-read-scope")
   if(leaseMs!==undefined&&(!Number.isSafeInteger(leaseMs)||leaseMs<1||leaseMs>programNumber))throw Error("Invalid browser lease")
@@ -42,16 +44,46 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     if(deadline!==undefined&&performance.now()>=deadline||page.isClosed()||v?.width!==viewport.width||v?.height!==viewport.height||check()!==true){detach();throw Error("page-changed")}
   }
   const fast=fastPng?viewportPng(page,rect,valid,life):null
-  async function acquire(active,clip,budget){
+  // One measured trial per read-only grant. Use actual required reads only;
+  // speculative timeouts and cropped images never train the decision.
+  const costs=[],probe=[]
+  let mode=adaptive?"standard":"fast",baseline=null,trialMs=null,reason=null
+  const median=a=>a.slice().sort((a,b)=>a-b)[a.length>>1]
+  function measured(elapsed,rapid){
+    if(!adaptive||mode==="fallback"||mode==="fast")return
+    if(!rapid){
+      if(mode!=="standard")return
+      costs.push(elapsed);if(costs.length>5)costs.shift()
+      if(costs.length===5&&median(costs)>=40){
+        baseline=median(costs);mode="trial";reason="repeated-slow-reads"
+      }
+      return
+    }
+    if(mode!=="trial")return
+    probe.push(elapsed)
+    if(probe.length===6){
+      trialMs=median(probe.slice(1))
+      mode=trialMs<baseline*.9?"fast":"fallback"
+      reason=mode==="fast"?"faster":"no-gain"
+    }
+  }
+  async function acquire(active,clip,budget,packet=false){
     valid(active)
     // Never enlarge a cropped request or substitute an earlier acquisition.
-    if(fast?.available()&&clip===rect){
-      const data=await fast.read(active,{budget});valid(active)
-      if(data||budget!==undefined)return data
+    if(fast?.available()&&clip===rect&&(mode==="fast"||mode==="trial"&&budget===undefined)){
+      const start=performance.now(),data=await fast.read(active,{budget,packet});valid(active)
+      if(data){if(budget===undefined)measured(performance.now()-start,true);return data}
+      if(adaptive&&!fast.available()){mode="fallback";reason="unavailable"}
+      if(budget!==undefined)return null
     }
     try{
-      const data=await page.screenshot({clip,type:"png",scale:"css",timeout:budget??3000})
-      valid(active);return data
+      const start=performance.now(),data=await page.screenshot({clip,type:"png",scale:"css",timeout:budget??3000})
+      valid(active)
+      if(clip===rect&&budget===undefined)measured(performance.now()-start,false)
+      if(!packet)return data
+      const shape=pngInfo(data)
+      if(shape.width!==rect.width||shape.height!==rect.height)throw Error("viewport-size")
+      valid(active);return Object.freeze({png:data.toString("base64")})
     }catch(e){
       // A speculative timeout is a miss, never a usable picture. A page
       // change, cancellation or failure of a required read still stops us.
@@ -61,8 +93,8 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     }
   }
   const buttons=Object.freeze([...new Set(gestures)])
-  const source=Object.freeze({clip:rect,latest:lookahead&&!subscribe&&!sharedRead,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,streamReview,lookahead:lookahead&&!subscribe&&!sharedRead,
-    sharedRead,pngStats:()=>fast?.stats()??null,
+  const source=Object.freeze({clip:rect,latest:lookahead&&!subscribe&&!sharedRead,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,choiceReview,streamReview,lookahead:lookahead&&!subscribe&&!sharedRead,
+    sharedRead,pngStats:()=>adaptive?{...fast.stats(),mode,baselineMs:baseline,trialMs,reason}:fast?.stats()??null,
     subscribe:subscribe?(push,active)=>{
       valid(active)
       return subscribe(frame=>{
@@ -72,16 +104,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       },active,rect)
     }:undefined,
     async capture(active){return acquire(active,rect)},
-    async capturePacket(active){
-      valid(active)
-      if(fast?.available()){
-        const packet=await fast.read(active,{packet:true});valid(active)
-        if(packet)return packet
-      }
-      const bytes=await acquire(active,rect),shape=pngInfo(bytes)
-      if(shape.width!==rect.width||shape.height!==rect.height)throw Error("viewport-size")
-      valid(active);return Object.freeze({png:bytes.toString("base64")})
-    },
+    async capturePacket(active){return acquire(active,rect,undefined,true)},
     async captureAhead(active,ms){return acquire(active,rect,Math.max(1,Math.min(72,Math.floor(ms))))},
     async captureRegion(area,active,budget){
       const r=clipOf(area)
@@ -99,16 +122,17 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
         valid(active);grant=active;attempt=undefined;highest=0;approved=request.limit;rights=grants;return true
       }finally{reviewing=false}
     },
-    async input({key,x,y,gesture,hold,expires,paired=false,focus},active){
+    async input({key,x,y,gesture,hold,expires,paired=false,choiceChecked=false,focus},active){
       valid(active)
       const held=Number.isInteger(hold)&&hold>=0&&hold<=1500
       if(paired&&(!pairedReview||!focus||gesture!=="tap"||hold!==0))throw Error("pair-scope")
+      if(choiceChecked&&(!choiceReview||paired||focus||gesture!=="tap"||hold!==0))throw Error("choice-review-scope")
       const serial=typeof key==="string"&&/^([0-9a-f-]{36}):([1-9][0-9]{0,9})$/.exec(key)
       const duplicate=!serial||attempt!==undefined&&serial[1]!==attempt||Number(serial[2])<=highest
       if(!grant||grant.aborted||!held||approved<=0||!buttons.includes(gesture)||busy||duplicate||consumed>=limit||!Number.isFinite(expires)||performance.now()>=expires||
         !Number.isInteger(x)||!Number.isInteger(y)||x<rect.x||y<rect.y||x>=rect.x+rect.width||y>=rect.y+rect.height)throw Error("scope")
-      if(!rights.some(({action,region:[l,t,r,b],hold:ms,paired:pairOK,focus:expected})=>action===gesture&&hold===ms&&
-          (expected??null)===(focus??null)&&(!paired||pairOK)&&
+      if(!rights.some(({action,region:[l,t,r,b],hold:ms,paired:pairOK,choiceReview:choiceOK,focus:expected})=>action===gesture&&hold===ms&&
+          (expected??null)===(focus??null)&&(!paired||pairOK)&&(!choiceChecked||choiceOK)&&
           x-rect.x>=Math.floor(l*rect.width/1000)&&x-rect.x<Math.ceil(r*rect.width/1000)&&
           y-rect.y>=Math.floor(t*rect.height/1000)&&y-rect.y<Math.ceil(b*rect.height/1000)))throw Error("out-of-zone")
       busy=true;approved--;consumed++

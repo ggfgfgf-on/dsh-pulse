@@ -18,12 +18,12 @@ sealed class ProgramFrames {
         var box=machine.NextCrop();
         if(box.HasValue){
             var r=box.Value;
-            pipe.Write(new{kind="frame",turn=++serial,frames=machine.Frames,seen=machine.Seen,
+            pipe.Write(new{kind="frame",turn=++serial,frames=machine.Frames,seen=machine.Seen,remainingGapMs=machine.ReadRemaining,
                 region=new{x=r.X,y=r.Y,width=r.Width,height=r.Height}});
             var local=Next(false,true);
             if(machine.UseCrop(local,r))return local;
         }
-        pipe.Write(new{kind="frame",turn=++serial,frames=machine.Frames,seen=machine.Seen});
+        pipe.Write(new{kind="frame",turn=++serial,frames=machine.Frames,seen=machine.Seen,remainingGapMs=machine.ReadRemaining});
         var full=Next(false);machine.FullRead();return full;
     }
     void Propose(ProgramMachine.Input item,Action mark){

@@ -60,11 +60,11 @@ export function bridgeStatus(board,channel){
 }
 
 export function pauseForCanvas(board,scene,channel,args,seed){
-  if(!seed||seed.epoch!==board.epoch||seed.version!==board.version||seed.lease!==scene.binding||
+  if(!seed||seed.epoch!==board.epoch||seed.version!==board.version||seed.lease!==scene.binding||channel.link!==scene.binding||
      seed.stamp!==scene.stamp||performance.now()>=seed.until||scene.hold||scene.changes?.block||
      board.reads!==seed.read+1||board.generation||board.waiting()||!channel.windowA||!channel.windows||scene.canvas)throw Error("现场已改变，请重新观察控件并核对交接候选。")
   board.bridge={id:args.id,a:channel.windowA,windows:channel.windows,original:channel.link,until:Math.min(board.until,performance.now()+120000)}
-  board.bridgeUses=(board.bridgeUses??0)+1;board.epoch++;board.version=randomUUID()
+  board.bridgeUses=(board.bridgeUses??0)+1;board.renewBinding()
   board.fresh=null;board.routes=[];board.prerequisites=[];board.hint=null;board.pair=null
   for(const n of board.nodes.values())if(n.status==="ready")board.update(n,"waiting")
   channel.report(scene,{verdict:"handoff-ready"})
@@ -74,7 +74,7 @@ export function pauseForCanvas(board,scene,channel,args,seed){
 export function finishHandoff(board,channel,scene){
   const h=board.bridge
   if(!h||board.waiting()||board.channel||scene.canvas||scene.hold||scene.changes?.block||h.a!==channel.windowA||
-    h.windows!==channel.windows||scene.binding===h.original)throw Error("请先核对滚动，再重新共享原窗口组合和原文字范围。")
+    h.windows!==channel.windows||!channel.available||channel.canvas||channel.link!==scene.binding||scene.binding===h.original)throw Error("请先核对滚动，再重新共享原窗口组合和原文字范围。")
   const result=board.rebind(scene)
   board.lastHandoff={id:h.id,scroll:h.node?.status??"not-requested",read:board.reads,historical:true,undo:false}
   board.bridge=null
@@ -92,15 +92,15 @@ export function discardHandoff(board,channel){
       hint:"已核对的滚动记录保留，撤回不能撤销已发送的动作。请回原控件共享并 rebind。"}
   }
   const original=board.bridge.original===channel?.link
-  board.bridge=null;board.fresh=null;board.epoch++;board.version=randomUUID()
+  board.bridge=null;board.fresh=null;board.renewBinding()
   return {...board.status(channel),discardedHandoff:true,dispatched:false,next:original?"observe":"rebind"}
 }
 
 export async function useHandoff(board,channel,args,store,validate,signal){
-  const h=board.bridge,epoch=board.epoch,lease=channel.link
+  const h=board.bridge,epoch=board.epoch,version=board.version,lease=channel.link
   const valid=async()=>{
     await validate();signal.throwIfAborted()
-    if(board.bridge!==h||board.epoch!==epoch||!remaining(h)||channel.link!==lease||!channel.canvas||h.a!==channel.windowA)
+    if(board.bridge!==h||board.epoch!==epoch||board.version!==version||!remaining(h)||channel.link!==lease||!channel.canvas||h.a!==channel.windowA)
       throw Error("已超时、窗口标识或共享发生变化，未使用本次画面结果。")
   }
   if(!h||h.node||board.waiting()||board.channel||board.generation||board.offers>=board.offerLimit||

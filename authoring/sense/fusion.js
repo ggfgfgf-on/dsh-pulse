@@ -58,7 +58,7 @@ export function assess(spec,report,elapsed=0){
   for(const k of channels){
     const age=report.ages?.[k],value=report.values?.[k]
     const hit=condition(k,spec[k]??spec.reject[k],value)
-    if(report.missing?.includes(k)||hit===null||!Number.isFinite(age)||age< -2){missing.push(k);continue}
+    if(report.missing?.includes(k)||hit===null||!Number.isFinite(age)||!Number.isFinite(elapsed)||elapsed<0||age< -2){missing.push(k);continue}
     const realAge=Math.ceil(Math.max(0,age)+Math.max(0,elapsed))
     ages[k]=realAge
     if(realAge>spec.maxAgeMs){expired.push(k);continue}
@@ -85,7 +85,7 @@ export function stability(spec){
   const blocked=Object.fromEntries(channels.map(k=>[k,0]))
   // A gap or a mismatch resets the streak, not the clocks of the grant.
   const high=Object.fromEntries(channels.map(k=>[k,-Infinity]))
-  let lastReset=null,regressions=0
+  let lastReset=null,regressions=0,fence=null
   let prior=null,first=null,streak=0,independent=0,resets=0,duplicates=0,lateChannels=[]
   function observe(report,stamps){
     const r=assess(spec,report)
@@ -98,14 +98,18 @@ export function stability(spec){
     }
     if(regressed){
       if(streak)resets++
-      regressions++;streak=0;prior=null;lastReset="clock-regressed";return
+      regressions++;streak=0;prior=null;fence={...high};lastReset="clock-regressed";return
     }
     if(r.state!=="match"||channels.some(k=>!Number.isFinite(stamps[k]))){
       if(streak){resets++;lastReset=r.state==="match"?"missing-stamp":r.state}
+      if(prior||fence||r.state==="no-match")fence={...high}
       streak=0;prior=null;return
     }
-    if(prior){
-      const held=channels.filter(k=>stamps[k]<=prior[k])
+    // Compare with the last accepted pair (or invalidation boundary), not
+    // with the last callback. Audio and video may arrive on alternating ticks.
+    const baseline=prior??fence
+    if(baseline){
+      const held=channels.filter(k=>stamps[k]<=baseline[k])
       if(held.length){
         duplicates++;for(const k of held)blocked[k]++
         return
@@ -117,7 +121,7 @@ export function stability(spec){
       if(late.length){streak=0;resets++;lateChannels=late;lastReset="source-gap"}
     }
     if(!streak)first={...stamps}
-    prior={...stamps};streak++;independent++
+    prior={...stamps};fence=null;streak++;independent++
   }
   function summary(){
     // Use the least advanced channel, never total elapsed wall time.

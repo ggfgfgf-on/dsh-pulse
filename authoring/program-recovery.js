@@ -42,11 +42,24 @@ export function resultContract(program){
   const separate=goals.filter(([name,value])=>value===1&&!feedback.has(signal(name))&&probes[name]&&!["diff","change","motion"].includes(probes[name][0]))
   const level=!actions.length?"observe":!program.finish?"no-end-test":!separate.length?"transition-only":"distinct-signal"
   const entry=program.entry
-  const resets=!!actions.length&&!!entry&&separate.length>0&&separate.every(([name,value])=>
-    value===entry[1]&&signal(name)===signal(entry[0]))
-  return {level,requiresResultCheck:actions.length>0,distinctPositive:separate.map(([name])=>name),
+  const distinctPositive=separate.filter(([name,value])=>!entry||value!==entry[1]||signal(name)!==signal(entry[0])).map(([name])=>name)
+  const resets=!!actions.length&&separate.length>0&&!distinctPositive.length
+  return {level,requiresResultCheck:actions.length>0,distinctPositive,
     entryOnly:resets,needsResultSignal:resets||level==="no-end-test"||level==="transition-only",
     businessConfirmed:false}
+}
+
+// A final observation is separate from the receipt that lets the next step run.
+export function resultEvidence(contract,outcome){
+  if(contract.needsResultSignal)return contract.entryOnly?"entry-only":contract.level
+  if(outcome?.visual!==true||!Array.isArray(outcome.claims))return "unverified"
+  let earlier=false
+  for(const c of outcome.claims){
+    if(!c?.observed||c.expected!==1||c.actual!==1||!contract.distinctPositive.includes(c.signal))continue
+    if(c.appearedAfterLastInput===true)return "new-result"
+    if(c.appearedDuringRun===true)earlier=true
+  }
+  return earlier?"earlier-input":"no-new-result"
 }
 
 // Native totals span the whole run; checkpoint and budget counters do not.
@@ -108,11 +121,12 @@ export function stageEvidence(parts,f,audits){
     const completed=arrived&&row.reason==="complete"&&sent===seen
     const resultCheck=resultContract(part.program)
     const conditionObserved=completed&&goal&&row.outcome?.visual===true&&link!==false&&!audit?.conflict
-    const visual=conditionObserved&&(!sent||!resultCheck.needsResultSignal)
+    const evidence=sent?resultEvidence(resultCheck,row.outcome):"observation"
+    const visual=conditionObserved&&(!sent||evidence==="new-result")
     if(visual)visualStages++
     else if(firstUnverified===null)firstUnverified=stage
     if(link)checkedLinks++
-    return {stage,view:part.view??null,sourceIndex:part.slot??null,sent,seen,goal,link,visual,conditionObserved,resultCheck,
+    return {stage,view:part.view??null,sourceIndex:part.slot??null,sent,seen,goal,link,visual,conditionObserved,resultCheck,evidence,
       resultSignalObserved:visual&&resultCheck.level==="distinct-signal"&&!resultCheck.entryOnly,
       phase:!arrived?"not-started":completed?"complete":sent!==seen?"pending":row.reason,
       ...(audit?{audit}:{})}
@@ -141,7 +155,7 @@ export function stageEvidence(parts,f,audits){
     if(row.link===false)issues.push("refresh-both")
     if(row.reviewFrom)issues.push("recheck-upstream")
     if(row.sent&&(!row.goal||!row.visual))issues.push("no-visual-proof")
-    if(row.sent&&row.resultCheck.needsResultSignal)issues.push("inspect-result-signal")
+    if(row.sent&&(row.resultCheck.needsResultSignal||row.conditionObserved&&!row.visual))issues.push("inspect-result-signal")
     if(row.sent&&row.resultCheck.entryOnly)issues.push("back-at-entry")
     if(row.sent)issues.push("check-business-receipt")
     if(issues.length)review.push({stage:row.stage,view:row.view,sourceIndex:row.sourceIndex,issues,

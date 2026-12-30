@@ -37,6 +37,7 @@ sealed partial class ProgramMachine {
         double horizon=Math.Max(28,130-3*p.Jitter);
         // Past a crossing the last velocity could belong to either candidate.
         double forecast=p.Occluded||p.DirectionHold>0?0:Math.Min(horizon,dt)/1000.0;
+        if(p.Miss>0)forecast/=1.0+p.Miss;
         double tx=first||expired&&p.HasPin?p.PinX:p.X+forecast*p.Vx,ty=first||expired&&p.HasPin?p.PinY:p.Y+forecast*p.Vy;
         if(!first&&!expired&&!p.Occluded&&p.Miss==0&&p.Stable>=3&&p.Jitter<=12){
             // Bounded acceleration only orders observed candidates; never emit a forecast.
@@ -132,7 +133,8 @@ sealed partial class ProgramMachine {
         if(framingHistory.Count==16)framingHistory.Dequeue();
         framingHistory.Enqueue(new{afterFrame=Frames,ms=Now,mode,why});
     }
-    int ledWindows,maxLead,edgePreventions,edgeCandidates,emptySearches;
+    int ledWindows,maxLead,edgePreventions,edgeCandidates,emptySearches,motionRefreshes,nearbyRefreshes;
+    CurrentHit[] lastCompleteView;int selectedInView=-1;
     // After leaving the small viewport, a pin may be far from the last real
     // observation. Only offer a nearby return as a new read-only segment.
     bool ReturnAtEdge(Probe p,CurrentHit h,int at){
@@ -159,6 +161,15 @@ sealed partial class ProgramMachine {
             if(refresh&&runLocal>0)refreshes++;
             FramingChange("full",refresh?"refresh":"search");return null;
         }
+        // During a turn, or when the next read could lose the observed box,
+        // search the original authorized area immediately instead of paying
+        // for a doomed local read and then a second full acquisition.
+        double horizonMs=Math.Min(ContinuityMs,Math.Max(Tick,recentLocalMs)+Math.Max(0,Now-p.LastHit));
+        double travelX=Math.Abs(p.Vx)*Seed.Width*horizonMs/1000000.0;
+        double travelY=Math.Abs(p.Vy)*Seed.Height*horizonMs/1000000.0;
+        if(p.DirectionHold>0||travelX+p.Jitter*2>(windowWidth-p.W)/2-6||travelY+p.Jitter*2>(windowHeight-p.H)/2-6){
+            motionRefreshes++;FramingChange("full","motion-clearance");return null;
+        }
         int cx=(int)Math.Round(p.X*Seed.Width/1000),cy=(int)Math.Round(p.Y*Seed.Height/1000);
         int lead=0;
         if(p.DirectionHold==0&&p.LockStreak>=3&&p.Jitter<9&&p.Confidence>=55&&p.Margin>=15){
@@ -178,6 +189,16 @@ sealed partial class ProgramMachine {
            py-p.H/2-padY<y||py+p.H/2+padY>y+windowHeight){
             edgePreventions++;FramingChange("full","low-clearance");return null;
         }
+        // A second observed blob inside the proposed crop would force a second
+        // acquisition. Never use an old position to select a new target.
+        if(lastCompleteView!=null&&selectedInView>=0){
+            for(int j=0;j<lastCompleteView.Length;j++){
+                if(j==selectedInView)continue;
+                var b=lastCompleteView[j];double bx=b.X*Seed.Width/1000,by=b.Y*Seed.Height/1000;
+                if(bx+b.W/2<=x||bx-b.W/2>=x+windowWidth||by+b.H/2<=y||by-b.H/2>=y+windowHeight)continue;
+                nearbyRefreshes++;FramingChange("full","nearby-candidate");return null;
+            }
+        }
         if(lead>0){ledWindows++;maxLead=Math.Max(maxLead,lead);}
         FramingChange("local","locked");return new Rectangle(x,y,windowWidth,windowHeight);
     }
@@ -187,6 +208,7 @@ sealed partial class ProgramMachine {
         // continuity on a long interval. A crop is a different viewport.
         if(returningFromCrop)groups[0].Detector.ResumeArea(false);
         returningFromCrop=false;
+        lastCompleteView=null;selectedInView=-1;
         if(fullChecksDue>0)fullChecksDue--;
         fullReads++;runLocal=0;fullAt=Now;localHitsNow=null;areaRead+=(long)Seed.Width*Seed.Height;
         FramingChange("full","search");
@@ -228,12 +250,13 @@ sealed partial class ProgramMachine {
         clearedLocal=0;localRetry=Math.Min(3,localRetry+1);fullChecksDue=1<<localRetry;
         p.Occluded=true;p.Confirm=0;p.RecheckSignature=null;
         p.Vx=p.Vy=p.AccelX=p.AccelY=p.Dx=p.Dy=0;
+        p.DirectionHold=0;
         return false;
     }
     internal object FramingReport(){
         if(followProbe==null)return null;
         return new{mode="follow",readOnly=true,fullReads,smallReads,keptLocal,localFailures,refreshes,refreshDiscards,lateLocal,foundAgain,
-            ledWindows,maxLead,edgePreventions,edgeCandidates,emptySearches,fullHolds,fullChecksDue,localRejects,areaRead,wholeEquivalent=(long)(fullReads+smallReads)*Seed.Width*Seed.Height,
+            ledWindows,maxLead,edgePreventions,edgeCandidates,emptySearches,motionRefreshes,nearbyRefreshes,fullHolds,fullChecksDue,localRejects,areaRead,wholeEquivalent=(long)(fullReads+smallReads)*Seed.Width*Seed.Height,
             lastScope=localHitsNow==null?"full":"local",history=framingHistory.ToArray()};
     }
     CurrentHit[] MapBlobs(FastColors detector,Rectangle r){
@@ -255,7 +278,7 @@ sealed partial class ProgramMachine {
             // A stalled source may skip an entire crossing. Never carry an
             // actionable lock or velocity through a blind interval.
             foreach(var p in g.Rows)if(p.Segment>0&&p.Miss==0&&at-p.LastHit>ContinuityMs){
-                p.LongGaps++;p.Occluded=true;p.Confirm=0;p.RecheckSignature=null;
+                p.LongGaps++;p.Occluded=true;p.Confirm=0;p.RecheckSignature=null;p.DirectionHold=0;
                 p.Vx=p.Vy=p.AccelX=p.AccelY=p.Dx=p.Dy=0;
             }
             int n=g.Rows.Count,m=candidates.Length;
@@ -282,7 +305,16 @@ sealed partial class ProgramMachine {
                 if(detector.Overflow||m==0||detector.Boundary&&(followProbe!=null||!p.HasPin&&p.Segment==0||Limit>0)){
                     Miss(p,detector.Overflow?"overflow":detector.Boundary?"boundary":"missing");continue;
                 }
-                if(k<0){Miss(p,"ambiguous");continue;}
+                if(k<0){
+                    // Distinguish an empty pin neighbourhood from a contested
+                    // assignment. Never substitute a blob from outside the gate.
+                    if(p.Segment==0&&p.HasPin){
+                        bool inRange=false;
+                        for(int j=0;j<m;j++)if(costs[i,j]<94){inRange=true;break;}
+                        if(!inRange){p.OutsidePin++;Miss(p,"ambiguous");continue;}
+                    }
+                    Miss(p,"ambiguous");continue;
+                }
                 var h=candidates[k];double score=costs[i,k],margin=p.Margin=margins[i];
                 // A merged blob must not inherit either identity solely by row order.
                 if(m<n)for(int j=0;j<n;j++)if(j!=i&&costs[j,k]<72&&costs[j,k]-score<25)margin=0;
@@ -299,15 +331,34 @@ sealed partial class ProgramMachine {
                 if(p.Segment!=0&&(p.Miss>0||p.Occluded)){
                     double shift=Math.Abs(p.AwaitX-h.X)*Seed.Width/1000+Math.Abs(p.AwaitY-h.Y)*Seed.Height/1000;
                     p.RecoveryNeed=p.Occluded||at-p.LastHit>350?3:2;
-                    double step=Math.Max(24,Math.Min(76,(at-p.RecheckAt)*.75));
+                    int elapsed=at-p.RecheckAt;
+                    double step=Math.Max(24,Math.Min(76,elapsed*.75));
+                    // A clean sole match can travel farther between two reads of
+                    // a fast source. Never widen the search or resolve a tie here.
+                    if(p.Confirm>0&&!p.Occluded&&m==1&&n==1&&margin>=24&&p.Jitter<6&&p.Appearance!=null&&h.Signature!=null&&
+                        AppearanceGap(p.Appearance,h.Signature)<=1&&Math.Abs(p.BaseW-h.W)+Math.Abs(p.BaseH-h.H)<=6){
+                        double speed=(Math.Abs(p.Vx)*Seed.Width+Math.Abs(p.Vy)*Seed.Height)/1000000.0;
+                        step=Math.Max(step,Math.Min(76,speed*elapsed+Math.Max(5,p.Jitter*2)));
+                    }
                     // A chain of individually plausible hits must still describe
                     // a single object over a bounded span, not an alternating pair.
                     bool changed=Math.Abs(p.RecheckW-h.W)+Math.Abs(p.RecheckH-h.H)>Math.Max(6,.28*(p.RecheckW+p.RecheckH));
-                    if(p.Confirm==0||at<=p.RecheckAt||at-p.RecheckAt>ContinuityMs||at-p.RecheckStart>2*ContinuityMs||
-                        shift>step||changed||AppearanceGap(p.RecheckSignature,h.Signature)>3){
+                    // The first two real hits define a provisional motion only.
+                    // Reject a jump back to a same-colour neighbour before relock.
+                    bool switched=false;
+                    if(p.Confirm>=2&&elapsed>0){
+                        double dx=(h.X-p.AwaitX)*Seed.Width/1000,dy=(h.Y-p.AwaitY)*Seed.Height/1000;
+                        double dot=dx*p.RecheckDx+dy*p.RecheckDy;
+                        switched=dot<0&&-dot>Math.Pow(Math.Max(5,Math.Min(h.W,h.H)*.35),2);
+                        if(switched)p.MotionRestarts++;
+                    }
+                    if(p.Confirm==0||elapsed<=0||elapsed>ContinuityMs||at-p.RecheckStart>2*ContinuityMs||
+                        shift>step||switched||changed||AppearanceGap(p.RecheckSignature,h.Signature)>3){
                         if(p.Confirm>0)p.RecheckResets++;
                         p.Confirm=1;p.RecheckStart=at;p.RecheckW=h.W;p.RecheckH=h.H;
-                    }else p.Confirm++;
+                    }else{
+                        p.Confirm++;p.RecheckDx=(h.X-p.AwaitX)*Seed.Width/1000;p.RecheckDy=(h.Y-p.AwaitY)*Seed.Height/1000;
+                    }
                     p.RecheckAt=at;p.RecheckSignature=h.Signature;
                     p.AwaitX=h.X;p.AwaitY=h.Y;
                     if(p.Confirm<p.RecoveryNeed){p.Rechecks++;p.Why="rechecking";continue;}
@@ -317,6 +368,7 @@ sealed partial class ProgramMachine {
                 if(p.Miss>0||p.State<0)p.Confidence=Math.Min(60,p.Confidence);
                 p.Confirm=0;p.RecheckSignature=null;p.Why=null;
                 p.Found=true;p.CandidateX=h.X;p.CandidateY=h.Y;
+                if(p==followProbe&&localHitsNow==null&&Limit==0&&m>1){lastCompleteView=candidates;selectedInView=k;}
             }
         }
     }
@@ -333,7 +385,7 @@ sealed partial class ProgramMachine {
             }
         }
         foreach(var p in tracks)if(p.Found){
-            if(p.Miss>0&&p.Segment!=0)p.Reacquired++;
+            if(p.Miss>0&&p.Segment!=0)p.ReturnCandidates++;
             if(p.Miss>0||p.Segment==0){
                 p.Segment++;p.Jitter=0;p.Continued=1;p.LockStreak=0;
                 p.Appearance=p.NextSignature;p.BaseW=p.NextW;p.BaseH=p.NextH;

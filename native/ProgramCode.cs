@@ -180,11 +180,14 @@ sealed partial class ProgramMachine {
                     Need(c.Choices.Length>=2&&c.Choices.Length<=6&&c.Choices.Distinct().Count()==c.Choices.Length&&
                         c.Choices.All(k=>probes.ContainsKey(k)&&!new[]{"sound","pixel","diff","motion"}.Contains(probes[k].Kind)),"choice");
                     c.Time=Int(a[3],1,Millis);if(n==5)c.Hold=Int(a[4],0,c.Time);
-                    if(Limit>0&&c.Choices.All(k=>probes[k].Kind=="color"))Need(c.Time>Math.Max(65,c.Hold),"choice");
+                    if(Limit>0&&c.Choices.All(k=>probes[k].Kind=="color")){
+                        int intervals=Strategy=="react"?1:Strategy=="strict"?3:2;
+                        Need(c.Time>Math.Max(c.Hold,Tick*intervals),"choice");
+                    }
                     break;
                 case "await":Need(n>=3&&n<=5);c.A=Expression(a[1],0);c.Time=Int(a[2],1,ProgramNumber);
                     if(n>=4)c.Hold=Int(a[3],0,c.Time);
-                    if(n==5){Need(c.Hold==0&&a[4] as string=="afterAck","wait");c.AfterAck=true;}break;
+                    if(n==5){Need(a[4] as string=="afterAck","wait");c.AfterAck=true;}break;
                 case "ack":Need(n==4||n==5);c.Name=Id(a[1]);Need(probes.ContainsKey(c.Name),"sensor");
                     c.Expected=Int(a[2],0,1);c.Time=Int(a[3],1,ProgramNumber);if(n==5)c.Hold=Int(a[4],0,c.Time);break;
                 case "send":

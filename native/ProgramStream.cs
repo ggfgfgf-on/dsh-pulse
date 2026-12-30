@@ -10,11 +10,11 @@ using Map = System.Collections.Generic.Dictionary<string,object>;
 sealed class ProgramStream {
     readonly ProgramPixels pipe=new ProgramPixels();
     int turn,index;ProgramSeries group;bool[] regions,paired;bool fullReview,canPair;
-    CanvasPixels ReadPicture(string phase,Rectangle? crop=null){
+    CanvasPixels ReadPicture(string phase,Rectangle? crop=null,bool choiceReview=false){
         object region=null;
         if(crop.HasValue){var r=crop.Value;region=new{x=r.X,y=r.Y,width=r.Width,height=r.Height};}
         var live=phase=="live"?group.Current:null;
-        pipe.Write(new{kind="picture",turn=++turn,index,phase,region,
+        pipe.Write(new{kind="picture",turn=++turn,index,phase,region,choiceReview,
             needsIndependent=live==null||live.NeedsIndependent,interval=live==null?0:live.RequestInterval,purpose=live==null?null:live.Purpose,strategy=live==null?null:live.Strategy,ahead=live!=null&&live.AllowAhead,acceptAhead=live!=null&&live.CanUseAhead});
         byte[] body;var msg=pipe.Read(turn,true,out body);
         object usable;canPair=phase=="live"&&msg.TryGetValue("canPair",out usable)&&true.Equals(usable);
@@ -23,6 +23,7 @@ sealed class ProgramStream {
         return pipe.Decode(msg,body,index,crop.HasValue&&!fullReview);
     }
     CanvasPixels LivePicture(ProgramMachine m){
+        if(m.RequestChoiceReview)return ReadPicture("confirm",null,true);
         var box=m.NextCrop();
         if(box.HasValue){
             var patch=ReadPicture("live",box);
@@ -39,14 +40,15 @@ sealed class ProgramStream {
         if(command.Gesture!="tap"&&command.Gesture!="move")throw new ProgramMachine.Fault("frame-gesture");
         var machine=group.Current;var area=machine.ReviewBounds(command);
         bool aligned=paired[index]&&canPair&&machine.ReviewPair(command);
-        if(!aligned){
+        bool choiceReview=!aligned&&machine.UseChoiceReview(command);
+        if(!aligned&&!choiceReview){
             if(regions[index]&&(area.Width!=command.Image.ClientWidth||area.Height!=command.Image.ClientHeight)){
                 var fresh=ReadPicture("confirm",area);
                 if(fullReview)machine.ReviewLive(fresh,command);else machine.ReviewPatch(fresh,command,area);
             }else machine.ReviewLive(ReadPicture("confirm"),command);
         }
         mark();pipe.Write(new{kind="input",turn=++turn,index,gesture=command.Gesture,zone=command.Zone,x=p.X,y=p.Y,hold=command.Hold,
-            aligned,signal=command.Focus});Confirm();
+            aligned,choiceReview,signal=command.Focus});Confirm();
     }
     void Work(){
         pipe.Write(new{kind="ready"});
@@ -62,6 +64,7 @@ sealed class ProgramStream {
                 if(seedPixels>6L*2560*1600)throw new ProgramMachine.Fault("seed-memory");
                 var m=new ProgramMachine(seed,(Map)parts[index]["program"]);
                 m.SourceName="page";m.PairedAllowed=paired[index];
+                m.ChoiceReviewEnabled=parts[index].ContainsKey("choiceReview")&&true.Equals(parts[index]["choiceReview"]);
                 if(parts[index].ContainsKey("followView")&&true.Equals(parts[index]["followView"])){
                     if(parts.Length!=1||!regions[index])throw new ProgramMachine.Fault("follow-scope");
                     m.EnableFollow();

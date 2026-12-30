@@ -452,7 +452,7 @@ sealed partial class FlowDesk {
         FinalWords(v,serial,result,at);
     }
     void FinalWords(VoiceLease v,int serial,RecognitionResult result,long at){
-        if(!v.Speaking||v.Active!=serial)return;
+        if(!v.Speaking||v.Active!=serial||serial!=Volatile.Read(ref v.Sequence)||voiceWindow.Earlier(serial,result))return;
         try{
             var audio=result.Audio;string text=result.Text.Trim().TrimEnd('。','！','!');
             if(audio==null||audio.AudioPosition.Ticks<v.Floor||!voiceWindow.SameUtterance(serial,audio.AudioPosition.Ticks,audio.Duration.Ticks)||
@@ -521,14 +521,14 @@ sealed partial class FlowDesk {
                 var t=e.Result.Text;if(Studio.Interrupt(t)){StopPrefix(v);return;}
                 int serial=Volatile.Read(ref v.Sequence);long at=clock.ElapsedMilliseconds;
                 VoicePost(v,()=>{
-                    if(v.Speaking&&!v.StopPrefix&&serial==Volatile.Read(ref v.Sequence)&&!ignoreRecognition&&v.Pair!=null&&!v.Pair.Paired&&SameUtteranceTarget(v)&&voiceWindow.Accept(serial,at,clock.ElapsedMilliseconds,false,false)){
+                    if(v.Speaking&&!v.StopPrefix&&serial==Volatile.Read(ref v.Sequence)&&!ignoreRecognition&&v.Pair!=null&&!v.Pair.Paired&&SameUtteranceTarget(v)&&!voiceWindow.Earlier(serial,e.Result)&&voiceWindow.Accept(serial,at,clock.ElapsedMilliseconds,false,false)){
                         banner.Text="听取中 · "+t;VoiceHint(t);
                     }
                 });
             };
             engine.SpeechRecognitionRejected+=(sender,e)=>{
                 int serial=Volatile.Read(ref v.Sequence);
-                VoicePost(v,()=>{if(v.Active==serial&&voiceWindow.Reject(serial)){if(v.Pair!=null)NoteDiscard(v.Pair.FlagsSince(lastVoiceAt));v.Speaking=false;v.Active=0;MarkMissed();EndHypothesis();voiceState.Text="未听清";notice.Text="未采用这句话，动作保持暂停。";Buttons();}});
+                VoicePost(v,()=>{if(v.Active==serial&&serial==Volatile.Read(ref v.Sequence)&&!voiceWindow.Earlier(serial,e.Result)&&voiceWindow.Reject(serial)){if(v.Pair!=null)NoteDiscard(v.Pair.FlagsSince(lastVoiceAt));v.Speaking=false;v.Active=0;MarkMissed();EndHypothesis();voiceState.Text="未听清";notice.Text="未采用这句话，动作保持暂停。";Buttons();}});
             };
             engine.SpeechRecognized+=(sender,e)=>{
                 var result=e.Result;if(Studio.Interrupt(result.Text)){SpokenStop(v);return;}

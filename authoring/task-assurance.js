@@ -1,5 +1,5 @@
 import {setTimeout as delay} from "node:timers/promises"
-import {partHold} from "./task-holds.js"
+import {partHold,hasEffect} from "./task-holds.js"
 import {compare} from "./task-world.js"
 import {assess,assessContract} from "./task-outcome.js"
 import {inspectChanges} from "./task-changes.js"
@@ -31,10 +31,11 @@ export function evidenceSummary(board,channel){
   const items=[...board.nodes.values()],waiting=items.filter(n=>!done.has(n.status)).map(n=>n.step.id)
   const proof=board.lastAudit?.version===board.version?board.lastAudit:null
   const paired=board.pairedAudit?.version===board.version?board.pairedAudit:null
-  const original=items.filter(n=>n.step.receipt&&n.receipt!=="applied").map(n=>n.step.id)
-  const files=items.filter(n=>n.step.fileEvidence&&(n.fileObservation!=="changed"||!["appeared","not-requested"].includes(n.fileText))).map(n=>n.step.id)
+  const effects=items.filter(hasEffect)
+  const original=effects.filter(n=>n.step.receipt&&n.receipt!=="applied").map(n=>n.step.id)
+  const files=effects.filter(n=>n.step.fileEvidence&&(n.fileObservation!=="changed"||!["appeared","not-requested"].includes(n.fileText))).map(n=>n.step.id)
   const uncertain=items.filter(n=>n.rejected||["unknown","visual-change","retired"].includes(n.status)).map(n=>n.step.id)
-  const unverified=items.filter(n=>n.attempt&&(n.step.do==="press"&&!n.step.receipt||n.step.do==="tap")).map(n=>n.step.id)
+  const unverified=effects.filter(n=>n.step.do==="press"&&!n.step.receipt||n.step.do==="tap").map(n=>n.step.id)
   const current=!!proof&&!!channel?.link&&channel.link===board.auditLease&&board.reads===proof.read&&board.epoch===proof.epoch&&!board.changePaused&&!board.waiting()
   // A finished control read cannot settle an already dispatched write.
   // Do not send the operator looking for receipts for unstarted future steps.
@@ -42,8 +43,8 @@ export function evidenceSummary(board,channel){
   for(const n of items){
     const id=n.step.id,needs=[]
     if(uncertainSet.has(id))needs.push("check-original")
-    if(n.attempt&&originalSet.has(id))needs.push("review-receipt")
-    if(n.attempt&&fileSet.has(id))needs.push("review-file")
+    if(originalSet.has(id))needs.push("review-receipt")
+    if(fileSet.has(id))needs.push("review-file")
     if(unverifiedSet.has(id))needs.push("review-effect")
     if(needs.length)reviewQueue.push({id,needs,mayReplay:false})
   }
@@ -51,6 +52,7 @@ export function evidenceSummary(board,channel){
   reviewQueue.sort((a,b)=>priority.indexOf(a.needs[0])-priority.indexOf(b.needs[0]))
   const blocked=partHold(board)??reviewQueue[0]?.needs[0]
   return {pending:waiting.length,uncertain,receiptOutstanding:original,fileReview:files,externalEffectUnverified:unverified,
+    historicalEffects:items.filter(n=>n.restoredEffect).map(n=>n.step.id),
     reviewQueue,firstReview:reviewQueue[0]??null,audit:!current?"needs-recheck":proof.stable?"observed":"unconfirmed",pairedReview:!!paired?.review,
     next:blocked&&blocked!=="review-effect"?blocked:waiting.length?"observe":
       original.length?"review-receipt":files.length?"review-file":!current||!proof.stable?"audit":
@@ -65,13 +67,14 @@ export async function audit(board,channel,args,context,signal,current){
   const nodes=[...board.nodes.values()],o=board.objective
   if(!version||version!==args.version||channel.canvas||!lease||board.changePaused||board.waiting()||board.channel||board.bridge||board.hasRetired())
     throw Error("核验需当前版本的控件共享，先核对未决或已停用的操作。")
-  const applied=nodes.filter(n=>n.step.receipt&&n.receipt==="applied").map(n=>n.step.id)
-  const missing=nodes.filter(n=>n.step.receipt&&n.receipt!=="applied").map(n=>n.step.id)
+  const effects=nodes.filter(hasEffect)
+  const applied=effects.filter(n=>n.step.receipt&&n.receipt==="applied").map(n=>n.step.id)
+  const missing=effects.filter(n=>n.step.receipt&&n.receipt!=="applied").map(n=>n.step.id)
   const pending=nodes.filter(n=>!done.has(n.status)).map(n=>n.step.id)
   const all=nodes.length>0&&!pending.length&&!missing.length
-  const files=nodes.filter(n=>n.step.fileEvidence).map(n=>({id:n.step.id,observation:n.fileObservation??"unknown",textCheck:n.fileText??"unknown",historical:true,contentVerified:false}))
+  const files=effects.filter(n=>n.step.fileEvidence).map(n=>({id:n.step.id,observation:n.fileObservation??"unknown",textCheck:n.fileText??"unknown",historical:true,contentVerified:false}))
   const fileReview=files.filter(f=>f.observation!=="changed"||!["not-requested","appeared"].includes(f.textCheck)).map(f=>f.id)
-  const base={version,applied,missing,pending,files,fileReview,historicalSteps:all,moreParts:board.program?.remaining.length??0,
+  const base={version,applied,missing,pending,files,fileReview,historicalEffects:nodes.filter(n=>n.restoredEffect).map(n=>n.step.id),historicalSteps:all,moreParts:board.program?.remaining.length??0,
     authorized:false,dispatched:false,causal:false,businessConfirmed:false,taskSuccess:false}
   const fixed=o?[]:nodes.map(n=>finalCheck(n,lease))
   const inferred=!o&&fixed.length>0&&fixed.every(Boolean)
@@ -84,6 +87,7 @@ export async function audit(board,channel,args,context,signal,current){
     throw Error("请在面板追加读取次数，再核对整组结果。")
   const pins=new Map(o?.pins),history=[],started=performance.now()
   const series=args.source?{seed:board.fresh,localPins:pins,remotePins:new Map(),receipts:new Set()}:null
+  const unresolvedPair=board.pairedAudit?.version===version&&board.pairedAudit.review
   if(series){
     checkOther(args,context)
     if(board.lastHold||board.stopReason&&board.stopReason!=="already-at-goal")throw Error("请先核对原任务的警示或未决操作。")
@@ -126,11 +130,11 @@ export async function audit(board,channel,args,context,signal,current){
       if(o)board.lastObjective=proof
       if(item.verdict!=="met"||i===rounds-1){
         const stable=item.verdict==="met"&&history.length===rounds
-        const hold=!series?partHold(board):null
+        const hold=!series?partHold(board):!stable&&unresolvedPair?"check-paired-evidence":null
         const report={...base,scope:pair?"paired":inferred?"state-steps":"objective",verdict:item.verdict,stable,rounds:history.length,
           lastRead:board.reads,history:history.map(({refs,...r})=>r),elapsedMs:Math.ceil(performance.now()-started),
-          next:!stable?"inspect":hold??(fileReview.length?"review-file":missing.length?"review-receipt":!all?"observe":base.moreParts?"proceed":"review-effect"),
-          hint:hold==="check-paired-evidence"?"原联合核验仍未通过。单一窗口回读不能解除冲突，请重新核对两个来源。":
+          next:hold==="check-paired-evidence"?hold:!stable?"inspect":hold??(fileReview.length?"review-file":missing.length?"review-receipt":!all?"observe":base.moreParts?"proceed":"review-effect"),
+          hint:hold==="check-paired-evidence"?"原联合核验仍未通过。需要在当前共享中重新核对两个来源。":
             pair&&!stable&&item.verdict!=="waiting"?"联合结果冲突或不确定，已暂停自动推进。核实后请重新观察并用新来源联合核验。":
             !stable?"未取得连续一致的整组证据。请先核对变化，不重发。":fileReview.length?"界面条件已满足，原文件或指定原文仍需核对。":
             missing.length?"界面条件已满足，仍缺原业务回执。":pair?"控件与另一来源连续达标。仅代表所列条件，不代表业务已提交。":
@@ -152,14 +156,15 @@ export async function audit(board,channel,args,context,signal,current){
     })
   }else result=await collect(signal)
   signal.throwIfAborted()
-  if(!current()||channel.link!==lease||epoch!==board.epoch||version!==board.version||board.waiting())throw Error("核验已失效。")
+  if(!current()||!channel.available||channel.link!==lease||epoch!==board.epoch||version!==board.version||board.waiting()||
+     board.changePaused||board.channel||board.bridge||board.reads!==result.report.lastRead)throw Error("核验已失效。")
   const {scene,report}=result
   sampleCost(board.metrics,"audit",report.elapsedMs)
   board.metrics.audits++;if(series)board.metrics.pairedAudits++
   if(!report.stable)board.metrics.inconclusiveAudits++
   board.auditLease=lease
   board.lastAudit={version,epoch,read:board.reads,verdict:report.verdict,stable:report.stable,rounds:history.length,scope:report.scope}
-  if(series)board.pairedAudit={...board.lastAudit,review:!report.stable&&report.verdict!=="waiting"}
+  if(series)board.pairedAudit={...board.lastAudit,review:!report.stable&&(!!unresolvedPair||report.verdict!=="waiting")}
   if(learnAudited(board,scene,report))report.pattern={learned:true,persisted:false,authorized:false}
   channel.report(scene,{verdict:"watch-ended",scope:"watch",watchNote:report.hint})
   return report

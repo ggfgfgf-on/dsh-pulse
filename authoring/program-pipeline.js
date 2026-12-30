@@ -11,7 +11,7 @@ export function captureLane(signal,stop){
   let timedOut=0,nearExpiry=0,estimate=0,spread=0,limited=0
   let timer,scheduled=0,dueReads=0,cancelled=0
   let suspended=false,healthy=0,deferrals=0,suspensions=0,recoveries=0
-  let demandFloor=0,timeoutPauses=0
+  let demandFloor=0,timeoutPauses=0,skippedByCost=0,drainPauses=0
   let pressure=0,cleanPrefetch=0,skippedBusy=0
   const drain=timingWindow()
   function select(index){
@@ -71,6 +71,7 @@ export function captureLane(signal,stop){
     // A measured read already close to expiry leaves no useful margin for
     // a speculative copy. Required reads and receipt checks are unaffected.
     if(!receipt&&estimate&&estimate+spread>=maxAge*.84){skippedBusy++;suspend();return}
+    if(!receipt&&demandFloor>=maxAge-3){skippedByCost++;return}
     const at=now();started++
     const bounded=typeof port.captureAhead==="function"
     // Reserve a few milliseconds for decoding and transport. Only the
@@ -95,7 +96,7 @@ export function captureLane(signal,stop){
       return {bytes:buffer,at,end,receipt}
     }
     const work=read().catch(()=>{if(!signal.aborted&&!closed)stop("capture-failed");return null})
-    pending={index,at,work}
+    pending={index,at,work,maxAge}
   }
   function backoff(){
     penalty=Math.min(6,penalty+1);asleep=2**penalty;misses=0
@@ -130,7 +131,8 @@ export function captureLane(signal,stop){
   async function discard(){
     cancelTimer()
     if(!pending)return
-    const item=pending,at=now();await item.work;drain.push(now()-at)
+    const item=pending,at=now();await item.work;const elapsed=now()-at;drain.push(elapsed)
+    if(item.index===stage&&elapsed>=item.maxAge*.75){drainPauses++;suspend()}
     if(pending===item){pending=null;dropped++}
   }
   return {offer,take,discard,schedule,cancelTimer,observeRead,async close(){
@@ -141,7 +143,7 @@ export function captureLane(signal,stop){
         finally{clearTimeout(timer)}
       }
     },
-    stats:()=>({started,used,dropped,forReview,skippedBusy,pressure,suspensions,deferrals,recoveries,timeoutPauses,drainMs:stat(drain),scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
+    stats:()=>({started,used,dropped,forReview,skippedBusy,skippedByCost,drainPauses,pressure,suspensions,deferrals,recoveries,timeoutPauses,drainMs:stat(drain),scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
 }
 
 // Opt-in capture on an already reviewed, single page. Keep one completed

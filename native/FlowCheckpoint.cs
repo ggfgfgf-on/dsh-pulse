@@ -77,17 +77,30 @@ static partial class FlowStore {
         if(found==null?expected!=null:expected==null||found.generation!=expected.generation||found.serial!=expected.serial||found.digest!=expected.digest)
             throw new InvalidOperationException("断点在核对期间已更新，请重开本机数据。 ");
     }
+    // Confirm under the same inter-process lock, before acknowledging a write.
+    internal sealed class GraphWriteUncertain : IOException {
+        internal GraphWriteUncertain(Exception e):base("断点已写入但未能回读。请重新检查当前归属，勿重复派发。",e){}
+    }
+    static void CommitGraph(Graph row){
+        row.Validate();Put(GraphFile(row.scope),row,true);
+        try{
+            var saved=InspectGraph(row.scope);
+            if(saved==null||saved.generation!=row.generation||saved.serial!=row.serial||saved.digest!=row.digest||
+               saved.reserved!=row.reserved||saved.reservedStep!=row.reservedStep||saved.settled!=row.settled||
+               saved.payload!=row.payload||saved.summary!=row.summary)throw new InvalidDataException();
+        }catch(Exception e){throw new GraphWriteUncertain(e);}
+    }
     internal static void ReplaceGraph(string scope,Graph expected,Graph next){
         Unchanged(scope,expected);
         if(next==null){File.Delete(GraphFile(scope));return;}
-        next.Validate();if(scope!=next.scope)throw new InvalidDataException();Put(GraphFile(scope),next,true);
+        if(scope!=next.scope)throw new InvalidDataException();CommitGraph(next);
     }
     internal static void AdvanceGraph(Graph row,string attempt){
         var previous=InspectGraph(row.scope);
         if(previous==null||row.generation!=previous.generation||row.serial<=previous.serial||row.reserved!=attempt||
            previous.reserved!=""&&(row.settled!=previous.reserved||attempt==previous.reserved))
             throw new InvalidOperationException("断点已移交、丢失或上次操作未核对。未派发新动作。 ");
-        Put(GraphFile(row.scope),row,true);
+        CommitGraph(row);
     }
     internal static Graph Journal(Dictionary<string,object> response,string attempt){
         object data;if(!response.TryGetValue("journal",out data))throw new InvalidDataException();
@@ -102,7 +115,8 @@ sealed partial class FlowDesk {
         try{
             row=FlowStore.DecodeGraph(SceneText(packet,"journal"));
             using(FlowStore.Lock())FlowStore.AdvanceGraph(row,"");ok=true;
-        }catch{notice.Text="任务断点未更新。请先结束共享，在「本机数据 → 通用任务断点与经验」重新核对。";}
+        }catch(FlowStore.GraphWriteUncertain ex){notice.Text=ex.Message;}
+        catch{notice.Text="任务断点未更新。请先结束共享，在「本机数据 → 通用任务断点与经验」重新核对。";}
         if(row!=null)GraphReceipt(row,ok);
     }
     void GraphReceipt(FlowStore.Graph row,bool ok){
@@ -277,7 +291,8 @@ sealed partial class FlowDesk {
                 "未收到接续回执。请先检查当前任务状态。");
             if((string)result["scope"]!=scope)throw new InvalidDataException();
             notice.Text=true.Equals(result["needsRevision"])?"已接续。请查草稿，补回值、控件引用、标记及触发条件，移除失效路径并修订依赖。":"已接续任务草稿。请重新选窗、共享并观察，旧进度不代表当前状态。";
-        }catch(Exception ex){if(Current(rev))notice.Text=changedOwner?
+        }catch(FlowStore.GraphWriteUncertain ex){if(Current(rev))notice.Text=ex.Message;}
+        catch(Exception ex){if(Current(rev))notice.Text=changedOwner?
             "任务 "+slot+" 已更新归属，未确认接续。旧会话不能再写入。请在当前会话查状态；无任务时重新接续此位置。":
             (checking?"预检或移交失败，未更改归属。":"")+Reason(ex);}
         finally{building=false;if(!ended)Buttons();}

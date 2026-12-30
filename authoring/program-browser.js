@@ -68,6 +68,9 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   let pendingIO,prevIndex=-1,prevFrame,identical=0,wireBytes=0,verifiedAt=0,linkDeadline=Infinity
   const current=()=>!ended&&clock()-verifiedAt<280&&valid()&&clock()<until
   const pump=delivery==="latest"?latestCapture(bound[0],active,current,why=>finish(why)):null
+  // Only a direct page can offer a full, independently ordered choice check.
+  const choiceChecks=parts.map(({followView},i)=>!pump&&!followView&&bound[i].choiceReview===true&&
+    bound[i].lookahead===true&&!bound[i].subscribe&&!bound[i].sharedRead&&allowances[i].effects.some(e=>e.choiceReview))
   let spans=0,savedBytes=0,multiSpans=0,regionsSent=0,earlyReceipts=0
   const demand=timingWindow(),fallback=timingWindow(),firstEvidence=timingWindow(),inputTail=[]
   let peakCapture=null,liveOrdinal=0
@@ -114,6 +117,17 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
           priorLive=latestLive=null;lastEvidenceAt=0;step=i;liveOrdinal=0
         }
         let patch=msg.region==null?null:clipOf(msg.region)
+        const choiceReview=msg.choiceReview===true
+        // An early full confirmation is evidence for the next read, never
+        // another input. A crop, stage switch or consumed frame cannot qualify.
+        const priorChoice=lastFrame?.choiceReview&&lastFrame.i===i&&lastFrame.id>frameUsed&&lastFrame.at>=afterInput
+        if(priorChoice){
+          latestLive=lastFrame
+          lastEvidenceAt=lastFrame.at
+        }
+        if(choiceReview)fail(choiceChecks[i]&&msg.phase==="confirm"&&!patch&&lastFrame?.i===i&&
+          (!lastFrame.confirmed||priorChoice)&&latestLive?.id===lastFrame.id&&lastFrame.id>frameUsed&&
+          lastFrame.at>=afterInput,"choice-review-order")
         if(patch)fail((msg.phase==="confirm"||msg.phase==="live"&&entry.followView&&!limits)&&
           typeof p.captureRegion==="function"&&
           patch.x+patch.width<=p.clip.width&&patch.y+patch.height<=p.clip.height,"out-of-zone")
@@ -156,7 +170,10 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
             pushed=await stream.review(lastFrame.received,maxAge,
               Math.min(320,entry.program.gap??450)-(t-lastFrame.at)-Math.max(45,tick*2))
           if(pump)ahead=await withLease(active,()=>pump.take(lastFrame.received,maxAge,true))
-          else if(!pushed)ahead=await withLease(active,()=>lane.take(i,lastFrame.received,maxAge,true))
+          else if(!pushed){
+            const earliest=choiceReview?Math.max(lastFrame.received,lastEvidenceAt+tick):lastFrame.received
+            ahead=await withLease(active,()=>lane.take(i,earliest,maxAge,true))
+          }
           if(ahead||pushed)patch=null
         }
         const scope=patch??p.clip,acquired=pushed?.at??ahead?.at??clock()
@@ -191,7 +208,11 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         }
         if(seed)seeds.push(i)
         else {
-          lastFrame={i,confirmed:msg.phase==="confirm",at:acquired,received:now,id:++frameNumber}
+          if(choiceReview){
+            fail(acquired>=lastFrame.received,"choice-review-order")
+            liveOrdinal++
+          }
+          lastFrame={i,confirmed:msg.phase==="confirm",choiceReview,at:acquired,received:now,id:++frameNumber}
           if(lastFrame.confirmed){
             checks.push(duration);reviewPixels+=width*height;fullReviewPixels+=p.clip.width*p.clip.height
             if(patch)cropped++
@@ -230,6 +251,9 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       if(pump)await withLease(active,()=>pump.fence())
       fail(msg.kind==="input"&&step===i&&lastFrame?.i===i&&frameUsed<lastFrame.id,"duplicate")
       const paired=msg.aligned===true
+      fail((msg.choiceReview===true)===lastFrame.choiceReview,"choice-review-mismatch")
+      if(lastFrame.choiceReview)fail(!paired&&msg.gesture==="tap"&&msg.hold===0&&!msg.signal&&
+        latestLive?.id===lastFrame.id-1&&latestLive.id>frameUsed&&lastFrame.at>=latestLive.received,"choice-review-scope")
       if(paired){
         fail(p.pairedReview===true&&entry.program.strategy==="react"&&msg.gesture==="tap"&&msg.hold===0&&
           !lastFrame.confirmed&&latestLive?.id===lastFrame.id&&priorLive?.i===i&&priorLive.id===lastFrame.id-1&&
@@ -239,7 +263,8 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       fail(sent<limits&&counts[slot]<p.limit&&p.gestures.includes(msg.gesture)&&["move","tap"].includes(msg.gesture),"scope")
       const {x,y,hold}=msg,c=p.clip,zone=entry.program.zones[msg.zone]
       fail(Array.isArray(zone)&&Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<c.width&&y<c.height&&Number.isSafeInteger(hold)&&hold>=0&&hold<=1500,"bounds")
-      fail(perStage[i]<(entry.program.limit??0)&&allowances[i].effects.some(e=>e.action===msg.gesture&&e.zone===msg.zone&&e.hold===hold&&e.focus===(msg.signal??null)),"scope")
+      fail(perStage[i]<(entry.program.limit??0)&&allowances[i].effects.some(e=>e.action===msg.gesture&&e.zone===msg.zone&&
+        e.hold===hold&&e.focus===(msg.signal??null)&&(!lastFrame.choiceReview||e.choiceReview)),"scope")
       const [l,t,r,b]=zone
       fail(x>=Math.floor(l*c.width/1000)&&x<Math.ceil(r*c.width/1000)&&y>=Math.floor(t*c.height/1000)&&y<Math.ceil(b*c.height/1000),"out-of-zone")
       await confirm();const before=clock()
@@ -255,12 +280,12 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       const first=paired?priorLive:latestLive
       firstEvidence.push(before-first.at)
       if(inputTail.length===12)inputTail.shift()
-      const timing={stage:i+1,serial:sent,localSerial:perStage[i],frame:liveOrdinal,mode:paired?"paired":"separate",
+      const timing={stage:i+1,serial:sent,localSerial:perStage[i],frame:liveOrdinal,mode:paired?"paired":lastFrame.choiceReview?"choice-review":"separate",
         sinceLastInputMs:sent>1&&parts.length===1?round(first.at-afterInput):null,
         firstAgeMs:round(before-first.at),lastAgeMs:round(before-lastFrame.at),
         betweenMs:round(lastFrame.at-first.received),deliveryMs:null}
       inputTail.push(timing)
-      pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(expires,boundUntil),paired,focus:msg.signal},active))
+      pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(expires,boundUntil),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active))
       const receipt=await pendingIO;pendingIO=null
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()
       fail(receipt?.key===key&&receipt.applied===true,"transport-unknown");timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,{applied:true})
@@ -283,7 +308,10 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
     startedAt=clock();until=Math.min(deadline,startedAt+duration+setup)
     fail(deadline-startedAt>=duration+setup,"page-lease")
     worker.finished.then(()=>finish("worker-closed"))
-    await confirm();arm(6400);send(0,{parts:parts.map(({program,carry,slot,followView})=>({program,carry:carry??[],followView:followView===true,regions:typeof ports[slot].captureRegion==="function",paired:ports[slot].pairedReview===true&&program.strategy==="react"}))})
+    await confirm();arm(6400);send(0,{parts:parts.map(({program,carry,slot,followView},i)=>({
+      program,carry:carry??[],followView:followView===true,regions:typeof ports[slot].captureRegion==="function",
+      paired:ports[slot].pairedReview===true&&program.strategy==="react",choiceReview:choiceChecks[i]
+    }))})
     await done.promise
   }catch(error){finish(active.aborted?"interrupted":error?.message==="page-lease"?"page-lease":"startup")}
   finally{clearTimeout(timer);await stream?.close();active.removeEventListener("abort",abort);life.abort();await pump?.close();await lane.close();if(worker)await worker.finished;if(pendingIO)await withLease(AbortSignal.timeout(2000),()=>pendingIO).catch(()=>{})}
@@ -358,9 +386,13 @@ export function reviewStreams(parts,ports){
     const row=plan.get(stage.slot)??{slot:stage.slot,label:p.label,clip:p.clip,ms:0,limit:0,stages:[]}
     row.ms+=m.ms??10000;row.limit+=limit
     if(!Number.isSafeInteger(p.limit)||p.limit<0||p.limit>programNumber||row.limit>p.limit)throw Error("Program exceeds granted inputs")
-    const effects=[]
+    const effects=[],choiceZones=new Set()
     function scan(code){
       for(const a of code){
+        if(p.choiceReview===true&&m.strategy==="react"&&a[0]==="choose"&&!(a[4]??0)&&
+          a[2].every(k=>m.watch[k]?.[0]==="color")){
+          for(const key of a[2])choiceZones.add(m.watch[key][1])
+        }
         if(a[0]==="send"){
           if(!p.gestures.includes(a[1])||!["tap","move"].includes(a[1])||typeof p.input!=="function")throw Error("Gesture outside grant")
           const focus=a.length===4&&a[1]==="tap"&&Array.isArray(a[3])&&a[3][0]==="focus"?a[3][1]:null
@@ -372,6 +404,7 @@ export function reviewStreams(parts,ports){
       }
     }
     scan(m.code);for(const body of Object.values(m.fn??{}))scan(body)
+    for(const e of effects)if(choiceZones.has(e.zone)&&e.action==="tap"&&!e.dynamic&&e.hold===0)e.choiceReview=true
     const branches=m.code[0]?.[0]==="pursue"?m.code[0][1].map(([when,fn])=>({
       when,zone:m.fn[fn][0][2],ack:m.fn[fn][1].slice(1),maxUses:1
     })):undefined

@@ -67,6 +67,7 @@ export class ModelClock {
     const job=this.#job;this.#job=null;job?.cancel()
     this.#opening=Promise.allSettled([this.#opening,previous?.close()]).then(()=>{})
     this.#probe=[];this.#at=null;this.#notified=""
+    this.#pressure=this.#slowGpu=this.#stableWindows=0
     this.#choice="fixed";this.#basis=""
     return this.#opening
   }
@@ -78,9 +79,18 @@ export class ModelClock {
     }
     if(Number.isFinite(gpu))this.#stats.peakGpu=Math.max(this.#stats.peakGpu,gpu)
   }
+  // Fail over once for this binding. A later idle reload must not reopen
+  // the same failed device or carry timing samples across the switch.
+  #retire(reason){
+    const cpu=this.#bound&&this.#using==="cuda"&&["gpu-unavailable","resources","engine","numeric","late"].includes(reason)
+    this.#release();this.#note(reason)
+    if(!cpu)return
+    this.#preferred="cpu";this.#switches=2;this.#switchReason=reason
+    this.#strikes=0;this.#degraded=reason;this.#load()
+  }
   #load(){
     if(!this.#route||!this.#bound||this.#life)return
-    const generation=this.#version,route=this.#route,wanted=this.#device==="adaptive"?this.#preferred:this.#device
+    const generation=this.#version,route=this.#route,wanted=this.#degraded?"cpu":this.#device==="adaptive"?this.#preferred:this.#device
     const life=this.#life=new AbortController()
     this.#note("loading");this.#expire()
     this.#opening=this.#opening.then(async()=>{
@@ -92,7 +102,9 @@ export class ModelClock {
           this.#worker=worker;this.#using=device;this.#cold=worker.startupMs;this.#measure(worker.usage)
           this.#note("ready")
           worker.finished.then(()=>{
-            if(this.#worker===worker){this.#worker=null;this.#stats.errors++;this.#note("engine")}
+            if(generation!==this.#version||this.#worker!==worker)return
+            if(this.#job){this.#job.exited();return}
+            this.#stats.errors++;this.#retire("engine")
           })
           return
         }catch(e){
@@ -108,15 +120,14 @@ export class ModelClock {
   }
   // Opt-in only. Compare steady-state samples for one binding, never run
   // two workers at once, and never oscillate between devices on a slow host.
-  #adapt(duration,usage){
-    if(this.#device==="adaptive"&&this.#using==="cuda"&&this.#switches<2){
+  #adapt(duration,usage,usable){
+    if(this.#using==="cuda"&&this.#switches<2){
       this.#pressure=usage.gpu>=224||usage.rss>=1350?this.#pressure+1:0
       if(this.#pressure>=3){
-        this.#preferred="cpu";this.#switches=2;this.#switchReason="memory-headroom"
-        this.#release();this.#strikes=0;this.#load();return
+        this.#retire("resources");this.#switchReason="memory-headroom";return
       }
     }
-    if(this.#device!=="adaptive"||!this.#bound||!this.#worker)return
+    if(!usable||this.#device!=="adaptive"||!this.#bound||!this.#worker)return
     this.#probe.push(duration)
     if(this.#probe.length<20)return
     const window=this.#probe.slice(4).sort((a,b)=>a-b),p90=window[14]
@@ -128,7 +139,7 @@ export class ModelClock {
       const previous=this.#windows.at(-2);if(previous.device!=="cpu"||previous.p90<this.#budgetMs*.60)return
       if(!this.#rss.length||Math.max(...this.#rss)>=1350){this.#switchReason="memory-headroom";return}
       // Prefer CPU for unstable one-off spikes; require slow medians as well.
-      if(Math.max(window[7],previous.p50)<this.#budgetMs*.3){this.#switchReason="cpu-spikes";return}
+      if(Math.min(window[7],previous.p50)<this.#budgetMs*.3){this.#switchReason="cpu-spikes";return}
       this.#cpuBase=Math.min(previous.p90,p90);this.#preferred="cuda";this.#switchReason="cpu-latency"
     }else{
       if(this.#switches>=2)return
@@ -136,7 +147,7 @@ export class ModelClock {
       const goal=Math.min(this.#cpuBase*.9,this.#budgetMs*.75)
       if(p90<goal){this.#slowGpu=0;this.#stableWindows++;return}
       this.#stableWindows=0
-      if(++this.#slowGpu<2&&p90<this.#budgetMs*.95)return
+      if(++this.#slowGpu<2)return
       this.#preferred="cpu";this.#switchReason="no-gain"
     }
     this.#switches++;this.#release();this.#strikes=0;this.#load()
@@ -198,11 +209,7 @@ export class ModelClock {
     const fallback=(reason,unload=false)=>{
       const result=answer(fixed(work),reason,false,!unload)
       // Notify once, with the final pixel-request state, even after a stuck RGB inference.
-      if(unload&&generation===this.#version){
-        const fallbackCpu=this.#device==="adaptive"&&this.#using==="cuda"
-        this.#release();this.#note(reason)
-        if(fallbackCpu){this.#switchReason=reason;this.#preferred="cpu";this.#switches=2;this.#strikes=0;this.#load()}
-      }
+      if(unload&&generation===this.#version)this.#retire(reason)
       return result
     }
     if(!this.#route)return fallback("off")
@@ -222,7 +229,7 @@ export class ModelClock {
     this.#at=at
     return new Promise(resolve=>{
       const start=performance.now(),ms=Math.max(1,Math.min(this.#budgetMs,80-age))
-      const job=this.#job={cancel:()=>{clearTimeout(timer);resolve()}}
+      const job=this.#job={cancel:()=>{clearTimeout(timer);resolve()},exited:()=>finish(null,"engine")}
       const timer=setTimeout(()=>finish(null,"late"),ms)
       const finish=(v,why)=>{
         if(this.#job!==job||generation!==this.#version)return
@@ -245,7 +252,7 @@ export class ModelClock {
           }
           if(v.reason!=="ok")resolve(fallback("weak"))
           else resolve(answer(Math.min(160,Math.max(v.interval,Math.ceil(work*2),Math.ceil(ageNow+1))),"ok",true))
-          if(generation===this.#version&&v.reason==="ok")this.#adapt(duration,v)
+          if(generation===this.#version)this.#adapt(duration,v,v.reason==="ok")
         }
       }
       worker.infer(policies[this.#route].input==="rgb"?{at,work,rgb}:{at,work,grid}).then(v=>finish(v,v.ms>this.#budgetMs?"late":v.reason),e=>finish(null,e.code))

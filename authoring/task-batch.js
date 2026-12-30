@@ -147,6 +147,7 @@ function closeBatch(board,g,event,receipt){
 }
 
 export async function offerBatch(board,scene,choices,ids,channel,signal,describe,linked=false){
+  if(!channel.available||scene.binding!==channel.link)throw Error("共享已更换，请重新观察再提议。")
   const rows=linked?linkedRows(board,scene,choices):pick(board,scene,ids.map(id=>choices.find(c=>c.node.step.id===id)),ids)
   if(linked&&(ids.length!==rows.length||rows.some((r,i)=>r.node.step.id!==ids[i])))throw Error("依赖顺序或开关状态已变化，请重读。")
   if(!rows.length)throw Error("分组已失效。请重新 observe，使用 batch.ids，或按单步提议。")
@@ -169,7 +170,8 @@ export async function offerBatch(board,scene,choices,ids,channel,signal,describe
   for(const n of nodes){n.attempts++;n.status="waiting";delete n.block}
   board.update(nodes[0],"proposing")
   const notify=(event,id,stats,receipt)=>{
-    if(event==="bound"){g.id=id;return}
+    if(board.group!==g||board.channel!==channel||g.epoch!==board.epoch)return
+    if(event==="bound"){if(!g.id)g.id=id;return}
     if(event==="part-read"){
       if(board.group===g&&g.index>=0&&receipt?.completed===g.index+1&&receipt.attempt===g.nodes[g.index].attempt)g.ack=receipt
       return

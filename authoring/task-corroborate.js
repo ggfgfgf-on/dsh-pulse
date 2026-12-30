@@ -23,9 +23,10 @@ export async function corroborate(board,channel,args,context,validate,signal,ser
       !["postcondition","user-confirmed"].includes(node.status)):(!plan||plan.source!=="desktop"||plan.binding!==channel.link))
     throw Error("使用原桌面最终目标，或一个已核对且有 expect 的原操作 id。")
   if(!series)checkOther(args,context)
-  const epoch=board.epoch,start=performance.now(),span={}
+  const epoch=board.epoch,start=performance.now(),span={},windows=channel.windows
   const bounded=AbortSignal.any([signal,AbortSignal.timeout(4500)])
   board.fresh=null;board.routes=[];board.reads+=2;board.joint=null
+  const read=board.reads
   const capture=async(key,run)=>{
     const from=performance.now();const value=await run();span[key]={from,to:performance.now()};return value
   }
@@ -33,14 +34,18 @@ export async function corroborate(board,channel,args,context,validate,signal,ser
     capture("external",()=>series?readStructured(series.feed,bounded,args.attest?args.goals[0].target:null):
       structuredScene(feeds,agent,workspace,args.source,bounded,args.attest?args.goals[0].target:null))])
   await validate();bounded.throwIfAborted()
-  if(channel.link!==seed.lease||board.epoch!==epoch||board.version!==args.version||board.waiting()||board.changePaused)
-    throw Error("原任务或共享已更换，未采用对照。")
+  if(!channel.available||channel.link!==seed.lease||channel.windows!==windows||board.epoch!==epoch||board.version!==args.version||
+    board.reads!==read||board.waiting()||board.changePaused||board.channel||board.bridge||
+    (node&&(board.nodes.get(args.id)!==node||node.boundLease!==channel.link))||board.objective!==o)
+    throw Error("原任务、窗口组合或共享已更换，未采用对照。")
   for(const r of responses)if(r.status==="rejected")throw r.reason
   const [controls,other]=responses.map(r=>r.value),end=performance.now()
   if(controls.binding!==seed.lease||!["api","dom"].includes(other.kind)||controls.canvas||controls.hold||
     end>=other.until||end>=seed.until||end-start>2500)throw Error("对照读数范围不一致、已过期或有未决操作。请重新观察。")
   const prior=board.previous.get(other.kind)
   if(prior?.binding===other.binding&&other.revision<prior.revision)throw Error("来源版本倒退，未采用对照。")
+  if(series?.source&&(series.source!==other.binding||series.kind!==other.kind))throw Error("联合核验来源已更换。")
+  if(args.attest&&(!other.proof||series?.receipts.has(other.proof.number)))throw Error("缺少本轮独立读取记录。")
   const side={changes:null,submission:null,nodes:board.nodes,incidents:[],reads:board.reads,waiting:()=>null}
   for(const scene of [controls,other]){
     const last=board.previous.get(scene.kind),{delta,previous}=compare(last,scene)
@@ -50,23 +55,20 @@ export async function corroborate(board,channel,args,context,validate,signal,ser
   const local=plan?assessContract(controls,plan,series?.localPins??new Map(plan.pins),board.reads):
     assess(controls,[step.expect,...step.also??[]],[...step.reject??[],...(o?.source==="desktop"?o.reject:[])],new Map(node.pins),board.reads)
   if(series){
-    if(series.source&&(series.source!==other.binding||series.kind!==other.kind))throw Error("联合核验来源已更换。")
     series.source=other.binding;series.kind=other.kind
-    if(args.attest){
-      if(!other.proof||series.receipts.has(other.proof.number))throw Error("缺少本轮独立读取记录。")
-      series.receipts.add(other.proof.number)
-    }
+    if(args.attest)series.receipts.add(other.proof.number)
   }
   const remote=assess(other,args.goals,args.reject??[],series?.remotePins??new Map(),board.reads)
   const a=span.controls,b=span.external,overlap=Math.min(a.to,b.to)-Math.max(a.from,b.from)
   const refs=remote.results.map(x=>x.ref).filter(Boolean)
   const repeated=new Set(refs).size!==refs.length
   const conflict=local.verdict==="rejected"||remote.verdict==="rejected"
-  const uncertain=overlap<=0||controls.stamp!==seed.stamp||repeated||[local,remote].some(v=>v.verdict==="uncertain")
+  const uncertain=!!(controls.changes?.block||other.changes?.block)||overlap<=0||controls.stamp!==seed.stamp||repeated||[local,remote].some(v=>v.verdict==="uncertain")
   const verdict=conflict?"veto":uncertain?"uncertain":local.verdict==="met"&&remote.verdict==="met"?"consistent":
     local.verdict===remote.verdict?"waiting":"divergent"
   const timing={spanMs:Math.ceil(end-start),overlapMs:Math.max(0,Math.floor(overlap)),finishSkewMs:Math.ceil(Math.abs(a.to-b.to))}
-  const joint={id:args.id??null,read:board.reads,verdict,timing,source:other.kind,version:board.version,historical:true}
+  const joint={id:args.id??null,read:board.reads,verdict,timing,source:other.kind,version:board.version,historical:true,
+    ...(other.changes?.block?{externalHold:other.changes.block.reason}:{})}
   if(!series)board.joint=joint
   if(!series)channel.report(controls,{verdict:"watch-ended",scope:"watch",watchNote:"控件与另一来源："+
     ({consistent:"均满足所列条件",veto:"发现拒绝条件",uncertain:"未能对齐",divergent:"结果有分歧",waiting:"均有未满足项"})[verdict]+"。未操作，不代表业务成功。"})

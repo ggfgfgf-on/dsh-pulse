@@ -63,7 +63,9 @@ sealed partial class ProgramMachine {
         slowIntervals=new{over100,over200,recent=slowIntervals.ToArray()},
         mission=MissionReport(),link=LinkReport(),recovery=new{attempts=refreshAttempts,reads=reacquireReads,repositioned=refreshed,searchAttempts,searchSuccess,searchMisses},
         observations=new{windows=observationWindows,frames=observationFrames,episodes=observationHits,uncertain=observationUncertain},
-        focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice,debouncedChoices,choiceResets},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches,capture=CaptureDetail()},
+        focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice,debouncedChoices,choiceResets,choiceReviews,choiceReviewUsed,choiceRechecks,
+            adaptive=new{clear=choiceFast,normal=choiceNormal,cautious=choiceCautious,lateResets=choiceLate,escalations=choiceUnstable,localEcho=choiceLocalChecks,
+                spanMs=choiceSpan.Describe(),reads=choiceReads.Describe()}},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches,capture=CaptureDetail()},
         responses=responseTail.ToArray(),reviewMs=verifyFrame.Describe(),deliveryMs=delivery.Describe(),decisionUs=decisionUs.Describe(),
         colorGroups=new{uniformReads,uniformSignals,mixedReads},
         sameFrames=repeatedFrames,cachedProbes=probeReuses,reusedReceipts,control=ControlReport(),
@@ -75,8 +77,19 @@ sealed partial class ProgramMachine {
         }}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}
     }
     internal int ProofCount,ProofSpacing,ProofReads;int proofAt;
+    // Diagnostic only: an unchanged positive signal may predate the action.
+    // Sampled from existing frames; it never gates ack, dispatch or handoff.
+    void NoteGoalBaseline(bool newAction=false){
+        foreach(var g in goals){
+            var p=probes[g.Key];
+            if(newAction)p.InactiveForAction=false;
+            if(g.Value==1&&p.State==0&&p.Why==null)p.InactiveForAction=p.InactiveDuringRun=true;
+        }
+    }
     internal object Outcome(){
         var claims=goals.Select(g=>new{signal=g.Key,expected=g.Value,actual=probes[g.Key].State,
+            appearedDuringRun=Sent>0&&g.Value==1&&probes[g.Key].InactiveDuringRun&&probes[g.Key].State==1&&probes[g.Key].Why==null,
+            appearedAfterLastInput=Sent>0&&g.Value==1&&probes[g.Key].InactiveForAction&&probes[g.Key].State==1&&probes[g.Key].Why==null,
             observed=probes[g.Key].Why==null&&probes[g.Key].State==g.Value}).ToArray();
         return new{configured=claims.Length>0,claims,requested=ProofCount,verified=ProofReads,lastMs=proofAt,
             visual=Reason=="complete"&&!Pending&&claims.Length>0&&ProofReads==ProofCount&&claims.All(x=>x.observed),businessConfirmed=false};
@@ -120,6 +133,7 @@ sealed partial class ProgramMachine {
         var image=input.Image;var full=new Rectangle(0,0,image.ClientWidth,image.ClientHeight);
         if(referencedTargets.Length>0||image.Width!=full.Width||image.Height!=full.Height||Anchor==null||routeSignal!=null)return full;
         var area=Rectangle.Union(Zones[Anchor],input.Box);
+        if(ChoiceTap(input))foreach(var key in choiceSignals)area=Rectangle.Union(area,probes[key].Box);
         if(!input.Observed.IsEmpty)area=Rectangle.Union(area,input.Observed);
         if(Sent==0)foreach(var link in links)area=Rectangle.Union(area,probes[link.Here].Box);
         if(input.Focus!=null){
@@ -152,6 +166,18 @@ sealed partial class ProgramMachine {
         return 1000.0*hits/(b.Width*b.Height);
     }
     void ReviewObserved(CanvasPixels fresh,Input input,Point origin,bool paired=false){
+        // A second option may appear while the original target stays unchanged.
+        // Overlapped samples already ran all probes in Choose; fresh crops must too.
+        if(!ReferenceEquals(fresh,image)&&ChoiceTap(input)){
+            for(int i=0;i<choiceSignals.Length;i++){
+                var p=probes[choiceSignals[i]];
+                bool active=ReviewColor(fresh,p,origin)>=p.Threshold*10;
+                if(active!=(i==lastChoice-1)){
+                    failedProbe=choiceSignals[i];throw new Fault(active?"choice-conflict":"target-changed");
+                }
+            }
+            choiceRechecks++;
+        }
         foreach(var reference in referencedTargets){
             Need(!paired&&origin.IsEmpty&&fresh.SameSize(Seed),"landmark-review");
             Rectangle found;CanvasRegions.Relocate(Seed,fresh,reference.Box,Current,out found,focusIndex,reference.Located);

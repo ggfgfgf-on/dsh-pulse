@@ -662,6 +662,7 @@ sealed partial class Studio : Form {
                     if(speech!=s)return;
                     if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";return;}
                     if(token!=System.Threading.Volatile.Read(ref serial))return;
+                    if(recognition.Earlier(token,e.Result))return;
                     if(!AcceptSpeechEvent(token,observed,false))return;
                     if(EchoGuard(e.Result.Text,e.Result.Confidence,false,observed)||!heardActive)return;
                     voice.Text="… "+e.Result.Text;
@@ -674,6 +675,7 @@ sealed partial class Studio : Form {
                     if(Interrupt(e.Result.Text)){Stop();voice.Text="动作已停 · 仍在监听";return;}
                     if(token!=System.Threading.Volatile.Read(ref serial))return;
                     // The engine may finish an earlier segment after a newer SpeechDetected callback.
+                    if(recognition.Earlier(token,e.Result))return;
                     if(!MatchesUtterance(token,e.Result)){
                         if(heardActive&&recognition.Reject(token)){heardActive=false;turnGate.Reset();voice.Text="识别片段已变，请重新说一次";}
                         return;
@@ -687,7 +689,7 @@ sealed partial class Studio : Form {
             };
             s.SpeechRecognitionRejected+=(sender,e)=>{
                 int token=System.Threading.Volatile.Read(ref serial);
-                Post(delegate{if(speech==s&&recognition.Reject(token)){turnGate.Reset();heardActive=false;voice.Text="未听清";}});
+                Post(delegate{if(speech==s&&token==System.Threading.Volatile.Read(ref serial)&&!recognition.Earlier(token,e.Result)&&recognition.Reject(token)){turnGate.Reset();heardActive=false;voice.Text="未听清";}});
             };
             s.RecognizeCompleted+=(sender,e)=>Post(delegate{if(speech==s){mic.Checked=false;Status("监听已结束，请重新打开语音。","idle");}});
             s.SetInputToDefaultAudioDevice();s.RecognizeAsync(RecognizeMode.Multiple);

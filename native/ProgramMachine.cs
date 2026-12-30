@@ -10,6 +10,7 @@ sealed partial class ProgramMachine {
     internal sealed class Input {
         internal string Gesture,Zone,To,Focus;internal Rectangle Box,End,Observed;internal CanvasPixels Image;
         internal int Hold;internal Action<Func<bool>> WhileHeld;
+        internal int? ChoiceReviewStart;
     }
     internal Func<CanvasPixels> Capture;
     internal int RequestInterval {get{return Math.Max(Tick,spacing);}}
@@ -83,6 +84,7 @@ sealed partial class ProgramMachine {
         if(previous!=null&&ReferenceEquals(previous.ColorData,image.ColorData))repeatedFrames++;
         StartAssociations(read);CheckAssociations();
         foreach(var pair in probes){Test();Measure(pair.Key,pair.Value,read);RecordEdge(pair.Key,pair.Value,read);}
+        if(Sent>0&&goals.Count>0)NoteGoalBaseline();
         if(recovering&&localHitsNow==null&&followProbe.Miss==0&&Locked(followProbe)){recovering=false;foundAgain++;}
         Align(read);CheckRules();UpdateEnvironment();unobservedSteps=0;
         cost=Now-step;values["cost"]=cost;decision.Note(Now-read);
@@ -96,11 +98,15 @@ sealed partial class ProgramMachine {
     }
     void Poll(Node n,bool receipt){
         Need(receipt==Pending,receipt?"no-input":"pending");int end=Now+n.Time,from=-1;
-        // A receipt may satisfy one zero-hold wait. Never replay handlers,
-        // count a second frame, or let it stand in for ReviewLive or finish.
+        // A fresh receipt can start one explicitly linked wait. It cannot
+        // finish a positive hold by itself, dispatch events again or prove a goal.
         if(!receipt&&n.AfterAck&&receiptFrame==Frames){
             receiptFrame=-1;Test();CheckRules();
-            if(Now-step<=Math.Min(100,Gap)&&image.Age<=100&&n.A()!=0){reusedReceipts++;return;}
+            if(Now-step<=Math.Min(100,Gap)&&image.Age<=100&&n.A()!=0){
+                reusedReceipts++;
+                if(n.Hold==0)return;
+                from=Now;
+            }
         }
         if(receipt){failedProbe=n.Name;var p=probes[n.Name];Need(p.Kind=="diff"?n.Expected==1:pre[n.Name]!=n.Expected,"no-transition");}
         do{
@@ -109,34 +115,124 @@ sealed partial class ProgramMachine {
             if(receipt&&n.Expected==0&&probes[n.Name].Why!=null)ok=false;
             if(!ok)from=-1;else{
                 if(from<0)from=Now;
-                if(Now-from>=n.Hold){if(receipt){values["seen"]=++Seen;receiptFrame=Frames;before=null;NoteFeedback(from,n.Hold);failedProbe=null;}return;}
+                if(Now-from>=n.Hold){
+                    if(receipt){
+                        var p=probes[n.Name];
+                        lastLocalReceipt=n.Expected==0||p.Kind=="diff"||p.Kind=="motion"||p.Kind=="change"?p:null;
+                        values["seen"]=++Seen;receiptFrame=Frames;before=null;NoteFeedback(from,n.Hold);failedProbe=null;
+                    }
+                    return;
+                }
             }
         }while(Now<end);
         throw new Fault(receipt?"feedback-timeout":n==endCheck?"finish-timeout":n==entryCheck?"entry-timeout":"wait-timeout");
     }
     int choices,timedOutChoices,lastChoice,debouncedChoices,choiceResets;
+    int choiceFast,choiceNormal,choiceCautious,choiceLate,choiceUnstable,choiceLocalChecks;
+    Probe lastLocalReceipt;
+    readonly Durations choiceSpan=new Durations(),choiceReads=new Durations();
+    // Frame intervals are only a continuity ceiling, never a required sleep.
+    int ChoiceContinuity(){
+        int typical=Math.Max(Tick,(int)Math.Ceiling(captureAverage+judgeAverage));
+        return Math.Min(Gap,Math.Max(Tick+Math.Max(8,Tick/2),Math.Min(160,3*typical)));
+    }
+    int ChoiceEvidence(Node n,int winner,bool repeat,double previousRatio){
+        var p=probes[n.Choices[winner]];double threshold=p.Threshold*10;
+        bool strong=p.Ratio>=Math.Max(700,threshold+(1000-threshold)*.4);
+        bool weak=p.Ratio-threshold<Math.Min(30,(1000-threshold)*.2);
+        for(int j=0;j<n.Choices.Length;j++)if(j!=winner){
+            var other=probes[n.Choices[j]];double fraction=other.Ratio/(10*other.Threshold);
+            if(fraction>.25)strong=false;
+            if(fraction>.75||other.Why!=null)weak=true;
+        }
+        var b=p.Box;int center=(b.Y+b.Height/2)*image.Width+b.X+b.Width/2;
+        if(CanvasPixels.Gap(image.ColorData[center],p.Rgb)>p.Tolerance)strong=false;
+        if(repeat){
+            double delta=Math.Abs(p.Ratio-previousRatio);
+            if(delta>80)weak=true;
+            if(delta>30||previous==null||image.Change(previous,b)>.025)strong=false;
+        }
+        if(weak||Strategy=="strict"||spikeDebt>0)return 4;
+        return strong&&Strategy=="react"?2:3;
+    }
+    internal bool ChoiceReviewEnabled,RequestChoiceReview;
+    int choiceFrame=-1,choiceReviews,choiceReviewUsed,choiceRechecks;
+    string[] choiceSignals;bool choiceConfirmed;
+    bool ChoiceTap(Input input){
+        return choiceFrame==Frames&&choiceSignals!=null&&input.Gesture=="tap"&&
+            input.Zone==probes[choiceSignals[lastChoice-1]].Zone;
+    }
+    // The provider must have taken a separate, full confirmation after the
+    // preceding live sample. Only a tap on that exact winning area can use it.
+    internal bool UseChoiceReview(Input input){
+        if(!choiceConfirmed||!ChoiceTap(input)||previous==null||Frames-lastActionFrame<2||
+            input.Hold!=0||input.Focus!=null||input.To!=null||
+            input.Box!=Zones[input.Zone]||!input.Observed.IsEmpty||
+            !ReferenceEquals(image,input.Image)||Now-step>65||image.Age>65||previous.Age>130)return false;
+        Test();CheckRules();CheckImage(previous);CheckImage(image);
+        var prior=new Input{Gesture=input.Gesture,Image=previous,Box=input.Box};
+        ReviewObserved(image,prior,System.Drawing.Point.Empty);
+        // Account for the actual read even when Send has no further I/O.
+        input.ChoiceReviewStart=step;
+        fullChecks++;choiceReviewUsed++;choiceConfirmed=false;return true;
+    }
     // A choice followed by input needs another fresh, unambiguous sample.
     // Read-only detection and explicit longer holds keep their own semantics.
     void Choose(Node n){
         Need(!Pending&&!lists.ContainsKey(n.Name),"choice");int end=Now+n.Time,from=-1,prior=-1;
         choices++;lastChoice=0;
         bool actuating=Limit>0&&n.Choices.All(k=>probes[k].Kind=="color");
-        int dwell=actuating?Math.Max(n.Hold,65):n.Hold,priorAt=-1;
-        if(dwell>n.Hold)debouncedChoices++;
+        int priorAt=-1,reads=0,required=1,continuity=0;double previousRatio=0;
+        bool overlap=ChoiceReviewEnabled&&actuating&&n.Hold==0&&Strategy=="react"&&fixedTargets&&
+            Anchor!=null&&events.Count==0&&Decibels==0&&referencedTargets.Length==0&&routeSignal==null&&
+            Guard==null&&!Veto.Any();
+        // A release or local pixel change permits immediate continuation.
+        // If the same regions double as feedback and as a new prompt, do
+        // not let one ambiguous transition serve both steps.
+        bool localEcho=actuating&&lastLocalReceipt!=null&&n.Choices.Any(k=>probes[k].Box.IntersectsWith(lastLocalReceipt.Box));
+        choiceFrame=-1;choiceConfirmed=false;choiceSignals=null;
+        if(actuating)debouncedChoices++;
         do{
-            Sample(0,true,"choice");if(Now>end)break;int pick=-1;
+            // A full independent read can extend the evidence or finish it.
+            // Only the observed time span decides, not the prior capture cost.
+            // Intermediate observations that cannot yet release a choice use
+            // the normal live path. Only an eligible final frame can double
+            // as the independent click review. Check actual evidence below.
+            bool review=overlap&&prior>=0&&reads+1>=required;
+            RequestChoiceReview=review;
+            try{Sample(0,true,"choice");}finally{RequestChoiceReview=false;}
+            if(review)choiceReviews++;
+            if(Now>end)break;int pick=-1;
             for(int i=0;i<n.Choices.Length;i++){
                 var p=probes[n.Choices[i]];if(p.State!=1||p.Why!=null||p.Kind=="track"&&!Locked(p))continue;
                 Need(pick<0,"choice-conflict");pick=i;
             }
             if(pick<0){if(prior>=0)choiceResets++;prior=from=priorAt=-1;continue;}
-            int at=Now;
-            if(prior!=pick||actuating&&at-priorAt>Math.Min(160,Gap)){
+            int at=actuating?lastFrame:Now;
+            bool late=actuating&&prior>=0&&(at<=priorAt||at-priorAt>continuity);
+            bool repeat=prior==pick&&!late;
+            if(!repeat){
                 if(prior>=0)choiceResets++;
-                prior=pick;from=at;
+                if(late)choiceLate++;
+                prior=pick;from=at;reads=0;required=1;
+                if(actuating)continuity=ChoiceContinuity();
             }
-            priorAt=at;
-            if(at<=end&&at-from>=dwell){values[n.Name]=lastChoice=pick+1;return;}
+            if(actuating){
+                int evidence=ChoiceEvidence(n,pick,repeat,previousRatio);
+                if(repeat&&evidence>required)choiceUnstable++;
+                if(localEcho&&evidence==2&&reads==0)choiceLocalChecks++;
+                required=Math.Max(required,localEcho?Math.Max(3,evidence):evidence);
+                previousRatio=probes[n.Choices[pick]].Ratio;
+            }
+            priorAt=at;reads++;
+            if(reads>=required&&at-from>=n.Hold&&Now<=end){
+                if(actuating){
+                    choiceFrame=Frames;choiceSignals=n.Choices;choiceConfirmed=review;
+                    choiceSpan.Note(at-from);choiceReads.Note(reads);
+                    if(required==2)choiceFast++;else if(required==3)choiceNormal++;else choiceCautious++;
+                }
+                values[n.Name]=lastChoice=pick+1;return;
+            }
         }while(Now<end);
         timedOutChoices++;values[n.Name]=0;lastActionFrame=Frames;
     }
@@ -182,7 +278,8 @@ sealed partial class ProgramMachine {
         Action fresh=()=>{Test();CheckLinkAge();Need(routeUntil==0||Now<routeUntil,"route-timeout");Need(recoveryUntil==0||Now<recoveryUntil,"reacquire-timeout");Need(Now-step<=Math.Min(320,Gap)&&image.Age<=320,"stale");};
         fresh();int issued=Sent,reviewAt=Now;
         Deliver(input,()=>{
-            fresh();Need(Sent==issued&&Frames>lastActionFrame,"duplicate");lastActionFrame=Frames;actionAt=Now;responseReview=actionAt-reviewAt;verifyFrame.Note(responseReview);before=image;values["sent"]=++Sent;
+            fresh();Need(Sent==issued&&Frames>lastActionFrame,"duplicate");lastActionFrame=Frames;actionAt=Now;responseReview=actionAt-(input.ChoiceReviewStart??reviewAt);verifyFrame.Note(responseReview);before=image;values["sent"]=++Sent;
+            if(goals.Count>0)NoteGoalBaseline(true);
             MarkRoute(input);NoteControl(n,input);
             if(trail.Count==12)trail.Dequeue();trail.Enqueue(n.Name+"@"+n.Other+":"+Now);
         });

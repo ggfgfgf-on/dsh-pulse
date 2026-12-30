@@ -24,6 +24,7 @@ const saved=z.strictObject({format:z.literal(1),program:journal.optional(),reads
     reissued:name.optional(),skippedAsMet:z.literal(true).optional(),navigation:z.boolean(),requiresTrigger:z.boolean(),requiresVeto:z.boolean(),attempts:z.number().int().min(0).max(3)})).min(1).max(taskCap.nodes),
   restorations:z.array(z.tuple([z.union([name,z.string().regex(/^#([1-9]|[1-3][0-9]|4[0-8])$/)]),name])).max(taskCap.goals).optional(),
   scoutUsed:z.number().int().min(0).max(taskCap.stages).optional(),bridgeUses:z.number().int().min(0).max(2).optional(),
+  pairedReview:z.literal(true).optional(),
   archive:z.array(savedAction).max(taskCap.nodes).optional(),
   spent:z.array(check.extend({target:privateSelector})).max(taskCap.goals).optional(),
   coverage:z.strictObject({seen:numbers,repaired:numbers,anchor:name.optional(),manual:numbers.optional(),
@@ -55,6 +56,7 @@ export function taskDraft(board){
     requiresVeto:!!(n.step.trigger?.vetoColor||n.step.trigger?.zones?.some(z=>z.vetoColor)||n.requiresVeto),
     state:held.has(n.status)?"reserved":states.includes(n.status)?n.status:"waiting"}))
   return {format:1,...(board.program?{program:board.program}:{}),reads:board.reads,offers:board.offers,steps,retired:[...board.retired],
+    ...(board.pairedAudit?.review&&board.pairedAudit.version===board.version?{pairedReview:true}:{}),
     ...(board.restorations.size?{restorations:[...board.restorations]}:{}),
     ...(board.scoutUsed?{scoutUsed:board.scoutUsed}:{}),...(board.bridgeUses?{bridgeUses:board.bridgeUses}:{}),
     ...(board.archive.length?{archive:board.archive}:{}),...(board.spent.length?{spent:board.spent.map(rule)}:{}),
@@ -91,7 +93,7 @@ export function taskRecord(board,slot=board.queueSlot??1){
   const later=data.program?.remaining.map((next,i)=>"第 "+((data.program.earlier??0)+data.program.history.length+i+2)+" 段："+
     next.outcomes.length+" 项条件，"+next.reject.length+" 项否决；首项 "+next.outcomes[0].target.slot+" / "+
     next.outcomes[0].target.label+" → "+next.outcomes[0].state+"。\r\n").join("")??""
-  const overview=totals+part+later+label+data.steps.map(({step:s,state,skippedAsMet,reissued,navigation,compensation,requiresIdentity,hoverStop,requiresTrigger,requiresVeto,inputShape:shape,drive})=>{
+  const overview=(data.pairedReview?"联合核验未完成，恢复后需重新核对两个来源。\r\n":"")+totals+part+later+label+data.steps.map(({step:s,state,skippedAsMet,reissued,navigation,compensation,requiresIdentity,hoverStop,requiresTrigger,requiresVeto,inputShape:shape,drive})=>{
     const missing=[]
     if(state==="waiting"||state==="withdrawn"){
       if(requiresIdentity)missing.push("原有临时绑定，恢复后须重新指认")
@@ -131,6 +133,10 @@ export function taskRecord(board,slot=board.queueSlot??1){
 // eligible until replaced through an explicit revision with a fresh binding.
 export function restoreTask(board,args,parse){
   const data=saved.parse(decodeDraft(args.payload))
+  for(const list of [data.retired,data.archive?.map(n=>n.id),data.coverage?.manual,data.coverage?.seen,
+    data.coverage?.repaired,data.coverage?.assignments?.map(([id])=>id)]){
+    if(list&&new Set(list).size!==list.length)throw Error("断点含重复编号或重复目标，未恢复。")
+  }
   if(data.program){
     if(!data.coverage)throw Error("长任务缺失本段目标。")
     for(const c of data.program.remaining)outcomeObjective(c.outcomes,c.reject)
@@ -159,6 +165,11 @@ export function restoreTask(board,args,parse){
     o.seen=new Set(seen);o.repaired=new Set(repaired);o.anchor=anchor;board.objective=o
   }else board.plan(request.steps,false,request)
   board.generation=args.generation;board.restored=true;board.offers=data.offers;board.reads=data.reads
+  // Persist only a need to recheck, never a grant, pin or successful audit.
+  if(data.pairedReview){
+    if(board.objective?.source!=="desktop")throw Error("联合核验断点缺少原桌面目标。")
+    board.pairedAudit={version:board.version,read:board.reads,verdict:"interrupted",stable:false,review:true}
+  }
   board.readLimit=Math.max(board.readLimit,board.reads);board.offerLimit=Math.max(board.offerLimit,board.offers)
   board.retired=new Set(data.retired);board.history=data.history
   board.scoutUsed=data.scoutUsed??0;board.bridgeUses=data.bridgeUses??0;board.archive=data.archive??[]
@@ -180,6 +191,7 @@ export function restoreTask(board,args,parse){
     node.hoverStop=hoverStop;node.driveShape=drive;if(issue)node.signal={issue,historical:true}
     node.inputShape=shape;if(routes)board.routeCounts.set(step.id,routes)
     node.status=state==="reserved"?(args.confirmed&&!step.receipt?"user-confirmed":"retired"):state
+    if(!node.omitted&&attempts>0&&["postcondition","matched","user-confirmed"].includes(node.status))node.restoredEffect=true
     if(compensation&&["waiting","withdrawn"].includes(state))board.update(node,"retired")
     if(navigation&&state==="retired")node.expiredRoute=true
     if(navigation&&["waiting","withdrawn"].includes(state)){

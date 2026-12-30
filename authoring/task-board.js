@@ -335,7 +335,8 @@ class Board {
       }
     }
     if(!options.localRoute)this.generated=null
-    this.changePaused=false;this.retargetPreview=null;this.drift=[];this.retired=retired;this.nodes=next;this.version=randomUUID();this.epoch++
+    this.changePaused=false;this.retargetPreview=null;this.drift=[];this.retired=retired;this.nodes=next
+    this.renewBinding(!options.goals)
     reserveCapacity(this);this.until=now()+taskCap.idleMs
     this.submission=null;this.changes=null
     if(options.goals)this.objective={goals:options.goals,reject:options.reject??this.objective?.reject??[],source:options.goalSource??this.objective?.source??"desktop",pins:new Map()}
@@ -433,8 +434,14 @@ class Board {
     // Only the pending proof moves. The original request and all other action bindings stay untouched.
     n.proposedScope=scene.binding;n.pins.clear();n.streak=null;delete n.evidence;delete n.block
     if(objective){objective.binding=scene.binding;objective.pins.clear();objective.witness?.clear();this.lastObjective=null}
-    this.fresh=null;this.epoch++;this.version=randomUUID();this.routes=[]
+    this.fresh=null;this.renewBinding();this.routes=[]
     return {...this.status(channel),receiptCheckOnly:n.step.id,next:"observe",dispatched:false,authorized:false}
+  }
+  renewBinding(keepReview=true){
+    const review=keepReview&&this.pairedAudit?.review&&this.pairedAudit.version===this.version
+    this.epoch++;this.version=randomUUID()
+    this.joint=this.lastAudit=this.auditLease=null
+    this.pairedAudit=review?{version:this.version,read:this.reads,verdict:"interrupted",stable:false,review:true}:null
   }
   rebind(scene){
     if(this.waiting()||this.hasRetired()||scene.kind!=="desktop"||scene.canvas||scene.hold||scene.changes?.block)
@@ -457,7 +464,7 @@ class Board {
     for(const n of remaining)if(n.status==="ready")n.status="waiting"
     this.changePaused=false;this.retargetPreview=null;this.generated=null;this.drift=[]
     this.fresh=null;this.routes=[];this.links=null;this.scouting=null;this.trails.clear();this.routeNotes.clear()
-    this.explored.clear();this.repairs.clear();this.epoch++;this.version=randomUUID()
+    this.explored.clear();this.repairs.clear();this.renewBinding()
     return {...this.status(),resetTargets:stale.map(n=>n.step.id),resetGoals:goals,next:"observe",dispatched:false}
   }
   evaluate(scene,adopting=false,preflight=false){
@@ -583,7 +590,7 @@ class Board {
   async propose(choice,scene,channel,signal){
     if(!choice||choice.node.redacted||this.waiting())throw Error("没有可提议的步骤，或上一步仍待核对。请先 observe。")
     const {node,line}=choice
-    if(node.status!=="ready"||node.attempts>=3)throw Error("提议已失效。")
+    if(node.status!=="ready"||node.attempts>=3||!channel.available||scene.binding!==channel.link)throw Error("提议已失效。")
     const epoch=++this.epoch
     captureInverse(this,node,scene,choice.ref);beforeAction(this,node,scene)
     node.proposedScope=scene.binding
@@ -593,8 +600,12 @@ class Board {
     if(node.traversal)baseline.routeBefore=routeBaseline(this,node,scene)
     node.streak=null;this.offers++;node.attempts++;this.update(node,"proposing");this.channel=channel
     const notify=(event,request,signalStats)=>{
-      if(event==="bound"){node.attempt=request;delete node.fileObservation;delete node.fileText;delete node.signal;return}
-      if(this.epoch!==epoch||!pending.has(node.status)||node.status==="check-result")return
+      if(this.epoch!==epoch||this.channel!==channel)return
+      if(event==="bound"){
+        if(node.status!=="proposing")return
+        node.attempt=request;delete node.fileObservation;delete node.fileText;delete node.signal;delete node.restoredEffect;return
+      }
+      if(!pending.has(node.status)||node.status==="check-result")return
       if(signalStats&&(node.step.trigger||node.step.drive||node.step.destination||node.step.pursuit||signalStats.issue))node.signal=signalStats
       if(event==="waiting-signal"){this.update(node,"waiting-signal");return}
       if(event==="driving")return
@@ -1017,7 +1028,7 @@ export class Tasks {
       if(!board.version||board.version!==args.version)throw Error("请用当前任务 version 追加分段。")
       const next=extendQueue(board,args.program)
       if(board.generation)taskRecord(Object.assign(Object.create(board),{program:next}))
-      board.program=next;board.version=randomUUID();board.epoch++;board.until=now()+taskCap.idleMs
+      board.program=next;board.renewBinding();board.until=now()+taskCap.idleMs
       board.fresh=null;board.routes=[];board.retargetPreview=null;board.saveProgress()
       return {...board.status(session?.scene),appended:args.program.length,next:"observe",dispatched:false}
     }

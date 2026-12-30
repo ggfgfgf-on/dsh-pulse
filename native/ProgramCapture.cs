@@ -15,6 +15,7 @@ sealed partial class ProgramMachine {
     internal string SourceNote;
     internal readonly Durations graphicsWait=new Durations(),graphicsCopy=new Durations(),graphicsAge=new Durations();
     internal int preCopyDrops,readbackMisses,replacedFrames,lateGraphics,graphicsTimeouts;
+    internal int budgetCuts,budgetFallbacks;
     internal readonly Durations printMs=new Durations();
     internal int scratchReuses;
     internal int? readerStartMs;internal int readerTimeouts;
@@ -34,7 +35,7 @@ sealed partial class ProgramMachine {
     internal static int ElapsedMs(double ms){return (int)Math.Min(Int32.MaxValue,Math.Max(0,Math.Round(ms)));}
     internal object CaptureDetail(){if(SourceName=="caller")return null;return new{waitMs=graphicsWait.Describe(),copyMs=graphicsCopy.Describe(),ageMs=graphicsAge.Describe(),
         standardMs=printMs.Describe(),isolated=ReaderStats(),scratchReuses,stageSetupMs,handoffReadMs,reviewCaptureMs=reviewCapture.Describe(),
-        actionFences,firstAfterInputMs=firstAfterInput.Describe(),beforeCopy=preCopyDrops,mapMisses=readbackMisses,replaced=replacedFrames,late=lateGraphics,timeouts=graphicsTimeouts};}
+        actionFences,firstAfterInputMs=firstAfterInput.Describe(),beforeCopy=preCopyDrops,mapMisses=readbackMisses,replaced=replacedFrames,late=lateGraphics,timeouts=graphicsTimeouts,budgetCuts,budgetFallbacks};}
     internal string CaptureLabel {get{return CaptureMode=="isolated"?"独立窗口绘制进程（超时停止）":CaptureMode=="graphics"?"快速窗口帧（不可用即停）":CaptureMode=="auto"?"自动选择当前窗口的快速帧或标准帧":"标准窗口帧";}}
 }
 
@@ -43,7 +44,7 @@ sealed partial class ProgramMachine {
 sealed class ProgramCapture : IDisposable {
     readonly Surface app;readonly ProgramMachine machine;readonly Func<bool> current;
     readonly CancellationTokenSource stop=new CancellationTokenSource();
-    FlashCamera camera;Surface.FollowPin pin;Rectangle roi;int misses,checks;bool tried,compared;double sampleMs,initialMs;int slowWindows;
+    FlashCamera camera;Surface.FollowPin pin;Rectangle roi;int misses,checks;bool tried,compared;double sampleMs,initialMs,printMean,printSpread;int slowWindows;
     double afterInput=-1;
     WindowReader reader;
     bool Isolated {get{return machine.CaptureMode=="isolated";}}
@@ -95,6 +96,9 @@ sealed class ProgramCapture : IDisposable {
         Check();double start=FlashCamera.Clock();bool reuse=scratch!=null;
         var v=app.CanvasRead(ref scratch);Check();lastTaken=FlashCamera.Clock();
         machine.lastSurface="print";machine.lastPrintMs=ProgramMachine.ElapsedMs(lastTaken-start);
+        double elapsed=lastTaken-start;
+        printSpread=printMean==0?0:.75*printSpread+.25*Math.Abs(elapsed-printMean);
+        printMean=printMean==0?elapsed:.75*printMean+.25*elapsed;
         machine.printMs.Note(machine.lastPrintMs);
         if(reuse)machine.scratchReuses++;machine.PrintReads++;return v;
     }
@@ -139,7 +143,19 @@ sealed class ProgramCapture : IDisposable {
         // Receipts, delayed frames, entry, finish and handoff start after the barrier.
         double earliest=machine.AllowAhead&&afterInput<0&&!machine.Pending&&machine.Purpose!="ack"&&machine.Frames>0
             ?Math.Max(requested-Math.Min(24,machine.Tick*2),lastTaken+machine.Tick):requested;
-        double until=requested+Math.Min(machine.Millis-machine.Elapsed,Math.Min(machine.Gap/2,compared?Math.Max(12,Math.Min(48,machine.Tick*2)):140));
+        int remaining=Math.Min(machine.Millis-machine.Elapsed,machine.ReadRemaining);
+        if(remaining<=0)throw new ProgramMachine.Fault("gap");
+        int wait=Math.Min(remaining,Math.Min(machine.Gap/2,compared?Math.Max(12,Math.Min(48,machine.Tick*2)):140));
+        // Auto may need a fresh standard read (also mandatory on first use).
+        // Reserve its observed cost inside the current frame deadline.
+        if(machine.CaptureMode=="auto"){
+            int reserve=Math.Max(1,(int)Math.Ceiling(printMean+2*printSpread));
+            if(remaining-reserve<wait){
+                machine.budgetCuts++;wait=remaining-reserve;
+                if(wait<=0){machine.budgetFallbacks++;return Print();}
+            }
+        }
+        double until=requested+wait;
         var probe=camera;double waitAt=probe.WaitMs,copyAt=probe.CopyMs;
         try{return GraphicsRead(requested,earliest,until);}finally{
             machine.lastWaitMs=ProgramMachine.ElapsedMs(probe.WaitMs-waitAt);
@@ -152,7 +168,7 @@ sealed class ProgramCapture : IDisposable {
         while(FlashCamera.Clock()<until){
             Check();double acquired,source;Array buffer;
             try{buffer=camera.TakeRegion(Math.Min(4,Math.Max(0,(int)Math.Ceiling(until-FlashCamera.Clock()))),until,stop.Token,roi,out acquired,out source,roi.Width<=1280&&roi.Height<=900,earliest);}
-            catch(COMException){Retire("device");return Print();}
+            catch(COMException){if(compared)machine.SourceSwitches++;Retire("device");return Print();}
             Check();if(buffer==null)continue;
             if(source<earliest||source>acquired+2||FlashCamera.Clock()-source>80){machine.Discarded++;machine.lateGraphics++;continue;}
             if(roi!=app.FlashBounds(pin,camera.Width,camera.Height))throw new ProgramMachine.Fault("resize");
@@ -182,7 +198,9 @@ sealed class ProgramCapture : IDisposable {
             }
             return v;
         }
-        Check();machine.graphicsTimeouts++;if(++misses>=2||!compared||machine.CaptureMode=="graphics"){
+        Check();machine.graphicsTimeouts++;
+        if(machine.ReadRemaining<=0)throw new ProgramMachine.Fault("gap");
+        if(++misses>=2||!compared||machine.CaptureMode=="graphics"){
             if(compared)machine.SourceSwitches++;Retire("timeout");
         }
         return Print();
