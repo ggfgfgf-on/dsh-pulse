@@ -9,8 +9,31 @@ export function captureLane(signal,stop){
   let asleep=0,misses=0,skip=0,penalty=0,stage=-1,expired=0,late=0,slow=0
   const wait=timingWindow(),wasted=timingWindow(),limits=timingWindow()
   let timedOut=0,nearExpiry=0,estimate=0,spread=0,limited=0
+  let timer,scheduled=0,dueReads=0,cancelled=0
   const now=()=>performance.now()
+  // For a short capture the next eligible tick can fall while the native
+  // reader is still waiting. Keep one timer, never a second pending read.
+  function cancelTimer(){
+    if(timer!==undefined){clearTimeout(timer);timer=undefined;cancelled++}
+  }
+  function schedule(port,index,notBefore,maxAge,valid){
+    if(closed||signal.aborted||pending||timer!==undefined||!port.lookahead||port.subscribe)return
+    const delay=notBefore-now()
+    if(delay<=0){offer(port,index,false,maxAge);return}
+    if(delay>12||asleep>0)return
+    scheduled++
+    const dispatch=()=>{
+      timer=undefined
+      if(closed||signal.aborted||pending){cancelled++;return}
+      try{if(!valid()){cancelled++;return}}catch{stop("capture-failed");return}
+      const remaining=notBefore-now()
+      if(remaining>0){timer=setTimeout(dispatch,Math.ceil(remaining));timer.unref?.();return}
+      dueReads++;offer(port,index,false,maxAge)
+    }
+    timer=setTimeout(dispatch,Math.ceil(delay));timer.unref?.()
+  }
   function offer(port,index,receipt=false,maxAge=72){
+    cancelTimer()
     if(closed||signal.aborted||pending||!port.lookahead||port.subscribe)return
     if(stage!==index){asleep=misses=penalty=estimate=spread=0;stage=index}
     if(asleep>0){asleep--;skip++;return}
@@ -41,6 +64,7 @@ export function captureLane(signal,stop){
     penalty=Math.min(6,penalty+1);asleep=2**penalty;misses=0
   }
   async function take(index,earliest,maxAge,review=false){
+    cancelTimer()
     const item=pending;if(!item)return null
     const request=now(),frame=await item.work
     if(pending===item)pending=null
@@ -64,17 +88,18 @@ export function captureLane(signal,stop){
     return frame
   }
   async function discard(){
+    cancelTimer()
     if(!pending)return
     const item=pending;await item.work
     if(pending===item){pending=null;dropped++}
   }
-  return {offer,take,discard,async close(){
-      closed=true
+  return {offer,take,discard,schedule,cancelTimer,async close(){
+      closed=true;cancelTimer()
       if(pending){
         let timer
         try{await Promise.race([discard(),new Promise(resolve=>{timer=setTimeout(resolve,3300)})])}
         finally{clearTimeout(timer)}
       }
     },
-    stats:()=>({started,used,dropped,forReview,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
+    stats:()=>({started,used,dropped,forReview,scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
 }

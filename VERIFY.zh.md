@@ -144,6 +144,10 @@ Beta 3 的跨段报告按同一 `attempt` 累计 `sent` 和 `seen`；`history` �
 
 `metrics` 中 `scoutVisits` 与 `scoutFinds` 分别计已核对的向前探路和其后看见目标的次数，不含返回；`forecasts` 只计真正作出预测且取得可比较反馈的次数。`pairedAudits`、`inconclusiveAudits` 计已经产出报告的核验；超时或被撤销的调用要另记，不能当作通过。`question`、`survey`、`audit` 分别统计问答、目录和成组复读的耗时。原始评测仍需记录无法回答、选错对象与未完成的任务。
 
+Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序号；`firstAgeMs` 从首张证据图的采集开始算到输入调用，`lastAgeMs` 从末张算起。`betweenMs` 是首张交付至复核图开始间隔。`deliveryMs` 仅在输入方回传匹配原号后写入。原生 `metrics.responses` 每段只保存最近 12 条有反馈记录，用本段 `serial` 对照。`firstMatchMs` 从标记尝试到最终连续匹配区间起点，`stableMs` 为此后等待时间，二者相加为 `feedbackMs`。建议不等于派发，缺失回执请查原号。
+
+`transfer.nextImageMs` 不含首图和声明派发后的图，`afterSuggestionMs` 包括调用方核对、操作和下一张图的耗时。局部与全幅必须标明实际采集方式、尺寸和裁剪开销。`scheduled` 为短图延迟预取预约数，`dueReads` 为到达预约时间的次数，实际读图仍看 `started`。
+
 Beta 39 起，正式资料的 `field.pulse.metrics` 对首反馈、局部正确回执和停止三项分别报告 P95、样本数、缺测行、不同 `caseId` 数和 `shortBy`。目标依次为 100、50、50 ms。有效机会为零或未填时，局部反应不计时；缺测不补零。任一项超时、缺行或不同任务不足 30 个，或未找到至少一个覆盖 30 个相同任务的对照系统时，汇总命令以 2 退出。按任务编号去重不等于证明样本独立；仍需检查任务来源及实际回执。部署记录单列未报告和明确未通过。无论是否齐备，`releaseApproved` 恒为假。
 
 Beta 35：`metrics.peakInterval` 分列最长间隔内的 `beforeRequestMs`（上帧返回后的工作和等待）与 `acquireMs`（取图、传输、解码和校验），用 `frame` 定位本段。浏览器 `transport.peakCapture` 用 `stage` 和 `frame` 定位最长一次现场取图请求，`waitBeforeFreshMs` 包含补取前等待，`ageMs` 自采集起点计。若非同一帧，不能把两个峰值相加。`transfer.callerMs` 从逐图令牌发出计到下次调用开始。时间窗口保留最近 4096 项，最大值覆盖全程。

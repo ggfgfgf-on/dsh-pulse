@@ -14,7 +14,7 @@ using Windows.Media.Ocr;
 
 sealed partial class ProgramMachine {
     sealed class Probe {
-        internal string Kind,Text,Zone,Shade,Shape;internal Rectangle Box;
+        internal string Kind,Text,Zone,Shade,Shape;internal Rectangle Box;internal ColorRun SharedColor;
         internal int Threshold,Tolerance,Rgb,Since,Stable,State=-1,Count,Segment,Miss,LastHit;
         internal int RecentMask,Recent,Transitions,VisibleSince=-1,LastSeenAt=-1;internal bool LastVisible,MissingOnly;
         internal double AccelX,AccelY;internal int Reversals,RecheckAt,Continued;internal string RecheckSignature;
@@ -76,6 +76,35 @@ sealed partial class ProgramMachine {
 #endif
     }
 
+    // Several fixed signals often use the same panel, with different colours.
+    // Only a complete pass proving every RGB value equal permits a shortcut.
+    sealed class ColorRun {internal int Frame=-1,Rgb;internal bool Uniform;}
+    int uniformReads,uniformSignals,mixedReads;
+    void GroupColorProbes(){
+        foreach(var group in probes.Values.Where(p=>p.Kind=="color").GroupBy(p=>p.Box)){
+            if(group.Count()<2||group.Key.Width*group.Key.Height<64)continue;
+            var shared=new ColorRun();foreach(var p in group)p.SharedColor=shared;
+        }
+    }
+    bool TryUniform(Probe probe,out bool result){
+        result=false;var cache=probe.SharedColor;if(cache==null)return false;
+        if(cache.Frame!=Frames){
+            var box=probe.Box;var pixels=image.ColorData;int width=image.Width;
+            int first=pixels[box.Top*width+box.Left];bool uniform=true;
+            for(int y=box.Top;y<box.Bottom&&uniform;y++){
+                if((y&31)==0)Test();int end=y*width+box.Right;
+                for(int i=y*width+box.Left;i<end;i++){
+                    if(((pixels[i]^first)&0xffffff)!=0){uniform=false;break;}
+                }
+            }
+            cache.Frame=Frames;cache.Uniform=uniform;cache.Rgb=first;
+            if(uniform)uniformReads++;else mixedReads++;
+        }
+        if(!cache.Uniform)return false;
+        uniformSignals++;result=CanvasPixels.Gap(cache.Rgb,probe.Rgb)<=probe.Tolerance;
+        probe.Ratio=result?1000.0:0.0;return true;
+    }
+
     void Measure(string name,Probe p,int at){
         bool yes=false;double x=-1,y=-1;int rgb=0;var r=p.Box;if(p.Kind!="track"){p.Count=0;p.Why=null;}int lastHit=p.LastHit;
         bool unchanged=previous!=null&&ReferenceEquals(image.ColorData,previous.ColorData);
@@ -83,6 +112,7 @@ sealed partial class ProgramMachine {
         switch(p.Kind){
             case "color":{
                 if(unchanged){yes=p.State==1;probeReuses++;break;}
+                if(TryUniform(p,out yes))break;
                 int hits=0;for(int j=r.Top;j<r.Bottom;j++){
                     if((j&31)==0)Test();int end=j*image.Width+r.Right;
                     for(int i=j*image.Width+r.Left;i<end;i++)if(CanvasPixels.Gap(image.ColorData[i],p.Rgb)<=p.Tolerance)hits++;

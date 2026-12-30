@@ -127,6 +127,7 @@ sealed partial class ProgramMachine {
         Need(routeLabels.Count==0||main.Length==1,"route-spec");
         Need(main.Length>0&&(Rights.Count==0?Limit==0:Limit>0&&Anchor!=null),"scope");
         Need(Rights.Count<=16&&Targets.Count<=12&&!Targets.Contains(Anchor),"scope");
+        PlanFocusChecks();GroupColorProbes();
         Location="start";
     }
     void LoadMemory(Map m){

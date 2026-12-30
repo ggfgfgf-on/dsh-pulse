@@ -160,7 +160,10 @@ export async function launchPanel({exe,clear},mode,onEvent,signal){
     const h=Buffer.from(JSON.stringify(header)),body=bytes??Buffer.alloc(0)
     if(h.length>128000||body.length>4194304)throw Error("画面或程序超限。")
     const prefix=Buffer.allocUnsafe(8);prefix.writeUInt32LE(h.length,0);prefix.writeUInt32LE(body.length,4)
-    child.stdin.cork();try{child.stdin.write(prefix);child.stdin.write(h);if(body.length)child.stdin.write(body)}finally{child.stdin.uncork()}
+    // Small, repeated frames carry only a header. Send a single pipe write
+    // without copying full screenshots into a second large buffer.
+    if(h.length+body.length<=4096){child.stdin.write(Buffer.concat([prefix,h,body]));return}
+    child.stdin.cork();try{child.stdin.write(prefix);child.stdin.write(h);child.stdin.write(body)}finally{child.stdin.uncork()}
   }
   return {send,writePacket,finished,close,pid:child.pid}
 }

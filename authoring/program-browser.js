@@ -51,7 +51,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   let aligned=0,priorLive,latestLive;const decisionAge=timingWindow(),reviewAge=timingWindow()
   let pendingIO,prevIndex=-1,prevFrame,identical=0,wireBytes=0,verifiedAt=0,linkDeadline=Infinity
   let spans=0,savedBytes=0,multiSpans=0,regionsSent=0,earlyReceipts=0
-  const demand=timingWindow(),fallback=timingWindow()
+  const demand=timingWindow(),fallback=timingWindow(),firstEvidence=timingWindow(),inputTail=[]
   let peakCapture=null,liveOrdinal=0
   function finish(why,msg){
     if(ended)return
@@ -175,9 +175,15 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         }
         // The worker suppresses ahead when the preceding target could form a pair.
         // Ordered timestamps by themselves do not imply a possible click.
-        if(msg.phase==="live"&&msg.ahead&&clock()-acquired>=tick&&clock()-verifiedAt<280&&valid()&&clock()<until)lane.offer(p,i,false,Math.min(72,(entry.program.gap??450)/2))
+        if(msg.phase==="live"&&msg.ahead&&!p.subscribe&&clock()-verifiedAt<280&&valid()&&clock()<until){
+          const maxAge=Math.min(72,(entry.program.gap??450)/2)
+          if(clock()-acquired>=tick)lane.offer(p,i,false,maxAge)
+          else if(msg.strategy==="react"&&tick<=16&&entry.program.limit>0)
+            lane.schedule(p,i,acquired+tick,maxAge,()=>!ended&&step===i&&clock()-verifiedAt<280&&valid()&&clock()<until)
+        }
         return
       }
+      lane.cancelTimer()
       fail(msg.kind==="input"&&step===i&&lastFrame?.i===i&&frameUsed<lastFrame.id,"duplicate")
       const paired=msg.aligned===true
       if(paired){
@@ -202,10 +208,17 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       decisionAge.push(before-lastEvidenceAt);reviewAge.push(before-lastFrame.at)
       frameUsed=lastFrame.id;sent++;perStage[i]++;counts[slot]++;lastSerial[slot]=sent;decisions.push(before-lastFrame.received);arm(2200+hold)
       const key=id+":"+sent
+      const first=paired?priorLive:latestLive
+      firstEvidence.push(before-first.at)
+      if(inputTail.length===12)inputTail.shift()
+      const timing={stage:i+1,serial:sent,localSerial:perStage[i],frame:liveOrdinal,mode:paired?"paired":"separate",
+        firstAgeMs:round(before-first.at),lastAgeMs:round(before-lastFrame.at),
+        betweenMs:round(lastFrame.at-first.received),deliveryMs:null}
+      inputTail.push(timing)
       pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(expires,boundUntil),paired,focus:msg.signal},active))
       const receipt=await pendingIO;pendingIO=null
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()
-      fail(receipt?.key===key&&receipt.applied===true,"transport-unknown");arm(6400);send(ticket,{applied:true})
+      fail(receipt?.key===key&&receipt.applied===true,"transport-unknown");timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,{applied:true})
       // Only start after an acknowledged input. The worker still asks for and
       // validates the actual feedback; this capture is never an approval.
       const strategy=entry.program.strategy??"auto",profile=entry.program.profile
@@ -232,7 +245,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
     chain,pendingSlots,pending:sent!==seen||!!status?.pending,observedComplete:reason==="complete"&&sent===seen&&!!chain,visualVerified:reason==="complete"&&chain?.allVisual===true&&sent===seen,businessConfirmed:false,
     transport:{warm:!!worker?.warm,startupMs:worker?.startupMs??null,totalMs:round(clock()-start),frames:images.length,bytes:total,wireBytes,identical,spans,savedBytes,multiSpans,regionsSent,earlyReceipts,
       captureMs:summary(images),liveCaptureMs:summary(liveTimes),directMs:summary(demand),fallbackWaitMs:summary(fallback),peakCapture,confirmCaptureMs:summary(checks),cropped,reviewPixels,fullReviewPixels,
-      paired:aligned,observationAgeMs:summary(decisionAge),reviewAgeMs:summary(reviewAge),pipeline:lane.stats(),stream:{...feed,ageMs:summary(ages)},ownershipMs:summary(ownership),readyToInputMs:summary(decisions),inputMs:summary(inputs)}}
+      paired:aligned,inputTail,firstEvidenceAgeMs:summary(firstEvidence),observationAgeMs:summary(decisionAge),reviewAgeMs:summary(reviewAge),pipeline:lane.stats(),stream:{...feed,ageMs:summary(ages)},ownershipMs:summary(ownership),readyToInputMs:summary(decisions),inputMs:summary(inputs)}}
 }
 
 export function reviewStreams(parts,ports){

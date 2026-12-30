@@ -59,15 +59,23 @@ sealed partial class ProgramMachine {
         var prior=new Input{Gesture=input.Gesture,Image=previous,Box=input.Box,Observed=input.Observed,Focus=input.Focus};
         ReviewObserved(image,prior,System.Drawing.Point.Empty,true);pairUses++;return true;
     }
+    Probe[] focusChecks;bool fixedTargets;
+    void PlanFocusChecks(){
+        focusChecks=probes.Values.Where(p=>p.WatchFocus).ToArray();
+        fixedTargets=Limit>0&&!probes.Values.Any(p=>p.Kind=="find"||p.Kind=="track");
+    }
     void ScheduleNext(int delay,bool events,string purpose){
         Purpose=purpose;
         bool interactive=Strategy=="react"||Strategy=="track"||Strategy=="auto"&&(Profile=="fast"||Profile=="auto");
         CanUseAhead=interactive&&events&&delay==0&&purpose!="read"&&Tick<=32;
         // Overlapping frames can help find the first candidate, but a
         // potential confirming observation must start after that one arrived.
-        NeedsIndependent=PairedAllowed&&Strategy=="react"&&probes.Values.Any(p=>p.WatchFocus&&p.Settled>0);
+        NeedsIndependent=false;
+        if(PairedAllowed&&Strategy=="react")foreach(var p in focusChecks){
+            if(p.Settled>0){NeedsIndependent=true;break;}
+        }
         // Fixed-zone inputs usually cost less to recheck as a crop.
-        bool cheap=Limit>0&&!probes.Values.Any(p=>p.Kind=="find"||p.Kind=="track");
+        bool cheap=fixedTargets;
         // An ack already lies beyond the input fence. A full independent
         // successor can cover the next moving-target search without a gap.
         bool receiptAhead=purpose=="ack"&&!cheap&&Frames>0&&lastWork<=Math.Min(55,Gap/4);

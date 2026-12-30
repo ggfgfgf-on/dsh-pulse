@@ -1,4 +1,4 @@
-# Pulse 使用说明 · 0.3.0 Beta 40
+# Pulse 使用说明 · 0.3.0 Beta 45
 
 `/pulse version` 查看当前版本 · [安装与回退](RELEASES.zh.md) · [中断后核对](#任务停下后怎么处理)
 
@@ -1022,7 +1022,14 @@ python -I -B experiments/live-models/stage-release.py --package <当前ZIP> --sh
 
 逐图会话在 `status` 的 `frameSession` 下分别列出 `proposed`（程序建议）、`applied`（调用方声明已执行）、`seen`（观察到反馈）。`next:wait` 时等待当前请求结束，`review-suggestion` 时核对待处理建议；没有执行就结束供图。已经声明派发而尚在等画面反馈时，只传新图，不再附上旧确认。`check-original` 时核对原操作。反馈只说明局部信号成立，业务结果要另查。
 
-**外部供图。** 仅在另有相应图像与操作权限的通道使用。`beginFrames` 传已标定 `program`，`feed` 带最新 `attempt`、`turn`、一次性 `token`、8 位 RGB/RGBA PNG 的 base64 `png`（不含前缀，非交错，≤4 MiB，≤2560×1600）。`review-suggestion` 只给图内像素坐标和 tap/move 建议。外部通道独立核对并实际执行后，下一帧加 `applied:true`，没有执行就用 `endFrames` 结束。仅支持单段供图，不接收路径、音频或设备句柄。绑定尺寸和顺序，不保证供图方的时间、内容和操作真实；同一画面不能当新证据。程序不代发操作。处理中避免把图像放入文字输出。
+**可选：只传固定局部图。** 默认仍可传完整 PNG。如果外部采集方可以直接截取原像素矩形，可按以下步骤减少传输。
+
+1. 用同一份单段 `program` 和原图 `frameSize:{width:1280,height:800}` 先 `check`，再 `beginFrames`。尺寸为实际原图像素，最大 1280 × 900。预检不开放采集或鼠标操作。
+2. 按启动时返回的 `feedArea:{x,y,width,height,fullWidth,fullHeight}` 从每次新画面原样截取，左上为原点，右下边界不包含在内。`feed` 同传这六项、当轮令牌和局部 PNG。不要缩放、填边或只截点击位置；锚点、否决条件和反馈区都必须保留。
+3. `suggestion.x/y` 已是**原图坐标**，不要再加取景偏移。核对原窗口和对象，外部通道实际派发后才可在下一张新图附 `applied:true`。不执行则 `endFrames`。
+4. 位置、缩放或来源变化立即停下并重标；图像本身无法证明来源身份。预检提示不支持时去掉 `frameSize`，仍用完整供图。动态坐标、找图、跟踪、文字识别和需要全图上下文的程序不走局部模式。
+
+**外部供图。** 仅在另有相应图像与操作权限的通道使用。`beginFrames` 传已标定 `program`，`feed` 带最新 `attempt`、`turn`、一次性 `token`、8 位 RGB/RGBA PNG 的 base64 `png`（不含前缀，非交错，≤4 MiB，≤2560×1600）。`review-suggestion` 给出原图像素坐标和 tap/move 建议，局部模式也不需要再加偏移。`replyWithinMs` 是返回时的应答余量，建议后最多 1,800 ms，实际还要扣除传输和核对时间。来不及核对时不要派发。若已经派发后超时，请查原结果，勿重发。外部通道独立核对并实际执行后，下一帧加 `applied:true`，没有执行就用 `endFrames` 结束。仅支持单段供图，不接收路径、音频或设备句柄。绑定尺寸和顺序，不保证供图方的时间、内容和操作真实；同一画面不能当新证据。程序不代发操作。处理中避免把图像放入文字输出。
 
 `pulse_program sources` 列本会话已授权的窗口和独立观察源。无窗口时 `connect` 可加标题片段 `query` 发起本机选窗，模型在批准前看不到候选标题。`frame` 使用 `view` 或唯一 `query`；带 `outlines:true` 查候选，或带同窗 `priorFrame` 和 `region` 重找。尺寸变化时按新图重新标定。`sample` 用单次开放的 `source` 和可选 `channels`、`durationMs` 取摘要，不会开启设备。
 

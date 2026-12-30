@@ -8,7 +8,7 @@ import {analyzeExperience,taskShape,rankTemplates,rebind} from "./program-experi
 import {Routines} from "./program-routines.js"
 import {handoff,reviseSeries,auditSpec} from "./program-outcomes.js"
 import {cadenceCoach} from "./program-cadence.js"
-import {FrameRuns} from "./program-frames.js"
+import {FrameRuns,fitFrameArea} from "./program-frames.js"
 import {reviewCode,explainRun} from "./program-analysis.js"
 import {lint,advice,deliver} from "./program-assistant.js"
 
@@ -41,6 +41,10 @@ const sequence=z.array(stage).min(1)
 const unbound=z.array(z.strictObject({program:spec,carry:z.array(key).max(16).optional()})).min(1)
 const single={view:view.optional(),frame,program:spec}
 const routeBinding=z.strictObject({view,frame,zones,init:memory.optional(),sensors:z.record(key,z.array(z.unknown()).min(2).max(6)).optional()})
+const dimension=max=>z.number().int().min(20).max(max)
+const frameSize=z.strictObject({width:dimension(1280),height:dimension(900)})
+const feedArea=frameSize.extend({x:z.number().int().min(0).max(1279),y:z.number().int().min(0).max(899),
+  fullWidth:dimension(1280),fullHeight:dimension(900)})
 const req=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("routes"),query:title.optional()}),
   z.strictObject({action:z.literal("saveRoute"),attempt:uuid,id:key,base:z.union([uuid,z.literal("new")])}),
@@ -51,15 +55,15 @@ const req=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("pageFrame"),source:uuid}),
   z.strictObject({action:z.literal("pageRun"),title,pages:z.array(z.strictObject({source:uuid,frame:uuid,program:spec,carry:z.array(key).max(16).optional()})).min(1)}),
   z.strictObject({action:z.enum(["pageStatus","pageStop"]),attempt:uuid,waitMs:z.number().int().min(100).max(12000).optional()}),
-  z.strictObject({action:z.literal("beginFrames"),program:spec}),
-  z.strictObject({action:z.literal("feed"),attempt:uuid,turn:z.number().int().min(0).max(programNumber),token:uuid,png:z.string().max(5592408),applied:z.literal(true).optional()}),
+  z.strictObject({action:z.literal("beginFrames"),program:spec,frameSize:frameSize.optional()}),
+  z.strictObject({action:z.literal("feed"),attempt:uuid,feedArea:feedArea.optional(),turn:z.number().int().min(0).max(programNumber),token:uuid,png:z.string().max(5592408),applied:z.literal(true).optional()}),
   z.strictObject({action:z.literal("endFrames"),attempt:uuid}),
   z.strictObject({action:z.literal("prepare"),view:view.optional(),query:title.optional(),outlines:z.literal(true).optional(),waitMs:z.number().int().min(100).max(12000).optional()}),
   z.strictObject({action:z.literal("connect"),query:title.optional()}),
   z.strictObject({action:z.literal("sources")}),
   z.strictObject({action:z.literal("events"),after:z.number().int().nonnegative().optional()}),
   z.strictObject({action:z.literal("sample"),source:uuid,durationMs:z.number().int().min(300).max(3000).optional(),channels:z.array(z.enum(["vision","audio","text","structure"])).min(1).max(4).optional()}),
-  z.strictObject({action:z.literal("check"),view:view.optional(),frame:frame.optional(),program:spec.optional(),stages:z.union([sequence,unbound]).optional(),attempt:uuid.optional()}),
+  z.strictObject({action:z.literal("check"),frameSize:frameSize.optional(),view:view.optional(),frame:frame.optional(),program:spec.optional(),stages:z.union([sequence,unbound]).optional(),attempt:uuid.optional()}),
   z.strictObject({action:z.literal("series"),title,stages:sequence}),
   z.strictObject({action:z.literal("diagnose"),attempt:uuid,picture:z.literal(true).optional()}),
   z.strictObject({action:z.literal("context"),clear:z.literal(true).optional()}),
@@ -87,7 +91,8 @@ const req=z.discriminatedUnion("action",[
 ])
 const guide={
   browser:"sources.pages 来自受信 Host 的短期授权。remainingImages 是交给模型的标定图额度，运行中内部观察不扣该额度。stream 支持续帧，streamReview 允许使用观察返回后才开始采集的独立整帧作复看，lookahead 支持预取，region 支持局部复看，pairedReview 仅表示提供方可复用符合条件的独立第二帧。pageFrame 带 source 读取最新局部 PNG，用 pageRun + title + pages:[{source,frame,program,carry?}] 请求提供方核对，按 pageStatus/pageStop 查询或停止。requiresReview 为真时，先按 reviewSources 找原提供方逐项核实；没有回执不能重发。页面来源与窗口仅能选一种；空目录不能自动获得浏览器权限。",
-  external:"外部纯画面：beginFrames 传单段 program；每次 feed 带上次的 attempt、turn、token 和调用方自己的新 png。review-suggestion 为候选 tap/move，只有外部通道实际执行后才以 applied:true 交下一帧；否则 endFrames。原号可查 proposed（已建议）、applied（调用方报告已派发）、seen（观察到反馈）。中断后先核对原结果，不能把计数当成授权或业务回执。",
+  localFrames:"可选：check 和 beginFrames 同传原图 frameSize:{width,height}，最大 1280×900。固定区域单段可得 feedArea。每次 feed 按原像素取该矩形的新 PNG，回传同一 feedArea。建议已换回原图坐标，不要再次加偏移。缩放、窗口或原图尺寸变化须停止并重标。动态坐标及全图重找使用完整供图。",
+  external:"外部纯画面：beginFrames 传单段 program；每次 feed 带上次的 attempt、turn、token 和调用方自己的新 png。review-suggestion 为候选 tap/move，replyWithinMs 是生成响应时本轮应答剩余毫秒，需扣除传输及核对时间，超时不派发。只有外部通道实际执行后才以 applied:true 交下一帧；否则 endFrames。原号可查 proposed（已建议）、applied（调用方报告已派发）、seen（观察到反馈）。中断后先核对原结果，不能把计数当成授权或业务回执。",
   flow:"prepare 可带标题 query 直接请求接入或取图。sources 列已授权窗口、观察来源；没有画面用 connect 可带 query 在本机建议唯一窗口，由用户确认。frame 用 view 或标题 query 取图。check 仅静态分析，带 frame 另作原生预检。offer 送审。",
   signals:"sample 仅用 sources 给出的独立单次 source 和 channels；不能开启来源。events 可按 after 增量读。diagnose 带 attempt，picture:true 附一张新图。wait、pause、stop 均带原号。",
   comparison:"多项可传 compare:{pairs:[[来源,目标,容差],…],maxAgeMs:100–60000}，1–6 对一一对应；兼容 compare:[上段颜色名,本段颜色名,最大占比差千分值]。上段 finish 或 also 须要求该颜色为真；下一段在入口后用两张新图确认且首个操作前再次核对，条件变化停发。",
@@ -349,7 +354,8 @@ export class Programs {
       const check=checkPrograms([{program:a.program}]);if(!check.ok)return check
       if(a.program.code[0][0]==="pursue")throw Error("目标分支需要可独立复看的受信页面或窗口。")
       if(check.checks[0].actions.some(x=>x.hold||!["tap","move"].includes(x.gesture)))throw Error("供图只可建议移动或单击。")
-      return this.#frames.begin(a.program,context,signal)
+      const fit=a.frameSize?fitFrameArea(a.program,a.frameSize,check.checks[0].actions):null
+      return this.#frames.begin(fit?.program??a.program,context,signal,fit?.feedArea)
     }
     if(a.attempt&&a.attempt!==r?.attempt)throw Error("程序原号已变化，请先查 status。")
     if(this.#frames.active(agent)&&!["status","sources","guide","events","check"].includes(a.action))throw Error("外部供图会话仍在运行。请先用 endFrames 结束。")
@@ -443,6 +449,8 @@ export class Programs {
       return {repairId:revision,prior:a.attempt,completed:prior.completed,carry:prior.canResume?Object.keys(r.report.point.memory):[],
         delta,preview:check,next:"submitRepair",authorized:false,dispatched:false,notice:"仅预检；提交仍须本机核对。30 秒有效，旧帧过期时须重新取图。"}
     }
+    if(a.action==="check"&&a.frameSize&&(a.stages||a.frame||a.view||a.attempt))
+      throw Error("frameSize 仅用于独立供图的单段预检。")
     if(a.action==="check"&&a.stages&&!a.stages[0].frame){
       if(a.program||a.frame||a.view||a.attempt)throw Error("静态多段预检只传 stages，每段仅含 program 和可选 carry。")
       return {...checkPrograms(a.stages),native:false,authorized:false}
@@ -450,6 +458,12 @@ export class Programs {
     if(a.action==="check"&&!a.frame&&!a.stages){
       if(!a.program)throw Error("需 program 或 stages。")
       const analysis=checkPrograms([{program:a.program}],a.attempt?r.report?.point?.memory:null)
+      if(analysis.ok&&a.frameSize){
+        try{
+          const {feedArea}=fitFrameArea(a.program,a.frameSize,analysis.checks[0].actions)
+          return {...analysis,feedArea,coordinates:"original-image",native:false,authorized:false}
+        }catch(e){return {ok:false,native:false,authorized:false,dispatched:false,issues:[{where:"frameSize",reason:e.message}]}}
+      }
       return {...analysis,native:false}
     }
     if(a.action==="voiceReply"){
@@ -480,7 +494,7 @@ export class Programs {
           attempted:page.result?page.result.attempted:page.progress?.sent??0,seen:page.result?page.result.seen??null:page.progress?.seen??0,
           stageBudget:page.result?.report?.stageBudget??page.progress?.stageBudget}:page
       }
-      if(external)status.frameSession=a.brief?{phase:external.phase,attempt:external.attempt,pending:external.pending,proposed:external.proposed,applied:external.applied,seen:external.seen,next:external.next,frames:external.frames,stageBudget:external.stageBudget}:external
+      if(external)status.frameSession=a.brief?{phase:external.phase,attempt:external.attempt,replyWithinMs:external.replyWithinMs,...(external.feedArea?{feedArea:external.feedArea}:{}),pending:external.pending,proposed:external.proposed,applied:external.applied,seen:external.seen,next:external.next,frames:external.frames,stageBudget:external.stageBudget}:external
       if(this.#frames.active(agent)){
         status.next=external?.next??"wait";status.notice=external?.notice??"逐图处理中。用原号和最新令牌给新图，或结束供图。"
       }else if(page?.requiresReview)status.notice=page.notice
@@ -652,6 +666,8 @@ export function programTool(invoke){
     parameters:{type:"object",additionalProperties:false,required:["action"],properties:{
       action:{type:"string",enum:["pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
       clear:{type:"boolean"},routeId:text,bindings:{type:"array",items:object,minItems:2},stage:{type:"integer",minimum:1},question:text,answer:text,signals:{type:"array",items:text},sensors:object,preview:{type:"boolean"},
+      frameSize:{type:"object",description:"仅 check 和 beginFrames：固定图区原始 width、height，按原像素局部供图。"},
+      feedArea:{type:"object",description:"仅 feed：逐项回传 beginFrames 的取景位置、尺寸及原图尺寸。"},
       repairId:text,token:text,turn:{type:"integer"},png:{type:"string",description:"仅 feed：外部提供的 base64 PNG，不传路径。"},applied:{type:"boolean"},
       brief:{type:"boolean"},tune:{type:"boolean"},previous:{type:"boolean"},view:text,query:text,source:text,channels:{type:"array",items:text},durationMs:{type:"integer"},
       pages:{type:"array",items:object,minItems:1},stages:{type:"array",items:object,minItems:1},after:{type:"integer",minimum:0},picture:{type:"boolean"},

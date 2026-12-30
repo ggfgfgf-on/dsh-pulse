@@ -104,7 +104,7 @@ sealed partial class ProgramMachine {
             if(receipt&&n.Expected==0&&probes[n.Name].Why!=null)ok=false;
             if(!ok)from=-1;else{
                 if(from<0)from=Now;
-                if(Now-from>=n.Hold){if(receipt){values["seen"]=++Seen;receiptFrame=Frames;before=null;feedback.Note(Now-actionAt);failedProbe=null;}return;}
+                if(Now-from>=n.Hold){if(receipt){values["seen"]=++Seen;receiptFrame=Frames;before=null;NoteFeedback(from,n.Hold);failedProbe=null;}return;}
             }
         }while(Now<end);
         throw new Fault(receipt?"feedback-timeout":n==endCheck?"finish-timeout":n==entryCheck?"entry-timeout":"wait-timeout");
@@ -166,11 +166,11 @@ sealed partial class ProgramMachine {
         Action fresh=()=>{Test();CheckLinkAge();Need(routeUntil==0||Now<routeUntil,"route-timeout");Need(recoveryUntil==0||Now<recoveryUntil,"reacquire-timeout");Need(Now-step<=Math.Min(320,Gap)&&image.Age<=320,"stale");};
         fresh();int issued=Sent,reviewAt=Now;
         Deliver(input,()=>{
-            fresh();Need(Sent==issued&&Frames>lastActionFrame,"duplicate");lastActionFrame=Frames;actionAt=Now;verifyFrame.Note(actionAt-reviewAt);before=image;values["sent"]=++Sent;
+            fresh();Need(Sent==issued&&Frames>lastActionFrame,"duplicate");lastActionFrame=Frames;actionAt=Now;responseReview=actionAt-reviewAt;verifyFrame.Note(responseReview);before=image;values["sent"]=++Sent;
             MarkRoute(input);NoteControl(n,input);
             if(trail.Count==12)trail.Dequeue();trail.Enqueue(n.Name+"@"+n.Other+":"+Now);
         });
-        Need(Sent==issued+1,"not-sent");delivery.Note(Now-actionAt);Test();
+        Need(Sent==issued+1,"not-sent");responseDelivery=Now-actionAt;delivery.Note(responseDelivery);Test();
     }
     void Execute(Node[] code,int depth){
         Need(depth<=20,"call-depth");

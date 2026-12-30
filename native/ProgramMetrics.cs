@@ -26,6 +26,16 @@ sealed partial class ProgramMachine {
     readonly Durations verifyFrame=new Durations(),delivery=new Durations(),decisionUs=new Durations();
     int repeatedFrames,probeReuses,receiptFrame=-1,reusedReceipts;
     int peakFrame,peakAcquire,peakBefore,peakSpacing,peakSent;string peakPurpose;
+    readonly Queue<object> responseTail=new Queue<object>();
+    int responseReview,responseDelivery;
+    void NoteFeedback(int from,int hold){
+        int now=Now;feedback.Note(now-actionAt);
+        if(responseTail.Count==12)responseTail.Dequeue();
+        // Keep the start of the successful streak, not an earlier transient hit.
+        responseTail.Enqueue(new{serial=Seen,inputFrame=lastActionFrame,feedbackFrame=Frames,
+            reviewMs=responseReview,deliveryMs=responseDelivery,firstMatchMs=from-actionAt,
+            requiredHoldMs=hold,stableMs=now-from,feedbackMs=now-actionAt});
+    }
     void NoteInterval(int gap,int read){
         if(Frames==0)return;
         spacingStats.Note(gap);
@@ -43,7 +53,8 @@ sealed partial class ProgramMachine {
         mission=MissionReport(),link=LinkReport(),recovery=new{attempts=refreshAttempts,reads=reacquireReads,repositioned=refreshed,searchAttempts,searchSuccess,searchMisses},
         observations=new{windows=observationWindows,frames=observationFrames,episodes=observationHits,uncertain=observationUncertain},
         focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches},
-        reviewMs=verifyFrame.Describe(),deliveryMs=delivery.Describe(),decisionUs=decisionUs.Describe(),
+        responses=responseTail.ToArray(),reviewMs=verifyFrame.Describe(),deliveryMs=delivery.Describe(),decisionUs=decisionUs.Describe(),
+        colorGroups=new{uniformReads,uniformSignals,mixedReads},
         sameFrames=repeatedFrames,cachedProbes=probeReuses,reusedReceipts,control=ControlReport(),
         cpuMs=cpuMs<0?(long?)null:cpuMs,peakSampledMiB=peakMiB,backoffFrames=highLoad,scans=scanCount};}
     void NoteLoad(){
