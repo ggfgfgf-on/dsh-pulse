@@ -3,7 +3,7 @@ import {pageBudget,programNumber,seedPixelBudget,timingWindow,slowFrames,frameCo
 import {stageLedger,stageEvidence} from "./program-recovery.js"
 import {captureLane,latestCapture} from "./program-pipeline.js"
 import {latestFrames,demandPixels,changedSpan} from "./program-source.js"
-import {pngInfo,stat as summary,chooseFraming,fitFrameArea} from "./program-frames.js"
+import {pngInfo,stat as summary,chooseFraming,fitFrameArea,checkTrackingArea} from "./program-frames.js"
 import {frameEncoder} from "./frame-encoder.js"
 
 const clock=()=>performance.now()
@@ -347,6 +347,7 @@ export function reviewStreams(parts,ports){
     const p=ports[stage.slot]
     if(stage.seed!==undefined&&(!Buffer.isBuffer(stage.seed)||!stage.seed.length))throw Error("Invalid seed")
     if(!Number.isInteger(stage.slot)||!p||!p.clip||p.signal.aborted||typeof p.capture!=="function"||typeof p.review!=="function")throw Error("Missing live source")
+    checkTrackingArea(stage.program,p.clip)
     seedPixels+=p.clip.width*p.clip.height
     if(seedPixels>seedPixelBudget)throw Error("标定画面合计过大，请缩小各段取景或分组。")
     const m=stage.program,limit=m.limit??0

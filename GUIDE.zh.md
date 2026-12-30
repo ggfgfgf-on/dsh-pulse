@@ -6,6 +6,25 @@
 
 第一次安装或从旧版升级，先看[安装与回退](RELEASES.zh.md)。这里的“原号”指本次操作或运行的原始编号。反馈不明时，先让模型按这个编号查记录，再回原应用核对业务对象和结果，例如订单号及提交回执。
 
+## 内存供图与超时处理
+
+受信调用方若已持有合规的 1:1 Chromium 视口，可从 `dsh-pulse/browser` 使用 `bindFrameFeed(source, deliver, signal)`。`source` 必须只读、从原点起算，启用快速截图仍需明确 `fastPng:true`。`deliver` 仅负责将新包交给原宿主 `pulse_program`，不得替换会话。调用方式：
+
+```js
+const next = bindFrameFeed(source, deliver, signal)
+let reply = await deliver({ action: "beginFrames", program, maxFrameWaitMs: 180 })
+try {
+  while (reply.phase === "stream" && reply.next === "feed") reply = await next(reply)
+} finally {
+  if (reply.phase === "stream") await deliver({ action: "endFrames", attempt: reply.attempt })
+  source.close()
+}
+```
+
+示例只用于观察。函数不派发输入。若调用方另有已核准的输入，只在实际派发后将 `{attempt, turn, applied:true, dispatchMs}` 作为第二参数传入 `next`。不得为重取、失败或未派发的动作补确认。
+
+有输入预算时，后续非回执取图默认等待上限 180 ms，可用 `maxFrameWaitMs` 设为 60–320 ms，且不超过原程序间隔。只读模式可选。服务端以单调时钟计时，`freshRequired:true` 表示这张图没有参加判定，须按同一范围新取一张并使用新令牌，`turn` 不变。再次过期或剩余时限不足即停；已发动作的回执不丢弃。真实外部供图耗时仍受原调用方影响。
+
 ## 工具兼容性与取图诊断
 
 `/pulse version` 与 `/pulse compatibility` 读取当前安装包的版本。后者只核对本插件十项工具参数，若模型服务另有限制，请按返回的工具名与具体字段核对。

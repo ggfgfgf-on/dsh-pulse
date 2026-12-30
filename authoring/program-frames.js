@@ -70,7 +70,20 @@ export function fitFrameArea(program,size,actions){
 
 // Policy is opt-in. Coverage is relative to the original authorized clip;
 // this chooses a way to observe an existing program, never new effects.
+export function checkTrackingArea(program,size){
+  if(!size)return
+  for(const [name,[kind,key]] of Object.entries(program.watch)){
+    if(kind!=="track")continue
+    const [l,t,r,b]=program.zones[key]
+    const w=Math.ceil(r*size.width/1000)-Math.floor(l*size.width/1000)
+    const h=Math.ceil(b*size.height/1000)-Math.floor(t*size.height/1000)
+    if(w<20||h<20||w>640||h>400)
+      throw Error(`跟踪区域 ${name} 为 ${w}×${h} 像素，需在 20×20 至 640×400 内。请按最新图重新标定区域，不能直接缩放。`)
+  }
+}
+
 export function chooseFraming(program,size,actions){
+  checkTrackingArea(program,size)
   const full=reason=>({mode:"full",reason})
   if(!size||size.width>1280||size.height>900)return full("original-grid")
   const probes=Object.entries(program.watch)
@@ -142,14 +155,15 @@ export class FrameRuns {
       r.resultCheck.needsResultSignal||r.report?.outcome?.visual!==true)
     const next=r.phase==="starting"||r.processing?"wait":stream?r.pending?"review-suggestion":"feed":
       pending?"check-original":needsResultCheck?"inspect-result-signal":r.phase==="finished"?"inspect-result":"closed"
-    const notice=next==="review-suggestion"?reviewNotice:
+    const notice=r.reason==="capture-stalled"?"重取仍未得到及时画面，已停止。核对来源后重新观察，不补发已执行输入。":
+      next==="review-suggestion"?reviewNotice:
       next==="check-original"?(r.applied>r.seen?"调用方报告已派发，尚缺对应画面反馈。请查原结果，勿重发。":"建议没有派发证明。先核对外部通道记录，勿补发。"):
       stream&&(r.applied??0)>r.seen?"已记录派发，请只给新图等待反馈。":undefined
-    return {...scopeInfo,attempt:r.id,phase:r.phase,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),transfer:r.caller?{captureStalls:r.delayEpisodes.capture,delayEpisodes:{...r.delayEpisodes},invalidTimings:r.invalidTimings??0,byPayload:r.costs.report(stat),callerMs:stat(r.caller),nextImageMs:stat(r.nextImage),afterSuggestionMs:stat(r.afterSuggestion),decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify),pixels:r.pixels??null,slowTurns:r.slow?.report()??null,
+    return {...scopeInfo,attempt:r.id,phase:r.phase,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),transfer:r.caller?{freshness:{...r.freshness},captureStalls:r.delayEpisodes.capture,delayEpisodes:{...r.delayEpisodes},invalidTimings:r.invalidTimings??0,byPayload:r.costs.report(stat),callerMs:stat(r.caller),nextImageMs:stat(r.nextImage),afterSuggestionMs:stat(r.afterSuggestion),decodeMs:stat(r.decode),workerMs:stat(r.worker),verifyMs:stat(r.verify),pixels:r.pixels??null,slowTurns:r.slow?.report()??null,
       ...(r.timings?{reportedMs:{capture:stat(r.timings.capture),read:stat(r.timings.read),encode:stat(r.timings.encode),dispatch:stat(r.timings.dispatch)}}:{})}:null,pending,proposed:r.proposed??0,applied:r.applied??0,processing:!!r.processing,frames:r.frames,seen:r.seen,turn:r.turn,
       startupMs:r.child?.startupMs,warm:r.child?.warm,bytes:r.bytes??0,wireBytes:r.wireBytes??0,identical:r.identical??0,parseSaved:r.parseSaved??0,next,...(notice?{notice}:{}),
       stageBudget:r.report?.stageBudget??(r.phase==="stream"?this.#budget(r):null),
-      needsResultCheck,resultCheck:r.resultCheck,...(r.report?{report:r.report}:{}),reason:r.reason}
+      freshRequired:!!r.retrying&&stream,needsResultCheck,resultCheck:r.resultCheck,...(r.report?{report:r.report}:{}),reason:r.reason}
   }
   active(agent){return ["starting","stream"].includes(this.#runs.get(agent)?.phase)}
   #end(r,reason){
@@ -177,15 +191,19 @@ export class FrameRuns {
   }
   #reply(r){
     return {...scopeInfo,phase:r.phase,attempt:r.id,replyWithinMs:this.#timeLeft(r),...(r.framing?{framing:r.framing}:{}),...(r.feedArea?{feedArea:r.feedArea}:{}),turn:r.turn,token:r.token,next:"feed",frames:r.frames,seen:r.seen,
-      ...(r.sourceHint&&!r.pending?{sourceHint:r.sourceHint}:{}),stageBudget:this.#budget(r)}
+      ...(r.sourceHint&&!r.pending?{sourceHint:r.sourceHint}:{}),
+      ...(Number.isFinite(r.freshLimit)&&!r.pending?{frameWaitMs:r.freshLimit}:{}),stageBudget:this.#budget(r)}
   }
-  async begin(program,context,signal,feedArea,framing,original){
+  async begin(program,context,signal,feedArea,framing,original,maxFrameWaitMs){
+    if(maxFrameWaitMs!==undefined&&(!Number.isInteger(maxFrameWaitMs)||maxFrameWaitMs<60||maxFrameWaitMs>320))throw Error("invalid frame wait budget")
     const {agent,workspace,verify}=context
     signal.throwIfAborted()
     if(this.#closed||this.active(agent)||this.#workers.size>=3)throw Error("请先结束前一个画面会话。")
     if(program.capture)throw Error("供图模式不选择窗口采集后端。")
     if(Object.values(program.watch).some(s=>s[0]==="sound"))throw Error("供图模式没有音频或采集权限。")
-    const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,delayEpisodes:{capture:0,read:0,encode:0},costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
+    const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,
+      freshLimit:maxFrameWaitMs===undefined&&!program.limit?Infinity:Math.min(maxFrameWaitMs??180,program.gap??450),
+      freshness:{dropped:0,recovered:0,repeated:0,peakWaitMs:0},retrying:false,delayEpisodes:{capture:0,read:0,encode:0},costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
     this.#runs.set(agent,r)
     const abort=()=>this.#end(r,"cancelled");signal.addEventListener("abort",abort,{once:true})
     const started=this.compiler.start("--program-frames",msg=>{
@@ -237,7 +255,24 @@ export class FrameRuns {
       const expected=r.feedArea??r.original
       if(expected&&(data.width!==expected.width||data.height!==expected.height))throw Error("取景尺寸改变，重新观察和标定。")
       if(r.width&&(r.width!==data.width||r.height!==data.height))throw Error("画面尺寸改变，重新观察和标定。")
-      if(r.turn===0){r.width=data.width;r.height=data.height;r.until=performance.now()+r.ms+900}
+      // Ignore caller-supplied timings for freshness. Only the local monotonic
+      // request-to-arrival interval is authoritative. Never discard an ack,
+      // spend the same input twice or move an existing deadline forward.
+      if(r.turn>0&&!r.pending&&(r.applied??0)===r.seen&&callerMs>r.freshLimit){
+        const f=r.freshness;f.dropped++;f.peakWaitMs=Math.max(f.peakWaitMs,Math.ceil(callerMs))
+        if(r.retrying||performance.now()+r.freshLimit>=Math.min(r.replyBy,r.until)){
+          if(r.retrying)f.repeated++
+          this.#end(r,"capture-stalled");await r.child.finished;return this.#status(r)
+        }
+        await verify();signal.throwIfAborted();r.life.signal.throwIfAborted()
+        if(performance.now()>=Math.min(r.replyBy,r.until)){this.#end(r,"expired");return this.#status(r)}
+        r.retrying=true;r.processing=false;r.token=randomUUID();r.offeredAt=performance.now()
+        r.stalls=r.healthy=0;r.sourceHint=r.bottleneck=null
+        return {...this.#reply(r),freshRequired:true,discarded:"late-picture",
+          notice:"本帧到达太晚，未判定、未派发。用新令牌按相同范围重新取图一次，禁止重发输入。"}
+      }
+      if(r.retrying){r.freshness.recovered++;r.retrying=false}
+      if(r.turn===0){checkTrackingArea(r.program,data);r.width=data.width;r.height=data.height;r.until=performance.now()+r.ms+900}
       if(performance.now()>=r.until)throw Error("画面会话已到期。")
       this.#expiry(r,Math.min(6500,r.until-performance.now()))
       const wait=Promise.withResolvers()

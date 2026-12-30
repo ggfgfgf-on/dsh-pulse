@@ -112,6 +112,10 @@ async function openReadWindow({signal}) {
 
 [返回使用说明](GUIDE.zh.md) · [许可协议](LICENSE)
 
+## Beta 140 修订 5
+
+`transfer.freshness` 分别列出迟到丢弃、重取后接收、连续失效及峰值等待。已发送的回执另处理，重取不增加派发数。快速全幅 `pngStats` 的 `cutoffs` 统计超预算中止的专用预取，`lateDecodeAvoided` 为返回时已经超时而免解码的帧。仍需等待原发起的取图完成或取消；不把丢帧当成加速。原生跟踪单区 20×20 至 640×400 像素。
+
 ## Beta 140 的复查边界
 
 修订 3：`chain.stages[].conditionObserved` 表示程序列出的视觉条件通过；`visual` 和 `allVisual` 在只有动作回声或返回入口时不再通过。没有独立终态的有输入程序可以正常结束，`programComplete:true` 同时 `needsResultCheck:true`。动作后的读数不代表业务流水。

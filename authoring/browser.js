@@ -134,6 +134,44 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
   sourcePages.set(source,page);regionReads.set(source,acquire);return source
 }
 
+// Bind once to a caller-owned, observation-only source. No path, device,
+// stored frame or execution callback is accepted from a model.
+export function bindFrameFeed(source,deliver,signal){
+  const {clip}=source
+  if(!clip||clip.x!==0||clip.y!==0||source.limit!==0||source.gestures?.length||
+    !(source.signal instanceof AbortSignal)||!(signal instanceof AbortSignal)||
+    typeof source.capturePacket!=="function"||typeof deliver!=="function")throw Error("feed-scope")
+  const life=AbortSignal.any([signal,source.signal]),size=clipOf(clip)
+  let busy=false,attempt,lastTurn=-1,used,ended=false
+  return async function next(request,applied){
+    life.throwIfAborted()
+    if(busy||ended||request.phase!=="stream"||!request.token||!request.attempt||
+       !Number.isSafeInteger(request.turn)||request.turn<0||request.feedArea||request.freshRequired&&!attempt||
+       request.token===used||attempt&&attempt!==request.attempt||
+       request.turn!==(request.freshRequired?lastTurn:lastTurn+1))throw Error("feed-order")
+    const needsAck=request.next==="review-suggestion"
+    if((!needsAck&&request.next!=="feed")||needsAck!==!!applied||
+       needsAck&&(applied.applied!==true||applied.turn!==request.turn||applied.attempt!==request.attempt||
+         request.suggestion?.width!==size.width||request.suggestion?.height!==size.height))throw Error("feed-receipt")
+    const {turn,token,replyWithinMs}=request;attempt=request.attempt;used=token;lastTurn=turn;busy=true
+    try{
+      const at=performance.now(),packet=await source.capturePacket(life)
+      life.throwIfAborted()
+      if(source.clip.width!==size.width||source.clip.height!==size.height||source.clip.x||source.clip.y||
+        typeof packet?.png!=="string"||packet.png.length>5592408)throw Error("feed-geometry")
+      const captureMs=performance.now()-at
+      if(!Number.isFinite(replyWithinMs)||captureMs>=replyWithinMs)throw Error("feed-expired")
+      const timing={captureMs,encodeMs:0}
+      if(needsAck&&Number.isFinite(applied.dispatchMs)&&applied.dispatchMs>=0)timing.dispatchMs=applied.dispatchMs
+      const reply=await deliver({action:"feed",attempt,turn,token,png:packet.png,timing,...(needsAck?{applied:true}:{})})
+      life.throwIfAborted()
+      if(!reply||reply.attempt!==attempt)throw Error("feed-binding")
+      ended=reply.phase!=="stream"
+      return reply
+    }catch(error){ended=true;throw error}finally{busy=false}
+  }
+}
+
 // Telemetry only. A lossy preview never enters a program, input check or receipt.
 function previewSize(data,width,height){
   if(!Buffer.isBuffer(data)||data.length<16||data.length>4194304||data.readUInt16BE(0)!==0xffd8)return false
