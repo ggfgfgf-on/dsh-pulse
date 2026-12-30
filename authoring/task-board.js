@@ -47,7 +47,7 @@ const stepSchema=z.strictObject({fileEvidence:z.literal(true).optional(),receipt
   when:z.array(check).max(6).optional(),expect:check.optional(),from:target.optional(),settle:z.union([z.literal(2),z.literal(3)]).optional(),
   also:z.array(check).max(5).optional(),reject:z.array(check).max(6).optional(),
   via:z.array(target).max(3).optional(),alternatives:z.array(target).max(3).optional(),
-  searchWindows:z.array(z.enum(flowSlots)).min(1).max(flowSlots.length-1).optional(),
+  searchWindows:z.array(z.enum(flowSlots)).min(1).max(flowSlots.length-1).refine(a=>new Set(a).size===a.length).optional(),
   source:z.enum(["desktop","dom","api"]).optional(),state:check.shape.state.optional(),
   value:z.string().min(1).max(160).refine(s=>s.trim()===s&&!/[\p{Cc}\p{Zl}\p{Zp}]/u.test(s)).optional()})
 const actions=["trace","survey","metrics","relate","adapt","pursue","audit","cycle","program","extend","proceed","reason","accept","windows","corroborate","status","draft","retarget","amend","evolve","reshape","handoff","steer","rebind","diagnose","comparison","look","crosscheck","frame","mark","recheck","observe","wait","verify","locate","plan","revise","propose","withdraw","cancel"]
@@ -1401,6 +1401,8 @@ const rectangle={type:"array",minItems:4,maxItems:4,items:{type:"integer",minimu
 const selector={type:"object",additionalProperties:false,required:["label"],properties:{label:text,role:text,slot:{type:"string",enum:flowSlots},
   group:text,ref:text,aliases:{type:"array",items:text,maxItems:5}}}
 const condition={type:"object",additionalProperties:false,required:["target","state"],properties:{target:selector,state:text}}
+// Check distinct array values at the local parser. Some model endpoints
+// reject the JSON Schema uniqueness keyword even for unused tools.
 const stepParameter={type:"object",additionalProperties:false,
   required:["id","do","target"],properties:{id:text,guardCount:{type:"integer",minimum:1,maximum:3,description:"修订选段出口，原样保留 when 末尾的选段条件数量。"},stage:{type:"string",description:"修订时保留所属阶段 id。"},do:{type:"string",enum:operations},target:selector,source:{type:"string",enum:["desktop","dom","api"]},
   fileEvidence:{type:"boolean",enum:[true],description:"单独普通 press 或 key:Ctrl+S。用户本机选择已有文件，比较变化；可选核对 UTF-8 或 Office 存储文字是否新出现，不返回路径，不替代回执。"},
@@ -1408,7 +1410,7 @@ const stepParameter={type:"object",additionalProperties:false,
   ...inputParameters(rectangle,selector),destination:selector,
   settle:{type:"integer",enum:[2,3],description:"有 expect 的单步控件动作，结果须连续 2 或 3 轮同时满足。用 wait 接收反馈。"},
   also:{type:"array",items:condition,maxItems:5},reject:{type:"array",items:condition,maxItems:6},
-  searchWindows:{type:"array",minItems:1,maxItems:flowSlots.length-1,uniqueItems:true,items:{type:"string",enum:flowSlots},
+  searchWindows:{type:"array",minItems:1,maxItems:flowSlots.length-1,items:{type:"string",enum:flowSlots},
     description:"目标缺失时额外查找可逆导航的窗口。须已共享，最终动作仍只对原槽位。"},
   via:{type:"array",items:selector,maxItems:3},alternatives:{type:"array",items:selector,maxItems:3},
   after:{type:"array",items:text},when:{type:"array",items:condition},expect:condition,from:selector,value:text,state:text}}
@@ -1431,13 +1433,13 @@ export function taskTool(invoke){
       adopt:{type:"boolean",enum:[true],description:"仅首次 pursue，允许采纳当前目标产生且重新核实的草稿，不执行。"},
       followThrough:{type:"boolean",enum:[true],description:"仅 pursue 且另获本机连续送审许可。每次确认并回读后，允许复查和准备下一项状态操作，仍须本机确认。"},
       rounds:{type:"integer",minimum:2,maximum:5,description:"audit 连续取 2–5 轮，默认 2。另带 source、goals 时每轮同时核对另授 DOM/API，先 observe。"},
-      focusSlots:{type:"array",items:{type:"string",enum:flowSlots},uniqueItems:true,minItems:1,maxItems:flowSlots.length,description:"survey、reason 或首次 pursue 的窗口范围，仅保留这些窗口及全局警示。"},
+      focusSlots:{type:"array",items:{type:"string",enum:flowSlots},minItems:1,maxItems:flowSlots.length,description:"survey、reason 或首次 pursue 的窗口范围，仅保留这些窗口及全局警示。"},
       offer:{type:"boolean",enum:[true],description:"cycle 或 pursue 把一个从未尝试且有本身验收条件的就绪状态动作送交本机确认。"},
       continueStages:{type:"boolean",enum:[true],description:"cycle 可采纳原最终条件推导的普通下一段草稿，修复和探路只预览。"},
       windowPage:{type:"integer",minimum:1,maximum:10000,description:"仅 windows，默认第 1 页。按 nextPage 重读，面板只保留最新一页候选。"},
       program:{type:"array",minItems:1,maxItems:taskCap.queued,description:"按顺序逐段实现，每段独立核对。上一段只计历史；proceed 带当前版本再核验后推进，不授予执行权。",
         items:{type:"object",additionalProperties:false,required:["outcomes"],properties:{outcomes:{type:"array",minItems:1,maxItems:taskCap.goals,items:{...condition,
-          properties:{...condition.properties,needs:{type:"array",items:{type:"integer",minimum:1,maximum:taskCap.goals},maxItems:6},searchWindows:{type:"array",items:{type:"string",enum:flowSlots},minItems:1,maxItems:flowSlots.length-1,uniqueItems:true}}}},reject:{type:"array",items:condition,maxItems:6}}}},
+          properties:{...condition.properties,needs:{type:"array",items:{type:"integer",minimum:1,maximum:taskCap.goals},maxItems:6},searchWindows:{type:"array",items:{type:"string",enum:flowSlots},minItems:1,maxItems:flowSlots.length-1}}}},reject:{type:"array",items:condition,maxItems:6}}}},
       intent:{type:"string",minLength:1,maxLength:2400,description:"reason 或 pursue 用原目标；relate 加问题会用另授声画摘要请求一次只读解读。"},
       picture:{type:"boolean",enum:[true],description:"reason 发送一张已另授的窗口 A 画面。"},decisionId:text,
       attest:{type:"boolean",enum:[true],description:"audit 或 corroborate 另查一个 API 对象的两次独立读取记录，须 text history 授权。"},
@@ -1448,7 +1450,7 @@ export function taskTool(invoke){
       watch:{type:"object",additionalProperties:false,required:["conditions"],description:"仅 wait：1–6 个带窗口的条件，跨窗口按轮独立重读，连续成立后返回。仅观察，随后须 observe。",
         properties:{conditions:{type:"array",minItems:1,maxItems:6,items:condition},match:{type:"string",enum:["all","any"]},consecutive:{type:"integer",minimum:1,maximum:3},reject:{type:"array",items:condition,minItems:1,maxItems:6}}},
       outcomes:{type:"array",minItems:1,maxItems:taskCap.goals,description:"plan 或 reshape 用完整最终条件，A–Z 窗口、名称和状态，不用 ref。needs 引用本列表序号（从 1 开始）。use 按顺序引用 steps 的新编号，末步以该目标为结果。reshape 省略 reject 沿用原条件，显式 [] 清空。",
-        items:{...condition,properties:{...condition.properties,searchWindows:{type:"array",minItems:1,maxItems:flowSlots.length-1,uniqueItems:true,items:{type:"string",enum:flowSlots},description:"非 use 目标才可列出其他已共享的探路窗口。"},use:{type:"array",minItems:1,maxItems:6,uniqueItems:true,items:text},needs:{type:"array",maxItems:6,uniqueItems:true,items:{type:"integer",minimum:1,maximum:taskCap.goals}}}}},
+        items:{...condition,properties:{...condition.properties,searchWindows:{type:"array",minItems:1,maxItems:flowSlots.length-1,items:{type:"string",enum:flowSlots},description:"非 use 目标才可列出其他已共享的探路窗口。"},use:{type:"array",minItems:1,maxItems:6,items:text},needs:{type:"array",maxItems:6,items:{type:"integer",minimum:1,maximum:taskCap.goals}}}}},
       scout:{type:"string",description:"动态任务缺目标时，用 evolve、version、read 和本轮 scouting.routes 中的 scout 预览展开、切页或返回。"},
       auto:{type:"boolean",enum:[true],description:"最新观察有 evolve.auto 才能用 evolve+version+read+auto:true 预览下一段或恢复建议，不能同时指定 stages。"},
       read:{type:"integer",minimum:1,maximum:taskCap.counter,description:"evolve 用最新观察的 evolve.read；append 为真可直接续接。crosscheck 用补看返回的 read、version、id 加 region（千分比），30 秒内限一次，另耗一次取图。"},
@@ -1457,8 +1459,8 @@ export function taskTool(invoke){
       stages:{type:"array",minItems:1,maxItems:taskCap.stages,description:"plan 起草或 evolve 续段。每段写唯一 id 和要同时读到的 goals；可用 use 引用顶层 steps 的编号，否则按目标自动生成。上段核对后才开放下段。",
         items:{type:"object",additionalProperties:false,required:["id","goals"],properties:{id:text,goals:{type:"array",minItems:1,maxItems:6,items:condition},
           ifAll:{type:"array",minItems:1,maxItems:3,items:condition,description:"仅 evolve 择一：2–4 个候选段都给相同顺序的控件，各列用同一对互斥状态 on/off、expand/collapse、select/unselected 或 enabled/disabled。所选条件须持续满足，与 goals 合计至多六项。"},
-          use:{type:"array",minItems:1,maxItems:12,uniqueItems:true,items:text},reject:{type:"array",minItems:1,maxItems:6,items:condition}}}},
-      ids:{type:"array",minItems:2,maxItems:taskCap.batch,uniqueItems:true,items:text,description:"仅 propose：用 batch.ids 的独立项，或 linkedBatch.ids 的顺序开关（整组双读）。一次本机核对。不可再传 id。"},
+          use:{type:"array",minItems:1,maxItems:12,items:text},reject:{type:"array",minItems:1,maxItems:6,items:condition}}}},
+      ids:{type:"array",minItems:2,maxItems:taskCap.batch,items:text,description:"仅 propose：用 batch.ids 的独立项，或 linkedBatch.ids 的顺序开关（整组双读）。一次本机核对。不可再传 id。"},
       wheel:{type:"string",enum:["wheelUp","wheelDown"],description:"交接后 steer 仅滚动一次，传当前 version、原 id、最新 mark 的 target。"},
       frame:text,region:rectangle,feedback:rectangle,
       patch:{type:"array",minItems:1,maxItems:48,description:"amend 只改控件草稿。compensate 仅用 compensation.preview 的原 id、新 newId。reissue 只用同次共享中明确未发的 id、newId，单独预览。add 带 step；insert 在原 id 前插入 step；replace 替换为 step 并重接下游，均用新号；remove 移除无依赖余项，first 优先独立项；depend 为 id 增加 after；satisfy 按 prerequisites 的 id、condition 和自取 newId 补一个状态条件。",

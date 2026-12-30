@@ -5,7 +5,7 @@ import {prepareGoals} from "./task-goals.js"
 import {assess,fact} from "./task-outcome.js"
 
 export const stagesFor=name=>z.array(z.strictObject({id:name,goals:z.array(check).min(1).max(6),
-  ifAll:z.array(check).min(1).max(3).optional(),use:z.array(name).min(1).max(12).optional(),reject:z.array(check).min(1).max(6).optional()})).min(1).max(taskCap.stages)
+  ifAll:z.array(check).min(1).max(3).optional(),use:z.array(name).min(1).max(12).refine(a=>new Set(a).size===a.length).optional(),reject:z.array(check).min(1).max(6).optional()})).min(1).max(taskCap.stages)
 const unique=values=>[...new Set(values)]
 export const gate=s=>!!s?.stage&&s.id===s.stage
 const criteria=s=>[{target:s.target,state:s.state},...s.when??[]]

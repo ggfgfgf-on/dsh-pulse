@@ -7,8 +7,8 @@ import {gate,prepareStages} from "./task-stages.js"
 import {mixedPlan,assignmentBlock} from "./task-mixed.js"
 
 const index=z.number().int().min(1).max(taskCap.goals)
-export const outcomes=z.array(check.extend({searchWindows:z.array(z.enum(flowSlots)).min(1).max(flowSlots.length-1).optional(),needs:z.array(index).max(6).optional(),
-  use:z.array(z.string().regex(/^[A-Za-z][a-zA-Z0-9_-]{0,31}$/)).min(1).max(6).optional()})).min(1).max(taskCap.goals)
+export const outcomes=z.array(check.extend({searchWindows:z.array(z.enum(flowSlots)).min(1).max(flowSlots.length-1).refine(a=>new Set(a).size===a.length).optional(),needs:z.array(index).max(6).refine(a=>new Set(a).size===a.length).optional(),
+  use:z.array(z.string().regex(/^[A-Za-z][a-zA-Z0-9_-]{0,31}$/)).min(1).max(6).refine(a=>new Set(a).size===a.length).optional()})).min(1).max(taskCap.goals)
 const stop=(reason,extra={})=>({generated:false,reason,...extra,next:"inspect",authorized:false,dispatched:false})
 const fold=s=>(s??"").normalize("NFKC").toLowerCase().trim().replace(/\s+/gu," ")
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
