@@ -21,7 +21,7 @@ export async function compile(fixture = false) {
   const refs = [join(gac,version,"System.Speech.dll"), ...["UIAutomationClient","UIAutomationTypes","WindowsBase"].map(n=>join(fx,"WPF",n+".dll")),"System.Security.dll","System.IO.Compression.dll","System.Xml.Linq.dll","System.Web.Extensions.dll","System.Drawing.dll","System.Windows.Forms.dll"]
   try {
     const args = ["/nologo","/optimize+","/platform:x64","/codepage:65001","/out:"+exe,...refs.map(p=>"/r:"+p),... ["Servo.cs","WarmRead.cs","Vision.cs","Window.cs","RecordPreview.cs","GridPreview.cs","Studio.cs","ProcessClock.cs","FlowPlan.cs","FlowDesk.cs","FlowEvidence.cs","OfficeTextEvidence.cs","FlowStore.cs","FlowLocal.cs","FlowControls.cs","FlowRemainder.cs","FlowPages.cs","FlowWindows.cs","FlowRecovery.cs","FlowSaveAs.cs","FlowReceipts.cs","FlowList.cs","FlowBinding.cs","FlowFind.cs","FlowColumns.cs","FlowColumnPicker.cs","FlowVoice.cs","FlowCorrection.cs","FlowRowQueue.cs","FlowBatchState.cs","FlowGuideScan.cs","FlowGridSeek.cs","FlowScene.cs","FlowSceneLook.cs","FlowSceneBatch.cs","FlowCheckpoint.cs","CanvasTrigger.cs","CanvasSound.cs","ScopedInput.cs","CanvasDrag.cs","CanvasPursuit.cs","CanvasDrive.cs","CanvasSequenceDrive.cs","CanvasChoice.cs","FlowCanvas.cs","CanvasPatch.cs","CanvasRegions.cs","CanvasTimeline.cs",
-      "ProgramCode.cs","ProgramMachine.cs","ProgramStream.cs","ProgramPixels.cs","ProgramFocus.cs","ProgramContinuity.cs","ProgramEnvironment.cs","ProgramMission.cs","ProgramCapture.cs","ProgramSteering.cs","ProgramTimeline.cs","ProgramMotion.cs","ProgramFrames.cs","ProgramMetrics.cs","ProgramOverview.cs","ProgramWindows.cs","ProgramSeries.cs","ProgramTracks.cs","ProgramSensors.cs","FlowProgram.cs",
+      "ProgramCode.cs","ProgramMachine.cs","ProgramStream.cs","ProgramPixels.cs","ProgramFocus.cs","ProgramContinuity.cs","ProgramEnvironment.cs","ProgramMission.cs","ProgramCapture.cs","WindowReader.cs","ProgramSteering.cs","ProgramTimeline.cs","ProgramMotion.cs","ProgramFrames.cs","ProgramMetrics.cs","ProgramOverview.cs","ProgramWindows.cs","ProgramSeries.cs","ProgramTracks.cs","ProgramSensors.cs","FlowProgram.cs",
       "FlowRoleMemory.cs","FlowSpeechGate.cs","FlowSteer.cs","FlowHandoff.cs","FlowRevision.cs","FlowSpeechPanel.cs","DuplexInput.cs","DuplexFilter.cs","VoiceFront.cs","FlowLesson.cs","FlowActions.cs","FlowDrift.cs","FlowMigration.cs","FlowChain.cs","FlowWeb.cs","FlowWebStage.cs","FlowWebAdvance.cs","FlowWebLesson.cs","FlowWebCoach.cs","InboxStore.cs","InboxForm.cs","FlowHybrid.cs","FlowRolePlan.cs","FlowRoleReview.cs","FlowLink.cs","FlowBusiness.cs","FlowData.cs","FlowBundle.cs","FlowTransfer.cs","FlowVault.cs","FlowSkills.cs","SheetReview.cs","Delivery.cs","DeliveryForm.cs","ReceiptHistory.cs","TurnGate.cs","Storyboard.cs","Follow.cs","TrackEvidence.cs","FastColors.cs","PreviewPace.cs","FlashCamera.cs","FlashRun.cs","StagingRead.cs","PatchDelta.cs","TextureGuard.cs","Exemplar.cs"].map(n=>join(root,n))]
     args.push("/define:PULSE_LIVE_INPUT",join(root,"../authoring/sense/Wasapi.cs"))
     if (fixture) args.push(join(root,"../test/WindowCheck.cs"))
@@ -157,13 +157,15 @@ export async function launchPanel({exe,clear},mode,onEvent,signal){
   try { await ready.promise } catch (e) { close(); await finished; throw e }
   const writePacket=(header,bytes)=>{
     if((mode!=="--program-stream"&&mode!=="--program-frames")||!child.stdin.writable||signal?.aborted)throw Error("图像通道已关闭。")
-    const h=Buffer.from(JSON.stringify(header)),body=bytes??Buffer.alloc(0)
-    if(h.length>128000||body.length>4194304)throw Error("画面或程序超限。")
-    const prefix=Buffer.allocUnsafe(8);prefix.writeUInt32LE(h.length,0);prefix.writeUInt32LE(body.length,4)
-    // Small, repeated frames carry only a header. Send a single pipe write
-    // without copying full screenshots into a second large buffer.
-    if(h.length+body.length<=4096){child.stdin.write(Buffer.concat([prefix,h,body]));return}
-    child.stdin.cork();try{child.stdin.write(prefix);child.stdin.write(h);child.stdin.write(body)}finally{child.stdin.uncork()}
+    const h=JSON.stringify(header),length=Buffer.byteLength(h),size=bytes?.length??0
+    if(length>128000||size>4194304)throw Error("画面或程序超限。")
+    // One allocation for a receipt or small frame. Large payloads remain
+    // separate and are owned until the worker requests its next image.
+    const inline=length+size<=4096
+    const packet=Buffer.allocUnsafe(8+length+(inline?size:0))
+    packet.writeUInt32LE(length,0);packet.writeUInt32LE(size,4);packet.write(h,8,length,"utf8")
+    if(inline){if(size)packet.set(bytes,8+length);child.stdin.write(packet);return}
+    child.stdin.cork();try{child.stdin.write(packet);child.stdin.write(bytes)}finally{child.stdin.uncork()}
   }
   return {send,writePacket,finished,close,pid:child.pid}
 }

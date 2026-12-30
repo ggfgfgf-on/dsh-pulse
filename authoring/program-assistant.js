@@ -47,7 +47,15 @@ export function lint(p,carry=[]){
     if(op==="track"&&(++tracks>8||![4,6].includes(a.length)||!["red","orange","yellow","green","cyan","blue","purple","pink"].includes(val)||!["circle","square","rect","any"].includes(n)||a.length===6&&!a.slice(4).every(q=>integer(q,0,999))))bad(at,"检查跟踪颜色、形状、初始点和总数（最多 8）")
     if(op==="text"&&(++ocr>1||a.length!==3||typeof val!=="string"||!val.trim()||val.length>48))bad(at,"仅一处本机文字条件，最多 48 字")
     if(op==="find"&&++patterns>3)bad(at,"最多三个图案")
-    if(["pixel","find"].includes(op)&&a.length!==2)bad(at,"只需区域名")
+    if(op==="pixel"&&a.length!==2)bad(at,"只需区域名")
+    if(op==="find"&&a.length!==2){
+      if(p.veto?.includes(k))bad(at,"带参照的图案只做正向核验，不能充当排除条件")
+      if(a.length!==3||typeof val!=="string"||!maps(p.zones,val))bad(at,"图案后可附一个已标定的参照区域名")
+      else if(typeof z==="string"&&maps(p.zones,z)){
+        const [l,t,r,b]=p.zones[z],[x,y,u,v]=p.zones[val]
+        if(x<r&&u>l&&y<b&&v>t)bad(at,"参照和目标不能重叠，请选择目标旁边的固定特征")
+      }
+    }
     if(["change","motion","diff"].includes(op)&&(a.length!==3||!integer(val,1,1000)))bad(at,"变化阈值按千分比设置")
   }
   const relations=new Set()
@@ -162,6 +170,11 @@ export function lint(p,carry=[]){
 }
 
 const solutions={
+  "landmark-unstable":"参照和目标未同时稳定两帧。先独立观察，检查目标是否仍属原记录。",
+  "landmark-changed":"目标与相邻标识不再一起出现。停止后重新标定，不能按旧位置执行。",
+  "landmark-detail":"参照细节过少。请选带稳定边缘的行标或字段名。",
+  "landmark-region":"目标与参照要互不重叠，均为 12–300 × 12–240 像素。",
+  "reader-timeout":"窗口绘制超时。先核对未决输入和前台，再考虑重新观察。",
   "choice-conflict":"同时出现多个互斥条件。重新定位分支，不猜测目标。",
   "outcome-changed":"结果在复读时变化。请核对原号，勿重做输入。",
   "focus-unstable":"焦点目标未通过双帧核对。请使用 .settled 并排除歧义。",

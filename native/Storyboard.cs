@@ -16,18 +16,28 @@ sealed partial class Surface {
         Check();using(var p=Process.GetProcessById(pid))return new{pid,birth=p.StartTime.ToUniversalTime().Ticks.ToString(),window=hwnd.ToInt64().ToString()};
     }
     internal Bitmap StoryPixels(){
+        Bitmap frame=null;
+        try{PaintStory(ref frame);return frame;}catch{if(frame!=null)frame.Dispose();throw;}
+    }
+    // A scratch bitmap belongs to exactly one reviewed window and stage. The
+    // consumer takes a private pixel snapshot before the next call can paint.
+    long PaintStory(ref Bitmap frame){
         Check();Rect r;
-        if(!GetClientRect(hwnd,out r) || r.w<20 || r.h<20 || r.w>8192 || r.h>8192 || r.w*(long)r.h>9000000)
+        if(!GetClientRect(hwnd,out r)||r.w<20||r.h<20||r.w>8192||r.h>8192||r.w*(long)r.h>9000000)
             throw new InvalidOperationException("detail-size");
-        var result=new Bitmap(r.w,r.h,PixelFormat.Format32bppRgb);
-        try{
-            using(var g=Graphics.FromImage(result)){
-                IntPtr dc=g.GetHdc();
-                try{if(!PrintWindow(hwnd,dc,3))throw new InvalidOperationException("capture");}
-                finally{g.ReleaseHdc(dc);}
-            }
-            Check();return result;
-        }catch{result.Dispose();throw;}
+        bool reuse=frame!=null;
+        if(!reuse)frame=new Bitmap(r.w,r.h,PixelFormat.Format32bppRgb);
+        else if(frame.Width!=r.w||frame.Height!=r.h)throw new InvalidOperationException("geometry");
+        long taken;
+        using(var g=Graphics.FromImage(frame)){
+            if(reuse)g.Clear(Color.Black); // A partial paint must never reveal the preceding frame.
+            IntPtr dc=g.GetHdc();
+            try{taken=Stopwatch.GetTimestamp();if(!PrintWindow(hwnd,dc,3))throw new InvalidOperationException("capture");}
+            finally{g.ReleaseHdc(dc);}
+        }
+        Check();Rect now;
+        if(!GetClientRect(hwnd,out now)||r.w!=now.w||r.h!=now.h)throw new InvalidOperationException("geometry");
+        return taken;
     }
 }
 

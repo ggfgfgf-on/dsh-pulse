@@ -1,6 +1,8 @@
 import {planRepair,recoveryState,stageEvidence,stableProgram} from "./program-recovery.js"
 
 const lookup={
+  "landmark-unstable":"inspect-neighbors","landmark-changed":"inspect-neighbors","landmark-detail":"rebind-landmark",
+  "reader-lost":"check-capture-source","reader-timeout":"inspect-capture","reader-binding":"rebind-window",
   "anchor-changed":"rebind-anchor","target-changed":"locate-again","track-changed":"reacquire","track-uncertain":"reacquire",
   "guard":"recheck-guard","guard-changed":"recheck-guard","veto":"inspect-veto","outcome-changed":"audit-result",
   "handoff-expired":"refresh-both","handoff-mismatch":"inspect-both","reacquire-timeout":"reacquire","entry-timeout":"inspect-destination","handoff-changed":"inspect-both","gap":"reduce-capture-cost","stale":"capture-again",
@@ -81,6 +83,8 @@ export function auditSpec(p){
   const wanted=new Set([p.finish[0],p.guard,...(p.also??[]).map(x=>x[0]),...(p.veto??[])])
   const watch=Object.fromEntries(Object.entries(p.watch).filter(([k])=>wanted.has(k)))
   if(Object.values(watch).some(v=>["motion","diff","sound"].includes(v[0])))throw Error("时序否决证据不能离线复用，请重新观察。")
-  return {zones:p.zones,watch,code:[["frame"]],ms:2000,gap:1000,finish:[...p.finish.slice(0,2),1800,40],
+  // A separate audit cannot relax the window reader selected for the attempt.
+  return {zones:p.zones,watch,code:[["frame"]],ms:2000,gap:Math.min(p.gap??450,1000),
+    ...(p.capture==="isolated"?{capture:"isolated"}:{}),finish:[...p.finish.slice(0,2),1800,40],
     ...(p.anchor?{anchor:p.anchor}:{}),...(p.guard?{guard:p.guard}:{}),...(p.veto?{veto:p.veto}:{}),...(p.also?{also:p.also}:{})}
 }

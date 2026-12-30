@@ -25,6 +25,7 @@ sealed partial class ProgramMachine {
     bool Current(){return Live()&&Now<Millis;}
     internal int Frames,Sent,Seen;
     internal int Elapsed {get{return Now;}}
+    internal int ReadRemaining {get{return Frames==0?Gap:Math.Max(0,Gap-(Now-lastFrame));}}
     internal Map Transfer(string[] keys){
         Need(Reason=="complete"&&!Pending&&pointSeen==Seen&&memory!=null,"carry");
         var saved=new Map();foreach(var k in keys){Need(memory.ContainsKey(k),"carry");saved.Add(k,memory[k]);}return saved;
@@ -56,7 +57,7 @@ sealed partial class ProgramMachine {
             maxGapMs=Math.Max(priorGap,gapMax),sampleMs=cost,intervalMs=spacing,steps=instructions,marker,stopped,
             point=saved?new{label=marker,ms=pointAt,seen=pointSeen,memory}:null,
             environment=final?EnvironmentReport():null,outcome=final?Outcome():null,timeline=final?TimeEvidence():null,tail=final?trail.ToArray():null,failure=final?ExplainFailure():null,metrics=final?Metrics():null,
-            signals=final?probes.ToDictionary(p=>p.Key,p=>p.Value.Summary()):null};
+            framing=final?FramingReport():null,signals=final?probes.ToDictionary(p=>p.Key,p=>p.Value.Summary()):null};
     }
     void Point(string name){
         Need(!Pending,"pending");marker=name;pointAt=Now;pointSeen=Seen;memory=new Map();
@@ -72,13 +73,17 @@ sealed partial class ProgramMachine {
         Test();
         int start=Frames==0?Now:step+spacing;
         Wait(Math.Max(delay,start-Now));step=Now;requestedAt=Stopwatch.GetTimestamp();
-        var next=Capture();Test();CheckImage(next);int read=Now;acquire.Note(read-step);
+        var next=Capture();Test();
+        if(localHitsNow==null)CheckImage(next);
+        else Need(followProbe!=null&&Limit==0&&next.Width==windowWidth&&next.Height==windowHeight,"follow-frame");
+        int read=Now;acquire.Note(read-step);
         int gap=Frames==0?0:read-lastFrame;NoteInterval(gap,read);gapMax=Math.Max(gapMax,gap);
         Need(gap<=Gap,"gap");lastFrame=read;previous=image;image=next;Frames++;
         long decisionAt=clock.ElapsedTicks;values["frames"]=Frames;values["gap"]=gap;
         if(previous!=null&&ReferenceEquals(previous.ColorData,image.ColorData))repeatedFrames++;
         StartAssociations(read);CheckAssociations();
         foreach(var pair in probes){Test();Measure(pair.Key,pair.Value,read);RecordEdge(pair.Key,pair.Value,read);}
+        if(recovering&&localHitsNow==null&&followProbe.Miss==0&&Locked(followProbe)){recovering=false;foundAgain++;}
         Align(read);CheckRules();UpdateEnvironment();unobservedSteps=0;
         cost=Now-step;values["cost"]=cost;decision.Note(Now-read);
         decisionUs.Note((int)Math.Min(Int32.MaxValue,(clock.ElapsedTicks-decisionAt)*1000000.0/Stopwatch.Frequency));
@@ -144,6 +149,7 @@ sealed partial class ProgramMachine {
     void Send(Node n,Node ack){
         Need(!Pending&&Sent<Limit,"input-limit");Need(ack!=null&&ack.Op=="ack","ack-required");
         Need(image!=null&&Deliver!=null&&Frames>lastActionFrame,"frame-required");CheckRules();
+        foreach(var target in referencedTargets)Need(target.State==1&&target.Why==null&&target.Settled>=2&&Frames-lastActionFrame>=2,"landmark-unstable");
         Need(!probes.Values.Any(p=>p.Kind=="track"&&(p.Why=="crossing"||p.Why=="ambiguous"||p.Why=="rechecking")),"track-uncertain");
         var zone=Zones[n.Other];var box=zone;Rectangle observed=Rectangle.Empty;
         if(n.Focus!=null){box=FocusBox(n,zone);}

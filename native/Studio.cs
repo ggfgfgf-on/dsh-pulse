@@ -714,6 +714,7 @@ sealed partial class Studio : Form {
         Console.InputEncoding=new UTF8Encoding(false); Console.OutputEncoding=new UTF8Encoding(false);
         string flag=args.Length>0?args[0]:"--offline";
         if(flag=="--bench" || flag=="--check"){Console.WriteLine(new JavaScriptSerializer().Serialize(flag=="--bench" ? Arena.Bench() : Check()));return;}
+        if(flag=="--window-reader"){Surface.SetProcessDPIAware();WindowReader.Serve();return;}
         if(flag=="--program-stream"){ProgramStream.Run();return;}
         if(flag=="--program-frames"){ProgramFrames.Run();return;}
         Surface.SetProcessDPIAware();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);

@@ -1,3 +1,5 @@
+import {PerformanceObserver,performance} from "node:perf_hooks"
+
 // Keep sums in the numeric domain shared with ProgramMachine.Finite.
 // Grants are always smaller, explicit, and bound to their original source.
 export const programNumber=1_000_000_000
@@ -29,4 +31,43 @@ export function pageBudget(parts,ports){
   const remaining=deadline-performance.now()
   if(remaining<duration+setup)throw Error("page-lease")
   return {duration,setup,deadline,remainingMs:Number.isFinite(remaining)?Math.floor(remaining):null}
+}
+
+// Bounded per-session evidence. The host loop and GC are shared with other
+// work; overlap is diagnostic context, never a source of authority or time.
+export function slowFrames(signal){
+  const gc=[],events=[]
+  const observe=entries=>{
+    for(const entry of entries){
+      if(gc.length===64)gcSince=gc.shift()[1]
+      gc.push([entry.startTime,entry.startTime+entry.duration])
+    }
+  }
+  const watcher=new PerformanceObserver(list=>observe(list.getEntries()))
+  watcher.observe({entryTypes:["gc"]})
+  let closed=false,over100=0,over200=0,peak,previous=performance.eventLoopUtilization(),gcSince=0
+  const stop=()=>{
+    if(closed)return;closed=true;observe(watcher.takeRecords());watcher.disconnect()
+  }
+  if(signal.aborted)stop();else signal.addEventListener("abort",stop,{once:true})
+  const round=v=>Math.round(v*100)/100
+  function describe(item){
+    if(!item)return null
+    const {start,end,...data}=item
+    const overlap=gc.reduce((ms,[a,b])=>ms+Math.max(0,Math.min(b,end)-Math.max(a,start)),0)
+    return {...data,gcOverlapMs:start<gcSince?null:round(overlap)}
+  }
+  return {
+    start(){previous=performance.eventLoopUtilization()},
+    add(start,end,detail){
+      const sample=performance.eventLoopUtilization(),duration=end-start
+      const active=sample.active-previous.active;previous=sample
+      if(duration>100)over100++;if(duration>200)over200++
+      if(duration<=100&&peak&&duration<=peak.end-peak.start)return
+      const row={start,end,elapsedMs:round(duration),loopActiveMs:round(Math.max(0,active)),...detail}
+      if(!peak||duration>peak.end-peak.start)peak=row
+      if(duration>100){if(events.length===12)events.shift();events.push(row)}
+    },
+    report(){return {over100,over200,peak:describe(peak),recent:events.map(describe)}}
+  }
 }

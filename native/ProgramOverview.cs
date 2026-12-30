@@ -76,6 +76,9 @@ sealed partial class FlowDesk {
             why=="target-changed"||why=="anchor-changed"||why=="resize"||why=="stale"?"画面已变化或过期，请让模型重新取图。":
             why=="choice-conflict"?"多个互斥信号同时出现，已停止。":
             why=="outcome-changed"?"复查时目标状态又变了，请核对应用结果。":
+            why!=null&&why.StartsWith("landmark-")?"参照或目标未通过核对，未继续操作。请重看目标和相邻标识。":
+            why=="reader-timeout"?"独立绘制超时，已停止取图。请先核对原应用是否仍在响应。":
+            why!=null&&why.StartsWith("reader-")?"窗口身份或独立采集连接已变化，请核对原窗口并重新取图。":
             why!=null&&why.StartsWith("capture-")?"快速帧不可用，请重新取图并改用标准窗口帧。":
             why=="track-changed"?"目标在操作前移动了，请重新定位。":
             why=="entry-timeout"?"目标窗口未就绪，本段没有发出输入。":

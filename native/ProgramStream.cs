@@ -22,6 +22,14 @@ sealed class ProgramStream {
         if(fullReview&&phase!="confirm")throw new InvalidDataException();
         return pipe.Decode(msg,body,index,crop.HasValue&&!fullReview);
     }
+    CanvasPixels LivePicture(ProgramMachine m){
+        var box=m.NextCrop();
+        if(box.HasValue){
+            var patch=ReadPicture("live",box);
+            if(m.UseCrop(patch,box.Value))return patch;
+        }
+        var full=ReadPicture("live");m.FullRead();return full;
+    }
     void Confirm(){
         byte[] empty;var reply=pipe.Read(turn,false,out empty);
         object ok;if(!reply.TryGetValue("applied",out ok)||!true.Equals(ok))throw new ProgramMachine.Fault("transport-unknown");
@@ -54,18 +62,22 @@ sealed class ProgramStream {
                 if(seedPixels>6L*2560*1600)throw new ProgramMachine.Fault("seed-memory");
                 var m=new ProgramMachine(seed,(Map)parts[index]["program"]);
                 m.SourceName="page";m.PairedAllowed=paired[index];
+                if(parts[index].ContainsKey("followView")&&true.Equals(parts[index]["followView"])){
+                    if(parts.Length!=1||!regions[index])throw new ProgramMachine.Fault("follow-scope");
+                    m.EnableFollow();
+                }
                 if(m.Decibels!=0)throw new ProgramMachine.Fault("scope");
                 machines.Add(m);imports.Add(((System.Collections.IEnumerable)parts[index]["carry"]).Cast<string>().ToArray());
             }
             group=new ProgramSeries(machines.ToArray(),imports.ToArray());
             group.Run(()=>true,(i,m)=>{
-                index=i;m.Live=()=>true;m.Capture=()=>ReadPicture("live");m.Deliver=Send;m.Run();
+                index=i;m.Live=()=>true;m.Capture=()=>LivePicture(m);m.Deliver=Send;m.Run();
             },r=>pipe.Write(new{kind="progress",index,report=r}));
-            pipe.Write(new{kind="finished",report=group.Status(true),pictures=pipe.Pictures,bytes=pipe.Bytes,identical=pipe.Identical});
+            pipe.Write(new{kind="finished",pixels=pipe.Timing(),report=group.Status(true),pictures=pipe.Pictures,bytes=pipe.Bytes,identical=pipe.Identical});
         }catch(Exception e){
             var fault=e as ProgramMachine.Fault;string reason=fault==null?"transport":fault.Code;
             if(group!=null)group.Current.Reason=reason;
-            pipe.Write(new{kind="failed",reason,index,report=group==null?null:group.Status(true),pictures=pipe.Pictures,bytes=pipe.Bytes});
+            pipe.Write(new{kind="failed",pixels=pipe.Timing(),reason,index,report=group==null?null:group.Status(true),pictures=pipe.Pictures,bytes=pipe.Bytes});
         }
     }
     internal static void Run(){new ProgramStream().Work();}

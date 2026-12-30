@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using PixelPoint=System.Drawing.Point;
 using System.Collections.Generic;
 using System.Linq;
 using System.Globalization;
@@ -21,11 +22,12 @@ sealed partial class ProgramMachine {
         internal double AccelX,AccelY;internal int Reversals,RecheckAt,Continued;internal string RecheckSignature;
         internal double Jitter,BaseW,BaseH;internal string Appearance;internal int DriftBlocks,Adjusted;
         internal Rectangle Located;internal bool WatchStill,WatchFocus;internal int Still,Settled;
+        internal Rectangle Landmark;internal int LandmarkBlocks;
         internal double X=-1,Y=-1,Dx,Dy,Ratio;internal bool HasPin;internal int PinX,PinY;
         internal bool Occluded;internal int Reacquired,RecoveryNeed;internal string Why,Signature,NextSignature;internal double NextW,NextH,Margin;internal int Crossings;
         internal double CandidateX,CandidateY;internal bool Found;internal int Rechecks,Blocked,Matched;
         internal double Vx,Vy,Confidence,W,H,AwaitX,AwaitY;internal int Confirm,MissMs;
-        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin};}
+        internal object Summary(){return new{value=State,frames=Stable,recent=Recent,changes=Transitions,jitter=Math.Round(Jitter,2),driftBlocks=DriftBlocks,adjusted=Adjusted,reversals=Reversals,continued=Continued,still=Still,settled=Settled,count=Count,segment=Segment,issue=Why,confidence=(int)Confidence,missMs=MissMs,rechecks=Rechecks,withheld=Blocked,matched=Matched,crossings=Crossings,reacquired=Reacquired,locked=Kind=="track"&&Locked(this),streak=LockStreak,peakStreak=PeakLock,interruptions=Interruptions,longGaps=LongGaps,assignmentGap=(int)Margin,landmarkBlocks=LandmarkBlocks};}
     }
     Probe ReadProbe(string name,object[] a){
         Need(a.Length>=2&&a[0] is string,"sensor");var p=new Probe{Kind=(string)a[0]};
@@ -41,7 +43,14 @@ sealed partial class ProgramMachine {
                 p.Tolerance=a.Length==5?Int(a[4],0,96):32;break;
             case "pixel":Need(a.Length==2);break;
             case "motion":case "diff":case "change":Need(a.Length==3);p.Threshold=Int(a[2],1,1000);break;
-            case "find":Need(a.Length==2&&w>=12&&h>=12&&w<=300&&h<=240&&probes.Values.Count(t=>t.Kind=="find")<3,"pattern");break;
+            case "find":
+                Need((a.Length==2||a.Length==3)&&w>=12&&h>=12&&w<=300&&h<=240&&probes.Values.Count(t=>t.Kind=="find")<3,"pattern");
+                if(a.Length==3){
+                    var cue=Zones[Zone(a[2])];
+                    Need(cue.Width>=12&&cue.Height>=12&&cue.Width<=300&&cue.Height<=240&&!cue.IntersectsWith(p.Box),"landmark-region");
+                    Need(LandmarkDetail(Seed,cue,PixelPoint.Empty),"landmark-detail");p.Landmark=cue;
+                }
+                break;
             case "text":
                 p.Text=a.Length==3?a[2] as string:null;
                 Need(!String.IsNullOrWhiteSpace(p.Text)&&p.Text.Length<=48&&!p.Text.Any(Char.IsControl)&&w*h<=240000&&!probes.Values.Any(t=>t.Kind=="text"),"text");break;
@@ -106,7 +115,31 @@ sealed partial class ProgramMachine {
         probe.Ratio=result?1000.0:0.0;return true;
     }
 
+    // Check the original landmark at exactly the observed translation. Empty
+    // background cannot support a match, even if most pixels are unchanged.
+    bool LandmarkDetail(CanvasPixels frame,Rectangle cue,PixelPoint offset){
+        int edges=0,changed=0;
+        for(int y=cue.Top+1;y<cue.Bottom;y++){
+            if(!ReferenceEquals(frame,Seed)&&(y&15)==0)Test();
+            for(int x=cue.Left+1;x<cue.Right;x++){
+                int i=y*Seed.Width+x,rgb=Seed.ColorData[i];
+                if(CanvasPixels.Gap(rgb,Seed.ColorData[i-1])<36&&CanvasPixels.Gap(rgb,Seed.ColorData[i-Seed.Width])<36)continue;
+                edges++;int j=(y+offset.Y)*frame.Width+x+offset.X;
+                if(CanvasPixels.Gap(rgb,frame.ColorData[j])>=26)changed++;
+            }
+        }
+        return edges>=Math.Max(12,cue.Width*cue.Height/200)&&changed*10<=edges;
+    }
+    bool HasLandmark(Probe p,CanvasPixels frame,Rectangle hit){
+        if(p.Landmark.IsEmpty)return true;
+        if(hit.IsEmpty||!frame.SameSize(Seed))return false;
+        var offset=new PixelPoint(hit.X-p.Box.X,hit.Y-p.Box.Y);
+        var area=p.Landmark;area.Offset(offset);
+        return new Rectangle(0,0,frame.Width,frame.Height).Contains(area)&&
+            frame.ChangeAt(Seed,area,offset)<=.04&&LandmarkDetail(frame,p.Landmark,offset);
+    }
     void Measure(string name,Probe p,int at){
+        string priorIssue=p.Why;
         bool yes=false;double x=-1,y=-1;int rgb=0;var r=p.Box;if(p.Kind!="track"){p.Count=0;p.Why=null;}int lastHit=p.LastHit;
         bool unchanged=previous!=null&&ReferenceEquals(image.ColorData,previous.ColorData);
         Rectangle priorBox=p.Located;double oldRatio=p.Ratio;
@@ -127,7 +160,7 @@ sealed partial class ProgramMachine {
             }
             case "find":{
                 if(unchanged){
-                    yes=p.State==1;if(yes){x=p.X;y=p.Y;}else p.Why=p.MissingOnly?"missing":"not-unique";
+                    yes=p.State==1;if(yes){x=p.X;y=p.Y;}else p.Why=priorIssue??(p.MissingOnly?"missing":"not-unique");
                     probeReuses++;break;
                 }
                 lookups++;Rectangle hint=priorBox;
@@ -145,9 +178,12 @@ sealed partial class ProgramMachine {
                         if(yes){x=1000.0*(hit.Left+hit.Width/2)/image.Width;y=1000.0*(hit.Top+hit.Height/2)/image.Height;}
                     }catch(ArgumentException){yes=false;}
                 }
+                if(yes&&!HasLandmark(p,image,hit)){
+                    p.LandmarkBlocks++;p.MissingOnly=false;yes=false;x=y=-1;p.Why="landmark-changed";
+                }
                 if(yes&&!hint.IsEmpty&&Math.Abs(hit.X-hint.X)<=5&&Math.Abs(hit.Y-hint.Y)<=5)localHits++;
                 p.Located=yes?hit:Rectangle.Empty;
-                if(!yes)p.Why=p.MissingOnly?"missing":"not-unique";break;
+                if(!yes&&p.Why==null)p.Why=p.MissingOnly?"missing":"not-unique";break;
             }
             case "track":
                 yes=p.Found;if(yes){x=p.CandidateX;y=p.CandidateY;p.Matched++;}else p.Blocked++;break;

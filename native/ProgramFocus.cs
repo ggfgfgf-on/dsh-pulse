@@ -49,7 +49,7 @@ sealed partial class ProgramMachine {
     // Only the browser owner can opt in. Both observations independently ran
     // all sensors, guards and anchor checks, including global ambiguity checks.
     internal bool ReviewPair(Input input){
-        if(!PairedAllowed||Strategy!="react"||input.Focus==null||input.Hold!=0||input.Gesture!="tap"||
+        if(referencedTargets.Length>0||!PairedAllowed||Strategy!="react"||input.Focus==null||input.Hold!=0||input.Gesture!="tap"||
             previous==null||Frames-lastActionFrame<2||!ReferenceEquals(input.Image,image)||
             Decibels!=0||ProofCount>0||Guard!=null&&probes[Guard].Kind!="color"||
             Veto.Any(k=>probes[k].Kind!="color")||Now-step>65||image.Age>65||previous.Age>130)return false;
@@ -60,7 +60,10 @@ sealed partial class ProgramMachine {
         ReviewObserved(image,prior,System.Drawing.Point.Empty,true);pairUses++;return true;
     }
     Probe[] focusChecks;bool fixedTargets;
+    Probe[] referencedTargets;
     void PlanFocusChecks(){
+        referencedTargets=probes.Values.Where(p=>!p.Landmark.IsEmpty).ToArray();
+        if(Limit>0)foreach(var p in referencedTargets)p.WatchFocus=true;
         focusChecks=probes.Values.Where(p=>p.WatchFocus).ToArray();
         fixedTargets=Limit>0&&!probes.Values.Any(p=>p.Kind=="find"||p.Kind=="track");
     }

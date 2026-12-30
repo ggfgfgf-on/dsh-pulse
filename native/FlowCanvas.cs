@@ -15,7 +15,12 @@ sealed partial class Surface {
     [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW")]
     static extern IntPtr CanvasMessage(IntPtr window,uint message,IntPtr flags,IntPtr position,uint options,uint timeout,out IntPtr result);
     internal CanvasPixels CanvasRead(){
-        Tie();using(var frame=StoryPixels()){Tie();return new CanvasPixels(frame);}
+        Bitmap scratch=null;
+        try{return CanvasRead(ref scratch);}finally{if(scratch!=null)scratch.Dispose();}
+    }
+    internal CanvasPixels CanvasRead(ref Bitmap scratch){
+        Tie();long captured=PaintStory(ref scratch);Tie();
+        return new CanvasPixels(scratch,captured);
     }
     internal bool FrontCanvas(){Check();Tie();return GetForegroundWindow()==hwnd||SetForegroundWindow(hwnd);}
     internal bool ActiveCanvas {get{return GetForegroundWindow()==hwnd;}}
@@ -230,11 +235,19 @@ sealed partial class FlowDesk {
                seed.Id!=SceneText(packet,"frame")||WindowTag(window.App)!=window.Tag||canvas.Images+2>canvas.ImageLimit){reject("stale");return;}
             var check=new ProgramMachine(seed,(Dictionary<string,object>)packet["program"]);
             canvas.Images+=2;
-            var audit=await Task.Run(()=>check.Audit(()=>{
-                if(!live()||WindowTag(window.App)!=window.Tag)throw new OperationCanceledException();
-                return window.App.CanvasRead();
-            },live));
-            if(!live()||window.Last!=seed||WindowTag(window.App)!=window.Tag)throw new OperationCanceledException();
+            var audit=await Task.Run(()=>{
+                Func<bool> scoped=()=>live()&&WindowTag(window.App)==window.Tag;
+                if(check.CaptureMode=="isolated"){
+                    using(var stream=new ProgramCapture(window.App,check,()=>scoped()&&window.App.ActiveCanvas))
+                        return check.Audit(stream.Read,scoped);
+                }
+                return check.Audit(()=>{
+                    if(!scoped())throw new OperationCanceledException();
+                    return window.App.CanvasRead();
+                },scoped);
+            });
+            if(!live()||window.Last!=seed||WindowTag(window.App)!=window.Tag||programSpeech!=SceneText(packet,"attempt"))
+                throw new OperationCanceledException();
             emit(new{kind="flow-scene-reply",lease,id=request,status="ok",picture=new{audit,remaining=canvas.ImageLimit-canvas.Images}});
             notice.Text="已在原窗口重新核对两帧。请结合原应用实际结果判断。";return;
         }

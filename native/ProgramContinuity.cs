@@ -19,7 +19,7 @@ sealed partial class ProgramMachine {
     }
 
     sealed class LinkPair {internal string From,Here;internal int Tolerance;internal double Baseline,Deviation;}
-    LinkPair[] links=new LinkPair[0];int linkReads,maxLinkAge;bool boundLink;
+    LinkPair[] links=new LinkPair[0];int linkReads,maxLinkAge,requiredLinkReads=2;bool boundLink;
     long linkAge,sourceRequestedAt;
     internal string HereSignal {get{return links.Length==0?null:links[0].Here;}}
     internal string FailedPair {get{
@@ -28,13 +28,15 @@ sealed partial class ProgramMachine {
         return pair==null?null:pair.From+" → "+pair.Here;
     }}
     internal string LinkLabel {get{return links.Length==0?null:String.Join("；",links.Select(l=>l.From+" → "+l.Here+" 差 ≤ "+l.Tolerance+"‰"))+
-        (maxLinkAge>0?" · 来源限 "+maxLinkAge+" 毫秒":"");}}
+        " · 新图 "+requiredLinkReads+" 次"+(maxLinkAge>0?" · 来源限 "+maxLinkAge+" 毫秒":"");}}
     void ConfigureLinks(object raw){
         var spec=raw as Map;object[] rows;
         if(spec==null)rows=new[]{raw};
         else{
-            Need(spec.Count==2&&spec.ContainsKey("pairs")&&spec.ContainsKey("maxAgeMs"),"handoff-spec");
+            Need((spec.Count==2||spec.Count==3&&spec.ContainsKey("reads"))&&spec.ContainsKey("pairs")&&spec.ContainsKey("maxAgeMs"),"handoff-spec");
+            if(spec.ContainsKey("reads"))requiredLinkReads=Int(spec["reads"],2,5);
             maxLinkAge=Int(spec["maxAgeMs"],100,60000);rows=ListOf(spec["pairs"]);
+            Need(maxLinkAge>(requiredLinkReads-1)*Tick,"handoff-budget");
         }
         Need(rows.Length>=1&&rows.Length<=6,"handoff-spec");
         links=rows.Select(row=>{
@@ -54,7 +56,7 @@ sealed partial class ProgramMachine {
         foreach(var l in links){var p=from.probes[l.From];Need(p.State==1&&p.Why==null,"handoff-changed");l.Baseline=p.Ratio;}
         // Include capture, history serialization and the switch itself.
         // The prior machine stopwatch has already stopped at this point.
-        sourceRequestedAt=from.requestedAt;boundLink=true;
+        sourceRequestedAt=Math.Min(from.requestedAt,from.image.Taken);boundLink=true;
     }
     void CheckLinkAge(){
         if(links.Length==0||Sent>0)return;Need(boundLink,"handoff-spec");
@@ -63,7 +65,11 @@ sealed partial class ProgramMachine {
     }
     void VerifyLink(){
         if(links.Length==0)return;CheckLinkAge();Location="compare";
-        for(int i=0;i<2;i++){Sample(i==0?0:Math.Min(40,Tick),false);CheckLinkAge();linkReads++;}
+        for(int i=0;i<requiredLinkReads;i++){
+            long request=System.Diagnostics.Stopwatch.GetTimestamp();
+            Sample(i==0?0:Math.Min(40,Tick),false);CheckLinkAge();
+            Need(image.Taken>=request,"handoff-expired");linkReads++;
+        }
     }
     void CompareLinks(CanvasPixels fresh,System.Drawing.Point origin){
         if(links.Length==0||Sent>0)return;CheckLinkAge();
@@ -75,11 +81,11 @@ sealed partial class ProgramMachine {
     }
     object LinkReport(){return links.Length==0?null:new {from=links[0].From,here=HereSignal,tolerance=links[0].Tolerance,
         pairs=links.Select(l=>new{from=l.From,here=l.Here,tolerance=l.Tolerance,largestDelta=Math.Round(l.Deviation,1)}).ToArray(),
-        maxAgeMs=maxLinkAge,ageMs=linkAge,reads=linkReads,verified=boundLink&&linkReads==2&&Reason!="handoff-mismatch"&&Reason!="handoff-expired",businessConfirmed=false};}
+        maxAgeMs=maxLinkAge,ageMs=linkAge,reads=linkReads,requiredReads=requiredLinkReads,verified=boundLink&&linkReads==requiredLinkReads&&Reason!="handoff-mismatch"&&Reason!="handoff-expired",businessConfirmed=false};}
 
     int recoveryUntil,reacquireReads,refreshAttempts,refreshed,searchAttempts,searchSuccess,searchMisses;
     internal string ComparisonText {get{return HereSignal==null?"本段未设置颜色对照。":
-        Reason=="handoff-expired"?"来源证据已过期。":Reason=="handoff-mismatch"?"两段画面不一致。":linkReads==2?"颜色对照通过，仅为画面证据。":"颜色对照未完成。";}}
+        Reason=="handoff-expired"?"来源证据已过期。":Reason=="handoff-mismatch"?"两段画面不一致。":linkReads==requiredLinkReads?"颜色对照通过，仅为画面证据。":"颜色对照未完成。";}}
     internal string ObservationText {get{
         string text=observationWindows>0?"稳定片段 "+observationHits+" 次，不确定 "+observationUncertain+" 帧。":"";
         if(refreshAttempts>0)text+="移动前重看 "+refreshAttempts+" 次，重新定位后派发 "+refreshed+" 次。";

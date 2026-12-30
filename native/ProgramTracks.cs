@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Drawing;
 
 sealed partial class ProgramMachine {
     sealed class TrackGroup {
@@ -44,7 +45,7 @@ sealed partial class ProgramMachine {
         if(p.Confirm>0&&at-p.RecheckAt<=Math.Min(ContinuityMs,Math.Max(150,Tick*2))){
             tx=.4*tx+.6*p.AwaitX;ty=.4*ty+.6*p.AwaitY;
         }
-        double x=(hit.X-tx)*image.Width/1000,y=(hit.Y-ty)*image.Height/1000;
+        double x=(hit.X-tx)*Seed.Width/1000,y=(hit.Y-ty)*Seed.Height/1000;
         double distance=Math.Sqrt(x*x+y*y);
         double shape=first?0:Math.Abs(hit.W-p.W)+Math.Abs(hit.H-p.H);
         double texture=first?0:AppearanceGap(p.Signature,hit.Signature);
@@ -95,16 +96,110 @@ sealed partial class ProgramMachine {
         return picks;
     }
     int ContinuityMs {get{return Math.Min(Gap,Math.Min(480,Math.Max(180,2*Math.Max(Tick,spacing))));}}
+    // A local image is never pasted into an older full frame. Only a single
+    // read-only track may consume one, with coordinates in the seed grid.
+    Probe followProbe;FastColors smallDetector;byte[] smallBytes;CurrentHit[] localHitsNow;
+    int windowWidth,windowHeight,fullAt,runLocal,fullReads,smallReads,keptLocal,localFailures,refreshes,lateLocal,foundAgain;
+    bool recovering,returningFromCrop;long areaRead;string lastSwitch;
+    int recentLocalMs,refreshDiscards;
+    readonly System.Collections.Generic.Queue<object> framingHistory=new System.Collections.Generic.Queue<object>();
+    internal void EnableFollow(){
+        Need(Limit==0&&probes.Count==1&&groups.Count==1&&groups[0].Rows.Count==1&&Anchor==null&&
+            Guard==null&&Veto.Length==0&&endCheck==null&&entryCheck==null&&links.Length==0&&
+            Seed.Width==Seed.ClientWidth&&Seed.Height==Seed.ClientHeight,"follow-scope");
+        followProbe=groups[0].Rows[0];var b=followProbe.Box;
+        Need(b.Width>=96&&b.Height>=96,"follow-geometry");
+        windowWidth=Math.Min(192,Math.Max(80,b.Width/3));windowHeight=Math.Min(160,Math.Max(80,b.Height/3));
+        smallDetector=new FastColors(new[]{followProbe.Shade},new[]{followProbe.Shape},false,true,true,true);
+        smallBytes=new byte[4*windowWidth*windowHeight];
+    }
+    void FramingChange(string mode,string why){
+        if(lastSwitch==mode)return;lastSwitch=mode;
+        if(framingHistory.Count==16)framingHistory.Dequeue();
+        framingHistory.Enqueue(new{afterFrame=Frames,ms=Now,mode,why});
+    }
+    internal Rectangle? NextCrop(){
+        var p=followProbe;if(p==null)return null;Test();
+        // Start a full check before the next crop is likely to run past
+        // the refresh deadline. This is not an interruption of the track.
+        bool refresh=runLocal>=6||Now-fullAt+Math.Min(120,recentLocalMs)>=240;
+        if(!Locked(p)||p.LockStreak<2||p.Occluded||p.Miss>0||recovering||Now-p.LastHit>ContinuityMs||
+           p.W+24>windowWidth||p.H+24>windowHeight||refresh){
+            if(refresh&&runLocal>0)refreshes++;
+            FramingChange("full",refresh?"refresh":"search");return null;
+        }
+        int cx=(int)Math.Round(p.X*Seed.Width/1000),cy=(int)Math.Round(p.Y*Seed.Height/1000);
+        int x=Math.Max(p.Box.Left,Math.Min(p.Box.Right-windowWidth,cx-windowWidth/2));
+        int y=Math.Max(p.Box.Top,Math.Min(p.Box.Bottom-windowHeight,cy-windowHeight/2));
+        FramingChange("local","locked");return new Rectangle(x,y,windowWidth,windowHeight);
+    }
+    internal void FullRead(){
+        if(followProbe==null)return;
+        // Sample enforces the program gap and StartAssociations breaks
+        // continuity on a long interval. A crop is a different viewport.
+        if(returningFromCrop)groups[0].Detector.ResumeArea(false);
+        returningFromCrop=false;
+        fullReads++;runLocal=0;fullAt=Now;localHitsNow=null;areaRead+=(long)Seed.Width*Seed.Height;
+        FramingChange("full","search");
+    }
+    internal bool UseCrop(CanvasPixels local,Rectangle box){
+        Test();var p=followProbe;
+        Need(p!=null&&Limit==0&&p.Box.Contains(box)&&local.Width==windowWidth&&local.Height==windowHeight&&
+             box.Size==new Size(local.ClientWidth,local.ClientHeight),"follow-geometry");
+        returningFromCrop=true;smallReads++;areaRead+=(long)local.Width*local.Height;
+        Buffer.BlockCopy(local.ColorData,0,smallBytes,0,smallBytes.Length);
+        smallDetector.ResumeArea(true);
+        FastColors.Item[] unused;var issue=smallDetector.Analyze(smallBytes,box.Width,box.Height,Now,out unused);scanCount++;
+        var why=issue??(smallDetector.Boundary?"boundary":smallDetector.Overflow?"overflow":
+            smallDetector.Blobs.Count==0?"missing":smallDetector.Blobs.Count>1?"ambiguous":null);
+        int dt=Now-p.LastHit;recentLocalMs=Math.Max(1,Now-step);
+        if(dt>ContinuityMs){lateLocal++;why="gap";}
+        if(why==null){
+            // Require clearance on every side before accepting a moving crop.
+            var bounds=smallDetector.Blobs[0].box;
+            if(bounds[0]<40||bounds[1]<40||bounds[2]>960||bounds[3]>960)why="edge";
+        }
+        if(why==null){
+            var proposal=MapBlobs(smallDetector,box);
+            if(Cost(p,proposal[0],Now,true)<65){
+                if(Now-fullAt>=240){
+                    // This sample is still continuous, but a global check is
+                    // due. Discard it without changing identity or velocity.
+                    refreshes++;refreshDiscards++;FramingChange("full","refresh");return false;
+                }
+                localHitsNow=proposal;keptLocal++;runLocal++;return true;
+            }
+            why="mismatch";
+        }
+        // Do not signal absence, dispatch handlers or satisfy a wait until a
+        // fresh full search has run. Break velocity continuity across the gap.
+        localFailures++;recovering=true;FramingChange("full",why);
+        p.Occluded=true;p.Confirm=0;p.RecheckSignature=null;
+        p.Vx=p.Vy=p.AccelX=p.AccelY=p.Dx=p.Dy=0;
+        return false;
+    }
+    internal object FramingReport(){
+        if(followProbe==null)return null;
+        return new{mode="follow",readOnly=true,fullReads,smallReads,keptLocal,localFailures,refreshes,refreshDiscards,lateLocal,foundAgain,
+            areaRead,wholeEquivalent=(long)(fullReads+smallReads)*Seed.Width*Seed.Height,
+            lastScope=localHitsNow==null?"full":"local",history=framingHistory.ToArray()};
+    }
+    CurrentHit[] MapBlobs(FastColors detector,Rectangle r){
+        return detector.Blobs.Select(b=>new CurrentHit{
+            X=(r.Left*1000.0+(b.box[0]+b.box[2])*.5*r.Width)/Seed.Width,
+            Y=(r.Top*1000.0+(b.box[1]+b.box[3])*.5*r.Height)/Seed.Height,
+            W=(b.box[2]-b.box[0])*r.Width/1000.0,H=(b.box[3]-b.box[1])*r.Height/1000.0,Signature=b.detail+b.shade}).ToArray();
+    }
     void StartAssociations(int at){
         foreach(var g in groups){
             Test();var r=g.Rows[0].Box;var data=g.Pixels;FastColors.Item[] unused;
-            for(int j=0;j<r.Height;j++)System.Buffer.BlockCopy(image.ColorData,4*((j+r.Top)*image.Width+r.Left),data,4*j*r.Width,4*r.Width);
-            string issue=g.Detector.Analyze(data,r.Width,r.Height,at,out unused);scanCount++;
-            if(issue!=null)throw new Fault("track-"+issue);
-            var candidates=g.Detector.Blobs.Select(b=>new CurrentHit{
-                X=(r.Left*1000.0+(b.box[0]+b.box[2])*.5*r.Width)/image.Width,
-                Y=(r.Top*1000.0+(b.box[1]+b.box[3])*.5*r.Height)/image.Height,
-                W=(b.box[2]-b.box[0])*r.Width/1000.0,H=(b.box[3]-b.box[1])*r.Height/1000.0,Signature=b.detail+b.shade}).ToArray();
+            var candidates=localHitsNow;var detector=candidates==null?g.Detector:smallDetector;
+            if(candidates==null){
+                for(int j=0;j<r.Height;j++)Buffer.BlockCopy(image.ColorData,4*((j+r.Top)*Seed.Width+r.Left),data,4*j*r.Width,4*r.Width);
+                string issue=detector.Analyze(data,r.Width,r.Height,at,out unused);scanCount++;
+                if(issue!=null)throw new Fault("track-"+issue);
+                candidates=MapBlobs(detector,r);
+            }
             // A stalled source may skip an entire crossing. Never carry an
             // actionable lock or velocity through a blind interval.
             foreach(var p in g.Rows)if(p.Segment>0&&p.Miss==0&&at-p.LastHit>ContinuityMs){
@@ -116,8 +211,8 @@ sealed partial class ProgramMachine {
             double[] margins;var match=Assign(costs,out margins);
             for(int i=0;i<n;i++){
                 var p=g.Rows[i];p.Count=m;p.Found=false;p.Margin=0;int k=match[i];
-                if(g.Detector.Overflow||m==0||g.Detector.Boundary&&(!p.HasPin&&p.Segment==0||Limit>0)){
-                    Miss(p,g.Detector.Overflow?"overflow":g.Detector.Boundary?"boundary":"missing");continue;
+                if(detector.Overflow||m==0||detector.Boundary&&(followProbe!=null||!p.HasPin&&p.Segment==0||Limit>0)){
+                    Miss(p,detector.Overflow?"overflow":detector.Boundary?"boundary":"missing");continue;
                 }
                 if(k<0){Miss(p,"ambiguous");continue;}
                 var h=candidates[k];double score=costs[i,k],margin=p.Margin=margins[i];
@@ -125,7 +220,7 @@ sealed partial class ProgramMachine {
                 if(m<n)for(int j=0;j<n;j++)if(j!=i&&costs[j,k]<72&&costs[j,k]-score<25)margin=0;
                 if(margin<(p.Occluded?15:9)){Miss(p,"ambiguous");continue;}p.Margin=margin;
                 if(p.Segment!=0&&(p.Miss>0||p.Occluded)){
-                    double shift=Math.Abs(p.AwaitX-h.X)*image.Width/1000+Math.Abs(p.AwaitY-h.Y)*image.Height/1000;
+                    double shift=Math.Abs(p.AwaitX-h.X)*Seed.Width/1000+Math.Abs(p.AwaitY-h.Y)*Seed.Height/1000;
                     p.RecoveryNeed=p.Occluded||at-p.LastHit>350?3:2;
                     double step=Math.Max(24,Math.Min(76,(at-p.RecheckAt)*.75));
                     if(p.Confirm==0||at-p.RecheckAt>ContinuityMs||shift>step||AppearanceGap(p.RecheckSignature,h.Signature)>3)p.Confirm=1;
@@ -146,9 +241,9 @@ sealed partial class ProgramMachine {
         var tracks=probes.Values.Where(t=>t.Kind=="track"&&t.Found).ToArray();
         for(int i=0;i<tracks.Length;i++)for(int j=0;j<i;j++){
             var a=tracks[i];var b=tracks[j];if(a.Shade!=b.Shade)continue;
-            double x=(a.CandidateX-b.CandidateX)*image.Width/1000,y=(a.CandidateY-b.CandidateY)*image.Height/1000;
-            double dx=a.State==1&&b.State==1?x-(a.X-b.X)*image.Width/1000:0;
-            double dy=a.State==1&&b.State==1?y-(a.Y-b.Y)*image.Height/1000:0;
+            double x=(a.CandidateX-b.CandidateX)*Seed.Width/1000,y=(a.CandidateY-b.CandidateY)*Seed.Height/1000;
+            double dx=a.State==1&&b.State==1?x-(a.X-b.X)*Seed.Width/1000:0;
+            double dy=a.State==1&&b.State==1?y-(a.Y-b.Y)*Seed.Height/1000:0;
             double t=Math.Max(0,Math.Min(1,(x*dx+y*dy)/Math.Max(1,dx*dx+dy*dy)));
             if(Math.Abs(x-dx*t)<Math.Max(5,.38*(a.NextW+b.NextW))&&Math.Abs(y-dy*t)<Math.Max(5,.38*(a.NextH+b.NextH))){
                 Miss(a,"crossing");Miss(b,"crossing");a.Crossings++;b.Crossings++;
@@ -161,8 +256,8 @@ sealed partial class ProgramMachine {
                 p.Appearance=p.NextSignature;p.BaseW=p.NextW;p.BaseH=p.NextH;
             }else{
                 p.Continued++;double dt=Math.Min(.13,Math.Max(0,Now-p.LastHit)/1000.0);
-                double rx=(p.CandidateX-p.X-p.Vx*dt)*image.Width/1000;
-                double ry=(p.CandidateY-p.Y-p.Vy*dt)*image.Height/1000;
+                double rx=(p.CandidateX-p.X-p.Vx*dt)*Seed.Width/1000;
+                double ry=(p.CandidateY-p.Y-p.Vy*dt)*Seed.Height/1000;
                 p.Jitter=.75*p.Jitter+.25*Math.Min(64,Math.Sqrt(rx*rx+ry*ry));
                 if(p.Jitter>6)p.Adjusted++;
             }

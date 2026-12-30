@@ -54,14 +54,17 @@ function recoveryHint(f,rows,lastInputStage,firstUnverified){
   const previous=rows[f.stage-2],link=f.metrics?.link,failed=f.failure?.signal
   const action=f.pending?"check-original":conflict?"resolve-conflict":
     f.reason==="handoff-expired"?"refresh-pair":f.reason==="handoff-mismatch"?"compare-pair":
-    f.reason==="handoff-changed"?"check-source":f.reason==="complete"?
+    f.reason==="handoff-changed"?"check-source":f.reason.startsWith("reader-")?"inspect-capture":
+    f.reason.startsWith("landmark-")?"inspect-neighbors":f.reason==="complete"?
       (firstUnverified?"inspect-unverified":"inspect-result"):last.sent?"review-attempts":"inspect-stage"
-  const pair=action==="refresh-pair"||action==="compare-pair"
+  const pair=action==="refresh-pair"||action==="compare-pair"||action==="check-source"
   const target=f.pending?lastInputStage:conflict?.stage??(f.reason==="complete"?firstUnverified:f.stage)
   const inspectStages=pair&&previous?[previous.stage,last.stage]:target?[target]:[]
   const signals=pair?(link?.pairs??[]).filter(p=>!failed||p.here===failed||p.largestDelta>p.tolerance)
     .map(p=>({from:p.from,here:p.here,tolerance:p.tolerance,largestDelta:action==="refresh-pair"?null:p.largestDelta})):[]
   return {action,inspectStages,signals,
+    reads:link?{observed:link.reads??null,required:link.requiredReads??2}:null,
+    capture:action==="inspect-capture"?f.metrics?.source?.capture?.isolated??null:null,
     expiredByMs:action==="refresh-pair"&&link?.maxAgeMs?Math.max(0,link.ageMs-link.maxAgeMs):null,
     laterUnstarted:rows.length-f.stage,hasPriorInput:f.sent>0,
     mayReplay:false,authorized:false,dispatched:false}
@@ -86,7 +89,25 @@ export function stageEvidence(parts,f,audits){
       phase:!arrived?"not-started":completed?"complete":sent!==seen?"pending":row.reason,
       ...(audit?{audit}:{})}
   })
-  return {stages,visualStages,checkedLinks,firstUnverified,lastInputStage,
+  // Group unresolved facts by stage, never by window label alone: two visits
+  // to one application may refer to different records. This is not a replay list.
+  const review=[]
+  for(const row of stages){
+    if(row.stage>ledger.stage)break
+    const issues=[]
+    if(row.sent!==row.seen)issues.push("check-original")
+    if(row.audit?.conflict)issues.push("audit-conflict")
+    if(row.link===false)issues.push("refresh-both")
+    if(row.sent&&(!row.goal||!row.visual))issues.push("no-visual-proof")
+    if(row.sent)issues.push("check-business-receipt")
+    if(issues.length)review.push({stage:row.stage,view:row.view,sourceIndex:row.sourceIndex,issues,
+      previousStage:row.link===false&&row.stage>1?row.stage-1:null,
+      requiresIndependentReceipt:row.sent>0,mayReplay:false})
+  }
+  review.sort((a,b)=>Number(b.issues.includes("check-original"))-Number(a.issues.includes("check-original"))||
+    Number(b.issues.includes("audit-conflict"))-Number(a.issues.includes("audit-conflict"))||a.stage-b.stage)
+  return {stages,visualStages,checkedLinks,firstUnverified,lastInputStage,review,
+    firstReview:review[0]??null,reviewCount:review.length,
     recheck:recoveryHint(f,stages,lastInputStage,firstUnverified),
     allVisual:visualStages===parts.length,businessConfirmed:false}
 }
@@ -115,15 +136,35 @@ export function planRepair(run,program,protectNext=false){
   if(protect&&(program.gap??450)>(prior.gap??450))throw Error("修订不可放宽允许的画面间隔。")
   const before=explainEffects(prior,true).map(stableProgram),after=explainEffects(program,true)
   if(after.some(e=>!before.includes(stableProgram(e))))throw Error("修订不能新增动作、输入区名称、按住时间或动态目标。")
+  if(used&&after.length){
+    // A counter alone cannot identify the executed arm of a loop or callback.
+    // Only a straight-line suffix can prove which sends remain available.
+    const linear=p=>!Object.keys(p.fn??{}).length&&!Object.keys(p.on??{}).length&&
+      p.code.every(row=>!["call","while","if","pursue"].includes(row[0]))
+    if(!linear(prior)||!linear(program)||used>before.length)
+      throw Error("原程序已经派发且含分支或循环，无法只按计数推断剩余动作。先核对原号，另提新计划。")
+    let cursor=used
+    for(const effect of after){
+      const index=before.indexOf(stableProgram(effect),cursor)
+      if(index<0)throw Error("余项不得重放已派发动作、改变原动作顺序或重复使用同一额度。")
+      cursor=index+1
+    }
+  }
   const sameGoal=(a,b)=>!a||b&&a[0]===b[0]&&a[1]===b[1]&&b[3]>=a[3]
   if(protect&&(prior.strategy??"auto")!==(program.strategy??"auto"))throw Error("修订不能切换执行策略。")
   if(protect&&stableProgram(prior.sync)!==stableProgram(program.sync))throw Error("修订不能改变原时序信号组合。")
-  if(protect&&(prior.capture!==program.capture||!prior.capture&&["fast","auto"].includes(prior.profile)!==["fast","auto"].includes(program.profile)))throw Error("修订须保留采集方式。")
+  const source=p=>p.capture??(["fast","auto"].includes(p.profile)||!p.profile&&["react","track","monitor"].includes(p.strategy)?"auto":"print")
+  if((protect||prior.capture==="isolated")&&(prior.capture!==program.capture||source(prior)!==source(program)))throw Error("修订须保留采集方式。")
   if(protect){
     const same=(a,b)=>stableProgram(a)===stableProgram(b)
     if(prior.anchor!==program.anchor||!same(prior.zones[prior.anchor],program.zones[program.anchor]))
       throw Error("修订须保留原参照和标定位置。")
     const keys=new Set([prior.guard,prior.entry?.[0],prior.finish?.[0],...(prior.also??[]).map(x=>x[0]),...(prior.veto??[]),...(prior.sync?.slice(0,2)??[])])
+    for(const [k,spec] of Object.entries(prior.watch)){
+      if(spec[0]!=="find"||spec.length!==3)continue
+      keys.add(k)
+      if(!same(prior.zones[spec[2]],program.zones[spec[2]]))throw Error("修订不能移动或删去原目标的相邻标识。")
+    }
     // A computed destination or pulse may depend indirectly on memory or
     // on an event handler, not just on the name in the send instruction.
     if(after.some(e=>e.coordinates||e.control?.[0]==="pulse"||e.control?.[0]==="follow"&&e.control.length===6)){

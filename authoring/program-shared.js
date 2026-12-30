@@ -26,6 +26,19 @@ export function publishPixels(memory,data,sequence,at){
   return {format:"shared-bgrx",memory,epoch,sequence,at}
 }
 
+// Single writer, two alternating surfaces, still one pending notification.
+// Worker and consumer must use the same monotonic acquisition clock.
+export function pairedPublisher(width,height){
+  const slots=[sharedPixels(width,height),sharedPixels(width,height)]
+  let index=0,seq=-1,stamp=-1
+  return (data,sequence,at)=>{
+    if(sequence<=seq||at<=stamp||data?.buffer instanceof SharedArrayBuffer)throw Error("shared-order")
+    const frame=publishPixels(slots[index],data,sequence,at)
+    index^=1;seq=sequence;stamp=at
+    return frame
+  }
+}
+
 export function accessPixels(frame,width,height){
   const {memory,epoch}=frame,size=bytesFor(width,height)
   if(!(memory instanceof SharedArrayBuffer)||memory.byteLength!==size+header||

@@ -139,6 +139,7 @@ sealed partial class FlowDesk {
                     ticket.Window=slots[0].Slot;ticket.CanvasInput="本地程序 "+job.Route+" · 上限 "+series.Limit+" 次，核对整组，不重发";FlowStore.Finish(ticket,"pending");
                 }
                 series.Run(active,(i,m)=>{
+                    double stageStart=FlashCamera.Clock();
                     var window=slots[i];var app=window.App;
                     if(!active()||WindowTag(app)!=window.Tag)throw new OperationCanceledException();
                     if(i>0){
@@ -154,48 +155,52 @@ sealed partial class FlowDesk {
                     }
                     Func<bool> live=()=>active()&&app.ActiveCanvas&&!Surface.SignalStop();
                     if(!live())throw new OperationCanceledException();
-                    var check=app.CanvasRead();m.CheckImage(check);
-                    if(i>0&&m.Limit>0){
-                        if(!live()||WindowTag(app)!=window.Tag)throw new ProgramMachine.Fault("focus");
-                        System.Threading.Thread.Sleep(32);var next=app.CanvasRead();m.CheckImage(next);
-                        if(!live()||m.Targets.Any(k=>check.Change(next,m.Zones[k])>.02))throw new ProgramMachine.Fault("target-changed");
-                        check=next;
-                    }
-                    if(m.Limit>0&&m.Targets.Any(k=>m.Seed.Change(check,m.Zones[k])>.05))throw new ProgramMachine.Fault("target-changed");
-                    var owners=m.Targets.ToDictionary(t=>t,t=>app.SignalTarget(check,m.Zones[t]));
-                    m.Live=live;
-                    if(ticket!=null&&i>0){
-                        ticket.CanvasInput="程序 "+job.Route+" · 已见反馈 "+series.Seen+" 次，即将进入第 "+(i+1)+" 段";
-                        FlowStore.Finish(ticket,"pending");
-                    }
-                    using(var stream=new ProgramCapture(app,m,live))
-                    using(var sound=m.Decibels==0?null:app.OpenSignalSound(m.Decibels,live)){
-                        m.Capture=stream.Read;
-                        if(sound!=null){
-                            double start=FlashCamera.Clock(),edge=-1;sound.Begin();
-                            m.AudioEdge=()=>{
-                                int oldGaps=sound.Gaps;sound.Read(start,live);m.AudioBlocks=sound.Blocks;m.AudioGaps=sound.Gaps;
-                                if(sound.Gaps!=oldGaps)m.BreakTimeline();
-                                if(sound.Edge<=edge)return false;edge=sound.Edge;
-                                m.AudioAt=m.Elapsed-(FlashCamera.Clock()-edge);return m.AudioAt>=0&&m.Elapsed-m.AudioAt<=180;
-                            };
+                    using(var stream=new ProgramCapture(app,m,live)){
+                        var check=stream.Entry();m.CheckImage(check);
+                        if(i>0&&m.Limit>0){
+                            if(!live()||WindowTag(app)!=window.Tag)throw new ProgramMachine.Fault("focus");
+                            System.Threading.Thread.Sleep(32);var next=stream.Entry();m.CheckImage(next);
+                            if(!live()||m.Targets.Any(k=>check.Change(next,m.Zones[k])>.02))throw new ProgramMachine.Fault("target-changed");
+                            check=next;
                         }
-                        m.Deliver=(input,mark)=>{
-                            if(!live()||ticket==null||input.To!=null&&owners[input.Zone]!=owners[input.To])throw new OperationCanceledException();
-                            var expected=owners[input.Zone];int sequence=series.Sent+1;
-                            if(sequence>series.Limit||series.Pending||WindowTag(app)!=window.Tag)throw new ProgramMachine.Fault("duplicate");
-                            ticket.Window=window.Slot;ticket.CanvasInput="程序 "+job.Route+" · 第 "+(i+1)+" 段 · 第 "+sequence+" 次输入待核对，已见反馈 "+series.Seen+" 次";
+                        if(m.Limit>0&&m.Targets.Any(k=>m.Seed.Change(check,m.Zones[k])>.05))throw new ProgramMachine.Fault("target-changed");
+                        if(!live()||WindowTag(app)!=window.Tag)throw new ProgramMachine.Fault("focus");
+                        if(m.Limit>0&&check.Age>Math.Min(320,m.Gap))throw new ProgramMachine.Fault("stale");
+                        var owners=m.Targets.ToDictionary(t=>t,t=>app.SignalTarget(check,m.Zones[t]));
+                        m.Live=live;
+                        if(ticket!=null&&i>0){
+                            ticket.CanvasInput="程序 "+job.Route+" · 已见反馈 "+series.Seen+" 次，即将进入第 "+(i+1)+" 段";
                             FlowStore.Finish(ticket,"pending");
-                            if(!live())throw new OperationCanceledException();
-                            var now=app.CanvasRead();m.ReviewLive(now,input);
-                            if(!live()||app.SignalTarget(now,input.Box)!=expected)throw new ProgramMachine.Fault("target-changed");
-                            app.ProgramInput(input,expected,()=>live()&&m.Elapsed<m.Millis,()=>{
-                                if(sequence!=series.Sent+1||!live()||now.Age>190||WindowTag(app)!=window.Tag)throw new OperationCanceledException();
-                                mark();job.LastInputWindow=window.Slot;
-                            });
-                            stream.Fence();
-                        };
-                        m.Run();
+                        }
+                        using(var sound=m.Decibels==0?null:app.OpenSignalSound(m.Decibels,live)){
+                            m.stageSetupMs=ProgramMachine.ElapsedMs(FlashCamera.Clock()-stageStart);
+                            m.Capture=stream.Read;
+                            if(sound!=null){
+                                double start=FlashCamera.Clock(),edge=-1;sound.Begin();
+                                m.AudioEdge=()=>{
+                                    int oldGaps=sound.Gaps;sound.Read(start,live);m.AudioBlocks=sound.Blocks;m.AudioGaps=sound.Gaps;
+                                    if(sound.Gaps!=oldGaps)m.BreakTimeline();
+                                    if(sound.Edge<=edge)return false;edge=sound.Edge;
+                                    m.AudioAt=m.Elapsed-(FlashCamera.Clock()-edge);return m.AudioAt>=0&&m.Elapsed-m.AudioAt<=180;
+                                };
+                            }
+                            m.Deliver=(input,mark)=>{
+                                if(!live()||ticket==null||input.To!=null&&owners[input.Zone]!=owners[input.To])throw new OperationCanceledException();
+                                var expected=owners[input.Zone];int sequence=series.Sent+1;
+                                if(sequence>series.Limit||series.Pending||WindowTag(app)!=window.Tag)throw new ProgramMachine.Fault("duplicate");
+                                ticket.Window=window.Slot;ticket.CanvasInput="程序 "+job.Route+" · 第 "+(i+1)+" 段 · 第 "+sequence+" 次输入待核对，已见反馈 "+series.Seen+" 次";
+                                FlowStore.Finish(ticket,"pending");
+                                if(!live())throw new OperationCanceledException();
+                                var now=stream.Review();m.ReviewLive(now,input);
+                                if(!live()||app.SignalTarget(now,input.Box)!=expected)throw new ProgramMachine.Fault("target-changed");
+                                app.ProgramInput(input,expected,()=>live()&&m.Elapsed<m.Millis,()=>{
+                                    if(sequence!=series.Sent+1||!live()||now.Age>190||WindowTag(app)!=window.Tag)throw new OperationCanceledException();
+                                    mark();job.LastInputWindow=window.Slot;
+                                });
+                                stream.Fence();
+                            };
+                            m.Run();
+                        }
                     }
                 },progress);
             }finally{

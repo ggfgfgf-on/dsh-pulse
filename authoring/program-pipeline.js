@@ -11,17 +11,23 @@ export function captureLane(signal,stop){
   let timedOut=0,nearExpiry=0,estimate=0,spread=0,limited=0
   let timer,scheduled=0,dueReads=0,cancelled=0
   let suspended=false,healthy=0,deferrals=0,suspensions=0,recoveries=0
+  let demandFloor=0,timeoutPauses=0
+  const drain=timingWindow()
   function select(index){
     if(stage===index)return
-    asleep=misses=penalty=estimate=spread=healthy=0;stage=index;suspended=false
+    asleep=misses=penalty=estimate=spread=healthy=demandFloor=0;stage=index;suspended=false
+  }
+  function suspend(){
+    if(!suspended)suspensions++
+    suspended=true;healthy=0
   }
   function observeRead(index,elapsed,maxAge){
     select(index)
-    // Once actual captures cannot fit the next frame age budget, stop
-    // speculating. Demand reads remain mandatory and demonstrate recovery.
+    // A fast prefetch history must not set a deadline below the cost
+    // of recent required reads on the same stage. Cap it by frame age.
+    demandFloor=Math.max(elapsed*1.2,demandFloor*.8)
     if(elapsed>=maxAge*.88){
-      if(!suspended)suspensions++
-      suspended=true;healthy=0
+      suspend()
     }else if(suspended){
       healthy=elapsed<=maxAge*.65?healthy+1:0
       if(healthy>=2){
@@ -64,19 +70,21 @@ export function captureLane(signal,stop){
     const bounded=typeof port.captureAhead==="function"
     // Reserve a few milliseconds for decoding and transport. Only the
     // provider times out a read: never race two acquisitions on one page.
-    const budget=Math.max(1,Math.floor(Math.min(maxAge-3,estimate?Math.max(34,estimate*1.75+spread*2):maxAge)))
+    const budget=Math.max(1,Math.floor(Math.min(maxAge-3,estimate?Math.max(34,demandFloor,estimate*1.75+spread*2):maxAge)))
     if(bounded){limited++;limits.push(budget)}
     const read=async()=>{
       const raw=bounded?await port.captureAhead(signal,budget):await port.capture(signal)
       signal.throwIfAborted()
       if(bounded&&raw===null){
-        timedOut++;cost.push(now()-at);backoff();return null
+        // A timed-out request already consumed the speculative budget.
+        // Require two healthy on-demand images before trying another.
+        timedOut++;timeoutPauses++;cost.push(now()-at);suspend();return null
       }
       const buffer=Buffer.from(raw)
       const size=pngInfo(buffer)
       if(size.width!==port.clip.width||size.height!==port.clip.height)throw Error("geometry")
       const end=now(),elapsed=end-at;cost.push(elapsed);bytes+=buffer.length
-      if(elapsed>=maxAge*.88)observeRead(index,elapsed,maxAge)
+      if(elapsed>=maxAge*.88)suspend()
       spread=estimate?spread*.75+Math.abs(elapsed-estimate)*.25:0
       estimate=estimate?estimate*.75+elapsed*.25:elapsed
       return {bytes:buffer,at,end,receipt}
@@ -114,7 +122,7 @@ export function captureLane(signal,stop){
   async function discard(){
     cancelTimer()
     if(!pending)return
-    const item=pending;await item.work
+    const item=pending,at=now();await item.work;drain.push(now()-at)
     if(pending===item){pending=null;dropped++}
   }
   return {offer,take,discard,schedule,cancelTimer,observeRead,async close(){
@@ -125,5 +133,84 @@ export function captureLane(signal,stop){
         finally{clearTimeout(timer)}
       }
     },
-    stats:()=>({started,used,dropped,forReview,suspensions,deferrals,recoveries,scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
+    stats:()=>({started,used,dropped,forReview,suspensions,deferrals,recoveries,timeoutPauses,drainMs:stat(drain),scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
+}
+
+// Opt-in capture on an already reviewed, single page. Keep one completed
+// observation and one read in flight. A grant to look ahead is short lived;
+// it cannot cross an input, review, new stage or cancellation.
+export function latestCapture(port,signal,valid,fail){
+  const clock=()=>performance.now(),age=timingWindow(),cost=timingWindow(),drain=timingWindow()
+  const stats={started:0,delivered:0,overwritten:0,discarded:0,timedOut:0,stale:0,
+    demand:0,afterInput:0,review:0,pauses:0,recoveries:0,deferrals:0,bytes:0}
+  let slot,work,timer,closed=false,blocked=false,good=0,until=0,next=0,period=0,limit=0
+  function halt(){clearTimeout(timer);timer=undefined;until=0}
+  function discard(){if(slot)stats.discarded++;slot=undefined}
+  function pace(elapsed,maxAge){
+    if(elapsed>=maxAge*.88){
+      if(!blocked)stats.pauses++
+      blocked=true;good=0;halt()
+    }else if(blocked){
+      good=elapsed<=maxAge*.65?good+1:0
+      if(good>=2){stats.recoveries++;blocked=false;good=0}
+    }
+  }
+  function schedule(){
+    if(closed||signal.aborted||blocked||work||timer!==undefined||clock()>=until)return
+    const delay=next-clock()
+    if(delay>0){timer=setTimeout(()=>{timer=undefined;schedule()},Math.ceil(delay));timer.unref?.();return}
+    try{if(!valid()){halt();return}}catch{halt();fail("capture-failed");return}
+    const maxAge=limit
+    work=Promise.resolve().then(async()=>{
+      if(closed||signal.aborted||clock()>=until||!valid())return
+      const at=clock();stats.started++;next=at+period
+      const raw=await port.captureAhead(signal,Math.max(1,Math.floor(maxAge-3)))
+      if(closed||signal.aborted)return
+      const end=clock(),ms=end-at;cost.push(ms)
+      if(raw===null){stats.timedOut++;pace(maxAge,maxAge);return}
+      const bytes=Buffer.from(raw),size=pngInfo(bytes)
+      if(size.width!==port.clip.width||size.height!==port.clip.height)throw Error("geometry")
+      stats.bytes+=bytes.length;pace(ms,maxAge)
+      if(ms>maxAge){stats.stale++;return}
+      if(slot)stats.overwritten++
+      slot={bytes,at,end,latest:true}
+    }).catch(()=>{halt();if(!closed&&!signal.aborted)fail("capture-failed")})
+      .finally(()=>{work=undefined;schedule()})
+  }
+  function offer(earliest,interval,maxAge){
+    if(closed||signal.aborted)return
+    if(blocked){stats.deferrals++;return}
+    period=Math.max(8,Math.min(32,interval));limit=maxAge
+    next=Math.max(earliest,next);until=clock()+Math.min(120,2*maxAge)
+    schedule()
+  }
+  async function settle(){
+    halt()
+    if(work){const start=clock();await work;drain.push(clock()-start)}
+  }
+  async function fence(){await settle();discard()}
+  async function take(earliest,maxAge,review=false,receipt=false){
+    halt()
+    const eligible=()=>slot&&slot.at>=earliest&&clock()-slot.at<=maxAge
+    // On review the next message may dispatch input. No screenshot may
+    // still be waiting on this page when the independent review is used.
+    if(review||!eligible())await settle()
+    signal.throwIfAborted()
+    if(!eligible()){if(slot)stats.stale++;discard();return null}
+    const image=slot;slot=undefined;age.push(clock()-image.at);stats.delivered++
+    if(review)stats.review++
+    if(receipt)stats.afterInput++
+    return image
+  }
+  return {offer,take,fence,
+    required(ms,maxAge){stats.demand++;pace(ms,maxAge)},
+    async close(){
+      closed=true;halt();discard()
+      if(work){
+        let timeout
+        try{await Promise.race([work,new Promise(resolve=>{timeout=setTimeout(resolve,3300)})])}
+        finally{clearTimeout(timeout)}
+      }
+    },
+    stats:()=>({...stats,ageMs:stat(age),captureMs:stat(cost),drainMs:stat(drain)})}
 }

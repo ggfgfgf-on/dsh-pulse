@@ -1,24 +1,34 @@
 import {PixelCompiler} from "../bridge.js"
-export {sharedPixels,publishPixels} from "./program-shared.js"
-import {pageBudget,programNumber} from "./program-budget.js"
-import {clipOf,runStream,reviewStreams,withLease} from "./program-browser.js"
+import {viewportPng} from "./viewport-png.js"
+export {sharedPixels,publishPixels,pairedPublisher} from "./program-shared.js"
+export {frameEncoder,adaptiveEncoder} from "./frame-encoder.js"
+import {pageBudget,programNumber,timingWindow} from "./program-budget.js"
+import {stat} from "./program-frames.js"
+import {clipOf,runStream,reviewStreams,withLease,observationView,bindDelivery} from "./program-browser.js"
 import {checkPrograms} from "./program.js"
 import {yieldSuffix} from "./program-outcomes.js"
 import {stageLedger} from "./program-recovery.js"
 import {cadenceCoach} from "./program-cadence.js"
 
-const sourcePages=new WeakMap(),runningPages=new WeakSet()
+const sourcePages=new WeakMap(),runningPages=new WeakSet(),regionReads=new WeakMap()
+const timingSources=new WeakMap()
 
 // Bind a caller-owned page to a fixed viewport region. A browser integration
 // supplies its own approval and lifetime. Only screen pixels enter the machine.
-export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,subscribe,lookahead=true,pairedReview=false,streamReview=false,leaseMs,calibrationImages=8}={}){
+export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,subscribe,lookahead=true,pairedReview=false,streamReview=false,leaseMs,calibrationImages=8,allowStreamTiming=false,fastPng=false,sharedRead=false}={}){
   const rect=clipOf(clip),viewport=page.viewportSize()
+  if(typeof fastPng!=="boolean"||fastPng&&(!viewport||rect.x||rect.y||rect.width!==viewport.width||rect.height!==viewport.height||allowStreamTiming))
+    throw Error("fast-png-scope")
+  if(typeof sharedRead!=="boolean"||sharedRead&&(limit!==0||gestures?.length||subscribe||pairedReview||streamReview||allowStreamTiming||
+    rect.width>1280||rect.height>900||rect.width*rect.height>1048576))throw Error("shared-read-scope")
   if(leaseMs!==undefined&&(!Number.isSafeInteger(leaseMs)||leaseMs<1||leaseMs>programNumber))throw Error("Invalid browser lease")
   if(!Number.isSafeInteger(calibrationImages)||calibrationImages<0||calibrationImages>programNumber)throw Error("Invalid image grant")
   const deadline=leaseMs===undefined?undefined:performance.now()+leaseMs
   if(typeof streamReview!=="boolean"||streamReview&&!subscribe||typeof pairedReview!=="boolean"||typeof lookahead!=="boolean"||!viewport||!Number.isSafeInteger(limit)||limit<0||limit>programNumber||!Array.isArray(gestures)||!gestures.every(g=>["tap","move"].includes(g))||
      subscribe!==undefined&&typeof subscribe!=="function"||!(signal instanceof AbortSignal)||typeof check!=="function"||limit>0&&typeof approve!=="function"||
      rect.x+rect.width>viewport.width||rect.y+rect.height>viewport.height)throw Error("Invalid browser binding")
+  if(typeof allowStreamTiming!=="boolean"||allowStreamTiming&&(limit||gestures.length||subscribe||pairedReview||streamReview||
+    rect.x||rect.y||rect.width!==viewport.width||rect.height!==viewport.height||!leaseMs))throw Error("stream-timing-scope")
   const stop=new AbortController(),life=AbortSignal.any([signal,stop.signal]);life.throwIfAborted()
   const timer=leaseMs===undefined?null:setTimeout(()=>detach(),leaseMs);timer?.unref?.()
   const detach=()=>{clearTimeout(timer);stop.abort();page.off("close",detach);page.off("crash",detach);signal.removeEventListener("abort",detach)}
@@ -31,8 +41,13 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     active.throwIfAborted();life.throwIfAborted();const v=page.viewportSize()
     if(deadline!==undefined&&performance.now()>=deadline||page.isClosed()||v?.width!==viewport.width||v?.height!==viewport.height||check()!==true){detach();throw Error("page-changed")}
   }
+  const fast=fastPng?viewportPng(page,rect,valid,life):null
   async function acquire(active,clip,budget){
     valid(active)
+    // Never enlarge a cropped request or substitute an earlier acquisition.
+    if(fast&&clip===rect&&budget===undefined){
+      const data=await fast.read(active);valid(active);if(data)return data
+    }
     try{
       const data=await page.screenshot({clip,type:"png",scale:"css",timeout:budget??3000})
       valid(active);return data
@@ -45,7 +60,8 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     }
   }
   const buttons=Object.freeze([...new Set(gestures)])
-  const source=Object.freeze({clip:rect,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,streamReview,lookahead:lookahead&&!subscribe,
+  const source=Object.freeze({clip:rect,latest:lookahead&&!subscribe&&!sharedRead,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,streamReview,lookahead:lookahead&&!subscribe&&!sharedRead,
+    sharedRead,pngStats:()=>fast?.stats()??null,
     subscribe:subscribe?(push,active)=>{
       valid(active)
       return subscribe(frame=>{
@@ -56,10 +72,10 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     }:undefined,
     async capture(active){return acquire(active,rect)},
     async captureAhead(active,ms){return acquire(active,rect,Math.max(1,Math.min(72,Math.floor(ms))))},
-    async captureRegion(area,active){
+    async captureRegion(area,active,budget){
       const r=clipOf(area)
       if(r.x+r.width>rect.width||r.y+r.height>rect.height)throw Error("out-of-zone")
-      return acquire(active,{x:rect.x+r.x,y:rect.y+r.y,width:r.width,height:r.height})
+      return acquire(active,{x:rect.x+r.x,y:rect.y+r.y,width:r.width,height:r.height},budget===undefined?undefined:Math.max(1,Math.min(72,Math.floor(budget))))
     },
     async review(request,active){
       valid(active)
@@ -103,7 +119,57 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       }finally{busy=false}
     }
   })
-  sourcePages.set(source,page);return source
+  if(allowStreamTiming)timingSources.set(source,valid)
+  sourcePages.set(source,page);regionReads.set(source,acquire);return source
+}
+
+// Telemetry only. A lossy preview never enters a program, input check or receipt.
+function previewSize(data,width,height){
+  if(!Buffer.isBuffer(data)||data.length<16||data.length>4194304||data.readUInt16BE(0)!==0xffd8)return false
+  for(let i=2;i+9<data.length&&i<65536;){
+    if(data[i++]!==255)return false
+    const marker=data[i++],n=data.readUInt16BE(i)
+    if(n<2||i+n>data.length||marker===0xda||marker===0xd9)return false
+    if(marker===0xc0||marker===0xc1||marker===0xc2)return n>=8&&data.readUInt16BE(i+3)===height&&data.readUInt16BE(i+5)===width
+    i+=n
+  }
+  return false
+}
+
+export async function pageStreamTiming(source,{durationMs=1500,signal}={}){
+  const valid=timingSources.get(source),page=sourcePages.get(source)
+  if(!valid||typeof page?.screencast?.start!=="function"||!(signal instanceof AbortSignal)||
+     !Number.isInteger(durationMs)||durationMs<100||durationMs>5000||runningPages.has(page))throw Error("stream-timing-scope")
+  const live=AbortSignal.any([signal,source.signal]),{width,height}=source.clip
+  valid(live);const begin=performance.now(),end=begin+durationMs
+  if(end>source.expires)throw Error("stream-timing-lease")
+  const done=Promise.withResolvers(),stop=()=>done.resolve(),ages=timingWindow(),gaps=timingWindow()
+  let session,closed=false,problem,last=-1,prior,received=0,rejected=0,changes=0,bytes=0,arrival
+  function onFrame(frame){
+    if(closed||live.aborted||problem)return
+    try{
+      valid(live);const now=performance.now()
+      if(now>=end){stop();return}
+      if(frame.viewportWidth!==width||frame.viewportHeight!==height||!previewSize(frame.data,width,height))throw Error("stream-timing-geometry")
+      received++
+      const at=frame.timestamp-performance.timeOrigin,age=now-at
+      if(!Number.isFinite(frame.timestamp)||!Number.isFinite(at)||at<begin||at<=last||age<0||age>80){rejected++;return}
+      if(arrival!==undefined)gaps.push(now-arrival)
+      last=at;arrival=now;ages.push(age);bytes+=frame.data.length
+      if(!prior||!prior.equals(frame.data)){changes++;prior=Buffer.from(frame.data)}
+    }catch(e){problem=e;stop()}
+  }
+  runningPages.add(page);timingSources.delete(source)
+  live.addEventListener("abort",stop,{once:true});const timer=setTimeout(stop,durationMs)
+  try{
+    session=await page.screencast.start({size:{width,height},quality:92,fps:30,onFrame})
+    await done.promise;valid(live);if(problem)throw problem
+    return {kind:"timing-only",width,height,durationMs,received,rejected,accepted:ages.length,bytes,
+      byteChanges:changes,ageMs:stat(ages),callbackGapMs:stat(gaps)}
+  }finally{
+    closed=true;prior=undefined;clearTimeout(timer);live.removeEventListener("abort",stop)
+    try{await session?.dispose()}finally{runningPages.delete(page)}
+  }
 }
 
 export function browserRunner(){
@@ -117,7 +183,8 @@ export function browserRunner(){
       const value=await preparing;signal.throwIfAborted();return value
     },
     clearHistory(){coach.clear()},
-    async run({sources,stages,signal,progress,tune=false}){
+    async run({sources,stages,signal,progress,tune=false,zoneCapture=false,framing,delivery}){
+      if(typeof zoneCapture!=="boolean"||framing!==undefined&&(framing!=="auto"||zoneCapture))throw Error("Invalid capture scope")
       if(active||closing||outstanding||!(signal instanceof AbortSignal))throw Error("Busy or missing signal")
       settled=Promise.withResolvers()
       const cancel=active=new AbortController(),held=[];const life=AbortSignal.any([signal,cancel.signal])
@@ -135,16 +202,22 @@ export function browserRunner(){
         const port=original&&ports[parts[0].slot]
         const owner=port&&(sourcePages.get(port)??port)
         if(owner&&!owners.has(owner))owners.set(owner,++ownerNumber)
-        const binding=port?[owners.get(owner),port.label,port.clip,!!port.subscribe,!!port.lookahead]:null
+        const binding=port?[owners.get(owner),port.label,port.clip,!!port.subscribe,!!port.sharedRead,!!port.lookahead,framing??zoneCapture,delivery??"default"]:null
         const cadence=binding?coach.suggest(original,binding):null
         if(tune===true&&cadence?.eligible){
           parts[0].program={...original,tick:cadence.suggestedTick}
           const tuned=checkPrograms(parts);if(!tuned.ok)return tuned
         }
         const plan=reviewStreams(parts,ports)
+        if(framing&&port&&!sourcePages.has(port))throw Error("自动取景需要绑定的 pageSource。")
+        const view=zoneCapture||framing?observationView(parts,ports,checked.checks,checkPrograms,plan,regionReads.get(port),zoneCapture):null
+        if(delivery&&!sourcePages.has(port))throw Error("连续取图需要原始页面绑定。")
+        bindDelivery(delivery,view?.parts??parts,view?.ports??ports,plan)
         for(const row of plan){groupSignal.throwIfAborted();if(await withLease(groupSignal,()=>ports[row.slot].review(structuredClone(row),groupSignal))!==true)return {reason:"declined",attempted:0,dispatched:false}}
         groupSignal.throwIfAborted();pageBudget(parts,ports)
-        const result=await runStream({parts,ports,compiler,signal:groupSignal,verify:async s=>s.throwIfAborted(),valid:()=>active===cancel,progress})
+        const result=await runStream({parts:view?.parts??parts,ports:view?.ports??ports,delivery,compiler,signal:groupSignal,verify:async s=>s.throwIfAborted(),valid:()=>active===cancel,progress})
+        if(view?.area)result.transport.captureArea=view.area
+        if(framing)result.transport.framing=view.choice
         if(binding&&(result.pending||!result.observedComplete)){
           coach.issue(original,binding,result)
           result.cadence={...coach.suggest(original,binding),applied:tune===true&&cadence?.eligible===true}

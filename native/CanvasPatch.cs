@@ -34,16 +34,23 @@ sealed class CanvasPixels {
     }
     // Direct3D staging surfaces and trusted raw providers can reuse their buffer.
     // Take a private copy before handing pixels to a temporal rule.
-    internal CanvasPixels(int[] owned,int width,int height){
+    internal CanvasPixels(int[] owned,int width,int height,long captured=0){
+        if(captured>0)Taken=Math.Min(Taken,captured);
         if(width<20||height<20||width>1280||height>900||owned==null||owned.Length!=width*height)throw new ArgumentException("geometry");
         Width=ClientWidth=width;Height=ClientHeight=height;ColorData=owned;
     }
-    internal CanvasPixels(byte[] bgrx,int width,int height){
+    internal CanvasPixels(int[] owned,CanvasPixels calibration,long taken)
+        :this(owned,calibration.Width,calibration.Height,taken){
+        ClientWidth=calibration.ClientWidth;ClientHeight=calibration.ClientHeight;
+    }
+    internal CanvasPixels(byte[] bgrx,int width,int height,long captured=0){
+        if(captured>0)Taken=Math.Min(Taken,captured);
         if(width<20||height<20||width>1280||height>900||bgrx==null||bgrx.Length!=4*width*height)throw new ArgumentException("geometry");
         Width=ClientWidth=width;Height=ClientHeight=height;ColorData=new int[width*height];
         Buffer.BlockCopy(bgrx,0,ColorData,0,bgrx.Length);
     }
-    internal CanvasPixels(Bitmap client){
+    internal CanvasPixels(Bitmap client,long captured=0){
+        if(captured>0)Taken=Math.Min(Taken,captured);
         ClientWidth=client.Width;ClientHeight=client.Height;
         double scale=Math.Min(1.0,Math.Min(1280.0/client.Width,900.0/client.Height));
         Width=(int)(client.Width*scale);Height=(int)(client.Height*scale);

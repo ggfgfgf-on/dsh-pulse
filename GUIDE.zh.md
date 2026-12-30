@@ -1,4 +1,4 @@
-# Pulse 使用说明 · 0.3.0 Beta 50
+# Pulse 使用说明 · 0.3.0 Beta 85
 
 `/pulse version` 查看当前版本 · [安装与回退](RELEASES.zh.md) · [中断后核对](#任务停下后怎么处理)
 
@@ -934,6 +934,60 @@ python -I -B experiments/live-models/stage-release.py --package <当前ZIP> --sh
 
 **复核。** `veto:["error"]` 表示此信号出现立即停止；`also:[["ready",1],["busy",0]]` 与 `finish` 必须在同帧持续满足。跨段时再独立读取一次源画面，切换后核实目标窗口和输入区。`metrics` 是每段的采集、探针计算、观察反馈、帧间隔分位数和进程资源样本，不是独立的业务成功证明。
 
+### 持续读取当前页面
+
+对于已绑定的浏览器画面，先在 `sources.pages` 确认 `latest: true`，核对 `pageFrame` 后在 `pageRun` 中选择 `delivery: "latest"`。它只改变读取方式，仍由提供方审核原程序、目标与额度。没有已授权页面时，此选项不会接入浏览器。
+
+适用范围为单页、单段、允许预取且未订阅的交互程序：`tick` 不超过 32 ms，策略为 `react`、`track`，或 `auto` 搭配 `fast` / `auto` 档。固定取景可叠加 `framing: "auto"`。多段、严格模式、移动局部跟踪或已有订阅时不要选 `latest`。不支持的组合在运行前拒绝；省略选项沿用原采集方式。
+
+```js
+// 已获准的来源、已标定的固定程序；调用方负责结束时关闭来源和 runner。
+const result = await runner.run({
+  sources: [source], stages: [{slot: 0, program}], signal,
+  framing: "auto", delivery: "latest"
+})
+```
+
+运行时优先直接读取所需矩形到内存。只在原程序允许的短时预读窗口内连续抓取，至多一张正在读取、一张等候消费。复看和派发有单独的时间约束；点击之前开始的截图不能用作点击反馈。过时或预取未及时返回时按需重新读取。
+
+独立 `beginFrames` / `feed` 仍需每次交新图，不支持 `delivery`。这条通道的开销与页面内存通道应分开比较。参见[慢帧诊断](VERIFY.zh.md#慢帧诊断)。
+
+### 自动取景与重找
+
+先向 `pulse_program` 传 `action: "check"`、`framing: "auto"`、`frameSize: {width:1280,height:800}` 和实际单段程序。`framing.mode` 给出下面三种选择。只对声明的原图尺寸有效，预检本身不读图、不执行。
+
+| 模式 | 条件与行为 |
+|---|---|
+| `full` | 使用完整原图。动态输入、多个跟踪信号、查找、全局计数以及需要全局上下文的任务保留原范围。 |
+| `fixed` | 所有固定区域可在同一原像素矩形精确还原，至少节约 20% 面积；审核和点击建议保持原图坐标。 |
+| `follow` | 仅一个 `track` 信号、零输入、无锚点和额外条件的只读程序。先在整图指定搜索区定位；连续两帧锁定才进入局部。取景基于实见位置，不预测点击。 |
+
+独立供图在 `beginFrames` 同传原参数。每次以返回的最新 `feedArea` 为准：有区域时取该区域的新图并原样回传区域；没有时必须给新全图，省略 `feedArea`。**不能沿用上一帧的位置。** 取景变了会清空缓存，页大小、授权对象或坐标系改变需停止重标。没有 `framing` 时，仅传 `frameSize` 仍采用严格固定区预检。
+
+集成端可用 `dsh-pulse/browser` 的 `adaptiveEncoder({width,height,sourceCropped:true})`，每轮 `encode(freshPng, reply.feedArea)`。若只能取整图，去掉 `sourceCropped`，由编码器按当前范围裁出原像素。结束调用 `close()`；按原号另行停止程序。`pageRun` 及 `browserRunner.run` 可直接传 `framing: "auto"`；仍需绑定原始来源并按原图审核。页面的取景由提供方执行，无局部入口、订阅或多段时保持原图。
+
+局部连续使用最多 6 帧或约 240 ms；遇到缺失、触边、多候选、外观不符或过时，立即改要新全图。被弃用的局部图不作为任务反馈。周期到期与目标消失分开处理，定时复核本身不重置锁定或增加重获计数。受限时间内未重获就按程序结束或超时。`report.framing` 的 `smallReads` 包含被弃用的局部读图，`keptLocal` 才是实际采用数量，`foundAgain` 只记录退回全图并再次确认锁定。局部视野无法证明目标身份，跟踪计数只代表本次观测范围。
+
+### 让采集端少读像素
+
+使用 `dsh-pulse/browser` 的集成可对单个 `pageSource`、单段原像素固定程序调用 `runner.run({sources, stages, signal, zoneCapture:true})`。默认关闭。核对请求的 `clip`、`program` 和动作区域仍对应原图；另列 `captureClip` 为绝对取景。返回的 `transport.captureArea` 相对原取景。不能精确换算、订阅、动态查找、比较和多段任务须用原取景。此选项不替调用方获取任何页面权限。
+
+外部供图时，优先在提供方按 `beginFrames` 返回的 `feedArea` 直接截图。若提供方只能提供完整 PNG，可在同一进程使用 `frameEncoder({feedArea})` 精确裁图（Node.js 22.2+）；已经按区截图时用 `frameEncoder({feedArea,sourceCropped:true})`，完整供图用 `frameEncoder()`。参数来自本次会话，不能在不同画面或授权间共用编码器。
+
+```js
+import {frameEncoder} from "dsh-pulse/browser"
+const encoder = frameEncoder({feedArea: start.feedArea})
+try {
+  const packet = encoder.encode(await readFreshFullPng())
+  // 只展示首次供图。后续每轮取新图，使用最新的回报和一次性令牌。
+  const {attempt, turn, token} = start
+  const result = await provide({action: "feed", attempt, turn, token, ...packet})
+  await review(result)
+} finally { encoder.close() }
+```
+
+`readFreshFullPng`、`provide`、`review` 由集成方提供。编码器不读文件、不执行动作。完整字节相同也必须送入本轮真实新图。`close()` 只释放缓存；停止程序仍要按原号 `endFrames`。可选 `timing:{captureMs,readMs?,encodeMs,dispatchMs?}` 只用于诊断，`dispatchMs` 在实际派发成功后随 `applied:true` 和下一张图回传。详见[计时说明](VERIFY.zh.md#实时图像计时)。
+
 ### 浏览器局部画面
 
 先查 `pulse_program sources`。若 `pages` 非空，用 `pageFrame` 带 `source` 取得局部图；局部左上角是原点，程序使用 0–1000 的相对坐标。用 `pageRun` 带 `title`、`pages:[{source,frame,program,carry?}]` 提请原页面提供方核对。登记来源默认允许 8 张模型标定图、有效 3 分钟，实际以提供方明确授权和 `remainingImages`、`remainingMs` 为准；内部观察不消耗标定图额度，最后一张标定图 60 秒内有效，每次运行消耗使用过的来源。按返回的 `attempt` 用 `pageStatus` 或 `pageStop`。未决时需在原页面核对，模型不能代为消除未决。若没有来源，Host 尚未接入或授权已过期，不能直接使用页面操作。
@@ -968,6 +1022,58 @@ python -I -B experiments/live-models/stage-release.py --package <当前ZIP> --sh
 - B25：在只读监控中合并供给过快的帧，接近漏帧期限时优先恢复采样。记录 `metrics.pacing` 里的近期最大间隔与压力窗口；自适应预览的 GPU 退让使用连续耗时窗口，超时和内存压力仍优先处理。
 - B26：`code` 仅含 `["pursue",[["ready","begin"],["nextReady","next"]],8000,80]`。每个函数只允许 `[["send","tap","固定区"],["ack","反馈",1,1500]]`。1–6 个分支，独立颜色状态和独立固定点击区；必须声明稳定至少 40 毫秒的颜色 `finish`，可有颜色 `also`。结束条件优先；选中分支需唯一且连续稳定；发送前独立读图复查。只自动重新判断尚未发送的分支。每分支最多一次，目标循环超时不发新输入；已派发的反馈仍须在 `ack` 和段时限内核实。仅限受信页面与本机窗口，不接受外部逐帧建议入口。
 - `report.metrics.mission` 中 `taken` 为已尝试的分支，`confirmed` 为已见反馈的分支，`pending` 为未决；`resolveHits` 为成功重找数。`choose` 在冲突时停机，`resolve` 与 `pursue` 则在期限内等唯一候选再继续。发生未决先核对原号和原应用，不能从中间自动重播。
+
+### 桌面软件的采集与诊断
+
+例如让主模型观察表格软件，再到另一个获准窗口核对状态：先按窗口分别取图、标定目标和写结束条件。每个带输入的阶段都要核对。窗口切换会重新确认前台、窗口身份、尺寸和目标；上一段的像素、输入权利和等待中的帧不能移到下一段。
+
+| capture | 选择 |
+| --- | --- |
+| `print`（常规档默认） | 标准客户区绘制。每段复用一张在绘制前清空的临时位图，判断、差异与核对都读独立快照。 |
+| `auto` | 先用标准图校准图形窗口；捕获不可用、画面不符、持续超时或更慢时按原规则退回标准图。窗口绑定或尺寸变更时停。 |
+| `graphics` | 要求 Windows 图形捕获；不支持或校验失败时停止。只读绑定客户区，在 GPU 回读前过滤过期帧，转换完再验图龄。 |
+| `isolated`（显式选择） | 为当前前台窗口和本段程序单独创建绘制进程。目标无响应时父进程按预算停止等待；不自动切换到循环内同步绘制。 |
+
+完整结果查 `metrics.source.capture`，已完成的前段查 `history[].metrics`。`stageSetupMs` 包含进入、必要时前台切换以及初始核对，单列在程序运行时间之外；`handoffReadMs` 是交接复读。`standardMs`、`waitMs`、`copyMs` 和 `ageMs` 分别是标准采集、图形等待、图形回读与转换完成时图龄。`beforeCopy`、`mapMisses`、`replaced`、`late` 与 `timeouts` 区分复制前丢弃、回读未得像素、帧被更新替换、晚到和请求超时。计数可能相交，不宜相加。
+
+`reviewCaptureMs` 是输入前单独的新图，`firstAfterInputMs` 是输入调用返回到下一张合格图的时间，是否看到了预期变化仍要查 `seen` 和 `pending`。间隔超过 100 ms 时可按 `metrics.slowIntervals.recent[].source` 回看是哪种来源和哪个环节慢。没有实测样本时分位数为 null。慢的系统绘制调用仍可能阻塞。
+
+### 陌生软件中的只读探索
+
+先在获准的窗口取 `frame` 并指定 `outlines:true`，用当前图片核对编号。`adjacent` 只描述水平或竖直对齐的近邻。比较同一窗口的 `priorFrame` 与 `region` 时，如重找有歧义，`alternatives` 至多返回四个位置。它们按屏幕位置排列；不能用次序推断身份或继承动作标记。
+
+以下请求只生成程序草稿。示例区域是千分坐标，须换成当前原图上的三个不同区域。`target` 为唯一且有细节的原图案，`landmark` 是会一起移动的独特行标或字段名，`anchor` 是不随列表移动的窗口参照。
+
+```json
+{"action":"inspectLayout","scene":{"target":[600,320,690,370],"landmark":[240,320,380,370],"anchor":[90,30,270,85],"capture":"isolated","observations":3,"searchMs":1500}}
+```
+
+生成结果只读、零输入。用新图执行预检，原窗口另行送审；运行后先看 `point.memory.found`。只有 1 才有候选中心 `px,py`，坐标为当时的千分位置。没有结果时保留 -1，不向旧位置输入。`["find","target","landmark"]` 要求目标和标识不重叠，均在 12–300 × 12–240 像素范围且有细节。先要求原图案全局唯一，再在同一位移核对标识，不能用标识给重复图案强行选一个。缩放、遮挡或相对布局改变需重标。
+
+含输入的程序中，全部带参照的探针在每次操作前都须至少两帧稳定，并用独立全图复核。目标与同行标识不一致会停止输入。只有图案唯一而标识未通过时，检查 `landmarkBlocks` 和当前 `issue`。不要把标识缺失当作动作成功。
+
+### 跨应用核对和余项修订
+
+在新段中写 `compare:{pairs:[["sourceReady","targetReady",25]],maxAgeMs:1800,reads:3}`，要求上段以 `sourceReady=1` 结束，新段按原标定获得 3 张独立图且全部满足 `targetReady` 颜色与占比差不超过 25‰。可配 2–5 次，默认 2；切窗和采集用时计入有效期。这个比较不能证明客户、单号或保存结果。
+
+`status` 的 `chain.review` 按段列待查事实；`brief:true` 保留数量和第一项。有未决输入时先查原操作；复看冲突要核对原窗口。已输入但视觉反馈齐全的步骤仍列为待核对业务回执。`review` 不是重做清单。`repair` 和 `replan` 保留原采集类型、守卫、目标、反馈与同行标识；有已发动作时，只接受能证明未发的直线余项。有分支或循环时保留原记录，先人工或独立业务核对，再另拟仅含余项的方案。
+
+独立绘制模式在本机启动同一程序的只读子进程，按请求复用一个匿名共享槽。父进程每轮只允许一张在途图；结束或超时关闭本段读者。`metrics.source.capture.isolated` 中 `startMs` 是启动，`roundTripMs` 是每次传图往返，`paintAndCopyUs` 是子进程的绘制、转换及写入时间，不能相加。入口和事后复看都要求原窗口已在前台。选窗前的标定、非程序截图和其他系统调用仍可能阻塞；这项改动不保证桌面实时性。
+
+### 同一个取图来源很慢时
+
+修订 2 提供两项独立、显式的选择。它们不改变采集范围、输入预算或图龄上限。
+
+- 仅对受信集成已经持有的 Chromium 整视口，`pageSource` 可用 `fastPng:true`。集成承诺 1:1 像素并负责页面生命周期；仅发起公开的 `Page.captureScreenshot` 无损 PNG 命令，开启速度优先编码，限制在可见视口。图幅不符或不支持时停用该路径，再用普通 PNG 截图。超时停止。局部取图仍走原区域，不能给局部授权启用此开关。`source.pngStats()` 可核对调用和回退。逐图模式由持有页面的调用者用 `source.capture(signal)` 抓图后再交给编码器；插件无法缩短已在调用者内部发生的等待。
+- 对同一取图端，零输入、无手势的 `pageSource` 可启用 `sharedRead:true`，也可用于独立提供 PNG 的可信来源。每次观察只发一个采集请求，独立线程无损解码后向双槽写入原始像素，消费端核对序号、来源时钟和槽代次。完全相同的新 PNG 只省去重复解码。图龄自取图开始，仍不超过 80 ms，并受帧间隔约束。过龄或有透明通道内容时，弃用本次共享结果、另取新图；连续两次失败后暂时直读。不能与 `subscribe`、`delivery:latest`、输入复看混用。
+
+`transport.stream` 区分 `pullReads`、`shared`、`lateCapture`、`lateDecode`、`copyExpired`、`decodeSkipped`、`stallBypass` 和 `fallback`。旧式推送来源同时连续发生两次迟到和两次读取落空时，本段取消订阅并改用直读，`retired` 计数。上游仍须响应撤销。以共享实际采用数为准，不能把直读完成算作共享成功。
+
+### 可信像素生产端
+
+对于已经授权的同一来源，可信集成可以从 `dsh-pulse/browser` 导入 `pairedPublisher`。在生产线程按本段尺寸建立 `const publish = pairedPublisher(width,height)`，每次采集前记同一时钟的 `at = performance.now()`，完成后将 `publish(data,++sequence,at)` 返回的描述符交给订阅方。`data` 是独占的 BGRX 字节，单写入方。两个共享槽轮换，消费者仍只保留一个通知；跨槽覆盖或复制完已过期的帧不能参与判断。订阅中断连续两次后，短时间内没有可用帧就直接请求新图；动作复核仍须独立采集。结束或换窗时中止该生产者并丢弃槽。共享内存用于同一运行时的线程，不能把独立进程的时钟直接传入。
+
+支持页面画面流的受控集成另可在整视口、显式租期、无手势、输入上限为零且没有其他订阅的 `pageSource` 中启用 `allowStreamTiming: true`。仅能调用一次 `pageStreamTiming(source,{durationMs:1500,signal})`（100–5000 ms），返回尺寸、字节、回调间隔、图龄和拒收统计。`byteChanges` 包括首张，只比较相邻编码字节。流不可用或异常时停止本次探测；正常程序仍使用原来的无损采集。此探测不返回 JPEG、不运行程序、不确认动作。
 
 ### 共享采集与环境记忆
 
@@ -1039,7 +1145,7 @@ python -I -B experiments/live-models/stage-release.py --package <当前ZIP> --sh
 1. 用同一份单段 `program` 和原图 `frameSize:{width:1280,height:800}` 先 `check`，再 `beginFrames`。尺寸为实际原图像素，最大 1280 × 900。预检不开放采集或鼠标操作。
 2. 按启动时返回的 `feedArea:{x,y,width,height,fullWidth,fullHeight}` 从每次新画面原样截取，左上为原点，右下边界不包含在内。`feed` 同传这六项、当轮令牌和局部 PNG。不要缩放、填边或只截点击位置；锚点、否决条件和反馈区都必须保留。
 3. `suggestion.x/y` 已是**原图坐标**，不要再加取景偏移。核对原窗口和对象，外部通道实际派发后才可在下一张新图附 `applied:true`。不执行则 `endFrames`。
-4. 位置、缩放或来源变化立即停下并重标；图像本身无法证明来源身份。预检提示不支持时去掉 `frameSize`，仍用完整供图。动态坐标、找图、跟踪、文字识别和需要全图上下文的程序不走局部模式。
+4. 位置、缩放或来源变化立即停下并重标；图像本身无法证明来源身份。预检提示不支持时去掉 `frameSize`，仍用完整供图。动态坐标、找图、跟踪、文字识别和需要全图上下文的程序不走固定局部模式。单路只读跟踪可另选自动取景。
 
 **外部供图。** 仅在另有相应图像与操作权限的通道使用。`beginFrames` 传已标定 `program`，`feed` 带最新 `attempt`、`turn`、一次性 `token`、8 位 RGB/RGBA PNG 的 base64 `png`（不含前缀，非交错，≤4 MiB，≤2560×1600）。`review-suggestion` 给出原图像素坐标和 tap/move 建议，局部模式也不需要再加偏移。`replyWithinMs` 是返回时的应答余量，建议后最多 1,800 ms，实际还要扣除传输和核对时间。来不及核对时不要派发。若已经派发后超时，请查原结果，勿重发。外部通道独立核对并实际执行后，下一帧加 `applied:true`，没有执行就用 `endFrames` 结束。仅支持单段供图，不接收路径、音频或设备句柄。绑定尺寸和顺序，不保证供图方的时间、内容和操作真实；同一画面不能当新证据。程序不代发操作。处理中避免把图像放入文字输出。
 

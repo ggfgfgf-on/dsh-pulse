@@ -1,9 +1,10 @@
 import {randomUUID} from "node:crypto"
-import {pageBudget,programNumber,seedPixelBudget,timingWindow} from "./program-budget.js"
+import {pageBudget,programNumber,seedPixelBudget,timingWindow,slowFrames} from "./program-budget.js"
 import {stageLedger,stageEvidence} from "./program-recovery.js"
-import {captureLane} from "./program-pipeline.js"
-import {latestFrames,changedSpan} from "./program-source.js"
-import {pngInfo,stat as summary} from "./program-frames.js"
+import {captureLane,latestCapture} from "./program-pipeline.js"
+import {latestFrames,demandPixels,changedSpan} from "./program-source.js"
+import {pngInfo,stat as summary,chooseFraming,fitFrameArea} from "./program-frames.js"
+import {frameEncoder} from "./frame-encoder.js"
 
 const clock=()=>performance.now()
 const fail=(ok,code)=>{if(!ok)throw Error(code)}
@@ -24,9 +25,22 @@ export async function withLease(signal,operation){
   finally{signal.removeEventListener("abort",abort)}
 }
 
+export function bindDelivery(delivery,parts,ports,plan){
+  if(delivery===undefined)return
+  const source=ports[parts[0].slot],program=parts[0].program
+  const strategy=program.strategy??"auto"
+  const interactive=strategy==="react"||strategy==="track"||strategy==="auto"&&["auto","fast"].includes(program.profile)
+  if(delivery!=="latest"||parts.length!==1||ports.length!==1||parts[0].followView||
+     source.subscribe||source.sharedRead||!source.latest||typeof source.captureAhead!=="function"||
+     !interactive||(program.tick??16)>32)
+    throw Error("连续取图需要单页原图或固定取景、提供方支持、非订阅的交互程序。可省略 delivery 使用原方式。")
+  if(plan)plan[0].delivery=delivery
+}
+
 // The caller owns the page and its explicit grant. Never discover a browser,
 // open a URL, access the DOM, activate a window or inject a global event here.
-export async function runStream({parts,ports,compiler,signal,verify,progress,valid}){
+export async function runStream({parts,ports,compiler,signal,verify,progress,valid,delivery}){
+  bindDelivery(delivery,parts,ports)
   const life=new AbortController(),start=clock(),id=randomUUID()
   const active=AbortSignal.any([life.signal,signal,...ports.map(p=>p.signal)])
   const allowances=reviewStreams(parts,ports).flatMap(p=>p.stages).sort((a,b)=>a.stage-b.stage),perStage=parts.map(()=>0)
@@ -46,10 +60,14 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   let sent=0,ticket=0,total=0,lastFrame,frameNumber=0,frameUsed=0,step=-1,worker,until=0,startedAt=0,reply,reason,ended=false,busy=false,status,latest=null
   const done=Promise.withResolvers(),abort=()=>finish("interrupted")
   let cropped=0,reviewPixels=0,fullReviewPixels=0,stream,streamIndex=-1,prevFormat,afterInput=0,lastEvidenceAt=0
-  const feed={consumed:0,dropped:0,raw:0,fallback:0,reviews:0,shared:0,overwritten:0,reviewMisses:0,reviewFastFallback:0,coalesced:0,shortWaits:0,longestMisses:0,waitPeakMs:0,overlapReads:0,independentReads:0},ages=timingWindow()
+  const feed={consumed:0,dropped:0,raw:0,fallback:0,reviews:0,shared:0,overwritten:0,copyExpired:0,stallBypass:0,
+    pullReads:0,lateCapture:0,lateDecode:0,nonOpaque:0,decodeSkipped:0,capturePeakMs:0,decodePeakMs:0,retired:0,latePublish:0,reviewMisses:0,reviewFastFallback:0,coalesced:0,shortWaits:0,longestMisses:0,waitPeakMs:0,overlapReads:0,independentReads:0},ages=timingWindow()
   const lane=captureLane(active,why=>finish(why))
+  const slow=slowFrames(active)
   let aligned=0,priorLive,latestLive;const decisionAge=timingWindow(),reviewAge=timingWindow()
   let pendingIO,prevIndex=-1,prevFrame,identical=0,wireBytes=0,verifiedAt=0,linkDeadline=Infinity
+  const current=()=>!ended&&clock()-verifiedAt<280&&valid()&&clock()<until
+  const pump=delivery==="latest"?latestCapture(bound[0],active,current,why=>finish(why)):null
   let spans=0,savedBytes=0,multiSpans=0,regionsSent=0,earlyReceipts=0
   const demand=timingWindow(),fallback=timingWindow(),firstEvidence=timingWindow(),inputTail=[]
   let peakCapture=null,liveOrdinal=0
@@ -96,28 +114,38 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
           priorLive=latestLive=null;lastEvidenceAt=0;step=i;liveOrdinal=0
         }
         let patch=msg.region==null?null:clipOf(msg.region)
-        if(patch)fail(msg.phase==="confirm"&&typeof p.captureRegion==="function"&&
+        if(patch)fail((msg.phase==="confirm"||msg.phase==="live"&&entry.followView&&!limits)&&
+          typeof p.captureRegion==="function"&&
           patch.x+patch.width<=p.clip.width&&patch.y+patch.height<=p.clip.height,"out-of-zone")
-        arm(4500);const t=clock()
+        arm(4500);slow.start();const t=clock()
         let pushed=null,ahead=null
         const tick=entry.program.tick??(entry.program.profile==="fast"||!entry.program.profile&&msg.strategy==="react"?8:16)
         if(msg.phase==="live"){
           if(streamIndex!==i){
-            stream?.close();stream=null;streamIndex=i;afterInput=t
-            if(p.subscribe)stream=latestFrames(p,active,feed,why=>finish(why))
+            if(stream)await stream.close();stream=null;streamIndex=i;afterInput=t
+            if(p.sharedRead===true)stream=demandPixels(p,active,feed)
+            else if(p.subscribe)stream=latestFrames(p,active,feed,why=>finish(why))
           }
           const urgent=entry.program.limit>0||msg.purpose==="ack"||msg.strategy==="track"
           if(stream)stream.regulate(msg.interval??tick,urgent)
           const independent=p.pairedReview&&(!stream||msg.needsIndependent!==false)
           const oldest=msg.acceptAhead?Math.max(afterInput,t-32,lastEvidenceAt+tick,independent?latestLive?.received??0:0):t
-          if(stream){
+          if(pump){
+            if(msg.acceptAhead)ahead=await withLease(active,()=>pump.take(oldest,Math.min(72,(entry.program.gap??450)/2),false,msg.purpose==="ack"))
+            else await withLease(active,()=>pump.fence())
+          }else if(stream){
             pushed=await stream.observe(oldest,Math.min(65,Math.floor((entry.program.gap??450)/3)),urgent)
+            if(!pushed&&stream.stalled?.()){
+              // A free-running source can serialize all direct screenshots behind
+              // stale producer requests. Retire it once per stage, never on one miss.
+              stream.close();stream=null;feed.retired++
+            }
             if(pushed&&latestLive){
               if(pushed.at<latestLive.received)feed.overlapReads++
               else feed.independentReads++
             }
           }
-          else if(msg.acceptAhead)ahead=await withLease(active,()=>lane.take(i,oldest,Math.min(72,(entry.program.gap??450)/2)))
+          else if(!entry.followView&&msg.acceptAhead)ahead=await withLease(active,()=>lane.take(i,oldest,Math.min(72,(entry.program.gap??450)/2)))
           else await withLease(active,()=>lane.discard())
           if(msg.purpose==="ack"&&ahead?.receipt&&ahead.at>=afterInput)earlyReceipts++
         }else if(msg.phase==="confirm"){
@@ -127,7 +155,8 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
           if(stream&&p.streamReview===true&&entry.program.strategy!=="strict"&&entry.program.strategy!=="standard")
             pushed=await stream.review(lastFrame.received,maxAge,
               Math.min(320,entry.program.gap??450)-(t-lastFrame.at)-Math.max(45,tick*2))
-          if(!pushed)ahead=await withLease(active,()=>lane.take(i,lastFrame.received,maxAge,true))
+          if(pump)ahead=await withLease(active,()=>pump.take(lastFrame.received,maxAge,true))
+          else if(!pushed)ahead=await withLease(active,()=>lane.take(i,lastFrame.received,maxAge,true))
           if(ahead||pushed)patch=null
         }
         const scope=patch??p.clip,acquired=pushed?.at??ahead?.at??clock()
@@ -135,17 +164,26 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         const bytes=Buffer.isBuffer(raw)?raw:Buffer.from(raw),bgrx=!!pushed?.raw
         checkpoint();const {width,height}=pushed||ahead?scope:pngInfo(bytes)
         if(pushed)ages.push(clock()-pushed.at)
+        if(ahead?.latest){
+          fail(!patch&&acquired>=afterInput,"pre-input-frame")
+          if(msg.phase==="confirm")fail(acquired>=lastFrame.received,"review-order")
+        }
         if(msg.phase==="live"){
           priorLive=latestLive;latestLive={i,at:acquired,received:clock(),id:frameNumber+1};lastEvidenceAt=acquired
         }
         fail(width===scope.width&&height===scope.height,"geometry")
         const now=clock(),duration=now-t
+        const age=now-acquired
+        slow.add(t,now,{stage:i+1,phase:msg.phase,ordinal:msg.phase==="live"?liveOrdinal+1:null,
+          purpose:msg.purpose,method:pushed?.pulled?"shared-read":pushed?"subscription":ahead?.latest?"latest":ahead?"prefetch":patch?"region":"direct",
+          beforeReadMs:round(Math.max(0,acquired-t)),ageMs:round(age),bytes:bytes.length})
         if(msg.phase==="live"){
           liveOrdinal++
-          const queued=acquired-t,method=pushed?"subscription":ahead?"prefetch":"direct"
+          const queued=acquired-t,method=pushed?.pulled?"shared-read":pushed?"subscription":ahead?.latest?"latest":ahead?"prefetch":"direct"
           if(!ahead&&!pushed){
             demand.push(now-acquired);if(queued>=1)fallback.push(queued)
-            if(!stream&&p.lookahead)lane.observeRead(i,now-acquired,Math.min(72,(entry.program.gap??450)/2))
+            if(pump)pump.required(now-acquired,Math.min(72,(entry.program.gap??450)/2))
+            else if(!stream&&p.lookahead)lane.observeRead(i,now-acquired,Math.min(72,(entry.program.gap??450)/2))
           }
           if(!peakCapture||duration>peakCapture.totalMs)peakCapture={stage:i+1,frame:liveOrdinal,method,
             purpose:msg.purpose,totalMs:round(duration),waitBeforeFreshMs:round(Math.max(0,queued)),ageMs:round(now-acquired)}
@@ -178,15 +216,17 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         }
         // The worker suppresses ahead when the preceding target could form a pair.
         // Ordered timestamps by themselves do not imply a possible click.
-        if(msg.phase==="live"&&msg.ahead&&!p.subscribe&&clock()-verifiedAt<280&&valid()&&clock()<until){
+        if(msg.phase==="live"&&!entry.followView&&msg.ahead&&!p.subscribe&&!p.sharedRead&&clock()-verifiedAt<280&&valid()&&clock()<until){
           const maxAge=Math.min(72,(entry.program.gap??450)/2)
-          if(clock()-acquired>=tick)lane.offer(p,i,false,maxAge)
+          if(pump)pump.offer(acquired+tick,Math.max(tick,msg.interval??tick),maxAge)
+          else if(clock()-acquired>=tick)lane.offer(p,i,false,maxAge)
           else if(msg.strategy==="react"&&tick<=16&&entry.program.limit>0)
             lane.schedule(p,i,acquired+tick,maxAge,()=>!ended&&step===i&&clock()-verifiedAt<280&&valid()&&clock()<until)
         }
         return
       }
       lane.cancelTimer()
+      if(pump)await withLease(active,()=>pump.fence())
       fail(msg.kind==="input"&&step===i&&lastFrame?.i===i&&frameUsed<lastFrame.id,"duplicate")
       const paired=msg.aligned===true
       if(paired){
@@ -215,6 +255,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       firstEvidence.push(before-first.at)
       if(inputTail.length===12)inputTail.shift()
       const timing={stage:i+1,serial:sent,localSerial:perStage[i],frame:liveOrdinal,mode:paired?"paired":"separate",
+        sinceLastInputMs:sent>1&&parts.length===1?round(first.at-afterInput):null,
         firstAgeMs:round(before-first.at),lastAgeMs:round(before-lastFrame.at),
         betweenMs:round(lastFrame.at-first.received),deliveryMs:null}
       inputTail.push(timing)
@@ -227,7 +268,11 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       const strategy=entry.program.strategy??"auto",profile=entry.program.profile
       if((strategy==="react"||strategy==="track"||strategy==="auto"&&["fast","auto"].includes(profile))&&
          (entry.program.tick??16)<=32&&clock()-lastEvidenceAt>=(entry.program.tick??16)&&
-         clock()-verifiedAt<280&&valid()&&clock()<until)lane.offer(p,i,true,Math.min(72,(entry.program.gap??450)/2))
+         clock()-verifiedAt<280&&valid()&&clock()<until){
+        const maxAge=Math.min(72,(entry.program.gap??450)/2)
+        if(pump)pump.offer(afterInput,entry.program.tick??16,maxAge)
+        else lane.offer(p,i,true,maxAge)
+      }
     }catch(error){finish(active.aborted?"interrupted":/^[a-z-]{2,32}$/.test(error?.message??"")?error.message:"provider")}
     finally{busy=false}
   }
@@ -237,18 +282,57 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
     startedAt=clock();until=Math.min(deadline,startedAt+duration+setup)
     fail(deadline-startedAt>=duration+setup,"page-lease")
     worker.finished.then(()=>finish("worker-closed"))
-    await confirm();arm(6400);send(0,{parts:parts.map(({program,carry,slot})=>({program,carry:carry??[],regions:typeof ports[slot].captureRegion==="function",paired:ports[slot].pairedReview===true&&program.strategy==="react"}))})
+    await confirm();arm(6400);send(0,{parts:parts.map(({program,carry,slot,followView})=>({program,carry:carry??[],followView:followView===true,regions:typeof ports[slot].captureRegion==="function",paired:ports[slot].pairedReview===true&&program.strategy==="react"}))})
     await done.promise
   }catch(error){finish(active.aborted?"interrupted":error?.message==="page-lease"?"page-lease":"startup")}
-  finally{stream?.close();clearTimeout(timer);active.removeEventListener("abort",abort);life.abort();await lane.close();if(worker)await worker.finished;if(pendingIO)await withLease(AbortSignal.timeout(2000),()=>pendingIO).catch(()=>{})}
+  finally{clearTimeout(timer);await stream?.close();active.removeEventListener("abort",abort);life.abort();await pump?.close();await lane.close();if(worker)await worker.finished;if(pendingIO)await withLease(AbortSignal.timeout(2000),()=>pendingIO).catch(()=>{})}
   status=reply?.report??latest
   const seen=status?.seen??0,chain=reply?.report?stageEvidence(parts,reply.report):null
   const pendingSlots=lastSerial.flatMap((n,i)=>n>seen?[i]:[])
   return {phase:reason==="complete"?"finished":"stopped",reason,report:status,events,attempted:sent,seen,bySource:counts,
     chain,pendingSlots,pending:sent!==seen||!!status?.pending,observedComplete:reason==="complete"&&sent===seen&&!!chain,visualVerified:reason==="complete"&&chain?.allVisual===true&&sent===seen,businessConfirmed:false,
-    transport:{warm:!!worker?.warm,startupMs:worker?.startupMs??null,totalMs:round(clock()-start),frames:images.length,bytes:total,wireBytes,identical,spans,savedBytes,multiSpans,regionsSent,earlyReceipts,
+    transport:{latest:pump?.stats()??null,slowReads:slow.report(),pixels:reply?.pixels??null,warm:!!worker?.warm,startupMs:worker?.startupMs??null,totalMs:round(clock()-start),frames:images.length,bytes:total,wireBytes,identical,spans,savedBytes,multiSpans,regionsSent,earlyReceipts,
       captureMs:summary(images),liveCaptureMs:summary(liveTimes),directMs:summary(demand),fallbackWaitMs:summary(fallback),peakCapture,confirmCaptureMs:summary(checks),cropped,reviewPixels,fullReviewPixels,
       paired:aligned,inputTail,firstEvidenceAgeMs:summary(firstEvidence),observationAgeMs:summary(decisionAge),reviewAgeMs:summary(reviewAge),pipeline:lane.stats(),stream:{...feed,ageMs:summary(ages)},ownershipMs:summary(ownership),readyToInputMs:summary(decisions),inputMs:summary(inputs)}}
+}
+
+// The caller reviews the original program and input envelope. Only the
+// private observation view may narrow. Source IDs, leases and input remain
+// bound to the original owner. Do not replace a reviewed seed with a live read.
+export function observationView(parts,ports,checks,check,plan,read,force=false){
+  const stage=parts[0],source=ports[stage.slot]
+  const unsupported=parts.length!==1||ports.length!==1||source.subscribe||source.sharedRead||
+    typeof source.captureRegion!=="function"||source.clip.width>1280||source.clip.height>900
+  if(force&&(unsupported||!read))throw Error("按区采集仅支持一个原像素页面、一个固定程序，无订阅。")
+  const choice=unsupported?{mode:"full",reason:"source-or-stages"}:force?{mode:"fixed"}:
+    chooseFraming(stage.program,source.clip,checks[0].actions)
+  for(const row of plan)row.framing=choice
+  if(choice.mode==="full")return {parts,ports,choice}
+  if(choice.mode==="follow"){
+    const follow={...stage,followView:true}
+    return {parts:[follow],ports,choice}
+  }
+  const {feedArea:a,program}=fitFrameArea(stage.program,source.clip,checks[0].actions)
+  const local=[{...stage,program}]
+  if(!check(local).ok)throw Error("局部标定无法通过预检，请使用原图。")
+  if(stage.seed){
+    const encoder=frameEncoder({feedArea:a})
+    try{local[0].seed=Buffer.from(encoder.encode(stage.seed).png,"base64")}finally{encoder.close()}
+  }
+  const clip=clipOf({x:source.clip.x+a.x,y:source.clip.y+a.y,width:a.width,height:a.height})
+  plan[0].captureClip=clip
+  const region={x:a.x,y:a.y,width:a.width,height:a.height}
+  const view={...source,clip,lookahead:!!read&&source.lookahead,
+    capture:active=>read?read(active,clip):source.captureRegion({...region},active),
+    captureAhead:read?(active,ms)=>read(active,clip,Math.max(1,Math.min(72,Math.floor(ms)))):
+      source.latest?(active,ms)=>source.captureRegion({...region},active,ms):undefined,
+    captureRegion(area,active){
+      const r=clipOf(area)
+      if(r.x+r.width>clip.width||r.y+r.height>clip.height)throw Error("out-of-zone")
+      return source.captureRegion({...r,x:a.x+r.x,y:a.y+r.y},active)
+    }
+  }
+  return {parts:local,ports:[view],clip,area:a,choice}
 }
 
 export function reviewStreams(parts,ports){
@@ -260,6 +344,8 @@ export function reviewStreams(parts,ports){
     seedPixels+=p.clip.width*p.clip.height
     if(seedPixels>seedPixelBudget)throw Error("标定画面合计过大，请缩小各段取景或分组。")
     const m=stage.program,limit=m.limit??0
+    if(p.sharedRead===true&&(limit||p.limit!==0||p.subscribe||p.streamReview||p.pairedReview||p.lookahead||
+      p.clip.width>1280||p.clip.height>900||p.clip.width*p.clip.height>1048576))throw Error("shared-read-scope")
     if(m.capture)throw Error("Window capture selection is not valid for supplied pages")
     if(Object.values(m.watch).some(x=>x[0]==="sound"))throw Error("Browser sources cannot capture audio")
     const row=plan.get(stage.slot)??{slot:stage.slot,label:p.label,clip:p.clip,ms:0,limit:0,stages:[]}
@@ -282,7 +368,7 @@ export function reviewStreams(parts,ports){
     const branches=m.code[0]?.[0]==="pursue"?m.code[0][1].map(([when,fn])=>({
       when,zone:m.fn[fn][0][2],ack:m.fn[fn][1].slice(1),maxUses:1
     })):undefined
-    row.stages.push({stage:i+1,effects,...(branches?{branches}:{}),carry:stage.carry??[],program:m,streamReview:p.streamReview===true&&!!p.subscribe&&!["standard","strict"].includes(m.strategy)});plan.set(stage.slot,row)
+    row.stages.push({stage:i+1,...(p.sharedRead?{sharedRead:true}:{}),effects,...(branches?{branches}:{}),carry:stage.carry??[],program:m,streamReview:p.streamReview===true&&!!p.subscribe&&!["standard","strict"].includes(m.strategy)});plan.set(stage.slot,row)
   }
   return [...plan.values()]
 }

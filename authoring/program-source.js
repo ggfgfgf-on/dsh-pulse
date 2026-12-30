@@ -1,12 +1,78 @@
 import {pngInfo} from "./program-frames.js"
 import {accessPixels} from "./program-shared.js"
+import {Worker} from "node:worker_threads"
+
+// Demand-driven mode for a single shared screenshot backend. The converter
+// cannot trigger another acquisition, even when the last frame is late.
+export function demandPixels(port,signal,counts){
+  const {width,height}=port.clip
+  let closed=false,seq=0,pending,misses=0,pause=0,stopping
+  const worker=new Worker(new URL("./observation-worker.js",import.meta.url),{workerData:{width,height}})
+  const receive=()=>new Promise((resolve,reject)=>{pending={resolve,reject}})
+  const boot=receive()
+  boot.catch(()=>{})
+  const close=()=>{
+    if(!closed){
+      closed=true;signal.removeEventListener("abort",close)
+      pending?.reject(Error("pixel-reader-stopped"));pending=null
+      stopping=worker.terminate().catch(()=>{})
+    }
+    return stopping
+  }
+  worker.on("message",m=>{const p=pending;pending=null;p?.resolve(m)})
+  worker.once("error",close);worker.once("exit",close)
+  signal.addEventListener("abort",close,{once:true})
+  if(signal.aborted)close()
+  function miss(kind){
+    counts[kind]++;counts.dropped++;counts.fallback++
+    if(++misses>=2){pause=4;misses=0}
+    return null
+  }
+  async function observe(after,cap){
+    if(closed||pending&&seq>0)throw Error("pixel-reader-stopped")
+    if(!(await boot).ready)throw Error("pixel-reader-start")
+    signal.throwIfAborted()
+    let at=performance.now();const maxAge=Math.min(80,cap+15)
+    if(at<after){
+      // Do not ask the provider for a replacement before its evidence fence.
+      const delay=after-at
+      if(delay>cap)throw Error("pixel-window")
+      await new Promise(resolve=>setTimeout(resolve,Math.ceil(delay)))
+      signal.throwIfAborted();at=performance.now()
+      if(at<after)throw Error("pixel-window")
+    }
+    if(pause){pause--;counts.stallBypass++;counts.fallback++;return null}
+    const raw=await port.capture(signal);signal.throwIfAborted()
+    if(closed)throw Error("pixel-reader-stopped")
+    const shotMs=performance.now()-at
+    counts.pullReads++;counts.capturePeakMs=Math.max(counts.capturePeakMs,Math.round(shotMs*100)/100)
+    if(shotMs>maxAge)return miss("lateCapture")
+    if(!(raw instanceof Uint8Array)||raw.buffer instanceof SharedArrayBuffer||raw.length>4194304)throw Error("pixel-format")
+    const data=new Uint8Array(raw),sequence=++seq,ready=receive()
+    try{worker.postMessage({data,sequence,at},[data.buffer])}catch(e){pending=null;throw e}
+    const result=await ready;signal.throwIfAborted()
+    if(result.sequence!==sequence)throw Error("pixel-order")
+    if(result.same)counts.decodeSkipped++
+    counts.decodePeakMs=Math.max(counts.decodePeakMs,Math.round(result.decodeMs*100)/100)
+    const frame=result.frame
+    if(!frame)return miss("nonOpaque")
+    if(frame.sequence!==sequence||frame.at!==at||frame.format!=="shared-bgrx")throw Error("pixel-order")
+    if(performance.now()-at>maxAge)return miss("lateDecode")
+    const bytes=accessPixels(frame,width,height)()
+    if(!bytes)return miss("overwritten")
+    if(performance.now()-at>maxAge)return miss("copyExpired")
+    signal.throwIfAborted();misses=0;counts.consumed++;counts.raw++;counts.shared++
+    return {bytes,at,raw:true,pulled:true}
+  }
+  return {observe,close,regulate(){}}
+}
 
 // A trusted producer supplies a monotonic sequence and performance.now() from
 // this process at acquisition. The consumer never queues frames or replays them.
 export function latestFrames(port,signal,counts,fail){
   const life=new AbortController(),live=AbortSignal.any([life.signal,signal,port.signal])
   let slot,seq=-1,stamp=-1,wake,dispose,fault,closed=false,period=0,missedReviews=0,skipReviews=0
-  let minimum=0,latency=0,deviation=0,consecutive=0
+  let minimum=0,latency=0,deviation=0,consecutive=0,resumeAfter=0,lateStreak=0
   function regulate(interval,urgent){
     minimum=urgent?0:Math.max(0,Math.min(80,interval*.45))
   }
@@ -14,10 +80,13 @@ export function latestFrames(port,signal,counts,fail){
     if(closed)return;closed=true;slot=null;life.abort();wake?.()
     live.removeEventListener("abort",close);try{dispose?.()}catch{}
   }
-  function accept(item,review=false){
+  function accept(item,review,maxAge){
     if(item.read){
       const bytes=item.read()
       if(!bytes){counts.overwritten++;counts.dropped++;return null}
+      // A stable epoch proves ownership, not freshness after a large copy.
+      live.throwIfAborted()
+      if(performance.now()-item.at>maxAge){counts.copyExpired++;counts.dropped++;return null}
       item={bytes,at:item.at,raw:true};counts.shared++
     }
     counts.consumed++;if(item.raw)counts.raw++;if(review)counts.reviews++
@@ -29,7 +98,9 @@ export function latestFrames(port,signal,counts,fail){
       const {sequence,at,format="png",data}=frame,now=performance.now()
       if(!Number.isSafeInteger(sequence)||sequence<0||!Number.isFinite(at)||at<0||at>now||
          format!=="shared-bgrx"&&(!(data instanceof Uint8Array)||data.byteLength>4194304))throw Error("stream-format")
-      if(sequence<=seq||at<=stamp||now-at>120){counts.dropped++;return false}
+      if(sequence<=seq||at<=stamp){counts.dropped++;return false}
+      if(now-at>80){lateStreak++;counts.latePublish++;counts.dropped++;return false}
+      lateStreak=0
       if(slot&&!slot.read&&format!=="shared-bgrx"&&minimum&&at-stamp<minimum&&now-slot.at<minimum){counts.coalesced++;return false}
       if(stamp>=0){
         const delta=Math.min(120,at-stamp)
@@ -80,7 +151,10 @@ export function latestFrames(port,signal,counts,fail){
   }
   async function observe(after,cap,urgent){
     let wait=cap
-    if(urgent&&period>0&&latency>0){
+    // Missing publications must not add a full wait to every direct read.
+    // Keep probing a ready slot; new arrivals immediately reopen the lane.
+    if(performance.now()<resumeAfter&&!slot){wait=0;counts.stallBypass++}
+    else if(urgent&&period>0&&latency>0){
       const now=performance.now(),turns=Math.max(1,Math.ceil((after-stamp)/period))
       const eta=stamp+turns*period+latency-now
       const reserve=Math.max(6,period*.65+deviation*2)
@@ -92,8 +166,11 @@ export function latestFrames(port,signal,counts,fail){
     }
     const start=performance.now(),v=await read(after,wait,false,Math.min(80,cap+15))
     const elapsed=performance.now()-start
-    if(v)consecutive=0
-    else {consecutive++;counts.longestMisses=Math.max(counts.longestMisses,consecutive)}
+    if(v){consecutive=0;resumeAfter=0}
+    else {
+      consecutive++;counts.longestMisses=Math.max(counts.longestMisses,consecutive)
+      if(wait>0&&consecutive>=2)resumeAfter=performance.now()+Math.min(250,Math.max(65,cap*3))
+    }
     counts.waitPeakMs=Math.max(counts.waitPeakMs,Math.round(elapsed*100)/100)
     return v
   }
@@ -105,17 +182,17 @@ export function latestFrames(port,signal,counts,fail){
       if(slot){
         const next=slot;slot=null
         if(next.at>=after&&now-next.at<=maxAge){
-          const ready=accept(next,reviewing);if(ready)return ready
+          const ready=accept(next,reviewing,maxAge);if(ready)return ready
         }else counts.dropped++
       }
-      if(now>=deadline){if(reviewing)counts.reviewMisses++;else counts.fallback++;return null}
+      if(performance.now()>=deadline){if(reviewing)counts.reviewMisses++;else counts.fallback++;return null}
       await new Promise(resolve=>{
-        const timer=setTimeout(()=>wake?.(),Math.max(1,deadline-now))
+        const timer=setTimeout(()=>wake?.(),Math.max(1,deadline-performance.now()))
         wake=()=>{clearTimeout(timer);wake=null;resolve()}
       })
     }
   }
-  return {close,review,read,observe,regulate}
+  return {close,review,read,observe,regulate,stalled:()=>lateStreak>=2&&consecutive>=2&&!slot}
 }
 // The private source snapshots have fixed dimensions. Compare every strip,
 // coalesce adjacent edits and transmit disjoint changes as one payload.

@@ -174,7 +174,19 @@ static class CanvasRegions {
         }
         if(matches.Count==0){if(index!=null)index.MissingOnly=true;return new{status="missing"};}
         var top=matches.OrderBy(x=>x.Item1).First();
-        if(matches.Any(v=>Math.Abs(v.Item2.X-top.Item2.X)>3||Math.Abs(v.Item2.Y-top.Item2.Y)>3))return new{status="ambiguous"};
+        if(matches.Any(v=>Math.Abs(v.Item2.X-top.Item2.X)>3||Math.Abs(v.Item2.Y-top.Item2.Y)>3)){
+            // Only the explicit two-picture inspection may surface alternatives.
+            // Program searches still fail closed and never receive a winning box.
+            if(index!=null)return new{status="ambiguous"};
+            var distinct=new List<Rectangle>();bool more=false;
+            foreach(var pair in matches.OrderBy(v=>v.Item1)){
+                if(!live())throw new OperationCanceledException();
+                var r=pair.Item2;
+                if(distinct.Any(box=>Math.Abs(box.X-r.X)<=3&&Math.Abs(box.Y-r.Y)<=3))continue;
+                if(distinct.Count==4){more=true;break;}distinct.Add(r);
+            }
+            return new{status="ambiguous",alternatives=distinct.OrderBy(v=>v.Y).ThenBy(v=>v.X).Select(r=>next.Box(r)).ToArray(),more};
+        }
         found=top.Item2;
         return new{status="candidate",region=next.Box(top.Item2),meanGap=Math.Round((double)top.Item1/(w*h),2)};
     }

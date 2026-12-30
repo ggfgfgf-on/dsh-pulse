@@ -1,6 +1,6 @@
 import {randomUUID} from "node:crypto"
 import {defaultPageLeaseMs,pageBudget,programNumber} from "./program-budget.js"
-import {clipOf,reviewStreams,runStream,withLease} from "./program-browser.js"
+import {clipOf,reviewStreams,runStream,withLease,observationView,bindDelivery} from "./program-browser.js"
 import {pngInfo} from "./program-frames.js"
 
 // Only a trusted, owning Host integration can attach a page. An ID read by
@@ -24,11 +24,12 @@ export class BrowserPorts {
     const now=performance.now(),expires=provider.expires??now+defaultPageLeaseMs
     if(!Number.isFinite(expires)||expires<=now||expires-now>programNumber)throw Error("Invalid page lease")
     const row={id,provider,signal,workspace:addr.workspaceRoot,clip:clipOf(provider.clip),expires,
+      latest:provider.latest===true&&provider.lookahead===true&&!provider.subscribe&&typeof provider.captureAhead==="function",
       label:String(provider.label??"Browser").replace(/[\p{Cc}\p{Cf}]/gu,"").slice(0,80),gestures:[...new Set(provider.gestures)],limit:provider.limit,
       pairedReview:provider.pairedReview===true,streamReview:provider.streamReview===true&&!!provider.subscribe,lookahead:provider.lookahead===true,
       subscribe:typeof provider.subscribe==="function"?(push,s)=>provider.subscribe(push,s):undefined,
       captureAhead:typeof provider.captureAhead==="function"?(s,ms)=>provider.captureAhead(s,ms):undefined,
-      captureRegion:typeof provider.captureRegion==="function"?(area,s)=>provider.captureRegion(area,s):undefined,
+      captureRegion:typeof provider.captureRegion==="function"?(area,s,budget)=>provider.captureRegion(area,s,budget):undefined,
       captures:0,imageLimit,close:()=>stop.abort(),review:(r,s)=>provider.review(r,s),capture:s=>provider.capture(s),input:(cmd,s)=>provider.input(cmd,s)}
     const timer=setTimeout(row.close,Math.ceil(expires-now));timer.unref?.()
     signal.addEventListener("abort",()=>{
@@ -44,7 +45,7 @@ export class BrowserPorts {
   }
   list(agent,workspace){
     return [...(this.#ports.get(agent)?.values()??[])].filter(p=>p.workspace===workspace&&!p.signal.aborted&&performance.now()<p.expires&&!p.used).map(p=>({
-      source:p.id,label:p.label,clip:p.clip,stream:!!p.subscribe,pairedReview:p.pairedReview,streamReview:p.streamReview,lookahead:p.lookahead,region:!!p.captureRegion,gestures:p.gestures,limit:p.limit,remainingMs:Math.floor(p.expires-performance.now()),remainingImages:p.imageLimit-p.captures}))
+      source:p.id,label:p.label,clip:p.clip,stream:!!p.subscribe,latest:p.latest,pairedReview:p.pairedReview,streamReview:p.streamReview,lookahead:p.lookahead,region:!!p.captureRegion,gestures:p.gestures,limit:p.limit,remainingMs:Math.floor(p.expires-performance.now()),remainingImages:p.imageLimit-p.captures}))
   }
   #get({agent,workspace},id){
     const p=this.#ports.get(agent)?.get(id)
@@ -104,11 +105,13 @@ export class BrowserPorts {
     }
     const result=check(parts);if(!result.ok)return result
     const plan=reviewStreams(parts,ports)
+    for(const part of parts)part.seed=ports[part.slot].last.data
+    const view=a.framing?observationView(parts,ports,result.checks,check,plan):null
+    bindDelivery(a.delivery,view?.parts??parts,view?.ports??ports,plan)
     let deadline
     try{({deadline}=pageBudget(parts,ports))}catch{throw Error("页面剩余授权时间不足，请缩短计划或重新取得授权。")}
     const life=new AbortController(),id=randomUUID(),r={id,life,phase:"review",pending:true,workspace,deadline,totalMs:result.totalMs,totalInputs:result.totalInputs,sources:ports.map(p=>p.id)}
     signal.throwIfAborted();this.#runs.set(agent,r)
-    for(const part of parts)part.seed=ports[part.slot].last.data
     for(const p of ports){p.used=true;p.capturedAt=p.last.time;p.last=null}
     const live=AbortSignal.any([life.signal,...ports.map(p=>p.signal),AbortSignal.timeout(Math.max(1,Math.ceil(deadline-performance.now())))])
     const verify=async s=>{
@@ -124,7 +127,9 @@ export class BrowserPorts {
         await verify(live);if(ports.some(p=>performance.now()-p.capturedAt>=60000))throw Error("stale")
         pageBudget(parts,ports)
         r.phase="running"
-        r.result=await runStream({ports,parts,compiler:this.#compiler,signal:live,verify,valid:()=>this.#runs.get(agent)===r,progress:v=>{r.latest=v}})
+        r.result=await runStream({delivery:a.delivery,ports:view?.ports??ports,parts:view?.parts??parts,compiler:this.#compiler,signal:live,verify,valid:()=>this.#runs.get(agent)===r,progress:v=>{r.latest=v}})
+        if(view)r.result.transport.framing=view.choice
+        if(view?.area)r.result.transport.captureArea=view.area
         r.phase=r.result.phase
       }catch(e){
         const started=r.phase==="running";r.phase="stopped"

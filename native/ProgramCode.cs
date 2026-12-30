@@ -58,7 +58,7 @@ sealed partial class ProgramMachine {
         Profile=raw.ContainsKey("profile")?Id(raw["profile"]):Strategy=="react"?"fast":Strategy=="track"||Strategy=="monitor"?"auto":"balanced";
         Need(new[]{"auto","fast","balanced","quiet"}.Contains(Profile),"profile");
         CaptureMode=raw.ContainsKey("capture")?Id(raw["capture"]):(Profile=="fast"||Profile=="auto")?"auto":"print";
-        Need(new[]{"auto","graphics","print"}.Contains(CaptureMode),"capture");
+        Need(new[]{"auto","graphics","print","isolated"}.Contains(CaptureMode),"capture");
         Millis=Bound(raw,"ms",300,ProgramNumber,10000);Tick=Bound(raw,"tick",8,250,Profile=="quiet"?64:Profile=="fast"?8:16);Gap=Bound(raw,"gap",80,2000,450);
         Limit=Bound(raw,"limit",0,ProgramNumber,0);Need(Tick<Gap,"range");Need(Strategy!="monitor"||Limit==0,"monitor-read-only");
         foreach(var z in Optional(raw,"zones")){
@@ -113,7 +113,7 @@ sealed partial class ProgramMachine {
         }
         if(raw.ContainsKey("veto")){
             Veto=ListOf(raw["veto"]).Select(Id).ToArray();
-            Need(Veto.Length>0&&Veto.Length<=6&&Veto.All(k=>probes.ContainsKey(k)&&probes[k].Kind!="pixel"&&k!=Guard&&(!goals.ContainsKey(k)||goals[k]==0)),"veto");
+            Need(Veto.Length>0&&Veto.Length<=6&&Veto.All(k=>probes.ContainsKey(k)&&probes[k].Landmark.IsEmpty&&probes[k].Kind!="pixel"&&k!=Guard&&(!goals.ContainsKey(k)||goals[k]==0)),"veto");
         }
         LoadMemory(Optional(raw,"init"));if(memory!=null)LoadMemory(memory);
         foreach(var n in Builtins)values[n]=0;

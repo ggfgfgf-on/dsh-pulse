@@ -34,6 +34,13 @@ internal sealed class FastColors {
     double previous=-1;
     readonly bool snapshot,guardEdges,detailed;
     internal bool Screened {get;private set;}
+    // A read-only track can alternate between two real capture areas.
+    // The parent measures every interval; the full detector still checks
+    // its original scene, but intervals spent tracking a crop are not gaps.
+    internal void ResumeArea(bool moved){
+        if(!Gather)throw new InvalidOperationException();
+        previous=-1;if(moved)scene=null;
+    }
     internal FastColors(string[] colors,string[] shapes,bool snapshot=false,bool guardEdges=false,bool gather=false,bool detailed=false){
         if(detailed&&!gather)throw new ArgumentException();this.detailed=detailed;
         Gather=gather;if(gather&&(colors.Length!=1||snapshot))throw new ArgumentException();

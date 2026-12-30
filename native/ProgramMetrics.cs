@@ -7,7 +7,7 @@ using System.Collections.Generic;
 sealed partial class ProgramMachine {
     // Retain bounded elapsed times, not pixels or per-frame text. The final
     // report distinguishes acquisition, local decision and observed feedback.
-    sealed class Durations {
+    internal sealed class Durations {
         const int Window=4096;
         readonly List<int> samples=new List<int>();int count,peak;
         internal void Note(int n){
@@ -26,6 +26,8 @@ sealed partial class ProgramMachine {
     readonly Durations verifyFrame=new Durations(),delivery=new Durations(),decisionUs=new Durations();
     int repeatedFrames,probeReuses,receiptFrame=-1,reusedReceipts;
     int peakFrame,peakAcquire,peakBefore,peakSpacing,peakSent;string peakPurpose;
+    int over100,over200,priorGC0=GC.CollectionCount(0),priorGC2=GC.CollectionCount(2);
+    readonly Queue<object> slowIntervals=new Queue<object>();
     readonly Queue<object> responseTail=new Queue<object>();
     int responseReview,responseDelivery;
     void NoteFeedback(int from,int hold){
@@ -37,8 +39,16 @@ sealed partial class ProgramMachine {
             requiredHoldMs=hold,stableMs=now-from,feedbackMs=now-actionAt});
     }
     void NoteInterval(int gap,int read){
-        if(Frames==0)return;
+        if(Frames==0){priorGC0=GC.CollectionCount(0);priorGC2=GC.CollectionCount(2);return;}
         spacingStats.Note(gap);
+        int gc0=GC.CollectionCount(0),gc2=GC.CollectionCount(2);
+        if(gap>100){
+            over100++;if(gap>200)over200++;
+            if(slowIntervals.Count==12)slowIntervals.Dequeue();
+            slowIntervals.Enqueue(new{frame=Frames+1,gapMs=gap,purpose=Purpose,sent=Sent,
+                beforeRequestMs=step-lastFrame,acquireMs=read-step,source=SourceInterval(),gen0=gc0-priorGC0,gen2=gc2-priorGC2});
+        }
+        priorGC0=gc0;priorGC2=gc2;
         if(peakFrame!=0&&gap<=gapMax)return;
         peakFrame=Frames+1;peakAcquire=read-step;peakBefore=step-lastFrame;
         peakSpacing=spacing;peakSent=Sent;peakPurpose=Purpose;
@@ -50,9 +60,10 @@ sealed partial class ProgramMachine {
     }
     int actionAt,lastActionFrame=-1,highLoad,backoff,peakMiB,currentMiB;long cpuAt=-1,cpuMs=-1;string failedProbe;
     internal object Metrics(){return new{acquireMs=acquire.Describe(),decisionMs=decision.Describe(),feedbackMs=feedback.Describe(),gapMs=spacingStats.Describe(),peakInterval=PeakInterval(),
+        slowIntervals=new{over100,over200,recent=slowIntervals.ToArray()},
         mission=MissionReport(),link=LinkReport(),recovery=new{attempts=refreshAttempts,reads=reacquireReads,repositioned=refreshed,searchAttempts,searchSuccess,searchMisses},
         observations=new{windows=observationWindows,frames=observationFrames,episodes=observationHits,uncertain=observationUncertain},
-        focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches},
+        focus=FocusInfo(),branches=new{choices,timedOutChoices,lastChoice},pacing=PaceReport(),source=new{mode=SourceName,note=SourceNote,graphics=GraphicsReads,direct=OwnedReads,standard=PrintReads,skipped=Discarded,switches=SourceSwitches,capture=CaptureDetail()},
         responses=responseTail.ToArray(),reviewMs=verifyFrame.Describe(),deliveryMs=delivery.Describe(),decisionUs=decisionUs.Describe(),
         colorGroups=new{uniformReads,uniformSignals,mixedReads},
         sameFrames=repeatedFrames,cachedProbes=probeReuses,reusedReceipts,control=ControlReport(),
@@ -80,7 +91,9 @@ sealed partial class ProgramMachine {
         Need(endCheck!=null&&Decibels==0&&Reason=="ready","audit");
         Capture=capture;Live=live;clock.Start();
         try{
-            Location="audit";Sample(0,false);bool first=GoalsSatisfied();Sample(45,false);bool second=GoalsSatisfied();
+            Location="audit";Sample(0,false);bool first=GoalsSatisfied();
+            long boundary=System.Diagnostics.Stopwatch.GetTimestamp();
+            Sample(45,false);Need(image.Taken>=boundary,"stale");bool second=GoalsSatisfied();
             Reason=first&&second?"complete":"outcome-changed";return new{consistent=first&&second,first,second,frames=Frames,elapsedMs=Now,signals=Outcome(),businessConfirmed=false};
         }finally{clock.Stop();}
     }
@@ -98,12 +111,14 @@ sealed partial class ProgramMachine {
         Need(!Pending&&endCheck!=null,"handoff-changed");
         // A final independent read must still agree before a window switch.
         // Do not run user callbacks or mutate the saved resume point twice.
-        Location="handoff";Sample(0,false);Need(GoalsSatisfied(),"handoff-changed");
+        Location="handoff";int start=Now;
+        try{Sample(0,false);Need(GoalsSatisfied(),"handoff-changed");}
+        finally{handoffReadMs=Now-start;}
     }
     // A subimage is valid only at 1:1 scale. Verify all regions at one instant.
     internal Rectangle ReviewBounds(Input input){
         var image=input.Image;var full=new Rectangle(0,0,image.ClientWidth,image.ClientHeight);
-        if(image.Width!=full.Width||image.Height!=full.Height||Anchor==null||routeSignal!=null)return full;
+        if(referencedTargets.Length>0||image.Width!=full.Width||image.Height!=full.Height||Anchor==null||routeSignal!=null)return full;
         var area=Rectangle.Union(Zones[Anchor],input.Box);
         if(!input.Observed.IsEmpty)area=Rectangle.Union(area,input.Observed);
         if(Sent==0)foreach(var link in links)area=Rectangle.Union(area,probes[link.Here].Box);
@@ -137,6 +152,13 @@ sealed partial class ProgramMachine {
         return 1000.0*hits/(b.Width*b.Height);
     }
     void ReviewObserved(CanvasPixels fresh,Input input,Point origin,bool paired=false){
+        foreach(var reference in referencedTargets){
+            Need(!paired&&origin.IsEmpty&&fresh.SameSize(Seed),"landmark-review");
+            Rectangle found;CanvasRegions.Relocate(Seed,fresh,reference.Box,Current,out found,focusIndex,reference.Located);
+            Need(!found.IsEmpty&&found==reference.Located&&HasLandmark(reference,fresh,found),"landmark-changed");
+            var cue=reference.Landmark;cue.Offset(found.X-reference.Box.X,found.Y-reference.Box.Y);
+            Need(input.Image.Change(fresh,cue)<=.02&&input.Image.Change(fresh,found)<=.08,"landmark-changed");
+        }
         if(input.Focus!=null){
             var focus=probes[input.Focus];var area=focus.Kind=="find"?focus.Located:focus.Box;
             if(input.Image.ChangeAt(fresh,area,origin)>.08)throw new Fault("target-changed");
@@ -145,7 +167,7 @@ sealed partial class ProgramMachine {
                 int center=(area.Top+area.Height/2-origin.Y)*fresh.Width+area.Left+area.Width/2-origin.X;
                 Need(ratio>=focus.Threshold*10&&Math.Abs(ratio-focus.Ratio)<=30&&
                     CanvasPixels.Gap(fresh.ColorData[center],focus.Rgb)<=focus.Tolerance,"target-changed");
-            }else if(!paired){
+            }else if(!paired&&focus.Landmark.IsEmpty){
                 // Pair observations already ran global disambiguation independently.
                 Rectangle hit;CanvasRegions.Relocate(Seed,fresh,focus.Box,Current,out hit,focusIndex,area);
                 Need(hit==area,"target-changed");

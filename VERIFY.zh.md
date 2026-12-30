@@ -167,3 +167,21 @@ Beta 35：`metrics.peakInterval` 分列最长间隔内的 `beforeRequestMs`（�
 现场记录须提供 `version, protocol, currency, runs`。`currency` 为三位大写币种，`protocol` 为本轮协议代号。每个实际任务一行，`system` 为 `pulse` 或对照系统代号；`caseId, run` 是匿名任务和重复号；`real:true`；`result` 为 `confirmed/failed/unknown`，确认时须 `independentReceipt:true`；`correction` 为 `none/confirmed/failed/unknown`；`elapsedMs` 为完整耗时。可给 `inputMs, feedbackMs, voiceStopMs, stopMs, cpuPct, gpuPct, peakMiB, modelCalls, cost`。只比较同协议同编号的交集，缺测不按零计。没有与 Pulse 同编号的对照记录时，标记为缺少配对，不用自身充当对照。纠错确认也须有独立证据。
 
 部署记录含同一 `version` 及 `cleanMachine, upgrade, migration, rollback, restoreAfterRestart, parallelOwnership` 的实测布尔结果。上述记录须另附审阅依据，脚本只对格式和一致性把关，不能自行批准发布。可在「本机数据 → 通用任务断点与经验 → 检查四份断点与回退条件」复查当前工作区，原有技能与备份另查「切版核对」。
+
+## 实时图像计时
+
+- 外部供图：`transfer.reportedMs` 的 `capture`、`encode` 由调用方测量，`dispatch` 是上一建议的实际派发调用耗时，只有随 `applied:true` 报告才计入。缺失不填零。`nextImageMs`、`afterSuggestionMs` 包括调用方等待，不能直接等同于截图或点击。
+- 原生程序：`transfer.pixels` 或 `transport.pixels` 的 `decodeUs`、`reuseUs` 是新图解码、相同图复用的微秒分布。`report.metrics.decisionUs` 是本地决策；`workerMs` 包含部分上述工作，不能重复相加。逐图的 `deliveryMs` 还包括等待下一张图，不能当作物理鼠标时延。
+- 页面驱动：`transport.inputMs` 覆盖输入通道，`captureMs` 含抓图或等待；预取超时见 `pipeline.timeoutPauses`，排空耗时见 `drainMs`。优先比较同页同参的帧间隔，再单列取景、图像字节和完整任务反馈。
+- 每组 20 帧只有 19 个间隔，P95 是该组最大值。报告各组和中位数；不可用一组快帧代替另一个通道的慢帧。
+
+## 自动取景记录
+
+原图、固定区、移动取景分开报告。`fullReads + keptLocal` 应对应单路只读程序计入的帧数，`smallReads - keptLocal` 是未采纳的局部读数。`refreshes` 是周期复核，不能算失锁重获。`refreshDiscards` 表示图像到达时复核已到期而弃用的局部图。局部读数等于 `keptLocal + localFailures + refreshDiscards`。`areaRead` 与 `wholeEquivalent` 以像素面积计，不是压缩字节或截图延迟。`history` 仅保留最近 16 次范围切换。未观察到遮挡和重现时不能据此声称识别率。
+
+## 慢帧诊断
+
+1. 先查 `report.metrics.slowIntervals`：`over100`、`over200` 是严格超过对应毫秒数的帧间隔计数，`recent` 最多保留 12 条。`beforeRequestMs` 和 `acquireMs` 分别是请求前、请求后耗时。`gen0`、`gen2` 是间隔内工作进程回收计数变化，非停顿毫秒。
+2. 独立供图看 `transfer.slowTurns`。`turn` 从 0 开始，`frameBefore` / `frameAfter` 用于对齐一次供图前后的实际观察帧，弃用局部帧时供图次数可能更多。每轮从上次发出请求至收到本次回报并核验；首次握手标记 `initial`，动作后的首轮标记 `afterInput`。`callerMs` 包括供图方捕获、读回、编码、调度及可能的上次动作，不能与这些分项重复相加。可选 `timing.readMs` 单列文件读回，和 `captureMs` 分开填写。
+3. 绑定页面看 `transport.slowReads`、`inputTail` 和 `latest`。预取从原采集起点计龄；`ageMs` 可能大于实际等候。覆盖旧帧、过期、超时、暂停恢复、派发前清空均独立计数。`delivery: "latest"` 不视作持续授权。
+4. `loopActiveMs` 是进程事件循环在区间内的活跃时间；`gcOverlapMs` 为已观测的宿主 GC 时段重叠，历史被淘汰时可为空。两者都包含同进程其他工作，不能证明单一原因。`pixels.packetReadUs` 是读取非空负载的耗时，`pngBuffer` 报告进程内缓冲复用，实际像素数据不写入诊断。
