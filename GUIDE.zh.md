@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.3.0 Beta 143
+# Pulse 使用说明 · 0.3.0 RC1
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 查看当前版本 · [安装与回退](RELEASES.zh.md) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.3.0-rc.1` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 第一次安装或从旧版升级，先看[安装与回退](RELEASES.zh.md)。这里的“原号”指本次操作或运行的原始编号。反馈不明时，先让模型按这个编号查记录，再回原应用核对业务对象和结果，例如订单号及提交回执。
 
