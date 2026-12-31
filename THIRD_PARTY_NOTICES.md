@@ -2,6 +2,14 @@
 
 These license texts cover dependencies only. They do not license Pulse itself. The source repository uses the npm lockfile. The Windows ZIP includes these packages and their license files.
 
+## Desktop settings schema
+
+The Windows archive ships the following MIT-licensed dependencies with their original copyright and permission notices:
+
+- [@deepseek-ai/schemastery 3.20.0](node_modules/@deepseek-ai/schemastery/LICENSE)
+- [@deepseek-ai/cosmokit 1.10.1](node_modules/@deepseek-ai/cosmokit/LICENSE)
+- [@standard-schema/spec 1.1.0](node_modules/@standard-schema/spec/LICENSE)
+
 ## playwright-core 1.64.1
 
 Copyright (c) Microsoft Corporation. Distributed under the Apache License, Version 2.0.

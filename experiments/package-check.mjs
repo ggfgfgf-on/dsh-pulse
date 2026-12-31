@@ -34,6 +34,7 @@ try{
   assert.ok(pkg.files.every(f=>!/^experiments\/(?:road-replay|table-transfer)\//.test(f.path)))
   install(candidate);load(candidate)
   for(const f of ["authoring/program-frames.js","authoring/program-analysis.js","native/ProgramFrames.cs","native/ProgramMetrics.cs","native/ProgramOverview.cs","LICENSE","COMMERCIAL.md",
+    "authoring/screen/client.js","authoring/screen/host.js","authoring/screen/desktop.ps1",
     "native/DesktopView.cs","authoring/dependencies.js","authoring/sdk.js","authoring/sdk-info.js","authoring/browser-controller.js","experiments/sdk-smoke.mjs",
     "authoring/sense/predict-clock.js","test/FieldCheck.cs","experiments/office/Fixture.cs",
     "authoring/runtime/automatic.py","authoring/runtime/modes.js","experiments/auto-sampler/windows.mjs","experiments/auto-sampler/audit.py","native/SheetReview.cs","native/Delivery.cs","native/DeliveryForm.cs","authoring/delivery-session.js","test/DeliveryCheck.cs","native/TurnGate.cs","native/ReceiptHistory.cs","authoring/field.js","authoring/business.js","authoring/sense/clock-probe.js","authoring/sense/plan-live.js","visual/scene_bank.py","authoring/runtime/worker.py","experiments/field/host-clock.mjs","experiments/field/scene-duration.mjs","experiments/field/audit-63.py","experiments/field/worker-cost.py","experiments/field/host-soak.mjs","test/clock-probe.test.js"])

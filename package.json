@@ -1,6 +1,6 @@
 {
  "name": "dsh-pulse",
- "version": "0.3.0-rc.2",
+ "version": "0.3.0-rc.3",
  "private": true,
  "description": "Pulse for DSH on Windows — free for personal and internal business use. Commercial integration, cross-project code reuse and redistribution require prior written permission.",
  "type": "module",
@@ -19,7 +19,8 @@
   "./environment": "./authoring/sense/environment.js",
   "./icon": "./icon.svg",
   "./locale/*.json": "./locale/*.json",
-  "./package.json": "./package.json"
+  "./package.json": "./package.json",
+  "./client": "./authoring/screen/client.js"
  },
  "files": [
   "index.js",
@@ -56,6 +57,7 @@
   "RESEARCH.md"
  ],
  "dependencies": {
+  "@deepseek-ai/schemastery": "3.20.0",
   "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
   "playwright-core": "1.64.1",
   "quickjs-emscripten-core": "0.32.0",
@@ -82,6 +84,15 @@
  "dsh": {
   "bundle": {
    "patch": "./cordis.patch.yml"
+  },
+  "client": {
+   "platform": "web",
+   "immediately": true,
+   "inject": [
+    "@deepseek-ai/dsh-client-ui-renderer",
+    "@deepseek-ai/dsh-client-ui-settings",
+    "@deepseek-ai/dsh-client-locale"
+   ]
   }
  },
  "license": "SEE LICENSE IN LICENSE",

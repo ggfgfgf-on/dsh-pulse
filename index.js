@@ -23,6 +23,8 @@ import { LiveFollow, followTool } from "./authoring/live-follow.js"
 import {inspectTools} from "./authoring/tool-catalog.js"
 import {controlTool} from "./authoring/panel-tools.js"
 import {dependencies} from "./authoring/dependencies.js"
+import {mountScreen} from "./authoring/screen/host.js"
+export {Config} from "./authoring/screen/host.js"
 import {mountRules} from "./authoring/rules.js"
 
 export const inject = ["commands", "tools"]
@@ -43,7 +45,10 @@ export function measurements(policy){
   }
 }
 
-export function apply(ctx) { return installPulse(ctx,launch) }
+export function apply(ctx,config={}) {
+  const screenProvider=mountScreen(ctx,config)
+  return installPulse(ctx,launch,undefined,screenProvider)
+}
 
 function previewGuidance(msg){
   const preview=msg.mode==="window"&&msg.binding
@@ -62,7 +67,7 @@ function previewGuidance(msg){
   }
 }
 
-export function installPulse(ctx,openPanel,modelOptions) {
+export function installPulse(ctx,openPanel,modelOptions,screenProvider="external") {
   let owner, disposed = false
   const find = agent => owner && owner.agent === agent ? owner : null
   const delivery=deliverySession(openPanel)
@@ -314,7 +319,7 @@ export function installPulse(ctx,openPanel,modelOptions) {
     async handler({agent,rawInput,signal}) {
       try {
         const op = rawInput.trim() || "open"
-        if(op==="dependencies")return {kind:"success",text:await dependencies(ctx,agent,signal,modelOptions?.pack)}
+        if(op==="dependencies")return {kind:"success",text:await dependencies(ctx,agent,signal,modelOptions?.pack,screenProvider)}
         if(op==="screen"){
           const workspace=await clockWorkspace(ctx,agent,signal)
           if(!workspace||!ctx.get("storageDomain")||!ctx.get("attachments"))throw Error("整屏和选窗需要工作区、存储及附件服务。用 /pulse dependencies 检查。")
@@ -329,13 +334,13 @@ export function installPulse(ctx,openPanel,modelOptions) {
           throw Error("没有建立新共享。请检查本机面板或结束上次任务。")
         }
         if(op==="compatibility"){
-          const result=inspectTools(),count=result.tools.length
+          const result=inspectTools(screenProvider==="builtin"),count=result.tools.length
           const summary=result.ok?"本地检查通过。":"请核对工具定义。"
           const detail=result.issues.slice(0,8).map(i=>i.path+" · "+i.reason)
           return {kind:result.ok?"success":"error",text:[`Pulse ${release} · ${count} 项工具 · ${summary}`,
             ...detail,"仅核对本版参数声明，不访问模型服务。"].join("\n")}
         }
-        if(op==="version")return {kind:"success",text:`Pulse ${release} · /pulse screen 整屏或窗口 · /pulse dependencies 依赖自检 · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
+        if(op==="version")return {kind:"success",text:`Pulse ${release} · 设置 → 屏幕共享：持久模式 · /pulse screen 临时整屏或窗口 · /pulse dependencies 依赖自检 · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
         if(op==="inbox"||op.startsWith("inbox "))return {kind:"success",text:await cancelSkill.command(op,find(agent),agent,signal)}
         if(op==="flow"||op==="flow status"||op==="flow stop"){
           if(op==="flow")await open(agent,signal,"rule")

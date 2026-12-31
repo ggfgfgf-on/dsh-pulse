@@ -1,14 +1,27 @@
-# Pulse 使用说明 · 0.3.0 RC2
+# Pulse 使用说明 · 0.3.0 RC3
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.3.0-rc.2` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.3.0-rc.3` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
-**只装 Pulse 即可使用这两个入口。** `/pulse screen` 或 `/pulse flow` →「共享给模型」→「窗口组或全部屏幕」。没有默认授权。模型可以请求接入，不能替你选中整屏或点击确认。
+**长期使用：设置 → 屏幕共享。** 安装 Pulse Windows 离线包即带 Web 设置页和桌面工具。无需另装屏幕、OCR、控制或受控浏览器插件。权限保存在当前 DSH 配置，所有使用该配置的会话共享，重启保留。新装默认 `off`。用户可在页面选择，或在对话中输入以下命令。
+
+| 档位 | 用户命令 | 可用操作 |
+| --- | --- | --- |
+| 关闭 | `/dsh-screen off` | 只可查状态 |
+| 仅共享 | `/dsh-screen share` | 加入整屏和指定窗口截图 |
+| 共享 + 操控 | `/dsh-screen control` | 加入鼠标移动、单击、右击、滚动和文字输入 |
+| 完整接管 | `/dsh-screen full` | 加入快捷键和组合键 |
+
+输入 `/dsh-screen` 查看生效档位，`/dsh-screen shot` 获取一次桌面截图。启用后可直接调用相应的 `desktop_status`、`desktop_screen`、`desktop_mouse`、`desktop_type` 和 `desktop_key`，不必先打开 Pulse 面板，也不逐次弹出选窗框。默认在真实桌面工作。截图按需生成，不连续上传；全桌面图横跨显示器。指定窗口时用唯一标题片段，最小化、找不到或重名请先处理。鼠标使用对应截图左上角起算的原始像素，输入未指定窗口时发给当前前台。
+
+已有独立的 `dsh-mdl-screen` 或旧只读扩展时，Pulse 优先让已有入口提供工具和页面，不读取旧扩展的权限文件。保留原扩展的档位和能力。要改用内置版，先关闭并停用独立版，再重载 Pulse，输入 `/pulse dependencies` 核对来源。已存在独立只读版时该版仍是只读。内置的是桌面功能，不包含旧扩展的 Windows Sandbox 管理器。
+
+**临时共享：** `/pulse screen` 或 `/pulse flow` →「共享给模型」→「窗口组或全部屏幕」。初始未授权，模型只能请求接入。面板 Esc 结束临时共享，不关闭上述长期档位。
 
 | 选择 | 能做什么 | 何时重选 |
 | --- | --- | --- |
@@ -28,7 +41,7 @@
 | 本地预读、窗口截图 | 不需要 Python、GPU、外置 OCR 或其他用户插件。 |
 | 可选能力 | 中文语音需 Windows 中文语音组件；复杂图案找回用 Python、NumPy、OpenCV；可选采样模型用 Python、NumPy、PyTorch 和配套模型包。 |
 
-Windows 离线 ZIP 内含锁定的 Zod、QuickJS、WASM、Playwright Core 及配套采样模型包。`Source code` 不是离线安装包。Pulse 不注册 `/dsh-screen` 或 `desktop_screen`，不读取其他插件的授权。此前已装的桌面扩展有独立的范围和开关；只想对模型开放指定窗口时，另行关闭其他整屏来源。
+离线 ZIP 带有锁定的配置库、Zod、QuickJS、WASM、Playwright Core 和采样包。GitHub 的 `Source code` 不带离线运行库。
 
 第一次安装或从旧版升级，先看[安装与回退](RELEASES.zh.md)。这里的“原号”指本次操作或运行的原始编号。反馈不明时，先让模型按这个编号查记录，再回原应用核对业务对象和结果，例如订单号及提交回执。
 

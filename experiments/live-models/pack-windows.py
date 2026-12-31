@@ -39,7 +39,7 @@ def collect():
         raw=p.read_bytes();raw.decode("utf8");assert 0<len(raw)<900000 and b"\0" not in raw,name
         assert not re.search(rb"(?i)([a-z]:[\\/]+(?:users|dshwork|deepseek-harness)|[/]home[/][^/ ]+[/]|-{5}BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-z0-9_]{28,}|sk-[a-z0-9_-]{28,})",raw),name
         files[name]=raw
-    for name in ("authoring/runtime/engine.py","authoring/runtime/catalog.json","MODELS.zh.md","LICENSE","COMMERCIAL.md","RELEASES.zh.md","WHITEPAPER.zh.md",
+    for name in ("authoring/screen/host.js","authoring/screen/desktop.ps1","authoring/screen/client.js","authoring/runtime/engine.py","authoring/runtime/catalog.json","MODELS.zh.md","LICENSE","COMMERCIAL.md","RELEASES.zh.md","WHITEPAPER.zh.md",
                  "native/Studio.cs","native/TurnGate.cs","native/ReceiptHistory.cs","authoring/field.js","authoring/business.js","native/SheetReview.cs","native/Delivery.cs","native/DeliveryForm.cs","authoring/delivery-session.js","test/DeliveryCheck.cs","test/AdvisorCheck.cs","experiments/research/models.lock.json","experiments/live-models/panel.mjs","authoring/runtime/automatic.py","authoring/runtime/modes.js","experiments/auto-sampler/windows.mjs","THIRD_PARTY_NOTICES.md","authoring/sense/clock-probe.js","authoring/sense/plan-live.js","visual/scene_bank.py","authoring/runtime/worker.py","experiments/field/host-clock.mjs","experiments/field/scene-duration.mjs","experiments/field/audit-63.py","experiments/field/worker-cost.py","experiments/field/host-soak.mjs","test/clock-probe.test.js"):assert name in files,name
     assert sha(files["experiments/research/models.lock.json"])==catalog["lock"]
     for n in ("authoring/workbench.js","visual/recovery.py","native/FlowPlan.cs","native/FlowDesk.cs","native/FlowStore.cs","native/FlowLocal.cs","native/FlowLesson.cs","native/FlowSkills.cs","native/FlowControls.cs","native/FlowRemainder.cs","native/FlowPages.cs",
@@ -89,7 +89,8 @@ def collect():
                 target=d/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(content)
         audit=json.loads(subprocess.check_output(["node","experiments/inspect-tools.mjs"],cwd=d,timeout=25))
         assert audit["ok"] and {t["name"] for t in audit["tools"]}=={
-            "pulse_"+key for key in ("control","flow","follow","story","rule","chain","skill","program","sense","task")}
+            "pulse_"+key for key in ("control","flow","follow","story","rule","chain","skill","program","sense","task")} | {
+            "desktop_"+key for key in ("status","screen","mouse","type","key")}
         for n,info in lock["packages"].items():
             if not n:continue
             browser=n=="node_modules/playwright-core"
@@ -102,6 +103,11 @@ def collect():
                 if p.is_dir():continue
                 assert not p.is_symlink() and p.resolve().is_relative_to(d)
                 path=p.relative_to(d).as_posix();safe(path);assert path not in files;files[path]=p.read_bytes()
+                # The type-only ESM entry is empty upstream. Preserve its no-op behavior for
+                # existing deployment verifiers that reject zero-byte members.
+                if not files[path] and path=="node_modules/@standard-schema/spec/dist/index.js":
+                    files[path]=b"\n"
+                assert files[path],path
     data=pack.read_bytes();assert len(data)==catalog["bytes"] and sha(data)==catalog["sha256"]
     files[".pulse-models/"+pack.name]=data
     return files,len(source)

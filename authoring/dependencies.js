@@ -8,7 +8,7 @@ import {inspectPack} from "./runtime/pack.mjs"
 
 const resolve=createRequire(import.meta.url).resolve
 const run=promisify(execFile)
-const libs=["zod","quickjs-emscripten-core","@jitl/quickjs-wasmfile-release-sync","playwright-core"]
+const libs=["@deepseek-ai/schemastery","zod","quickjs-emscripten-core","@jitl/quickjs-wasmfile-release-sync","playwright-core"]
 function service(ctx,name){try{return ctx.get?.(name)}catch{return undefined}}
 
 // Probe the same Python environment as the optional sampler, without importing models or installing anything.
@@ -23,7 +23,7 @@ async function pythonModules(python,signal){
   }catch{signal?.throwIfAborted();return "未找到可用的 Python 3 或检查超时"}
 }
 
-export async function dependencies(ctx,agent,signal,pack){
+export async function dependencies(ctx,agent,signal,pack,screenProvider){
   const missing=libs.filter(n=>{try{resolve(n);return false}catch{return true}})
   const win=process.env.SystemRoot??"C:/Windows"
   const fx=join(win,"Microsoft.NET/Framework64/v4.0.30319")
@@ -43,8 +43,9 @@ export async function dependencies(ctx,agent,signal,pack){
   return ["Pulse 依赖自检 · 不需要额外的屏幕插件",
     `基础：${process.platform}/${process.arch} · Node ${process.versions.node}（需 Windows x64、Node 22+） · DSH 命令和工具已挂载`,
     `面板：${components.length?"缺少 "+components.join("、"):"已找到 .NET Framework 编译器、UI Automation 和语音组件"}`,
-    `随包运行库：${missing.length?"未找到 "+missing.join("、"):"已找到 Zod、QuickJS、WASM 和 Playwright Core"}`,
-    `整屏与选窗：${services.length?"未检测到 DSH 服务 "+services.join("、"):"所需 DSH 服务已挂载"} · /pulse screen`,
+    `随包运行库：${missing.length?"未找到 "+missing.join("、"):"已找到配置库、Zod、QuickJS、WASM 和 Playwright Core"}`,
+    `设置 → 屏幕共享：${screenProvider==="external"?"已有独立桌面工具，沿用其设置":"Pulse 内置 · /dsh-screen 查看等级"}`,
+    `临时整屏与选窗：${services.length?"未检测到 DSH 服务 "+services.join("、"):"所需 DSH 服务已挂载"} · /pulse screen`,
     `模型规划：${ready?"有会话模型及 llm 服务":"请检查会话模型和 llm 服务"}（未发出请求）`,
     `独立浏览器（可选）：${edge?"已找到 Edge":"标准路径未找到 Edge"}`,
     `本地采样（可选）：模型包 ${model} · ${mods(py,"torch","PyTorch")}`,

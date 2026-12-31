@@ -1,12 +1,12 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.3.0 RC2 · Windows x64（预发布）
+## Pulse 0.3.0 RC3 · Windows x64（预发布）
 
-[下载离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.2/dsh-pulse-0.3.0-rc.2-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.2/dsh-pulse-0.3.0-rc.2-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.2/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.2)
+[下载离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/dsh-pulse-0.3.0-rc.3-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/dsh-pulse-0.3.0-rc.3-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.3)
 
-RC2 直接在 Pulse 内提供只读全桌面截图，无需额外的 DSH 屏幕插件。在本机执行 `/pulse screen`，选择 1–6 个窗口或明确勾选「全部屏幕（只读）」。共享有效期内可按需取图，结束后不保留授权。整屏没有输入权限。详见[范围与依赖](GUIDE.zh.md#范围与依赖)。
+RC3 直接内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。
 
-安装后用 `/pulse version` 核对 `0.3.0-rc.2`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+安装后用 `/pulse version` 核对 `0.3.0-rc.3`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
 
 ## 0.3.0 正式版计划
 
@@ -35,7 +35,7 @@ RC2 直接在 Pulse 内提供只读全桌面截图，无需额外的 DSH 屏幕�
 
 Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMODAL.zh.md)。RC1 包含这些改动。
 
-上一公开版：[0.3.0 RC1 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.1)。保留原解压目录和对应校验文件以便回退。
+上一公开版：[0.3.0 RC2 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.2)。保留原解压目录和对应校验文件以便回退。
 
 [公开版本列表](https://github.com/ggfgfgf-on/dsh-pulse/releases) · [使用说明](GUIDE.zh.md) · [功能进度](PROGRESS.zh.md) · [白皮书](WHITEPAPER.zh.md)
 
@@ -54,12 +54,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.2/dsh-pulse-0.3.0-rc.2-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/dsh-pulse-0.3.0-rc.3-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.3.0-rc.2`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.3.0-rc.3`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-rc.2-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-rc.3-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -74,7 +74,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-rc.2-windows-x64.
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.3.0-rc.2-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.3.0-rc.3-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录
