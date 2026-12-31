@@ -137,7 +137,7 @@ sealed partial class StoryClip {
     }
     public sealed class Board {
         public Shot[] cells,history; public byte[] sheet;
-        public int count,previews,bytes,width,height;public double last,gap;
+        public int count,candidates,previews,bytes,width,height;public double last,gap;
         public bool trimmed;public StoryDetail detail;
         public void Clear(){
             if(detail!=null)detail.Retain(null);
@@ -148,14 +148,20 @@ sealed partial class StoryClip {
     }
     readonly List<Shot> previews=new List<Shot>();
     internal static double Now(){return Stopwatch.GetTimestamp()*(1000.0/Stopwatch.Frequency);}
-    public StoryClip(int id,string source,Surface window,bool highRes,bool withAudio,bool withTrack=false,bool compare=false,bool continuous=false,bool paired=false){
+    public StoryClip(int id,string source,Surface window,bool highRes,bool withAudio,bool withTrack=false,bool compare=false,bool continuous=false,bool paired=false,long secondsMs=0,long maxCells=0,bool untilFinish=false){
+        wide=untilFinish || secondsMs!=0 || maxCells!=0;
+        if(wide && (secondsMs<0 || secondsMs>SafeInteger || secondsMs%1000!=0 || untilFinish!=(secondsMs==0) ||
+            maxCells<1 || maxCells>SafeInteger || highRes || withAudio || withTrack || compare || continuous || paired))
+            throw new ArgumentException("overview");
+        durationMs=wide?secondsMs:Duration;cellLimit=wide?maxCells:Limit;
+        if(wide && (untilFinish || secondsMs>SinglePageMs || maxCells>PageCells))sequence=new PageStore();
         detail=highRes?new StoryDetail():null;audio=withAudio;track=withTrack;
         inspect=compare && highRes && withTrack;
         motion=continuous&&withTrack;journal=motion&&paired;
         epoch=id;token=source;target=window;origin=Now();
     }
     public void Preview(int[] grid,double at){
-        if(cancelled || grid==null || at<origin || at>=origin+Duration)return;
+        if(wide || cancelled || grid==null || at<origin || at>=origin+Duration)return;
         lock(previews)previews.Add(new Shot{at=at-origin,grid=grid});
     }
     static byte[] Encode(Bitmap bmp,ImageFormat type){
@@ -259,48 +265,64 @@ sealed partial class StoryClip {
         }
     }
     void Check(){if(cancelled)throw new OperationCanceledException();}
+    // Both short clips and multi-page recordings use the same capture clock.
+    // A page break does not restart the clock or loosen the window binding.
+    void Capture(Func<Shot,int,int,bool> accept){
+        int width=0,height=0;
+        using(var wake=new AutoResetEvent(false)){
+            PreviewAlarm alarm=null;
+            try{
+                try{alarm=new PreviewAlarm(()=>wake.Set());}catch(NotSupportedException){}
+                for(long tick=0;!finishing && (durationMs==0 || tick<durationMs/Period);tick++){
+                    Check();double wait=origin+tick*Period-Now();
+                    if(wait>0){
+                        if(alarm!=null && alarm.Arm(wait))wake.WaitOne(40);
+                        else Thread.Sleep(Math.Max(1,(int)Math.Ceiling(wait)));
+                    }
+                    Check();double at=Now()-origin;
+                    if(finishing || (durationMs!=0 && at>=durationMs))break;
+                    tick=Math.Max(tick,(long)(at/Period));
+                    using(var raw=detail==null?null:target.StoryPixels())
+                    using(var frame=raw==null?target.Grab():PreviewSize(raw)){
+                        Check();double ready=Now()-origin;
+                        if(durationMs!=0 && ready>durationMs)break;
+                        if(width!=0 && (width!=frame.Width || height!=frame.Height))throw new InvalidOperationException("size");
+                        width=frame.Width;height=frame.Height;
+                        var shot=new Shot{at=at,ready=ready,grid=Pixels.Fingerprint(frame),image=Encode(frame,ImageFormat.Jpeg)};
+                        if(detail!=null)shot.bands=detail.Capture(raw);
+                        if(inspect)shot.texture=detail.Patches(shot.bands);
+                        if(!accept(shot,width,height)){shot.Release();break;}
+                        StorySample(shot);
+                    }
+                }
+            }finally{if(alarm!=null)alarm.Shutdown();}
+        }
+        Check();target.Check();
+    }
     public Board Record(){
+        if(sequence!=null)throw new InvalidOperationException("Use RecordPages for a paged recording");
         var frames=new List<Shot>();int bytes=0,width=0,height=0;double gap=0;
+        var overview=wide?new Overview(frames):null;int count=0;
         bool trimmed=false;Board result=null;
         try {
-            using(var wake=new AutoResetEvent(false)){
-                PreviewAlarm alarm=null;
-                try{
-                    try{alarm=new PreviewAlarm(()=>wake.Set());}catch(NotSupportedException){}
-                    for(int tick=0;tick<Duration/Period;tick++){
-                        Check();double wait=origin+tick*Period-Now();
-                        if(wait>0){
-                            if(alarm!=null && alarm.Arm(wait))wake.WaitOne(40);
-                            else Thread.Sleep(Math.Max(1,(int)Math.Ceiling(wait)));
-                        }
-                        Check();double at=Now()-origin;if(at>=Duration)break;
-                        tick=Math.Max(tick,(int)(at/Period));
-                        using(var raw=detail==null?null:target.StoryPixels())
-                        using(var frame=raw==null?target.Grab():PreviewSize(raw)){
-                            Check();double ready=Now()-origin;
-                            if(ready>Duration)break;
-                            if(width!=0 && (width!=frame.Width || height!=frame.Height))throw new InvalidOperationException("size");
-                            width=frame.Width;height=frame.Height;
-                            var shot=new Shot{at=at,ready=ready,grid=Pixels.Fingerprint(frame),image=Encode(frame,ImageFormat.Jpeg)};
-                            if(bytes+shot.image.Length>ByteBudget){trimmed=true;shot.Release();break;}
-                            if(detail!=null)shot.bands=detail.Capture(raw);
-                            if(inspect)shot.texture=detail.Patches(shot.bands);
-                            if(frames.Count>0)gap=Math.Max(gap,at-frames.Last().at);
-                            bytes+=shot.image.Length;frames.Add(shot);
-                            StorySample(shot);
-                        }
-                    }
-                }finally{if(alarm!=null)alarm.Shutdown();}
-            }
-            Check();target.Check();Shot[] regular;lock(previews)regular=previews.ToArray();
-            var chosen=Select(frames,regular);Check();
+            Capture((shot,w,h)=>{
+                if(!wide && bytes+shot.image.Length>ByteBudget){trimmed=true;return false;}
+                width=w;height=h;
+                if(frames.Count>0)gap=Math.Max(gap,shot.at-frames.Last().at);
+                count++;
+                if(wide){overview.Add(shot);bytes=overview.bytes;}
+                else {bytes+=shot.image.Length;frames.Add(shot);}
+                return true;
+            });
+            Shot[] regular;lock(previews)regular=previews.ToArray();
+            var chosen=wide?SelectWide(frames,(int)cellLimit):Select(frames,regular);Check();
             // Preserve the final observation even if it looks like the first one.
             if(track && chosen.Last()!=frames.Last()){
                 chosen=chosen.Take(Limit-1).Concat(new[]{frames.Last()}).ToArray();
             }
-            byte[] sheet=Compose(chosen,width,height);Check();
+            byte[] sheet=wide?ComposeWide(chosen,width,height):Compose(chosen,width,height);Check();
             result=new Board{sheet=sheet,cells=chosen,history=track?frames.ToArray():null,
-                count=frames.Count,previews=regular.Length,bytes=bytes,detail=detail,
+                count=count,candidates=frames.Count,previews=regular.Length,bytes=bytes,detail=detail,
                 width=width,height=height,last=frames.Last().at,gap=gap,trimmed=trimmed};
             return result;
         }finally{
@@ -328,7 +350,7 @@ sealed partial class Studio {
         storyNote=message;noteUntil=time.ElapsedMilliseconds+4600;StoryStatus();
     }
     partial void DropStory(){
-        if(story!=null)story.cancelled=true;
+        if(story!=null){story.cancelled=true;if(story.sequence!=null)story.sequence.Dispose();}
         if(board!=null)board.Clear();
         bool hadStory=story!=null;
         story=null;board=null;lastStatus=0;
@@ -340,15 +362,21 @@ sealed partial class Studio {
         if(story!=null && board==null && generation==story.epoch)story.Preview(grid,acquired);
     }
     partial void StoryStatus(){
-        if(board!=null && StoryClip.Now()>=story.expires){DropStory();StoryNotice("历史分镜已过期");return;}
+        if(story!=null && story.expires>0 && StoryClip.Now()>=story.expires){DropStory();StoryNotice("历史分镜已过期");return;}
         bool note=story==null && time.ElapsedMilliseconds<noteUntil;
         string label=story==null?null:story.detail!=null?(story.audio?"局部＋应用声":"局部分镜"):(story.audio?"分镜＋应用声":"分镜");
+        if(story!=null && story.wide)label="长分镜 "+(story.durationMs/1000)+"秒";
         if(story!=null && story.track)label="轨迹"+(story.detail!=null?"＋局部":"")+(story.audio?"＋应用声":"");
         if(story!=null && story.inspect)label="外观复核";
         if(story!=null && story.motion)label=story.review??(story.journal?"连续 · 待核记录":"连续外观");
         string status=note?storyNote:story==null?null:board==null?
             label+"采集 · Esc 停止":
             (board.trimmed?"已截短":label)+" "+board.cells.Length+" 格 · "+(int)Math.Ceiling((story.expires-StoryClip.Now())/1000)+"秒";
+        if(story!=null && story.sequence!=null){
+            status="分镜 "+story.sequence.Count+" 页 · "+(story.expires==0?
+                (story.finishing?"收尾中":((long)((StoryClip.Now()-story.origin)/1000))+"秒 · Esc 停止"):
+                (int)Math.Ceiling((story.expires-StoryClip.Now())/1000)+"秒后清除");
+        }
         if(board!=null && story.detail!=null && board.cells.Any(c=>c.bands==null))
             status=label+" 原图 "+board.cells.Count(c=>c.bands!=null)+"/"+board.cells.Length+" · "+(int)Math.Ceiling((story.expires-StoryClip.Now())/1000)+"秒";
         if(status==null){
@@ -366,6 +394,13 @@ sealed partial class Studio {
     async void RecordStory(StoryClip clip){
         storyWorking=true;
         try{
+            if(clip.sequence!=null){
+                await Task.Run(()=>clip.RecordPages(Send));
+                if(clip!=story || clip.epoch!=id || clip.cancelled || closing || win!=clip.target)return;
+                win.Check();clip.expires=StoryClip.Now()+StoryClip.Lifetime;
+                Send(new{kind="story-complete",id,source=clip.token,pages=clip.sequence.Count,expires=clip.expires});
+                StoryStatus();return;
+            }
             var result=await Task.Run(()=>clip.Record());
             if(clip!=story || clip.epoch!=id || clip.cancelled || closing || win!=clip.target){result.Clear();return;}
             board=result;win.Check();clip.expires=StoryClip.Now()+StoryClip.Lifetime;
@@ -373,19 +408,31 @@ sealed partial class Studio {
                 role=s.extra?"change":"context",hasDetail=s.bands!=null,
                 sample=board.history==null?(int?)null:Array.IndexOf(board.history,s)+1}).ToArray();
             var raw=clip.detail;
-            Send(new{kind="story-ready",id,source=clip.token,cells,board.count,board.previews,board.bytes,board.width,board.height,
+            Send(new{kind="story-ready",id,source=clip.token,cells,clip.durationMs,clip.cellLimit,board.count,board.candidates,board.previews,board.bytes,board.width,board.height,
                 detail=raw==null?null:new{raw.width,raw.height,raw.omitted,raw.bytes},
                 board.trimmed,inspect=clip.inspect,lastMs=Math.Round(board.last,2),maxGapMs=Math.Round(board.gap,2),expires=clip.expires});
             StoryStatus();
         }catch(Exception){
-            if(story==clip){DropStory();StoryError(id,clip.token,"分镜已中止，请检查窗口。局部模式要求客户区不超过 900 万像素；也可用 /pulse story 仅看画面。");}
+            if(story==clip){DropStory();StoryError(id,clip.token,clip.sequence!=null?
+                "连续分镜已中止，请检查窗口与本机临时存储。":"分镜已中止，请检查窗口。局部模式要求客户区不超过 900 万像素；也可用 /pulse story 仅看画面。");}
         }finally{storyWorking=false;}
+    }
+    async void SendPage(StoryClip clip,int page,int cell,string nonce){
+        byte[] bytes=null;
+        try{
+            bytes=await Task.Run(()=>clip.sequence.Image(page,cell));
+            if(story!=clip || clip.cancelled || closing || id!=clip.epoch || win!=clip.target)return;
+            if(clip.expires>0 && StoryClip.Now()>=clip.expires){DropStory();return;}
+            win.Check();Send(new{kind="story-image",id,source=clip.token,nonce,page,cell,encoded=Convert.ToBase64String(bytes)});
+        }catch(Exception){
+            if(story==clip){DropStory();StoryError(clip.epoch,clip.token,"分镜页不可用，已停止。请重新选择窗口。");}
+        }finally{if(bytes!=null)Array.Clear(bytes,0,bytes.Length);}
     }
     partial void StoryRequest(Dictionary<string,object> data){
         string kind=(string)data["kind"],source=(string)data["source"];int stamp=Convert.ToInt32(data["id"]);
         if(kind=="story-drop"){
             if(story!=null && source==story.token){
-                bool expired=board!=null && StoryClip.Now()>=story.expires-100;
+                bool expired=story.expires>0 && StoryClip.Now()>=story.expires-100;
                 DropStory();if(expired)StoryNotice("历史分镜已过期");
             }
             return;
@@ -404,11 +451,20 @@ sealed partial class Studio {
                 DropStory();story=new StoryClip(id,source,win,
                     data.ContainsKey("detail") && (bool)data["detail"],data.ContainsKey("audio") && (bool)data["audio"],
                     data.ContainsKey("track") && (bool)data["track"],data.ContainsKey("inspect") && (bool)data["inspect"],
-                    data.ContainsKey("motion") && (bool)data["motion"],data.ContainsKey("journal") && (bool)data["journal"]);StoryStatus();
+                    data.ContainsKey("motion") && (bool)data["motion"],data.ContainsKey("journal") && (bool)data["journal"],
+                    data.ContainsKey("durationMs")?Convert.ToInt64(data["durationMs"]):0,
+                    data.ContainsKey("cellLimit")?Convert.ToInt64(data["cellLimit"]):0,
+                    data.ContainsKey("untilFinish") && (bool)data["untilFinish"]);StoryStatus();
                 if(data.ContainsKey("journal") && (bool)data["journal"])
                     Send(new{kind="story-started",id,source,origin=story.origin,owner=win.MotionWindow()});
                 else Send(new{kind="story-started",id,source,origin=story.origin});
                 RecordStory(story);return;
+            }
+            if(story!=null && story.token==source && story.sequence!=null){
+                if(kind=="story-finish"){story.finishing=true;return;}
+                if(kind!="story-fetch" || data.ContainsKey("box") || data.ContainsKey("trace") ||
+                    (story.expires>0 && StoryClip.Now()>=story.expires))throw new InvalidOperationException();
+                SendPage(story,Convert.ToInt32(data["page"]),Convert.ToInt32(data["cell"]),(string)data["nonce"]);return;
             }
             if((kind!="story-fetch" && kind!="story-batch" && kind!="story-texture") || story==null || story.token!=source || board==null || StoryClip.Now()>=story.expires){
                 StoryError(stamp,source,"分镜已失效。请重新预览并带原选项采集，联合复核请保留 motion api 和应用名称。");return;

@@ -213,3 +213,99 @@ test("an in-flight history batch cannot outlive a panel change",async t=>{
   assert.ok(retired.retired.signal.aborted);assert.equal(retired.traces.size,0)
   assert.equal(attachments.count,1);assert.equal(out.at(-1).kind,"story-drop")
 })
+
+test("wide is explicitly requested, remains read-only and binds its duration to the window",async t=>{
+  const {story,begin,out,push,call,attachments}=lab(t)
+  for(const options of [["wide","app"],["track","wide"],["wide","motion"],["wide","seconds=0"],
+    ["wide","cells=0"],["wide","seconds=2.5"],["wide","continuous","seconds=12"],["wide","cells=9007199254740992"],["wide","seconds=4","seconds=5"]])
+    await assert.rejects(story.arm(AbortSignal.timeout(1500),options),/用法/)
+  assert.equal(out.length,0)
+  const source=await begin(["wide","cells=16","seconds=12"])
+  assert.equal(out[0].durationMs,12000);assert.equal(out[0].cellLimit,16)
+  assert.equal(out[0].audio||out[0].track||out[0].detail,false)
+  assert.equal((await call({action:"list"})).sources[0].durationMs,12000)
+  const cells=Array.from({length:16},(_,i)=>({cell:i+1,atMs:i*785,readyMs:i*785+3,role:i&&i<15?"change":"context"}))
+  push({kind:"story-ready",id:7,source,expires:now()+59000,count:320,candidates:181,previews:0,width:800,height:450,
+    durationMs:12000,cellLimit:16,lastMs:cells.at(-1).atMs,maxGapMs:44,trimmed:false,cells})
+  await assert.rejects(call({action:"zoom",source,cell:16}),/sheet/)
+  for(const action of ["sheet","zoom"]){
+    const pending=call({action,source,...(action==="zoom"?{cell:16}:{})});await new Promise(setImmediate)
+    const sent=out.at(-1);assert.equal(sent.cell,action==="sheet"?0:16)
+    push({...sent,kind:"story-image",encoded:Buffer.from(action==="sheet"?[137,80,78,71]:[255,216,255,217]).toString("base64")})
+    const read=await pending;assert.equal(read.cells.at(-1).cell,16);assert.equal(read.durationMs,12000)
+  }
+  await assert.rejects(call({action:"track",source,cell:1,region:[10,10,120,120]}),/长分镜/)
+  assert.equal(attachments.count,2);push({kind:"cut",id:8})
+  await assert.rejects(call({action:"zoom",source,cell:16}),/分镜/)
+})
+
+test("reject results outside the requested profile, even for valid tickets",async t=>{
+  const {begin,push,call,out}=lab(t)
+  for(const [opts,mod] of [[[],{lastMs:2001}],[["wide"],{cellLimit:16}],[["wide"],{lastMs:8500}],[["wide"],{candidates:241}]]){
+    const source=await begin(opts),m=out.at(-1)
+    if(opts.length){assert.equal(m.durationMs,8000);assert.equal(m.cellLimit,12)}
+    push({...m,kind:"story-ready",expires:now()+50000,count:300,candidates:124,previews:0,width:800,height:480,
+      lastMs:7000,maxGapMs:40,trimmed:false,cells:[{cell:1,role:"context",atMs:7000,readyMs:7001}],...mod})
+    assert.deepEqual((await call({action:"list"})).sources,[])
+  }
+})
+
+function sendPage(env,source,n,options={}){
+  const startMs=(n-1)*8000,offset=12*(n-1)
+  env.push({kind:"story-page",id:7,source,page:n,offset,startMs,endMs:startMs+8000,
+    firstMs:startMs,lastMs:startMs+7700,cellLimit:12,width:800,height:450,count:240,candidates:57,maxGapMs:55,
+    cells:Array.from({length:12},(_,i)=>({cell:offset+i+1,atMs:startMs+i*700,readyMs:startMs+i*700+6,role:"change"})),...options})
+}
+
+test("paged window: read while recording, seek by time, zoom global cells and rewind",async t=>{
+  const env=lab(t),{begin,out,call,push,story}=env
+  const source=await begin(["wide","seconds=184","cells=276"])
+  const page=(args={})=>call({action:"sheet",source,...args})
+  assert.equal(out.at(-1).durationMs,184000);assert.equal(out.at(-1).cellLimit,276)
+  await assert.rejects(page(),/就绪/)
+  const pull=async(p,expectedPage,cell=0)=>{
+    await new Promise(setImmediate)
+    const req=out.at(-1);assert.equal(req.page,expectedPage);assert.equal(req.cell,cell)
+    push({...req,kind:"story-image",encoded:Buffer.from(cell?[255,216,255,217]:[137,80,78,71]).toString("base64")})
+    return p
+  }
+  sendPage(env,source,1)
+  assert.equal((await pull(page(),1)).complete,false)
+  for(let i=2;i<=23;i++)sendPage(env,source,i)
+  assert.equal((await call({action:"index",source})).nextPage,21)
+  const end=await call({action:"index",source,atMs:160000});assert.equal(end.entries[0].page,21)
+  await assert.rejects(call({action:"zoom",source,cell:250}),/sheet/)
+  const read=await pull(page({atMs:160000}),21);assert.equal(read.cells[0].cell,241)
+  const zoom=await pull(call({action:"zoom",source,cell:250}),21,10)
+  assert.equal(zoom.cells[0].cell,250);assert.equal(zoom.cells[0].atMs,166300)
+  push({kind:"story-complete",id:7,source,pages:23,expires:now()+59800})
+  assert.equal((await page({page:1})).complete,true)
+  await assert.rejects(page({page:24}),/超出/)
+  await assert.rejects(page({page:2,atMs:8000}),/只传一个/)
+  story.drop();await assert.rejects(page(),/分镜/)
+})
+
+test("continuous window: finish keeps the last partial page, revocation rejects outstanding images",async t=>{
+  const env=lab(t),{begin,out,call,push,story}=env
+  const source=await begin(["wide","continuous"])
+  assert.equal(out.at(-1).untilFinish,true);assert.equal(out.at(-1).durationMs,0)
+  sendPage(env,source,1);story.finish();story.finish()
+  assert.equal(out.filter(m=>m.kind==="story-finish").length,1)
+  sendPage(env,source,2,{lastMs:8200,endMs:8280,cells:[{cell:13,atMs:8200,readyMs:8210,role:"context"}]})
+  push({kind:"story-complete",id:7,source,pages:2,expires:now()+59800})
+  assert.equal((await call({action:"list"})).sources[0].cells,13)
+  const pending=assert.rejects(call({action:"sheet",source,page:2}),/分镜/)
+  await new Promise(setImmediate);push({kind:"cut",id:8});await pending
+  assert.equal((await call({action:"list"})).sources.length,0)
+})
+
+test("reject stale page origins, non-monotonic cells, forged budgets and wrong image page",async t=>{
+  for(const modification of [{offset:1},{page:3},{lastMs:8001},{cellLimit:17},{candidates:2}]){
+    const env=lab(t),source=await env.begin(["wide","seconds=16"])
+    sendPage(env,source,1,modification);assert.equal((await env.call({action:"list"})).sources.length,0)
+  }
+  const env=lab(t),source=await env.begin(["wide","continuous"])
+  sendPage(env,source,1);const request=assert.rejects(env.call({action:"sheet",source,page:1}),/分镜/)
+  await new Promise(setImmediate);env.push({...env.out.at(-1),page:2,kind:"story-image",encoded:"iVBORw0K"})
+  await request;assert.equal(env.attachments.count,0)
+})
