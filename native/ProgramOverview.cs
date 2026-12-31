@@ -93,7 +93,7 @@ sealed partial class FlowDesk {
         if(!GroupOpen||manualDesk)return;var s=sharedScene;var c=s.Canvas;
         if(overviewLease!=s.Id){
             overviewLease=s.Id;lastProgramInput=null;programReason=programSummary="";programPart=programParts=programSeen=programSent=programFrames=0;
-            programViews.Items.Clear();foreach(var w in c.Pool.Values)programViews.Items.Add(w.Slot+"     "+w.App.SafeCaption);
+            programViews.Items.Clear();foreach(var w in c.Pool.Values)programViews.Items.Add(w.Slot+"     "+w.Caption);
         }
         bool running=executingProgram!=null,unresolved=programReview==null&&programSent>programSeen;
         var cause=ProgramCause(programReason);var reviewed=ReviewedHint();
@@ -101,10 +101,10 @@ sealed partial class FlowDesk {
         bool paused=!running&&programReason!=""&&programReason!="complete";
         programTitle.ForeColor=ProgramStopping||unresolved||running&&programCap>0?Color.FromArgb(146,53,30):
             paused||held?Color.FromArgb(142,87,0):green;
-        programTitle.Text=ProgramStopping?"正在停止 · 请核对原窗口":running&&unresolved?
+        programTitle.Text=c.Desktop?"全部屏幕 · 只读":ProgramStopping?"正在停止 · 请核对原窗口":running&&unresolved?
             "等待第 "+programSent+" 次反馈 · 满足后自动继续":running?(programCap==0?"只读观察中 · 窗口 ":"执行中 · 允许输入 · 窗口 ")+programSlot:unresolved?"已暂停 · 末次输入未决":held?"请核对上次操作":building&&canvasReview!=null?"等待你核对程序":
             programReason=="complete"?"程序已结束":programReason!=""?"程序已暂停":"已连接 · "+c.Pool.Count+" 个窗口";
-        programGuide.Text=ProgramStopping?"已拦住后续操作。末次输入可能没有反馈，请勿重复操作。":running?
+        programGuide.Text=c.Desktop?"当前模型可按需查看全部显示器。要点击或输入，请先结束共享再选择窗口。Esc 结束共享。":ProgramStopping?"已拦住后续操作。末次输入可能没有反馈，请勿重复操作。":running?
                 "本段约剩 "+((stageTimeLeft+999)/1000)+" 秒"+(programCap>0?"，本段剩余额度 "+stageInputsLeft+" 次":"，只读")+"。暂停保留共享，Esc 结束共享。已发动作不能撤销。":held?
             (programSent==0?"请在手工面板点「待核对上次」。":"先查"+lastWindow+"，再点「核对本次操作」。")+
             (unresolved?"末次输入未决，不要重发。":"画面反馈不是业务回执。")+(cause??""):
@@ -112,7 +112,7 @@ sealed partial class FlowDesk {
             programReason=="complete"?(programSent==0?"本次只观察，没有输入。可查看观察摘要。":"请在"+lastWindow+"核对结果。画面变化不证明已保存或提交。"):
             programReason!=""?"回会话检查结果或调整目标。如需接续，模型会重新取图，只提议余项。":
             "在会话里说目标即可，模型会看图并提出程序。"+(c.Wake?"已允许有限唤醒。":"若会话已停，发「继续」。");
-        programCount.Text=(programParts>0?"窗口 "+programSlot+" · 第 "+programPart+" / "+programParts+" 段 · ":"")+"累计观察 "+programFrames+" 帧"+(programSent==0&&programCap==0?"":"   ·   尝试 "+programSent+" 次   ·   见反馈 "+programSeen+" 次");
+        programCount.Text=c.Desktop?"已取 "+c.Images+" 张整屏图 · 仅当前会话":(programParts>0?"窗口 "+programSlot+" · 第 "+programPart+" / "+programParts+" 段 · ":"")+"累计观察 "+programFrames+" 帧"+(programSent==0&&programCap==0?"":"   ·   尝试 "+programSent+" 次   ·   见反馈 "+programSeen+" 次");
         programBar.Visible=programParts>1;
         programBar.Maximum=Math.Max(1,programParts);programBar.Value=Math.Max(0,programPart-(programReason=="complete"?0:1));
         auditProgram.Text=reviewed!=null?"查看核对结果":programSent==0?"查看观察摘要":"核对本次操作";

@@ -22,6 +22,7 @@ import { StorySession, storyTool } from "./authoring/story.js"
 import { LiveFollow, followTool } from "./authoring/live-follow.js"
 import {inspectTools} from "./authoring/tool-catalog.js"
 import {controlTool} from "./authoring/panel-tools.js"
+import {dependencies} from "./authoring/dependencies.js"
 import {mountRules} from "./authoring/rules.js"
 
 export const inject = ["commands", "tools"]
@@ -217,7 +218,7 @@ export function installPulse(ctx,openPanel,modelOptions) {
           s.scene?.receive(msg)
           if(msg.kind==="flow-scene-open"&&s.scene?.group&&s.scene.link===msg.lease){
             if(s.access){s.access.state="granted";s.access.done?.()}
-            const summary="Pulse · 窗口组已就绪，模型可按需取图"
+            const summary=s.scene.desktop?"Pulse · 全部屏幕已共享，只能用 frame 按需查看，不支持操作":"Pulse · 窗口组已就绪，模型可按需取图"
             const ready={id:randomUUID(),role:"user",source:{kind:"pulse-local-loop",form:"notice",summary},
               content:[{type:"text",text:summary+"。请用 pulse_program sources 核对来源，按当前任务选择窗口。没有新的执行授权。"}]}
             if(ctx.get("agents")?.get(agent.id)===agent){
@@ -309,10 +310,24 @@ export function installPulse(ctx,openPanel,modelOptions) {
     if (owner) { control(owner.agent,"close"); return owner.finished }
   })
   ctx.effect(()=>ctx.commands.register({
-    name:"pulse", description:"Pulse · 连续任务、窗口预览、待办和工作簿交接（Windows）", input:{hint:"open | flow [status|stop] | inbox [status|close] | handoff | version | compatibility | models | model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..300] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [recover [uia|auto]] [fps=30|60] [seconds=4..1800] | follow regroup [1,2] | follow review [slot=2] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow recover [左,上,右,下] [seconds=4..300] | follow visual [左,上,右,下] [seconds=N] | follow [uia] 左,上,右,下 | observe | story [track] [detail] [app] | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen clock 来源名 [最多四个] [seconds=3..30 [resync=each]] 或 seconds=3..180 resync=watch | listen clock-report | listen web [open|next|prev 编号] | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
+    name:"pulse", description:"Pulse · 连续任务、窗口预览、待办和工作簿交接（Windows）", input:{hint:"open | screen | dependencies | flow [status|stop] | inbox [status|close] | handoff | version | compatibility | models | model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..300] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [recover [uia|auto]] [fps=30|60] [seconds=4..1800] | follow regroup [1,2] | follow review [slot=2] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow recover [左,上,右,下] [seconds=4..300] | follow visual [左,上,右,下] [seconds=N] | follow [uia] 左,上,右,下 | observe | story [track] [detail] [app] | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen clock 来源名 [最多四个] [seconds=3..30 [resync=each]] 或 seconds=3..180 resync=watch | listen clock-report | listen web [open|next|prev 编号] | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
     async handler({agent,rawInput,signal}) {
       try {
         const op = rawInput.trim() || "open"
+        if(op==="dependencies")return {kind:"success",text:await dependencies(ctx,agent,signal,modelOptions?.pack)}
+        if(op==="screen"){
+          const workspace=await clockWorkspace(ctx,agent,signal)
+          if(!workspace||!ctx.get("storageDomain")||!ctx.get("attachments"))throw Error("整屏和选窗需要工作区、存储及附件服务。用 /pulse dependencies 检查。")
+          const current=find(agent)
+          if(current?.scene?.available&&current.roleRoot!==workspace)throw Error("工作区已变化。请先 /pulse close 再重新接入。")
+          const result=await requestScreen(agent,workspace,"",signal)
+          if(result.shared){
+            const scene=find(agent)?.scene
+            return {kind:"success",text:(scene?.desktop?"全部屏幕已共享（只读）。":scene?.views().length?"选定窗口已共享。":"已有其他共享。")+"更换范围请先结束原共享。"}
+          }
+          if(result.state==="selecting"||result.state==="opening")return {kind:"success",text:"在本机选择 1–6 个窗口，或勾选「全部屏幕（只读）」。确认后才可取图，按 Esc 结束共享。"}
+          throw Error("没有建立新共享。请检查本机面板或结束上次任务。")
+        }
         if(op==="compatibility"){
           const result=inspectTools(),count=result.tools.length
           const summary=result.ok?"本地检查通过。":"请核对工具定义。"
@@ -320,7 +335,7 @@ export function installPulse(ctx,openPanel,modelOptions) {
           return {kind:result.ok?"success":"error",text:[`Pulse ${release} · ${count} 项工具 · ${summary}`,
             ...detail,"仅核对本版参数声明，不访问模型服务。"].join("\n")}
         }
-        if(op==="version")return {kind:"success",text:`Pulse ${release} · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
+        if(op==="version")return {kind:"success",text:`Pulse ${release} · /pulse screen 整屏或窗口 · /pulse dependencies 依赖自检 · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
         if(op==="inbox"||op.startsWith("inbox "))return {kind:"success",text:await cancelSkill.command(op,find(agent),agent,signal)}
         if(op==="flow"||op==="flow status"||op==="flow stop"){
           if(op==="flow")await open(agent,signal,"rule")
@@ -328,7 +343,7 @@ export function installPulse(ctx,openPanel,modelOptions) {
           if(!panel?.app||!panel.flow)throw Error("请在本会话打开 /pulse flow，纯视觉模式请先关闭。")
           if(op==="flow"){
             panel.app.send({kind:"flow-open"})
-            return {kind:"success",text:"连续任务 · 说出目标，模型可发起选窗请求。也可点「共享给模型」→「授权程序窗口组」。核对程序再执行；随时按 Esc 停止。手工编排可先读控件，更多功能见「操作说明」。"}
+            return {kind:"success",text:"连续任务 · 说出目标，模型可发起选窗请求。也可点「共享给模型」→「窗口组或全部屏幕」。核对程序再执行；随时按 Esc 停止。手工编排可先读控件，更多功能见「操作说明」。"}
           }
           if(op==="flow stop"){panel.links?.cancel();panel.flow.cancel();panel.scene?.close();return {kind:"success",text:"已请求停止后续步骤，请核对已派发的操作。"}}
           const state=panel.flow.run({action:"status"})
@@ -461,7 +476,7 @@ export function installPulse(ctx,openPanel,modelOptions) {
         if (["open","net","rule","serial"].includes(op)) return {kind:"success",text:await open(agent,signal,op==="net"?"net":op==="serial"?"off":"rule")}
         if (op === "bench") return {kind:"success",text:"离线合成场景，非游戏成绩："+JSON.stringify(await bench())}
         if (["stats","stop","close","status"].includes(op)) return {kind:"success",text:await control(agent,op)}
-        return {kind:"error",text:"用法：/pulse [flow [status|stop]|inbox [status|close]|handoff|version|compatibility|models|model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive]|model off|recommend [speed|balanced|quiet] [context]|patterns|learn 名称 [detail|view]|forget 样本编号|rules|react 规则版本 [api 来源名] [seconds=N]|flash 色形 [source=event|direct|rapid|60|auto]|open|vision|net|rule|serial|servo|liquid|uniform|discover|predict [precise]|uniform precise|auto [cell=1..16] [precise]|follow recover [seconds=4..300]|follow visual [选区] [seconds=N]|follow [uia] 左,上,右,下|observe|story [track] [detail] [app]|story inspect|story motion [api 名称]|verify|listen|voice|speak|stats|status|stop|close|bench]"}
+        return {kind:"error",text:"用法：/pulse [screen|dependencies|flow [status|stop]|inbox [status|close]|handoff|version|compatibility|models|model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive]|model off|recommend [speed|balanced|quiet] [context]|patterns|learn 名称 [detail|view]|forget 样本编号|rules|react 规则版本 [api 来源名] [seconds=N]|flash 色形 [source=event|direct|rapid|60|auto]|open|vision|net|rule|serial|servo|liquid|uniform|discover|predict [precise]|uniform precise|auto [cell=1..16] [precise]|follow recover [seconds=4..300]|follow visual [选区] [seconds=N]|follow [uia] 左,上,右,下|observe|story [track] [detail] [app]|story inspect|story motion [api 名称]|verify|listen|voice|speak|stats|status|stop|close|bench]"}
       } catch (err) {return {kind:"error",text:String(err.message).slice(0,850)}}
     }
   }))

@@ -62,7 +62,7 @@ def collect():
               "authoring/program-frames.js","authoring/program-analysis.js",
     "authoring/browser.js","authoring/program-browser.js","authoring/program-experience.js","authoring/program-ports.js","authoring/program-recovery.js","native/ProgramStream.cs","native/ProgramPixels.cs","native/ProgramMotion.cs",
               "authoring/frame-encoder.js","authoring/observation-worker.js","authoring/viewport-png.js","authoring/program-source.js","authoring/program-shared.js","authoring/program-outcomes.js","authoring/program-routines.js","native/ProgramFocus.cs","native/ProgramContinuity.cs","native/ProgramEnvironment.cs","native/ProgramMission.cs","authoring/program-pipeline.js","authoring/program-budget.js","authoring/program-cadence.js","native/ProgramCapture.cs","native/WindowReader.cs","native/ProgramSteering.cs","native/ProgramTimeline.cs","native/ProgramFrames.cs","native/ProgramMetrics.cs","native/ProgramOverview.cs",
-              "authoring/program-assistant.js","native/ProgramWindows.cs","native/ProgramSeries.cs","native/ProgramTracks.cs",
+              "authoring/program-assistant.js","native/ProgramWindows.cs","native/DesktopView.cs","authoring/dependencies.js","native/ProgramSeries.cs","native/ProgramTracks.cs",
               "native/ProgramCode.cs","native/ProgramMachine.cs","native/ProgramSensors.cs","native/FlowProgram.cs","authoring/program.js",
               "authoring/sdk.js","authoring/sdk-info.js","authoring/browser-controller.js","test/sdk.test.js","experiments/sdk-smoke.mjs",
               "native/CanvasTimeline.cs","native/CanvasRegions.cs","native/OfficeTextEvidence.cs","authoring/task-routes.js",

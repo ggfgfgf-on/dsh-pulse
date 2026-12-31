@@ -160,7 +160,7 @@ sealed partial class FlowDesk {
         if(sharedScene!=null){EndScene("共享已结束。");return;}
         if(!CanStart(false)||detail!=null)return;
         var options=new ContextMenuStrip();
-        options.Items.Add("授权程序窗口组 · 模型按需选窗…",null,(s,e)=>RequestWindows(null));
+        options.Items.Add("窗口组或全部屏幕 · 按需取图…",null,(s,e)=>RequestWindows(null));
         options.Items.Add("共享画面 · 窗口 A（模型看图、规划程序）",null,(s,e)=>OpenCanvas());
         options.Items.Add(new ToolStripSeparator());
         options.Items.Add("共享控件名 · 单次",null,(s,e)=>Expose());

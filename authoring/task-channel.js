@@ -5,6 +5,7 @@ import {desktopScene} from "./task-world.js"
 import {canvasIssue} from "./task-canvas.js"
 
 const sceneMessages={
+  "desktop-readonly":"全部屏幕仅供按需查看。要操作请结束共享，改选窗口并核对程序。",
   "look-scope":"请确认已为原窗口另授补看；如余量已用完，可在顶部「续时 / 加量」追加图片。",
   signal:"请核对面板中的区域、标记、动作和声音条件，再修订后提议。",
   choice:"分支配置未通过本机核对。检查蓝框数、主标记和各分支目标，重新观察后修订。",
@@ -43,14 +44,15 @@ export class SceneChannel {
   get system(){return this.canvas&&this.#system}
   get transfer(){return this.system&&this.#transfer}
   get canvas(){return this.available&&this.#canvas}
-  #views=null;#wakes=0;#voice=false;#images=0;#events=[];#sequence=0
+  #desktop=false;#views=null;#wakes=0;#voice=false;#images=0;#events=[];#sequence=0
   get group(){return this.canvas&&this.#views!==null}
+  get desktop(){return this.group&&this.#desktop}
   view(slot="A"){return this.views().find(v=>v.slot===slot)}
   views(){
     if(!this.canvas||this.timeline||this.system||!this.windowA)return []
     return this.#views??[{slot:"A",title:"窗口 A",tag:this.windowA}]
   }
-  get directory(){return {views:this.views().map(({slot,title})=>({slot,title})),images:this.canvas?this.#images:0,
+  get directory(){return {...(this.desktop?{source:"desktop",readOnly:true}:{}),views:this.views().map(({slot,title})=>({slot,title})),images:this.canvas?this.#images:0,
     voice:this.group&&this.#voice,wakes:this.group?this.#wakes:0,untrusted:true}}
   spendWake(){if(!this.group||!this.#wakes)return false;this.#wakes--;return true}
   note(type,fields={}){
@@ -87,12 +89,14 @@ export class SceneChannel {
         this.#analysis={reviewer:msg.reviewer,reviewProvider:msg.reviewProvider??"",selective:!!msg.reviewer&&msg.selective===true,episodes:msg.episodes===true,followThrough:msg.followThrough===true,talk:msg.talk===true,remaining:6,life:new AbortController()}
       this.#timeline=msg.timeline===true;this.#discovery=msg.discover===true;this.#system=msg.system===true;this.#transfer=msg.transfer===true
       this.#windowA=opaque(msg.handoff);this.#windows=opaque(msg.groupTag)
+      if(msg.desktop!==undefined&&typeof msg.desktop!=="boolean")return
+      if(msg.desktop&&(!Array.isArray(msg.views)||msg.views.length!==1||msg.voice||msg.transfer))return
       if(msg.views!==undefined){
         const views=msg.views
         if(!msg.canvas||this.#system||this.#timeline||!Array.isArray(views)||views.length<1||views.length>6||
            !views.every((v,i)=>v?.slot==="ABCDEF"[i]&&opaque(v.tag)&&typeof v.title==="string"&&v.title.length>0&&v.title.length<=120)||
            new Set(views.map(v=>v.tag)).size!==views.length||views[0].tag!==this.#windowA)return
-        this.#views=views;this.#wakes=msg.wake?3:0;this.#voice=msg.voice===true
+        this.#desktop=msg.desktop===true;this.#views=views;this.#wakes=msg.wake?3:0;this.#voice=msg.voice===true
       }
       this.#images=this.#views?24:8
       const multi=msg.looks===6&&typeof msg.lookSlots==="string"&&/^[A-Z]{2,26}$/.test(msg.lookSlots)&&new Set(msg.lookSlots).size===msg.lookSlots.length
@@ -187,7 +191,7 @@ export class SceneChannel {
     if(this.#analysis)this.#analysis.conversation=null
     this.#analysis?.life.abort();this.#analysis=null
     this.#timeline=false;this.#discovery=false;this.#system=false;this.#transfer=false;this.#windowA=null;this.#windows=null
-    this.#views=null;this.#wakes=0;this.#voice=false;this.#images=0;this.#events=[];this.#sequence=0
+    this.#desktop=false;this.#views=null;this.#wakes=0;this.#voice=false;this.#images=0;this.#events=[];this.#sequence=0
     this.#lease=null;this.#until=0;this.#editRequest=null;this.#looks=0
     this.#pending?.finish(Error("本次共享已结束。"))
     if(this.#offer){this.#offer.notify(this.#offer.started||this.#offer.checked?"unknown":"cancelled");this.#offer=null}
@@ -200,6 +204,8 @@ export class SceneChannel {
   #request(fields,signal,notify){
     signal.throwIfAborted()
     if(!this.available||this.#pending||this.#offer)throw Error("请先在 /pulse flow 开放「共享现场」，或处理面板中的待核对项。")
+    if(this.desktop&&(notify||fields.canvasAction!=="program-frame"||fields.view!=="A"||fields.tag!==this.windowA))
+      throw Error(sceneMessages["desktop-readonly"])
     const id=randomUUID(),lease=this.#lease,read=!notify
     if(read&&this.#reads<=0)throw Error("现场读取次数已用完，可在原面板点「续时 / 加量」或重新共享。")
     if(notify)notify("bound",id)

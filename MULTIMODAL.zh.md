@@ -1,4 +1,4 @@
-# Pulse 0.3.0 RC1｜多模态观察与非屏幕接入
+# Pulse 0.3.0 RC2｜多模态观察与非屏幕接入
 
 [返回首页](README.md) · [窗口操作](GUIDE.zh.md) · [来源与时钟](SOURCES.zh.md) · [验收口径](VERIFY.zh.md)
 

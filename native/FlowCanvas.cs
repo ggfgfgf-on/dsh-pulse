@@ -70,6 +70,7 @@ sealed partial class FlowDesk {
         internal Surface App,Other;internal CanvasPixels Last;internal string OfferedFrame;internal int Images,ImageLimit=8;
         internal bool SystemMode,LastOther,Timeline;internal CanvasPatch Drop;
         internal Dictionary<string,ProgramWindow> Pool;internal bool Wake,VoiceUpdates;
+        internal bool Desktop {get{return Pool!=null&&Pool["A"].Desktop!=null;}}
         internal sealed class Evidence {
             internal string Token,Request,Reference;internal CanvasPixels Baseline;internal Rectangle Area;
             internal int Checks;internal bool Observed;
@@ -229,6 +230,7 @@ sealed partial class FlowDesk {
         var canvas=scope.Canvas;string lease=scope.Id;
         string kind=SceneText(packet,"canvasAction"),line=SceneText(packet,"line");
         Action<string> reject=reason=>emit(new{kind="flow-scene-reply",id=request,lease,status="blocked",reason});
+        if(canvas.Desktop&&(propose||kind!="program-frame")){reject("desktop-readonly");return;}
         if(kind=="program-audit"&&!propose){
             var window=ProgramView(canvas,SceneText(packet,"view"));var seed=window==null?null:window.Last;
             if(!live()||programSpeech==null||programSpeech!=SceneText(packet,"attempt")||seed==null||window.Tag!=SceneText(packet,"tag")||

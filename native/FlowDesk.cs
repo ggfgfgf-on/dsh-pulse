@@ -93,7 +93,7 @@ sealed partial class FlowDesk : Form {
         grantMore.Text=GroupOpen&&manualDesk?"回到任务":"续时 / 加量";grantMore.Enabled=GroupOpen&&manualDesk||MayExtend(scope);
         var canvas=scope.Canvas;string modeText,resources;
         if(canvas!=null){
-            modeText=canvas.Pool!=null?"程序 · "+String.Join("、",canvas.Pool.Keys):canvas.Other!=null?"A → B · 系统拖放一次":canvas.SystemMode?"A · 系统输入一次":canvas.Timeline?"A · 画面及区域时序":"A · 画面";
+            modeText=canvas.Desktop?"全部屏幕 · 只读":canvas.Pool!=null?"程序 · "+String.Join("、",canvas.Pool.Keys):canvas.Other!=null?"A → B · 系统拖放一次":canvas.SystemMode?"A · 系统输入一次":canvas.Timeline?"A · 画面及区域时序":"A · 画面";
             resources=(canvas.Timeline?"图片和时序共余 ":"模型取图余 ")+Math.Max(0,canvas.ImageLimit-canvas.Images);
         }else{
             modeText=(scope.Windows.Length>6?scope.Windows.Length+" 窗":String.Concat(scope.Windows.Select(w=>w.Slot)))+" · "+(scope.Advice?(scope.IncludeText?"现场推理＋文字":"现场推理 · 仅控件"):scope.Initial!=null?"控件＋新窗标题":scope.IncludeText?"控件＋文字":"控件");
@@ -356,7 +356,7 @@ sealed partial class FlowDesk : Form {
     }
     void Help(){
         var contents=String.Join(Environment.NewLine+Environment.NewLine,new[]{
-            "模型可以直接发起选窗请求。也可选「共享给模型」→「授权程序窗口组」。一次确认 1–6 窗口，模型即可按需取图。只读也可能切到前台；输入须另行核对。手工任务先选 A，可按组再选 B–Z。新窗口标题、现场推理及系统输入各有独立入口。跨窗拖放先选 A 和 B，确认后会移动系统鼠标。输入会影响原应用，停止不代表撤销。选「共享画面 · 窗口 A」后回会话说明目标，模型会看图、选择区域并提出程序，无需读控件。先看绿色输入范围和动作上限。普通画面的橙色虚框是结果区。手工添加步骤时再点「读取控件」。",
+            "点击「共享给模型」→「窗口组或全部屏幕」。选择 1–6 个窗口，或单独确认全部屏幕（所有显示器，只读取图，不能执行操作）。只读也可能切到前台；输入须另行核对。手工任务先选 A，可按组再选 B–Z。新窗口标题、现场推理及系统输入各有独立入口。跨窗拖放先选 A 和 B，确认后会移动系统鼠标。输入会影响原应用，停止不代表撤销。选「共享画面 · 窗口 A」后回会话说明目标，模型会看图、选择区域并提出程序，无需读控件。先看绿色输入范围和动作上限。普通画面的橙色虚框是结果区。手工添加步骤时再点「读取控件」。",
             "找不到目标时，可请会话在同一帧标出图案候选，或比较两张画面中的变化。要观察闪光先后，另选「共享画面及区域时序 · 窗口 A」。每段占一次读取和一张图的额度，报告不授权点击。",
             "现场推理：在会话中说明目标，可要求确认后继续送审。还需本机勾选同名选项，每一步仍由你确认。整组条件达标只说明当时的界面状态。原文件对照需另行选文件，变化不代表已写入正确内容。",
             "开启语音问答后，说「问进度」「问下一步」读取本机记录，「问变化」比较共享控件。问现场可在同一现场 45 秒内追问，最多带上最近三轮。另授声画摘要并在会话中完成对照后，15 秒内可说「问声画」加问题。复核供应商、图片和声画摘要按需选择，模型请求可能计费。",
@@ -491,7 +491,7 @@ sealed partial class FlowDesk : Form {
         var prior=SelectedSlots();SelectionChanged();PopulateWindows();
         var lost=String.Concat(prior.Where(c=>!SelectedSlots().Contains(c)));
         if(lost.Length>0){State("ready","无法核对窗口 "+lost+"，已取消对应选择。其余窗口保留，需重新读取。" );return;}
-        State("ready","点「共享给模型」→「授权程序窗口组」（一个窗口也可以），再回会话说目标。用控件编排时点「读取控件」。");
+        State("ready","点「共享给模型」→「窗口组或全部屏幕」，确认后回会话说目标。用控件编排时点「读取控件」。");
     }
     bool CanStart(bool needFields=true){
         if(SpeechPending){notice.Text="输入正在启动、暂停或释放，请等状态稳定。";return false;}

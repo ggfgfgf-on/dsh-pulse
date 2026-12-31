@@ -10,7 +10,7 @@
 
 可选 `/pulse model auto adaptive` 或 `/pulse model auto-rgb adaptive`。先用 CPU，每 20 次有效推理去掉头 4 次，连续两组剩余样本的 P90 都达到预算的 60%，且两组中位数都达到预算的 30%，才试用 CUDA；连续两组无明显收益、不可用或失效时回 CPU。工作集采样峰值达到 1350 MiB 不再切入 CUDA；使用 CUDA 时，连续三次有效推理的 GPU 缓存 ≥224 MiB 或工作集 ≥1350 MiB 则回 CPU。同一窗口最多切换两次，不并跑双进程。`pair` 只允许 CPU。此选项仅适用于本地模型预览；程序解释器按 `profile`、测得的取图与识别耗时调节帧间隔，不加载这些权重。
 
-1. 将 `dsh-pulse-0.3.0-rc.1-windows-x64.zip` 完整解压。在 Windows DSH「插件 → 添加插件」选择含 `package.json` 的 `dsh-pulse` 目录。若已有其他 Pulse 版本，先关闭其面板并停用旧版本。保留解压目录。**只做普通预览可到此为止，不需要 Python。** 若要使用下列可选采样模型，在终端执行 `python -I -B -c "import numpy, torch; print(torch.__version__)"`，确认本机解释器可以加载二者。实测 Python 3.12、NumPy 1.26.4、PyTorch 2.11。可在启动 DSH 前设置 `PULSE_MODEL_PYTHON` 为所需 Python 解释器的绝对路径。
+1. 将 `dsh-pulse-0.3.0-rc.2-windows-x64.zip` 完整解压。在 Windows DSH「插件 → 添加插件」选择含 `package.json` 的 `dsh-pulse` 目录。若已有其他 Pulse 版本，先关闭其面板并停用旧版本。保留解压目录。**只做普通预览可到此为止，不需要 Python。** 若要使用下列可选采样模型，在终端执行 `python -I -B -c "import numpy, torch; print(torch.__version__)"`，确认本机解释器可以加载二者。实测 Python 3.12、NumPy 1.26.4、PyTorch 2.11。可在启动 DSH 前设置 `PULSE_MODEL_PYTHON` 为所需 Python 解释器的绝对路径。
 2. 在 DSH 输入 `/pulse models` 查看组件校验结果。其他模式的面板若已打开，先 `/pulse close`。输入 `/pulse model auto`，点“列出窗口”，选择测试窗口，再点“仅预览所选窗口”。模型在首次预览时加载，无需开麦或启用会话模型规划。
 3. 查看面板中的本地采样状态或输入 `/pulse stats`。显示模型建议、固定节拍、超时、最近至多 128 次推理往返的 P50/P95、子进程工作集和 PyTorch 保留的 CUDA 内存。建议次数不等于每条都被面板采纳。
 4. 直接输入 `/pulse model vision cuda` 可更换模型和设备。切换时先释放原进程和短期记忆，加载期间固定预览。默认用 CPU；显式选 CUDA 或使用自动设备选择时，设备不可用、显存压力过高、运行中的 CUDA 进程退出或无响应，会先释放旧进程再尝试 CPU。同一次窗口绑定内不会因空闲重载再次试用已降级的显卡。模型包完整性或响应协议异常不作为显卡性能问题处理。

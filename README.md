@@ -1,20 +1,24 @@
 # Pulse for Windows
 
-**0.3.0 RC1 · 说目标，让模型按需接入窗口。** 例如：“用 Pulse 观察订单窗口，找到状态变化时告诉我，先不要操作。”模型可在本机发起选窗请求。一次勾选所需窗口后，模型可以在授权期内选窗、取图、标定、检查并提交程序；每组输入仍需核对。简洁任务视图可单独暂停、查看结果或切回手工面板。也可用 `/pulse flow` →「共享给模型」→「授权程序窗口组」。[使用指南](GUIDE.zh.md#本地程序)
+**0.3.0 RC2 · Windows x64。整屏和窗口取图已内置，不需要另装屏幕共享插件。** 输入 `/pulse screen`，在本机确认共享范围。默认不共享。
+
+- **选窗口**：勾选 1–6 个窗口，模型在本次授权内按需切换。输入仍要另核对程序。
+- **全部屏幕（只读）**：勾选后点击「只读共享全部屏幕」。模型按需取得所有显示器组成的桌面截图，不能通过此来源点击、输入或运行程序。要操作请结束整屏共享，再选窗口。
+- 输入 `/pulse dependencies` 查本机条件；`/pulse compatibility` 查工具声明。共享初始 10 分钟、24 张图，按 Esc 可提前结束。[用法与依赖](GUIDE.zh.md#范围与依赖)
 
 **个人使用、企业及其他组织内部办公免费，可批量部署。** 员工可以用 Pulse 处理公司业务，也可以向客户交付收费的报表、文档等独立工作成果。无需购买席位或申请激活。
 
 **商业插件集成、将受保护的源码复用到其他项目、对外再分发，均须事先取得书面授权。** 改名、改界面或保留署名不等于获准复用。源码可查阅，版权归原权利人。详见 [使用许可 2.0（含适用版本）](LICENSE) 和 [企业办公与授权示例](COMMERCIAL.md)。
 
-**0.3.0 RC1 是 Windows x64 候选版。** 新增[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)，可通过 `pulse_program` 的 `sdk` 动作查询当前安装实例的入口。程序在调用方的 Node 进程执行，可与原有指令程序共享页面互斥、停止和回执处理。另见[环境规划与内存闭环](MULTIMODAL.zh.md)。
+**0.3.0 RC2 是 Windows x64 候选版。** 包含[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)，可通过 `pulse_program` 的 `sdk` 动作查询当前安装实例的入口。程序在调用方的 Node 进程执行，可与原有指令程序共享页面互斥、停止和回执处理。另见[环境规划与内存闭环](MULTIMODAL.zh.md)。
 
 基线已通过五项本机试用，真实任务对照与部署恢复仍待核验。详见[0.3.0 正式版计划](RELEASES.zh.md#030-正式版计划)。
 
-[下载 RC1 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.1/dsh-pulse-0.3.0-rc.1-windows-x64.zip) · [预发布与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.1) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 RC2 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.2/dsh-pulse-0.3.0-rc.2-windows-x64.zip) · [预发布与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.2) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 **检查工具兼容性**：输入 `/pulse compatibility` 查看本版参数声明是否通过本机检查。若模型尚未回复就拒绝请求，可用它定位工具和字段。无需打开窗口或发送模型请求。
 
-**第一次使用 RC1 下载包**：将完整包解压到独立目录，在 DSH「插件 → 添加插件」选择里面的 `dsh-pulse`，用 `/pulse version` 核对 `0.3.0-rc.1`。输入 `/pulse`，在自己的测试窗口先点「仅预览所选窗口」。已有旧版请先看[切换步骤](RELEASES.zh.md#升级与回退)。
+**第一次使用 RC2 下载包**：将完整包解压到独立目录，在 DSH「插件 → 添加插件」选择里面的 `dsh-pulse`，用 `/pulse version` 核对 `0.3.0-rc.2`。输入 `/pulse`，在自己的测试窗口先点「仅预览所选窗口」。已有旧版请先看[切换步骤](RELEASES.zh.md#升级与回退)。
 
 想先看计划再执行？可以说：“先判断是否已完成，把每个状态下要做的动作和反馈列成草稿，先不要操作。”参见[从画面生成受限程序](GUIDE.zh.md#从画面生成受限程序)。
 
@@ -86,12 +90,14 @@
 
 需要 Windows x64、交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或以上以及兼容 DSH。验证环境为 DSH 0.3.0-rc.2、Node 24。中文语音另需系统 zh-CN 桌面语音引擎；跟踪外部窗口里的复杂图案需要能通过 `python -I` 导入 NumPy 和 OpenCV。
 
-1. 从 [RC1 预发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.1) 下载 `dsh-pulse-0.3.0-rc.1-windows-x64.zip`，对照随包的 SHA-256 后完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎。GitHub 自动生成的 Source code 包需要自行安装依赖。
+1. 从 [RC2 预发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.2) 下载 `dsh-pulse-0.3.0-rc.2-windows-x64.zip`，对照随包的 SHA-256 后完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎。GitHub 自动生成的 Source code 包需要自行安装依赖。
 2. 在 DSH 的“插件 → 添加插件”中选择包含 `package.json` 的解压目录。使用本地链接期间保留该目录。
 3. 输入 `/pulse`。先选一个自己的测试窗口，点“仅预览所选窗口”。预览不需要 Python。安装视觉依赖后再尝试复杂图案跟踪。
 
 | 想做什么 | 命令 |
 |---|---|
+| 选择窗口或只读整屏 | `/pulse screen` |
+| 检查运行条件 | `/pulse dependencies` |
 | 打开面板 | `/pulse` |
 | 多窗连续任务与进度 | `/pulse flow`、`/pulse flow status`、`/pulse flow stop` |
 | 只读看图，不依赖控件树 | `/pulse vision` |
@@ -127,7 +133,7 @@
 
 ## 预览版范围
 
-仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；RC1 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
+仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；RC2 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
 
 运行 `node experiments/reproduce.mjs` 可在本机用合成数据重建两套参数、核实数值夹具。参见[实验资料清单和复现方式](experiments/README.md)。
 

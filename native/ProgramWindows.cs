@@ -9,6 +9,8 @@ using Map = System.Collections.Generic.Dictionary<string,object>;
 sealed partial class FlowDesk {
     sealed class ProgramWindow {
         internal string Slot,Tag,Offered;internal Surface App;internal CanvasPixels Last;
+        internal DesktopView Desktop;
+        internal string Caption {get{return Desktop==null?App.SafeCaption:"全部屏幕";}}
     }
     ProgramWindow ProgramView(CanvasState canvas,string slot){
         if(canvas.SystemMode||canvas.Timeline||canvas.Other!=null)return null;
@@ -28,12 +30,14 @@ sealed partial class FlowDesk {
             var available=Surface.List();
             var pinned=new List<Surface>();
             foreach(var a in available){try{a.Pin();if(a.EnabledNow)pinned.Add(a);}catch(Exception){}}
-            if(pinned.Count==0){reply("unavailable");notice.Text="未发现可共享的窗口。请恢复窗口后重新接入。";return;}
-            using(var dlg=new SceneDialog{Text="Pulse · 授权程序窗口组",Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(w,h),FormBorderStyle=FormBorderStyle.FixedDialog,MinimizeBox=false,MaximizeBox=false}){
-                var info=new Label{UseMnemonic=false,Text="选择 1–6 个窗口。仅将勾选窗口的标题和按需取得的完整画面发给当前模型，图片留在会话。10 分钟内共 24 张，可随时结束。运行程序另行核对。"};
-                info.SetBounds(18,14,w-36,76);
+
+            using(var dlg=new SceneDialog{Text="Pulse · 选择共享范围",Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(w,h),FormBorderStyle=FormBorderStyle.FixedDialog,MinimizeBox=false,MaximizeBox=false}){
+                var info=new Label{UseMnemonic=false,Text="仅共享勾选窗口，或改为全部屏幕（只读）。按需取图发给当前模型，图片留在会话。10 分钟内共 24 张。"};
+                info.SetBounds(18,12,w-36,63);
+                var desktop=new CheckBox{Text="全部屏幕（只读，含所有显示器的可见内容）",UseMnemonic=false,AutoEllipsis=true};
+                desktop.SetBounds(18,75,w-36,40);
                 var list=new CheckedListBox{CheckOnClick=true,HorizontalScrollbar=true,IntegralHeight=false,AccessibleName="勾选要授权的窗口，按列表顺序分配 A 到 F"};
-                list.SetBounds(18,93,w-36,h-301);
+                list.SetBounds(18,120,w-36,h-328);
                 var matches=String.IsNullOrWhiteSpace(query)?new Surface[0]:pinned.Where(a=>a.SafeCaption.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0).ToArray();
                 if(matches.Length==1){pinned.Remove(matches[0]);pinned.Insert(0,matches[0]);}
                 foreach(var a in pinned){
@@ -45,22 +49,29 @@ sealed partial class FlowDesk {
                 var voice=new CheckBox{Text="确认后可提问、追问或改口。朗读需先选「降回声」再开中文语音",UseMnemonic=false};voice.SetBounds(18,h-128,w-36,43);
                 var back=new Button{DialogResult=DialogResult.Cancel,Text="返回"};back.SetBounds(18,h-64,110,43);
                 var ok=new Button{DialogResult=DialogResult.OK,Text="仅共享勾选窗口",BackColor=green,ForeColor=Color.White,FlatStyle=FlatStyle.Flat};ok.SetBounds(w-238,h-64,220,43);
-                Action<int> show=n=>{ok.Enabled=n>0&&n<=6;count.Text=n==0?"请勾选窗口。列表只在本机显示。":n>6?"请减少到 6 个窗口以内。":"已选 "+n+" 个，按列表顺序分配字母。共享不允许直接输入。";};
-                list.ItemCheck+=(s,e)=>show(list.CheckedItems.Count+(e.NewValue==CheckState.Checked?1:-1));show(list.CheckedItems.Count);
-                dlg.Controls.AddRange(new Control[]{info,list,count,wake,voice,back,ok});dlg.CancelButton=back;dlg.ActiveControl=back;detail=dlg;
+                Action<int> show=n=>{
+                    bool all=desktop.Checked;list.Enabled=voice.Enabled=!all;
+                    ok.Enabled=all||n>0&&n<=6;ok.Text=all?"只读共享全部屏幕":"仅共享勾选窗口";
+                    count.Text=all?"整屏仅供查看，不能点击。取消勾选可改回窗口。":n==0?"请选择窗口或勾选全部屏幕。":n>6?"请减少到 6 个窗口以内。":"已选 "+n+" 个窗口，切换不再弹窗。操作另核对。";
+                };
+                list.ItemCheck+=(s,e)=>show(list.CheckedItems.Count+(e.NewValue==CheckState.Checked?1:-1));
+                desktop.CheckedChanged+=(s,e)=>show(list.CheckedItems.Count);show(list.CheckedItems.Count);
+                dlg.Controls.AddRange(new Control[]{info,desktop,list,count,wake,voice,back,ok});dlg.CancelButton=back;dlg.ActiveControl=back;detail=dlg;
                 dlg.Shown+=(s,e)=>reply("selecting");
-                try{if(dlg.ShowDialog(this)!=DialogResult.OK||!Current(rev)||sharedScene!=null||HasWords||list.CheckedItems.Count<1||list.CheckedItems.Count>6){reply("cancelled");return;}}finally{FinishDialog(dlg);}
+                try{if(dlg.ShowDialog(this)!=DialogResult.OK||!Current(rev)||sharedScene!=null||HasWords||(!desktop.Checked&&(list.CheckedItems.Count<1||list.CheckedItems.Count>6))){reply("cancelled");return;}}finally{FinishDialog(dlg);}
                 var pool=new Dictionary<string,ProgramWindow>();
-                foreach(int i in list.CheckedIndices){var app=pinned[i];app.Check();app.Tie();string slot=Letter(pool.Count);
+                if(desktop.Checked){
+                    pool["A"]=new ProgramWindow{Desktop=DesktopView.Bind(),Slot="A",Tag=Guid.NewGuid().ToString("N")};
+                }else foreach(int i in list.CheckedIndices){var app=pinned[i];app.Check();app.Tie();string slot=Letter(pool.Count);
                     pool[slot]=new ProgramWindow{App=app,Slot=slot,Tag=WindowTag(app)};
                 }
                 if(!Current(rev)||!CanStart(false)){reply("busy");return;}InvalidatePlan("");
-                var canvas=new CanvasState{App=pool["A"].App,Pool=pool,ImageLimit=24,Wake=wake.Checked,VoiceUpdates=voice.Checked};
+                var canvas=new CanvasState{App=pool["A"].App,Pool=pool,ImageLimit=24,Wake=wake.Checked,VoiceUpdates=!desktop.Checked&&voice.Checked};
                 var scope=new SharedScene{Canvas=canvas,Until=clock.ElapsedMilliseconds+600000};
                 sharedScene=scope;share.Text="结束画面";share.BackColor=green;share.ForeColor=Color.White;
-                emit(new{kind="flow-scene-open",lease=scope.Id,canvas=true,handoff=pool["A"].Tag,wake=canvas.Wake,voice=canvas.VoiceUpdates,
-                    views=pool.Values.Select(v=>new{slot=v.Slot,tag=v.Tag,title=v.App.SafeCaption}).ToArray()});
-                reply("granted");UpdateGrantBar();State("ready","已共享 "+pool.Count+" 个窗口。"+(canvas.Wake?"已通知会话，等待模型取图。":"如会话已空闲，发送「继续」即可沿用原目标。")+" 按 Esc 可结束共享。");
+                emit(new{kind="flow-scene-open",lease=scope.Id,canvas=true,desktop=canvas.Desktop,handoff=pool["A"].Tag,wake=canvas.Wake,voice=canvas.VoiceUpdates,
+                    views=pool.Values.Select(v=>new{slot=v.Slot,tag=v.Tag,title=v.Caption}).ToArray()});
+                reply("granted");UpdateGrantBar();State("ready",(canvas.Desktop?"全部屏幕只读共享中。":"已共享 "+pool.Count+" 个窗口。")+(canvas.Wake?"已通知会话，等待模型取图。":"如会话已空闲，发送「继续」即可沿用原目标。")+" 按 Esc 可结束共享。");
             }
         }catch(Exception e){reply("unavailable");notice.Text=Reason(e)+" 请重新核对窗口。";}
     }
@@ -73,7 +84,12 @@ sealed partial class FlowDesk {
         string prior=SceneText(packet,"priorFrame");var old=view.Last;
         if(prior!=null&&(old==null||old.Id!=prior||old.Age>=60000)){reject("stale");return;}
         object flag,zone;bool outlines=packet.TryGetValue("outlines",out flag)&&true.Equals(flag);
-        var image=await Task.Run(()=>view.App.CanvasRead());if(!live())throw new OperationCanceledException();
+        CanvasPixels image;
+        if(view.Desktop!=null){
+            try{image=await Task.Run(()=>view.Desktop.Capture(live));}
+            catch{if(sharedScene==scope)EndScene("整屏取图中止或布局已变，请重新共享。");throw;}
+        }else image=await Task.Run(()=>view.App.CanvasRead());
+        if(!live())throw new OperationCanceledException();
         bool resized=prior!=null&&!old.SameSize(image);
         object delta=null,relocate=null;
         if(prior!=null&&!resized){
@@ -82,9 +98,12 @@ sealed partial class FlowDesk {
         }
         var regions=outlines?await Task.Run(()=>CanvasRegions.Describe(image,live)):null;
         string jpeg=await Task.Run(()=>image.Jpeg());
-        if(!live()||image.Age>=1800||WindowTag(view.App)!=view.Tag)throw new OperationCanceledException();
+        if(!live()||image.Age>=1800)throw new OperationCanceledException();
+        if(view.Desktop!=null){
+            if(!view.Desktop.StillBound()){EndScene("显示器布局已变，请重新共享。");throw new OperationCanceledException();}
+        }else if(WindowTag(view.App)!=view.Tag)throw new OperationCanceledException();
         view.Last=image;canvas.Images++;if(canvas.Pool==null){canvas.Last=image;canvas.LastOther=false;}
         emit(new{kind="flow-scene-reply",lease,id=request,status="ok",picture=new{frame=image.Id,width=image.Width,height=image.Height,jpeg,regions,delta,relocate,resized,slot=view.Slot,remaining=canvas.ImageLimit-canvas.Images}});
-        notice.Text="已向当前模型提供窗口 "+view.Slot+" 的画面，余 "+(canvas.ImageLimit-canvas.Images)+" 张。";
+        notice.Text="已向当前模型提供"+(canvas.Desktop?"全部屏幕只读图":"窗口 "+view.Slot+" 的画面")+"，余 "+(canvas.ImageLimit-canvas.Images)+" 张。";
     }
 }
