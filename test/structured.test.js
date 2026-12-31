@@ -67,7 +67,7 @@ test("reader names cannot masquerade as optional label or history grants",async 
     const drop=x.senses.readers.register({name,open:async()=>({binding:x.binding,read:x.read})})
     const r=await x.command("listen api "+name)
     assert.doesNotMatch(r,/可见标签|保存已核验统计/)
-    assert.match(await x.command("listen"),/listen dom|浏览器工具/)
+    assert.match(await x.command("listen"),/^当前会话无受控浏览器入口/)
     const offered=x.feeds.list(agent,root)[0];assert.ok(offered)
     await assert.rejects(x.command("listen api missing"),/撤销.*listen sources/)
     await assert.rejects(x.sample(offered.source));drop()

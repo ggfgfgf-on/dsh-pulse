@@ -1,6 +1,12 @@
 # Pulse for Windows x64 · 版本与安装
 
-## B142 主分支
+## B143 · 本地 JavaScript SDK
+
+源码版本 `0.3.0-beta.143`。在同机 Node 中通过 `pulse_program sdk` 返回的地址使用 [JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)。Windows 离线包带 Playwright Core；可选浏览器自检使用本机 Edge。运行 `npm run verify:sdk` 只会打开独立本地测试页。
+
+升级采用新目录，保留原安装件。核对 `/pulse version` 和 `pulse_program sdk` 的版本均为 `0.3.0-beta.143`。下方 Beta 141 链接与校验值仅对应旧版公开发布。
+
+## B142
 
 源码版本 `0.3.0-beta.142`。合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMODAL.zh.md)。以下公开安装包及校验示例属于 Beta 141，不要用其校验值检查 B142。
 

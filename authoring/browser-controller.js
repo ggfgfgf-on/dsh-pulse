@@ -1,0 +1,99 @@
+import {randomUUID} from "node:crypto"
+import {setTimeout as wait} from "node:timers/promises"
+import {z} from "zod"
+import {opaquePixels} from "./frame-encoder.js"
+import {withLease} from "./program-browser.js"
+import {timingWindow} from "./program-budget.js"
+import {stat} from "./program-frames.js"
+
+const unit=z.int().min(0).max(1000)
+const region=z.tuple([unit,unit,unit,unit]).refine(([l,t,r,b])=>l<r&&t<b)
+const action=z.enum(["move","tap"])
+const hold=z.union([z.literal(0),z.int().min(20).max(1500)]).default(0)
+const effect=z.strictObject({action,region,hold}).refine(e=>e.action!=="move"||!e.hold)
+const options=z.strictObject({
+  name:z.string().trim().min(1).max(100),ms:z.int().min(100).max(1800000).default(10000),
+  tick:z.int().min(8).max(2000).default(16),maxAgeMs:z.int().min(10).max(250).default(120),
+  limit:z.int().min(0).max(1000000).default(0),effects:z.array(effect).max(32).default([])
+})
+const ack=z.boolean().optional()
+const decision=z.union([z.strictObject({ack,done:z.boolean().optional()}),
+  z.strictObject({action,x:z.int(),y:z.int(),hold,ack})])
+
+// This is a trusted Node callback, never a source string or a Host tool payload.
+// Own the serial, clock and grant here. The caller only sees local frame coordinates.
+export async function runController(source,valid,life,step,raw){
+  const {name,ms,tick,maxAgeMs,limit,effects}=options.parse(raw)
+  const {clip}=source,{width,height}=clip
+  if(typeof step!=="function"||Boolean(limit)!==Boolean(effects.length)||limit>source.limit||
+     effects.some(e=>!source.gestures.includes(e.action))||width>1280||height>900||width*height>1048576)
+    throw Error("Invalid JS controller or page scope")
+  const plan={kind:"javascript",name,label:source.label,clip,ms,tick,maxAgeMs,limit,
+    stages:[{stage:1,effects:effects.map(e=>({...e,dynamic:true}))}]}
+  const attempt=randomUUID(),start=performance.now(),deadline=start+ms
+  const timeout=AbortSignal.timeout(ms),signal=AbortSignal.any([life,source.signal,timeout])
+  const capture=timingWindow(),compute=timingWindow(),ages=timingWindow(),tail=[]
+  let frames=0,dropped=0,attempted=0,applied=0,seen=0,previous=null,phase="review"
+  const finish=reason=>({attempt,reason,frames,dropped,attempted,applied,seen,pending:!!previous,
+    programComplete:reason==="complete",observedComplete:reason==="complete"&&!previous,
+    feedback:"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
+    timing:{captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages)}})
+  const expired=()=>timeout.aborted||performance.now()>=deadline
+  const stopped=()=>life.aborted?"stopped":expired()?"timeout":"source-ended"
+  try{
+    if(!await withLease(signal,()=>source.review(plan,signal)))return finish("declined")
+    while(!signal.aborted&&!expired()){
+      const at=performance.now()
+      phase="capture"
+      const png=await withLease(signal,()=>source.capture(signal))
+      // A cold browser connection can outlive a frame. Drop it before invoking
+      // user logic; a late decision or an uncertain send must never be retried.
+      if(performance.now()-at>=maxAgeMs){capture.push(performance.now()-at);dropped++;continue}
+      const pixels=opaquePixels(png,width,height)
+      if(!pixels)return finish("non-opaque")
+      capture.push(performance.now()-at);valid(signal)
+      if(expired())return finish("timeout")
+      if(performance.now()-at>=maxAgeMs){dropped++;continue}
+      phase="step"
+      const ready=performance.now()
+      const value=await withLease(signal,()=>step({pixels,width,height,frame:++frames,atMs:at-start,
+        remaining:limit-attempted,previous:previous?{...previous}:null,signal}))
+      compute.push(performance.now()-ready)
+      const parsed=decision.safeParse(value??{})
+      phase="source";valid(signal)
+      if(expired())return finish("timeout")
+      if(!parsed.success)return finish("invalid-decision")
+      const d=parsed.data,expires=Math.min(at+maxAgeMs,deadline,source.expires??Infinity)
+      if((d.ack||d.action)&&performance.now()>=expires)return finish("stale")
+      if(d.ack){
+        if(!previous)return finish("unexpected-ack")
+        previous.ackFrame=frames;seen++;previous=null
+      }
+      if(previous&&(d.done||d.action))return finish("missing-ack")
+      if(d.done)return finish("complete")
+      if(d.action){
+        if(attempted>=limit)return finish("limit")
+        const {action:gesture,x,y,hold}=d
+        if(!effects.some(e=>{
+          const [l,t,r,b]=e.region
+          return e.action===gesture&&e.hold===hold&&x>=Math.floor(l*width/1000)&&x<Math.ceil(r*width/1000)&&
+            y>=Math.floor(t*height/1000)&&y<Math.ceil(b*height/1000)
+        }))return finish("out-of-zone")
+        const key=attempt+":"+(++attempted)
+        previous={serial:attempted,frame:frames,action:gesture,x,y,hold,applied:false}
+        tail.push(previous);if(tail.length>32)tail.shift()
+        phase="input";ages.push(performance.now()-at)
+        // Do not race an in-flight press: pageSource releases the button in finally.
+        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires},signal)
+        if(receipt?.key!==key||receipt.applied!==true)return finish("input-uncertain")
+        previous.applied=true;applied++
+      }
+      const delay=tick-(performance.now()-at)
+      if(delay>0)await wait(delay,undefined,{signal})
+    }
+    return finish(stopped())
+  }catch{
+    if(signal.aborted||expired())return finish(stopped())
+    return finish(phase==="input"?"input-uncertain":phase+"-error")
+  }
+}

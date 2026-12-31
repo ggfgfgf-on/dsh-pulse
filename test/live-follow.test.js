@@ -143,7 +143,8 @@ test("find accepts constrained Chinese descriptors and fails closed on unknown i
   const v=parseFind("follow find 最左边的红色圆形、蓝色方块右边的绿色圆形、文字“保存和关闭” seconds=30")
   assert.equal(v.terms.length,3);assert.equal(v.seconds,30);assert.equal(v.terms[0].extreme,"left")
   assert.equal(v.terms[1].anchor.shape,"square");assert.equal(v.terms[1].side,"right");assert.equal(v.terms[2].text,"保存和关闭")
-  for(const raw of ["find","find 蓝色、蓝色","find 文字“保存”、“关闭”","find 左右的红色","find 红色 点击","find 红、绿、蓝、紫、粉","find 且","find 红色 seconds=61","again seconds=1"])assert.throws(()=>parseFind("follow "+raw))
+  assert.equal(parseFind("follow find 红、绿、蓝、紫、粉、青、橙、黄").terms.length,8)
+  for(const raw of ["find","find 蓝色、蓝色","find 文字“保存”、“关闭”","find 左右的红色","find 红色 点击","find 红、绿、蓝、紫、粉、青、橙、黄、红色圆形","find 且","find 红色 seconds=61","again seconds=1"])assert.throws(()=>parseFind("follow "+raw))
 })
 
 test("numbered targets cannot survive a new preview, cross agents or enter old single-region callers",async t=>{

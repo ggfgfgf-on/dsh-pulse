@@ -1,6 +1,6 @@
 {
  "name": "dsh-pulse",
- "version": "0.3.0-beta.142",
+ "version": "0.3.0-beta.143",
  "private": true,
  "description": "Pulse for DSH on Windows — free for personal and internal business use. Commercial integration, cross-project code reuse and redistribution require prior written permission.",
  "type": "module",
@@ -13,6 +13,7 @@
   "./chat-audio": "./authoring/sense/chat-audio.js",
   "./business": "./authoring/business.js",
   "./browser": "./authoring/browser.js",
+  "./sdk": "./authoring/sdk.js",
   "./field": "./authoring/field.js",
   "./perception": "./authoring/sense/assess.js",
   "./environment": "./authoring/sense/environment.js",
@@ -56,6 +57,7 @@
  ],
  "dependencies": {
   "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+  "playwright-core": "1.64.1",
   "quickjs-emscripten-core": "0.32.0",
   "zod": "4.6.7"
  },
@@ -68,6 +70,7 @@
   "servo": "node test/run-servo.js",
   "verify:experiments": "node experiments/reproduce.mjs",
   "verify:package": "node experiments/package-check.mjs",
+  "verify:sdk": "node experiments/sdk-smoke.mjs",
   "inspect:tools": "node experiments/inspect-tools.mjs",
   "test:windows-fields": "node bridge.js --fields",
   "test:batch-clocks": "node experiments/batch-clocks.mjs",

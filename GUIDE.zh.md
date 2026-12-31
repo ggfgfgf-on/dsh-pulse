@@ -1,4 +1,4 @@
-# Pulse 使用说明 · 0.3.0 Beta 142
+# Pulse 使用说明 · 0.3.0 Beta 143
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
@@ -885,7 +885,7 @@ C5!save
 
 输入 `/pulse`，先使用面板内置的练习对象。内置练习不需要视觉跟踪的 Python 环境。切换到其他软件前选择窗口并预览；检查目标窗口和字段，再确认当前这一步。外部窗口状态变化时需重新预览。`/pulse stats` 查看本次统计，`/pulse stop` 停止，`/pulse close` 关闭面板。
 
-观察结束、来源撤销或窗口切换后，`/pulse stats` 还会在短时间内显示脱敏的最后摘要。它只包含结束原因、帧数、跳过数、记录计数和长场景的分段计数，不包含目标键、位置、实例、来源标识或应用记录。重新开始一段观察会清除旧摘要。
+在同一工作区和原窗口绑定仍有效时，`/pulse stats` 可短时显示脱敏的结束摘要，只包含结束原因、帧数、跳过数、记录计数和长场景的分段计数。切换工作区、解除绑定或清理观察时不再显示旧摘要。
 
 ## 开发版：本地逐项填写与定位
 
@@ -1056,6 +1056,43 @@ try {
 ```
 
 `readFreshFullPng`、`provide`、`review` 由集成方提供。编码器不读文件、不执行动作。完整字节相同也必须送入本轮真实新图。`close()` 只释放缓存；停止程序仍要按原号 `endFrames`。可选 `timing:{captureMs,readMs?,encodeMs,dispatchMs?}` 只用于诊断，`dispatchMs` 在实际派发成功后随 `applied:true` 和下一张图回传。详见[计时说明](VERIFY.zh.md#实时图像计时)。
+
+## JavaScript 现场程序（B143）
+
+**先定位安装件。** 让模型调用 `pulse_program`，参数 `{"action":"sdk"}`。它只返回当前实例的 `version`、`moduleUrl`、`guideUrl` 等说明，不搜索工作区、不执行代码，也不授予页面。由同机、能读取安装目录的 Node 进程 `await import(moduleUrl)`；更新后重新查询，不要拼接目录或依赖缓存路径。普通 npm 项目已声明本包时也可用 `import * as sdk from "dsh-pulse/sdk"`。原来的 `dsh-pulse/browser` 与 JSON 程序继续可用。
+
+**先做本地自检。** Windows x64 需 Node 22+ 和本机 Edge。在安装目录运行 `npm run verify:sdk`。示例使用新的隔离页和本地复选框：JavaScript 按红色画面点一次，取新图看到绿色才报告反馈；再由原指令程序独立核对。也可以把 [示例](experiments/sdk-smoke.mjs) 复制到空目录，用 `node sdk-smoke.mjs "<上一步返回的 moduleUrl>"` 运行。离线 ZIP 已带 Playwright Core，无需另装浏览器驱动或 pngjs；用自有页面时无需启动新的 Edge。
+
+**运行位置。** 回调只在调用方自己的 Node 进程中运行，拥有该进程的权限；它不是脚本沙箱。不要把网页或外部来源的脚本交给它。`pulse_program` 不接受 JS 源码。`pulse_skill` 继续只处理隔离的只读转换。`runJS` 不接管 Host 已登记的窗口或会话；独立进程由调用方用 `runner.stop()` 或 `AbortSignal` 终止，不受面板的停止按钮管理。
+
+下面是一个只读程序。`page` 是调用方持有的受控页面；`check` 同步检查授权、身份和固定布局；生命周期由 `signal` 绑定。每帧只把像素、计时和前次动作摘要交给模型编写的函数：
+
+```js
+const {pageSource, browserRunner} = await import(moduleUrl)
+const runner = browserRunner()
+const source = pageSource(page, {clip, signal, check, limit: 0, gestures: []})
+try {
+  const result = await runner.runJS({
+    name: "检查颜色变化", source, signal, ms: 3000, tick: 32,
+    step({pixels, width, height, frame}) {
+      const i = 4 * (Math.floor(height / 2) * width + Math.floor(width / 2))
+      const [b, g, r] = pixels.subarray(i, i + 3)
+      if (g > r + 50 && g > b + 50 && frame >= 2) return {done: true}
+    }
+  })
+  console.log(result.reason, result.frames, result.timing)
+} finally {
+  source.close()
+  await runner.close()
+}
+```
+
+- `launchEdge({signal, viewport, headless})` 按需加载依赖，默认新建 1280×800、1:1 的无持久化空白页，返回 `{page,close}`。由所有者导航到获准页面并绑定，在导航、换主、授权结束时撤销来源；最终 `await close()`。该函数不会寻找已打开的真实桌面窗口。
+- `runJS` 只接收 `pageSource` 原对象，图幅最大 1280×900 且不超过 1,048,576 像素。回调收到 `{pixels,width,height,frame,atMs,remaining,previous,signal}`，`pixels` 为不透明 BGRX 字节，`atMs` 从本次运行开始计，`frame` 从 1 开始。`ms` 是含核对在内的总预算；`tick` 为采样起始最小间隔；`maxAgeMs` 默认 120，范围 10–250。过龄采集在决策前丢弃并计入 `dropped`；决定派发或确认时已过龄则终止。回调应及时返回，停发不能强制抢占同步 JS。
+- 需要输入时，所有者在 `pageSource` 明确提供 `gestures`、`limit` 和按真实授权核对的 `approve`。`runJS` 另传 `limit` 与 `effects`，例如 `[{action:"tap",region:[100,100,300,300],hold:70}]`。所有者逐项审核 `kind:"javascript"`、来源、动作、次数、区域和时限；区域为相对取景的千分框，动作 `x,y` 为取景内的**整数像素**。只允许 `move` 和 `tap`，按住时间须匹配，移动不可按住。
+- `step` 可同步或异步，返回空值继续观察、`{done:true}` 结束，或返回 `{action:"tap",x,y,hold:70}`。有 `previous` 时应先从新图核实结果，未看到就继续观察，确认后返回 `{ack:true}`，可同帧合并下一动作或 `done:true`。不允许跳过回读再次派发。`applied` 表示通道送达，`seen` 是回调报告的反馈，不代表业务成功。返回最近 32 个动作摘要与耗时分布，不保存图片。
+- 与原 `run` 共用页面互斥、停止和未决锁。遇到 `pending:true`，先核对原页面，确认后由所有者调用同一运行器的 `runner.reviewed(reviewId)`。不能自动重试。
+- 还可直接用 `sdk.opaquePixels(png,width,height)`、`sdk.pngInfo(png)`、`sdk.checkPrograms(stages)`、`new sdk.VisualTracks(count,"guarded")` 或 `new sdk.RecoveryTracks(count,options)`。跟踪器对调用方给出的候选框关联，不负责生成候选或授权操作。
 
 ### 浏览器局部画面
 

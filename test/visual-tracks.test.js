@@ -12,7 +12,8 @@ const a=x=>blob(x,"3"),b=x=>blob(x,"a")
 test("tracking requires an explicit short, same-hue opt-in; fast remains distinct",()=>{
   assert.equal(parseTracks("follow tracks 红色方块 count=3").terms.length,3)
   assert.equal(parseTracks("follow tracks 蓝色圆形 count=4 fps=60 seconds=12").hz,60)
-  for(const bad of ["红色方块","红色方块 count=1","蓝色圆形 count=5","蓝色方块 count=3 fps=auto","红色方块 count=2 seconds=13","红色方块 count=3 api a","红色方块 count=2\n"])assert.throws(()=>parseTracks("follow tracks "+bad))
+  assert.equal(parseTracks("follow tracks 蓝色圆形 count=8").terms.length,8)
+  for(const bad of ["红色方块","红色方块 count=1","蓝色圆形 count=9","蓝色方块 count=3 fps=auto","红色方块 count=2 seconds=13","红色方块 count=3 api a","红色方块 count=2\n"])assert.throws(()=>parseTracks("follow tracks "+bad))
   assert.throws(()=>parseFast("follow fast 红色圆形、红色方块"));assert.equal(parseTracks("follow fast 蓝色方块"),null)
 })
 

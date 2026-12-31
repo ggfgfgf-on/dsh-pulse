@@ -20,7 +20,11 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def safe(n):
     p=PurePosixPath(n)
     assert p.as_posix()==n and not p.is_absolute() and not set(p.parts)&{"..",".",".git","__pycache__",".env"}
-    assert not any(x in n for x in (":",chr(92))) and p.suffix.lower() not in (".exe",".dll",".npz",".tgz",".pt",".sqlite",".pem",".key",".wav",".mp3",".png",".jpg",".mp4",".docx",".xlsx",".log")
+    assert not any(x in n for x in (":",chr(92)))
+    if p.suffix.lower()==".png":
+        assert n in ("node_modules/playwright-core/lib/server/chromium/appIcon.png",
+                     "node_modules/playwright-core/lib/tools/dashboard/appIcon.png"),n
+    assert p.suffix.lower() not in (".exe",".dll",".npz",".tgz",".pt",".sqlite",".pem",".key",".wav",".mp3",".jpg",".mp4",".docx",".xlsx",".log")
     assert not n.startswith(("experiments/road-replay/","experiments/table-transfer/"))
     assert not n.startswith("results/") or n=="results/canvas-v3/events.json"
 
@@ -60,6 +64,7 @@ def collect():
               "authoring/frame-encoder.js","authoring/observation-worker.js","authoring/viewport-png.js","authoring/program-source.js","authoring/program-shared.js","authoring/program-outcomes.js","authoring/program-routines.js","native/ProgramFocus.cs","native/ProgramContinuity.cs","native/ProgramEnvironment.cs","native/ProgramMission.cs","authoring/program-pipeline.js","authoring/program-budget.js","authoring/program-cadence.js","native/ProgramCapture.cs","native/WindowReader.cs","native/ProgramSteering.cs","native/ProgramTimeline.cs","native/ProgramFrames.cs","native/ProgramMetrics.cs","native/ProgramOverview.cs",
               "authoring/program-assistant.js","native/ProgramWindows.cs","native/ProgramSeries.cs","native/ProgramTracks.cs",
               "native/ProgramCode.cs","native/ProgramMachine.cs","native/ProgramSensors.cs","native/FlowProgram.cs","authoring/program.js",
+              "authoring/sdk.js","authoring/sdk-info.js","authoring/browser-controller.js","test/sdk.test.js","experiments/sdk-smoke.mjs",
               "native/CanvasTimeline.cs","native/CanvasRegions.cs","native/OfficeTextEvidence.cs","authoring/task-routes.js",
               "authoring/task-survey.js","authoring/task-conductor.js","authoring/task-assurance.js","authoring/task-transfer.js",
               "native/FlowEvidence.cs","authoring/task-map.js","authoring/sense/episode.js",
@@ -87,7 +92,11 @@ def collect():
             "pulse_"+key for key in ("control","flow","follow","story","rule","chain","skill","program","sense","task")}
         for n,info in lock["packages"].items():
             if not n:continue
-            assert n.startswith("node_modules/") and info["license"]=="MIT" and (d/n/"LICENSE").is_file()
+            browser=n=="node_modules/playwright-core"
+            assert n.startswith("node_modules/") and (d/n/"LICENSE").is_file()
+            assert info["license"]==("Apache-2.0" if browser else "MIT")
+            if browser:
+                assert (d/n/"NOTICE").is_file() and (d/n/"ThirdPartyNotices.txt").is_file()
             assert json.loads((d/n/"package.json").read_bytes())["version"]==info["version"]
             for p in (d/n).rglob("*"):
                 if p.is_dir():continue

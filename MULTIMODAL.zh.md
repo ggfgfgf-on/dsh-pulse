@@ -1,4 +1,4 @@
-# Pulse Beta 142｜多模态观察与非屏幕接入
+# Pulse Beta 143｜多模态观察与非屏幕接入
 
 [返回首页](README.md) · [窗口操作](GUIDE.zh.md) · [来源与时钟](SOURCES.zh.md) · [验收口径](VERIFY.zh.md)
 

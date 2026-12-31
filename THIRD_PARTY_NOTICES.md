@@ -2,6 +2,13 @@
 
 These license texts cover dependencies only. They do not license Pulse itself. The source repository uses the npm lockfile. The Windows ZIP includes these packages and their license files.
 
+## playwright-core 1.64.1
+
+Copyright (c) Microsoft Corporation. Distributed under the Apache License, Version 2.0.
+The offline kit includes the upstream [license](node_modules/playwright-core/LICENSE),
+[notice](node_modules/playwright-core/NOTICE) and [third-party notices](node_modules/playwright-core/ThirdPartyNotices.txt).
+No browser executable is included; the optional launcher uses the installed Microsoft Edge.
+
 ## @jitl/quickjs-ffi-types 0.32.0
 
 The MIT License

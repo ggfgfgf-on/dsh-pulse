@@ -91,15 +91,17 @@ test("same-window checks accept late five-minute samples but never recycled or o
   x.data.ordinal=3600;assert.equal(x.read(),"matched");assert.equal(x.read(),"missing")
 })
 
-test("stop retains only the bounded segment counts in a temporary local summary",async t=>{
+test("same-workspace finish retains only the bounded segment counts in a temporary local summary",async t=>{
   const session={agent:{id:"fixture"},life:new AbortController(),bus:{binding:owner,epoch:5},app:{send(){}}}
-  const f=new LiveFollow({},session);t.after(()=>f.close())
+  const workspace={scopeOf:async sessionId=>({sessionId,workspaceRoot:"demo"})}
+  const f=new LiveFollow({get:()=>workspace},session);t.after(()=>f.close())
   const terms=names.map(name=>({name,views:["confidential"]})),scene=new SceneMemory(terms,null,300)
   for(let i=0;i<10;i++)scene.observe(candidates(),false,i*30000+320)
   const promise=Promise.withResolvers();promise.promise.catch(()=>{})
   f.current={...owner,id:5,root:"demo",origin:now()-270320,seconds:300,source:"private-id",scene,terms,visual:true,
     viewCount:2,started:promise,processed:10,skipped:0,sent:true}
-  f.drop();const summary=await f.checkedSummary()
+  f.finish(f.current,"end");clearTimeout(f.current.timer);f.current=null
+  const summary=await f.checkedSummary()
   assert.equal(summary.split("全部有框").length-1,10);assert.match(summary,/270–271 秒/)
   assert.doesNotMatch(summary,/private-id|confidential|星|叶|region|300 秒/)
   assert.equal((await f.read(session.life.signal)).status,"inactive")

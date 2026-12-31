@@ -1,3 +1,4 @@
+import {sdkInfo} from "./sdk-info.js"
 import {createHash,randomUUID} from "node:crypto"
 import {planBytes,programBudget,programNumber} from "./program-budget.js"
 import {z} from "zod"
@@ -87,7 +88,7 @@ const req=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("replan"),attempt:uuid,title,stages:sequence}),
   z.strictObject({action:z.literal("repair"),attempt:uuid,title,...single}),
   z.strictObject({action:z.literal("submitRepair"),attempt:uuid,repairId:uuid}),
-  z.strictObject({action:z.enum(["guide","list"])}),
+  z.strictObject({action:z.enum(["guide","list","sdk"])}),
   z.strictObject({action:z.literal("frame"),view:view.optional(),query:title.optional(),outlines:z.literal(true).optional(),priorFrame:frame.optional(),region:box.optional()}),
   z.strictObject({action:z.literal("offer"),title,...single}),
   z.strictObject({action:z.literal("resume"),title,...single,attempt:uuid}),
@@ -105,6 +106,7 @@ const req=z.discriminatedUnion("action",[
     sensors:z.record(key,z.array(z.unknown()).min(2).max(6)).optional(),preview:z.literal(true).optional()})
 ])
 const guide={
+  sdk:"sdk 查询当前安装版的 Node SDK 入口。仅供独立集成，JS 在调用方进程执行，不能把源码交给宿主运行。",
   inspectLayout:"陌生界面先看 frame + outlines 的邻区和相似项。inspectLayout 的 scene:{target,landmark,anchor,searchMs?,observations?,capture?} 是同帧千分框：目标、一起移动的行标、独立固定窗口参照。只生成零输入 locate 草稿。送审后查 point.memory.found 和坐标；0 或 -1 表示没有可用位置。区域是观察证据，不能用旧坐标派发。",
   compose:"compose 仅生成单段草稿。scene 包含 zones、watch、anchor、limit、finish、decisionMs、stableMs、branches，另可指定 entry、guard、veto、also、proof、ms、tick、gap、profile、strategy。每个分支 {when:颜色信号,zone:固定区域,ack:[反馈信号,0或1,超时,稳定毫秒]}。先检查终态，唯一稳定才选分支；每个分支最多点一次。状态分支不自动截取余项。成功返回 program；仍须用当前实际画面核对并另行送审。",
   delivery:"只对已接入的单页交互程序（tick≤32，react、track 或 auto 搭配 fast/auto），sources.pages 中 latest 为真时可用 pageRun + delivery:latest，固定区可同传 framing:auto。新帧按采集时间筛选，不跨输入复用。订阅、多段、移动取景及严格模式请省略 delivery。",
@@ -437,6 +439,7 @@ export class Programs {
     }
     const a=parsed.data,{agent,session,workspace,verify}=context,scene=session?.scene,generation=this.#epochs.get(agent)
     if(a.action==="guide")return guide
+    if(a.action==="sdk")return sdkInfo()
     if(a.action==="compose")return composeProgram(a.scene)
     if(a.action==="inspectLayout")return inspectLayout(a.scene)
     if(["save","list","read","remove","rollback","match"].includes(a.action))return this.#skills(a,context,signal)
@@ -783,9 +786,9 @@ export class Programs {
 export function programTool(invoke){
   const text={type:"string"},object={type:"object"}
   return {name:"pulse_program",host:"independent",timeoutMs:20000,
-    description:"主模型编写实时程序。inspectLayout 按目标和相邻标识生成只读定位草稿。单页 delivery:latest 持续取新图，framing:auto 预检单段取景、固定区减图、单目标只读失锁回全幅。compose 按 scene 生成状态分支草稿，不授权或执行。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查已授权来源，connect 发起选窗，frame 按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算，preview:true 可为直线 yield 生成余项草稿；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
+    description:"主模型编写实时程序。sdk 查询本机 Node SDK 入口，不执行源码。inspectLayout 按目标和相邻标识生成只读定位草稿。单页 delivery:latest 持续取新图，framing:auto 预检单段取景、固定区减图、单目标只读失锁回全幅。compose 按 scene 生成状态分支草稿，不授权或执行。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查已授权来源，connect 发起选窗，frame 按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算，preview:true 可为直线 yield 生成余项草稿；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
     parameters:{type:"object",additionalProperties:false,required:["action"],properties:{
-      action:{type:"string",enum:["inspectLayout","compose","pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
+      action:{type:"string",enum:["inspectLayout","compose","pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","sdk","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
       scene:{type:"object",description:"inspectLayout：目标、邻区和固定参照；compose：固定区、颜色条件、分支反馈、明确终态和总额度。详见 guide。"},
       clear:{type:"boolean"},routeId:text,bindings:{type:"array",items:object,minItems:2},stage:{type:"integer",minimum:1},question:text,answer:text,signals:{type:"array",items:text},sensors:object,preview:{type:"boolean"},
       maxFrameWaitMs:{type:"integer",minimum:60,maximum:320,description:"仅 beginFrames：后续非回执取图等待上限。超时换新令牌再取图一次，不能重发动作。"},

@@ -1,12 +1,12 @@
 # Pulse for Windows
 
-**0.3.0 Beta 142 · 说目标，让模型按需接入窗口。** 例如：“用 Pulse 观察订单窗口，找到状态变化时告诉我，先不要操作。”模型可在本机发起选窗请求。一次勾选所需窗口后，模型可以在授权期内选窗、取图、标定、检查并提交程序；每组输入仍需核对。简洁任务视图可单独暂停、查看结果或切回手工面板。也可用 `/pulse flow` →「共享给模型」→「授权程序窗口组」。[使用指南](GUIDE.zh.md#本地程序)
+**0.3.0 Beta 143 · 说目标，让模型按需接入窗口。** 例如：“用 Pulse 观察订单窗口，找到状态变化时告诉我，先不要操作。”模型可在本机发起选窗请求。一次勾选所需窗口后，模型可以在授权期内选窗、取图、标定、检查并提交程序；每组输入仍需核对。简洁任务视图可单独暂停、查看结果或切回手工面板。也可用 `/pulse flow` →「共享给模型」→「授权程序窗口组」。[使用指南](GUIDE.zh.md#本地程序)
 
 **个人使用、企业及其他组织内部办公免费，可批量部署。** 员工可以用 Pulse 处理公司业务，也可以向客户交付收费的报表、文档等独立工作成果。无需购买席位或申请激活。
 
 **商业插件集成、将受保护的源码复用到其他项目、对外再分发，均须事先取得书面授权。** 改名、改界面或保留署名不等于获准复用。源码可查阅，版权归原权利人。详见 [使用许可 2.0（含适用版本）](LICENSE) 和 [企业办公与授权示例](COMMERCIAL.md)。
 
-**主分支为 Beta 142 开发版**，加入[多目标规划、只读趋势及内存闭环](MULTIMODAL.zh.md)。下面的 Beta 141 下载包不包含这些新增接口。
+**主分支为 Beta 143 开发版**，提供[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)。模型用 `pulse_program sdk` 查询已安装的入口，现场程序在调用方 Node 进程执行。保留[环境规划与内存闭环](MULTIMODAL.zh.md)。以下 Beta 141 下载包不含这些新增功能。
 
 [下载 Beta 141 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-beta.141/dsh-pulse-0.3.0-beta.141-windows-x64.zip) · [预发布与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.141) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 

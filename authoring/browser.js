@@ -1,3 +1,4 @@
+import {runController} from "./browser-controller.js"
 import {PixelCompiler} from "../bridge.js"
 import {viewportPng} from "./viewport-png.js"
 export {sharedPixels,publishPixels,pairedPublisher} from "./program-shared.js"
@@ -10,7 +11,7 @@ import {yieldSuffix} from "./program-outcomes.js"
 import {stageLedger} from "./program-recovery.js"
 import {cadenceCoach} from "./program-cadence.js"
 
-const sourcePages=new WeakMap(),runningPages=new WeakSet(),regionReads=new WeakMap()
+const sourcePages=new WeakMap(),sourceChecks=new WeakMap(),runningPages=new WeakSet(),regionReads=new WeakMap()
 const timingSources=new WeakMap()
 
 // Bind a caller-owned page to a fixed viewport region. A browser integration
@@ -155,7 +156,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     }
   })
   if(allowStreamTiming)timingSources.set(source,valid)
-  sourcePages.set(source,page);regionReads.set(source,acquire);return source
+  sourcePages.set(source,page);sourceChecks.set(source,valid);regionReads.set(source,acquire);return source
 }
 
 // Bind once to a caller-owned, observation-only source. No path, device,
@@ -290,6 +291,13 @@ export async function pageStreamTiming(source,{durationMs=1500,signal}={}){
 export function browserRunner(){
   const owners=new WeakMap();let ownerNumber=0
   const compiler=new PixelCompiler(),coach=cadenceCoach();let active,closing=false,outstanding,settled,preparing
+  function begin(signal){
+    if(active||closing||outstanding||!(signal instanceof AbortSignal))throw Error("Busy or missing signal")
+    signal.throwIfAborted()
+    settled=Promise.withResolvers()
+    const cancel=active=new AbortController()
+    return {cancel,life:AbortSignal.any([signal,cancel.signal])}
+  }
   return {
     async prepare(signal){
       if(closing||!(signal instanceof AbortSignal))throw Error("Closed or missing signal")
@@ -298,11 +306,20 @@ export function browserRunner(){
       const value=await preparing;signal.throwIfAborted();return value
     },
     clearHistory(){coach.clear()},
+    async runJS({source,signal,step,...options}){
+      const page=sourcePages.get(source)
+      if(!page||runningPages.has(page))throw Error("Missing pageSource or page already in use")
+      const {cancel,life}=begin(signal)
+      runningPages.add(page)
+      try{
+        const result=await runController(source,sourceChecks.get(source),life,step,options)
+        if(result.pending)outstanding=result.reviewId=crypto.randomUUID()
+        return result
+      }finally{cancel.abort();runningPages.delete(page);active=null;settled.resolve()}
+    },
     async run({sources,stages,signal,progress,tune=false,zoneCapture=false,framing,delivery}){
       if(typeof zoneCapture!=="boolean"||framing!==undefined&&(framing!=="auto"||zoneCapture))throw Error("Invalid capture scope")
-      if(active||closing||outstanding||!(signal instanceof AbortSignal))throw Error("Busy or missing signal")
-      settled=Promise.withResolvers()
-      const cancel=active=new AbortController(),held=[];const life=AbortSignal.any([signal,cancel.signal])
+      const {cancel,life}=begin(signal),held=[]
       try{
         const parts=structuredClone(stages),ports=Array.from(sources)
         if(parts.some(p=>Object.keys(p).some(k=>!["slot","program","carry"].includes(k))))throw Error("Unknown stage fields")
