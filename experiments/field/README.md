@@ -90,6 +90,8 @@ node experiments/field/bench-page.mjs ../distribution/Pulse-models-v1.zip
 
 `clock-peer.mjs` 默认只测同机独立进程。可由操作者在已配置受信 SSH 别名的两台设备上重复，要求远端登录目录已有相同程序代码、Node 24 及依赖。显式 `--ssh 别名` 只运行时间应答器，不修改配置。脚本无法自行证明为物理异机。
 
+**可选历史实验。** [0.3.0 正式版计划](../../RELEASES.zh.md#030-正式版计划)不要求以下两项连续测试。正式验收只需向[记录汇总工具](../../VERIFY.zh.md#正式版验收范围)提供现场和部署资料。
+
 连续测试：`node experiments/field/soak.mjs 已解压的完整程序目录 新的结果目录 72`。每分钟保存一条累计记录，并在 8、24、72 小时保存实际检查点。运行 `python -I -B experiments/field/audit.py --soak 结果目录` 查看真实时长与缺口。断档、异常和重启不能算通过。原 preview.11、preview.12 和早期开发快照曾出现重启，之后中断。各次从零计时，未达到的整点不记通过。参见[测量条件](PROTOCOL.zh.md)。
 
 宿主测量从程序目录运行 `node experiments/field/host-soak.mjs 新目录 smoke 模型包路径`，可把 `smoke` 改为 `timeout-check`、`8`、`24` 或 `72`。已安装匹配的模型时可省略末项。需要可运行隔离测试宿主的 DSH 源码环境。每次使用未占用的新目录。短测不生成小时检查点。

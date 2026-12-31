@@ -188,7 +188,11 @@ Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序�
 
 `transfer.nextImageMs` 不含首图和声明派发后的图，`afterSuggestionMs` 包括调用方核对、操作和下一张图的耗时。局部与全幅必须标明实际采集方式、尺寸和裁剪开销。`scheduled` 为短图延迟预取预约数，`dueReads` 为到达预约时间的次数，实际读图仍看 `started`。
 
-Beta 39 起，正式资料的 `field.pulse.metrics` 对首反馈、局部正确回执和停止三项分别报告 P95、样本数、缺测行、不同 `caseId` 数和 `shortBy`。目标依次为 100、50、50 ms。有效机会为零或未填时，局部反应不计时；缺测不补零。任一项超时、缺行或不同任务不足 30 个，或未找到至少一个覆盖 30 个相同任务的对照系统时，汇总命令以 2 退出。按任务编号去重不等于证明样本独立；仍需检查任务来源及实际回执。部署记录单列未报告和明确未通过。无论是否齐备，`releaseApproved` 恒为假。
+## 正式版验收范围
+
+[0.3.0 发布计划](RELEASES.zh.md#030-正式版计划)要求现场与部署记录。稳定性仅依据已有测试、停止和恢复情况定性说明，不安排双端连续长测，不宣称已验证连续运行时长。
+
+正式资料的 `field.pulse.metrics` 对首反馈、局部正确回执和停止三项分别报告 P95、样本数、缺测行、不同 `caseId` 数和 `shortBy`。目标依次为 100、50、50 ms。有效机会为零或未填时，局部反应不计时；缺测不补零。任一项超时、缺行或不同任务不足 30 个，或未找到至少一个覆盖 30 个相同任务的对照系统时，汇总命令以 2 退出。按任务编号去重不等于证明样本独立；仍需检查任务来源及实际回执。部署记录单列未报告和明确未通过。无论是否齐备，`releaseApproved` 恒为假。
 
 Beta 35：`metrics.peakInterval` 分列最长间隔内的 `beforeRequestMs`（上帧返回后的工作和等待）与 `acquireMs`（取图、传输、解码和校验），用 `frame` 定位本段。浏览器 `transport.peakCapture` 用 `stage` 和 `frame` 定位最长一次现场取图请求，`waitBeforeFreshMs` 包含补取前等待，`ageMs` 自采集起点计。若非同一帧，不能把两个峰值相加。`transfer.callerMs` 从逐图令牌发出计到下次调用开始。时间窗口保留最近 4096 项，最大值覆盖全程。
 
@@ -198,9 +202,15 @@ Beta 35：`metrics.peakInterval` 分列最长间隔内的 `beforeRequestMs`（�
 
 `pulse_task` 的 `metrics` 加当前版本返回脱敏的原生状态和时延汇总。`counts.attempts` 是进入派发检查的次数，`matched` 只计首次得到预期反馈的记录，含人工等待的 `timing.feedback` 不是设备延迟。`counts.applied` 仅限带业务回执的原号；不能把局部计数当作整任务通过率。
 
-已有证据可在完整包根目录用 `node experiments/field/release-evidence.mjs --worker 工作进程目录 --host 宿主目录 --field 现场记录.json --deployment 部署记录.json` 汇总。此工具只读已有记录，不开启设备、不运行任务。缺项退出码 2；输入不兼容直接报错。
+在候选包根目录汇总已有证据：
 
-工作进程和宿主目录分别来自原有 `soak.mjs` 和 `host-soak.mjs` 的独立 72 小时记录，需匹配当前源码及组件，并在同次连续运行中取得 8、24、72 小时检查点和结束记录。每个检查点必须对应首次跨过该时限的样本，回查累计计数、独立停止记录与结束耗时。合成输入不能证明真实桌面表现。不要把烟测、断续记录或旧版本数据拼作成绩。
+```sh
+node experiments/field/release-evidence.mjs --field 现场记录.json --deployment 部署记录.json
+```
+
+汇总工具只读，不启动测试。必交资料不足、指标超限、五类错误任一出现或部署检查未通过时退出码为 2；输入不兼容时直接报错。退出码 0 只表示所交资料满足脚本检查，发布仍需人工复核。
+
+`--worker 目录` 与 `--host 目录` 仅用于另行核查已有的 72 小时记录。省略时相应名称列入 `notAssessed`，不列入 `missing`，也不生成通过结果。显式提供的记录仍须匹配版本和组件，包含同一运行的 8、24、72 小时检查点及结束记录；校验失败不能算通过。
 
 现场记录须提供 `version, protocol, currency, runs`。`currency` 为三位大写币种，`protocol` 为本轮协议代号。每个实际任务一行，`system` 为 `pulse` 或对照系统代号；`caseId, run` 是匿名任务和重复号；`real:true`；`result` 为 `confirmed/failed/unknown`，确认时须 `independentReceipt:true`；`correction` 为 `none/confirmed/failed/unknown`；`elapsedMs` 为完整耗时。可给 `inputMs, feedbackMs, voiceStopMs, stopMs, cpuPct, gpuPct, peakMiB, modelCalls, cost`。只比较同协议同编号的交集，缺测不按零计。没有与 Pulse 同编号的对照记录时，标记为缺少配对，不用自身充当对照。纠错确认也须有独立证据。
 

@@ -8,6 +8,8 @@
 
 **主分支为 Beta 143 开发版**，提供[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)。模型用 `pulse_program sdk` 查询已安装的入口，现场程序在调用方 Node 进程执行。保留[环境规划与内存闭环](MULTIMODAL.zh.md)。以下 Beta 141 下载包不含这些新增功能。
 
+[0.3.0 正式版计划](RELEASES.zh.md#030-正式版计划)：B143 功能冻结，先做小范围试用，再核对真实任务与部署恢复。
+
 [下载 Beta 141 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-beta.141/dsh-pulse-0.3.0-beta.141-windows-x64.zip) · [预发布与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-beta.141) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 **检查工具兼容性**：输入 `/pulse compatibility` 查看本版参数声明是否通过本机检查。若模型尚未回复就拒绝请求，可用它定位工具和字段。无需打开窗口或发送模型请求。

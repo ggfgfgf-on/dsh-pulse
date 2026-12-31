@@ -10,7 +10,8 @@ const hash=b=>createHash("sha256").update(b).digest("hex")
 const manifest=await readFile(join(root,"package.json"))
 const {version}=JSON.parse(manifest)
 const flags=process.argv.slice(2)
-const result={version,scope:"recorded-only",authorized:false,releaseApproved:false,missing:[],runs:{}}
+const result={version,scope:"recorded-only",authorized:false,releaseApproved:false,missing:[],notAssessed:[],runs:{}}
+const optional=["worker","host"]
 const hours=[8,24,72]
 const id=/^[a-zA-Z0-9_-]{1,48}$/
 async function input(path,optional=false){
@@ -156,12 +157,17 @@ async function field(path){
 }
 const sources=new Map()
 for(let k=0;k<flags.length;k+=2){
-  const flag=flags[k];assert(["--host","--worker","--field","--deployment"].includes(flag)&&flags[k+1]&&!sources.has(flag),"use --host DIR --worker DIR --field JSON --deployment JSON")
+  const flag=flags[k];assert(["--host","--worker","--field","--deployment"].includes(flag)&&flags[k+1]&&!sources.has(flag),
+    "use --field JSON --deployment JSON [--worker DIR] [--host DIR]")
   sources.set(flag,resolve(flags[k+1]))
 }
-for(const kind of ["worker","host","field","deployment"]){
+for(const kind of [...optional,"field","deployment"]){
   const path=sources.get("--"+kind)
-  if(!path){result.missing.push(kind);continue}
+  if(!path){
+    if(optional.includes(kind))result.notAssessed.push(kind)
+    else result.missing.push(kind)
+    continue
+  }
   if(kind==="field"){
     result.runs.field=await field(path)
     if(!result.runs.field.comparable.length)result.missing.push("paired-comparison")
@@ -184,4 +190,4 @@ for(const kind of ["worker","host","field","deployment"]){
 }
 console.log(JSON.stringify(result,null,2))
 if(result.runs.field?.pulse.blocking.length||result.runs.field?.pulse.exceeded.length||result.missing.length||
-   result.runs.deployment?.missing.length||!result.runs.host?.ok||!result.runs.worker?.ok)process.exitCode=2
+   result.runs.deployment?.missing.length||optional.some(k=>result.runs[k]&&!result.runs[k].ok))process.exitCode=2
