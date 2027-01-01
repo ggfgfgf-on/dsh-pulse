@@ -106,6 +106,76 @@ test("late result, owner replacement and revocation cannot dispatch",async t=>{
   assert.equal(s.calls.length,0)
 })
 
+test("late taps use their approved time to finish the hold and verify a fresh frame",async t=>{
+  const {runner,opts,page,plans,calls}=fixture(t)
+  const hold=180,effects=[{...opts.effects[0],hold}],starts=[]
+  page.mouse.down=async()=>{calls.push("down");starts.push(performance.now())}
+  page.mouse.up=async()=>{calls.push("up");starts.push(performance.now())}
+  const r=await runner.runJS({...opts,ms:100,limit:2,effects,step:({previous,remaining})=>{
+    if(!previous)return {...tap,hold}
+    assert.equal(remaining,0)
+    return {ack:true,done:true}
+  }})
+  assert.equal(plans[0].triggerMs,100);assert.ok(plans[0].ms>=100+hold)
+  assert.deepEqual([r.reason,r.applied,r.seen,r.pending],["complete",1,1,false])
+  assert.ok(starts[1]-starts[0]>=hold-2);assert.deepEqual(calls,[[18,20],"down","up"])
+})
+
+test("a final acknowledgement cannot use finishing time to issue another tap",async t=>{
+  const {runner,opts,page,calls}=fixture(t)
+  let now=0;t.mock.method(performance,"now",()=>now)
+  const hold=40,effects=[{...opts.effects[0],hold}]
+  page.mouse.move=async()=>{now+=30;calls.push("move")}
+  page.mouse.up=async()=>{now+=hold;calls.push("up")}
+  const r=await runner.runJS({...opts,ms:100,limit:2,effects,step:({previous})=>{
+    if(!previous)now=75
+    return {...tap,hold,ack:!!previous}
+  }})
+  assert.deepEqual(calls,["move","down","up"])
+  assert.deepEqual([r.reason,r.applied,r.seen,r.pending],["timeout",1,1,false])
+})
+
+test("an expiring page lease blocks a hold but not a normal tap",async t=>{
+  let now=0;t.mock.method(performance,"now",()=>now)
+  const hold=50
+  for(const duration of [hold,0]){
+    const {runner,opts,calls,page}=fixture(t,{leaseMs:1000,approve:()=>{now+=950;return true}})
+    page.mouse.up=async()=>{now+=10;calls.push("up")}
+    const effects=[{...opts.effects[0],hold:duration}]
+    const r=await runner.runJS({...opts,effects,step:({previous})=>previous?{ack:true,done:true}:{...tap,hold:duration}})
+    if(duration)assert.deepEqual([r.reason,r.attempted,r.pending,calls],["hold-budget",0,false,[]])
+    else assert.deepEqual([r.reason,r.applied,calls],["complete",1,[[18,20],"down","up"]])
+  }
+})
+
+test("movement can consume the hold budget without pressing the button",async t=>{
+  let now=0
+  t.mock.method(performance,"now",()=>now)
+  const {runner,opts,page,calls}=fixture(t,{leaseMs:100})
+  page.mouse.move=async()=>{calls.push("move");now+=75}
+  const hold=50,effects=[{...opts.effects[0],hold}]
+  const r=await runner.runJS({...opts,effects,step:()=>({...tap,hold})})
+  assert.deepEqual(calls,["move"])
+  assert.equal(r.reason,"hold-budget");assert.equal(r.applied,0)
+  assert.equal(r.pending,true);assert.equal(runner.reviewed(r.reviewId),true)
+})
+
+test("a fresh decision may hold longer than the frame freshness window",async t=>{
+  const {runner,opts,calls}=fixture(t)
+  const hold=80,effects=[{...opts.effects[0],hold}]
+  const r=await runner.runJS({...opts,maxAgeMs:40,effects,step:({previous})=>previous?{ack:true,done:true}:{...tap,hold}})
+  assert.deepEqual([r.reason,r.applied,r.seen],["complete",1,1])
+  assert.deepEqual(calls,[[18,20],"down","up"])
+})
+
+test("synchronous stop followed by throwIfAborted does not leak a rejected promise",async t=>{
+  const {runner,run,calls}=fixture(t)
+  const r=await run(({signal})=>{runner.stop();signal.throwIfAborted()})
+  await new Promise(setImmediate)
+  assert.equal(r.reason,"stopped");assert.deepEqual(calls,[])
+  assert.equal((await run(()=>{throw Error("failed decision")})).reason,"step-error")
+})
+
 test("abort during a press releases the button before returning an uncertain receipt",async t=>{
   const {runner,opts,page,calls,owner}=fixture(t)
   page.mouse.down=async()=>{calls.push("down");owner.abort()}
@@ -118,7 +188,11 @@ test("cold start drops an old capture before decision without retrying an input"
   const {page,runner,opts,calls}=fixture(t)
   const shot=page.screenshot;let reads=0
   page.screenshot=async()=>{if(++reads===1)await delay(70);return shot()}
-  const r=await runner.runJS({...opts,maxAgeMs:40,step:({previous})=>previous?{ack:true,done:true}:tap})
+  const tick=150;let firstDecision
+  const r=await runner.runJS({...opts,tick,maxAgeMs:40,step:({previous,atMs})=>{
+    firstDecision??=atMs;return previous?{ack:true,done:true}:tap
+  }})
+  assert.ok(firstDecision>=tick,`stale retry at ${firstDecision} ms, tick ${tick} ms`)
   assert.ok(r.dropped>=1);assert.equal(r.frames,2);assert.equal(r.applied,1)
   assert.equal(r.reason,"complete");assert.deepEqual(calls,[[18,20],"down","up"])
 })

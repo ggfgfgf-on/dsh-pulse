@@ -11,8 +11,9 @@ const region=z.tuple([unit,unit,unit,unit]).refine(([l,t,r,b])=>l<r&&t<b)
 const action=z.enum(["move","tap"])
 const hold=z.union([z.literal(0),z.int().min(20).max(1500)]).default(0)
 const effect=z.strictObject({action,region,hold}).refine(e=>e.action!=="move"||!e.hold)
+const maxRunMs=1800000
 const options=z.strictObject({
-  name:z.string().trim().min(1).max(100),ms:z.int().min(100).max(1800000).default(10000),
+  name:z.string().trim().min(1).max(100),ms:z.int().min(100).max(maxRunMs).default(10000),
   tick:z.int().min(8).max(2000).default(16),maxAgeMs:z.int().min(10).max(250).default(120),
   limit:z.int().min(0).max(1000000).default(0),effects:z.array(effect).max(32).default([])
 })
@@ -28,22 +29,39 @@ export async function runController(source,valid,life,step,raw){
   if(typeof step!=="function"||Boolean(limit)!==Boolean(effects.length)||limit>source.limit||
      effects.some(e=>!source.gestures.includes(e.action))||width>1280||height>900||width*height>1048576)
     throw Error("Invalid JS controller or page scope")
-  const plan={kind:"javascript",name,label:source.label,clip,ms,tick,maxAgeMs,limit,
+  // Budget the last hold, pointer travel and a fresh receipt up front. Approval
+  // sees the full bound. Finishing time cannot start another action.
+  const maxHold=effects.reduce((n,e)=>Math.max(n,e.hold),0)
+  const totalMs=maxHold?Math.min(maxRunMs,ms+maxHold+2*maxAgeMs+tick):ms
+  const plan={kind:"javascript",name,label:source.label,clip,ms:totalMs,...(maxHold?{triggerMs:ms}:{}),tick,maxAgeMs,limit,
     stages:[{stage:1,effects:effects.map(e=>({...e,dynamic:true}))}]}
-  const attempt=randomUUID(),start=performance.now(),deadline=start+ms
-  const timeout=AbortSignal.timeout(ms),signal=AbortSignal.any([life,source.signal,timeout])
+  const attempt=randomUUID(),start=performance.now(),triggerUntil=start+ms
+  const finishBy=Math.min(start+totalMs,source.expires??Infinity)
+  const execution=AbortSignal.any([life,source.signal,AbortSignal.timeout(totalMs)])
+  const listening=totalMs===ms?execution:AbortSignal.any([execution,AbortSignal.timeout(ms)])
   const capture=timingWindow(),compute=timingWindow(),ages=timingWindow(),tail=[]
   let frames=0,dropped=0,attempted=0,applied=0,seen=0,previous=null,phase="review"
   const finish=reason=>({attempt,reason,frames,dropped,attempted,applied,seen,pending:!!previous,
     programComplete:reason==="complete",observedComplete:reason==="complete"&&!previous,
     feedback:"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
     timing:{captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages)}})
-  const expired=()=>timeout.aborted||performance.now()>=deadline
-  const stopped=()=>life.aborted?"stopped":expired()?"timeout":"source-ended"
+  const canStart=()=>!listening.aborted&&performance.now()<triggerUntil
+  const stopped=()=>life.aborted?"stopped":source.signal.aborted?"source-ended":"timeout"
+  let nextCapture=start
   try{
-    if(!await withLease(signal,()=>source.review(plan,signal)))return finish("declined")
-    while(!signal.aborted&&!expired()){
+    if(!await withLease(listening,()=>source.review(plan,execution)))return finish("declined")
+    for(;;){
+      const verifying=!!previous?.hold
+      const signal=verifying?execution:listening
+      const deadline=verifying?finishBy:Math.min(triggerUntil,finishBy)
       const at=performance.now()
+      if(signal.aborted||at>=deadline)return finish(stopped())
+      if(at<nextCapture){
+        await wait(Math.ceil(nextCapture-at),undefined,{signal})
+        continue
+      }
+      // Every capture consumes a tick, including stale frames discarded below.
+      nextCapture=at+tick
       phase="capture"
       const png=await withLease(signal,()=>source.capture(signal))
       // A cold browser connection can outlive a frame. Drop it before invoking
@@ -52,18 +70,18 @@ export async function runController(source,valid,life,step,raw){
       const pixels=opaquePixels(png,width,height)
       if(!pixels)return finish("non-opaque")
       capture.push(performance.now()-at);valid(signal)
-      if(expired())return finish("timeout")
+      if(performance.now()>=deadline)return finish(stopped())
       if(performance.now()-at>=maxAgeMs){dropped++;continue}
       phase="step"
       const ready=performance.now()
       const value=await withLease(signal,()=>step({pixels,width,height,frame:++frames,atMs:at-start,
-        remaining:limit-attempted,previous:previous?{...previous}:null,signal}))
+        remaining:canStart()?limit-attempted:0,previous:previous?{...previous}:null,signal}))
       compute.push(performance.now()-ready)
       const parsed=decision.safeParse(value??{})
       phase="source";valid(signal)
-      if(expired())return finish("timeout")
+      if(performance.now()>=deadline)return finish(stopped())
       if(!parsed.success)return finish("invalid-decision")
-      const d=parsed.data,expires=Math.min(at+maxAgeMs,deadline,source.expires??Infinity)
+      const d=parsed.data,expires=Math.min(at+maxAgeMs,finishBy)
       if((d.ack||d.action)&&performance.now()>=expires)return finish("stale")
       if(d.ack){
         if(!previous)return finish("unexpected-ack")
@@ -72,6 +90,7 @@ export async function runController(source,valid,life,step,raw){
       if(previous&&(d.done||d.action))return finish("missing-ack")
       if(d.done)return finish("complete")
       if(d.action){
+        if(!canStart())return finish(stopped())
         if(attempted>=limit)return finish("limit")
         const {action:gesture,x,y,hold}=d
         if(!effects.some(e=>{
@@ -79,21 +98,20 @@ export async function runController(source,valid,life,step,raw){
           return e.action===gesture&&e.hold===hold&&x>=Math.floor(l*width/1000)&&x<Math.ceil(r*width/1000)&&
             y>=Math.floor(t*height/1000)&&y<Math.ceil(b*height/1000)
         }))return finish("out-of-zone")
+        if(hold&&performance.now()+hold>=finishBy)return finish("hold-budget")
         const key=attempt+":"+(++attempted)
         previous={serial:attempted,frame:frames,action:gesture,x,y,hold,applied:false}
         tail.push(previous);if(tail.length>32)tail.shift()
         phase="input";ages.push(performance.now()-at)
         // Do not race an in-flight press: pageSource releases the button in finally.
-        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires},signal)
+        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},hold?execution:listening)
+        if(receipt?.key===key&&receipt.reason==="hold-budget")return finish("hold-budget")
         if(receipt?.key!==key||receipt.applied!==true)return finish("input-uncertain")
         previous.applied=true;applied++
       }
-      const delay=tick-(performance.now()-at)
-      if(delay>0)await wait(delay,undefined,{signal})
     }
-    return finish(stopped())
   }catch{
-    if(signal.aborted||expired())return finish(stopped())
+    if(execution.aborted||performance.now()>=finishBy||(!previous?.hold&&!canStart()))return finish(stopped())
     return finish(phase==="input"?"input-uncertain":phase+"-error")
   }
 }

@@ -19,10 +19,15 @@ export function clipOf(input){
 // A provider may still have a local review dialog open when the owner stops.
 export async function withLease(signal,operation){
   signal.throwIfAborted()
-  const stop=Promise.withResolvers(),abort=()=>stop.reject(Error("interrupted"))
+  // A synchronous operation may abort and throw before Promise.race is built.
+  // Wake the waiter without leaving a rejected promise without a handler.
+  const stop=Promise.withResolvers(),abort=()=>stop.resolve()
   signal.addEventListener("abort",abort,{once:true})
-  try{return await Promise.race([operation(),stop.promise])}
-  finally{signal.removeEventListener("abort",abort)}
+  try{
+    const value=await Promise.race([operation(),stop.promise])
+    if(signal.aborted)throw Error("interrupted")
+    return value
+  }finally{signal.removeEventListener("abort",abort)}
 }
 
 export function bindDelivery(delivery,parts,ports,plan){
@@ -285,7 +290,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         firstAgeMs:round(before-first.at),lastAgeMs:round(before-lastFrame.at),
         betweenMs:round(lastFrame.at-first.received),deliveryMs:null}
       inputTail.push(timing)
-      pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(expires,boundUntil),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active))
+      pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(expires,boundUntil-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active))
       const receipt=await pendingIO;pendingIO=null
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()
       fail(receipt?.key===key&&receipt.applied===true,"transport-unknown");timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,{applied:true})

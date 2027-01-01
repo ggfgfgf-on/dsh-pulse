@@ -4,7 +4,7 @@
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.3.0 · 构建 2` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.3.0 · 构建 3` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -1018,7 +1018,7 @@ Esc 或“先停一下”“不要继续”“取消填写”中断后续步骤�
 
 ### 离线包和回退目录预检
 
-[预检工具](experiments/live-models/stage-release.py) 需要 Python 3.10+。将 ZIP 与配套的 `package-info-r2.json`（首包使用 `package-info.json`） 放在同一目录，并另行核对发布方提供的 SHA-256。`--base` 指向预先选定的版本父目录。
+[预检工具](experiments/live-models/stage-release.py) 需要 Python 3.10+。将 ZIP 与配套的 `package-info-r3.json`（旧包使用各自随附的清单）放在同一目录，并另行核对发布方提供的 SHA-256。`--base` 指向预先选定的版本父目录。
 
 ```powershell
 python -I -B experiments/live-models/stage-release.py --package <ZIP> --sha256 <预期摘要> --base <版本父目录> --stage
@@ -1125,7 +1125,9 @@ try {
 ```
 
 - `launchEdge({signal, viewport, headless})` 按需加载依赖，默认新建 1280×800、1:1 的无持久化空白页，返回 `{page,close}`。由所有者导航到获准页面并绑定，在导航、换主、授权结束时撤销来源；最终 `await close()`。该函数不会寻找已打开的真实桌面窗口。
-- `runJS` 只接收 `pageSource` 原对象，图幅最大 1280×900 且不超过 1,048,576 像素。回调收到 `{pixels,width,height,frame,atMs,remaining,previous,signal}`，`pixels` 为不透明 BGRX 字节，`atMs` 从本次运行开始计，`frame` 从 1 开始。`ms` 是含核对在内的总预算；`tick` 为采样起始最小间隔；`maxAgeMs` 默认 120，范围 10–250。过龄采集在决策前丢弃并计入 `dropped`；决定派发或确认时已过龄则终止。回调应及时返回，停发不能强制抢占同步 JS。
+- `runJS` 只接收 `pageSource` 原对象，图幅最大 1280×900 且不超过 1,048,576 像素。回调收到 `{pixels,width,height,frame,atMs,remaining,previous,signal}`。`pixels` 为不透明 BGRX 字节，`atMs` 从本次运行开始计，`frame` 从 1 开始。`tick` 为两次取图起点的最小间隔，丢弃旧图也要等到下一个采样时刻。`maxAgeMs` 默认 120，范围 10–250；它限制画面到决策和按下时的新鲜度，不限制已经按下的时长。过龄采集在决策前丢弃并计入 `dropped`；过期决定不派发。回调应及时返回，停发不能强制抢占同步 JS。
+- `ms` 是从开始核对到允许触发新动作的时间。未声明长按时，仍是总时限。声明了长按时，审核计划 `plan.triggerMs` 等于传入的 `ms`，`plan.ms` 是包含最后一次长按和回读的总预算（最多 30 分钟）。原来按 `plan.ms` 精确匹配的集成，应分别核对触发时间和可接受的总时限。收尾阶段 `remaining` 为 0，只允许核对已触发的动作，不能再发一次点击。
+- 例如 `ms:700`、`hold:500`，等到第 400 毫秒才触发时，仍会按住 500 毫秒再读新画面。手动停止、撤销和页面授权期限优先。若授权或总时限已不足以按完，返回 `hold-budget`，未按下鼠标；光标已移动时 `pending` 仍为真，须核对原页面。普通点击不受长按余量检查影响。
 - 需要输入时，所有者在 `pageSource` 明确提供 `gestures`、`limit` 和按真实授权核对的 `approve`。`runJS` 另传 `limit` 与 `effects`，例如 `[{action:"tap",region:[100,100,300,300],hold:70}]`。所有者逐项审核 `kind:"javascript"`、来源、动作、次数、区域和时限；区域为相对取景的千分框，动作 `x,y` 为取景内的**整数像素**。只允许 `move` 和 `tap`，按住时间须匹配，移动不可按住。
 - `step` 可同步或异步，返回空值继续观察、`{done:true}` 结束，或返回 `{action:"tap",x,y,hold:70}`。有 `previous` 时应先从新图核实结果，未看到就继续观察，确认后返回 `{ack:true}`，可同帧合并下一动作或 `done:true`。不允许跳过回读再次派发。`applied` 表示通道送达，`seen` 是回调报告的反馈，不代表业务成功。返回最近 32 个动作摘要与耗时分布，不保存图片。
 - 与原 `run` 共用页面互斥、停止和未决锁。遇到 `pending:true`，先核对原页面，确认后由所有者调用同一运行器的 `runner.reviewed(reviewId)`。不能自动重试。

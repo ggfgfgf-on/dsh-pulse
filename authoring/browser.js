@@ -123,7 +123,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
         valid(active);grant=active;attempt=undefined;highest=0;approved=request.limit;rights=grants;return true
       }finally{reviewing=false}
     },
-    async input({key,x,y,gesture,hold,expires,paired=false,choiceChecked=false,focus},active){
+    async input({key,x,y,gesture,hold,expires,finishBy=Infinity,paired=false,choiceChecked=false,focus},active){
       valid(active)
       const held=Number.isInteger(hold)&&hold>=0&&hold<=1500
       if(paired&&(!pairedReview||!focus||gesture!=="tap"||hold!==0))throw Error("pair-scope")
@@ -139,8 +139,13 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       busy=true;approved--;consumed++
       attempt=serial[1];highest=Number(serial[2])
       try{
-        await page.mouse.move(x,y);valid(active);if(performance.now()>=expires)throw Error("stale")
+        await page.mouse.move(x,y);valid(active)
+        const now=performance.now()
+        if(now>=expires)throw Error("stale")
         if(gesture==="tap"){
+          // Travel may consume the last permitted milliseconds. The frame must
+          // be fresh at mouse-down, not for the entire duration of the hold.
+          if(hold&&now+hold>=Math.min(finishBy,deadline??Infinity))return {key,applied:false,reason:"hold-budget"}
           try{
             await page.mouse.down();valid(active)
             if(hold){
