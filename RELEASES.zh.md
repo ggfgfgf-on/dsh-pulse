@@ -1,29 +1,18 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.3.0 RC3 · Windows x64（预发布）
+## Pulse 0.3.0 · Windows x64 正式版
 
-[下载离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/dsh-pulse-0.3.0-rc.3-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/dsh-pulse-0.3.0-rc.3-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.3)
+[下载离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0)
 
-RC3 直接内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。
+本版内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。 可用 `/pulse story wide continuous` 连续记录所选窗口，分页回看，`/pulse story finish` 收尾。
 
-安装后用 `/pulse version` 核对 `0.3.0-rc.3`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+安装后用 `/pulse version` 核对 `0.3.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
 
-## 0.3.0 正式版计划
+## 0.3.0 实测与边界
 
-候选期重点是核实真实任务结果、安装与恢复，优先修复影响数据正确性和停止行为的问题。正式版 `0.3.0` 将在证据复核后另行发布。
+本版包含窗口连续分镜、本机条件执行、桌面权限设置和 JavaScript SDK。采用 [Pulse 许可 2.1](LICENSE)。从候选版升级请保留旧目录，核对未完成任务后再切换。
 
-**稳定性判断：** 现有回归、输入撤销、超时停发和隔离重启结果足以支持下一步试用。本次不安排工作进程或宿主的 72 小时连续测试，未验证无人值守长时间运行。
-
-| 顺序 | 任务 | 核对依据与状态 |
-| --- | --- | --- |
-| 1. 核对基线 | 锁定安装包、依赖与源代码；验证原有指令和 JavaScript 回调共存。 | B143 已做本机验证，见下方记录。 |
-| 2. 小范围试用 | 网页表单保存后重开、工作表修改后另读、跨窗口传值、同名对象消歧、操作中停止后核对原状态。 | B143 基线在本机隔离环境下 5/5 通过；使用合成业务数据，计入正式对照的任务数为 0。 |
-| 3. 正式验收 | 在同一候选版本上完成至少 30 个独立任务及同编号对照；补齐干净机器安装、升级、迁移、回退、重启恢复、并行任务归属。 | 待做。符合相同协议且证据齐全的试用任务可计入；不拿自动化夹具、重复运行或单站分数充当独立样本。 |
-| 4. 正式版复核 | 核对候选版本的实测记录、遗漏项和已知限制，复查改动，锁定最终编号与提交，重建离线包，复核清单、摘要和回退路径。 | 通过人工复核后再打标签、上传包并更新下载链接。 |
-
-**B143 本机证据。** [基线源码](https://github.com/ggfgfgf-on/dsh-pulse/commit/5cfd98b5e3d6b80e118f17ff0504e16966e0ccbc)对应的离线包有 1,537 个文件，打包后 517 项测试通过。隔离 Cordis 宿主注册 10 项工具；在无项目依赖的目录用 SDK 运行 Edge 本地页并由原指令复核结果。用公开 B141 建立一条合成技能，B143 读取、重启再读、回退 B141 后运行结果一致。该案例只验证这一条数据路径，不能代替全新电脑和真实数据迁移。
-
-正式验收按[现场与部署记录](VERIFY.zh.md#正式版验收范围)复核：错对象、错窗口、重复写入、误报完成、停止后派发五项均须为零。首反馈、局部正确回执、停止三项 P95 上限分别为 100、50、50 毫秒。未测项不按通过计算。
+在 Windows 11 x64、DSH 0.3.0-rc.2 和 Node.js 24.19.0 下，已实测同机隔离安装、升级、重启、回退与恢复。两个工作区的同名技能各自保留，实际结果分别核对。具体范围见[验证说明](#验证范围)。
 
 ## 本地 JavaScript SDK
 
@@ -54,12 +43,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/dsh-pulse-0.3.0-rc.3-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.3.0-rc.3`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.3.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-rc.3-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -74,7 +63,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-rc.3-windows-x64.
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.3.0-rc.3-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.3.0-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录
@@ -90,6 +79,6 @@ python -B $script --check --base $base --package $zip --sha256 $sha
 
 这些试用没有覆盖任意桌面应用，也不构成延迟分位数或现场成功率。RC1 自身验证记录及安装包摘要见 [RC1 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.1)。
 
-真实桌面与跨应用任务、并行归属、用户数据迁移、回退和重启恢复仍需现场证据。麦克风、语音打断和可选 GPU 设备仅按实际验证范围说明。详见[验收口径](VERIFY.zh.md#正式版验收范围)。
+其他应用、并行交接、真实用户数据迁移、麦克风、语音打断和可选 GPU 设备仅按实际验证范围说明。详见[验收口径](VERIFY.zh.md#正式版验收范围)。
 
 各发布包以随附许可及另行授权为准：[RC3 随附许可 2.0](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.0-rc.3/LICENSE) · [本源码树的使用许可](LICENSE) · [社区复用、署名与商业授权](COMMERCIAL.md) · [第三方声明](THIRD_PARTY_NOTICES.md)。

@@ -1,10 +1,10 @@
 # Pulse for Windows
 
-**0.3.0 RC3 · Windows x64。安装一次 Pulse，打开 DSH 网页的「设置 → 屏幕共享」即可选权限。** 无需另装桌面插件。新装默认为关闭。
+**0.3.0 正式版 · Windows x64。安装一次 Pulse，打开 DSH 网页的「设置 → 屏幕共享」即可选权限。** 无需另装桌面插件。新装默认为关闭。
 
 - **常用桌面工具**：关闭、仅共享、共享 + 操控、完整接管四档对当前配置的所有会话生效。选好后重启保留，模型按需截图和操作，不逐次弹窗。`/dsh-screen` 查当前档位，`/dsh-screen off` 关闭。
 - **临时共享**：只想让本次会话看到几个窗口时，先关闭常用桌面工具，再用 `/pulse screen` 勾选 1–6 个窗口。此处的「全部屏幕」仍是临时只读，独立于四档设置。
-- **窗口分镜（源码新增）**：`/pulse servo` 选窗预览。`/pulse story` 快速回看，`/pulse story wide continuous` 边看边分页，`/pulse story finish` 收尾。支持[按时间回看与单格放大](GUIDE.zh.md#窗口分镜连续观察与按时间回看)。
+- **窗口分镜**：`/pulse servo` 选窗预览。`/pulse story` 快速回看，`/pulse story wide continuous` 边看边分页，`/pulse story finish` 收尾。支持[按时间回看与单格放大](GUIDE.zh.md#窗口分镜连续观察与按时间回看)。
 - `/pulse dependencies` 查运行条件和桌面工具来源，`/pulse compatibility` 查工具声明。已有独立屏幕扩展的环境优先沿用原入口。[完整说明](GUIDE.zh.md#范围与依赖)
 
 **个人使用、企业及其他组织内部办公免费，可批量部署。** 员工可以用 Pulse 处理公司业务，也可以向客户交付收费的报表、文档等独立工作成果。无需购买席位或申请激活。
@@ -13,19 +13,19 @@
 
 **请按代码来源确认许可。** 本源码树适用[源码可用许可 2.1](LICENSE)，保留商业限制。已发布的 [RC3 安装包随附许可 2.0](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.0-rc.3/LICENSE)，不自动获得 2.1 的社区复用权。参见[使用示例与署名模板](COMMERCIAL.md)。
 
-**0.3.0 RC3 是 Windows x64 候选版。** 包含[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)，可通过 `pulse_program` 的 `sdk` 动作查询当前安装实例的入口。程序在调用方的 Node 进程执行，可与原有指令程序共享页面互斥、停止和回执处理。另见[环境规划与内存闭环](MULTIMODAL.zh.md)。
+**0.3.0 正式版支持 Windows x64。** 包含[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)，可通过 `pulse_program` 的 `sdk` 动作查询当前安装实例的入口。程序在调用方的 Node 进程执行，可与原有指令程序共享页面互斥、停止和回执处理。另见[环境规划与内存闭环](MULTIMODAL.zh.md)。
 
-基线已通过五项本机试用，真实任务对照与部署恢复仍待核验。详见[0.3.0 正式版计划](RELEASES.zh.md#030-正式版计划)。
+[首次安装](RELEASES.zh.md#第一次安装) · [从旧版升级](RELEASES.zh.md#升级与回退) · [桌面权限](SECURITY.md)
 
-[下载 RC3 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0-rc.3/dsh-pulse-0.3.0-rc.3-windows-x64.zip) · [预发布与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.3) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 正式版 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64.zip) · [发布说明与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 **检查工具兼容性**：输入 `/pulse compatibility` 查看本版参数声明是否通过本机检查。若模型尚未回复就拒绝请求，可用它定位工具和字段。无需打开窗口或发送模型请求。
 
-**第一次使用 RC3 下载包**：将完整包解压到独立目录，在 DSH「插件 → 添加插件」选择里面的 `dsh-pulse`，用 `/pulse version` 核对 `0.3.0-rc.3`。输入 `/pulse`，在自己的测试窗口先点「仅预览所选窗口」。已有旧版请先看[切换步骤](RELEASES.zh.md#升级与回退)。
+**第一次使用 正式版 下载包**：将完整包解压到独立目录，在 DSH「插件 → 添加插件」选择里面的 `dsh-pulse`，用 `/pulse version` 核对 `0.3.0`。输入 `/pulse`，在自己的测试窗口先点「仅预览所选窗口」。已有旧版请先看[切换步骤](RELEASES.zh.md#升级与回退)。
 
 想先看计划再执行？可以说：“先判断是否已完成，把每个状态下要做的动作和反馈列成草稿，先不要操作。”参见[从画面生成受限程序](GUIDE.zh.md#从画面生成受限程序)。
 
-[多模态与非屏幕环境](MULTIMODAL.zh.md)支持按来源核对文字、亮度格与声音特征，非屏幕设备只读，仿真仅限内存。可指定独立窗口采集进程，用同行标识复核目标，并按段核对跨应用结果。原生窗口效果需在目标应用中实测。任务中断后，先看[停在哪一段、如何核对](GUIDE.zh.md#任务停下后怎么处理)。未确认的输入不能靠重发来验证。现场短测范围与正式版还缺的证据见[发布说明](RELEASES.zh.md#验证范围)。
+[多模态与非屏幕环境](MULTIMODAL.zh.md)支持按来源核对文字、亮度格与声音特征，非屏幕设备只读，仿真仅限内存。可指定独立窗口采集进程，用同行标识复核目标，并按段核对跨应用结果。原生窗口效果需在目标应用中实测。任务中断后，先看[停在哪一段、如何核对](GUIDE.zh.md#任务停下后怎么处理)。未确认的输入不能靠重发来验证。实测范围与限制见[发布说明](RELEASES.zh.md#验证范围)。
 
 **按结果推进。** 可以说：“先看是否已经完成；如果未完成，只在看清当前是哪一步时执行已确认的操作。两个窗口的标志不一致就停。”模型可用多个候选区域处理布局差异，按状态选择已核对的分支。每个分支最多执行一次。[目标、纠错与交接](GUIDE.zh.md#按状态推进任务)
 
@@ -93,7 +93,7 @@
 
 需要 Windows x64、交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或以上以及兼容 DSH。验证环境为 DSH 0.3.0-rc.2、Node 24。中文语音另需系统 zh-CN 桌面语音引擎；跟踪外部窗口里的复杂图案需要能通过 `python -I` 导入 NumPy 和 OpenCV。
 
-1. 从 [RC3 预发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.3) 下载 `dsh-pulse-0.3.0-rc.3-windows-x64.zip`，对照随包的 SHA-256 后完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎。GitHub 自动生成的 Source code 包需要自行安装依赖。
+1. 从 [0.3.0 正式发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0) 下载 `dsh-pulse-0.3.0-windows-x64.zip`，对照随包的 SHA-256 后完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎。GitHub 自动生成的 Source code 包需要自行安装依赖。
 2. 在 DSH 的“插件 → 添加插件”中选择包含 `package.json` 的解压目录。使用本地链接期间保留该目录。
 3. 输入 `/pulse`。先选一个自己的测试窗口，点“仅预览所选窗口”。预览不需要 Python。安装视觉依赖后再尝试复杂图案跟踪。
 
@@ -137,7 +137,7 @@
 
 ## 预览版范围
 
-仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；RC3 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
+仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；正式版 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
 
 运行 `node experiments/reproduce.mjs` 可在本机用合成数据重建两套参数、核实数值夹具。参见[实验资料清单和复现方式](experiments/README.md)。
 
