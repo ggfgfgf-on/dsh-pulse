@@ -9,7 +9,7 @@ using Map = System.Collections.Generic.Dictionary<string,object>;
 sealed partial class ProgramMachine {
     internal sealed class Input {
         internal string Gesture,Zone,To,Focus;internal Rectangle Box,End,Observed;internal CanvasPixels Image;
-        internal int Hold;internal Action<Func<bool>> WhileHeld;
+        internal int Hold;internal Action ArmHold;internal Action<Func<bool>> WhileHeld;
         internal int? ChoiceReviewStart;
     }
     internal Func<CanvasPixels> Capture;
@@ -277,12 +277,19 @@ sealed partial class ProgramMachine {
         }
         int hold=n.Pulse==null?n.Hold:(int)Math.Round(Math.Max(n.MinHold,Math.Min(n.Hold,Finite(n.Pulse()))));
         var input=new Input{Image=image,Focus=n.Focus,Gesture=n.Name,Zone=n.Other,To=n.Dest,Box=box,Observed=observed,Hold=hold,End=n.Dest==null?Rectangle.Empty:Zones[n.Dest]};
-        if(hold>0)input.WhileHeld=valid=>{
-            int end=Now+hold;while(Now<end){
-                Test();Need(valid(),"hold-lost");
-                Wait(Math.Min(6,Math.Max(1,end-Now)));
-            }
-        };
+        if(hold>0){
+            int releaseAt=-1;
+            // A driver reply is evidence, not the start of the press. A chord
+            // arms again at its last key, when the whole chord takes effect.
+            input.ArmHold=()=>releaseAt=Now+hold;
+            input.WhileHeld=valid=>{
+                Need(releaseAt>=0,"not-sent");
+                while(Now<releaseAt){
+                    Test();Need(valid(),"hold-lost");
+                    Wait(Math.Min(6,Math.Max(1,releaseAt-Now)));
+                }
+            };
+        }
         pre.Clear();foreach(string name in probes.Keys)pre[name]=Value(name);
         Need(probes[ack.Name].Kind=="diff"?ack.Expected==1:pre[ack.Name]!=ack.Expected,"no-transition");
         Action fresh=()=>{Test();CheckLinkAge();Need(routeUntil==0||Now<routeUntil,"route-timeout");Need(recoveryUntil==0||Now<recoveryUntil,"reacquire-timeout");Need(Now-step<=Math.Min(320,Gap)&&image.Age<=320,"stale");};
@@ -292,6 +299,7 @@ sealed partial class ProgramMachine {
             if(goals.Count>0)NoteGoalBaseline(true);
             MarkRoute(input);NoteControl(n,input);
             if(trail.Count==12)trail.Dequeue();trail.Enqueue(n.Name+"@"+n.Other+":"+Now);
+            if(input.ArmHold!=null)input.ArmHold();
         });
         Need(Sent==issued+1,"not-sent");responseDelivery=Now-actionAt;delivery.Note(responseDelivery);Test();
     }

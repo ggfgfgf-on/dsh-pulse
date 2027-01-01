@@ -360,3 +360,61 @@ test("a new binding cannot bypass an unanswered input after the driver has retur
     assert.equal(after.attempted,0);assert.equal(after.reason,"complete")
   }finally{source.close();await other.close()}
 })
+
+for(const hold of [0,105,960])test(`release is independent of down reply for hold=${hold}`,{timeout:2700},async t=>{
+  const {page,runner,opts,calls}=fixture(t)
+  // The receiver acknowledges down only AFTER up. Waiting for down before
+  // scheduling the release would deadlock or substitute the driver timeout.
+  const down=Promise.withResolvers();let at,elapsed
+  page.mouse.down=()=>{at=performance.now();calls.push("down");return down.promise}
+  page.mouse.up=()=>{elapsed=performance.now()-at;calls.push("up");down.resolve()}
+  const r=await runner.runJS({...opts,effects:[{...opts.effects[0],hold}],
+    step:({previous})=>previous?{ack:true,done:true}:{...tap,hold}})
+  assert.equal(r.reason,"complete");assert.equal(r.seen,1)
+  assert.deepEqual(calls,[[18,20],"down","up"])
+  assert.ok(elapsed>=hold-1&&elapsed<hold+140,`hold ${hold}, receiver ${elapsed}`)
+  assert.deepEqual([r.tail[0].delivery.press,r.tail[0].delivery.release],["confirmed","confirmed"])
+})
+
+test("a lost or rejected press reply cannot replace hold time or unlock a new attempt",{timeout:2400},async t=>{
+  for(const failure of ["lost","rejected","thrown"]){
+    const {page,runner,opts,calls}=fixture(t),down=Promise.withResolvers(),hold=120
+    let at,elapsed
+    page.mouse.down=()=>{
+      calls.push("down");at=performance.now()
+      if(failure==="thrown")throw Error("after dispatch")
+      if(failure==="rejected")down.reject(Error("reply lost"))
+      return down.promise
+    }
+    page.mouse.up=()=>{elapsed=performance.now()-at;calls.push("up")}
+    const r=await runner.runJS({...opts,effects:[{...opts.effects[0],hold}],step:()=>({...tap,hold})})
+    assert.deepEqual([r.pending,r.seen,r.attempted],[true,0,1])
+    assert.equal(r.tail[0].delivery.press,"unconfirmed");assert.equal(r.tail[0].delivery.release,"confirmed")
+    assert.ok(elapsed>=hold-1&&elapsed<hold+175,String(elapsed))
+    if(failure==="lost"){
+      assert.equal(runner.reviewed(r.reviewId),false);down.resolve();await new Promise(setImmediate)
+      assert.equal(r.tail[0].delivery.press,"unconfirmed")
+    }
+    await assert.rejects(runner.runJS({...opts,step:()=>tap}),/original review/)
+    assert.equal(runner.reviewed(r.reviewId),true);assert.deepEqual(calls,[[18,20],"down","up"])
+  }
+})
+
+test("explicit refusal before release produces no orphan event",async t=>{
+  for(const hold of [0,140]){
+    const {runner,opts,calls,page}=fixture(t)
+    page.mouse.down=hold?async()=>{await delay(25);return false}:()=>false
+    const r=await runner.runJS({...opts,effects:[{...opts.effects[0],hold}],step:()=>({...tap,hold})})
+    assert.equal(r.reason,"not-sent");assert.equal(r.applied,0)
+    assert.deepEqual([r.tail[0].delivery.press,r.tail[0].delivery.release],["not-sent","not-needed"])
+    assert.deepEqual(calls,[[18,20]])
+  }
+})
+
+test("negative release response never counts as a confirmed click",async t=>{
+  const {run,page,runner}=fixture(t)
+  page.mouse.up=async()=>false
+  const r=await run(()=>tap)
+  assert.equal(r.tail[0].delivery.release,"unconfirmed");assert.equal(r.pending,true)
+  assert.equal(runner.reviewed(r.reviewId),false)
+})

@@ -117,7 +117,7 @@ export async function runController(source,valid,life,step,raw,gate){
         const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy,feedbackUntil:nextCapture},execution)
         if(receipt?.delivery)previous.delivery=receipt.delivery
         if(execution.aborted)return finish(stopped())
-        if(receipt?.key===key&&["hold-budget","driver-timeout"].includes(receipt.reason))return finish(receipt.reason)
+        if(receipt?.key===key&&["hold-budget","driver-timeout","not-sent"].includes(receipt.reason))return finish(receipt.reason)
         if(receipt?.key!==key||receipt.applied!==true)return finish("input-uncertain")
         previous.applied=true;applied++
         if(receipt.feedback?.conflict)return finish("feedback-conflict")

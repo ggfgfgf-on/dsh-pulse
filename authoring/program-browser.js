@@ -309,7 +309,12 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
     pendingIO=sendInput(p,{x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,finishBy:until,feedbackUntil:lastEvidenceAt+programBudget(entry.program).tick,expires:Math.min(startBy,until-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active)
     const receipt=await pendingIO;pendingIO=null
     if(ended)return
-    if(receipt?.key===key&&receipt.reason==="driver-timeout")throw Error("driver-timeout")
+    if(receipt?.key===key){
+      const state=receipt.delivery
+      if(["confirmed","not-sent","unconfirmed"].includes(state?.press))timing.press=state.press
+      if(["confirmed","not-needed","unconfirmed"].includes(state?.release))timing.release=state.release
+      if(["not-sent","driver-timeout"].includes(receipt.reason))throw Error(receipt.reason)
+    }
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()
     fail(receipt?.key===key&&receipt.applied===true,"transport-unknown")
     if(receipt.feedback?.conflict)throw Error("feedback-conflict")

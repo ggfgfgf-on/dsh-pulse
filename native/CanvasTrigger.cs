@@ -314,7 +314,7 @@ sealed partial class Surface {
                 throw new ArgumentException("不支持此画面动作。");
         }
     }
-    internal void SignalInput(CanvasPixels frame,Rectangle box,IntPtr expected,string gesture,CanvasDrag drag,CanvasSignal signal,Func<bool> live,Action started,Action pressed=null){
+    internal void SignalInput(CanvasPixels frame,Rectangle box,IntPtr expected,string gesture,CanvasDrag drag,CanvasSignal signal,Func<bool> live,Action started,Action pressed=null,int holdMs=0){
         InputLabel(gesture);
         if(SystemAction(gesture)||gesture=="followTap")throw new InvalidOperationException("请核对输入方式。");
         if(gesture=="choice")throw new InvalidOperationException("缺少唯一可执行的分支。");
@@ -366,10 +366,12 @@ sealed partial class Surface {
         if(pressed!=null&&up==0)throw new InvalidOperationException("滚轮不支持按住。");
         started();
         try{
-            uint timeout=pressed==null?650u:90u;
-            if(CanvasMessage(child,down,flags,position,0x22,timeout,out reply)==IntPtr.Zero)
-                throw new InvalidOperationException("窗口未及时响应，请核对原号。");
+            uint timeout=pressed==null?650u:(uint)Math.Min(90,Math.Max(1,holdMs));
+            bool confirmed=CanvasMessage(child,down,flags,position,0x22,timeout,out reply)!=IntPtr.Zero;
+            // A timed-out window procedure may already own the press. Its reply
+            // cannot extend or shorten the hold. WhileHeld still checks stop and ownership.
             if(pressed!=null)pressed();
+            if(!confirmed)throw new InvalidOperationException("窗口未及时响应，请核对原号。");
         }finally{
             // A cancelled wait still owes the original child its key/button up.
             if(up!=0&&(GetWindowThreadProcessId(child,out owner)!=thread||owner!=pid||RootOf(child,2)!=hwnd||

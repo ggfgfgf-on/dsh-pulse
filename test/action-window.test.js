@@ -21,6 +21,7 @@ test("Windows: a committed gesture finishes across the trigger cutoff; hard stop
     const tests=[[program()],[normal],[program("ArrowUp+ArrowLeft+Space")],[program("drag","end")],
       [program("ArrowUp",["pulse",350,20,380])],[first,program("Space")],[late],[program()],[program()],[program()]]
     const cases=tests.map((programs,i)=>({programs,mode:["stop","lost","missing"][i-7]??"normal"}))
+  cases.push({programs:[program("Space")],mode:"late-reply"})
     const {exe,clear}=await compile("--action-window-check")
     try{
       const output=JSON.parse(execFileSync(exe,{input:JSON.stringify(cases),encoding:"utf8",windowsHide:true,timeout:12500}))
@@ -38,6 +39,8 @@ test("Windows: a committed gesture finishes across the trigger cutoff; hard stop
         assert.ok(r.releases[0]<300,JSON.stringify(r))
       }
       assert.equal(output[9].reason,"feedback-timeout");assert.equal(output[9].pending,true)
+    assert.equal(output[10].reason,"complete")
+    assert.ok(output[10].releases[0]>=345&&output[10].releases[0]<520,JSON.stringify(output[10]))
     }finally{await clear()}
   })
 

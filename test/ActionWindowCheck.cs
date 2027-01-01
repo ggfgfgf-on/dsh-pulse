@@ -28,6 +28,7 @@ static class ActionWindowCheck {
                     return live && (mode!="lost" || t.ElapsedMilliseconds<75);
                 };
                 try{
+                    if(mode=="late-reply")Thread.Sleep(215);
                     if(action.WhileHeld!=null)action.WhileHeld(owner);
                     else if(action.Gesture=="drag")Thread.Sleep(365);
                 }finally{releases.Add(t.ElapsedMilliseconds);}

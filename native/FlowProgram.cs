@@ -29,7 +29,7 @@ sealed partial class Surface {
             if(owner!=pid||thread==0||input.WhileHeld==null)throw new OperationCanceledException();
             hold=()=>input.WhileHeld(()=>live()&&SameInput(expected,thread,input.Gesture,true));
         }
-        SignalInput(input.Image,input.Box,expected,input.Gesture,drag,null,live,mark,hold);
+        SignalInput(input.Image,input.Box,expected,input.Gesture,drag,null,live,mark,hold,input.Hold);
     }
 }
 

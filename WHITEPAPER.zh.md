@@ -1,6 +1,6 @@
 # Pulse 实时自动化白皮书 · 第 87 版公开整理
 
-**对应版本：0.3.2（Windows x64，正式版）** · [安装与升级](RELEASES.zh.md) · [实施进度](PROGRESS.zh.md) · [正式版下载](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.2)
+**对应版本：0.3.3（Windows x64，正式版）** · [安装与升级](RELEASES.zh.md) · [实施进度](PROGRESS.zh.md) · [正式版下载](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.3)
 
 本版保留原方案的 20 项目标、顺序和优先级，以实现范围和可核验证据标注进度。各项是持续目标，不按文件数估算完成率。公开版省略本机环境、会话、原始截图和内部试验目录。
 

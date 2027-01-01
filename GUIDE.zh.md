@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.3.2 正式版
+# Pulse 使用说明 · 0.3.3 正式版
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.3.2` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.3.3` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -1137,7 +1137,11 @@ try {
 
 `browserRunner()` 的 `pause()` 暂停新的决策，`resume()` 只在本次执行仍有效时继续。`status()` 返回 `phase` 和 `pauseRequested`。按下后请求暂停会先完成松开和回读，恢复须读新帧。暂停不延长触发时限、页面租期或交接有效期；原生程序已有不可重算的旧输入请求时会返回 `pause-recheck`，须重新核对。`stop()` 立即中断，`close()` 同时关闭运行器。
 
-`pageSource` 对指针移动、按下和松开分别限制驱动等待（单次最长 800 ms，受画面有效期、已批总时限等约束）；停止时已发的松开最多再等约 120 ms。`pending` 只按原号核对，不随回包超时消失。`tail[].delivery.release` 为 `unconfirmed` 时没有松开确认；`confirmed` 仅表示驱动返回。通道还未排空时 `reviewed` 返回 `false`。松开明确失败的页面停止接收新输入，须由所有者检查原目标。
+**按下和松开分开核对。** `pageSource` 在派发按下时启动独立单调时钟。`hold:0` 立即发出松开，长按到时只发一次松开。按下回包迟到、丢失或异步报错不延长或缩短这段时间。明确停止、撤权、目标失效或总时限到达会提前结束。按下和松开按同一页面通道有序提交，驱动须按顺序投递，不能等待前一条业务回执才接收下一条。
+
+浏览器移动或松开的驱动等待最多 800 ms，还受相应有效期限制；发出松开后并行等按下回包最多约 120 ms，停止时松开确认也最多再等约 120 ms。`runJS` 的 `tail[].delivery` 与声明式 `transport.inputTail[]` 各自列出 `press`、`release`。`confirmed` 是对应驱动回复，`unconfirmed` 是送达情况未明；两者都不替代业务检查。
+
+标准 Playwright 驱动按原有 API 使用。受信适配器仅在能够保证从未派发且之后也不会派发时，才可由 `mouse.down()` 明确返回 `false`。松开前收到这种拒绝时为 `not-sent / not-needed`，不发松开；先前的移动仍要核对。超时或抛异常不能证明未送达，仍须按期尝试一次松开。下游若丢掉按下却接受松开，可能只收到一个松开事件。`pending` 须按原号核对；通道未排空时 `reviewed` 返回 `false`。松开明确失败的页面停止接收新输入。
 
 **可选应用接口（受信的本地集成）。** 在 `pageSource` 传 `feedback:{value,listen,read}`。`value` 是 1–40 位字母、数字、下划线或短横线。`listen({key,gesture,signal},notify)` 同步订阅原应用日志，随 `signal` 撤销清理。应用必须能把事件关联到本次 `key`，在移动或抬起指令发出后，向 `notify` 传 `{key,revision,value}`。`read({signal})` 独立读取已提交状态，返回同形记录，修订号须为递增的安全正整数。不能把点击事件、旧日志或收到的通知原样转发当作独立读回。
 

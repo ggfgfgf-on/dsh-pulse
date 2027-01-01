@@ -20,8 +20,16 @@ sealed partial class Surface {
             for(int i=0;i<keys.Length;i++){
                 if(input.Image.Age>320||!valid()||SignalTarget(input.Image,input.Box)!=expected||!valid())throw new OperationCanceledException();
                 if(i==0)mark();
+                bool last=i==keys.Length-1;
+                if(last)input.ArmHold();
                 owed++;
-                if(CanvasMessage(expected,0x100,new IntPtr(keys[i]),new IntPtr(signatures[i]),0x22,75,out reply)==IntPtr.Zero)throw new OperationCanceledException();
+                uint timeout=last?(uint)Math.Min(input.Hold,75):75u;
+                if(CanvasMessage(expected,0x100,new IntPtr(keys[i]),new IntPtr(signatures[i]),0x22,timeout,out reply)==IntPtr.Zero){
+                    // Do not add any more keys after a missing acknowledgement.
+                    // Only a fully issued chord owes the remaining hold time.
+                    if(last)input.WhileHeld(valid);
+                    throw new OperationCanceledException();
+                }
             }
             input.WhileHeld(valid);
         }finally{
