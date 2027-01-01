@@ -1,4 +1,7 @@
 import {runController} from "./browser-controller.js"
+import {driverBusy,deliverGesture} from "./browser-gesture.js"
+import {actionWindow,sourcePages,lockReview,unlockReview,pendingReview,sendingInput} from "./action-window.js"
+import {bindFeedback} from "./app-feedback.js"
 import {PixelCompiler} from "../bridge.js"
 import {viewportPng} from "./viewport-png.js"
 export {sharedPixels,publishPixels,pairedPublisher} from "./program-shared.js"
@@ -11,12 +14,12 @@ import {yieldSuffix} from "./program-outcomes.js"
 import {stageLedger} from "./program-recovery.js"
 import {cadenceCoach} from "./program-cadence.js"
 
-const sourcePages=new WeakMap(),sourceChecks=new WeakMap(),runningPages=new WeakSet(),regionReads=new WeakMap()
+const sourceChecks=new WeakMap(),runningPages=new WeakSet(),regionReads=new WeakMap()
 const timingSources=new WeakMap()
 
 // Bind a caller-owned page to a fixed viewport region. A browser integration
 // supplies its own approval and lifetime. Only screen pixels enter the machine.
-export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,subscribe,lookahead=true,pairedReview=false,choiceReview=false,streamReview=false,leaseMs,calibrationImages=8,allowStreamTiming=false,fastPng=false,sharedRead=false}={}){
+export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,feedback,subscribe,lookahead=true,pairedReview=false,choiceReview=false,streamReview=false,leaseMs,calibrationImages=8,allowStreamTiming=false,fastPng=false,sharedRead=false}={}){
   const rect=clipOf(clip),viewport=page.viewportSize()
   if(typeof choiceReview!=="boolean"||choiceReview&&(!lookahead||subscribe||sharedRead||!limit))throw Error("choice-review-scope")
   const adaptive=fastPng==="auto"
@@ -40,6 +43,8 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
   // Retain one high-water mark per attempt, never a growing per-frame log.
   let attempt,highest=0,reviewing=false,grant
   let consumed=0,busy=false,approved=0,rights=[]
+  const journal=bindFeedback(feedback)
+  let appAck=false
   function valid(active){
     active.throwIfAborted();life.throwIfAborted();const v=page.viewportSize()
     if(deadline!==undefined&&performance.now()>=deadline||page.isClosed()||v?.width!==viewport.width||v?.height!==viewport.height||check()!==true){detach();throw Error("page-changed")}
@@ -94,7 +99,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     }
   }
   const buttons=Object.freeze([...new Set(gestures)])
-  const source=Object.freeze({clip:rect,latest:lookahead&&!subscribe&&!sharedRead,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,choiceReview,streamReview,lookahead:lookahead&&!subscribe&&!sharedRead,
+  const source=Object.freeze({clip:rect,appSignal:journal?.value,latest:lookahead&&!subscribe&&!sharedRead,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,choiceReview,streamReview,lookahead:lookahead&&!subscribe&&!sharedRead,
     sharedRead,pngStats:()=>adaptive?{...fast.stats(),mode,baselineMs:baseline,trialMs,reason}:fast?.stats()??null,
     subscribe:subscribe?(push,active)=>{
       valid(active)
@@ -114,23 +119,24 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     },
     async review(request,active){
       valid(active)
-      if(busy||reviewing||grant&&!grant.aborted)return false
+      if(busy||reviewing||pendingReview(source)||driverBusy(page)||grant&&!grant.aborted)return false
       reviewing=true;approved=0;rights=[]
       try{
         if(!Number.isSafeInteger(request.limit)||request.limit<0||request.limit>limit-consumed)return false
         const grants=structuredClone(request.stages.flatMap(s=>s.effects))
         if(request.limit&&await approve(structuredClone(request),active)!==true)return false
+        appAck=!!(journal&&request.appAck?.value===journal.value)
         valid(active);grant=active;attempt=undefined;highest=0;approved=request.limit;rights=grants;return true
       }finally{reviewing=false}
     },
-    async input({key,x,y,gesture,hold,expires,finishBy=Infinity,paired=false,choiceChecked=false,focus},active){
+    async input({key,x,y,gesture,hold,expires,finishBy=Infinity,feedbackUntil=0,paired=false,choiceChecked=false,focus},active){
       valid(active)
       const held=Number.isInteger(hold)&&hold>=0&&hold<=1500
       if(paired&&(!pairedReview||!focus||gesture!=="tap"||hold!==0))throw Error("pair-scope")
       if(choiceChecked&&(!choiceReview||paired||focus||gesture!=="tap"||hold!==0))throw Error("choice-review-scope")
       const serial=typeof key==="string"&&/^([0-9a-f-]{36}):([1-9][0-9]{0,9})$/.exec(key)
       const duplicate=!serial||attempt!==undefined&&serial[1]!==attempt||Number(serial[2])<=highest
-      if(!grant||grant.aborted||!held||approved<=0||!buttons.includes(gesture)||busy||duplicate||consumed>=limit||!Number.isFinite(expires)||performance.now()>=expires||
+      if(!grant||grant.aborted||!held||approved<=0||!buttons.includes(gesture)||busy||pendingReview(source)||driverBusy(page)||duplicate||consumed>=limit||!Number.isFinite(expires)||performance.now()>=expires||
         !Number.isInteger(x)||!Number.isInteger(y)||x<rect.x||y<rect.y||x>=rect.x+rect.width||y>=rect.y+rect.height)throw Error("scope")
       if(!rights.some(({action,region:[l,t,r,b],hold:ms,paired:pairOK,choiceReview:choiceOK,focus:expected})=>action===gesture&&hold===ms&&
           (expected??null)===(focus??null)&&(!paired||pairOK)&&(!choiceChecked||choiceOK)&&
@@ -138,26 +144,17 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
           y-rect.y>=Math.floor(t*rect.height/1000)&&y-rect.y<Math.ceil(b*rect.height/1000)))throw Error("out-of-zone")
       busy=true;approved--;consumed++
       attempt=serial[1];highest=Number(serial[2])
+      const live=AbortSignal.any([active,life,grant])
+      const watch=appAck?journal.arm(key,gesture,live):null
       try{
-        await page.mouse.move(x,y);valid(active)
-        const now=performance.now()
-        if(now>=expires)throw Error("stale")
-        if(gesture==="tap"){
-          // Travel may consume the last permitted milliseconds. The frame must
-          // be fresh at mouse-down, not for the entire duration of the hold.
-          if(hold&&now+hold>=Math.min(finishBy,deadline??Infinity))return {key,applied:false,reason:"hold-budget"}
-          try{
-            await page.mouse.down();valid(active)
-            if(hold){
-              await new Promise(resolve=>{
-                let timer;const done=()=>{clearTimeout(timer);active.removeEventListener("abort",done);life.removeEventListener("abort",done);resolve()}
-                active.addEventListener("abort",done,{once:true});life.addEventListener("abort",done,{once:true});timer=setTimeout(done,hold)
-              })
-            }
-          }finally{await page.mouse.up()}
+        const result=await deliverGesture(page,()=>valid(live),live,{key,x,y,gesture,hold,expires,
+          finishBy:Math.min(finishBy,deadline??Infinity),feedback:watch})
+        if(watch&&result.applied){
+          result.feedback=await watch.check(Math.min(feedbackUntil,finishBy,deadline??Infinity))
+          valid(live)
         }
-        valid(active);return {key,applied:true}
-      }finally{busy=false}
+        return result
+      }finally{watch?.close();busy=false}
     }
   })
   if(allowStreamTiming)timingSources.set(source,valid)
@@ -296,12 +293,23 @@ export async function pageStreamTiming(source,{durationMs=1500,signal}={}){
 export function browserRunner(){
   const owners=new WeakMap();let ownerNumber=0
   const compiler=new PixelCompiler(),coach=cadenceCoach();let active,closing=false,outstanding,settled,preparing
+  let gate,ownersPending=[]
+  function remember(result,ports){
+    if(result.pending){
+      outstanding=result.reviewId=crypto.randomUUID()
+      ownersPending=result.pendingSlots?.length?result.pendingSlots.map(i=>ports[i]):ports
+      for(const port of ownersPending)lockReview(port,outstanding)
+    }
+    return result
+  }
   function begin(signal){
     if(active||closing||outstanding||!(signal instanceof AbortSignal))throw Error("Busy or missing signal")
     signal.throwIfAborted()
     settled=Promise.withResolvers()
     const cancel=active=new AbortController()
-    return {cancel,life:AbortSignal.any([signal,cancel.signal])}
+    const life=AbortSignal.any([signal,cancel.signal])
+    gate=actionWindow(life)
+    return {cancel,life}
   }
   return {
     async prepare(signal){
@@ -313,13 +321,13 @@ export function browserRunner(){
     clearHistory(){coach.clear()},
     async runJS({source,signal,step,...options}){
       const page=sourcePages.get(source)
-      if(!page||runningPages.has(page))throw Error("Missing pageSource or page already in use")
+      if(pendingReview(source))throw Error("Busy: original review required")
+      if(!page||runningPages.has(page)||driverBusy(page))throw Error("Missing pageSource or page already in use")
       const {cancel,life}=begin(signal)
       runningPages.add(page)
       try{
-        const result=await runController(source,sourceChecks.get(source),life,step,options)
-        if(result.pending)outstanding=result.reviewId=crypto.randomUUID()
-        return result
+        const result=await runController(source,sourceChecks.get(source),life,step,options,gate)
+        return remember(result,[source])
       }finally{cancel.abort();runningPages.delete(page);active=null;settled.resolve()}
     },
     async run({sources,stages,signal,progress,tune=false,zoneCapture=false,framing,delivery}){
@@ -331,7 +339,7 @@ export function browserRunner(){
         const checked=checkPrograms(parts);if(!checked.ok)return checked
         if(!ports.length||ports.length>6||new Set(ports).size!==ports.length)throw Error("Invalid source group")
         const pages=new Set(ports.map(p=>sourcePages.get(p)??p))
-        if([...pages].some(p=>runningPages.has(p)))throw Error("Page already in use")
+        if([...pages].some(p=>runningPages.has(p)||driverBusy(p))||ports.some(sendingInput)||ports.some(pendingReview))throw Error("Page already in use")
         for(const p of pages){runningPages.add(p);held.push(p)}
         const groupSignal=AbortSignal.any([life,...ports.map(p=>p.signal)])
         pageBudget(parts,ports)
@@ -352,7 +360,7 @@ export function browserRunner(){
         bindDelivery(delivery,view?.parts??parts,view?.ports??ports,plan)
         for(const row of plan){groupSignal.throwIfAborted();if(await withLease(groupSignal,()=>ports[row.slot].review(structuredClone(row),groupSignal))!==true)return {reason:"declined",attempted:0,dispatched:false}}
         groupSignal.throwIfAborted();pageBudget(parts,ports)
-        const result=await runStream({parts:view?.parts??parts,ports:view?.ports??ports,delivery,compiler,signal:groupSignal,verify:async s=>s.throwIfAborted(),valid:()=>active===cancel,progress})
+        const result=await runStream({parts:view?.parts??parts,ports:view?.ports??ports,delivery,compiler,signal:groupSignal,verify:async s=>s.throwIfAborted(),valid:()=>active===cancel,progress,gate})
         if(view?.area)result.transport.captureArea=view.area
         if(framing)result.transport.framing=view.choice
         if(binding&&(result.pending||!result.programComplete)){
@@ -380,11 +388,17 @@ export function browserRunner(){
             }
           }
         }
-        if(result.pending)outstanding=result.reviewId=crypto.randomUUID()
-        return result
+        return remember(result,ports)
       }finally{cancel.abort();for(const page of held)runningPages.delete(page);active=null;settled.resolve()}
     },
-    reviewed(id){if(!outstanding||id!==outstanding)return false;outstanding=null;return true},
+    reviewed(id){
+      if(!outstanding||id!==outstanding||ownersPending.some(sendingInput))return false
+      for(const port of ownersPending)unlockReview(port,id)
+      outstanding=null;ownersPending=[];return true
+    },
+    status(){return active?gate.status():{phase:closing?"closed":outstanding?"review-required":"idle",pauseRequested:false}},
+    pause(){return !!active&&gate.pause()},
+    resume(){return !!active&&gate.resume()},
     stop(){active?.abort()},
     async close(){closing=true;active?.abort();coach.clear();await Promise.allSettled([settled?.promise,preparing]);await compiler.close()}
   }

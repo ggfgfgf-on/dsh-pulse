@@ -1,4 +1,5 @@
 import {randomUUID} from "node:crypto"
+import {lockReview,unlockReview,pendingReview,sendingInput} from "./action-window.js"
 import {defaultPageLeaseMs,pageBudget,programNumber} from "./program-budget.js"
 import {clipOf,reviewStreams,runStream,withLease,observationView,bindDelivery} from "./program-browser.js"
 import {pngInfo} from "./program-frames.js"
@@ -25,6 +26,7 @@ export class BrowserPorts {
     const now=performance.now(),expires=provider.expires??now+defaultPageLeaseMs
     if(!Number.isFinite(expires)||expires<=now||expires-now>programNumber)throw Error("Invalid page lease")
     const row={id,provider,signal,workspace:addr.workspaceRoot,clip:clipOf(provider.clip),expires,
+      appSignal:provider.appSignal,
       sharedRead:provider.sharedRead===true,latest:provider.latest===true&&provider.lookahead===true&&!provider.sharedRead&&!provider.subscribe&&typeof provider.captureAhead==="function",
       label:String(provider.label??"Browser").replace(/[\p{Cc}\p{Cf}]/gu,"").slice(0,80),gestures:[...new Set(provider.gestures)],limit:provider.limit,
       pairedReview:provider.pairedReview===true,streamReview:provider.streamReview===true&&!!provider.subscribe,lookahead:provider.lookahead===true,
@@ -40,7 +42,8 @@ export class BrowserPorts {
     rows.set(id,row);this.#ports.set(agent,rows)
     return {id,revoke:row.close,reviewed:attempt=>{
       const run=this.#runs.get(agent)
-      if(!run||run.id!==attempt||run.pending||!run.result?.pending||!run.reviewSources.includes(id))return false
+      if(sendingInput(row)||!run||run.id!==attempt||run.pending||!run.result?.pending||!run.reviewSources.includes(id))return false
+      if(!unlockReview(row,attempt))return false
       run.resolved??=new Set();run.resolved.add(id);return true
     }}
   }
@@ -102,7 +105,7 @@ export class BrowserPorts {
     const ports=[],parts=[],stamp=performance.now()
     for(const entry of a.pages){
       const p=this.#get(ctx,entry.source)
-      if(p.reading||!p.last||entry.frame!==p.last.id||stamp-p.last.time>=60000)throw Error("请用最新 pageFrame 核对每段。")
+      if(pendingReview(p)||sendingInput(p)||p.reading||!p.last||entry.frame!==p.last.id||stamp-p.last.time>=60000)throw Error("请用最新 pageFrame 核对每段。")
       if(!ports.includes(p))ports.push(p)
       parts.push({slot:ports.indexOf(p),program:entry.program,carry:entry.carry??[]})
     }
@@ -143,6 +146,7 @@ export class BrowserPorts {
         // On transport loss without a usable ledger, retain every original owner.
         const slots=r.result?.pendingSlots
         r.reviewSources=!r.result?.pending?[]:slots?.length?slots.map(i=>r.sources[i]):r.sources
+        for(const p of ports)if(r.reviewSources.includes(p.id))lockReview(p,id)
         r.pending=false;for(const p of ports)p.close();life.abort()
       }
     }

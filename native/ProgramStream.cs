@@ -31,9 +31,10 @@ sealed class ProgramStream {
         }
         var full=ReadPicture("live");m.FullRead();return full;
     }
-    void Confirm(){
+    void Confirm(ProgramMachine machine){
         byte[] empty;var reply=pipe.Read(turn,false,out empty);
         object ok;if(!reply.TryGetValue("applied",out ok)||!true.Equals(ok))throw new ProgramMachine.Fault("transport-unknown");
+        machine.EarlyReceipt=reply.TryGetValue("readNow",out ok)&&true.Equals(ok);
     }
     void Send(ProgramMachine.Input command,Action mark){
         var b=command.Box;var p=command.Image.ClientPoint(b.Left+b.Width/2,b.Top+b.Height/2);
@@ -48,7 +49,7 @@ sealed class ProgramStream {
             }else machine.ReviewLive(ReadPicture("confirm"),command);
         }
         mark();pipe.Write(new{kind="input",turn=++turn,index,gesture=command.Gesture,zone=command.Zone,x=p.X,y=p.Y,hold=command.Hold,
-            aligned,choiceReview,signal=command.Focus});Confirm();
+            aligned,choiceReview,signal=command.Focus});Confirm(machine);
     }
     void Work(){
         pipe.Write(new{kind="ready"});

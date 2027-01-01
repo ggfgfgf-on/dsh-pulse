@@ -30,14 +30,14 @@ function infoFor(wide){
   const time=z.number().finite().min(0).max(duration)
   return z.object({
     cells:z.array(z.strictObject({cell:z.number().int(),atMs:time,readyMs:time,sample:z.number().int().min(1).max(125).nullish(),hasDetail:z.boolean().optional(),role:z.enum(["change","context"])})).min(1).max(limit),
-    count:z.number().int().min(1).max(Math.floor(frames)),previews:z.number().int().nonnegative(),
+    count:z.number().int().min(1).max(Math.floor(frames)),reusedFrames:z.int().nonnegative().optional(),previews:z.number().int().nonnegative(),
     width:z.number().int().positive().max(1024),height:z.number().int().positive().max(720),
     detail:z.strictObject({width:z.number().int().min(20).max(8192),height:z.number().int().min(20).max(8192),
       omitted:z.number().int().nonnegative(),bytes:z.number().int().nonnegative().max(64*1024*1024)}).nullish(),
     inspect:z.boolean().optional(),trimmed:z.boolean(),lastMs:time,maxGapMs:time,
     durationMs:z.literal(duration).optional(),cellLimit:z.literal(limit).optional(),
     ...(wide?{candidates:z.number().int().min(1).max(240)}:{})
-  }).refine(v=>v.cells.length<=v.count && v.cells.every((s,i)=>s.cell===i+1 && s.atMs<=s.readyMs &&
+  }).refine(v=>(v.reusedFrames??0)<=v.count && v.cells.length<=v.count && v.cells.every((s,i)=>s.cell===i+1 && s.atMs<=s.readyMs &&
     s.atMs<=v.lastMs && (!i || s.atMs>v.cells[i-1].atMs)) && (!wide ||
     (v.durationMs===duration && v.cellLimit===limit && v.candidates>=v.cells.length && v.candidates<=v.count &&
      v.cells.every(s=>!s.hasDetail) && v.cells.at(-1).atMs===v.lastMs)))

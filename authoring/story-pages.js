@@ -21,7 +21,7 @@ export function wideOptions(options){
 const pos=z.int().positive(),time=z.number().nonnegative().max(Number.MAX_SAFE_INTEGER)
 const schema=z.object({
   page:pos,offset:z.int().nonnegative(),startMs:time,endMs:time,firstMs:time,lastMs:time,maxGapMs:time,
-  width:pos.max(1024),height:pos.max(720),count:pos,candidates:pos.max(240),cellLimit:pos.max(16),
+  width:pos.max(1024),height:pos.max(720),count:pos,reusedFrames:z.int().nonnegative().optional(),candidates:pos.max(240),cellLimit:pos.max(16),
   cells:z.array(z.strictObject({cell:pos,atMs:time,readyMs:time,role:z.enum(["change","context"])})).min(1).max(16)
 })
 
@@ -49,7 +49,7 @@ export class StoryPages {
     if(p.page!==this.pages.length+1||p.offset!==this.cells||p.startMs<(prev?.endMs??0)||
        p.firstMs<p.startMs||p.lastMs>p.endMs||p.firstMs>p.lastMs||p.startMs>=p.endMs||
        (prev&&(prev.width!==p.width||prev.height!==p.height||p.firstMs<=prev.lastMs))||
-       p.cells.length>p.cellLimit||p.cells.length>p.candidates||p.candidates>p.count||
+       p.cells.length>p.cellLimit||p.cells.length>p.candidates||p.candidates>p.count||(p.reusedFrames??0)>p.count||
        (!untilFinish&&(p.endMs>durationMs||this.cells+p.cells.length>cellLimit))||
        p.cells.at(-1).atMs!==p.lastMs||!p.cells.every((c,i)=>c.cell===this.cells+i+1&&c.atMs>=p.firstMs&&
          c.atMs<=c.readyMs&&c.readyMs<=(durationMs||Number.MAX_SAFE_INTEGER)&&(!i||c.atMs>p.cells[i-1].atMs)))return false

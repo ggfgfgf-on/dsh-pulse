@@ -15,6 +15,7 @@ sealed partial class ProgramMachine {
     internal Func<CanvasPixels> Capture;
     internal int RequestInterval {get{return Math.Max(Tick,spacing);}}
     internal string Purpose="read";internal bool AllowAhead,CanUseAhead;
+    internal bool EarlyReceipt;
     internal Func<bool> Live;
     internal Action<Input,Action> Deliver;
     internal Action<object> Progress;
@@ -78,7 +79,10 @@ sealed partial class ProgramMachine {
     void Sample(int delay,bool dispatchEvents=true,string purpose="read"){
         ScheduleNext(delay,dispatchEvents,purpose);
         Test();
-        int start=Frames==0?Now:step+spacing;
+        // A correlated application event may wake one read. The original
+        // pixel predicate, stability time and final proof are still mandatory.
+        bool wake=EarlyReceipt&&purpose=="ack"&&Pending;EarlyReceipt=false;
+        int start=Frames==0||wake?Now:step+spacing;
         Wait(Math.Max(delay,start-Now));step=Now;requestedAt=Stopwatch.GetTimestamp();
         var next=Capture();Test();
         if(localHitsNow==null)CheckImage(next);

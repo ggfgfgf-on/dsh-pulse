@@ -11,5 +11,6 @@ test("Windows: wide history preserves sparse transients and bounds its frame poo
       const r=await promisify(execFile)(exe,[],{windowsHide:true,timeout:12000})
       const proof=JSON.parse(r.stdout);assert.equal(proof.ok,true)
       assert.ok(proof.events>=4 && proof.candidates<=240)
+      assert.equal(proof.adaptive,9)
     }finally{await clear()}
   })

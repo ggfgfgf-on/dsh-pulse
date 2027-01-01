@@ -68,6 +68,7 @@ def collect():
               "authoring/frame-encoder.js","authoring/observation-worker.js","authoring/viewport-png.js","authoring/program-source.js","authoring/program-shared.js","authoring/program-outcomes.js","authoring/program-routines.js","native/ProgramFocus.cs","native/ProgramContinuity.cs","native/ProgramEnvironment.cs","native/ProgramMission.cs","authoring/program-pipeline.js","authoring/program-budget.js","authoring/program-cadence.js","native/ProgramCapture.cs","native/WindowReader.cs","native/ProgramSteering.cs","native/ProgramTimeline.cs","native/ProgramFrames.cs","native/ProgramMetrics.cs","native/ProgramOverview.cs",
               "authoring/program-assistant.js","native/ProgramWindows.cs","native/DesktopView.cs","authoring/dependencies.js","native/ProgramSeries.cs","native/ProgramTracks.cs",
               "native/ProgramCode.cs","native/ProgramMachine.cs","native/ProgramSensors.cs","native/FlowProgram.cs","authoring/program.js",
+        "authoring/browser-gesture.js","authoring/action-window.js","authoring/app-feedback.js",
               "authoring/sdk.js","authoring/sdk-info.js","authoring/browser-controller.js","test/sdk.test.js","experiments/sdk-smoke.mjs",
               "native/CanvasTimeline.cs","native/CanvasRegions.cs","native/OfficeTextEvidence.cs","authoring/task-routes.js",
               "authoring/task-survey.js","authoring/task-conductor.js","authoring/task-assurance.js","authoring/task-transfer.js",

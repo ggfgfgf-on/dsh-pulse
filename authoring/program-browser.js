@@ -1,4 +1,6 @@
 import {randomUUID} from "node:crypto"
+import {sendInput} from "./action-window.js"
+import {releaseGraceMs} from "./browser-gesture.js"
 import {pageBudget,programBudget,programNumber,seedPixelBudget,timingWindow,slowFrames,frameCosts} from "./program-budget.js"
 import {stageLedger,stageEvidence} from "./program-recovery.js"
 import {captureLane,latestCapture} from "./program-pipeline.js"
@@ -44,7 +46,7 @@ export function bindDelivery(delivery,parts,ports,plan){
 
 // The caller owns the page and its explicit grant. Never discover a browser,
 // open a URL, access the DOM, activate a window or inject a global event here.
-export async function runStream({parts,ports,compiler,signal,verify,progress,valid,delivery}){
+export async function runStream({parts,ports,compiler,signal,verify,progress,valid,delivery,gate}){
   bindDelivery(delivery,parts,ports)
   const life=new AbortController(),start=clock(),id=randomUUID()
   const active=AbortSignal.any([life.signal,signal,...ports.map(p=>p.signal)])
@@ -71,6 +73,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   const slow=slowFrames(active)
   let aligned=0,priorLive,latestLive;const decisionAge=timingWindow(),reviewAge=timingWindow()
   let pendingIO,prevIndex=-1,prevFrame,identical=0,wireBytes=0,verifiedAt=0,linkDeadline=Infinity
+  let frameEpoch=0
   const current=()=>!ended&&clock()-verifiedAt<280&&valid()&&clock()<until
   const pump=delivery==="latest"?latestCapture(bound[0],active,current,why=>finish(why)):null
   // Only a direct page can offer a full, independently ordered choice check.
@@ -113,6 +116,14 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       if(msg.kind==="picture"){
         const seed=msg.phase==="seed"
         fail(seed?i===seeds.length&&step===-1:seeds.length===parts.length&&(msg.phase==="live"&&(step===i||step+1===i)||msg.phase==="confirm"&&step===i),"stage-order")
+      if(msg.phase==="live"){
+        if(gate&&(gate.paused||gate.epoch!==frameEpoch)&&msg.purpose!=="ack"){
+          lane.cancelTimer();await gate.ready(active);await confirm()
+          priorLive=latestLive=null;afterInput=clock()
+        }
+        gate?.enter(msg.purpose==="ack"?"receipt":step!==i&&step>=0?"handoff":"waiting")
+        frameEpoch=gate?.epoch??0
+      }
         if(seed||step!==i||clock()-verifiedAt>=300)await confirm()
         if(!seed&&step!==i){
           await withLease(active,()=>lane.discard())
@@ -273,6 +284,9 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       const [l,t,r,b]=zone
       fail(x>=Math.floor(l*c.width/1000)&&x<Math.ceil(r*c.width/1000)&&y>=Math.floor(t*c.height/1000)&&y<Math.ceil(b*c.height/1000),"out-of-zone")
       await confirm();const before=clock()
+    // A native input packet cannot be re-planned here. If its observation
+    // preceded a pause, require a new program check rather than replay it.
+    fail(!gate||!gate.paused&&frameEpoch===gate.epoch,"pause-recheck")
       const expires=paired?Math.min(latestLive.at+85,priorLive.at+Math.min(150,entry.program.gap??450)):
         Math.min(lastFrame.at,lastEvidenceAt)+Math.min(320,entry.program.gap??450)
       // A handoff must be fresh at dispatch. Only the hard lease bounds release.
@@ -291,10 +305,18 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         firstAgeMs:round(before-first.at),lastAgeMs:round(before-lastFrame.at),
         betweenMs:round(lastFrame.at-first.received),deliveryMs:null}
       inputTail.push(timing)
-      pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(startBy,until-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active))
-      const receipt=await pendingIO;pendingIO=null
+    gate?.enter("executing")
+    pendingIO=sendInput(p,{x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,finishBy:until,feedbackUntil:lastEvidenceAt+programBudget(entry.program).tick,expires:Math.min(startBy,until-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active)
+    const receipt=await pendingIO;pendingIO=null
+    if(ended)return
+    if(receipt?.key===key&&receipt.reason==="driver-timeout")throw Error("driver-timeout")
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()
-      fail(receipt?.key===key&&receipt.applied===true,"transport-unknown");timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,{applied:true})
+    fail(receipt?.key===key&&receipt.applied===true,"transport-unknown")
+    if(receipt.feedback?.conflict)throw Error("feedback-conflict")
+    const early=!!p.appSignal&&receipt.feedback?.value===p.appSignal&&Number.isSafeInteger(receipt.feedback.revision)&&receipt.feedback.revision>0
+    if(early)timing.appReceipt=true
+    timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,early?{applied:true,readNow:true}:{applied:true})
+    gate?.enter("receipt")
       // Only start after an acknowledged input. The worker still asks for and
       // validates the actual feedback; this capture is never an approval.
       const strategy=entry.program.strategy??"auto",profile=entry.program.profile
@@ -320,7 +342,15 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
     }))})
     await done.promise
   }catch(error){finish(active.aborted?"interrupted":error?.message==="page-lease"?"page-lease":"startup")}
-  finally{clearTimeout(timer);await stream?.close();active.removeEventListener("abort",abort);life.abort();await pump?.close();await lane.close();if(worker)await worker.finished;if(pendingIO)await withLease(AbortSignal.timeout(2000),()=>pendingIO).catch(()=>{})}
+  finally{
+    clearTimeout(timer);active.removeEventListener("abort",abort);life.abort()
+    // The remote driver may never reply. Wait only for ordered release; the
+    // provider stays fenced independently of the worker and of this result.
+    const draining=pendingIO?withLease(AbortSignal.timeout(releaseGraceMs+40),()=>pendingIO).catch(()=>{}):null
+    await stream?.close();await pump?.close();await lane.close()
+    if(worker)await worker.finished
+    await draining
+  }
   status=reply?.report??latest
   const seen=status?.seen??0,chain=reply?.report?stageEvidence(parts,reply.report):null
   const pendingSlots=lastSerial.flatMap((n,i)=>n>seen?[i]:[])
@@ -391,6 +421,7 @@ export function reviewStreams(parts,ports){
     if(Object.values(m.watch).some(x=>x[0]==="sound"))throw Error("Browser sources cannot capture audio")
     const row=plan.get(stage.slot)??{slot:stage.slot,label:p.label,clip:p.clip,ms:0,limit:0,stages:[]}
     row.ms+=programBudget(m).ms;row.limit+=limit
+    if(limit&&typeof p.appSignal==="string"&&/^[a-zA-Z0-9_-]{1,40}$/.test(p.appSignal))row.appAck={mode:"wake",value:p.appSignal}
     if(!Number.isSafeInteger(p.limit)||p.limit<0||p.limit>programNumber||row.limit>p.limit)throw Error("Program exceeds granted inputs")
     const effects=[],choiceZones=new Set()
     function scan(code){

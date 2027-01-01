@@ -209,3 +209,154 @@ test("cold start drops an old capture before decision without retrying an input"
   assert.ok(r.dropped>=1);assert.equal(r.frames,2);assert.equal(r.applied,1)
   assert.equal(r.reason,"complete");assert.deepEqual(calls,[[18,20],"down","up"])
 })
+
+for(const phase of ["move","down","up"])test(`stalled ${phase}: stop and close settle before the driver, with no late press or retry`,{timeout:2400},async t=>{
+  const {page,opts,runner,binding,run}=fixture(t)
+  const entered=Promise.withResolvers(),drain=Promise.withResolvers(),events=[]
+  for(const name of ["move","down","up"])page.mouse[name]=async()=>{
+    events.push(name);if(name===phase){entered.resolve();await drain.promise}
+  }
+  const task=run(()=>tap);await entered.promise
+  runner.stop()
+  const r=await task
+  assert.deepEqual([r.reason,r.pending,r.seen,r.attempted],["stopped",true,0,1])
+  assert.equal(runner.reviewed(r.reviewId),false)
+  assert.equal(r.tail[0].delivery.release,phase==="move"?"not-needed":phase==="up"?"unconfirmed":"confirmed")
+  const other=sdk.browserRunner(),newSource=sdk.pageSource(page,binding)
+  await assert.rejects(other.runJS({...opts,source:newSource,step:()=>tap}),/original review/)
+  await other.close();await runner.close()
+  drain.resolve();await new Promise(setImmediate)
+  assert.deepEqual(events,phase==="move"?["move"]:["move","down","up"])
+  assert.equal(runner.reviewed(r.reviewId),true)
+})
+
+test("a driver that never answers is bounded even without stop; late rejection is contained",{timeout:2200},async t=>{
+  const {page,runner,run}=fixture(t),wire=Promise.withResolvers()
+  page.mouse.move=()=>wire.promise
+  const r=await run(()=>tap)
+  assert.equal(r.reason,"driver-timeout");assert.equal(r.pending,true)
+  assert.equal(runner.reviewed(r.reviewId),false)
+  wire.reject(Error("late"));await new Promise(setImmediate)
+  assert.equal(runner.reviewed(r.reviewId),true)
+})
+
+test("an unconfirmed failed release retires the page for further input",async t=>{
+  const {page,runner,run}=fixture(t)
+  page.mouse.up=()=>{throw Error("disconnected")}
+  const r=await run(()=>tap)
+  assert.equal(r.pending,true);assert.equal(r.tail[0].delivery.release,"unconfirmed")
+  assert.equal(runner.reviewed(r.reviewId),false)
+})
+
+test("pause drains the pressed button and its receipt, then resumes on new pixels",{timeout:2500},async t=>{
+  const {runner,opts,calls,page}=fixture(t),hold=90,ready=Promise.withResolvers()
+  const down=page.mouse.down;let started,released
+  page.mouse.down=async()=>{await down();started=performance.now();assert.equal(runner.status().phase,"executing");runner.pause()}
+  page.mouse.up=async()=>{calls.push("up");released=performance.now()}
+  const task=runner.runJS({...opts,limit:2,effects:[{...opts.effects[0],hold}],step:({previous,frame})=>{
+    if(frame===1)return {...tap,hold}
+    if(previous){ready.resolve();return {ack:true,...tap,hold}}
+    return {done:true}
+  }})
+  await ready.promise;await new Promise(setImmediate)
+  assert.ok(released-started>=hold-3);assert.equal(runner.status().phase,"paused")
+  assert.deepEqual(calls,[[18,20],"down","up"]);assert.equal(runner.resume(),true)
+  const r=await task;assert.deepEqual([r.reason,r.frames,r.attempted,r.seen],["complete",3,1,1])
+  assert.equal(runner.status().phase,"idle")
+})
+
+test("a pause during a decision invalidates it even if already resumed; stop wakes a pause",async t=>{
+  const {runner,run,calls}=fixture(t)
+  const r=await run(({frame})=>{
+    if(frame===1){runner.pause();runner.resume();return tap}
+    runner.pause();setImmediate(()=>runner.stop());return tap
+  })
+  assert.equal(r.reason,"stopped");assert.deepEqual(calls,[])
+})
+
+test("losing the owner during hold releases without waiting out the hold",{timeout:1300},async t=>{
+  let owned=true
+  const {page,opts,runner,calls}=fixture(t,{check:()=>owned})
+  page.mouse.down=()=>{calls.push("down");setTimeout(()=>{owned=false},15)}
+  const hold=1400
+  const r=await runner.runJS({...opts,effects:[{...opts.effects[0],hold}],step:()=>({...tap,hold})})
+  assert.equal(r.reason,"source-ended");assert.deepEqual(calls,[[18,20],"down","up"])
+  assert.equal(r.pending,true)
+})
+
+function appFixture(t,mode){
+  let request,report,record,disposed=0,reads=0
+  const feedback={value:"saved",listen:({key,signal},notify)=>{
+    request=key;report=notify;signal.addEventListener("abort",()=>disposed++,{once:true})
+    if(mode==="before")notify({key,value:"saved",revision:1})
+  },read:async({signal})=>{
+    reads++
+    if(mode==="silent")return new Promise(()=>{})
+    if(mode==="abort"){f.runner.stop();return record}
+    if(mode==="mismatch")return {...record,revision:31}
+    return record
+  }}
+  const f=fixture(t,{feedback})
+  f.page.mouse.up=async()=>{
+    f.calls.push("up");record={key:request,revision:12,value:"saved"}
+    if(mode==="before"||mode==="missing")return
+    if(mode==="wrong-key"){report({...record,key:"old"});return}
+    if(mode==="delayed"){setTimeout(report,8,record);return}
+    report(record);report(record)
+    if(mode==="conflict")report({...record,value:"failed"})
+  }
+  return {...f,stats:()=>({reads,disposed}),execute:(step,options)=>f.runner.runJS({...f.opts,step,appAck:"finish",tick:90,...options})}
+}
+
+test("application acknowledgement requires the approved signal, original serial and independent readback",async t=>{
+  for(const mode of ["immediate","delayed"]){
+    const f=appFixture(t,mode)
+    const r=await f.execute(()=>tap)
+    assert.deepEqual(f.plans[0].appAck,{mode:"finish",value:"saved"})
+    assert.deepEqual([r.reason,r.frames,r.applied,r.appReceipts,r.seen,r.pending],["complete",1,1,1,1,false])
+    assert.equal(r.businessConfirmed,false);assert.deepEqual(f.stats(),{disposed:1,reads:1})
+    assert.deepEqual(f.calls,[[18,20],"down","up"])
+  }
+  const f=fixture(t)
+  await assert.rejects(f.runner.runJS({...f.opts,step:()=>tap,appAck:"finish"}),/invalid-feedback/)
+  assert.equal(f.plans.length,0)
+})
+
+test("premature, unbound, missing or stalled app proof falls back to a new frame, never another send",async t=>{
+  for(const mode of ["before","wrong-key","missing","silent"]){
+    const f=appFixture(t,mode)
+    const r=await f.execute(({previous})=>previous?{ack:true,done:true}:tap)
+    assert.deepEqual([r.reason,r.frames,r.attempted,r.appReceipts,r.seen],["complete",2,1,0,1])
+    assert.deepEqual(f.stats(),{disposed:1,reads:mode==="silent"?1:0})
+  }
+})
+
+test("contradictory or revoked proof remains pending",async t=>{
+  for(const mode of ["conflict","mismatch","abort"]){
+    const f=appFixture(t,mode),r=await f.execute(()=>tap)
+    assert.equal(r.reason,mode==="abort"?"stopped":"feedback-conflict")
+    assert.deepEqual([r.seen,r.pending,r.appReceipts],[0,true,0])
+    await assert.rejects(f.run(()=>tap),/Busy/)
+  }
+})
+
+test("a confirmed step can only continue on a new image; a reused revision never confirms another input",async t=>{
+  const f=appFixture(t,"immediate")
+  const r=await f.execute(({frame,previous,confirmed})=>{
+    assert.equal(previous,null)
+    if(frame===2)assert.deepEqual(confirmed,{serial:1,value:"saved",revision:12})
+    return tap
+  },{appAck:"continue",limit:2})
+  assert.deepEqual([r.reason,r.attempted,r.frames,r.seen,r.pending],["feedback-conflict",2,2,1,true])
+})
+
+test("a new binding cannot bypass an unanswered input after the driver has returned",async t=>{
+  const {runner,opts,page,binding,run}=fixture(t)
+  const r=await run(()=>tap),other=sdk.browserRunner(),source=sdk.pageSource(page,binding)
+  try{
+    await assert.rejects(other.runJS({...opts,source,step:()=>tap}),/original review/)
+    assert.equal(runner.reviewed(r.reviewId),true)
+    const after=await other.runJS({...opts,source,step:()=>({done:true})})
+    assert.equal(after.attempted,0);assert.equal(after.reason,"complete")
+  }finally{source.close();await other.close()}
+})

@@ -129,6 +129,7 @@ sealed partial class StoryClip {
     public sealed class Shot {
         internal double at,ready; internal int[] grid; internal byte[] image;
         internal bool extra;internal byte[][] bands;
+        internal int blink,location;internal bool reused,scored;
         internal byte[] texture;
         internal void Release(){
             if(texture!=null)Array.Clear(texture,0,texture.Length);texture=null;
@@ -137,7 +138,7 @@ sealed partial class StoryClip {
     }
     public sealed class Board {
         public Shot[] cells,history; public byte[] sheet;
-        public int count,candidates,previews,bytes,width,height;public double last,gap;
+        public int count,reusedFrames,candidates,previews,bytes,width,height;public double last,gap;
         public bool trimmed;public StoryDetail detail;
         public void Clear(){
             if(detail!=null)detail.Retain(null);
@@ -167,6 +168,37 @@ sealed partial class StoryClip {
     static byte[] Encode(Bitmap bmp,ImageFormat type){
         using(var mem=new MemoryStream()){bmp.Save(mem,type);return mem.ToArray();}
     }
+    // A fingerprint is a ranking hint, never proof of equal pixels. One scratch
+    // frame per recording avoids re-encoding a stationary window. Shots own
+    // their bytes: discarding a candidate/page must not zero the next one.
+    internal sealed class StoryEncoder : IDisposable {
+        [System.Runtime.InteropServices.DllImport("msvcrt.dll",CallingConvention=System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        static extern int memcmp(byte[] previous,IntPtr current,UIntPtr length);
+        byte[] pixels,jpeg;int[] grid;int width,height;
+        internal Shot Read(Bitmap frame,double at,double ready){
+            int w=frame.Width,h=frame.Height;
+            if(pixels==null){width=w;height=h;pixels=new byte[checked(w*h*4)];}
+            if(w!=width || h!=height)throw new InvalidOperationException("size");
+            bool same=false;
+            var bits=frame.LockBits(new Rectangle(0,0,w,h),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
+            try{
+                if(bits.Stride!=4*w)throw new InvalidOperationException("stride");
+                same=jpeg!=null && memcmp(pixels,bits.Scan0,(UIntPtr)pixels.Length)==0;
+                if(!same)System.Runtime.InteropServices.Marshal.Copy(bits.Scan0,pixels,0,pixels.Length);
+            }finally{frame.UnlockBits(bits);}
+            if(!same){
+                if(jpeg!=null)Array.Clear(jpeg,0,jpeg.Length);
+                jpeg=Encode(frame,ImageFormat.Jpeg);grid=Pixels.Fingerprint(frame);
+            }
+            return new Shot{at=at,ready=ready,grid=grid,image=(byte[])jpeg.Clone(),reused=same};
+        }
+        public void Dispose(){
+            if(pixels!=null)Array.Clear(pixels,0,pixels.Length);
+            if(jpeg!=null)Array.Clear(jpeg,0,jpeg.Length);
+            pixels=jpeg=null;grid=null;
+        }
+    }
+
     // A flash can be absent in both neighbouring regular previews. Score this
     // separately from ordinary motion and downweight near-duplicate pixels.
     static int Difference(int a,int b){
@@ -185,6 +217,8 @@ sealed partial class StoryClip {
             var row=scores[j]=new int[n];
             for(int k=0;k<n;k++)row[k]=Math.Min(Difference(s.grid[k],a[k]),Difference(s.grid[k],b[k]));
         }
+        Returns.Score(frames);Returns.SuppressLoops(frames);
+        var path=Activity(frames);var used=new List<int>();
         var keep=new List<Shot>();
         for(int pass=0;pass<2;pass++){
             // Reserve room for a before/after view. If there is no transient,
@@ -199,13 +233,20 @@ sealed partial class StoryClip {
                 }
             }
             while(keep.Count<(pass==0?Limit-2:Limit)){
-                int best=-1,peak=0;
+                int best=-1;double peak=0;
                 for(int j=0;j<scores.Length;j++){
+                    if(used.Contains(j))continue;
                     int sum=0;foreach(int d in scores[j])sum+=d;
-                    if(sum>peak){best=j;peak=sum;}
+                    double distance=Math.Min(path[j],path[path.Length-1]-path[j]);
+                    foreach(int k in used)distance=Math.Min(distance,Math.Abs(path[j]-path[k]));
+                    // Preserve preview-relative novelty, but spread the remaining
+                    // slots over actual activity rather than repeating one burst.
+                    double score=Math.Sqrt(sum)*(1+Math.Min(.5,Math.Sqrt(distance)/32));
+                    if(pass==0 && keep.Count<2 && frames[j].blink>0)score+=2048+frames[j].blink;
+                    if(score>peak){best=j;peak=score;}
                 }
                 if(best<0)break;
-                var picked=frames[best];picked.extra=pass==0;keep.Add(picked);
+                var picked=frames[best];picked.extra=pass==0;keep.Add(picked);used.Add(best);
                 for(int j=0;j<frames.Count;j++){
                     if(pass==0 && Math.Abs(frames[j].at-picked.at)>96)continue;
                     int[] row=scores[j];
@@ -269,6 +310,7 @@ sealed partial class StoryClip {
     // A page break does not restart the clock or loosen the window binding.
     void Capture(Func<Shot,int,int,bool> accept){
         int width=0,height=0;
+        using(var encoder=new StoryEncoder())
         using(var wake=new AutoResetEvent(false)){
             PreviewAlarm alarm=null;
             try{
@@ -288,7 +330,7 @@ sealed partial class StoryClip {
                         if(durationMs!=0 && ready>durationMs)break;
                         if(width!=0 && (width!=frame.Width || height!=frame.Height))throw new InvalidOperationException("size");
                         width=frame.Width;height=frame.Height;
-                        var shot=new Shot{at=at,ready=ready,grid=Pixels.Fingerprint(frame),image=Encode(frame,ImageFormat.Jpeg)};
+                        var shot=encoder.Read(frame,at,ready);
                         if(detail!=null)shot.bands=detail.Capture(raw);
                         if(inspect)shot.texture=detail.Patches(shot.bands);
                         if(!accept(shot,width,height)){shot.Release();break;}
@@ -302,14 +344,14 @@ sealed partial class StoryClip {
     public Board Record(){
         if(sequence!=null)throw new InvalidOperationException("Use RecordPages for a paged recording");
         var frames=new List<Shot>();int bytes=0,width=0,height=0;double gap=0;
-        var overview=wide?new Overview(frames):null;int count=0;
+        var overview=wide?new Overview(frames):null;int count=0,reused=0;
         bool trimmed=false;Board result=null;
         try {
             Capture((shot,w,h)=>{
                 if(!wide && bytes+shot.image.Length>ByteBudget){trimmed=true;return false;}
                 width=w;height=h;
                 if(frames.Count>0)gap=Math.Max(gap,shot.at-frames.Last().at);
-                count++;
+                count++;if(shot.reused)reused++;
                 if(wide){overview.Add(shot);bytes=overview.bytes;}
                 else {bytes+=shot.image.Length;frames.Add(shot);}
                 return true;
@@ -322,7 +364,7 @@ sealed partial class StoryClip {
             }
             byte[] sheet=wide?ComposeWide(chosen,width,height):Compose(chosen,width,height);Check();
             result=new Board{sheet=sheet,cells=chosen,history=track?frames.ToArray():null,
-                count=count,candidates=frames.Count,previews=regular.Length,bytes=bytes,detail=detail,
+                count=count,reusedFrames=reused,candidates=frames.Count,previews=regular.Length,bytes=bytes,detail=detail,
                 width=width,height=height,last=frames.Last().at,gap=gap,trimmed=trimmed};
             return result;
         }finally{
@@ -408,7 +450,7 @@ sealed partial class Studio {
                 role=s.extra?"change":"context",hasDetail=s.bands!=null,
                 sample=board.history==null?(int?)null:Array.IndexOf(board.history,s)+1}).ToArray();
             var raw=clip.detail;
-            Send(new{kind="story-ready",id,source=clip.token,cells,clip.durationMs,clip.cellLimit,board.count,board.candidates,board.previews,board.bytes,board.width,board.height,
+            Send(new{kind="story-ready",id,source=clip.token,cells,clip.durationMs,clip.cellLimit,board.count,board.reusedFrames,board.candidates,board.previews,board.bytes,board.width,board.height,
                 detail=raw==null?null:new{raw.width,raw.height,raw.omitted,raw.bytes},
                 board.trimmed,inspect=clip.inspect,lastMs=Math.Round(board.last,2),maxGapMs=Math.Round(board.gap,2),expires=clip.expires});
             StoryStatus();

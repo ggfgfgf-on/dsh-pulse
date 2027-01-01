@@ -15,6 +15,7 @@ const maxRunMs=1800000
 const options=z.strictObject({
   name:z.string().trim().min(1).max(100),ms:z.int().min(100).max(maxRunMs).default(10000),
   tick:z.int().min(8).max(2000).default(16),maxAgeMs:z.int().min(10).max(250).default(120),
+  appAck:z.enum(["finish","continue"]).optional(),
   limit:z.int().min(0).max(1000000).default(0),effects:z.array(effect).max(32).default([])
 })
 const ack=z.boolean().optional()
@@ -23,8 +24,9 @@ const decision=z.union([z.strictObject({ack,done:z.boolean().optional()}),
 
 // This is a trusted Node callback, never a source string or a Host tool payload.
 // Own the serial, clock and grant here. The caller only sees local frame coordinates.
-export async function runController(source,valid,life,step,raw){
-  const {name,ms,tick,maxAgeMs,limit,effects}=options.parse(raw)
+export async function runController(source,valid,life,step,raw,gate){
+  const {name,ms,tick,maxAgeMs,limit,effects,appAck}=options.parse(raw)
+  if(appAck&&(!source.appSignal||!limit||appAck==="finish"&&limit!==1))throw Error("invalid-feedback")
   const {clip}=source,{width,height}=clip
   if(typeof step!=="function"||Boolean(limit)!==Boolean(effects.length)||limit>source.limit||
      effects.some(e=>!source.gestures.includes(e.action))||width>1280||height>900||width*height>1048576)
@@ -34,6 +36,7 @@ export async function runController(source,valid,life,step,raw){
   const maxHold=effects.reduce((n,e)=>Math.max(n,e.hold),0)
   const totalMs=limit?Math.min(maxRunMs,ms+maxHold+2*maxAgeMs+tick):ms
   const plan={kind:"javascript",name,label:source.label,clip,ms:totalMs,...(limit?{triggerMs:ms}:{}),tick,maxAgeMs,limit,
+    ...(appAck?{appAck:{mode:appAck,value:source.appSignal}}:{}),
     stages:[{stage:1,effects:effects.map(e=>({...e,dynamic:true}))}]}
   const attempt=randomUUID(),start=performance.now(),triggerUntil=start+ms
   const finishBy=Math.min(start+totalMs,source.expires??Infinity)
@@ -41,9 +44,10 @@ export async function runController(source,valid,life,step,raw){
   const listening=totalMs===ms?execution:AbortSignal.any([execution,AbortSignal.timeout(ms)])
   const capture=timingWindow(),compute=timingWindow(),ages=timingWindow(),tail=[]
   let frames=0,dropped=0,attempted=0,applied=0,seen=0,previous=null,phase="review"
+  let appReceipts=0,confirmed=null
   const finish=reason=>({attempt,reason,frames,dropped,attempted,applied,seen,pending:!!previous,
     programComplete:reason==="complete",observedComplete:reason==="complete"&&!previous,
-    feedback:"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
+    appReceipts,feedback:appReceipts?"application-readback":"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
     timing:{captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages)}})
   const canStart=()=>!listening.aborted&&performance.now()<triggerUntil
   const stopped=()=>life.aborted?"stopped":source.signal.aborted?"source-ended":"timeout"
@@ -54,6 +58,9 @@ export async function runController(source,valid,life,step,raw){
       const verifying=!!previous
       const signal=verifying?execution:listening
       const deadline=verifying?finishBy:Math.min(triggerUntil,finishBy)
+      if(!verifying&&gate.paused)await gate.ready(signal)
+      gate.enter(verifying?"receipt":"waiting")
+      const epoch=gate.epoch
       const at=performance.now()
       if(signal.aborted||at>=deadline)return finish(stopped())
       if(at<nextCapture){
@@ -74,8 +81,10 @@ export async function runController(source,valid,life,step,raw){
       if(performance.now()-at>=maxAgeMs){dropped++;continue}
       phase="step"
       const ready=performance.now()
+      if(!verifying&&(gate.paused||gate.epoch!==epoch))continue
       const value=await withLease(signal,()=>step({pixels,width,height,frame:++frames,atMs:at-start,
-        remaining:canStart()?limit-attempted:0,previous:previous?{...previous}:null,signal}))
+        remaining:canStart()?limit-attempted:0,confirmed,previous:previous?structuredClone(previous):null,signal}))
+      confirmed=null
       compute.push(performance.now()-ready)
       const parsed=decision.safeParse(value??{})
       phase="source";valid(signal)
@@ -90,6 +99,8 @@ export async function runController(source,valid,life,step,raw){
       if(previous&&(d.done||d.action))return finish("missing-ack")
       if(d.done)return finish("complete")
       if(d.action){
+        // Discard the decision, not its receipt, if the user paused during step.
+        if(gate.paused||gate.epoch!==epoch)continue
         if(!canStart())return finish(stopped())
         if(attempted>=limit)return finish("limit")
         const {action:gesture,x,y,hold}=d
@@ -102,12 +113,23 @@ export async function runController(source,valid,life,step,raw){
         const key=attempt+":"+(++attempted)
         previous={serial:attempted,frame:frames,action:gesture,x,y,hold,applied:false}
         tail.push(previous);if(tail.length>32)tail.shift()
-        phase="input";ages.push(performance.now()-at)
-        // Do not race an in-flight press: pageSource releases the button in finally.
-        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},execution)
-        if(receipt?.key===key&&receipt.reason==="hold-budget")return finish("hold-budget")
+        phase="input";gate.enter("executing");ages.push(performance.now()-at)
+        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy,feedbackUntil:nextCapture},execution)
+        if(receipt?.delivery)previous.delivery=receipt.delivery
+        if(execution.aborted)return finish(stopped())
+        if(receipt?.key===key&&["hold-budget","driver-timeout"].includes(receipt.reason))return finish(receipt.reason)
         if(receipt?.key!==key||receipt.applied!==true)return finish("input-uncertain")
         previous.applied=true;applied++
+        if(receipt.feedback?.conflict)return finish("feedback-conflict")
+        if(appAck&&receipt.feedback?.revision){
+          valid(execution);if(performance.now()>=finishBy)return finish(stopped())
+          previous.readback={...receipt.feedback};appReceipts++;seen++
+          confirmed={serial:previous.serial,...previous.readback};previous=null
+          if(appAck==="finish")return finish("complete")
+          // The confirmed operation needs no second ack. The next decision
+          // still has to see a new frame and pass the original trigger gate.
+          nextCapture=performance.now()
+        }
       }
     }
   }catch{

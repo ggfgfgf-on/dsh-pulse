@@ -14,6 +14,53 @@ static class OverviewCheck {
         if(local)for(int i=0;i<4;i++)for(int j=0;j<4;j++)grid[(8+i)*64+20+j]=Color.Gold.ToArgb();
         return new StoryClip.Shot{at=at,ready=at+1,grid=grid,image=(byte[])jpeg.Clone()};
     }
+    static int Adaptive(){
+        int hits=0;
+        // Frozen UI events on top of independent motion. The foreground hint
+        // does not move with the background, and is smaller than a 4x4 tile.
+        foreach(int scene in new[]{0,1,2}){
+            var pool=new StoryClip.Overview(new List<StoryClip.Shot>());
+            var shortFrames=new List<StoryClip.Shot>();
+            int[] when={57,202,387};int[] lengths={1,2,3};
+            for(int i=0;i<480;i++){
+                var shot=Frame(i*16,42);
+                if(scene==0){
+                    for(int p=0;p<144;p++)if((p+i)%11<3)shot.grid[p]=Color.White.ToArgb();
+                }else if(scene==1 || i>=160 && i<300){
+                    for(int y=7;y<32;y++)for(int x=3;x<60;x++)if((y+i)%8<2)shot.grid[y*64+x]=Color.LightGray.ToArgb();
+                }
+                for(int k=0;k<3;k++)if(i>=when[k]&&i<when[k]+lengths[k])shot.grid[2090]=Color.Gold.ToArgb();
+                shortFrames.Add(new StoryClip.Shot{grid=shot.grid,at=shot.at});pool.Add(shot);
+            }
+            var wide=StoryClip.SelectWide(pool.frames,12);
+            Require(wide.Length<=12 && wide.Last().at==479*16,"wide cap and tail");
+            foreach(int t in when){
+                var rows=shortFrames.Skip(t/120*120).Take(120).ToList();
+                var small=StoryClip.Select(rows,rows.Where((s,i)=>i%6==0).ToArray());
+                Require(small.Length<=6 && small.Any(s=>s.grid[2090]==Color.Gold.ToArgb()),"short transient in motion "+scene+":"+t);
+                Require(wide.Any(s=>s.at>=t*16 && s.at<=(t+2)*16 && s.grid[2090]==Color.Gold.ToArgb()),"wide transient in motion "+scene+":"+t);
+                hits++;
+            }
+        }
+        var ramp=new StoryClip.Overview(new List<StoryClip.Shot>());
+        for(int t=0;t<480;t++){
+            var shot=Frame(t*16,42);int v=40+t/3;
+            for(int j=100;j<130;j++)shot.grid[j]=Color.FromArgb(v,v,v).ToArgb();
+            ramp.Add(shot);
+        }
+        var path=StoryClip.SelectWide(ramp.frames,12);
+        Require(path.Length>=3 && path.Any(s=>s.at>2000 && s.at<6000),"gradual drift");
+        using(var bitmap=new Bitmap(256,144))using(var encoder=new StoryClip.StoryEncoder()){
+            using(var g=Graphics.FromImage(bitmap))g.Clear(Color.White);
+            var first=encoder.Read(bitmap,1,2);var next=encoder.Read(bitmap,3,4);
+            Require(!first.reused&&next.reused&&next.at==3,"exact duplicate timestamp");
+            first.Release();Require(next.image[0]==255,"aliased image");
+            bitmap.SetPixel(0,0,Color.Black);var changed=encoder.Read(bitmap,5,6);
+            Require(!changed.reused,"one pixel must force re-encode");
+            Require(encoder.Read(bitmap,7,8).reused,"new baseline");
+        }
+        return hits;
+    }
     static void Main(){
         using(var image=new Bitmap(256,144))using(var stream=new MemoryStream()){
             image.Save(stream,ImageFormat.Jpeg);jpeg=stream.ToArray();
@@ -90,6 +137,6 @@ static class OverviewCheck {
             try{new StoryClip(4,"self",null,false,false,false,false,false,false,p[0],p[1]);throw new Exception("accepted invalid profile");}catch(ArgumentException){}
         }
         try{new StoryClip(4,"self",null,true,false,false,false,false,false,8000,12);throw new Exception("detail conflict");}catch(ArgumentException){}
-        Console.WriteLine(new JavaScriptSerializer().Serialize(new{ok=true,candidates=pool.frames.Count,events=selected.Length}));
+        Console.WriteLine(new JavaScriptSerializer().Serialize(new{ok=true,adaptive=Adaptive(),candidates=pool.frames.Count,events=selected.Length}));
     }
 }

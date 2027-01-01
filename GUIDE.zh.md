@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.3.1 正式版
+# Pulse 使用说明 · 0.3.2 正式版
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.3.1` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.3.2` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -1127,11 +1127,21 @@ try {
 - `launchEdge({signal, viewport, headless})` 按需加载依赖，默认新建 1280×800、1:1 的无持久化空白页，返回 `{page,close}`。由所有者导航到获准页面并绑定，在导航、换主、授权结束时撤销来源；最终 `await close()`。该函数不会寻找已打开的真实桌面窗口。
 - `runJS` 只接收 `pageSource` 原对象，图幅最大 1280×900 且不超过 1,048,576 像素。回调收到 `{pixels,width,height,frame,atMs,remaining,previous,signal}`。`pixels` 为不透明 BGRX 字节，`atMs` 从本次运行开始计，`frame` 从 1 开始。`tick` 为两次取图起点的最小间隔，丢弃旧图也要等到下一个采样时刻。`maxAgeMs` 默认 120，范围 10–250；它限制画面到决策和按下时的新鲜度，不限制已经按下的时长。过龄采集在决策前丢弃并计入 `dropped`；过期决定不派发。回调应及时返回，停发不能强制抢占同步 JS。
 - `ms` 规定何时停止触发新动作，含开始核对所需的时间。只读时仍是总时限；有输入时，`plan.triggerMs` 是触发时限，`plan.ms` 是包含最后一次已触发动作和回读的审核总时限（最多 30 分钟）。原来按 `plan.ms` 精确匹配的集成请分别核对两个时限。触发窗口结束后，`remaining` 为 0，可用新画面确认最后一次动作，不能再发新动作。
-- 例如 `ms:700`、`hold:500`，等到第 400 毫秒才触发时，仍会按住 500 毫秒再读新画面。手动停止、撤销和页面授权期限优先。若授权或总时限已不足以按完，返回 `hold-budget`，未按下鼠标；光标已移动时 `pending` 仍为真，须核对原页面。普通点击不受长按余量检查影响。
+- 例如 `ms:700`、`hold:500`，等到第 400 毫秒才触发时，仍会按住 500 毫秒再读新画面。手动停止、撤销和页面授权期限优先。若派发前或移动后检查发现授权或总时限已不足以按完，返回 `hold-budget`，未按下鼠标；光标已移动时 `pending` 仍为真，须核对原页面。普通点击不受长按余量检查影响。
 - 需要输入时，所有者在 `pageSource` 明确提供 `gestures`、`limit` 和按真实授权核对的 `approve`。`runJS` 另传 `limit` 与 `effects`，例如 `[{action:"tap",region:[100,100,300,300],hold:70}]`。所有者逐项审核 `kind:"javascript"`、来源、动作、次数、区域和时限；区域为相对取景的千分框，动作 `x,y` 为取景内的**整数像素**。只允许 `move` 和 `tap`，按住时间须匹配，移动不可按住。
-- `step` 可同步或异步，返回空值继续观察、`{done:true}` 结束，或返回 `{action:"tap",x,y,hold:70}`。有 `previous` 时应先从新图核实结果，未看到就继续观察，确认后返回 `{ack:true}`，可同帧合并下一动作或 `done:true`。不允许跳过回读再次派发。`applied` 表示通道送达，`seen` 是回调报告的反馈，不代表业务成功。返回最近 32 个动作摘要与耗时分布，不保存图片。
+- `step` 可同步或异步，返回空值继续观察、`{done:true}` 结束，或返回 `{action:"tap",x,y,hold:70}`。有 `previous` 时应先从新图核实结果，未看到就继续观察，确认后返回 `{ack:true}`，可同帧合并下一动作或 `done:true`。不允许跳过回读再次派发。`applied` 表示通道送达，`seen` 是已核对的回执数（默认由回调报告），不代表业务成功。返回最近 32 个动作摘要与耗时分布，不保存图片。
 - 与原 `run` 共用页面互斥、停止和未决锁。遇到 `pending:true`，先核对原页面，确认后由所有者调用同一运行器的 `runner.reviewed(reviewId)`。不能自动重试。
 - 还可直接用 `sdk.opaquePixels(png,width,height)`、`sdk.pngInfo(png)`、`sdk.checkPrograms(stages)`、`new sdk.VisualTracks(count,"guarded")` 或 `new sdk.RecoveryTracks(count,options)`。跟踪器对调用方给出的候选框关联，不负责生成候选或授权操作。
+
+### 暂停、驱动失联与应用回执
+
+`browserRunner()` 的 `pause()` 暂停新的决策，`resume()` 只在本次执行仍有效时继续。`status()` 返回 `phase` 和 `pauseRequested`。按下后请求暂停会先完成松开和回读，恢复须读新帧。暂停不延长触发时限、页面租期或交接有效期；原生程序已有不可重算的旧输入请求时会返回 `pause-recheck`，须重新核对。`stop()` 立即中断，`close()` 同时关闭运行器。
+
+`pageSource` 对指针移动、按下和松开分别限制驱动等待（单次最长 800 ms，受画面有效期、已批总时限等约束）；停止时已发的松开最多再等约 120 ms。`pending` 只按原号核对，不随回包超时消失。`tail[].delivery.release` 为 `unconfirmed` 时没有松开确认；`confirmed` 仅表示驱动返回。通道还未排空时 `reviewed` 返回 `false`。松开明确失败的页面停止接收新输入，须由所有者检查原目标。
+
+**可选应用接口（受信的本地集成）。** 在 `pageSource` 传 `feedback:{value,listen,read}`。`value` 是 1–40 位字母、数字、下划线或短横线。`listen({key,gesture,signal},notify)` 同步订阅原应用日志，随 `signal` 撤销清理。应用必须能把事件关联到本次 `key`，在移动或抬起指令发出后，向 `notify` 传 `{key,revision,value}`。`read({signal})` 独立读取已提交状态，返回同形记录，修订号须为递增的安全正整数。不能把点击事件、旧日志或收到的通知原样转发当作独立读回。
+
+`runJS` 可选 `appAck:"finish"`（仅 `limit:1`）或 `appAck:"continue"`，审批计划会列出相应模式和标记。两份证据一致才计入 `appReceipts`。继续模式的下个 `step` 收到 `confirmed` 和新图，原动作已核对，不必再发 `ack`。若未接入、缺证或超时，仍由原来的新图回调确认；同号冲突返回 `feedback-conflict` 并等待核对。声明式 `run` 的 `wake` 仅提前一次视觉取样，保留原 `ack`、稳定时间及最终复核。两条路径都不宣称业务成功。
 
 ### 浏览器局部画面
 
@@ -1336,6 +1346,8 @@ try {
 `seconds` 和 `cells` 接受正整数，均可省略。固定时长下，`cells` 是整次的选帧上限；只给较长时长时按每约 8 秒 12 格分配。连续模式下，`cells` 是每 8 秒的预算。`continuous` 与 `seconds` 二选一。超过 12 秒或 16 格会自动分页；每页最多 16 格，不限制整次只能看一页。相似画面会合并，不为凑满格数重复截图。`wide` 只看画面，不组合录音、轨迹或原尺寸裁剪。
 
 例如问“刚才列表怎么从 60 行变成 40 行？”模型用 `pulse_story` 的 `list` 获取本次来源号；对分页记录用 `index` 看每页时间、首尾格号和采样间隙，依 `nextPage` 继续。`sheet` 可按 `page`（从 1 开始）或 `atMs`（从 0 开始，单位毫秒）取图，两者只选一个。先取对应页，再用 `zoom` 和图上的全局 `cell` 编号放大。`count` 是已完成页的采样总数，`recordedMs` 是当前观察进度；`sheet` 中的 `count`、`candidates` 和 `cells` 则分别表示该页的采集帧数、候选帧数和实际入选格子。
+
+**自适应选帧。** 先在原 64×36 指纹上追踪同一位置短时变化又恢复的信号。周期性旋转和光标闪烁不持续占用优先格；跳转保留前后文，缓慢滚动按累计变化分配其余格。取图节奏、手动 `cells` 上限和页内全局格号不变。`reusedFrames` 是本页预览像素逐字节相同而复用编码的次数，仍有独立的样本时间。仅指纹类似不复用。
 
 本机比较整帧和局部变化，尽量保留短闪、跳转前后的状态和时间跨度。每个候选池最多 240 帧、32 MiB；输出单页不超过 1440 × 1000。取图和应用刷新可能导致遗漏。分页时仅将选中帧暂存在当前进程独占的自动删除文件中，磁盘占用会随录制增长。窗口切换、Esc、`/pulse stop`、面板关闭或录完 60 秒到期会清除本地历史。已交给模型的图片仍留在会话中。分镜是历史证据，不能作为当前点击坐标或操作成功凭据。
 

@@ -26,18 +26,83 @@ sealed partial class StoryClip {
         return total/36+local/8+peak/4;
     }
 
+    // A short A -> B -> A in a small part of the window can be the only visible
+    // feedback. Check the SAME pixels, even while other regions scroll. Keep
+    // one preceding colour per grid point, never a separate set of images.
+    sealed class Returns {
+        readonly int[] prior=new int[64*36];
+        readonly double[] since=new double[64*36],last=new double[64*36];
+        internal void Observe(Shot prev,Shot next){
+            int hits=0,peak=0,brief=0,high=0,peakAt=0,highAt=0;
+            for(int i=0;i<prev.grid.Length;i++){
+                int a=prev.grid[i],b=next.grid[i],d=Difference(a,b);
+                if(d<32)continue;
+                if(since[i]>0 && next.at-since[i]<=200 && Difference(prior[i],b)*4<=d){
+                    // A repetitive cursor or spinner must not own every slot.
+                    if(last[i]==0 || next.at-last[i]>=350){
+                        if(since[i]==prev.at){hits++;if(d>peak){peak=d;peakAt=i;}}
+                        else{brief++;if(d>high){high=d;highAt=i;}}
+                    }
+                    last[i]=next.at;
+                }
+                prior[i]=a;since[i]=next.at;
+            }
+            // Large areas go through the scene-change path. Give single-sample
+            // evidence priority because no neighbouring frame can stand in.
+            int single=hits>96?0:peak+Math.Min(hits,16)*3;
+            int multiple=brief>96?0:(high+Math.Min(brief,16)*3)/3;
+            prev.scored=true;prev.blink=Math.Max(single,multiple);
+            prev.location=single>=multiple?peakAt:highAt;
+        }
+        internal static void SuppressLoops(List<Shot> frames){
+            // A spinner looks novel on its first cycle. Revisit that provisional
+            // bonus once the surrounding history is available; keep normal scores.
+            foreach(var s in frames){
+                if(s.blink==0)continue;
+                int changes=0,k=s.location;
+                for(int j=1;j<frames.Count;j++){
+                    if(Math.Abs(frames[j].at-s.at)>700)continue;
+                    if(Difference(frames[j-1].grid[k],frames[j].grid[k])>=32 && ++changes>=5){
+                        s.blink=0;break;
+                    }
+                }
+            }
+        }
+        internal static void Score(List<Shot> frames){
+            var probe=new Returns();
+            for(int j=1;j<frames.Count;j++)probe.Observe(frames[j-1],frames[j]);
+        }
+    }
+
+    // Accumulate change, not elapsed seconds. Keep a reference while the UI
+    // moves in sub-threshold increments; a single cut has bounded weight.
+    static double[] Activity(List<Shot> frames){
+        var path=new double[frames.Count];int anchor=0;
+        for(int j=1;j<frames.Count;j++){
+            int delta=Change(frames[anchor].grid,frames[j].grid);path[j]=path[j-1];
+            if(delta>=8){path[j]+=Math.Sqrt(Math.Min(576,delta));anchor=j;}
+        }
+        return path;
+    }
+
     // Bound the candidate pool during recording, without ending the clip just because
     // a noisy window fills the JPEG budget. Endpoints and strong brief changes survive.
     internal sealed class Overview {
         internal readonly List<Shot> frames;
-        internal int bytes;
+        readonly Returns probe=new Returns();
+        internal int bytes,reused;
         internal Overview(List<Shot> shots){frames=shots;}
         void Remove(int i){
             var old=frames[i];bytes-=old.image.Length;old.Release();frames.RemoveAt(i);
         }
         internal void Add(Shot s){
             int n=frames.Count;
-            if(n>=2 && Change(frames[n-1].grid,s.grid)<8 && Change(frames[n-2].grid,s.grid)<8)Remove(n-1);
+            if(s.reused)reused++;
+            if(n>0)probe.Observe(frames[n-1],s);
+            if(n>=2){
+                var prev=frames[n-2];var curr=frames[n-1];
+                if(curr.blink==0 && Change(curr.grid,s.grid)<8 && Change(prev.grid,s.grid)<8)Remove(n-1);
+            }
             frames.Add(s);bytes+=s.image.Length;
             if(frames.Count<=MaxCandidates && bytes<=ByteBudget)return;
             // Drop from alternate neighbours in a batch, so each survivor is still bounded
@@ -48,7 +113,7 @@ sealed partial class StoryClip {
                     var prev=frames[i-1];var curr=frames[i];var next=frames[i+1];
                     double gap=Math.Min(curr.at-prev.at,next.at-curr.at);
                     int delta=Math.Min(Change(prev.grid,curr.grid),Change(curr.grid,next.grid));
-                    cost.Add(new KeyValuePair<int,double>(i,(delta+8)*Math.Sqrt(Math.Max(1,gap))));
+                    cost.Add(new KeyValuePair<int,double>(i,(delta+8)*Math.Sqrt(Math.Max(1,gap))+curr.blink*4096.0));
                 }
                 var drop=new HashSet<int>();
                 foreach(var pair in cost.OrderBy(q=>q.Value)){
@@ -66,6 +131,9 @@ sealed partial class StoryClip {
         if(limit==1)return new[]{frames.Last()};
         int n=frames.Count;var keep=new SortedSet<int>{0,n-1};
         var flash=new int[n];var diff=new int[n];
+        if(!frames[0].scored)Returns.Score(frames);
+        Returns.SuppressLoops(frames);
+        var path=Activity(frames);
         for(int i=1;i<n;i++)diff[i]=Change(frames[i-1].grid,frames[i].grid);
         // Reward a state that is absent on BOTH sides, including a one-frame flash.
         for(int i=1;i<n-1;i++){
@@ -74,14 +142,21 @@ sealed partial class StoryClip {
             while(b<n-1 && frames[b].at-frames[i].at<155)b++;
             flash[i]=Math.Max(Math.Min(diff[i],diff[i+1]),Math.Min(Change(frames[i].grid,frames[a].grid),Change(frames[i].grid,frames[b].grid)));
         }
-        if(diff.All(d=>d<8) && frames.All(f=>Change(f.grid,frames[0].grid)<8))return new[]{frames[n-1]};
+        if(path[n-1]==0 && frames.All(f=>f.blink==0))return new[]{frames[n-1]};
+        // Protect rare UI feedback before allocating the rest by visual travel.
+        // Reserve the endpoints and leave space for persistent state changes.
+        var local=Enumerable.Range(1,n-2).Where(i=>frames[i].blink>0).OrderByDescending(i=>frames[i].blink);
+        foreach(int i in local){
+            if(keep.Count>=Math.Min(limit,2+Math.Max(1,limit/3)))break;
+            frames[i].extra=true;keep.Add(i);
+        }
         // A brief high-contrast screen can disappear again before the next stable
         // state. Keep at most two such peaks even on a four-cell sheet.
         var peaks=Enumerable.Range(1,Math.Max(0,n-2)).Where(i=>
             Math.Min(diff[i],diff[i+1])>=240 && frames[i+1].at-frames[i-1].at<=200)
             .OrderByDescending(i=>Math.Min(diff[i],diff[i+1]));
         foreach(int i in peaks){
-            if(keep.Count>=Math.Min(4,limit))break;
+            if(keep.Count>=Math.Min(4+Math.Max(0,limit/3-1),limit))break;
             if(keep.Any(j=>j>0 && j<n-1 && Math.Abs(frames[j].at-frames[i].at)<160))continue;
             frames[i].extra=true;keep.Add(i);
         }
@@ -123,7 +198,8 @@ sealed partial class StoryClip {
                     if(contrast<8)continue;
                     double novelty=Math.Min(contrast,flash[i]);
                     double balance=Math.Sqrt(Math.Min(500,Math.Min(before,after))/500);
-                    double score=Math.Sqrt(contrast)*(1+balance)+Math.Sqrt(novelty)*2.25;
+                    double travel=Math.Min(path[i]-path[lo],path[hi]-path[i]);
+                    double score=Math.Sqrt(contrast)*(1+balance)+Math.Sqrt(novelty)*2.25+Math.Sqrt(travel)*2;
                     if(score>high){best=i;first=lo;last=hi;high=score;}
                 }
                 lo=hi;
