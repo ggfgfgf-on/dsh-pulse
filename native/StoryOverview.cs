@@ -101,7 +101,7 @@ sealed partial class StoryClip {
             if(n>0)probe.Observe(frames[n-1],s);
             if(n>=2){
                 var prev=frames[n-2];var curr=frames[n-1];
-                if(curr.blink==0 && Change(curr.grid,s.grid)<8 && Change(prev.grid,s.grid)<8)Remove(n-1);
+                if(curr.Importance==0 && Change(curr.grid,s.grid)<8 && Change(prev.grid,s.grid)<8)Remove(n-1);
             }
             frames.Add(s);bytes+=s.image.Length;
             if(frames.Count<=MaxCandidates && bytes<=ByteBudget)return;
@@ -113,7 +113,7 @@ sealed partial class StoryClip {
                     var prev=frames[i-1];var curr=frames[i];var next=frames[i+1];
                     double gap=Math.Min(curr.at-prev.at,next.at-curr.at);
                     int delta=Math.Min(Change(prev.grid,curr.grid),Change(curr.grid,next.grid));
-                    cost.Add(new KeyValuePair<int,double>(i,(delta+8)*Math.Sqrt(Math.Max(1,gap))+curr.blink*4096.0));
+                    cost.Add(new KeyValuePair<int,double>(i,(delta+8)*Math.Sqrt(Math.Max(1,gap))+curr.Importance*4096.0));
                 }
                 var drop=new HashSet<int>();
                 foreach(var pair in cost.OrderBy(q=>q.Value)){
@@ -142,10 +142,10 @@ sealed partial class StoryClip {
             while(b<n-1 && frames[b].at-frames[i].at<155)b++;
             flash[i]=Math.Max(Math.Min(diff[i],diff[i+1]),Math.Min(Change(frames[i].grid,frames[a].grid),Change(frames[i].grid,frames[b].grid)));
         }
-        if(path[n-1]==0 && frames.All(f=>f.blink==0))return new[]{frames[n-1]};
+        if(path[n-1]==0 && frames.All(f=>f.Importance==0))return new[]{frames[n-1]};
         // Protect rare UI feedback before allocating the rest by visual travel.
         // Reserve the endpoints and leave space for persistent state changes.
-        var local=Enumerable.Range(1,n-2).Where(i=>frames[i].blink>0).OrderByDescending(i=>frames[i].blink);
+        var local=Enumerable.Range(1,n-2).Where(i=>frames[i].Importance>0).OrderByDescending(i=>frames[i].Importance);
         foreach(int i in local){
             if(keep.Count>=Math.Min(limit,2+Math.Max(1,limit/3)))break;
             frames[i].extra=true;keep.Add(i);

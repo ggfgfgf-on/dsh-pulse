@@ -3,18 +3,19 @@
 // the expected value. A bare driver return or DOM click never qualifies.
 export function bindFeedback(binding){
   if(binding===undefined)return null
-  const {value,listen,read}=binding??{}
+  const {value,listen,read,waitMs=80,required=false}=binding??{}
   if(typeof value!=="string"||!/^[a-zA-Z0-9_-]{1,40}$/.test(value)||
+     !Number.isInteger(waitMs)||waitMs<10||waitMs>500||typeof required!=="boolean"||
      typeof listen!=="function"||typeof read!=="function")throw Error("invalid-feedback")
   let latest=0
-  return {value,arm(key,gesture,signal){
+  return {value,waitMs,required,arm(key,gesture,signal){
     const local=new AbortController(),live=AbortSignal.any([signal,local.signal])
     const ready=Promise.withResolvers()
     let sent=false,revision=0,conflict=false,available=true
     function notify(event){
       if(live.aborted||!sent||event?.key!==key)return
       if(!Number.isSafeInteger(event.revision)||event.revision<=latest||event.value!==value||
-         revision&&revision!==event.revision)conflict=true
+         event.rejected===true||revision&&revision!==event.revision)conflict=true
       else revision=event.revision
       ready.resolve()
     }
@@ -29,12 +30,11 @@ export function bindFeedback(binding){
       async check(until){
         if(!available||live.aborted)return
         if(conflict)return {conflict:true}
-        // Missing feedback must not postpone a scheduled frame. Allow a
-        // short parallel read after a notification already in hand.
-        const remaining=until-performance.now()
-        if(!revision&&remaining<1)return
-        const budget=Math.min(40,Math.max(revision?20:0,remaining))
-        const deadline=performance.now()+budget
+        // Collection begins at dispatch, but the independent evidence window
+        // starts only AFTER delivery/release. Never borrow a prior image tick.
+        const deadline=Math.min(until,performance.now()+waitMs)
+        const budget=deadline-performance.now()
+        if(budget<=0)return
         const cancel=()=>ready.resolve()
         live.addEventListener("abort",cancel,{once:true})
         const timer=setTimeout(()=>local.abort(),Math.ceil(budget))
@@ -47,7 +47,7 @@ export function bindFeedback(binding){
           const actual=await Promise.race([read({signal:live}),interrupted.promise])
           if(conflict)return {conflict:true}
           if(live.aborted||performance.now()>=deadline||actual==null)return
-          if(actual.key!==key||actual.revision!==revision||actual.value!==value)return {conflict:true}
+          if(actual.rejected===true||actual.key!==key||actual.revision!==revision||actual.value!==value)return {conflict:true}
           latest=revision;return {revision,value}
         }catch{return conflict?{conflict:true}:undefined}
         finally{clearTimeout(timer);live.removeEventListener("abort",cancel)}

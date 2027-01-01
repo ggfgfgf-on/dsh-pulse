@@ -362,12 +362,14 @@ test("a new binding cannot bypass an unanswered input after the driver has retur
 })
 
 for(const hold of [0,105,960])test(`release is independent of down reply for hold=${hold}`,{timeout:2700},async t=>{
-  const {page,runner,opts,calls}=fixture(t)
+  let witness
+  const holdTiming={observe({key},emit){witness=phase=>emit({key,phase,atMs:performance.now()})}}
+  const {page,runner,opts,calls}=fixture(t,hold?{holdTiming}:{})
   // The receiver acknowledges down only AFTER up. Waiting for down before
   // scheduling the release would deadlock or substitute the driver timeout.
   const down=Promise.withResolvers();let at,elapsed
-  page.mouse.down=()=>{at=performance.now();calls.push("down");return down.promise}
-  page.mouse.up=()=>{elapsed=performance.now()-at;calls.push("up");down.resolve()}
+  page.mouse.down=()=>{at=performance.now();witness?.("down");calls.push("down");return down.promise}
+  page.mouse.up=()=>{elapsed=performance.now()-at;witness?.("up");calls.push("up");down.resolve()}
   const r=await runner.runJS({...opts,effects:[{...opts.effects[0],hold}],
     step:({previous})=>previous?{ack:true,done:true}:{...tap,hold}})
   assert.equal(r.reason,"complete");assert.equal(r.seen,1)
@@ -417,4 +419,91 @@ test("negative release response never counts as a confirmed click",async t=>{
   const r=await run(()=>tap)
   assert.equal(r.tail[0].delivery.release,"unconfirmed");assert.equal(r.pending,true)
   assert.equal(runner.reviewed(r.reviewId),false)
+})
+
+test("long holds collect the original application rejection before accepting visual changes",async t=>{
+  for(const kind of ["delayed","during","missing"]){
+    let emit
+    const feedback={value:"stored",waitMs:55,listen({key},report){emit=()=>report({key,revision:3,value:"rejected"})},read(){throw Error("not committed")}}
+    const {runner,page,opts,calls}=fixture(t,{feedback}),hold=115
+    page.mouse.down=()=>{calls.push("down");if(kind==="during")emit()}
+    page.mouse.up=()=>{calls.push("up");if(kind==="delayed")setTimeout(emit,6)}
+    const result=await runner.runJS({...opts,appAck:"continue",limit:2,effects:[{...opts.effects[0],hold}],
+      step:({previous})=>({...tap,hold,ack:!!previous})})
+    assert.equal(result.reason,kind==="missing"?"feedback-missing":"feedback-conflict")
+    assert.deepEqual([result.attempted,result.seen,result.pending],[1,0,true])
+    assert.deepEqual(calls,[[18,20],"down","up"])
+  }
+})
+
+test("strict hold needs a receiver before review; slow dispatch alone cannot attest duration",async t=>{
+  const {runner,opts,page,plans}=fixture(t),hold=110
+  const args={...opts,effects:[{...opts.effects[0],hold}],step:({previous})=>previous?{ack:true,done:true}:{...tap,hold}}
+  await assert.rejects(runner.runJS({...args,requireHoldTiming:true}),/hold-timing-required/)
+  assert.equal(plans.length,0)
+  page.mouse.down=()=>delay(90)
+  const r=await runner.runJS(args)
+  assert.deepEqual([r.reason,r.pending,r.seen],["hold-unverified",true,0])
+  assert.equal(r.tail[0].delivery.timing.status,"unverified")
+})
+
+test("correlated receiver timestamps exclude inbound latency and reject short or unrelated evidence",async t=>{
+  for(const variant of ["valid","short","foreign"]){
+    let notify,at,duration
+    const holdTiming={toleranceMs:35,observe({key},emit){notify=(phase,atMs)=>emit({key:variant==="foreign"?"other":key,phase,atMs})}}
+    const {runner,page,opts}=fixture(t,{holdTiming}),hold=170
+    page.mouse.down=async()=>{await delay(90);at=performance.now();notify("down",at)}
+    page.mouse.up=()=>{duration=performance.now()-at;notify("up",at+(variant==="short"?4:duration))}
+    const r=await runner.runJS({...opts,requireHoldTiming:true,effects:[{...opts.effects[0],hold}],
+      step:({previous})=>previous?{ack:true,done:true}:{...tap,hold}})
+    assert.equal(r.reason,variant==="valid"?"complete":variant==="short"?"hold-mismatch":"hold-unverified")
+    assert.equal(r.pending,variant!=="valid");assert.equal(r.seen,variant==="valid"?1:0)
+    if(variant==="valid"){assert.ok(duration>=hold-2);assert.equal(r.tail[0].delivery.timing.status,"verified")}
+  }
+})
+
+test("receiver-owned executor alone owns both edges, including cancellation",async t=>{
+  for(const mode of ["normal","cancel","short"]){
+    const events=[],hold=120
+    const holdTiming={async execute({key,signal}){
+      events.push("down");const pressedAtMs=performance.now()
+      if(mode==="cancel")setImmediate(()=>runner.stop())
+      try{await delay(mode==="short"?8:hold,null,{signal})}catch{signal.throwIfAborted()}
+      finally{events.push("up")}
+      return {key,pressedAtMs,releasedAtMs:performance.now(),released:true}
+    }}
+    const {runner,calls,opts}=fixture(t,{holdTiming})
+    const r=await runner.runJS({...opts,requireHoldTiming:true,effects:[{...opts.effects[0],hold}],
+      step:({previous})=>previous?{ack:true,done:true}:{...tap,hold}})
+    assert.deepEqual(calls,[[18,20]]);assert.deepEqual(events,["down","up"])
+    assert.equal(r.reason,mode==="cancel"?"stopped":mode==="short"?"hold-mismatch":"complete")
+    assert.equal(r.pending,mode!=="normal")
+  }
+})
+
+test("a lost owner stays fenced by ID while a separate page can run and be reviewed independently",async t=>{
+  const f=fixture(t),other=fixture(t),stalled=Promise.withResolvers(),started=Promise.withResolvers()
+  f.page.mouse.down=()=>{started.resolve();return stalled.promise}
+  const first=f.run(()=>tap);await started.promise;f.runner.stop();const a=await first
+  assert.equal(f.runner.reviewed(a.reviewId),false)
+  const b=await f.runner.runJS({...other.opts,step:()=>tap})
+  assert.deepEqual(f.runner.status().reviewIds,[a.reviewId,b.reviewId])
+  assert.equal(f.runner.reviewed(b.reviewId),true)
+  await assert.rejects(f.run(()=>tap),/original review/)
+  f.page.isClosed=()=>true;f.page.emit("close")
+  assert.deepEqual(f.runner.status().reviewIds,[a.reviewId]);assert.equal(f.runner.reviewed(a.reviewId),true)
+  stalled.resolve();await new Promise(setImmediate)
+  assert.equal(f.runner.status().phase,"idle")
+})
+
+test("aborting a stuck lookahead quarantines that page until drain, without delaying close",{timeout:1800},async t=>{
+  const {captureLane}=await import("../authoring/program-pipeline.js")
+  const f=fixture(t),io=Promise.withResolvers(),start=Promise.withResolvers()
+  f.page.screenshot=()=>{start.resolve();return io.promise}
+  const life=new AbortController(),lane=captureLane(life.signal,()=>assert.fail("late fault"))
+  lane.offer(f.source,0,true,60);await start.promise;life.abort();await lane.close()
+  await assert.rejects(f.run(()=>tap),/already in use/)
+  io.resolve(picture(11));await new Promise(setImmediate)
+  f.page.screenshot=()=>picture(11)
+  assert.equal((await f.run(()=>({done:true}))).reason,"complete")
 })

@@ -19,10 +19,11 @@ export function wideOptions(options){
 }
 
 const pos=z.int().positive(),time=z.number().nonnegative().max(Number.MAX_SAFE_INTEGER)
+const hint=z.array(z.int().min(0).max(1000)).length(4).refine(([l,t,r,b])=>l<r&&t<b)
 const schema=z.object({
   page:pos,offset:z.int().nonnegative(),startMs:time,endMs:time,firstMs:time,lastMs:time,maxGapMs:time,
   width:pos.max(1024),height:pos.max(720),count:pos,reusedFrames:z.int().nonnegative().optional(),candidates:pos.max(240),cellLimit:pos.max(16),
-  cells:z.array(z.strictObject({cell:pos,atMs:time,readyMs:time,role:z.enum(["change","context"])})).min(1).max(16)
+  cells:z.array(z.strictObject({cell:pos,atMs:time,readyMs:time,changeRegion:hint.nullish(),role:z.enum(["change","context"])})).min(1).max(16)
 })
 
 // Only metadata is kept in JS. Native pages arrive in order; their cells have

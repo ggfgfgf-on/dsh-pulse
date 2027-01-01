@@ -8,7 +8,7 @@ import {describeAt,verifyAt} from "./story-state.js"
 import {compareCells} from "./appearance.js"
 import {checkOwner,checkedJournal} from "./motion-journal.js"
 
-const help="User: preview a window in /pulse servo, then /pulse story [track] [detail] [app] for 2 s. Or /pulse story wide [seconds=N|continuous] [cells=N] for page-by-page visual history. Use list, index, sheet by page or atMs, then zoom by global cell. Only the user can finish capture with /pulse story finish. /pulse story inspect enables compare on local tile centers. Use discover for an automatic anchor or focus 1..16 for a manual start; never use this as identity. motion uses cell and region on a track history for rotation and scale. /pulse story motion api NAME adds an independent same-window journal that may only shorten a trace. track follows a textured patch; state uses its objectId to inspect a replay prefix or estimate motion, never live identity. After a break re-select. detail permits original crops. app adds timing only (S within 80 ms, ? ambiguous). Esc or /pulse stop clears local history, not delivered images."
+const help="User: preview a window in /pulse servo, then /pulse story [track] [detail] [app] for 2 s. Or /pulse story wide [seconds=N|continuous] [cells=N] for page-by-page visual history. Use list, index, sheet by page or atMs, then zoom by global cell. Use priority=1..16 to favor one tile in reading order. changeRegion is a historical crop hint in thousandths, never a target. Only the user can finish capture with /pulse story finish. /pulse story inspect enables compare on local tile centers. Use discover for an automatic anchor or focus 1..16 for a manual start; never use this as identity. motion uses cell and region on a track history for rotation and scale. /pulse story motion api NAME adds an independent same-window journal that may only shorten a trace. track follows a textured patch; state uses its objectId to inspect a replay prefix or estimate motion, never live identity. After a break re-select. detail permits original crops. app adds timing only (S within 80 ms, ? ambiguous). Esc or /pulse stop clears local history, not delivered images."
 const source=z.string().uuid()
 const cellId=z.int().positive()
 const pageArgs={page:cellId.optional(),atMs:z.number().nonnegative().max(Number.MAX_SAFE_INTEGER).optional()}
@@ -29,7 +29,7 @@ function infoFor(wide){
   const duration=wide?.durationMs??2000,limit=wide?.cellLimit??6,frames=duration/16
   const time=z.number().finite().min(0).max(duration)
   return z.object({
-    cells:z.array(z.strictObject({cell:z.number().int(),atMs:time,readyMs:time,sample:z.number().int().min(1).max(125).nullish(),hasDetail:z.boolean().optional(),role:z.enum(["change","context"])})).min(1).max(limit),
+    cells:z.array(z.strictObject({cell:z.number().int(),atMs:time,readyMs:time,sample:z.number().int().min(1).max(125).nullish(),changeRegion:coordinates.nullish(),hasDetail:z.boolean().optional(),role:z.enum(["change","context"])})).min(1).max(limit),
     count:z.number().int().min(1).max(Math.floor(frames)),reusedFrames:z.int().nonnegative().optional(),previews:z.number().int().nonnegative(),
     width:z.number().int().positive().max(1024),height:z.number().int().positive().max(720),
     detail:z.strictObject({width:z.number().int().min(20).max(8192),height:z.number().int().min(20).max(8192),
@@ -157,6 +157,10 @@ export class StorySession {
     return `历史分镜 ${n} 格${modes}${detail}${t.info.trimmed?" · 已截短":""} · 还可查看 ${Math.ceil((t.deadline-clock())/1000)} 秒`
   }
   async arm(signal,options=[]){
+    const picks=options.filter(s=>s.startsWith("priority="))
+    if(picks.length>1||picks.length&&!/^priority=([1-9]|1[0-6])$/.test(picks[0]))throw Error("用法：priority=1..16，按窗口 4×4 从左上到右下选一个重点区。")
+    const priority=picks.length?Number(picks[0].slice(9)):null
+    if(priority)options=options.filter(s=>s!==picks[0])
     const wide=wideOptions(options)
     if(wide)options=[]
     const inspect=options.length===1&&options[0]==="inspect"
@@ -203,7 +207,7 @@ export class StorySession {
         }
         this.check(t);signal.throwIfAborted()
       }
-      app.send({kind:"story-start",id:t.epoch,source:t.id,detail,audio,track,...(wide??{}),...(motion?{motion:true}:{}),...(adapter?{journal:true}:{}),...(inspect?{inspect:true}:{})})
+      app.send({kind:"story-start",id:t.epoch,source:t.id,...(priority?{priority}:{}),detail,audio,track,...(wide??{}),...(motion?{motion:true}:{}),...(adapter?{journal:true}:{}),...(inspect?{inspect:true}:{})})
       await wait(t.start.promise,signal);this.check(t)
       if(t.pages){
         const scope=wide.untilFinish?"连续记录，直到 /pulse story finish":`记录 ${wide.durationMs/1000} 秒`

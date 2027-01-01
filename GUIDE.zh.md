@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.3.3 正式版
+# Pulse 使用说明 · 0.3.4 正式版
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.3.3` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.3.4` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -1137,15 +1137,24 @@ try {
 
 `browserRunner()` 的 `pause()` 暂停新的决策，`resume()` 只在本次执行仍有效时继续。`status()` 返回 `phase` 和 `pauseRequested`。按下后请求暂停会先完成松开和回读，恢复须读新帧。暂停不延长触发时限、页面租期或交接有效期；原生程序已有不可重算的旧输入请求时会返回 `pause-recheck`，须重新核对。`stop()` 立即中断，`close()` 同时关闭运行器。
 
-**按下和松开分开核对。** `pageSource` 在派发按下时启动独立单调时钟。`hold:0` 立即发出松开，长按到时只发一次松开。按下回包迟到、丢失或异步报错不延长或缩短这段时间。明确停止、撤权、目标失效或总时限到达会提前结束。按下和松开按同一页面通道有序提交，驱动须按顺序投递，不能等待前一条业务回执才接收下一条。
+**先区分派发时长和实际时长。** 默认 `pageSource` 只知道派发时刻。`hold:0` 立即发出松开；长按到时只发一次松开，明确停止或失去目标会提前结束。`holdTiming` 汇总 `requested`、`verified`、`unverified` 次数。`dispatchMs` 是发出两条命令的间隔，不能当成接收端实测值。只有派发时钟时，按下回复等待超过 80 ms 或请求时长的一半，或释放迟于计划超过 80 ms，返回 `hold-unverified`。程序完成也不能证明未测得的时长。
+
+**精确时长。** `runner.runJS` 和 `runner.run` 可传 `requireHoldTiming:true`，有长按但没有受信计时能力时在审核和派发前拒绝。集成方在 `pageSource` 绑定以下一种能力；审核计划显示 `holdTiming.level`，动作记录中仅接收端证据给出 `actualMs`。两次事件必须用同一单调时钟，使用毫秒。偏差上限取 `toleranceMs`（默认 24，允许 0–100）与申请时长的 1/4 两者较小值。
+
+- `holdTiming:{observe,toleranceMs}`：`observe({key,x,y,hold,signal},notify)` 同步登记本次手势的接收端观察，随信号撤销清理。按实际事件调用 `notify({key,phase:"down",atMs})` 和 `notify({key,phase:"up",atMs})`。计时器仍在运行且剩余时间足够时按收到的按下事件重新计时；不再按一次，不突破已批总时限。
+- `holdTiming:{execute,toleranceMs}`：`execute({key,x,y,hold,startBy,finishBy,signal})` 在已审核的位置独立完成一对按下和释放，所有者负责取消、超时保护与保证原目标。两个期限以当前 Node 的 `performance.now()` 为基准。过期且从未派发时返回 `{key,sent:false}`；已完成返回 `{key,released:true,pressedAtMs,releasedAtMs}`。Pulse 不会再补一次松开。
+
+两条路径都拒绝错号或缺失的时长证据。实测不符为 `hold-mismatch`，不能按图像成功放行。普通 Windows 窗口不具备设备接收端时钟；单击成对提交，仍需独立结果信号。
 
 浏览器移动或松开的驱动等待最多 800 ms，还受相应有效期限制；发出松开后并行等按下回包最多约 120 ms，停止时松开确认也最多再等约 120 ms。`runJS` 的 `tail[].delivery` 与声明式 `transport.inputTail[]` 各自列出 `press`、`release`。`confirmed` 是对应驱动回复，`unconfirmed` 是送达情况未明；两者都不替代业务检查。
 
 标准 Playwright 驱动按原有 API 使用。受信适配器仅在能够保证从未派发且之后也不会派发时，才可由 `mouse.down()` 明确返回 `false`。松开前收到这种拒绝时为 `not-sent / not-needed`，不发松开；先前的移动仍要核对。超时或抛异常不能证明未送达，仍须按期尝试一次松开。下游若丢掉按下却接受松开，可能只收到一个松开事件。`pending` 须按原号核对；通道未排空时 `reviewed` 返回 `false`。松开明确失败的页面停止接收新输入。
 
-**可选应用接口（受信的本地集成）。** 在 `pageSource` 传 `feedback:{value,listen,read}`。`value` 是 1–40 位字母、数字、下划线或短横线。`listen({key,gesture,signal},notify)` 同步订阅原应用日志，随 `signal` 撤销清理。应用必须能把事件关联到本次 `key`，在移动或抬起指令发出后，向 `notify` 传 `{key,revision,value}`。`read({signal})` 独立读取已提交状态，返回同形记录，修订号须为递增的安全正整数。不能把点击事件、旧日志或收到的通知原样转发当作独立读回。
+**应用接口。** 在 `pageSource` 传 `feedback:{value,listen,read,waitMs,required}`。`value` 是短标记，`listen({key,gesture,signal},notify)` 同步订阅并在取消时清理。派发后向 `notify` 传 `{key,revision,value}`；拒绝可带 `rejected:true`。`read({signal})` 要独立读取已提交状态并返回同形记录。修订号须为递增的安全正整数。同号拒绝或冲突返回 `feedback-conflict`；不得复制通知充当读回。
 
-`runJS` 可选 `appAck:"finish"`（仅 `limit:1`）或 `appAck:"continue"`，审批计划会列出相应模式和标记。两份证据一致才计入 `appReceipts`。继续模式的下个 `step` 收到 `confirmed` 和新图，原动作已核对，不必再发 `ack`。若未接入、缺证或超时，仍由原来的新图回调确认；同号冲突返回 `feedback-conflict` 并等待核对。声明式 `run` 的 `wake` 仅提前一次视觉取样，保留原 `ack`、稳定时间及最终复核。两条路径都不宣称业务成功。
+监听在输入前登记，按下期间也收集反馈。送达或松开后另给 `waitMs`（默认 80，10–500）核对，不借上一帧的时间，不超过硬期限。`runJS` 可选 `appAck:"finish"`（仅 `limit:1`）或 `appAck:"continue"`，两份证据一致才计入 `appReceipts`。继续模式的下一次 `step` 得到 `confirmed` 和新图。未指定快速模式的绑定与声明式程序仍要验证画面。已绑定应用回执的多步、`continue` 或 `required:true` 在缺证时返回 `feedback-missing`，不会继续发输入；其他单步可在缺证时回退到新画面。
+
+**恢复。** `runner.status().reviewIds` 与 Host 页面状态的 `outstanding` 列出原号，只有原提供方可逐一核对。原页面确已关闭时，可在人工核对后结束该号的本地等待；关闭不代表原操作成功。已失效来源的迟到回包不会重发输入。另一个可确认独立的页面可以正常运行，原始身份不明的提供方须先处理旧记录。每个运行器或 Host 会话最多保留 32 个未决号。
 
 ### 浏览器局部画面
 
@@ -1351,7 +1360,9 @@ try {
 
 例如问“刚才列表怎么从 60 行变成 40 行？”模型用 `pulse_story` 的 `list` 获取本次来源号；对分页记录用 `index` 看每页时间、首尾格号和采样间隙，依 `nextPage` 继续。`sheet` 可按 `page`（从 1 开始）或 `atMs`（从 0 开始，单位毫秒）取图，两者只选一个。先取对应页，再用 `zoom` 和图上的全局 `cell` 编号放大。`count` 是已完成页的采样总数，`recordedMs` 是当前观察进度；`sheet` 中的 `count`、`candidates` 和 `cells` 则分别表示该页的采集帧数、候选帧数和实际入选格子。
 
-**自适应选帧。** 先在原 64×36 指纹上追踪同一位置短时变化又恢复的信号。周期性旋转和光标闪烁不持续占用优先格；跳转保留前后文，缓慢滚动按累计变化分配其余格。取图节奏、手动 `cells` 上限和页内全局格号不变。`reusedFrames` 是本页预览像素逐字节相同而复用编码的次数，仍有独立的样本时间。仅指纹类似不复用。
+**自适应选帧。** 在预览图降为 64×36 指纹前，先比较 8×8 像素小块和周围变化。短时局部提示、全局跳转和滚动分别参与选帧，持续变化的同一区域不反复优先。`reusedFrames` 仍只统计像素逐字节一致的预览。
+
+例如 `/pulse story wide cells=12 priority=16` 优先保留窗口右下角的细小变化。`priority` 可用于短、长和连续分镜，按 4×4 从左上到右下编号 1–16，只影响排序。入选格可带 `changeRegion` 千分框。先看 `sheet`，再按格 `zoom`；只有预先开启 `detail` 且该格保留原图时，才可把框传给 `crop`。历史框不证明业务结果，也不是实时坐标。
 
 本机比较整帧和局部变化，尽量保留短闪、跳转前后的状态和时间跨度。每个候选池最多 240 帧、32 MiB；输出单页不超过 1440 × 1000。取图和应用刷新可能导致遗漏。分页时仅将选中帧暂存在当前进程独占的自动删除文件中，磁盘占用会随录制增长。窗口切换、Esc、`/pulse stop`、面板关闭或录完 60 秒到期会清除本地历史。已交给模型的图片仍留在会话中。分镜是历史证据，不能作为当前点击坐标或操作成功凭据。
 

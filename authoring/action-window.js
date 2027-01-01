@@ -52,9 +52,25 @@ export function sendingInput(port){
   const owner=ownerOf(port)
   return sending.has(owner)||driverBusy(owner)
 }
+// Timed-out native reads keep their owner fenced until the original promise
+// settles. Neither stopping the caller nor opening a new binding drains it.
+const reading=new WeakSet()
+export function readBusy(port){return reading.has(ownerOf(port))}
+export function canReview(port){
+  const source=port.provider??port,page=sourcePages.get(source)
+  if(!sendingInput(port))return true
+  try{return page?.isClosed()===true}catch{return false}
+}
+export async function readOnce(port,acquire){
+  const owner=ownerOf(port)
+  if(reading.has(owner))throw Error("capture-busy")
+  reading.add(owner)
+  try{return await acquire()}finally{reading.delete(owner)}
+}
+
 export async function sendInput(port,command,signal){
   const owner=ownerOf(port)
-  if(reviews.has(owner)||sendingInput(port))throw Error("driver-busy")
+  if(reviews.has(owner)||sendingInput(port)||readBusy(port))throw Error("driver-busy")
   sending.add(owner)
   try{return await port.input(command,signal)}finally{sending.delete(owner)}
 }

@@ -1,5 +1,17 @@
 import {pngInfo,stat} from "./program-frames.js"
 import {timingWindow} from "./program-budget.js"
+import {readOnce} from "./action-window.js"
+
+// A reader can ignore both the requested budget and cancellation. Stop
+// awaiting it here while readOnce continues to fence only its own page.
+async function speculative(port,signal,budget,request){
+  const wake=Promise.withResolvers(),stop=()=>wake.reject(Error("capture-interrupted"))
+  signal.throwIfAborted()
+  const timer=setTimeout(stop,budget+80)
+  signal.addEventListener("abort",stop,{once:true})
+  try{return await Promise.race([readOnce(port,request),wake.promise])}
+  finally{clearTimeout(timer);signal.removeEventListener("abort",stop)}
+}
 
 // At most one acquisition in flight. No buffered loop: each actual sample
 // can arrange one successor, but there is never a backlog of screenshots.
@@ -79,7 +91,7 @@ export function captureLane(signal,stop){
     const budget=Math.max(1,Math.floor(Math.min(maxAge-3,estimate?Math.max(34,demandFloor,estimate*1.75+spread*2):maxAge)))
     if(bounded){limited++;limits.push(budget)}
     const read=async()=>{
-      const raw=bounded?await port.captureAhead(signal,budget):await port.capture(signal)
+      const raw=await speculative(port,signal,budget,()=>bounded?port.captureAhead(signal,budget):port.capture(signal))
       signal.throwIfAborted()
       if(bounded&&raw===null){
         // A timed-out request already consumed the speculative budget.
@@ -137,11 +149,7 @@ export function captureLane(signal,stop){
   }
   return {offer,take,discard,schedule,cancelTimer,observeRead,async close(){
       closed=true;cancelTimer()
-      if(pending){
-        let timer
-        try{await Promise.race([discard(),new Promise(resolve=>{timer=setTimeout(resolve,3300)})])}
-        finally{clearTimeout(timer)}
-      }
+      if(pending){pending=null;dropped++}
     },
     stats:()=>({started,used,dropped,forReview,skippedBusy,skippedByCost,drainPauses,pressure,suspensions,deferrals,recoveries,timeoutPauses,drainMs:stat(drain),scheduled,dueReads,cancelled,skip,expired,tooEarly:late,slow,limited,timedOut,nearExpiry,budgetMs:stat(limits),waitMs:stat(wait),discardWaitMs:stat(wasted),bytes,captureMs:stat(cost),overlapMs:stat(overlap),ageMs:stat(age)})}
 }
@@ -203,7 +211,7 @@ export function latestCapture(port,signal,valid,fail){
         stats.budgetBypass++;halt();return
       }
       stats.started++;next=at+period
-      const raw=await port.captureAhead(signal,budget)
+      const raw=await speculative(port,signal,budget,()=>port.captureAhead(signal,budget))
       if(closed||signal.aborted)return
       const end=clock(),ms=end-at;cost.push(ms)
       if(raw===null){stats.timedOut++;pace(maxAge,maxAge);return}
@@ -258,11 +266,6 @@ export function latestCapture(port,signal,valid,fail){
     required(ms,maxAge){stats.demand++;pace(ms,maxAge)},
     async close(){
       closed=true;halt();discard()
-      if(work){
-        let timeout
-        try{await Promise.race([work,new Promise(resolve=>{timeout=setTimeout(resolve,3300)})])}
-        finally{clearTimeout(timeout)}
-      }
     },
     stats:()=>({...stats,ageMs:stat(age),captureMs:stat(cost),drainMs:stat(drain)})}
 }

@@ -1,5 +1,5 @@
 import {randomUUID} from "node:crypto"
-import {sendInput} from "./action-window.js"
+import {sendInput,readOnce,sourcePages} from "./action-window.js"
 import {releaseGraceMs} from "./browser-gesture.js"
 import {pageBudget,programBudget,programNumber,seedPixelBudget,timingWindow,slowFrames,frameCosts} from "./program-budget.js"
 import {stageLedger,stageEvidence} from "./program-recovery.js"
@@ -80,6 +80,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   const choiceChecks=parts.map(({followView},i)=>!pump&&!followView&&bound[i].choiceReview===true&&
     bound[i].lookahead===true&&!bound[i].subscribe&&!bound[i].sharedRead&&allowances[i].effects.some(e=>e.choiceReview))
   let spans=0,savedBytes=0,multiSpans=0,regionsSent=0,earlyReceipts=0
+  let holds=0,verifiedHolds=0
   const demand=timingWindow(),fallback=timingWindow(),firstEvidence=timingWindow(),inputTail=[]
   let peakCapture=null,liveOrdinal=0
   function finish(why,msg){
@@ -116,14 +117,19 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       if(msg.kind==="picture"){
         const seed=msg.phase==="seed"
         fail(seed?i===seeds.length&&step===-1:seeds.length===parts.length&&(msg.phase==="live"&&(step===i||step+1===i)||msg.phase==="confirm"&&step===i),"stage-order")
-      if(msg.phase==="live"){
-        if(gate&&(gate.paused||gate.epoch!==frameEpoch)&&msg.purpose!=="ack"){
-          lane.cancelTimer();await gate.ready(active);await confirm()
-          priorLive=latestLive=null;afterInput=clock()
+        if(msg.phase==="live"){
+            // While paused, only the trusted worker can request the closing
+            // reads of an issued stage. Never advance the epoch on those reads.
+            const draining=msg.purpose==="ack"||msg.finishing===true&&step===i&&perStage[i]>0
+            if(!draining){
+                if(gate&&(gate.paused||gate.epoch!==frameEpoch)){
+                    lane.cancelTimer();await gate.ready(active);await confirm()
+                    priorLive=latestLive=null;afterInput=clock()
+                }
+                frameEpoch=gate?.epoch??0
+            }
+            gate?.enter(draining?"receipt":step!==i&&step>=0?"handoff":"waiting")
         }
-        gate?.enter(msg.purpose==="ack"?"receipt":step!==i&&step>=0?"handoff":"waiting")
-        frameEpoch=gate?.epoch??0
-      }
         if(seed||step!==i||clock()-verifiedAt>=300)await confirm()
         if(!seed&&step!==i){
           await withLease(active,()=>lane.discard())
@@ -193,7 +199,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
           if(ahead||pushed)patch=null
         }
         const scope=patch??p.clip,acquired=pushed?.at??ahead?.at??clock()
-        const raw=pushed?.bytes??ahead?.bytes??(seed&&entry.seed?entry.seed:await withLease(active,()=>patch?p.captureRegion(patch,active):p.capture(active)))
+        const raw=pushed?.bytes??ahead?.bytes??(seed&&entry.seed?entry.seed:await withLease(active,()=>readOnce(p,()=>patch?p.captureRegion(patch,active):p.capture(active))))
         const bytes=Buffer.isBuffer(raw)?raw:Buffer.from(raw),bgrx=!!pushed?.raw
         checkpoint();const {width,height}=pushed||ahead?scope:pngInfo(bytes)
         if(pushed)ages.push(clock()-pushed.at)
@@ -305,23 +311,31 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         firstAgeMs:round(before-first.at),lastAgeMs:round(before-lastFrame.at),
         betweenMs:round(lastFrame.at-first.received),deliveryMs:null}
       inputTail.push(timing)
-    gate?.enter("executing")
-    pendingIO=sendInput(p,{x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,finishBy:until,feedbackUntil:lastEvidenceAt+programBudget(entry.program).tick,expires:Math.min(startBy,until-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active)
-    const receipt=await pendingIO;pendingIO=null
-    if(ended)return
-    if(receipt?.key===key){
-      const state=receipt.delivery
-      if(["confirmed","not-sent","unconfirmed"].includes(state?.press))timing.press=state.press
-      if(["confirmed","not-needed","unconfirmed"].includes(state?.release))timing.release=state.release
-      if(["not-sent","driver-timeout"].includes(receipt.reason))throw Error(receipt.reason)
-    }
+      if(hold)holds++
+      gate?.enter("executing")
+      pendingIO=sendInput(p,{x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,finishBy:until,expires:Math.min(startBy,until-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active)
+      const receipt=await pendingIO;pendingIO=null
+      if(ended)return
+      if(receipt?.key===key){
+        const state=receipt.delivery
+        if(["confirmed","not-sent","unconfirmed"].includes(state?.press))timing.press=state.press
+        if(["confirmed","not-needed","unconfirmed"].includes(state?.release))timing.release=state.release
+        if(state?.timing&&hold){
+          const {level,status,actualMs,dispatchMs,replyMs}=state.timing
+          if(["dispatch","receiver","executor"].includes(level)&&["verified","unverified","mismatch"].includes(status))
+            timing.hold={level,status,requestedMs:hold,...Object.fromEntries(Object.entries({actualMs,dispatchMs,replyMs}).filter(([,v])=>Number.isFinite(v)&&v>=0))}
+        }
+        if(["not-sent","driver-timeout","hold-unverified","hold-mismatch"].includes(receipt.reason))throw Error(receipt.reason)
+      }
+      if(timing.hold?.status==="verified")verifiedHolds++
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()
-    fail(receipt?.key===key&&receipt.applied===true,"transport-unknown")
-    if(receipt.feedback?.conflict)throw Error("feedback-conflict")
-    const early=!!p.appSignal&&receipt.feedback?.value===p.appSignal&&Number.isSafeInteger(receipt.feedback.revision)&&receipt.feedback.revision>0
-    if(early)timing.appReceipt=true
-    timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,early?{applied:true,readNow:true}:{applied:true})
-    gate?.enter("receipt")
+      fail(receipt?.key===key&&receipt.applied===true,"transport-unknown")
+      if(receipt.feedback?.conflict)throw Error("feedback-conflict")
+      if(receipt.feedback?.missing)throw Error("feedback-missing")
+      const early=!!p.appSignal&&receipt.feedback?.value===p.appSignal&&Number.isSafeInteger(receipt.feedback.revision)&&receipt.feedback.revision>0
+      if(early)timing.appReceipt=true
+      timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,early?{applied:true,readNow:true}:{applied:true})
+      gate?.enter("receipt")
       // Only start after an acknowledged input. The worker still asks for and
       // validates the actual feedback; this capture is never an approval.
       const strategy=entry.program.strategy??"auto",profile=entry.program.profile
@@ -362,6 +376,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
   const programComplete=reason==="complete"&&sent===seen&&!status?.pending&&!!chain
   const needsResultCheck=!!sent&&(!programComplete||!chain.allVisual||!!chain.resultReview.length)
   return {phase:reason==="complete"?"finished":"stopped",reason,report:status,events,attempted:sent,seen,bySource:counts,
+    holdTiming:{requested:holds,verified:verifiedHolds,unverified:holds-verifiedHolds},
     resultReview:chain?.resultReview??null,chain,pendingSlots,pending:sent!==seen||!!status?.pending,programComplete,
     observedComplete:programComplete&&!needsResultCheck,needsResultCheck,
     visualVerified:programComplete&&chain.allVisual&&!needsResultCheck,businessConfirmed:false,
@@ -407,6 +422,7 @@ export function observationView(parts,ports,checks,check,plan,read,force=false){
       return source.captureRegion({...r,x:a.x+r.x,y:a.y+r.y},active)
     }
   }
+  if(sourcePages.has(source))sourcePages.set(view,sourcePages.get(source))
   return {parts:local,ports:[view],clip,area:a,choice}
 }
 
@@ -427,6 +443,10 @@ export function reviewStreams(parts,ports){
     const row=plan.get(stage.slot)??{slot:stage.slot,label:p.label,clip:p.clip,ms:0,limit:0,stages:[]}
     row.ms+=programBudget(m).ms;row.limit+=limit
     if(limit&&typeof p.appSignal==="string"&&/^[a-zA-Z0-9_-]{1,40}$/.test(p.appSignal))row.appAck={mode:"wake",value:p.appSignal}
+    if(row.appAck){
+      row.requireFeedback=!!p.requireFeedback||parts.some(s=>s!==stage&&s.program.limit>0)||row.limit>1
+      row.ackMs=Number.isInteger(p.appWaitMs)?p.appWaitMs:80
+    }
     if(!Number.isSafeInteger(p.limit)||p.limit<0||p.limit>programNumber||row.limit>p.limit)throw Error("Program exceeds granted inputs")
     const effects=[],choiceZones=new Set()
     function scan(code){
@@ -447,6 +467,7 @@ export function reviewStreams(parts,ports){
     }
     scan(m.code);for(const body of Object.values(m.fn??{}))scan(body)
     for(const e of effects)if(choiceZones.has(e.zone)&&e.action==="tap"&&!e.dynamic&&e.hold===0)e.choiceReview=true
+    if(effects.some(e=>e.hold))row.holdTiming=p.holdTiming??{level:"dispatch"}
     const branches=m.code[0]?.[0]==="pursue"?m.code[0][1].map(([when,fn])=>({
       when,zone:m.fn[fn][0][2],ack:m.fn[fn][1].slice(1),maxUses:1
     })):undefined

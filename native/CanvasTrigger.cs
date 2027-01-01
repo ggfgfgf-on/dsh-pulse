@@ -280,6 +280,8 @@ sealed partial class Surface {
         return new FollowPin{width=seed.ClientWidth,height=seed.ClientHeight,processBirth=Birth(this).ToString()};
     }
     [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
+    [DllImport("user32.dll",EntryPoint="SendNotifyMessageW")]
+    static extern bool QueueButton(IntPtr window,uint message,IntPtr flags,IntPtr position);
     [DllImport("user32.dll")] static extern uint MapVirtualKeyW(uint code,uint kind);
     [StructLayout(LayoutKind.Sequential)] struct FocusState {
         internal int size,flags;internal IntPtr active,focus,capture,menu,move,caret;internal int l,t,r,b;
@@ -365,6 +367,18 @@ sealed partial class Surface {
         if(signal!=null&&signal.Choice!=null&&!HasChoiceFocus(gesture,child))throw new SignalIssue("branch-focus","按键焦点已变化。");
         if(pressed!=null&&up==0)throw new InvalidOperationException("滚轮不支持按住。");
         started();
+        if(pressed==null&&up!=0){
+            // Submit both edges to the same window thread before waiting. A
+            // blocked down handler cannot hold the release hostage. WM_NULL
+            // checks responsiveness, not whether the application accepted it.
+            if(!QueueButton(child,down,flags,position))throw new SignalIssue("input-refused","原窗口未接受按下。");
+            if(GetWindowThreadProcessId(child,out owner)!=thread||owner!=pid||RootOf(child,2)!=hwnd||
+                !QueueButton(child,up,released,endPosition))
+                throw new SignalIssue("drive-release","无法向原窗口提交松开，请核对原操作。");
+            if(CanvasMessage(child,0,IntPtr.Zero,IntPtr.Zero,0x22,220,out reply)==IntPtr.Zero)
+                throw new SignalIssue("input-uncertain","窗口响应未确认，请核对原操作。");
+            return;
+        }
         try{
             uint timeout=pressed==null?650u:(uint)Math.Min(90,Math.Max(1,holdMs));
             bool confirmed=CanvasMessage(child,down,flags,position,0x22,timeout,out reply)!=IntPtr.Zero;

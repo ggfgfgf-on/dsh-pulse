@@ -148,7 +148,7 @@ sealed partial class Surface {
                         }
                         if(FlashCamera.Clock()>=deadline)d.Halt("timeout");else throw new OperationCanceledException();
                     };
-                    try{SignalInput(before,anchor,child,d.Gesture,null,trigger,ready,sent,during);}
+                    try{SignalInput(before,anchor,child,d.Gesture,null,trigger,ready,sent,during,d.MaxMs);}
                     finally{if(begin>=0)d.PressMs=(int)(FlashCamera.Clock()-begin);}
                 }
                 return;

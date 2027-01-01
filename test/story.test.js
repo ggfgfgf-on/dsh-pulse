@@ -248,15 +248,17 @@ test("an in-flight history batch cannot outlive a panel change",async t=>{
 
 test("wide is explicitly requested, remains read-only and binds its duration to the window",async t=>{
   const {story,begin,out,push,call,attachments}=lab(t)
-  for(const options of [["wide","app"],["track","wide"],["wide","motion"],["wide","seconds=0"],
+  for(const options of [["priority=0"],["priority=17"],["priority=1","priority=1"],["wide","app"],["track","wide"],["wide","motion"],["wide","seconds=0"],
     ["wide","cells=0"],["wide","seconds=2.5"],["wide","continuous","seconds=12"],["wide","cells=9007199254740992"],["wide","seconds=4","seconds=5"]])
     await assert.rejects(story.arm(AbortSignal.timeout(1500),options),/用法/)
   assert.equal(out.length,0)
-  const source=await begin(["wide","cells=16","seconds=12"])
+  const source=await begin(["wide","cells=16","seconds=12","priority=12"])
+  assert.equal(out[0].priority,12)
   assert.equal(out[0].durationMs,12000);assert.equal(out[0].cellLimit,16)
   assert.equal(out[0].audio||out[0].track||out[0].detail,false)
   assert.equal((await call({action:"list"})).sources[0].durationMs,12000)
   const cells=Array.from({length:16},(_,i)=>({cell:i+1,atMs:i*785,readyMs:i*785+3,role:i&&i<15?"change":"context"}))
+  cells[15].changeRegion=[610,580,690,660]
   push({kind:"story-ready",id:7,source,expires:now()+59000,count:320,candidates:181,previews:0,width:800,height:450,
     durationMs:12000,cellLimit:16,lastMs:cells.at(-1).atMs,maxGapMs:44,trimmed:false,cells})
   await assert.rejects(call({action:"zoom",source,cell:16}),/sheet/)
@@ -265,6 +267,7 @@ test("wide is explicitly requested, remains read-only and binds its duration to 
     const sent=out.at(-1);assert.equal(sent.cell,action==="sheet"?0:16)
     push({...sent,kind:"story-image",encoded:Buffer.from(action==="sheet"?[137,80,78,71]:[255,216,255,217]).toString("base64")})
     const read=await pending;assert.equal(read.cells.at(-1).cell,16);assert.equal(read.durationMs,12000)
+    assert.deepEqual(read.cells.at(-1).changeRegion,[610,580,690,660])
   }
   await assert.rejects(call({action:"track",source,cell:1,region:[10,10,120,120]}),/长分镜/)
   assert.equal(attachments.count,2);push({kind:"cut",id:8})

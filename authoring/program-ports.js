@@ -1,5 +1,5 @@
 import {randomUUID} from "node:crypto"
-import {lockReview,unlockReview,pendingReview,sendingInput} from "./action-window.js"
+import {lockReview,unlockReview,pendingReview,sendingInput,canReview,sourcePages,readBusy,readOnce} from "./action-window.js"
 import {defaultPageLeaseMs,pageBudget,programNumber} from "./program-budget.js"
 import {clipOf,reviewStreams,runStream,withLease,observationView,bindDelivery} from "./program-browser.js"
 import {pngInfo} from "./program-frames.js"
@@ -9,6 +9,7 @@ import {imageGrid} from "./frame-encoder.js"
 // the model has no meaning outside the original Agent and workspace.
 export class BrowserPorts {
   #ports=new Map();#runs=new WeakMap();#epoch=new WeakMap();#scope;#compiler;#closed=false;#all=new Set()
+  #reviews=new WeakMap()
   constructor(scope,compiler){this.#scope=scope;this.#compiler=compiler}
   async attach(agent,provider){
     if(this.#closed||!agent?.id||this.#scope.get("agents")?.get(agent.id)!==agent||!(provider.signal instanceof AbortSignal)||
@@ -26,7 +27,7 @@ export class BrowserPorts {
     const now=performance.now(),expires=provider.expires??now+defaultPageLeaseMs
     if(!Number.isFinite(expires)||expires<=now||expires-now>programNumber)throw Error("Invalid page lease")
     const row={id,provider,signal,workspace:addr.workspaceRoot,clip:clipOf(provider.clip),expires,
-      appSignal:provider.appSignal,
+      appSignal:provider.appSignal,appWaitMs:provider.appWaitMs,requireFeedback:provider.requireFeedback,holdTiming:provider.holdTiming,
       sharedRead:provider.sharedRead===true,latest:provider.latest===true&&provider.lookahead===true&&!provider.sharedRead&&!provider.subscribe&&typeof provider.captureAhead==="function",
       label:String(provider.label??"Browser").replace(/[\p{Cc}\p{Cf}]/gu,"").slice(0,80),gestures:[...new Set(provider.gestures)],limit:provider.limit,
       pairedReview:provider.pairedReview===true,streamReview:provider.streamReview===true&&!!provider.subscribe,lookahead:provider.lookahead===true,
@@ -41,10 +42,11 @@ export class BrowserPorts {
     },{once:true})
     rows.set(id,row);this.#ports.set(agent,rows)
     return {id,revoke:row.close,reviewed:attempt=>{
-      const run=this.#runs.get(agent)
-      if(sendingInput(row)||!run||run.id!==attempt||run.pending||!run.result?.pending||!run.reviewSources.includes(id))return false
-      if(!unlockReview(row,attempt))return false
-      run.resolved??=new Set();run.resolved.add(id);return true
+      const records=this.#reviews.get(agent),run=records?.get(attempt)
+      if(!run||run.pending||!run.reviewSources.includes(id)||!canReview(row)||!unlockReview(row,attempt))return false
+      run.resolved??=new Set();run.resolved.add(id)
+      if(run.reviewSources.every(source=>run.resolved.has(source)))records.delete(attempt)
+      return true
     }}
   }
   list(agent,workspace){
@@ -58,12 +60,12 @@ export class BrowserPorts {
   }
   async frame(a,ctx,signal){
     const p=this.#get(ctx,a.source)
-    if(p.reading||p.captures>=p.imageLimit||!ctx.attachments)throw Error("画面读取忙或额度已用完。")
+    if(readBusy(p)||p.reading||p.captures>=p.imageLimit||!ctx.attachments)throw Error("画面读取忙或额度已用完。")
     p.reading=true;p.captures++;p.last=null
     try{
       const stop=AbortSignal.any([signal,p.signal,AbortSignal.timeout(4200)])
       const taken=performance.now()
-      const data=Buffer.from(await withLease(stop,()=>p.capture(stop)));stop.throwIfAborted();const size=pngInfo(data)
+      const data=Buffer.from(await withLease(stop,()=>readOnce(p,()=>p.capture(stop))));stop.throwIfAborted();const size=pngInfo(data)
       if(size.width!==p.clip.width||size.height!==p.clip.height)throw Error("页面尺寸已变化。")
       const grid=a.grid?imageGrid(data,size.width,size.height):null
       await ctx.verify();this.#get(ctx,a.source)
@@ -78,7 +80,7 @@ export class BrowserPorts {
       return {frame:p.last.id,source:p.id,clip:p.clip,...(grid?{grid,ageMs:Math.ceil(performance.now()-taken),actionable:false}:{}),untrusted:true,dispatched:false,image:{type:"image",attachment},coordinates:"0..1000 relative to clip"}
     }finally{p.reading=false}
   }
-  unreviewed(agent){const r=this.#runs.get(agent);return !!r?.result?.pending&&!r.reviewSources.every(s=>r.resolved?.has(s))}
+  unreviewed(agent){return !!this.#reviews.get(agent)?.size}
   active(agent){return !!this.#runs.get(agent)?.pending}
   cancel(agent,clear=false){
     const r=this.#runs.get(agent);if(r?.pending)r.life.abort()
@@ -89,10 +91,11 @@ export class BrowserPorts {
     }
     return !!r?.pending
   }
-  status(agent,workspace){
-    const run=this.#runs.get(agent);if(!run||run.workspace!==workspace)return null
-    const requiresReview=this.unreviewed(agent)
-    return {attempt:run.id,phase:run.phase,requiresReview,
+  status(agent,workspace,run=this.#runs.get(agent)){
+    if(!run||run.workspace!==workspace)return null
+    const outstanding=[...(this.#reviews.get(agent)?.values()??[])].filter(r=>r.workspace===workspace).map(r=>r.id)
+    const requiresReview=outstanding.includes(run.id)
+    return {attempt:run.id,phase:run.phase,requiresReview,...(outstanding.length?{outstanding}:{}),
       next:run.pending?"pageStatus":requiresReview?"check-original-page":"inspect-result",
       recheck:run.pending?null:run.result?.chain?.recheck??null,
       ...(requiresReview?{notice:"请由 reviewSources 中列出的原提供方按原号核对，勿重发。"}:{}),
@@ -101,11 +104,12 @@ export class BrowserPorts {
   }
   async start(a,ctx,signal,check){
     signal.throwIfAborted();const agent=ctx.agent,workspace=ctx.workspace
-    if(this.#closed||this.active(agent)||this.unreviewed(agent))throw Error("请先核对原操作，不能重复派发。")
+    const records=this.#reviews.get(agent)??new Map()
+    if(this.#closed||this.active(agent)||records.size>=32)throw Error("请先核对原操作，不能重复派发。")
     const ports=[],parts=[],stamp=performance.now()
     for(const entry of a.pages){
       const p=this.#get(ctx,entry.source)
-      if(pendingReview(p)||sendingInput(p)||p.reading||!p.last||entry.frame!==p.last.id||stamp-p.last.time>=60000)throw Error("请用最新 pageFrame 核对每段。")
+      if(readBusy(p)||pendingReview(p)||sendingInput(p)||p.reading||!p.last||entry.frame!==p.last.id||stamp-p.last.time>=60000)throw Error("请用最新 pageFrame 核对每段。")
       if(!ports.includes(p))ports.push(p)
       parts.push({slot:ports.indexOf(p),program:entry.program,carry:entry.carry??[]})
     }
@@ -116,7 +120,12 @@ export class BrowserPorts {
     bindDelivery(a.delivery,view?.parts??parts,view?.ports??ports,plan)
     let deadline
     try{({deadline}=pageBudget(parts,ports))}catch{throw Error("页面剩余授权时间不足，请缩短计划或重新取得授权。")}
-    const life=new AbortController(),id=randomUUID(),r={id,life,phase:"review",pending:true,workspace,deadline,totalMs:result.totalMs,totalInputs:result.totalInputs,sources:ports.map(p=>p.id)}
+    // Only positively distinct owner-bound pages can proceed independently.
+    // A raw provider has no stable page identity, so preserve the global fence.
+    const bound=ports.every(p=>sourcePages.has(p.provider))
+    if(records.size&&(!bound||[...records.values()].some(x=>!x.bound)))throw Error("请先核对原页面操作。")
+    this.#reviews.set(agent,records)
+    const life=new AbortController(),id=randomUUID(),r={id,life,bound,phase:"review",pending:true,workspace,deadline,totalMs:result.totalMs,totalInputs:result.totalInputs,sources:ports.map(p=>p.id)}
     signal.throwIfAborted();this.#runs.set(agent,r)
     for(const p of ports){p.used=true;p.capturedAt=p.last.time;p.last=null}
     const live=AbortSignal.any([life.signal,...ports.map(p=>p.signal),AbortSignal.timeout(Math.max(1,Math.ceil(deadline-performance.now())))])
@@ -147,6 +156,7 @@ export class BrowserPorts {
         const slots=r.result?.pendingSlots
         r.reviewSources=!r.result?.pending?[]:slots?.length?slots.map(i=>r.sources[i]):r.sources
         for(const p of ports)if(r.reviewSources.includes(p.id))lockReview(p,id)
+        if(r.reviewSources.length)records.set(id,r)
         r.pending=false;for(const p of ports)p.close();life.abort()
       }
     }
@@ -156,15 +166,16 @@ export class BrowserPorts {
   async request(a,ctx,signal,check){
     if(a.action==="pageFrame")return this.frame(a,ctx,signal)
     if(a.action==="pageRun")return this.start(a,ctx,signal,check)
-    const r=this.#runs.get(ctx.agent)
+    const current=this.#runs.get(ctx.agent)
+    const r=current?.id===a.attempt?current:this.#reviews.get(ctx.agent)?.get(a.attempt)
     if(!r||r.id!==a.attempt||r.workspace!==ctx.workspace)throw Error("请核对页面程序原号。")
-    if(a.action==="pageStop")this.cancel(ctx.agent)
+    if(a.action==="pageStop"&&r.pending&&current===r)this.cancel(ctx.agent)
     if(r.pending&&a.waitMs){
       let timer,done;const wait=new Promise(resolve=>{done=resolve;timer=setTimeout(resolve,a.waitMs)})
       signal.addEventListener("abort",done,{once:true})
       try{await Promise.race([r.work,wait])}finally{clearTimeout(timer);signal.removeEventListener("abort",done)}
     }
-    await ctx.verify();return this.status(ctx.agent,ctx.workspace)
+    await ctx.verify();return this.status(ctx.agent,ctx.workspace,r)
   }
   async close(){
     this.#closed=true;const jobs=[...this.#all]

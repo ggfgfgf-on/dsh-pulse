@@ -61,6 +61,35 @@ static class OverviewCheck {
         }
         return hits;
     }
+    static int LocalPixels(){
+        int hits=0;
+        using(var bitmap=new Bitmap(1024,576))using(var g=Graphics.FromImage(bitmap)){
+            var blank=Color.FromArgb(42,42,42);
+            foreach(int side in new[]{4,8,12,16,20})for(int x=128;x<144;x+=2)for(int y=80;y<96;y+=2){
+                using(var encoder=new StoryClip.StoryEncoder()){
+                    g.Clear(blank);var first=encoder.Read(bitmap,0,1);
+                    g.FillRectangle(Brushes.Gold,x,y,side,side);var pulse=encoder.Read(bitmap,16,17);
+                    g.Clear(blank);var last=encoder.Read(bitmap,32,33);
+                    var rows=new List<StoryClip.Shot>{first,pulse,last};
+                    Require(!pulse.reused&&pulse.changeRegion!=null,"pixel hint");
+                    Require(StoryClip.Select(rows,new StoryClip.Shot[0]).Contains(pulse),"short lost real pixel flash");
+                    var pool=new StoryClip.Overview(new List<StoryClip.Shot>());
+                    foreach(var s in rows)pool.Add(s);
+                    Require(StoryClip.SelectWide(pool.frames,12).Contains(pulse),"wide lost real pixel flash");
+                    hits++;foreach(var s in pool.frames)s.Release();
+                }
+            }
+            using(var encoder=new StoryClip.StoryEncoder{Priority=16}){
+                g.Clear(blank);var first=encoder.Read(bitmap,0,1);
+                g.FillRectangle(Brushes.White,54,65,9,9);g.FillRectangle(Brushes.Gold,990,550,4,4);
+                var two=encoder.Read(bitmap,16,17);
+                Require(two.changeRegion[0]>750&&two.changeRegion[1]>750,"priority must select the lower-right tile");
+                Require(encoder.Read(bitmap,32,33).changeRegion==null,"duplicate event");
+                first.Release();two.Release();
+            }
+        }
+        return hits;
+    }
     static void Main(){
         using(var image=new Bitmap(256,144))using(var stream=new MemoryStream()){
             image.Save(stream,ImageFormat.Jpeg);jpeg=stream.ToArray();
@@ -137,6 +166,6 @@ static class OverviewCheck {
             try{new StoryClip(4,"self",null,false,false,false,false,false,false,p[0],p[1]);throw new Exception("accepted invalid profile");}catch(ArgumentException){}
         }
         try{new StoryClip(4,"self",null,true,false,false,false,false,false,8000,12);throw new Exception("detail conflict");}catch(ArgumentException){}
-        Console.WriteLine(new JavaScriptSerializer().Serialize(new{ok=true,adaptive=Adaptive(),candidates=pool.frames.Count,events=selected.Length}));
+        Console.WriteLine(new JavaScriptSerializer().Serialize(new{ok=true,adaptive=Adaptive(),pixelCases=LocalPixels(),candidates=pool.frames.Count,events=selected.Length}));
     }
 }

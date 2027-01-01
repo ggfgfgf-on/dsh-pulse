@@ -25,6 +25,7 @@ sealed partial class ProgramMachine {
     readonly Stopwatch clock=new Stopwatch();
     int Now {get{return (int)clock.ElapsedMilliseconds;}}
     bool closing;
+    internal bool Finishing {get{return closing;}}
     internal int ActiveMillis {get{return Pending||closing?ApprovedMillis:Millis;}}
     internal bool InTime {get{return Now<ActiveMillis;}}
     bool Current(){return Live()&&InTime;}
@@ -296,6 +297,7 @@ sealed partial class ProgramMachine {
         fresh();int issued=Sent,reviewAt=Now;
         Deliver(input,()=>{
             fresh();Need(Sent==issued&&Frames>lastActionFrame,"duplicate");lastActionFrame=Frames;actionAt=Now;responseReview=actionAt-(input.ChoiceReviewStart??reviewAt);verifyFrame.Note(responseReview);before=image;values["sent"]=++Sent;
+            requestedPress=hold;
             if(goals.Count>0)NoteGoalBaseline(true);
             MarkRoute(input);NoteControl(n,input);
             if(trail.Count==12)trail.Dequeue();trail.Enqueue(n.Name+"@"+n.Other+":"+Now);

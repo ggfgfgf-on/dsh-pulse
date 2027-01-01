@@ -1,4 +1,5 @@
 import {randomUUID} from "node:crypto"
+import {readOnce} from "./action-window.js"
 import {setTimeout as wait} from "node:timers/promises"
 import {z} from "zod"
 import {opaquePixels} from "./frame-encoder.js"
@@ -16,6 +17,7 @@ const options=z.strictObject({
   name:z.string().trim().min(1).max(100),ms:z.int().min(100).max(maxRunMs).default(10000),
   tick:z.int().min(8).max(2000).default(16),maxAgeMs:z.int().min(10).max(250).default(120),
   appAck:z.enum(["finish","continue"]).optional(),
+  requireHoldTiming:z.boolean().default(false),
   limit:z.int().min(0).max(1000000).default(0),effects:z.array(effect).max(32).default([])
 })
 const ack=z.boolean().optional()
@@ -25,7 +27,7 @@ const decision=z.union([z.strictObject({ack,done:z.boolean().optional()}),
 // This is a trusted Node callback, never a source string or a Host tool payload.
 // Own the serial, clock and grant here. The caller only sees local frame coordinates.
 export async function runController(source,valid,life,step,raw,gate){
-  const {name,ms,tick,maxAgeMs,limit,effects,appAck}=options.parse(raw)
+  const {name,ms,tick,maxAgeMs,limit,effects,appAck,requireHoldTiming}=options.parse(raw)
   if(appAck&&(!source.appSignal||!limit||appAck==="finish"&&limit!==1))throw Error("invalid-feedback")
   const {clip}=source,{width,height}=clip
   if(typeof step!=="function"||Boolean(limit)!==Boolean(effects.length)||limit>source.limit||
@@ -34,9 +36,14 @@ export async function runController(source,valid,life,step,raw,gate){
   // Reserve the last gesture, pointer travel and a fresh receipt up front. Approval
   // sees the full bound. Finishing time cannot start another action.
   const maxHold=effects.reduce((n,e)=>Math.max(n,e.hold),0)
-  const totalMs=limit?Math.min(maxRunMs,ms+maxHold+2*maxAgeMs+tick):ms
+  if(requireHoldTiming&&maxHold&&!source.holdTiming)throw Error("hold-timing-required")
+  const feedbackMode=appAck??(limit&&source.appSignal?"wake":undefined)
+  const requireFeedback=!!feedbackMode&&(source.requireFeedback||feedbackMode==="continue"||limit>1)
+  const ackMs=feedbackMode?source.appWaitMs:0
+  const totalMs=limit?Math.min(maxRunMs,ms+maxHold+2*maxAgeMs+tick+ackMs):ms
   const plan={kind:"javascript",name,label:source.label,clip,ms:totalMs,...(limit?{triggerMs:ms}:{}),tick,maxAgeMs,limit,
-    ...(appAck?{appAck:{mode:appAck,value:source.appSignal}}:{}),
+    ...(maxHold?{holdTiming:source.holdTiming??{level:"dispatch"}}:{}),
+    ...(feedbackMode?{appAck:{mode:feedbackMode,value:source.appSignal},requireFeedback,ackMs}:{}),
     stages:[{stage:1,effects:effects.map(e=>({...e,dynamic:true}))}]}
   const attempt=randomUUID(),start=performance.now(),triggerUntil=start+ms
   const finishBy=Math.min(start+totalMs,source.expires??Infinity)
@@ -44,8 +51,9 @@ export async function runController(source,valid,life,step,raw,gate){
   const listening=totalMs===ms?execution:AbortSignal.any([execution,AbortSignal.timeout(ms)])
   const capture=timingWindow(),compute=timingWindow(),ages=timingWindow(),tail=[]
   let frames=0,dropped=0,attempted=0,applied=0,seen=0,previous=null,phase="review"
-  let appReceipts=0,confirmed=null
+  let holds=0,verifiedHolds=0,appReceipts=0,confirmed=null
   const finish=reason=>({attempt,reason,frames,dropped,attempted,applied,seen,pending:!!previous,
+    holdTiming:{requested:holds,verified:verifiedHolds,unverified:holds-verifiedHolds},
     programComplete:reason==="complete",observedComplete:reason==="complete"&&!previous,
     appReceipts,feedback:appReceipts?"application-readback":"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
     timing:{captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages)}})
@@ -70,7 +78,7 @@ export async function runController(source,valid,life,step,raw,gate){
       // Every capture consumes a tick, including stale frames discarded below.
       nextCapture=at+tick
       phase="capture"
-      const png=await withLease(signal,()=>source.capture(signal))
+      const png=await withLease(signal,()=>readOnce(source,()=>source.capture(signal)))
       // A cold browser connection can outlive a frame. Drop it before invoking
       // user logic; a late decision or an uncertain send must never be retried.
       if(performance.now()-at>=maxAgeMs){capture.push(performance.now()-at);dropped++;continue}
@@ -111,16 +119,19 @@ export async function runController(source,valid,life,step,raw,gate){
         }))return finish("out-of-zone")
         if(hold&&performance.now()+hold>=finishBy)return finish("hold-budget")
         const key=attempt+":"+(++attempted)
+        if(hold)holds++
         previous={serial:attempted,frame:frames,action:gesture,x,y,hold,applied:false}
         tail.push(previous);if(tail.length>32)tail.shift()
         phase="input";gate.enter("executing");ages.push(performance.now()-at)
-        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy,feedbackUntil:nextCapture},execution)
+        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},execution)
         if(receipt?.delivery)previous.delivery=receipt.delivery
+        if(hold&&receipt?.delivery?.timing?.status==="verified")verifiedHolds++
         if(execution.aborted)return finish(stopped())
-        if(receipt?.key===key&&["hold-budget","driver-timeout","not-sent"].includes(receipt.reason))return finish(receipt.reason)
+        if(receipt?.key===key&&["hold-budget","driver-timeout","not-sent","hold-unverified","hold-mismatch"].includes(receipt.reason))return finish(receipt.reason)
         if(receipt?.key!==key||receipt.applied!==true)return finish("input-uncertain")
         previous.applied=true;applied++
         if(receipt.feedback?.conflict)return finish("feedback-conflict")
+        if(receipt.feedback?.missing)return finish("feedback-missing")
         if(appAck&&receipt.feedback?.revision){
           valid(execution);if(performance.now()>=finishBy)return finish(stopped())
           previous.readback={...receipt.feedback};appReceipts++;seen++

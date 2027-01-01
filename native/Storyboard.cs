@@ -123,6 +123,7 @@ sealed partial class StoryClip {
     public readonly double origin;
     public readonly StoryDetail detail;
     public readonly bool audio,track,inspect,motion,journal;
+    internal int Priority;
     public string review;
     public double expires;
     public volatile bool cancelled;
@@ -130,6 +131,8 @@ sealed partial class StoryClip {
         internal double at,ready; internal int[] grid; internal byte[] image;
         internal bool extra;internal byte[][] bands;
         internal int blink,location;internal bool reused,scored;
+        internal int fine;internal int[] changeRegion;
+        internal int Importance {get{return Math.Max(blink,fine);}}
         internal byte[] texture;
         internal void Release(){
             if(texture!=null)Array.Clear(texture,0,texture.Length);texture=null;
@@ -173,29 +176,80 @@ sealed partial class StoryClip {
     // their bytes: discarding a candidate/page must not zero the next one.
     internal sealed class StoryEncoder : IDisposable {
         [System.Runtime.InteropServices.DllImport("msvcrt.dll",CallingConvention=System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        static extern int memcmp(byte[] previous,IntPtr current,UIntPtr length);
-        byte[] pixels,jpeg;int[] grid;int width,height;
+        static extern int memcmp(IntPtr previous,IntPtr current,UIntPtr length);
+        int[] pixels,band,grid,counts,peaks;double[] touched;byte[] jpeg;
+        int width,height,cols,rows;
+        internal int Priority;
+
+        // Compare authorized preview pixels before resizing or JPEG. An 8px
+        // tile identifies a change; its 3x3 neighbourhood distinguishes a
+        // small indicator from a scroll. Retain only a ranking and a hint.
+        void Update(IntPtr src,IntPtr previous,Shot s){
+            Array.Clear(counts,0,counts.Length);Array.Clear(peaks,0,peaks.Length);
+            for(int top=0;top<height;top+=8){
+                int offset=top*width,n=width*Math.Min(8,height-top);
+                IntPtr start=IntPtr.Add(src,offset*4);
+                if(memcmp(IntPtr.Add(previous,offset*4),start,(UIntPtr)(n*4))==0)continue;
+                System.Runtime.InteropServices.Marshal.Copy(start,band,0,n);
+                int row=top/8*cols;
+                for(int i=0;i<n;i++){
+                    int old=pixels[offset+i],value=band[i];if(old==value)continue;
+                    pixels[offset+i]=value;
+                    int change=Difference(old,value);if(change<32)continue;
+                    int b=row+(i%width)/8;counts[b]++;if(change>peaks[b])peaks[b]=change;
+                }
+            }
+            int best=-1;
+            for(int k=0;k<counts.Length;k++){
+                if(counts[k]<3)continue;
+                int x=k%cols,y=k/cols,near=0;
+                for(int j=Math.Max(0,y-1);j<=Math.Min(rows-1,y+1);j++)
+                    for(int i=Math.Max(0,x-1);i<=Math.Min(cols-1,x+1);i++)near+=counts[j*cols+i];
+                bool repeat=touched[k]>0&&s.at+1-touched[k]<350;
+                touched[k]=s.at+1;
+                if(repeat||near<8||near>320)continue;
+                int cx=Math.Min(width-1,x*8+4),cy=Math.Min(height-1,y*8+4);
+                int region=1+cx*4/width+4*(cy*4/height);
+                int score=peaks[k]+Math.Min(32,counts[k])+(region==Priority?512:0);
+                if(score>s.fine){s.fine=score;best=k;}
+            }
+            if(best<0)return;
+            int left=best%cols*8,topY=best/cols*8;
+            s.changeRegion=new[]{Math.Max(0,left-20)*1000/width,Math.Max(0,topY-20)*1000/height,
+                Math.Min(1000,((left+28)*1000+width-1)/width),Math.Min(1000,((topY+28)*1000+height-1)/height)};
+        }
         internal Shot Read(Bitmap frame,double at,double ready){
             int w=frame.Width,h=frame.Height;
-            if(pixels==null){width=w;height=h;pixels=new byte[checked(w*h*4)];}
-            if(w!=width || h!=height)throw new InvalidOperationException("size");
-            bool same=false;
+            if(pixels==null){
+                width=w;height=h;pixels=new int[checked(w*h)];band=new int[8*w];
+                cols=(w+7)/8;rows=(h+7)/8;counts=new int[cols*rows];peaks=new int[counts.Length];touched=new double[counts.Length];
+            }
+            if(w!=width||h!=height)throw new InvalidOperationException("size");
+            var s=new Shot{at=at,ready=ready};
             var bits=frame.LockBits(new Rectangle(0,0,w,h),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
             try{
                 if(bits.Stride!=4*w)throw new InvalidOperationException("stride");
-                same=jpeg!=null && memcmp(pixels,bits.Scan0,(UIntPtr)pixels.Length)==0;
-                if(!same)System.Runtime.InteropServices.Marshal.Copy(bits.Scan0,pixels,0,pixels.Length);
+                if(jpeg==null)System.Runtime.InteropServices.Marshal.Copy(bits.Scan0,pixels,0,pixels.Length);
+                else{
+                    var pin=System.Runtime.InteropServices.GCHandle.Alloc(pixels,System.Runtime.InteropServices.GCHandleType.Pinned);
+                    try{
+                        IntPtr old=pin.AddrOfPinnedObject();
+                        s.reused=memcmp(old,bits.Scan0,(UIntPtr)(4*pixels.Length))==0;
+                        if(!s.reused)Update(bits.Scan0,old,s);
+                    }finally{pin.Free();}
+                }
             }finally{frame.UnlockBits(bits);}
-            if(!same){
+            if(!s.reused){
                 if(jpeg!=null)Array.Clear(jpeg,0,jpeg.Length);
                 jpeg=Encode(frame,ImageFormat.Jpeg);grid=Pixels.Fingerprint(frame);
             }
-            return new Shot{at=at,ready=ready,grid=grid,image=(byte[])jpeg.Clone(),reused=same};
+            s.grid=grid;s.image=(byte[])jpeg.Clone();return s;
         }
         public void Dispose(){
             if(pixels!=null)Array.Clear(pixels,0,pixels.Length);
+            if(band!=null)Array.Clear(band,0,band.Length);
             if(jpeg!=null)Array.Clear(jpeg,0,jpeg.Length);
-            pixels=jpeg=null;grid=null;
+            pixels=band=grid=counts=peaks=null;touched=null;jpeg=null;
         }
     }
 
@@ -225,7 +279,7 @@ sealed partial class StoryClip {
             // pick changes by distance to the frames already in the sheet.
             if(pass==1){
                 keep.Add(first);
-                if(last!=first && (keep.Count>1 || Pixels.Delta(first.grid,last.grid)>0))keep.Add(last);
+                if(last!=first && (keep.Count>1 || last.fine>0 || Pixels.Delta(first.grid,last.grid)>0))keep.Add(last);
                 for(int j=0;j<frames.Count;j++){
                     var s=frames[j];var row=scores[j];
                     for(int k=0;k<n;k++)row[k]=Difference(s.grid[k],first.grid[k]);
@@ -242,7 +296,7 @@ sealed partial class StoryClip {
                     // Preserve preview-relative novelty, but spread the remaining
                     // slots over actual activity rather than repeating one burst.
                     double score=Math.Sqrt(sum)*(1+Math.Min(.5,Math.Sqrt(distance)/32));
-                    if(pass==0 && keep.Count<2 && frames[j].blink>0)score+=2048+frames[j].blink;
+                    if(pass==0 && keep.Count<2 && j+1<frames.Count && frames[j].Importance>0)score+=2048+frames[j].Importance;
                     if(score>peak){best=j;peak=score;}
                 }
                 if(best<0)break;
@@ -310,7 +364,7 @@ sealed partial class StoryClip {
     // A page break does not restart the clock or loosen the window binding.
     void Capture(Func<Shot,int,int,bool> accept){
         int width=0,height=0;
-        using(var encoder=new StoryEncoder())
+        using(var encoder=new StoryEncoder{Priority=Priority})
         using(var wake=new AutoResetEvent(false)){
             PreviewAlarm alarm=null;
             try{
@@ -447,7 +501,7 @@ sealed partial class Studio {
             if(clip!=story || clip.epoch!=id || clip.cancelled || closing || win!=clip.target){result.Clear();return;}
             board=result;win.Check();clip.expires=StoryClip.Now()+StoryClip.Lifetime;
             var cells=board.cells.Select((s,i)=>new{cell=i+1,atMs=Math.Round(s.at,2),readyMs=Math.Round(s.ready,2),
-                role=s.extra?"change":"context",hasDetail=s.bands!=null,
+                role=s.extra?"change":"context",s.changeRegion,hasDetail=s.bands!=null,
                 sample=board.history==null?(int?)null:Array.IndexOf(board.history,s)+1}).ToArray();
             var raw=clip.detail;
             Send(new{kind="story-ready",id,source=clip.token,cells,clip.durationMs,clip.cellLimit,board.count,board.reusedFrames,board.candidates,board.previews,board.bytes,board.width,board.height,
@@ -496,7 +550,13 @@ sealed partial class Studio {
                     data.ContainsKey("motion") && (bool)data["motion"],data.ContainsKey("journal") && (bool)data["journal"],
                     data.ContainsKey("durationMs")?Convert.ToInt64(data["durationMs"]):0,
                     data.ContainsKey("cellLimit")?Convert.ToInt64(data["cellLimit"]):0,
-                    data.ContainsKey("untilFinish") && (bool)data["untilFinish"]);StoryStatus();
+                    data.ContainsKey("untilFinish") && (bool)data["untilFinish"]);
+                if(data.ContainsKey("priority")){
+                    int region=Convert.ToInt32(data["priority"]);
+                    if(region<1||region>16)throw new ArgumentException("priority");
+                    story.Priority=region;
+                }
+                StoryStatus();
                 if(data.ContainsKey("journal") && (bool)data["journal"])
                     Send(new{kind="story-started",id,source,origin=story.origin,owner=win.MotionWindow()});
                 else Send(new{kind="story-started",id,source,origin=story.origin});

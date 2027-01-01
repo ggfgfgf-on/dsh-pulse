@@ -54,7 +54,7 @@ sealed partial class StoryClip {
                     startMs=span.start,endMs=span.end,cellLimit=span.limit,count,reusedFrames=pool.reused,candidates=pool.frames.Count,
                     firstMs=Math.Round(pool.frames[0].at,2),lastMs=Math.Round(pool.frames.Last().at,2),maxGapMs=Math.Round(gap,2),
                     cells=selected.Select((s,i)=>new{cell=offset+i+1,atMs=Math.Round(s.at,2),readyMs=Math.Round(s.ready,2),
-                        role=s.extra?"change":"context"}).ToArray()};
+                        s.changeRegion,role=s.extra?"change":"context"}).ToArray()};
             }
         }
         internal byte[] Image(int page,int cell){

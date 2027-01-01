@@ -29,13 +29,14 @@ sealed partial class ProgramMachine {
     int over100,over200,priorGC0=GC.CollectionCount(0),priorGC2=GC.CollectionCount(2);
     readonly Queue<object> slowIntervals=new Queue<object>();
     readonly Queue<object> responseTail=new Queue<object>();
-    int responseReview,responseDelivery;
+    int responseReview,responseDelivery,requestedPress;
     void NoteFeedback(int from,int hold){
         int now=Now;feedback.Note(now-actionAt);
         if(responseTail.Count==12)responseTail.Dequeue();
         // Keep the start of the successful streak, not an earlier transient hit.
         responseTail.Enqueue(new{serial=Seen,inputFrame=lastActionFrame,feedbackFrame=Frames,
             reviewMs=responseReview,deliveryMs=responseDelivery,firstMatchMs=from-actionAt,
+            requestedPressMs=requestedPress,receiverDurationVerified=false,
             requiredHoldMs=hold,stableMs=now-from,feedbackMs=now-actionAt});
     }
     void NoteInterval(int gap,int read){

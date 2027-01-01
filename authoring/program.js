@@ -451,7 +451,7 @@ export class Programs {
     }
     if(a.action==="pageStatus"||a.action==="pageStop")return this.#pages.request(a,context,signal,checkPrograms)
     if(this.#pages.active(agent)&&!["sources","status","guide","check"].includes(a.action))throw Error("页面程序正在运行，使用 pageStatus 或 pageStop。")
-    if(this.#pages.unreviewed(agent)&&["beginFrames","series","pageRun","offer","resume","reuse","submitRepair","replan","bindRoute","submitRoute"].includes(a.action))throw Error("页面输入未决，先由原提供方核对。")
+    if(this.#pages.unreviewed(agent)&&["beginFrames","series","offer","resume","reuse","submitRepair","replan","bindRoute","submitRoute"].includes(a.action))throw Error("页面输入未决，先由原提供方核对。")
     if(a.action==="pageFrame"||a.action==="pageRun"){
       if(active(r)||scene?.available||this.#frames.active(agent)||!this.#tasks.canProgram(agent))throw Error("请先结束原通道和正在运行的任务。")
       return this.#pages.request(a,context,signal,checkPrograms)
