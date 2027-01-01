@@ -1,0 +1,267 @@
+[
+  {
+    "mode": "dispatch",
+    "delayMs": 0,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        214
+      ],
+      [
+        "click",
+        214
+      ]
+    ],
+    "reason": "complete",
+    "attempted": 1,
+    "seen": 1,
+    "pending": false,
+    "timing": {
+      "level": "dispatch",
+      "status": "unverified",
+      "requestedMs": 200,
+      "dispatchMs": 213.42,
+      "replyMs": 2.23
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "dispatch",
+    "delayMs": 155,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        47
+      ],
+      [
+        "click",
+        47
+      ]
+    ],
+    "reason": "hold-unverified",
+    "attempted": 1,
+    "seen": 0,
+    "pending": true,
+    "timing": {
+      "level": "dispatch",
+      "status": "unverified",
+      "requestedMs": 200,
+      "dispatchMs": 204.81,
+      "replyMs": 159.66
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "dispatch",
+    "delayMs": 245,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        2
+      ],
+      [
+        "click",
+        2
+      ]
+    ],
+    "reason": "hold-unverified",
+    "attempted": 1,
+    "seen": 0,
+    "pending": true,
+    "timing": {
+      "level": "dispatch",
+      "status": "unverified",
+      "requestedMs": 200,
+      "dispatchMs": 206.93,
+      "replyMs": 258.13
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "receiver",
+    "delayMs": 0,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        209
+      ],
+      [
+        "click",
+        209
+      ]
+    ],
+    "reason": "complete",
+    "attempted": 1,
+    "seen": 1,
+    "pending": false,
+    "timing": {
+      "level": "receiver",
+      "status": "verified",
+      "requestedMs": 200,
+      "dispatchMs": 208.45,
+      "replyMs": 1.79,
+      "actualMs": 208.7
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "receiver",
+    "delayMs": 155,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        211
+      ],
+      [
+        "click",
+        211
+      ]
+    ],
+    "reason": "complete",
+    "attempted": 1,
+    "seen": 1,
+    "pending": false,
+    "timing": {
+      "level": "receiver",
+      "status": "verified",
+      "requestedMs": 200,
+      "dispatchMs": 373.64,
+      "replyMs": 165.35,
+      "actualMs": 210.7
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "receiver",
+    "delayMs": 245,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        2
+      ],
+      [
+        "click",
+        2
+      ]
+    ],
+    "reason": "hold-mismatch",
+    "attempted": 1,
+    "seen": 0,
+    "pending": true,
+    "timing": {
+      "level": "receiver",
+      "status": "mismatch",
+      "requestedMs": 200,
+      "dispatchMs": 208.69,
+      "replyMs": 259.99,
+      "actualMs": 1.5
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "executor",
+    "delayMs": 0,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        207
+      ],
+      [
+        "click",
+        207
+      ]
+    ],
+    "reason": "complete",
+    "attempted": 1,
+    "seen": 1,
+    "pending": false,
+    "timing": {
+      "level": "executor",
+      "status": "verified",
+      "requestedMs": 200,
+      "actualMs": 206.7
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "executor",
+    "delayMs": 155,
+    "requestedMs": 200,
+    "events": [
+      [
+        "pointerdown",
+        0
+      ],
+      [
+        "pointerup",
+        209
+      ],
+      [
+        "click",
+        209
+      ]
+    ],
+    "reason": "complete",
+    "attempted": 1,
+    "seen": 1,
+    "pending": false,
+    "timing": {
+      "level": "executor",
+      "status": "verified",
+      "requestedMs": 200,
+      "actualMs": 208.9
+    },
+    "businessConfirmed": false
+  },
+  {
+    "mode": "executor",
+    "delayMs": 245,
+    "requestedMs": 200,
+    "events": [],
+    "reason": "not-sent",
+    "attempted": 1,
+    "seen": 0,
+    "pending": true,
+    "timing": {
+      "level": "executor",
+      "status": "unverified",
+      "requestedMs": 200
+    },
+    "businessConfirmed": false
+  }
+]

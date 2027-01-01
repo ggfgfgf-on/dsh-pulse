@@ -1,0 +1,1396 @@
+{
+  "edition": 66,
+  "sequence": "carchase",
+  "source": "https://www.votchallenge.net/vot2018/dataset.html",
+  "dataset": "VOT-LT 2018",
+  "inputs": 9928,
+  "seed": 1,
+  "threshold": 0.5,
+  "scoreNotes": {
+    "H": "IoU >= 0.5",
+    "M": "annotated, no output",
+    "N": "no reference, no output",
+    "W": "annotated, wrong output"
+  },
+  "paths": [
+    {
+      "method": "preview.14",
+      "sourceRun": "paced-30Hz",
+      "sourceLogSHA256": "4af700cc938b20adf65472bc3b510b3702d6eea86303121271d54a9e28f02e30",
+      "stopFrame": 107,
+      "summary": {
+        "frames": 9927,
+        "annotated": 8659,
+        "noReference": 1268,
+        "shown": 66,
+        "hits": 66,
+        "misplaced": 0,
+        "withheld": 8593,
+        "unlabelledBox": 0
+      },
+      "segments": 1,
+      "scoreRuns": [
+        [
+          "H",
+          66
+        ],
+        [
+          "M",
+          97
+        ],
+        [
+          "N",
+          4
+        ],
+        [
+          "M",
+          188
+        ],
+        [
+          "N",
+          31
+        ],
+        [
+          "M",
+          22
+        ],
+        [
+          "N",
+          176
+        ],
+        [
+          "M",
+          48
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          320
+        ],
+        [
+          "N",
+          32
+        ],
+        [
+          "M",
+          258
+        ],
+        [
+          "N",
+          5
+        ],
+        [
+          "M",
+          351
+        ],
+        [
+          "N",
+          14
+        ],
+        [
+          "M",
+          32
+        ],
+        [
+          "N",
+          3
+        ],
+        [
+          "M",
+          308
+        ],
+        [
+          "N",
+          30
+        ],
+        [
+          "M",
+          400
+        ],
+        [
+          "N",
+          5
+        ],
+        [
+          "M",
+          510
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          740
+        ],
+        [
+          "N",
+          28
+        ],
+        [
+          "M",
+          154
+        ],
+        [
+          "N",
+          32
+        ],
+        [
+          "M",
+          715
+        ],
+        [
+          "N",
+          3
+        ],
+        [
+          "M",
+          118
+        ],
+        [
+          "N",
+          22
+        ],
+        [
+          "M",
+          386
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          130
+        ],
+        [
+          "N",
+          20
+        ],
+        [
+          "M",
+          846
+        ],
+        [
+          "N",
+          27
+        ],
+        [
+          "M",
+          117
+        ],
+        [
+          "N",
+          38
+        ],
+        [
+          "M",
+          1280
+        ],
+        [
+          "N",
+          2
+        ],
+        [
+          "M",
+          525
+        ],
+        [
+          "N",
+          60
+        ],
+        [
+          "M",
+          132
+        ],
+        [
+          "N",
+          420
+        ],
+        [
+          "M",
+          89
+        ],
+        [
+          "N",
+          24
+        ],
+        [
+          "M",
+          325
+        ],
+        [
+          "N",
+          23
+        ],
+        [
+          "M",
+          243
+        ],
+        [
+          "N",
+          140
+        ],
+        [
+          "M",
+          9
+        ],
+        [
+          "N",
+          12
+        ],
+        [
+          "M",
+          250
+        ],
+        [
+          "N",
+          42
+        ]
+      ],
+      "windows": [
+        {
+          "first": 2,
+          "last": 900,
+          "frames": 899,
+          "annotated": 663,
+          "noReference": 236,
+          "hits": 66,
+          "misplaced": 0,
+          "withheld": 597,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 901,
+          "last": 1800,
+          "frames": 900,
+          "annotated": 846,
+          "noReference": 54,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 846,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 1801,
+          "last": 2700,
+          "frames": 900,
+          "annotated": 865,
+          "noReference": 35,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 865,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 2701,
+          "last": 3600,
+          "frames": 900,
+          "annotated": 875,
+          "noReference": 25,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 875,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 3601,
+          "last": 4500,
+          "frames": 900,
+          "annotated": 840,
+          "noReference": 60,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 840,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 4501,
+          "last": 5400,
+          "frames": 900,
+          "annotated": 830,
+          "noReference": 70,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 830,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 5401,
+          "last": 6300,
+          "frames": 900,
+          "annotated": 873,
+          "noReference": 27,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 873,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 6301,
+          "last": 7200,
+          "frames": 900,
+          "annotated": 862,
+          "noReference": 38,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 862,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 7201,
+          "last": 8100,
+          "frames": 900,
+          "annotated": 898,
+          "noReference": 2,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 898,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 8101,
+          "last": 9000,
+          "frames": 900,
+          "annotated": 396,
+          "noReference": 504,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 396,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 9001,
+          "last": 9900,
+          "frames": 900,
+          "annotated": 711,
+          "noReference": 189,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 711,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 9901,
+          "last": 9928,
+          "frames": 28,
+          "annotated": 0,
+          "noReference": 28,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 0,
+          "unlabelledBox": 0
+        }
+      ]
+    },
+    {
+      "method": "recheck",
+      "sourceRun": "paced-30Hz",
+      "sourceLogSHA256": "4af700cc938b20adf65472bc3b510b3702d6eea86303121271d54a9e28f02e30",
+      "stopFrame": null,
+      "summary": {
+        "frames": 9927,
+        "annotated": 8659,
+        "noReference": 1268,
+        "shown": 177,
+        "hits": 177,
+        "misplaced": 0,
+        "withheld": 8482,
+        "unlabelledBox": 0
+      },
+      "segments": 25,
+      "scoreRuns": [
+        [
+          "M",
+          1
+        ],
+        [
+          "H",
+          37
+        ],
+        [
+          "M",
+          6
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "M",
+          11
+        ],
+        [
+          "H",
+          7
+        ],
+        [
+          "M",
+          3
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "M",
+          5
+        ],
+        [
+          "H",
+          3
+        ],
+        [
+          "M",
+          16
+        ],
+        [
+          "H",
+          7
+        ],
+        [
+          "M",
+          5
+        ],
+        [
+          "H",
+          12
+        ],
+        [
+          "M",
+          3
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "M",
+          13
+        ],
+        [
+          "H",
+          3
+        ],
+        [
+          "M",
+          5
+        ],
+        [
+          "N",
+          4
+        ],
+        [
+          "M",
+          25
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "M",
+          9
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "M",
+          3
+        ],
+        [
+          "H",
+          27
+        ],
+        [
+          "M",
+          5
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "M",
+          115
+        ],
+        [
+          "N",
+          31
+        ],
+        [
+          "M",
+          22
+        ],
+        [
+          "N",
+          176
+        ],
+        [
+          "M",
+          48
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          164
+        ],
+        [
+          "H",
+          6
+        ],
+        [
+          "M",
+          3
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "M",
+          10
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "M",
+          3
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "M",
+          11
+        ],
+        [
+          "H",
+          3
+        ],
+        [
+          "M",
+          6
+        ],
+        [
+          "H",
+          4
+        ],
+        [
+          "M",
+          60
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "M",
+          37
+        ],
+        [
+          "N",
+          32
+        ],
+        [
+          "M",
+          258
+        ],
+        [
+          "N",
+          5
+        ],
+        [
+          "M",
+          351
+        ],
+        [
+          "N",
+          14
+        ],
+        [
+          "M",
+          32
+        ],
+        [
+          "N",
+          3
+        ],
+        [
+          "M",
+          308
+        ],
+        [
+          "N",
+          30
+        ],
+        [
+          "M",
+          400
+        ],
+        [
+          "N",
+          5
+        ],
+        [
+          "M",
+          510
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          740
+        ],
+        [
+          "N",
+          28
+        ],
+        [
+          "M",
+          154
+        ],
+        [
+          "N",
+          32
+        ],
+        [
+          "M",
+          372
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "M",
+          341
+        ],
+        [
+          "N",
+          3
+        ],
+        [
+          "M",
+          118
+        ],
+        [
+          "N",
+          22
+        ],
+        [
+          "M",
+          11
+        ],
+        [
+          "H",
+          15
+        ],
+        [
+          "M",
+          8
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "M",
+          3
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "M",
+          5
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "M",
+          336
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          130
+        ],
+        [
+          "N",
+          20
+        ],
+        [
+          "M",
+          846
+        ],
+        [
+          "N",
+          27
+        ],
+        [
+          "M",
+          117
+        ],
+        [
+          "N",
+          38
+        ],
+        [
+          "M",
+          1280
+        ],
+        [
+          "N",
+          2
+        ],
+        [
+          "M",
+          525
+        ],
+        [
+          "N",
+          60
+        ],
+        [
+          "M",
+          132
+        ],
+        [
+          "N",
+          420
+        ],
+        [
+          "M",
+          89
+        ],
+        [
+          "N",
+          24
+        ],
+        [
+          "M",
+          325
+        ],
+        [
+          "N",
+          23
+        ],
+        [
+          "M",
+          243
+        ],
+        [
+          "N",
+          140
+        ],
+        [
+          "M",
+          9
+        ],
+        [
+          "N",
+          12
+        ],
+        [
+          "M",
+          250
+        ],
+        [
+          "N",
+          42
+        ]
+      ],
+      "windows": [
+        {
+          "first": 2,
+          "last": 900,
+          "frames": 899,
+          "annotated": 663,
+          "noReference": 236,
+          "hits": 151,
+          "misplaced": 0,
+          "withheld": 512,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 901,
+          "last": 1800,
+          "frames": 900,
+          "annotated": 846,
+          "noReference": 54,
+          "hits": 1,
+          "misplaced": 0,
+          "withheld": 845,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 1801,
+          "last": 2700,
+          "frames": 900,
+          "annotated": 865,
+          "noReference": 35,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 865,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 2701,
+          "last": 3600,
+          "frames": 900,
+          "annotated": 875,
+          "noReference": 25,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 875,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 3601,
+          "last": 4500,
+          "frames": 900,
+          "annotated": 840,
+          "noReference": 60,
+          "hits": 2,
+          "misplaced": 0,
+          "withheld": 838,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 4501,
+          "last": 5400,
+          "frames": 900,
+          "annotated": 830,
+          "noReference": 70,
+          "hits": 23,
+          "misplaced": 0,
+          "withheld": 807,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 5401,
+          "last": 6300,
+          "frames": 900,
+          "annotated": 873,
+          "noReference": 27,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 873,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 6301,
+          "last": 7200,
+          "frames": 900,
+          "annotated": 862,
+          "noReference": 38,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 862,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 7201,
+          "last": 8100,
+          "frames": 900,
+          "annotated": 898,
+          "noReference": 2,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 898,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 8101,
+          "last": 9000,
+          "frames": 900,
+          "annotated": 396,
+          "noReference": 504,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 396,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 9001,
+          "last": 9900,
+          "frames": 900,
+          "annotated": 711,
+          "noReference": 189,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 711,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 9901,
+          "last": 9928,
+          "frames": 28,
+          "annotated": 0,
+          "noReference": 28,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 0,
+          "unlabelledBox": 0
+        }
+      ]
+    },
+    {
+      "method": "motion",
+      "sourceRun": "exploratory-unpaced",
+      "sourceLogSHA256": "f3bc65e02a84f2748312e0664024d47651c374734143b8ecd3405cd79adfa6f0",
+      "stopFrame": null,
+      "summary": {
+        "frames": 9927,
+        "annotated": 8659,
+        "noReference": 1268,
+        "shown": 586,
+        "hits": 586,
+        "misplaced": 0,
+        "withheld": 8073,
+        "unlabelledBox": 0
+      },
+      "segments": 9,
+      "scoreRuns": [
+        [
+          "M",
+          1
+        ],
+        [
+          "H",
+          38
+        ],
+        [
+          "M",
+          5
+        ],
+        [
+          "H",
+          22
+        ],
+        [
+          "M",
+          8
+        ],
+        [
+          "H",
+          48
+        ],
+        [
+          "M",
+          3
+        ],
+        [
+          "H",
+          38
+        ],
+        [
+          "N",
+          4
+        ],
+        [
+          "M",
+          25
+        ],
+        [
+          "H",
+          50
+        ],
+        [
+          "M",
+          113
+        ],
+        [
+          "N",
+          31
+        ],
+        [
+          "M",
+          22
+        ],
+        [
+          "N",
+          176
+        ],
+        [
+          "M",
+          48
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          164
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "M",
+          63
+        ],
+        [
+          "H",
+          23
+        ],
+        [
+          "M",
+          15
+        ],
+        [
+          "N",
+          32
+        ],
+        [
+          "M",
+          258
+        ],
+        [
+          "N",
+          5
+        ],
+        [
+          "M",
+          351
+        ],
+        [
+          "N",
+          14
+        ],
+        [
+          "M",
+          32
+        ],
+        [
+          "N",
+          3
+        ],
+        [
+          "M",
+          308
+        ],
+        [
+          "N",
+          30
+        ],
+        [
+          "M",
+          400
+        ],
+        [
+          "N",
+          5
+        ],
+        [
+          "M",
+          510
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          740
+        ],
+        [
+          "N",
+          28
+        ],
+        [
+          "M",
+          154
+        ],
+        [
+          "N",
+          32
+        ],
+        [
+          "M",
+          372
+        ],
+        [
+          "H",
+          53
+        ],
+        [
+          "M",
+          290
+        ],
+        [
+          "N",
+          3
+        ],
+        [
+          "M",
+          118
+        ],
+        [
+          "N",
+          22
+        ],
+        [
+          "M",
+          11
+        ],
+        [
+          "H",
+          259
+        ],
+        [
+          "M",
+          116
+        ],
+        [
+          "N",
+          25
+        ],
+        [
+          "M",
+          130
+        ],
+        [
+          "N",
+          20
+        ],
+        [
+          "M",
+          846
+        ],
+        [
+          "N",
+          27
+        ],
+        [
+          "M",
+          117
+        ],
+        [
+          "N",
+          38
+        ],
+        [
+          "M",
+          1280
+        ],
+        [
+          "N",
+          2
+        ],
+        [
+          "M",
+          525
+        ],
+        [
+          "N",
+          60
+        ],
+        [
+          "M",
+          132
+        ],
+        [
+          "N",
+          420
+        ],
+        [
+          "M",
+          89
+        ],
+        [
+          "N",
+          24
+        ],
+        [
+          "M",
+          325
+        ],
+        [
+          "N",
+          23
+        ],
+        [
+          "M",
+          243
+        ],
+        [
+          "N",
+          140
+        ],
+        [
+          "M",
+          9
+        ],
+        [
+          "N",
+          12
+        ],
+        [
+          "M",
+          250
+        ],
+        [
+          "N",
+          42
+        ]
+      ],
+      "windows": [
+        {
+          "first": 2,
+          "last": 900,
+          "frames": 899,
+          "annotated": 663,
+          "noReference": 236,
+          "hits": 251,
+          "misplaced": 0,
+          "withheld": 412,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 901,
+          "last": 1800,
+          "frames": 900,
+          "annotated": 846,
+          "noReference": 54,
+          "hits": 23,
+          "misplaced": 0,
+          "withheld": 823,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 1801,
+          "last": 2700,
+          "frames": 900,
+          "annotated": 865,
+          "noReference": 35,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 865,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 2701,
+          "last": 3600,
+          "frames": 900,
+          "annotated": 875,
+          "noReference": 25,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 875,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 3601,
+          "last": 4500,
+          "frames": 900,
+          "annotated": 840,
+          "noReference": 60,
+          "hits": 53,
+          "misplaced": 0,
+          "withheld": 787,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 4501,
+          "last": 5400,
+          "frames": 900,
+          "annotated": 830,
+          "noReference": 70,
+          "hits": 259,
+          "misplaced": 0,
+          "withheld": 571,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 5401,
+          "last": 6300,
+          "frames": 900,
+          "annotated": 873,
+          "noReference": 27,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 873,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 6301,
+          "last": 7200,
+          "frames": 900,
+          "annotated": 862,
+          "noReference": 38,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 862,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 7201,
+          "last": 8100,
+          "frames": 900,
+          "annotated": 898,
+          "noReference": 2,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 898,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 8101,
+          "last": 9000,
+          "frames": 900,
+          "annotated": 396,
+          "noReference": 504,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 396,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 9001,
+          "last": 9900,
+          "frames": 900,
+          "annotated": 711,
+          "noReference": 189,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 711,
+          "unlabelledBox": 0
+        },
+        {
+          "first": 9901,
+          "last": 9928,
+          "frames": 28,
+          "annotated": 0,
+          "noReference": 28,
+          "hits": 0,
+          "misplaced": 0,
+          "withheld": 0,
+          "unlabelledBox": 0
+        }
+      ]
+    }
+  ]
+}

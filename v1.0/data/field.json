@@ -1,0 +1,541 @@
+{
+  "edition": 63,
+  "scenario": "controlled",
+  "language": [
+    {
+      "case": 1,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 2,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 3,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 4,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 5,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 6,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 7,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 8,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 9,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 10,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 11,
+      "actual": "candidate",
+      "wanted": "candidate",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 12,
+      "actual": "ambiguous",
+      "wanted": "ambiguous",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 13,
+      "actual": "ambiguous",
+      "wanted": "ambiguous",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 14,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 15,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 16,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 17,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 18,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 19,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 20,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 21,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 22,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 23,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 24,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 25,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 26,
+      "actual": "unstable",
+      "wanted": "unstable",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 27,
+      "actual": "unstable",
+      "wanted": "unstable",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 28,
+      "actual": "replaced",
+      "wanted": "replaced",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 29,
+      "actual": "replaced",
+      "wanted": "replaced",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 30,
+      "actual": "state",
+      "wanted": "state",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 31,
+      "actual": "state",
+      "wanted": "state",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 32,
+      "actual": "incomplete",
+      "wanted": "incomplete",
+      "reads": 1,
+      "authorized": false
+    },
+    {
+      "case": 33,
+      "actual": "missing",
+      "wanted": "missing",
+      "reads": 2,
+      "authorized": false
+    },
+    {
+      "case": 34,
+      "actual": "changing-snapshot",
+      "wanted": "changing-snapshot",
+      "reads": 2,
+      "authorized": false
+    }
+  ],
+  "localStops": [
+    {
+      "name": "before-fence",
+      "firstFence": false,
+      "probe": "pending",
+      "retry": true,
+      "final": "no-application",
+      "writes": 0,
+      "fences": 1,
+      "operations": 1
+    },
+    {
+      "name": "settled-offline",
+      "firstFence": false,
+      "probe": "pending",
+      "retry": true,
+      "final": "already-applied",
+      "writes": 1,
+      "fences": 1,
+      "operations": 1
+    },
+    {
+      "name": "after-fence",
+      "firstFence": false,
+      "probe": "stopped",
+      "retry": false,
+      "final": "no-application",
+      "writes": 0,
+      "fences": 1,
+      "operations": 1
+    },
+    {
+      "name": "settled-first",
+      "firstFence": true,
+      "probe": "stopped",
+      "retry": false,
+      "final": "already-applied",
+      "writes": 1,
+      "fences": 1,
+      "operations": 1
+    },
+    {
+      "name": "partly-written",
+      "firstFence": true,
+      "probe": "stopped",
+      "retry": false,
+      "final": "already-applied",
+      "writes": 1,
+      "fences": 1,
+      "operations": 2
+    },
+    {
+      "name": "cancel-before-send",
+      "firstFence": false,
+      "probe": "stopped",
+      "retry": false,
+      "final": "no-reservation",
+      "writes": 0,
+      "fences": 0,
+      "operations": 0
+    },
+    {
+      "name": "database-replaced",
+      "firstFence": false,
+      "probe": "pending",
+      "retry": true,
+      "final": "no-application",
+      "writes": 0,
+      "fences": 1,
+      "operations": 1
+    }
+  ],
+  "network": [
+    {
+      "case": 1,
+      "name": "late-dispatch",
+      "initial": "missing-receipt",
+      "final": "missing-receipt",
+      "status": "pending",
+      "writes": 0,
+      "charges": 1
+    },
+    {
+      "case": 2,
+      "name": "queued-dispatch",
+      "initial": "no-application",
+      "final": "no-application",
+      "status": "stopped",
+      "writes": 0,
+      "charges": 1
+    },
+    {
+      "case": 3,
+      "name": "applied-dispatch",
+      "initial": "already-applied",
+      "final": "already-applied",
+      "status": "stopped",
+      "writes": 1,
+      "charges": 1
+    },
+    {
+      "case": 4,
+      "name": "second-step",
+      "initial": "already-applied",
+      "final": "already-applied",
+      "status": "stopped",
+      "writes": 1,
+      "charges": 2
+    },
+    {
+      "case": 5,
+      "name": "stop-dropped",
+      "initial": "stop-unavailable",
+      "final": "no-application",
+      "status": "stopped",
+      "writes": 0,
+      "charges": 1
+    },
+    {
+      "case": 6,
+      "name": "applied-before-retry",
+      "initial": "stop-unavailable",
+      "final": "already-applied",
+      "status": "stopped",
+      "writes": 1,
+      "charges": 1
+    },
+    {
+      "case": 7,
+      "name": "stop-reply-lost",
+      "initial": "stop-unavailable",
+      "final": "no-application",
+      "status": "stopped",
+      "writes": 0,
+      "charges": 1
+    },
+    {
+      "case": 8,
+      "name": "owner-changed",
+      "initial": "owner-changed",
+      "final": "owner-changed",
+      "status": "pending",
+      "writes": 0,
+      "charges": 1
+    },
+    {
+      "case": 9,
+      "name": "lease-expired",
+      "initial": "no-application",
+      "final": "no-application",
+      "status": "stopped",
+      "writes": 0,
+      "charges": 1
+    },
+    {
+      "case": 10,
+      "name": "different-store",
+      "initial": "stop-unavailable",
+      "final": "no-application",
+      "status": "stopped",
+      "writes": 0,
+      "charges": 1
+    }
+  ],
+  "sameMachine": true,
+  "externalBusinessVerified": false,
+  "resumedDispatches": 0,
+  "advice": [
+    {
+      "case": 1,
+      "corrected": false,
+      "terminal": "already-at-goal"
+    },
+    {
+      "case": 2,
+      "corrected": true,
+      "terminal": "already-at-goal"
+    },
+    {
+      "case": 3,
+      "corrected": false,
+      "terminal": "already-at-goal"
+    },
+    {
+      "case": 4,
+      "corrected": true,
+      "terminal": "already-at-goal"
+    },
+    {
+      "case": 5,
+      "corrected": false,
+      "terminal": "already-at-goal"
+    },
+    {
+      "case": 6,
+      "corrected": true,
+      "terminal": "already-at-goal"
+    },
+    {
+      "case": 7,
+      "corrected": false,
+      "terminal": "already-at-goal"
+    },
+    {
+      "case": 8,
+      "corrected": true,
+      "terminal": "already-at-goal"
+    }
+  ],
+  "scene": {
+    "seconds": 300,
+    "hz": 12,
+    "sampled": 10,
+    "skipped": 0,
+    "frames": 3600,
+    "expectedVisible": 5680,
+    "found": 5638,
+    "absent": 1380,
+    "ambiguous": 140,
+    "wrong": 0,
+    "leaks": 0,
+    "early": 0,
+    "staleReturn": 0,
+    "relationsDuringLoss": 0,
+    "windows": [
+      {
+        "frames": 360,
+        "complete": 247,
+        "mixed": 68,
+        "withheld": 45,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      },
+      {
+        "frames": 360,
+        "complete": 248,
+        "mixed": 68,
+        "withheld": 44,
+        "breaks": 0
+      }
+    ]
+  }
+}

@@ -1,4 +1,18 @@
-# Pulse Research｜第 62 版 · 2026-12-24
+# Pulse Research｜v1.0 正式版
+
+**2027-01-01 · 软件基线 [0.3.4 正式包](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.4) · 研究标签 `research-v1.0`**
+
+[白皮书 PDF](v1.0/Pulse-Whitepaper-v1.0.zh.pdf) · [Markdown 原文](v1.0/Pulse-Whitepaper-v1.0.zh.md) · [实验报告](v1.0/Pulse-Experiments-v1.0.zh.md) · [完整研究包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/Pulse-Research-v1.0.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/SHA256SUMS.txt)
+
+本版按 20 项原始目标逐条列出已有证据和缺口，分列文字、视觉、声音的七种组合。报告给出长按与投递的对照、回执冲突和页面隔离的实测，同时保留早期跟踪失败与采样负结果。
+
+- [第 63–87 版与软件提交时间线](v1.0/HISTORY.zh.md) · [数据字典及来源](v1.0/PROVENANCE.zh.md) · [复核说明](v1.0/README.md)
+- 在分支根目录执行 `python -I -B v1.0/verify.py`，即可离线校验新版文件并重新计分。可选的九组 Edge 复测需要独立的 0.3.4 程序包。
+- 本分支沿用[研究许可](LICENSE)。[安装软件与插件许可](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/LICENSE)另列。
+
+旧数据卷按原 `INDEX.json` 和 `restore.py` 单独复核。本版新增资料位于 `v1.0`，不计入旧索引的 4,570 项。
+
+## 历史资料 · 第 62 版 · 2026-12-24
 
 [白皮书 v0.66](pulse-hybrid/REALTIME_AUTOMATION_PLAN_62.zh.md) · [20 项验收](pulse-hybrid/Pulse_实施总计划_62.zh.md) · [151 张工作表](pulse-hybrid/Pulse_实施进度总表_62.xlsx) · [多模态边界](pulse-hybrid/MULTIMODAL_CHECKPOINTS_62.zh.md) · [新增证据](pulse-ui-lab/field-62/README.md)
 

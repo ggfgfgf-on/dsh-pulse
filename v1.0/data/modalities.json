@@ -1,0 +1,65 @@
+[
+  {
+    "id": "M01",
+    "name": "文字",
+    "command": "/pulse listen text",
+    "condition": "控件名称与可见状态",
+    "limit": "重名、隐藏内容、全文和语义需另证。",
+    "level": "规则接口",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/MULTIMODAL.zh.md#L154"
+  },
+  {
+    "id": "M02",
+    "name": "视觉",
+    "command": "/pulse listen view",
+    "condition": "指定亮度格是否越过阈值",
+    "limit": "亮度不能证明对象身份。",
+    "level": "规则接口",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/MULTIMODAL.zh.md#L155"
+  },
+  {
+    "id": "M03",
+    "name": "声音",
+    "command": "/pulse listen app",
+    "condition": "应用电平与声学活动",
+    "limit": "不由电平推断声音含义或说话人。",
+    "level": "规则接口",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/MULTIMODAL.zh.md#L156"
+  },
+  {
+    "id": "M04",
+    "name": "文字＋视觉",
+    "command": "/pulse listen view text",
+    "condition": "状态词与图标区域同时变化",
+    "limit": "重排后要按同一对象重读。",
+    "level": "规则接口",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/MULTIMODAL.zh.md#L157"
+  },
+  {
+    "id": "M05",
+    "name": "文字＋声音",
+    "command": "/pulse listen app text",
+    "condition": "可见状态与提示声是否相邻",
+    "limit": "同一时段不足以确定声源。",
+    "level": "规则接口",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/MULTIMODAL.zh.md#L158"
+  },
+  {
+    "id": "M06",
+    "name": "视觉＋声音",
+    "command": "/pulse listen app view",
+    "condition": "指示区域与声学活动的时差",
+    "limit": "多候选、噪声和丢帧可能造成歧义。",
+    "level": "规则接口",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/MULTIMODAL.zh.md#L159"
+  },
+  {
+    "id": "M07",
+    "name": "文字＋视觉＋声音",
+    "command": "/pulse listen app view text",
+    "condition": "三个已授权通道共同满足条件",
+    "limit": "任一路缺失或超龄时不作肯定判断。",
+    "level": "规则接口",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/MULTIMODAL.zh.md#L160"
+  }
+]

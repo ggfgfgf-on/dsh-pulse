@@ -1,0 +1,252 @@
+[
+  {
+    "edition": 63,
+    "draft": "v0.67",
+    "sourceType": "controlled",
+    "software": "0.3.0-preview.13",
+    "topic": "业务回执、撤销与改口",
+    "point": "两进程七类断点；同机网络十类停止与重连；多语言控件只读复核。",
+    "scope": "未验证外部业务或断电。候选耐久记录发生中断。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/experiments/field/README.md"
+  },
+  {
+    "edition": 64,
+    "draft": "v0.68",
+    "sourceType": "controlled",
+    "software": "0.3.0-preview.14",
+    "topic": "结构读取与 Excel 时限",
+    "point": "把读取和截止时间分开；20 组测试中给出 5 个候选。",
+    "scope": "没有授权输入，也未用屏幕画面独立确认。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/experiments/sheet-labels/README.zh.md"
+  },
+  {
+    "edition": 65,
+    "draft": "v0.69",
+    "sourceType": "controlled",
+    "software": "0.3.0-preview.14",
+    "topic": "Excel 到 Word 的表格规划",
+    "point": "9 个任务中实际执行的 14 次变更，有 13 次下一状态预测匹配。",
+    "scope": "试验代码负责实际变更，预测不授予写入权。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/field.test.js"
+  },
+  {
+    "edition": 66,
+    "draft": "v0.70",
+    "sourceType": "controlled",
+    "software": "0.3.0-preview.14",
+    "topic": "实拍长时定位",
+    "point": "保留原包停止、重查、探索性运动三条路径和完整分母。",
+    "scope": "只测一个公开序列；未通过长期定位验收。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/visual-recovery.test.js"
+  },
+  {
+    "edition": 67,
+    "draft": "v0.71",
+    "sourceType": "design",
+    "software": "0.3.0-preview.15",
+    "topic": "连续清单与外观重找",
+    "point": "按已确认的字段组织多步，重现物体先做候选复查。",
+    "scope": "候选相似不能替代身份确认。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowPlan.cs"
+  },
+  {
+    "edition": 68,
+    "draft": "v0.72",
+    "sourceType": "design",
+    "software": "0.3.0-preview.16",
+    "topic": "示范中间状态",
+    "point": "同一控件反复变化时分别记录步骤，保留转填所依赖的中间值。",
+    "scope": "只比较起止两次读数会丢失过程。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowLesson.cs"
+  },
+  {
+    "edition": 69,
+    "draft": "v0.73",
+    "sourceType": "design",
+    "software": "0.3.0-preview.17",
+    "topic": "非文本状态与续做",
+    "point": "复读勾选、选择和数值状态；已发未决项先核对。",
+    "scope": "只能从可证明的前缀继续。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowRemainder.cs"
+  },
+  {
+    "edition": 70,
+    "draft": "v0.74",
+    "sourceType": "design",
+    "software": "0.3.0-preview.18",
+    "topic": "跨页重读",
+    "point": "切页后重新定位，先生成下一页预演。",
+    "scope": "上页坐标与旧许可不能直接转用。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowPages.cs"
+  },
+  {
+    "edition": 71,
+    "draft": "v0.75",
+    "sourceType": "design",
+    "software": "0.3.0-preview.19",
+    "topic": "多窗口、列表与另存",
+    "point": "明确来源、目标和文件结果，重名时要求重新确定。",
+    "scope": "代码路径未证明任意软件另存成功。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowSaveAs.cs"
+  },
+  {
+    "edition": 72,
+    "draft": "v0.76",
+    "sourceType": "design",
+    "software": "0.3.0-preview.20",
+    "topic": "语音更正与来源漂移",
+    "point": "更正未派发部分，来源漂移时停止沿用旧值。",
+    "scope": "未建立真实口音与回声条件下的正确率。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowCorrection.cs"
+  },
+  {
+    "edition": 73,
+    "draft": "v0.77",
+    "sourceType": "design",
+    "software": "0.3.0-preview.21",
+    "topic": "同貌与示范偏差",
+    "point": "外观重现重新建候选，比较动作与预期差异。",
+    "scope": "遮挡后身份需要独立证据。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/authoring/visual-tracks.js"
+  },
+  {
+    "edition": 74,
+    "draft": "v0.78",
+    "sourceType": "design",
+    "software": "0.3.0-preview.23",
+    "topic": "网页到原生窗口",
+    "point": "把网页来源、控件变化、业务回执分开核对。",
+    "scope": "只有安装和页面状态不能证明业务落账。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowHybrid.cs"
+  },
+  {
+    "edition": 75,
+    "draft": "v0.79",
+    "sourceType": "design",
+    "software": "0.3.0-preview.24",
+    "topic": "跨应用原号绑定",
+    "point": "网页行和后续字段绑定同一任务，逐项读取。",
+    "scope": "目标换件后必须刷新。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowBinding.cs"
+  },
+  {
+    "edition": 76,
+    "draft": "v0.80",
+    "sourceType": "design",
+    "software": "0.3.0-preview.25",
+    "topic": "多行跨窗转填",
+    "point": "按行重新核对字段与余项，再继续清单。",
+    "scope": "不能从一行外推下一行的成功。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowColumns.cs"
+  },
+  {
+    "edition": 77,
+    "draft": "v0.81",
+    "sourceType": "design",
+    "software": "0.3.0-preview.26",
+    "topic": "本机待办登记",
+    "point": "区分字段一致、已登记和实际办结。",
+    "scope": "只有接收应用能提供办结证据。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/InboxStore.cs"
+  },
+  {
+    "edition": 78,
+    "draft": "v0.82",
+    "sourceType": "design",
+    "software": "0.3.0-preview.27",
+    "topic": "改口后的依赖链",
+    "point": "重算尚未实施的转填链，排除在途操作。",
+    "scope": "旧语音事件不得推进新清单。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowSpeechGate.cs"
+  },
+  {
+    "edition": 79,
+    "draft": "v0.83",
+    "sourceType": "design",
+    "software": "0.3.0-preview.28",
+    "topic": "局部遮挡",
+    "point": "歧义仅冻结受影响目标；保留仍有依据的其他轨迹。",
+    "scope": "不能由模拟外观推断真实身份。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/visual-tracks.test.js"
+  },
+  {
+    "edition": 80,
+    "draft": "v0.84",
+    "sourceType": "design",
+    "software": "0.3.0-preview.29",
+    "topic": "网页示范和迁移",
+    "point": "把导航过程与来源提示保存为可复核技能。",
+    "scope": "新布局、新页面都要重读。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowWebLesson.cs"
+  },
+  {
+    "edition": 81,
+    "draft": "v0.85",
+    "sourceType": "design",
+    "software": "0.3.0-preview.30",
+    "topic": "多路来源重同步",
+    "point": "来源可分别重建，只在共同时间区间比较。",
+    "scope": "断线前后的片段不可直接拼接。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/authoring/sense/clock-series.js"
+  },
+  {
+    "edition": 82,
+    "draft": "v0.86",
+    "sourceType": "design",
+    "software": "0.3.0-preview.31",
+    "topic": "异名字段选择",
+    "point": "候选编号限制主模型的角色，结合本地字段匹配。",
+    "scope": "模型选择不能替代原页面复核。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowRolePlan.cs"
+  },
+  {
+    "edition": 83,
+    "draft": "v0.87",
+    "sourceType": "design",
+    "software": "0.3.0-preview.32",
+    "topic": "备份与版本切换",
+    "point": "区分技能副本、未完成任务与回退目录。",
+    "scope": "回退包不撤销外部写入。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowMigration.cs"
+  },
+  {
+    "edition": 84,
+    "draft": "v0.88",
+    "sourceType": "design",
+    "software": "0.3.0-preview.33",
+    "topic": "跨页归集与嵌套弹窗",
+    "point": "携带原号归集分页结果，按当前窗口和弹窗重新核对。",
+    "scope": "弹窗关闭本身不等于保存成功。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowBundle.cs"
+  },
+  {
+    "edition": 85,
+    "draft": "v0.89",
+    "sourceType": "design",
+    "software": "0.3.0-preview.34",
+    "topic": "列表行名与同名字段",
+    "point": "从实际可见的行名定位，保留原任务上下文。",
+    "scope": "同名仍不唯一时不自行选择。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowList.cs"
+  },
+  {
+    "edition": 86,
+    "draft": null,
+    "sourceType": "package-notes",
+    "software": "0.3.0-preview.35",
+    "topic": "引导与逐行配对",
+    "point": "从 preview.35 候选包确认原生表格多列配对、列表与引导入口。",
+    "scope": "未找到独立第 86 版白皮书；不补造 v0.90 或测试成绩。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowGuideScan.cs"
+  },
+  {
+    "edition": 87,
+    "draft": "v0.91",
+    "sourceType": "design",
+    "software": "0.3.0-preview.36",
+    "topic": "接手、改道和跨记录",
+    "point": "按前缀和新观察重新规划；保留多源时差区间及改道限制。",
+    "scope": "实施基线为 preview.36；候选稿后续注记到 Beta 141。",
+    "reference": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/native/FlowHandoff.cs"
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "01",
+    "priority": "P0",
+    "area": "应用驱动",
+    "goal": "能操作各种软件中的按钮、菜单、弹窗、列表、表格和自绘界面。",
+    "level": "受控实测",
+    "observed": "选定窗口后按控件、像素或列表定位；目标换件时停止。",
+    "gap": "跨版本自绘界面、遮挡与缩放组合。",
+    "evidence": "F64",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/identity-memory.test.js"
+  },
+  {
+    "id": "02",
+    "priority": "P0",
+    "area": "操作结果验证",
+    "goal": "判断操作是否真正达到目的，区分界面变化、保存结果、外部业务生效。",
+    "level": "受控实测",
+    "observed": "按原号区分驱动送达、独立回读与业务提交；拒绝可否决。",
+    "gap": "未接应用日志的外部交易需另行对账。",
+    "evidence": "A34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/business.test.js"
+  },
+  {
+    "id": "03",
+    "priority": "P0",
+    "area": "中断与恢复",
+    "goal": "中断后识别已完成、未知和未派发的动作，再从可靠状态继续。",
+    "level": "受控实测",
+    "observed": "记录未决项，隔离同页别名；独立页面仍可核对。",
+    "gap": "跨进程重启后恢复真实在途请求。",
+    "evidence": "A34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/page-lifecycle.test.js"
+  },
+  {
+    "id": "04",
+    "priority": "P0",
+    "area": "实时中断与撤销",
+    "goal": "让用户随时叫停、改口或接管，能撤销或补偿的操作有明确路径。",
+    "level": "受控实测",
+    "observed": "可停发、接管及更正后续步骤；区分服务已受理和撤销。",
+    "gap": "已提交结果的补偿依赖应用；缺断网实机对照。",
+    "evidence": "F63",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/stop-receipt.test.js"
+  },
+  {
+    "id": "05",
+    "priority": "P0",
+    "area": "自主多步骤执行",
+    "goal": "围绕目标拆解步骤、按实况选择下一步，直到满足可验证的结束条件。",
+    "level": "受控实测",
+    "observed": "有限分支、检查点、终态复核；暂停中仍可读回。",
+    "gap": "开放任务中未预设分支的独立成功率。",
+    "evidence": "A34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/action-window.test.js"
+  },
+  {
+    "id": "06",
+    "priority": "P0",
+    "area": "跨应用协同",
+    "goal": "跨窗口、应用和网页协调对象与信息，适应界面切换。",
+    "level": "受控实测",
+    "observed": "固定夹具对照 Excel 与 Word 的表格状态和目标变更。",
+    "gap": "异机部署、真实权限及任意目标软件。",
+    "evidence": "F65",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/handoff-ledger.test.js"
+  },
+  {
+    "id": "07",
+    "priority": "P0",
+    "area": "自主纠错与重规划",
+    "goal": "识别偏差、解释原因、替换失败策略并继续，保留已确认成果。",
+    "level": "受控实测",
+    "observed": "读回推翻预测时丢弃旧余项，按新观察修订。",
+    "gap": "未见工作流的重规划成本与改口准确率。",
+    "evidence": "F65",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/field.test.js"
+  },
+  {
+    "id": "08",
+    "priority": "P0",
+    "area": "资源与重试管理",
+    "goal": "按风险、耗时、失败原因与资源消耗控制重试和策略切换。",
+    "level": "受控实测",
+    "observed": "预取超时、暂停清理与按来源隔离；禁止无证据重发。",
+    "gap": "高负载长时资源曲线和故障后的吞吐。",
+    "evidence": "A34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/prefetch.test.js"
+  },
+  {
+    "id": "09",
+    "priority": "P1",
+    "area": "实时全双工交互",
+    "goal": "边听、边看、边回答、边操作，允许随时插话。",
+    "level": "组件验证",
+    "observed": "已接入问答、插话和受控轮次隔离。",
+    "gap": "真人自由对话时的漏停、误停与回声。",
+    "evidence": "M07",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/front-evidence.test.js"
+  },
+  {
+    "id": "10",
+    "priority": "P1",
+    "area": "声音感知与理解",
+    "goal": "区分人声、系统声、环境声和不同说话人，结合画面理解事件。",
+    "level": "组件验证",
+    "observed": "可按授权区分麦克风、应用和混音，读取声学活动。",
+    "gap": "说话人身份、语义及警报分类的独立准确率。",
+    "evidence": "M03",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/sound-evidence.test.js"
+  },
+  {
+    "id": "11",
+    "priority": "P1",
+    "area": "语义定位",
+    "goal": "理解用户指的是哪个对象；界面变化、元素重排、控件重名后仍能找到正确对象。",
+    "level": "受控实测",
+    "observed": "控件名、角色、修订和布局联合复查，重名可放弃。",
+    "gap": "相似字段跨语言歧义及未见界面。",
+    "evidence": "F63",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/structured.test.js"
+  },
+  {
+    "id": "12",
+    "priority": "P1",
+    "area": "持续视觉跟踪",
+    "goal": "在运动、遮挡、消失和重现时持续跟踪多个目标及其关系。",
+    "level": "反例保留",
+    "observed": "当前有局部重获与遮挡保护；早期长时实拍基线未通过。",
+    "gap": "冻结现行算法，换未参与调试的序列重测。",
+    "evidence": "F66",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/visual-recovery.test.js"
+  },
+  {
+    "id": "13",
+    "priority": "P1",
+    "area": "自主技能学习",
+    "goal": "从示范或成功经验提炼可复用技能，并迁移到新任务。",
+    "level": "组件验证",
+    "observed": "技能版本、模板与示范可复用；执行仍需新授权。",
+    "gap": "跨应用迁移、反例和旧经验停用率。",
+    "evidence": "D80",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/chains.test.js"
+  },
+  {
+    "id": "14",
+    "priority": "P1",
+    "area": "世界模型与环境理解",
+    "goal": "建模环境状态与对象关系，预测动作结果并用实际反馈纠偏。",
+    "level": "组件验证",
+    "observed": "支持短时状态、有限预测和内存仿真；设备只读。",
+    "gap": "物理模型、硬件闭环均未验收。",
+    "evidence": "B142",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/environment-planning.test.js"
+  },
+  {
+    "id": "15",
+    "priority": "P1",
+    "area": "多模型协同",
+    "goal": "按任务调用和协调不同模型，平衡质量、时延和消耗。",
+    "level": "组件验证",
+    "observed": "主模型组织程序，本地组件采样；授权评估器可复查。",
+    "gap": "多供应商独立性、耗时与收益的同条件对照。",
+    "evidence": "S60",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/sense.test.js"
+  },
+  {
+    "id": "16",
+    "priority": "P1",
+    "area": "多源感知与时间同步",
+    "goal": "统一多源事件时间线，判断先后、关联与时钟不确定性。",
+    "level": "受控实测",
+    "observed": "对齐来源、检查独立更新与时间跨度，冲突时保留未知。",
+    "gap": "真实异机漂移、声画归属及端到端时效。",
+    "evidence": "F63",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/clock-probe.test.js"
+  },
+  {
+    "id": "17",
+    "priority": "P1",
+    "area": "记忆与数据管理",
+    "goal": "按范围记忆、检索与清理习惯、任务、成功经验和失败原因。",
+    "level": "受控实测",
+    "observed": "工作区内保存、取回和复核合成技能，区分临时历史。",
+    "gap": "真实大库迁移、损坏备份和长期删除审计。",
+    "evidence": "R34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/stage-memory.test.js"
+  },
+  {
+    "id": "18",
+    "priority": "P2",
+    "area": "部署与版本管理",
+    "goal": "完成安装、依赖配置、升级、迁移和可验证的回退。",
+    "level": "受控实测",
+    "observed": "独立安装、重启、回退再恢复，复核工具和合成数据。",
+    "gap": "干净异机、不同配置与断电恢复。",
+    "evidence": "R34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/distribution.test.js"
+  },
+  {
+    "id": "19",
+    "priority": "P2",
+    "area": "长期运行稳定性",
+    "goal": "在长期连续运行中维持稳定响应、资源占用与任务状态。",
+    "level": "待验收",
+    "observed": "有界缓存和读取退让；候选期有中断记录。",
+    "gap": "8、24、72 小时连续终点不能拼接。",
+    "evidence": "R34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/test/release-evidence.test.js"
+  },
+  {
+    "id": "20",
+    "priority": "P2",
+    "area": "统一性能评估",
+    "goal": "用同口径整任务结果衡量延迟、准确性、纠错、资源和竞品差距。",
+    "level": "待验收",
+    "observed": "已有整任务计分口径，分开记录延迟、拒绝和误报。",
+    "gap": "至少 30 个独立任务及同协议对照，报告配对区间。",
+    "evidence": "R34",
+    "source": "https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/VERIFY.zh.md"
+  }
+]

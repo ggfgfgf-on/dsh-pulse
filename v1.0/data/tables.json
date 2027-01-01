@@ -1,0 +1,327 @@
+{
+  "excel": {
+    "edition": 64,
+    "software": "0.3.0-preview.14",
+    "tests": {
+      "tests": 502,
+      "pass": 502,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "screenVerified": false,
+    "cases": [
+      {
+        "case": 1,
+        "actual": "candidate",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 2,
+        "actual": "candidate",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 3,
+        "actual": "candidate",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 4,
+        "actual": "candidate",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 5,
+        "actual": "candidate",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 6,
+        "actual": "missing",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 7,
+        "actual": "missing",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 8,
+        "actual": "missing",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 9,
+        "actual": "state",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 10,
+        "actual": "missing",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 11,
+        "actual": "ambiguous",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 12,
+        "actual": "ambiguous",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 13,
+        "actual": "incomplete",
+        "authorized": false,
+        "returned": 1
+      },
+      {
+        "case": 14,
+        "actual": "missing",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 15,
+        "actual": "missing",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 16,
+        "actual": "replaced",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 17,
+        "actual": "changing-snapshot",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 18,
+        "actual": "changing-snapshot",
+        "authorized": false,
+        "returned": 2
+      },
+      {
+        "case": 19,
+        "actual": "binding-refused",
+        "authorized": null,
+        "returned": 1
+      },
+      {
+        "case": 20,
+        "actual": "binding-refused",
+        "authorized": null,
+        "returned": 0
+      }
+    ]
+  },
+  "tables": {
+    "edition": 65,
+    "software": "0.3.0-preview.14",
+    "trainingSteps": 8,
+    "holdoutSteps": 6,
+    "edits": 3,
+    "guardCases": 9,
+    "reads": 76,
+    "cases": [
+      {
+        "case": 1,
+        "app": "excel",
+        "actions": [
+          {
+            "action": "order",
+            "predicted": "orderedRepeated",
+            "observed": "orderedRepeated",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          },
+          {
+            "action": "unique",
+            "predicted": "orderedDistinct",
+            "observed": "orderedDistinct",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 2,
+        "app": "excel",
+        "actions": [
+          {
+            "action": "order",
+            "predicted": "orderedRepeated",
+            "observed": "orderedRepeated",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          },
+          {
+            "action": "unique",
+            "predicted": "orderedDistinct",
+            "observed": "orderedDistinct",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 3,
+        "app": "word",
+        "actions": [
+          {
+            "action": "order",
+            "predicted": "orderedRepeated",
+            "observed": "orderedRepeated",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          },
+          {
+            "action": "unique",
+            "predicted": "orderedDistinct",
+            "observed": "orderedDistinct",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 4,
+        "app": "word",
+        "actions": [
+          {
+            "action": "order",
+            "predicted": "orderedRepeated",
+            "observed": "orderedRepeated",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          },
+          {
+            "action": "unique",
+            "predicted": "orderedDistinct",
+            "observed": "orderedDistinct",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 5,
+        "app": "word",
+        "actions": [
+          {
+            "action": "unique",
+            "predicted": "mixedDistinct",
+            "observed": "mixedDistinct",
+            "match": true,
+            "discarded": 0,
+            "atGoal": false,
+            "requiresNewGrant": true
+          },
+          {
+            "action": "order",
+            "predicted": "orderedDistinct",
+            "observed": "orderedDistinct",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 6,
+        "app": "word",
+        "actions": [
+          {
+            "action": "order",
+            "predicted": "orderedRepeated",
+            "observed": "orderedRepeated",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 7,
+        "app": "word",
+        "actions": [
+          {
+            "action": "unique",
+            "predicted": "mixedDistinct",
+            "observed": "orderedDistinct",
+            "match": false,
+            "discarded": 1,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 8,
+        "app": "word",
+        "actions": [
+          {
+            "action": "order",
+            "predicted": "orderedRepeated",
+            "observed": "orderedRepeated",
+            "match": true,
+            "discarded": 0,
+            "atGoal": false,
+            "requiresNewGrant": true
+          },
+          {
+            "action": "unique",
+            "predicted": "orderedDistinct",
+            "observed": "orderedDistinct",
+            "match": true,
+            "discarded": 0,
+            "atGoal": true,
+            "requiresNewGrant": true
+          }
+        ]
+      },
+      {
+        "case": 9,
+        "app": "word",
+        "actions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "title": "Pulse 响应式通用自动化技术白皮书",
+  "paper": "1.0",
+  "tag": "research-v1.0",
+  "releaseDate": "2027-01-01",
+  "software": "0.3.4",
+  "commit": "b8678195477baf99a0af32b060b22fe772e1a32e",
+  "priorResearch": "5fa62f4fc3d06c8384a44ddfed354c05381fcc6d",
+  "packageRows": [
+    {
+      "version": "0.3.0",
+      "build": 3,
+      "source": "4b30a6ef4baaf89a3ae2931d3cdc25dc42fa448b",
+      "zipSHA256": "9d76efcab00d2aae454b7c219a42a4607a296a7be636f291c2c36945a75153af",
+      "tests": null
+    },
+    {
+      "version": "0.3.1",
+      "build": 1,
+      "source": "18c094a0115d0d5b56c29b863accd74920e2d855",
+      "zipSHA256": "ead3faada4b85185f2c4c8f0704b5085608573159e1de3d2537fca2d84a6d32e",
+      "tests": {
+        "tests": 547,
+        "pass": 547,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 60226.1361
+      }
+    },
+    {
+      "version": "0.3.2",
+      "build": 1,
+      "source": "e3936517de9ec70f36bc596389b6062f3038a945",
+      "zipSHA256": "d00b92677a9df52e476ca2e8cf141ec246ed657d243ac35de63ed63995a083dd",
+      "tests": {
+        "tests": 560,
+        "pass": 560,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 62981.2118
+      }
+    },
+    {
+      "version": "0.3.3",
+      "build": 1,
+      "source": "e406ca34012054cd0e5f75d740a7bb57136f7596",
+      "zipSHA256": "bf7fb088d7f403970b5fe557a61c5e7ebe95795e217b57723cb90898839487a9",
+      "tests": {
+        "tests": 566,
+        "pass": 566,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 63145.1576
+      }
+    },
+    {
+      "version": "0.3.4",
+      "build": 1,
+      "source": "b8678195477baf99a0af32b060b22fe772e1a32e",
+      "zipSHA256": "a787e4f0e52b3647c86f23178cb3491a4318357ca9cecfceaeb483314f4603af",
+      "tests": {
+        "tests": 573,
+        "pass": 573,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 71440.022
+      }
+    }
+  ],
+  "pilot": {
+    "pilot": 5,
+    "passed": 5,
+    "excelWrites": 1,
+    "webClicks": 16,
+    "webApplied": 6,
+    "rejected": 1,
+    "control": "2 vs 1",
+    "pending": 0,
+    "formalFieldSamples": 0
+  },
+  "upgrade": [
+    {
+      "stage": "seed",
+      "ver": "0.3.3",
+      "runs": 8,
+      "unloaded": true
+    },
+    {
+      "stage": "upgrade",
+      "ver": "0.3.4",
+      "runs": 8,
+      "unloaded": true
+    },
+    {
+      "stage": "restart",
+      "ver": "0.3.4",
+      "runs": 8,
+      "unloaded": true
+    },
+    {
+      "stage": "rollback",
+      "ver": "0.3.3",
+      "runs": 8,
+      "unloaded": true
+    },
+    {
+      "stage": "restore",
+      "ver": "0.3.4",
+      "runs": 8,
+      "unloaded": true
+    }
+  ],
+  "sourceCheck": {
+    "files": 552,
+    "changed": []
+  },
+  "latestBaseline": {
+    "installed": "0.3.4",
+    "fallback": "0.3.3"
+  },
+  "priorSoak": {
+    "candidateMinutes": 61,
+    "endpoints": [
+      8,
+      24,
+      72
+    ],
+    "passed": [],
+    "merged": false
+  }
+}
