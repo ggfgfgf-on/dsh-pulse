@@ -325,7 +325,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
           if(["dispatch","receiver","executor"].includes(level)&&["verified","unverified","mismatch"].includes(status))
             timing.hold={level,status,requestedMs:hold,...Object.fromEntries(Object.entries({actualMs,dispatchMs,replyMs}).filter(([,v])=>Number.isFinite(v)&&v>=0))}
         }
-        if(["not-sent","driver-timeout","hold-unverified","hold-mismatch"].includes(receipt.reason))throw Error(receipt.reason)
+        if(["not-sent","feedback-unavailable","driver-timeout","hold-unverified","hold-mismatch"].includes(receipt.reason))throw Error(receipt.reason)
       }
       if(timing.hold?.status==="verified")verifiedHolds++
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()

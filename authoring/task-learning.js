@@ -8,7 +8,7 @@ const entry=z.strictObject({key:z.string().regex(/^[0-9a-f]{64}$/),found:count,e
   onward:count,updated:z.number().int().positive().safe()})
 const pattern=z.strictObject({updated:entry.shape.updated,sequence:z.array(z.strictObject({key:entry.shape.key,
   op:z.enum(["toggle","branch","tab","radio","item","fill"]).optional(),fromSlot:z.number().int().min(0).max(25).optional(),
-  fromKey:entry.shape.key.optional(),layout:entry.shape.key.optional(),slot:z.number().int().min(0).max(25).optional(),
+  fromKey:entry.shape.key.optional(),fromLayout:entry.shape.key.optional(),layout:entry.shape.key.optional(),slot:z.number().int().min(0).max(25).optional(),
   after:z.array(z.number().int().min(0).max(47)).max(16).optional(),guards:z.array(z.number().int().min(0).max(47)).max(6).optional(),
   state:z.enum(["on","off","expand","collapse","select","copy"]),rounds:z.number().int().min(1).max(3)})).min(2).max(48)})
 const data=z.strictObject({format:z.literal(1),effects:effectRows,rows:z.array(entry).max(taskCap.memory),patterns:z.array(pattern).max(taskCap.drafts).default([])})
@@ -105,13 +105,13 @@ function collectPattern(board,scene){
     const guards=(s.when??[]).map((g,j)=>nodes.slice(0,i).findIndex(p=>p.step.do===g.state&&p.pins.get("target")===n.pins.get("when:"+j)))
     if(guards.some(k=>k<0))return
     refs.add(id);index.set(s.id,i);if(!slots.has(x.slot))slots.set(x.slot,slots.size)
-    let fromSlot,fromKey
+    let fromSlot,fromKey,fromLayout
     if(copy){
       const y=scene.items.find(item=>item.ref===n.pins.get("from"))
       if(x.op!=="fill"||!y?.stable||!y.enabled||y.op!=="fill"||refs.has(y.ref))return
-      fromKey=signature(board,y);sources.add(y.ref);if(!slots.has(y.slot))slots.set(y.slot,slots.size);fromSlot=slots.get(y.slot)
+      fromKey=signature(board,y);fromLayout=relationKey(board,y);sources.add(y.ref);if(!slots.has(y.slot))slots.set(y.slot,slots.size);fromSlot=slots.get(y.slot)
     }
-    sequence.push({key,layout:relationKey(board,x),op:x.op,slot:slots.get(x.slot),...(copy?{fromSlot,fromKey}:{}),state:s.do,rounds:s.settle??1,after,guards})
+    sequence.push({key,layout:relationKey(board,x),op:x.op,slot:slots.get(x.slot),...(copy?{fromSlot,fromKey,fromLayout}:{}),state:s.do,rounds:s.settle??1,after,guards})
   }
   storeSequence(board,sequence)
 }

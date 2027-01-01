@@ -16,7 +16,7 @@ def midpoint(box):
 class PixelFollow:
     def __init__(self,region,policy="adaptive"):
         self.region=region;self.policy=policy;self.segment=1;self.last=None;self.good=None
-        self.shape=None;self.failed=None;self.motion=None;self.hold=None;self.pending=None
+        self.shape=None;self.failed=None;self.motion=None;self.hold=None;self.rescue=None;self.previous=None
         self.factor=1.;self.slow=0;self.swaps=0;self.velocity=np.zeros(2);self.score=1.
 
     def result(self,status,reason,box=None):
@@ -53,37 +53,23 @@ class PixelFollow:
         self.motion=new
 
     def locate(self,image,stamp):
-        delay=stamp-self.good
-        if delay>1300:return self.result("stopped","timeout")
-        self.transition(1.)
-        gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY);h,w=gray.shape
-        source=cv2.cvtColor(self.anchor,cv2.COLOR_BGR2GRAY);hits=[];bw,bh=self.box[2:]
-        for tw,th in {(source.shape[1],source.shape[0]),(bw,bh)}:
-            if tw>w or th>h:continue
-            needle=cv2.resize(source,(tw,th));scores=cv2.matchTemplate(gray,needle,cv2.TM_CCOEFF_NORMED)
-            for _ in range(2):
-                _,value,_,(x,y)=cv2.minMaxLoc(scores)
-                if value<.80:break
-                hits.append((value,(x,y,tw,th)))
-                scores[max(0,y-th//2):y+th//2+1,max(0,x-tw//2):x+tw//2+1]=-1
-        if not hits:self.pending=None;return self.result("searching","obscured")
-        best,box=max(hits,key=lambda pair:pair[0]);center=midpoint(box)
-        if any(np.linalg.norm(center-midpoint(b))>min(b[2:])*.55 and score>=best-.11 for score,b in hits):
-            return self.result("stopped","ambiguous")
-        forecast=midpoint(self.box)+self.velocity*min(delay,650)
-        if np.linalg.norm(center-forecast)>max(32.,min(bw,bh)*.95):return self.result("stopped","jump")
-        x,y,tw,th=box;candidate=image[y:y+th,x:x+tw]
-        reference=cv2.resize(self.anchor,(tw,th))
-        if best<.89 or np.mean(cv2.absdiff(reference,candidate))>24:
-            self.pending=None;return self.result("searching","uncertain")
-        if self.pending is None or np.linalg.norm(center-self.pending)>.40*min(tw,th):
-            self.pending=center;return self.result("searching","confirming")
-        self.motion=FluidPatch(image,box,stamp/1000,max_gap=.240001)
-        reason,matched=self.motion.observe(image,stamp/1000)
-        if matched is None:return self.result("stopped",reason)
-        self.segment+=1;self.hold=None;self.pending=None;self.velocity[:]=0;self.speed=0.;self.slow=0
-        self.good=stamp;self.previous=image;self.box=box;self.score=best
-        return self.result("candidate","reappeared",box)
+        # Keep looking only while the original source, frame order and user
+        # lease remain valid. Never output the last known or forecast box.
+        if self.rescue is None:
+            from recovery import Recovery
+            self.rescue=Recovery(self.region)
+            self.rescue.initialize(self.initial,self.previous,self.box if self.previous is not None else None,self.good)
+            # Do not retain full frames after handing off to the bounded templates.
+            self.previous=None;self.initial=None;self.anchor=None
+        result=self.rescue.step(image,stamp)
+        if result["status"]=="stopped":return self.result("stopped",result["reason"])
+        prior=self.segment
+        self.segment=max(self.segment,self.rescue.motion.gate.segment+1)
+        if result["region"] is not None and self.segment>prior:result["reason"]="reappeared"
+        elif result["reason"]=="triple" and self.rescue.motion.gate.required==2:result["reason"]="confirming"
+        elif result["reason"]=="uncertain" and stamp-self.hold>1300:result["reason"]="weak-search"
+        result.update(segment=self.segment,switches=self.swaps)
+        return result
 
     def step(self,img,stamp,control=None):
         if self.failed:return self.result("stopped",self.failed)
@@ -92,20 +78,20 @@ class PixelFollow:
         if self.shape is not None and self.shape!=img.shape:return self.result("stopped","geometry")
         self.last=stamp
         if self.shape is None:
-            self.initial=img;self.shape=img.shape;self.box=crop_at(img,self.region);self.speed=0.
+            self.initial=img.copy();self.shape=img.shape;self.box=crop_at(img,self.region);self.speed=0.
             x,y,bw,bh=self.box;self.anchor=img[y:y+bh,x:x+bw].copy()
             self.factor=self.choose();self.motion=FluidPatch(self.resize(img),crop_at(self.resize(img),self.region),stamp/1000,max_gap=.240001)
         if self.hold is not None:return self.locate(img,stamp)
         self.transition(self.choose())
         reason,current=self.motion.observe(self.resize(img),stamp/1000)
         if current is None:
-            if self.good is None or reason not in ("lost","motion","appearance"):return self.result("stopped",reason)
-            self.motion=None;self.hold=stamp;self.pending=None;self.slow=0
-            return self.result("searching","obscured")
+            if reason not in ("lost","motion","appearance","ambiguous","jump","clipped","flat"):return self.result("stopped",reason)
+            self.motion=None;self.hold=stamp;self.slow=0
+            return self.result("searching",reason)
         x,y,bw,bh=[round(v/self.factor) for v in current];h,w=img.shape[:2]
         box=(x,y,min(w-x,bw),min(h-y,bh))
         if self.good is not None:
             speed=(midpoint(box)-midpoint(self.box))/(stamp-self.good)
             self.speed=float(np.linalg.norm(speed));self.velocity=.35*self.velocity+.65*speed
-        self.good=stamp;self.previous=img;self.box=box;self.score=self.motion.quality
+        self.good=stamp;self.previous=img.copy();self.box=box;self.score=self.motion.quality
         return self.result("following","match",box)

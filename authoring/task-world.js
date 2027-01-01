@@ -49,13 +49,18 @@ export async function readStructured(feed,stop,attestTarget){
     const {values:{structure:s,text}}=await feed.readOnce(bounded)
     if(!text||s.truncated)throw Error("结构或标签不完整，不作为任务依据。")
     if(attestTarget)lastItems=s.items
-    const labels=new Map(text.map(x=>[x.key,x.label]))
+    const labels=new Map(text.map(x=>[x.key,x.label])),keys=new Set(s.items.map(x=>x.key))
+    if(labels.size!==text.length||keys.size!==s.items.length||text.some(x=>!keys.has(x.key)))
+      throw Error("来源中存在重复编号或悬空标签，无法核对对象。")
+    // A restarted provider can reuse all its public labels, instance and
+    // revision numbers. Include the live registration in the evidence pin.
+    const binding=digest([s.kind,s.sourceId,feed.readOnce.liveBinding??null])
     const items=s.items.map(x=>{
       const stable=!!x.instance&&![x.key,x.instance].some(v=>v.startsWith("local:"))
       return {key:x.key,label:labels.get(x.key)??"",role:x.role,state:x.state,stable,
-        enabled:!["disabled","hidden","busy"].includes(x.state),ref:digest([s.sourceId,x.key,x.instance,x.role])}
+        enabled:!["disabled","hidden","busy"].includes(x.state),ref:digest([binding,x.key,x.instance,x.role])}
     })
-    return {kind:s.kind,binding:s.sourceId,revision:s.revision,items,until:feed.readOnce.validUntil()}
+    return {kind:s.kind,binding,revision:s.revision,items,until:feed.readOnce.validUntil()}
   }
   const a=await capture();await sleep(80,undefined,{signal:bounded});const b=await capture()
   bounded.throwIfAborted()
@@ -67,7 +72,7 @@ export async function readStructured(feed,stop,attestTarget){
     if(!match||b.kind!=="api")throw Error("核对记录需要唯一稳定的 API 对象。")
     const row=lastItems.find(x=>x.key===match.key)
     const target={key:row.key,instance:row.instance,role:row.role}
-    const receipt=await feed.readOnce.attest({target,revisions:[a.revision,b.revision],signal:bounded})
+    const receipt=await feed.readOnce.attest({target:{...target},revisions:[a.revision,b.revision],signal:bounded})
     bounded.throwIfAborted()
     if(!Number.isSafeInteger(receipt?.number)||receipt.number<1||!Array.isArray(receipt.events)||receipt.events.length!==2||
        ![0,1].every(i=>{

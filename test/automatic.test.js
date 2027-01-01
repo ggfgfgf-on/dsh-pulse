@@ -86,3 +86,13 @@ test("auto command is not the legacy rule mode; stop, off and cross-session swit
   const stopped=await invoke("stop");assert.match(stopped.text,/已停用/);assert.match(stopped.text,/麦克风关/);assert.doesNotMatch(stopped.text,/恢复所选/)
   await invoke("close")
 })
+
+test("automatic routes cap long proposals without overriding a deliberate manual interval",async t=>{
+  for(const name of ["auto","auto-rgb","pair","sync"]){
+    const x=setup(t);await x.open(name)
+    x.reply={interval:128,ms:2,depth:4,reason:"ok",...(name==="sync"?{}:name==="pair"?
+      {choice:"pair",basis:"agreement"}:{choice:"sync",basis:"wide"})}
+    const result=await x.send();assert.equal(result.interval,name==="sync"?128:80)
+    assert.equal(result.chosen,true)
+  }
+})

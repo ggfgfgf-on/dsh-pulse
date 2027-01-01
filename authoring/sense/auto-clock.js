@@ -85,11 +85,14 @@ export class AutoClock {
     }
     if(one){
       this.lock=one
-      const {phase,period}=one.model
-      // The frame was sampled after capture started. Aim just inside the next visible interval.
-      const due=(1-phase)*period+22
-      const target=due>138?due/Math.ceil(due/104):due
-      const interval=clamp(Math.round(target),Math.max(32,Math.ceil(2*workMs),Math.ceil(ready-at)+1),160)
+      const {phase,period,error}=one.model
+      // A cadence estimate must not stretch the normal observation gap.
+      // Defer to the load floor, and approach early by the measured jitter.
+      const floor=Math.max(32,Math.ceil(2*workMs),Math.ceil(ready-at)+1)
+      if(floor>80){this.reset();return fixed("load")}
+      const guard=Math.min(18,Math.ceil(error*period+Math.max(0,ready-at-workMs)))
+      const due=(1-phase)*period+22-guard
+      const interval=clamp(Math.round(due/Math.ceil(due/80)),floor,80)
       return {policy:"auto",route:"periodic",reason:"tracked",interval,fallback:false,boost:false,periodMs:Math.round(period)}
     }
     return fixed(candidates.length>1?"ambiguous":history.length<5?"acquiring":"unlinked")

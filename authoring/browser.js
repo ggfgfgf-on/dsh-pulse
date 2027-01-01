@@ -150,10 +150,12 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       const live=AbortSignal.any([active,life,grant])
       const watch=appAck?journal.arm(key,gesture,live):null
       try{
+        if(required&&!watch?.available)return {key,applied:false,reason:"feedback-unavailable",
+          delivery:{phase:"review",press:"not-sent",release:"not-needed"}}
         const result=await deliverGesture(page,()=>valid(live),live,{key,x,y,gesture,hold,expires,
           finishBy:Math.min(finishBy,deadline??Infinity),feedback:watch,adapter:timing})
         if(watch&&result.applied){
-          result.feedback=await watch.check(Math.min(finishBy,deadline??Infinity))
+          result.feedback=await watch.check(Math.min(finishBy,deadline??Infinity),required)
           valid(live)
           if(required&&!result.feedback)result.feedback={missing:true}
         }

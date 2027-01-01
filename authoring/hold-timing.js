@@ -22,13 +22,13 @@ export function verifyDuration(timing,down,up,toleranceMs,elapsed){
 export function observePress(adapter,request,active){
   const scope=new AbortController(),signal=AbortSignal.any([scope.signal,active])
   const done=Promise.withResolvers()
-  let armed=false,onDown,down,up,conflict=false
+  let releasing=false,armed=false,onDown,down,up,conflict=false
   function notify(event){
     if(!armed||signal.aborted||event?.key!==request.key)return
     const {phase,atMs}=event
     if(Number.isFinite(atMs)&&atMs>=0){
       if(phase==="down"&&down===undefined&&up===undefined){down=atMs;onDown();return}
-      if(phase==="up"&&down!==undefined&&up===undefined&&atMs>=down){up=atMs;done.resolve();return}
+      if(phase==="up"&&releasing&&down!==undefined&&up===undefined&&atMs>=down){up=atMs;done.resolve();return}
     }
     conflict=true;done.resolve()
   }
@@ -39,6 +39,7 @@ export function observePress(adapter,request,active){
   }catch{scope.abort();throw Error("hold-unverified")}
   return {
     arm(callback){onDown=callback;armed=true},
+    releasing(){releasing=true},
     async verify(timing,finishBy,elapsed){
       let timer
       const stop=()=>done.resolve()

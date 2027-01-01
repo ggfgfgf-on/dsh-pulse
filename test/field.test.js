@@ -122,3 +122,10 @@ test("changing producer between grant and first read invalidates the entire wind
   await assert.rejects(x.call(req),/来源/);assert.equal(x.count,1)
   await assert.rejects(x.call(req),/expired/)
 })
+
+test("two semantic reads must share one revision even when the label and instance match",()=>{
+  const pair=new SemanticPair(selector),a=frame(obj),b=frame(obj);b.values.structure.revision++
+  assert.equal(pair.read(a).reason,"need-second-read");assert.equal(pair.read(b).reason,"changing-snapshot")
+  assert.equal(pair.read(b).status,"candidate")
+  b.values.text.push({key:obj.key,label:"other"});assert.equal(pair.read(b).reason,"ambiguous")
+})

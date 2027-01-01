@@ -6,7 +6,9 @@
 
 新版保留 20 个原始目标、7 种输入组合与各自验证边界。第 63–87 版以[阶段对照](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/HISTORY.zh.md)收录，覆盖故障注入、跟踪反例、表格、分镜和发布核验。第 86 版只据候选包与使用说明整理。白皮书与软件独立编号，不替换既有安装包。
 
-解压研究 ZIP 后，在 `Pulse-Research-v1.0` 目录运行 `python -I -B verify.py`，无需下载历史数据卷。可选 `--source` 指向正式版原始解压目录，逐项核对 552 个公开源码条目。详见[复核说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/README.md)及[来源说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/PROVENANCE.zh.md)。
+解压研究 ZIP 后，在 `Pulse-Research-v1.0` 目录运行 `python -I -B verify.py`，无需下载历史数据卷。可选 `--source` 指向0.3.4 正式版原始解压目录，逐项核对 552 个公开源码条目。详见[复核说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/README.md)及[来源说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/PROVENANCE.zh.md)。
+
+**后续软件对照。** [0.3.5 跟踪与分镜复测](RELEASES.zh.md#035-实测与边界)单列，不改写上述白皮书的历史结果。按[复跑说明](VERIFY.zh.md#035-跟随复跑)验证当前算法。
 
 ## 旧版资料与数据卷
 

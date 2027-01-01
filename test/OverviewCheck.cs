@@ -79,6 +79,17 @@ static class OverviewCheck {
                     hits++;foreach(var s in pool.frames)s.Release();
                 }
             }
+            // Low-contrast flash crossing four tile boundaries, plus noise controls.
+            using(var encoder=new StoryClip.StoryEncoder())using(var ink=new SolidBrush(Color.FromArgb(62,62,62))){
+                g.Clear(blank);var a=encoder.Read(bitmap,0,1);
+                g.FillRectangle(ink,127,79,4,4);var b=encoder.Read(bitmap,16,17);
+                g.Clear(blank);var c=encoder.Read(bitmap,32,33);
+                Require(b.changeRegion!=null && c.changeRegion==null,"faint local pulse");
+                var q=new StoryClip.Overview(new List<StoryClip.Shot>());
+                q.Add(a);q.Add(b);q.Add(c);Require(StoryClip.SelectWide(q.frames,5).Contains(b),"faint retention");
+                g.FillRectangle(ink,256,256,1,1);Require(encoder.Read(bitmap,64,65).changeRegion==null,"single noise point");
+                g.Clear(Color.FromArgb(62,62,62));Require(encoder.Read(bitmap,80,81).changeRegion==null,"whole frame fade");
+            }
             using(var encoder=new StoryClip.StoryEncoder{Priority=16}){
                 g.Clear(blank);var first=encoder.Read(bitmap,0,1);
                 g.FillRectangle(Brushes.White,54,65,9,9);g.FillRectangle(Brushes.Gold,990,550,4,4);

@@ -129,3 +129,13 @@ test("read-only host clock: a comparison consumes a fresh reading and cannot rep
     assert.equal(status.remainingReads,6);assert.equal(status.steps,0)
   }finally{await host.close()}
 })
+
+test("a holdout jump, source change or skipped sample cannot produce a smooth extrapolation",()=>{
+  const c=parse({contract,goals}).contract
+  const frames=[1,2,25].map((v,i)=>({at:i*10,binding:"a",sequence:i+1,readings:readings(v,1)}))
+  const trend=()=>observedTrend(c,frames,10,20)
+  const unstable=trend().estimates[0];assert.equal(unstable.withheld,"unsteady-motion");assert.equal(unstable.predicted,null)
+  frames[2].readings=readings(3,1);assert.equal(trend().estimates[0].predicted,4)
+  frames[2].sequence=4;assert.equal(trend().reason,"source-gap")
+  frames[2].sequence=3;frames[2].binding="b";assert.equal(trend().reason,"source-gap")
+})

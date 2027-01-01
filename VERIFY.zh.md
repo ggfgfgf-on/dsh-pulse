@@ -190,9 +190,22 @@ Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序�
 
 ## 正式版验收范围
 
-[0.3.4 发布说明](RELEASES.zh.md#034-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
+[0.3.5 发布说明](RELEASES.zh.md#035-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
 
 在 Windows 包目录运行 `node --test test/sdk.test.js test/action-window.test.js test/page-lifecycle.test.js test/story-overview.test.js test/story.test.js`。SDK 测试包含永不返回的驱动、迟到回包、跨绑定核对、暂停与撤权、独立读回超时及矛盾反馈。分镜测试使用固定指纹序列，分别检查 1、2、3 帧提示、缓慢渐变、端点、分页和编码副本清理。
+
+### 0.3.5 跟随复跑
+
+安装 NumPy 和 OpenCV 的 Python 环境中，运行 `python -I -B test/follow-loss.py`。仅使用合成动态贴片，检查长时隐藏、替身、同貌、窗口尺寸和时钟中断。安装包中另有 `test/follow-replay.py`，接受本地目录内的 `color.zip` 与 `annotation.zip`，只读，先完成观察再打开标注。第三方素材不随包提供，来源及条款见 [VOT-LT 2018](https://www.votchallenge.net/vot2018/dataset.html) 的 [carchase 数据清单](https://data.votchallenge.net/vot2018/longterm/description.json)。
+
+```powershell
+python -I -B test/follow-replay.py <数据目录> --hz 30
+python -I -B test/follow-replay.py <数据目录> --hz 12
+```
+
+30 Hz 是整段离线算法对照，不代表单次授权时长；12 Hz 模拟普通 60 秒、长时 300 秒的取样机会，不含真实窗口取图、重编码与调度。各自以抽样时的有框机会为分母；停止后仍计漏报。每次重现只统计下一次空档之前的首次命中。受控回归另见 `node --test test/observation-binding.test.js test/live-follow.test.js test/clock-probe.test.js test/environment-planning.test.js`。
+
+### 历史计时口径
 
 `page-lifecycle` 用正式解释器与生成的像素帧验证暂停后的独立终态、未决页面的别名阻断、另一页面继续及原操作查询。`sdk` 注入长按后 6 ms 的拒绝、缺证、回执错号、延迟投递、错时长、取消和挂起预取。`story-overview` 另测 1024×576 位图上 4、8、12、16、20 像素见方的金色提示；每种取 64 个位置，前后为静态深灰，提示仅出现一帧。逐项检查实际编码、区域提示、短分镜和长分镜是否保留。该对照不能说明任意窗口或动背景的检出率。
 

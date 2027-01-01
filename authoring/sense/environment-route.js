@@ -97,7 +97,9 @@ export function observedTrend(contract,frames,horizonMs,now){
   const result={...noEffect,observed:true,physicalDispatch:false,untrusted:true,
     model:"local-linear",observations:frames.length,horizonMs,causal:false}
   if(frames.length<3)return {...result,available:false,reason:"need-three-readings"}
-  const [a,b,c]=frames,first=b.at-a.at,last=c.at-b.at,span=c.at-a.at
+  const [a,b,c]=frames.slice(-3),first=b.at-a.at,last=c.at-b.at,span=c.at-a.at
+  if([a,b,c].some(x=>!Number.isSafeInteger(x.sequence)||!Number.isFinite(x.at)||x.binding!==a.binding)||
+    b.sequence!==a.sequence+1||c.sequence!==b.sequence+1)return {...result,available:false,reason:"source-gap"}
   if(now-a.at>contract.maxAgeMs||now<c.at)return {...result,available:false,reason:"stale-history"}
   if(now-c.at>=horizonMs)return {...result,available:false,reason:"expired-forecast"}
   if(Math.min(first,last)<1||Math.max(first,last)>4*Math.min(first,last))
@@ -108,9 +110,14 @@ export function observedTrend(contract,frames,horizonMs,now){
     const prior=(middle.get(f.name)-start.get(f.name))/first
     const rate=(end.get(f.name)-middle.get(f.name))/last
     const error=end.get(f.name)-(middle.get(f.name)+prior*last)
+    // The third sample must actually fit the first interval before projecting.
+    // Compare motion on the same time scale, never smooth through a turn.
+    const scale=Math.max(Math.abs(prior*last),Math.abs(rate*last))
+    const tolerance=Math.max(1e-8,Math.abs(end.get(f.name))*Number.EPSILON*8,scale*.35)
     const predicted=end.get(f.name)+rate*horizonMs
-    const reason=!inRange(predicted,f)?"outside-envelope":prior*rate<0?"reversal":null
-    return {field:f.name,unit:f.unit,perSecond:rate*1000,error,
+    const reason=!inRange(predicted,f)?"outside-envelope":prior*rate<0?"reversal":
+      Math.abs(error)>tolerance?"unsteady-motion":null
+    return {field:f.name,unit:f.unit,perSecond:rate*1000,error,tolerance,
       predicted:reason?null:predicted,withheld:reason}
   })
   return {...result,available:estimates.some(f=>!f.withheld),estimates,

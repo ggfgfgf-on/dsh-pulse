@@ -29,6 +29,7 @@ export class SemanticPair {
     if(this.#retired)return stop("replaced")
     if(!structure||structure.truncated||!text)return stop("incomplete")
     const labels=new Map(text.map(r=>[r.key,r.label]))
+    if(labels.size!==text.length||new Set(structure.items.map(x=>x.key)).size!==structure.items.length)return stop("ambiguous")
     // A caller-supplied key can confirm a unique visible name, not disambiguate a duplicate.
     const name=normalized(s.label)
     const hits=structure.items.filter(x=>x.role===s.role&&normalized(labels.get(x.key)??"")===name)
@@ -42,6 +43,7 @@ export class SemanticPair {
     this.#bound={key:x.key,instance:x.instance,source:structure.sourceId,revision:structure.revision}
     if(["busy","disabled","hidden"].includes(x.state)||(s.state&&s.state!==x.state))return stop("state")
     this.#last={...x,source:structure.sourceId,revision:structure.revision}
+    if(prior&&prior.revision!==structure.revision)return stop("changing-snapshot")
     if(!prior||prior.state!==x.state)return stop("need-second-read")
     return {status:"candidate",key:x.key,instance:x.instance,role:x.role,state:x.state,revision:structure.revision,box:x.box.slice(),authorized:false}
   }

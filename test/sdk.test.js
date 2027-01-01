@@ -507,3 +507,47 @@ test("aborting a stuck lookahead quarantines that page until drain, without dela
   f.page.screenshot=()=>picture(11)
   assert.equal((await f.run(()=>({done:true}))).reason,"complete")
 })
+
+test("a required listener refusal stops before pointer movement and prevents a fallback click",async t=>{
+  for(const listen of [()=>false,()=>{throw Error("unavailable")},async()=>true]){
+    const {run,calls}=fixture(t,{feedback:{value:"ok",required:true,listen,read:()=>null}})
+    const r=await run(()=>tap)
+    assert.equal(r.reason,"feedback-unavailable");assert.equal(r.applied,0);assert.deepEqual(calls,[])
+  }
+})
+
+test("matching revision and key from another application instance cannot acknowledge an order",async t=>{
+  for(const phase of ["event","read","same"]){
+    let record,emit
+    const feedback={value:"saved",required:true,instance:"record-a",listen({key},notify){
+      record={key,value:"saved",revision:9,instance:"record-a"};emit=notify
+    },read:()=>({...record,instance:phase==="read"?"record-b":"record-a"})}
+    const f=fixture(t,{feedback})
+    f.page.mouse.up=async()=>{emit({...record,instance:phase==="event"?"record-b":"record-a"})}
+    const r=await f.runner.runJS({...f.opts,step:()=>tap,appAck:"finish"})
+    assert.equal(r.reason,phase==="same"?"complete":"feedback-conflict")
+    assert.equal(r.pending,phase!=="same");assert.ok(!JSON.stringify(r).includes("record-a"))
+  }
+})
+
+test("a plausible receiver duration reported before release is not evidence of a completed gesture",async t=>{
+  let post
+  const hold=90,holdTiming={observe({key},emit){post=phase=>emit({key,phase,atMs:phase==="down"?0:hold})}}
+  const {runner,opts,calls,page}=fixture(t,{holdTiming})
+  page.mouse.down=async()=>{calls.push("down");post("down");post("up")}
+  const r=await runner.runJS({...opts,requireHoldTiming:true,effects:[{...opts.effects[0],hold}],
+    step:({previous})=>previous?{ack:true,done:true}:{...tap,hold}})
+  assert.equal(r.reason,"hold-unverified");assert.equal(r.holdTiming.verified,0)
+  assert.deepEqual(calls,[[18,20],"down","up"])
+})
+
+test("a delayed same-key refusal overrides a positive read before the next approved step",async t=>{
+  let emit,record
+  const f=fixture(t,{feedback:{value:"applied",waitMs:65,listen({key},notify){
+    emit=notify;record={key,value:"applied",revision:11}
+  },read:()=>({...record})}})
+  f.page.mouse.up=()=>{f.calls.push("up");emit(record);setTimeout(emit,15,{...record,rejected:true})}
+  const result=await f.runner.runJS({...f.opts,limit:2,appAck:"continue",step:()=>tap})
+  assert.equal(result.reason,"feedback-conflict");assert.equal(result.appReceipts,0)
+  assert.deepEqual(f.calls,[[18,20],"down","up"]);assert.equal(result.pending,true)
+})

@@ -177,7 +177,7 @@ sealed partial class StoryClip {
     internal sealed class StoryEncoder : IDisposable {
         [System.Runtime.InteropServices.DllImport("msvcrt.dll",CallingConvention=System.Runtime.InteropServices.CallingConvention.Cdecl)]
         static extern int memcmp(IntPtr previous,IntPtr current,UIntPtr length);
-        int[] pixels,band,grid,counts,peaks;double[] touched;byte[] jpeg;
+        int[] pixels,band,grid,counts,peaks,soft,signs;double[] touched;byte[] jpeg;
         int width,height,cols,rows;
         internal int Priority;
 
@@ -186,6 +186,7 @@ sealed partial class StoryClip {
         // small indicator from a scroll. Retain only a ranking and a hint.
         void Update(IntPtr src,IntPtr previous,Shot s){
             Array.Clear(counts,0,counts.Length);Array.Clear(peaks,0,peaks.Length);
+            Array.Clear(soft,0,soft.Length);Array.Clear(signs,0,signs.Length);
             for(int top=0;top<height;top+=8){
                 int offset=top*width,n=width*Math.Min(8,height-top);
                 IntPtr start=IntPtr.Add(src,offset*4);
@@ -195,22 +196,37 @@ sealed partial class StoryClip {
                 for(int i=0;i<n;i++){
                     int old=pixels[offset+i],value=band[i];if(old==value)continue;
                     pixels[offset+i]=value;
-                    int change=Difference(old,value);if(change<32)continue;
-                    int b=row+(i%width)/8;counts[b]++;if(change>peaks[b])peaks[b]=change;
+                    int change=Difference(old,value);if(change<6)continue;
+                    int b=row+(i%width)/8;
+                    if(change<32){
+                        // A subtle patch must change coherently across neighbours.
+                        // Scattered noise or a full-window fade gets no priority.
+                        int delta=((value>>8)&255)-((old>>8)&255);
+                        if(Math.Abs(delta)>=14){soft[b]++;signs[b]+=Math.Sign(delta);}
+                        continue;
+                    }
+                    counts[b]++;if(change>peaks[b])peaks[b]=change;
                 }
             }
             int best=-1;
             for(int k=0;k<counts.Length;k++){
-                if(counts[k]<3)continue;
-                int x=k%cols,y=k/cols,near=0;
+                bool subtle=counts[k]<3;
+                if(subtle&&soft[k]<3)continue;
+                int x=k%cols,y=k/cols,near=0,faint=0,polarity=0;
                 for(int j=Math.Max(0,y-1);j<=Math.Min(rows-1,y+1);j++)
-                    for(int i=Math.Max(0,x-1);i<=Math.Min(cols-1,x+1);i++)near+=counts[j*cols+i];
+                    for(int i=Math.Max(0,x-1);i<=Math.Min(cols-1,x+1);i++){
+                        int at=j*cols+i;near+=counts[at];faint+=soft[at];polarity+=signs[at];
+                    }
+                if(subtle){
+                    if(near>4||faint<12||faint>224||Math.Abs(polarity)*5<faint*4)continue;
+                    near=faint;
+                }
                 bool repeat=touched[k]>0&&s.at+1-touched[k]<350;
                 touched[k]=s.at+1;
                 if(repeat||near<8||near>320)continue;
                 int cx=Math.Min(width-1,x*8+4),cy=Math.Min(height-1,y*8+4);
                 int region=1+cx*4/width+4*(cy*4/height);
-                int score=peaks[k]+Math.Min(32,counts[k])+(region==Priority?512:0);
+                int score=(subtle?12+Math.Min(16,soft[k]):peaks[k]+Math.Min(32,counts[k]))+(region==Priority?512:0);
                 if(score>s.fine){s.fine=score;best=k;}
             }
             if(best<0)return;
@@ -223,6 +239,7 @@ sealed partial class StoryClip {
             if(pixels==null){
                 width=w;height=h;pixels=new int[checked(w*h)];band=new int[8*w];
                 cols=(w+7)/8;rows=(h+7)/8;counts=new int[cols*rows];peaks=new int[counts.Length];touched=new double[counts.Length];
+                soft=new int[counts.Length];signs=new int[counts.Length];
             }
             if(w!=width||h!=height)throw new InvalidOperationException("size");
             var s=new Shot{at=at,ready=ready};
@@ -249,7 +266,7 @@ sealed partial class StoryClip {
             if(pixels!=null)Array.Clear(pixels,0,pixels.Length);
             if(band!=null)Array.Clear(band,0,band.Length);
             if(jpeg!=null)Array.Clear(jpeg,0,jpeg.Length);
-            pixels=band=grid=counts=peaks=null;touched=null;jpeg=null;
+            pixels=band=grid=counts=peaks=soft=signs=null;touched=null;jpeg=null;
         }
     }
 

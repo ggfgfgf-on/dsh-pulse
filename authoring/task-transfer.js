@@ -53,13 +53,13 @@ function suggestBindings(board,entry,scene,validate){
   }
   function match(window,key,alternative){
     const found=exact.get(key),choices=found??(alternative?layout.get(alternative):null)??[]
-    const slots=new Set(choices.map(x=>x.slot))
+    const slots=new Set(choices.filter(x=>x.enabled&&x.stable&&x.state!=="unavailable").map(x=>x.slot))
     if(options.has(window))for(const s of slots)if(!options.get(window).has(s))slots.delete(s)
     options.set(window,slots)
     return {window,choices,basis:!key?"manual":found?"same-label-and-group":alternative?"similar-layout":"source-missing"}
   }
   const groups=entry.sequence.map(r=>({target:match(r.slot,r.key,r.layout),
-    ...(r.state==="copy"?{source:match(r.fromSlot,r.fromKey)}:{})}))
+    ...(r.state==="copy"?{source:match(r.fromSlot,r.fromKey,r.fromLayout)}:{})}))
   const {reason,binding}=uniqueWindows(options)
   function report({window,choices,basis}){
     const slot=binding?.get(window),pool=slot?choices.filter(x=>x.slot===slot):choices
@@ -73,14 +73,14 @@ function suggestBindings(board,entry,scene,validate){
     return {...base,reason:reason??"missing-or-ambiguous",hint:"未唯一匹配整组。请使用本次的新引用逐项指定，不依据相似度自动改绑。"}
   const links=matches.map(m=>({ref:m.target.ref,...(m.source?{from:m.source.ref}:{})}))
   try{validate(remap(entry,links,scene))}catch{return {...base,reason:"incompatible-conditions",hint:"角色、目标状态或转填方向不适用，请重新规划。",next:"observe"}}
-  return {...base,bindings:links,hint:"这是对应关系建议。请核对每个字段和转填方向，再用原 recipe 加 bindings 预览。"}
+  return {...base,layoutOnly:matches.some(m=>[m.target,m.source].some(r=>r?.basis==="similar-layout")),bindings:links,hint:"这是对应关系建议。请核对每个字段和转填方向，再用原 recipe 加 bindings 预览。"}
 }
 
 function remap(entry,links,scene){
   if(!entry||!fresh(entry)||entry.sequence.length!==links.length)throw Error("请逐项提供当前现场的目标，不能迁移部分步骤。")
   const slots=new Map(),used=new Set(),families=new Set(),sources=new Set(),steps=[]
   function bind(ref,slot,op){
-    const x=scene.items.find(v=>v.ref===ref)
+    const rows=scene.items.filter(v=>v.ref===ref),x=rows.length===1?rows[0]:null
     if(!x?.stable||!x.enabled||x.state==="unavailable"||x.op!==op||slot===undefined)throw Error("现场编号不可用或控件类型不相符。")
     if(slots.has(slot)?slots.get(slot)!==x.slot:[...slots.values()].includes(x.slot))throw Error("原有窗口关系不能合并或拆开。")
     const {ref:ignored,...spec}=toTarget(x)
@@ -109,6 +109,16 @@ function remap(entry,links,scene){
   return steps
 }
 
+// Bind the preview to the observed role, group and family as well as the
+// opaque reference. Never capture field content in reusable lessons.
+function transferPins(board,scene,links){
+  const index=new Map(scene.items.map(x=>[x.ref,x]))
+  return links.flatMap(link=>[link.ref,link.from].filter(Boolean).map(ref=>{
+    const x=index.get(ref)
+    return [ref,x.slot,x.family??null,signature(board,x),x.op==="fill"?null:x.state]
+  }))
+}
+
 export function adapt(board,scene,args,prior,validate){
   const now=performance.now()
   if(board.version||board.proposal||board.waiting()||board.changePaused||board.channel||!board.recalled||scene.kind!=="desktop"||scene.canvas||
@@ -125,14 +135,15 @@ export function adapt(board,scene,args,prior,validate){
     return {...advice,recipe:args.recipe,read:board.reads}
   }
   const links=seed?.links??args.bindings,steps=validate(remap(entry,links,scene))
+  const pins=transferPins(board,scene,links)
   if(!seed){
     const id=randomUUID(),until=Math.min(now+60000,prior.until,board.until)
-    board.mappingPreview={id,entry,links,steps,read:board.reads,lease:scene.binding,epoch:board.epoch,until}
+    board.mappingPreview={id,entry,pins,links:structuredClone(links),steps:structuredClone(steps),read:board.reads,lease:scene.binding,epoch:board.epoch,until}
     board.fresh={...prior,read:board.reads,recipes:undefined,until}
     return {changeId:id,steps,expiresMs:Math.floor(until-now),next:"adapt",authorized:false,dispatched:false,
       hint:"这是新任务草稿。核对新对象、转填方向和条件，再用 adapt 加 changeId 采纳。"}
   }
-  if(JSON.stringify(steps)!==JSON.stringify(seed.steps))throw Error("映射变化，未采纳。")
+  if(JSON.stringify(pins)!==JSON.stringify(seed.pins)||JSON.stringify(steps)!==JSON.stringify(seed.steps))throw Error("映射变化，未采纳。")
   board.mappingPreview=null;board.plan(steps,false)
   for(const n of board.nodes.values()){n.boundLease=scene.binding;n.rebound=true;n.transferred=true}
   return {...board.status(),next:"observe",changed:true,authorized:false,dispatched:false}

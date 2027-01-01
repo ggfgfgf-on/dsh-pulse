@@ -20,6 +20,18 @@ function rememberSegment(s){
   const item=observations[0];if(!item)return
   s.closed.push(item);if(s.closed.length>8)s.closed.shift()
 }
+// Expand each actual bracket to cover the entire shared suffix before
+// intersecting. One narrow middle probe can constrain two slow endpoints.
+export function commonOffset(points){
+  const first=points[0].at,last=points.at(-1).at
+  let low=-Infinity,high=Infinity
+  for(const point of points){
+    const drift=up(Math.max(point.at-first,last-point.at)*.0001)
+    low=Math.max(low,down(-point.highMs-drift));high=Math.min(high,up(-point.lowMs+drift))
+  }
+  if(!Number.isFinite(low+high)||low>high)throw Error("校时区间没有共同解。")
+  return {low,high}
+}
 function alignment(lanes,rounds){
   const aligned=lanes.filter(s=>meaningful(s.points)&&s.points.at(-1).round===rounds)
   if(!aligned.length)return []
@@ -27,9 +39,7 @@ function alignment(lanes,rounds){
   if(!aligned.every(s=>meaningful(s.points.slice(-count))))return []
   return aligned.map(s=>{
     const last=s.points.at(-1),first=s.points.at(-count)
-    // The offset is peer minus host. Subtract the entire interval, never a rounded midpoint.
-    const drift=up((last.at-first.at)*.0001)
-    const offsetRange={low:down(Math.min(-first.highMs,-last.highMs)-drift),high:up(Math.max(-first.lowMs,-last.lowMs)+drift)}
+    const offsetRange=commonOffset(s.points.slice(-count))
     return {source:s.source,fromRound:first.round,toRound:last.round,groups:count,offsetRange,
       hostStart:up(first.at),hostEnd:down(last.at),
       usableRemoteMs:[up(first.at-offsetRange.low+.01),down(last.at-offsetRange.high-.01)],
@@ -200,14 +210,20 @@ export function reportEach(report){
 export function alignEvents(summary,events){
   if(!summary?.finished||!summary.watch||!summary.common||!summary.alignment?.length)
     throw Error("需当前工作区最近一次完成且有共同末段的 resync=watch 校时。")
-  const reference=summary.alignment[0].hostStart
+  const lanes=summary.alignment,bySource=new Map(lanes.map(lane=>[lane.source,lane]))
+  const reference=Math.max(...lanes.map(m=>m.hostStart)),end=Math.min(...lanes.map(m=>m.hostEnd))
+  if(bySource.size!==lanes.length||!Number.isFinite(reference+end)||reference>=end||lanes.some(m=>
+    m.fromRound!==lanes[0].fromRound||m.toRound!==lanes[0].toRound||
+    !Number.isFinite(m.offsetRange?.low+m.offsetRange?.high)||m.offsetRange.low>m.offsetRange.high))
+    throw Error("校时来源缺失、重复或没有可用的共同时间段。")
   const times=events.map((event,index)=>{
     const {stampMs,source,uncertaintyMs}=event
-    const model=summary.alignment.find(a=>a.source===source)
-    if(!model||!Number.isFinite(reference))throw Error("事件不在这次校时的来源中。")
-    const {hostStart,hostEnd,offsetRange}=model
+    const model=bySource.get(source)
+    if(!model||!Number.isFinite(stampMs)||!Number.isFinite(uncertaintyMs)||uncertaintyMs<0)
+      throw Error("事件不在这次校时的来源中，或时间不完整。")
+    const {offsetRange}=model
     const low=down(stampMs-uncertaintyMs+offsetRange.low),high=up(stampMs+uncertaintyMs+offsetRange.high)
-    if(low<hostStart||high>hostEnd)throw Error("事件超出共同连续时段，不向前后外推。")
+    if(low<reference||high>end)throw Error("事件超出共同连续时段，不向前后外推。")
     return {number:index+1,source,earliestMs:down(low-reference),latestMs:up(high-reference)}
   })
   const pairs=[]
@@ -215,5 +231,5 @@ export function alignEvents(summary,events){
     pairs.push({first:a.number,second:b.number,order:a.latestMs<b.earliestMs?"before":b.latestMs<a.earliestMs?"after":"uncertain",
       gapMs:[down(b.earliestMs-a.latestMs),up(b.latestMs-a.earliestMs)]})
   }
-  return {times,pairs,relativeTo:"common-start",historical:true,causal:false,authorized:false,verified:false,physicalDevicesVerified:false}
+  return {times,pairs,commonSpanMs:down(end-reference),relativeTo:"common-start",historical:true,causal:false,authorized:false,verified:false,physicalDevicesVerified:false}
 }

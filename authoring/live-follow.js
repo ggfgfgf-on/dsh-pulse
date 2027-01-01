@@ -49,10 +49,11 @@ const guidance={trackEdge:"目标触边，请移回画面后再开始",trackMark
   scene:"画面场景已改变，请重新查找",missing:"没找到符合描述的图案或文字",different:"与上次外观不同，请重新查找",
   collision:"两个描述指向同一目标，请区分",ocr:"本地文字识别不可用，请检查 Windows OCR 语言或改用拖框",
   unavailable:"请先预览窗口，退出记录核对模式并关闭麦克风",noFrame:"未收到首帧，请检查窗口预览",gap:"画面断流，已停止",stale:"处理超时，旧位置已丢弃",
-  timeout:"遮挡过久",geometry:"窗口尺寸发生变化",alignment:"应用位置和画面不一致",invalid:"选区纹理不足或画面无效",
+  timeout:"跟随已超时，未确认遮挡原因",geometry:"窗口尺寸发生变化",alignment:"应用位置和画面不一致",invalid:"选区纹理不足或画面无效",
   ambiguous:"有多个相似目标，请补充方位或拖框",appearance:"外观不匹配",motion:"运动不连续",size:"选框的处理边长须为 20–250 像素",
   lost:"找不到原图案",jump:"目标位移过大",clipped:"目标超出画面",scope:"工作区已变",worker:"请检查 Python、OpenCV 和 NumPy",
   cancelled:"跟随已撤销",selection:"选区过期或图案已变，请重新拖框",capture:"预览画面读取失败，请重新选窗",
+  flat:"纹理不足，继续查找", "weak-search":"与参考外观不够一致，继续重找",
   triple:"连续三帧重新确认中，当前不报位置",candidateOnly:"外观候选，未确认身份",
   reappeared:"发现相似图案，另起候选段",confirming:"发现相似图案，等待第二帧",uncertain:"纹理不确定，暂停位置",
   protocol:"帧顺序或格式无效",obscured:"画面不清，暂停给出位置",match:"正在跟随",end:"本段结束","new-segment":"已重新对应，开始新段"}
@@ -397,11 +398,25 @@ export class LiveFollow {
     if(t.visual&&pending.acquired!==t.newest){t.skipped++;if(t.viewCount)t.viewBroken=true;return}
     t.processed++;t.latest={...data,acquired:pending.acquired};t.segments=data.segment
     if(t.visual)t.switches=data.switches??0
+    if(t.visual&&!t.viewCount&&!t.terms){
+      const meters=t.observation??={visible:0,withheld:0,breaks:0,reacquired:0,lastRecoveryMs:null,reasons:{}}
+      if(data.region){
+        meters.visible++
+        if(t.lostAt!==undefined&&data.segment>t.lastSegment){
+          meters.reacquired++;meters.lastRecoveryMs=Math.max(0,Math.round(pending.acquired-t.lostAt))
+        }
+        t.lastSegment=data.segment;delete t.lostAt
+      }else{
+        meters.withheld++
+        if(t.lastSegment&&t.lostAt===undefined){t.lostAt=pending.acquired;meters.breaks++}
+        meters.reasons[data.reason]=(meters.reasons[data.reason]??0)+1
+      }
+    }
     if(t.viewCount){
       t.reported+=Number(!!data.region);t.twins+=Number(data.reason==="ambiguous");t.adjusted=data.updates
       if(t.processed===1)t.started.resolve()
     }
-    const caption=t.recover?text(data.reason):t.viewCount?(data.region?`外观候选 ${data.view}/${t.viewCount} · ${data.angle}° · ${data.ratio} 倍，身份未知`:data.reason==="ambiguous"?"多个相似位置，暂停给框":data.reason==="confirming"?"等待第二帧确认":"正在重找外观，暂无位置"):t.visual&&data.status==="searching"?"暂停位置 · 正在找相似图案":t.visual&&data.segment>1?"外观候选 · 身份未确认":text(data.reason)
+    const caption=t.recover?text(data.reason):t.viewCount?(data.region?`外观候选 ${data.view}/${t.viewCount} · ${data.angle}° · ${data.ratio} 倍，身份未知`:data.reason==="ambiguous"?"多个相似位置，暂停给框":data.reason==="confirming"?"等待第二帧确认":"正在重找外观，暂无位置"):t.visual&&data.status==="searching"?text(data.reason):t.visual&&data.segment>1?"外观候选 · 身份未确认":text(data.reason)
     if(data.status==="suspended"||data.status==="searching")t.paused++
     this.session.app.send({kind:"follow-feedback",source:t.source,id:t.id,ordinal:pending.ordinal,acquired:pending.acquired,
       ...data,text:`实时观察 · ${caption} · 第 ${data.segment} 段 · ${Math.round(age)} ms · 面板 Esc 停止`})
@@ -652,6 +667,7 @@ export class LiveFollow {
     const status=t.done?(t.reason==="end"?"ended":"stopped"):freshness(t)??(!data||superseded?"waiting":valid?data.status:"stale")
     return {status,reason:t.done?t.reason:valid?data.reason:status,uia:t.uia||!!t.marked,ageMs:valid?Math.round(age):null,
       ...(t.visual?{mode:t.recover?"recover":t.scene?"scene":t.viewCount?"views":t.tracker?"tracks":t.hz?"fast":t.terms?"find":"visual",limitSeconds:t.seconds,scale:valid?data.scale??null:null,switches:t.switches??0,elapsedMs:t.elapsedMs??null,endedBy:t.endedBy??null,appearanceOnly:!t.marked}:{}),
+      ...(t.observation?{observation:structuredClone(t.observation)}:{}),
       ...(t.scene?{scene:{...t.scene.describe(valid?data:null),...(t.records?{records:t.records.report(valid?data.recordState:null)}:{})},...(t.even?{scenePace:"even",preheated:!!t.primed}:{})}:{}),
       ...(t.viewCount&&!t.scene?{appearance:{count:t.viewCount,reported:t.reported,ambiguous:t.twins,updates:t.adjusted,
         view:valid?data.view:null,angle:valid?data.angle:null,ratio:valid?data.ratio:null}}:{}),
@@ -704,9 +720,9 @@ export class LiveFollow {
     if(t.viewCount)return `外观视图 ${t.viewCount} 个 · ${t.done?endReason(t):why?text(why):t.latest?.acquired!==t.newest?"等待新帧":t.latest?.region?"外观候选，身份未知":"暂不报位置"} · ${t.processed} 帧 · 给框 ${t.reported} 次 · 竞争 ${t.twins} 次 · 临时校准 ${t.adjusted} 次`
     if(!why&&t.visual&&t.latest&&t.latest.acquired<t.newest)return "实时跟随 · 正在核对新画面，暂无位置"
     if(t.terms)return `视觉查找 · ${why?text(why):t.caption??(t.phrase?"正在读文字":"等待首帧")} · ${t.processed} 帧${t.done&&t.memo&&t.recallUntil>now()?` · ${Math.ceil((t.recallUntil-now())/1000)} 秒内可用 /pulse follow again 复查`:""}`
-    if(!why&&t.visual&&t.latest?.status==="searching")return "实时跟随 · 暂停位置，正在找相似图案"
+    if(!why&&t.visual&&t.latest?.status==="searching")return `实时跟随 · ${text(t.latest.reason)}，暂无位置`
     if(!why&&t.visual&&t.segments>1)return `实时跟随 · 第 ${t.segments} 段 · 外观候选，未确认身份`
-    if(t.done&&t.visual)return `实时跟随 · ${text(t.reason)} · ${t.elapsedMs} ms · ${t.processed} 帧 · ${t.switches??0} 次换尺度`
+    if(t.done&&t.visual)return `实时跟随 · ${text(t.reason)} · ${t.elapsedMs} ms · ${t.processed} 帧 · ${t.switches??0} 次换尺度${t.observation?` · 失锁 ${t.observation.breaks} 次，重新给出候选 ${t.observation.reacquired} 次，未确认身份`:""}`
     return `实时跟随 · ${why?text(why):t.latest?text(t.latest.reason):"等待首帧"} · ${t.processed} 帧 / ${t.segments} 段`
   }
 }

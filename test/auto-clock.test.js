@@ -54,3 +54,13 @@ test("a cut invalidates a prior generation without sending stale timing",()=>{
   assert.deepEqual(messages.map(m=>m.id),[1,2])
   for(const m of messages)assert.deepEqual(Object.keys(m).sort(),["id","interval","kind","seq"])
 })
+
+test("a locked periodic cue never adds blind time and high work forces a fresh lock",()=>{
+  const clock=optionalClock("auto",10),results=[]
+  for(let i=0;i<16;i++)results.push(clock.observe(frame(i*80),6,i*80,i*80+7))
+  const locked=results.filter(v=>v.route==="periodic")
+  assert.ok(locked.length>=5);assert.ok(locked.every(r=>r.interval>=32&&r.interval<=80))
+  const overloaded=clock.observe(frame(1280),55,1280,1335)
+  assert.ok(overloaded.fallback);assert.equal(overloaded.interval,110)
+  assert.ok(clock.observe(frame(1360),4,1360,1364).fallback)
+})

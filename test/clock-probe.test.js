@@ -1,4 +1,5 @@
 import test from "node:test"
+import {commonOffset,alignEvents} from "../authoring/sense/clock-series.js"
 import assert from "node:assert/strict"
 import {Senses} from "../authoring/sense/hub.js"
 import {Observations} from "../authoring/streams.js"
@@ -74,4 +75,22 @@ test("clock help and errors disclose the one-shot grant revocation without stopp
   await assert.rejects(x.cmd("listen clock local"),/一次性来源授权已撤销.*场景跟随/)
   assert.equal((await x.list()).sources.length,0)
   await assert.rejects(x.cmd("listen clock"),/用法.*一次性来源授权已撤销/)
+})
+
+test("a precise interior clock sample constrains both slow ends without losing drift uncertainty",()=>{
+  const v=commonOffset([{at:0,lowMs:0,highMs:35},{at:1000,lowMs:14,highMs:15},{at:2000,lowMs:0,highMs:35}])
+  assert.ok(v.low<=-15.1&&v.low>=-15.102);assert.ok(v.high>=-13.9&&v.high<=-13.898)
+  assert.throws(()=>commonOffset([{at:0,lowMs:0,highMs:1},{at:1500,lowMs:8,highMs:10}]))
+})
+
+test("events must fit the actual intersection, not just their individual source",()=>{
+  const lane=(source,hostStart,hostEnd)=>({source,hostStart,hostEnd,offsetRange:{low:-2,high:2},fromRound:2,toRound:5})
+  const summary={finished:true,watch:true,common:true,alignment:[lane("a",200,2700),lane("b",500,3200)]}
+  const ev=(source,stampMs)=>({source,stampMs,uncertaintyMs:3})
+  assert.throws(()=>alignEvents(summary,[ev("a",400),ev("b",550)]),/共同连续/)
+  assert.throws(()=>alignEvents(summary,[ev("a",520),ev("b",2698)]),/共同连续/)
+  const x=alignEvents(summary,[ev("a",510),ev("b",514),ev("b",580)])
+  assert.equal(x.commonSpanMs,2200);assert.equal(x.pairs[0].order,"uncertain")
+  assert.equal(x.pairs[1].order,"before");assert.equal(x.times[0].earliestMs,5);assert.equal(x.causal,false)
+  summary.alignment[1].fromRound++;assert.throws(()=>alignEvents(summary,[ev("a",520),ev("b",570)]))
 })

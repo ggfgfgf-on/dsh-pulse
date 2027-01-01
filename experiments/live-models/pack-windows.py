@@ -70,6 +70,7 @@ def collect():
               "native/ProgramCode.cs","native/ProgramMachine.cs","native/ProgramSensors.cs","native/FlowProgram.cs","authoring/program.js",
         "authoring/browser-gesture.js","authoring/action-window.js","authoring/app-feedback.js",
         "authoring/hold-timing.js","test/page-lifecycle.test.js",
+        "test/follow-loss.py","test/follow-replay.py","test/observation-binding.test.js",
               "authoring/sdk.js","authoring/sdk-info.js","authoring/browser-controller.js","test/sdk.test.js","experiments/sdk-smoke.mjs",
               "native/CanvasTimeline.cs","native/CanvasRegions.cs","native/OfficeTextEvidence.cs","authoring/task-routes.js",
               "authoring/task-survey.js","authoring/task-conductor.js","authoring/task-assurance.js","authoring/task-transfer.js",

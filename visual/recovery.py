@@ -18,8 +18,9 @@ def distance(a,b):return math.dist(centre(a),centre(b))/min(size(a),size(b))
 
 
 class Confirmation:
-    def __init__(self):
+    def __init__(self,required=PARAMS["confirm"]):
         self.last=None;self.count=0;self.segment=0
+        self.required=required
 
     def clear(self):
         self.last=None;self.count=0
@@ -34,8 +35,8 @@ class Confirmation:
                 self.clear()
         self.last=box
         self.count+=1
-        if self.count<PARAMS["confirm"]:return "confirming",self.segment,None
-        if self.count==PARAMS["confirm"]:self.segment+=1
+        if self.count<self.required:return "confirming",self.segment,None
+        if self.count==self.required:self.segment+=1
         return "candidate",self.segment,box
 
 
@@ -49,35 +50,51 @@ class Recheck:
         if anchor.std()<12:raise ValueError("not enough texture")
         self.colour=cv2.resize(patch,(6,5),interpolation=cv2.INTER_AREA)
         self.small=cv2.resize(anchor,(32,24),interpolation=cv2.INTER_AREA)
+        self.recent=[]
+        self.confidence=0.;self.alternative=0.
         self.templates=[]
         for factor in PARAMS["scales"]:
             w,h=round((r-x)*factor),round((b-y)*factor)
             if w>frame.shape[1] or h>frame.shape[0] or min(w,h)<12:continue
             self.templates.append(cv2.resize(anchor,(w,h),interpolation=cv2.INTER_LINEAR))
 
+    def remember(self,frame,box):
+        # A short-lived exemplar can improve a proposal, never replace the pin.
+        x,y,r,b=box; patch=frame[y:b,x:r]
+        lum=gray(patch); small=cv2.resize(lum,(32,24),interpolation=cv2.INTER_AREA)
+        colour=cv2.resize(patch,(6,5),interpolation=cv2.INTER_AREA)
+        anchor=likeness(self.small,small)
+        if anchor<.69 or cv2.absdiff(colour,self.colour).mean()>24:return
+        if anchor>.96 or any(likeness(a,small)>.96 for a in self.recent):return
+        self.recent.append(small.copy());self.recent=self.recent[-2:]
+
     def locate(self,frame):
-        gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
-        options=[]
+        image=gray(frame);options=[]
         for model in self.templates:
             h,w=model.shape
-            field=cv2.matchTemplate(gray,model,cv2.TM_CCOEFF_NORMED)
+            field=cv2.matchTemplate(image,model,cv2.TM_CCOEFF_NORMED)
             for _ in range(3):
                 _,val,_,(x,y)=cv2.minMaxLoc(field)
                 if not math.isfinite(val) or val<PARAMS["coarse"]:break
                 field[max(0,y-h//2):y+h//2+1,max(0,x-w//2):x+w//2+1]=-1
-                region=frame[y:y+h,x:x+w]
-                small=cv2.resize(gray[y:y+h,x:x+w],(32,24),interpolation=cv2.INTER_AREA)
-                confirm=float(cv2.matchTemplate(small,self.small,cv2.TM_CCOEFF_NORMED)[0,0])
-                colour=cv2.resize(region,(6,5),interpolation=cv2.INTER_AREA)
-                quality=0.5*(val+confirm)
-                options.append((quality,(x,y,x+w,y+h),float(cv2.absdiff(colour,self.colour).mean())))
+                small=cv2.resize(image[y:y+h,x:x+w],(32,24),interpolation=cv2.INTER_AREA)
+                pin=float(cv2.matchTemplate(small,self.small,cv2.TM_CCOEFF_NORMED)[0,0])
+                options.append(((val+pin)/2,(x,y,x+w,y+h),small))
+        self.confidence=0.;self.alternative=0.
         if not options:return None,"no-match"
-        options.sort(reverse=True)
-        best,box,offset=options[0]
-        if best<PARAMS["match"] or offset>PARAMS["maxColour"]:return None,"weak"
-        for quality,other,_ in options[1:]:
-            if quality<best-PARAMS["margin"]:break
-            if distance(other,box)>0.65:return None,"competing"
+        options.sort(key=lambda row:row[0],reverse=True)
+        best,box,small=options[0]
+        self.confidence=best
+        if best<PARAMS["match"]:return None,"weak"
+        x,y,r,b=box
+        colour=cv2.resize(frame[y:b,x:r],(6,5),interpolation=cv2.INTER_AREA)
+        offset=float(cv2.absdiff(colour,self.colour).mean())
+        # Keep the strongest seed proposal. A visually distinct site may veto
+        # it, but rejecting it must not promote the next-best distractor.
+        self.alternative=max((v for v,other,_ in options if distance(other,box)>.65),default=0.)
+        if self.alternative>=best-PARAMS["margin"]:return None,"competing"
+        if offset>PARAMS["maxColour"] or (offset>24 and best<.87):return None,"colour"
+        if self.recent and best<.80 and max(likeness(small,prior) for prior in self.recent)<.57:return None,"weak"
         return box,"seen"
 
 RULES=dict(minCorners=6, support=0.5, forwardBack=1.4, localScore=0.57, seedScore=0.28, seedDelta=53,
@@ -95,7 +112,7 @@ def likeness(a,b):
 class MotionSegment:
     def __init__(self,frame,seed):
         self.search=Recheck(frame,seed);self.shape=frame.shape;self.gate=Confirmation();self.checked=0
-        self.last=None;self.image=None;self.failure=False;self.timestamp=None
+        self.last=None;self.image=None;self.failure=False;self.timestamp=None;self.origin=None
         x,y,r,b=seed;self.source=gray(frame)[y:b,x:r].copy()
         self.width=r-x;self.height=b-y
 
@@ -127,7 +144,8 @@ class MotionSegment:
         if min(l,t)<0 or l+ww>now.shape[1] or t+hh>now.shape[0]:return None
         tile=now[t:t+hh,l:l+ww]
         same=cv2.resize(tile,(w,h),interpolation=cv2.INTER_LINEAR)
-        if likeness(same,prev)<RULES["localScore"]:return None
+        self.agreement=likeness(same,prev)
+        if self.agreement<RULES["localScore"]:return None
         anchor=cv2.resize(tile,(self.width,self.height),interpolation=cv2.INTER_AREA)
         if likeness(anchor,self.source)<RULES["seedScore"] or cv2.absdiff(anchor,self.source).mean()>RULES["seedDelta"]:return None
         self.scale=next_scale
@@ -142,21 +160,48 @@ class MotionSegment:
         if self.last is None:
             self.checked=0
             box,reason=self.search.locate(frame)
+            # The short mode can restore a nearby, uniquely matching template
+            # after two independent frames. Broad searches always require three.
+            # Once a plausible NEW segment has begun, compare the next sample
+            # to that location rather than the one before the interruption.
+            near=box and self.origin and stamp-self.origin[0]<=900 and (
+                distance(box,self.origin[1])<=1.2 or (self.gate.last and distance(box,self.gate.last)<=.35))
+            strong=near and self.search.confidence>=.89
+            if self.gate.count==0 or not strong:
+                self.gate.required=2 if strong else PARAMS["confirm"]
             response=self.gate.observe(box,reason)
-            if response[2] is not None:self.scale=(response[2][2]-response[2][0])/self.width
+            if response[2] is not None:
+                self.scale=(response[2][2]-response[2][0])/self.width
+                if self.origin:self.origin=(stamp,response[2])
         else:
-            box=self.align(current)
-            # Revalidate against a global alternative during a continuous run as well.
-            self.checked+=1
-            if box is not None and self.checked%6==0:
-                other,why=self.search.locate(frame)
-                if other is None or distance(other,box)>0.55:
-                    self.last=self.image=None
-                    return self.gate.observe(None,why if other is None else "competing")
+            box=self.align(current);self.checked+=1
+            why="lost"
+            # A texture with few surviving corners can still be confirmed by
+            # a unique, strong, colocated search on THIS frame. No forecast.
             if box is None:
-                response=self.gate.observe(None,"lost")
-            else:
-                response=self.gate.observe(box,"seen")
+                local,reason=self.search.locate(frame)
+                if local and self.search.confidence>=.89 and distance(local,self.last)<=.4 and .85<=size(local)/size(self.last)<=1.18:
+                    box=local;self.agreement=self.search.confidence
+                    self.scale=(box[2]-box[0])/self.width
+                elif reason in ("competing","colour","weak"):why=reason
+            if box is not None:
+                x,y,r,b=box;tile=current[y:b,x:r]
+                # Veto a twin on each frame, not just at periodic full searches.
+                field=cv2.matchTemplate(current,tile,cv2.TM_CCOEFF_NORMED)
+                h,w=tile.shape
+                field[max(0,y-h//2):y+h//2+1,max(0,x-w//2):x+w//2+1]=-1
+                if cv2.minMaxLoc(field)[1]>.88:box=None;why="competing"
+                elif cv2.absdiff(cv2.resize(frame[y:b,x:r],(6,5),interpolation=cv2.INTER_AREA),
+                                 self.search.colour).mean()>RULES["seedDelta"]:box=None;why="colour"
+            if box is not None and (self.checked%6==0 or self.agreement<.72):
+                other,reason=self.search.locate(frame)
+                # A match elsewhere is a veto. A weak seed match alone is not
+                # enough to withdraw a well-supported continuous motion segment.
+                if other is not None and distance(other,box)>.55:box=None;why="competing"
+                elif reason=="competing" and (self.agreement<.80 or self.search.alternative>.86):box=None;why=reason
+                elif other is not None and self.agreement>.82:self.search.remember(frame,box)
+            response=self.gate.observe(box,"seen" if box is not None else why)
+            if self.origin and response[2] is not None:self.origin=(stamp,response[2])
         self.last=response[2];self.image=current if self.last is not None else None
         return response
 
@@ -170,29 +215,37 @@ class Recovery:
         if status=="stopped":self.failed=reason
         return dict(status=status,reason=reason,region=region,segment=self.segment,scale=self.scale,switches=0)
 
+    def initialize(self,frame,previous=None,box=None,at=0):
+        self.shape=frame.shape
+        x,y,w,h=crop_at(frame,self.region)
+        self.factor=min(1.,max(16/min(w,h),400/max(frame.shape[:2])))
+        if self.factor<1:self.scale="small"
+        img=self.scaled(frame);height,width=img.shape[:2]
+        seed=[round(v*e/1000) for v,e in zip(self.region,(width,height,width,height))]
+        self.motion=MotionSegment(img,seed)
+        if box is not None:
+            x,y,w,h=box
+            last=tuple(round(v*self.factor) for v in (x,y,x+w,y+h))
+            self.motion.origin=(at,last)
+            self.motion.search.remember(self.scaled(previous),last)
+
+    def scaled(self,frame):
+        return frame if self.factor==1 else cv2.resize(frame,None,fx=self.factor,fy=self.factor,interpolation=cv2.INTER_AREA)
+
     def step(self,frame,stamp,control=None):
         if self.failed:return self.result("stopped",self.failed)
         if control is not None:return self.result("stopped","protocol")
         if not math.isfinite(stamp) or stamp<0 or self.last is not None and not 0<stamp-self.last<=240:
             return self.result("stopped","gap")
-        if self.last is None:
-            self.shape=frame.shape
-            x,y,w,h=crop_at(frame,self.region)
-            # Keep search cost bounded but preserve at least 16 pixels on the short side.
-            self.factor=min(1.,max(16/min(w,h),400/max(frame.shape[:2])))
-            if self.factor<1:self.scale="small"
+        if self.motion is None:self.initialize(frame)
         if self.shape!=frame.shape:return self.result("stopped","geometry")
-        self.last=stamp
-        img=frame if self.factor==1 else cv2.resize(frame,None,fx=self.factor,fy=self.factor,interpolation=cv2.INTER_AREA)
-        height,width=img.shape[:2]
-        if self.motion is None:
-            seed=[round(v*e/1000) for v,e in zip(self.region,(width,height,width,height))]
-            self.motion=MotionSegment(img,seed)
+        self.last=stamp;img=self.scaled(frame);height,width=img.shape[:2]
         mode,number,box=self.motion.step(img,stamp)
+        reappeared=number>self.segment
         self.segment=max(1,number)
         if box is None:
             if mode in ("stop:source","ended"):return self.result("stopped","gap")
-            reason={"competing":"ambiguous","confirming":"triple","weak":"uncertain"}.get(mode,"obscured")
+            reason={"competing":"ambiguous","confirming":"triple","weak":"uncertain","colour":"appearance","no-match":"lost"}.get(mode,"obscured")
             return self.result("searching",reason)
         region=[round(v*1000/e) for v,e in zip(box,(width,height,width,height))]
-        return self.result("candidate","reappeared" if number>1 else "candidateOnly",region)
+        return self.result("candidate","reappeared" if reappeared else "candidateOnly",region)

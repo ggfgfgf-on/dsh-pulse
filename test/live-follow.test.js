@@ -262,3 +262,21 @@ test("auto feedback separates a lost target from a change of speed and a load ce
   }
   assert.match(out.at(-1).text,/负载限速/);assert.match(live.summary(),/限速建议 1 次.*全程上限 360.*平均反馈计算中/)
 })
+
+test("single-track loss reasons and elapsed recheck are historical, not authorization",async t=>{
+  const {live,seed,call,signal}=lab(t),e=seed()
+  Object.assign(e,{visual:true,uia:false,duration:25000,limit:300,seconds:25})
+  const start=now()-75
+  for(const [i,reason] of ["match","motion","ambiguous","reappeared"].entries()){
+    e.newest=start+20*i;e.pending={acquired:e.newest,ordinal:i+1}
+    const region=i===0||i===3?e.region:null
+    live.accept(e,JSON.stringify({status:i===0?"following":region?"candidate":"searching",reason,region,scale:"full",segment:i===3?2:1}))
+    const result=await call({},undefined,signal)
+    if(!region)assert.equal(result.region,null)
+    assert.equal(result.identityVerified,false);assert.equal(result.actionable,false)
+  }
+  const stats=(await call()).observation
+  assert.deepEqual([stats.breaks,stats.reacquired,stats.visible,stats.withheld,stats.lastRecoveryMs],[1,1,2,2,40])
+  assert.deepEqual(stats.reasons,{motion:1,ambiguous:1})
+  live.finish(e,"end");assert.equal((await call()).region,null)
+})

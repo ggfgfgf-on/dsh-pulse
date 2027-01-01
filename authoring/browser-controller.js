@@ -127,7 +127,7 @@ export async function runController(source,valid,life,step,raw,gate){
         if(receipt?.delivery)previous.delivery=receipt.delivery
         if(hold&&receipt?.delivery?.timing?.status==="verified")verifiedHolds++
         if(execution.aborted)return finish(stopped())
-        if(receipt?.key===key&&["hold-budget","driver-timeout","not-sent","hold-unverified","hold-mismatch"].includes(receipt.reason))return finish(receipt.reason)
+        if(receipt?.key===key&&["hold-budget","driver-timeout","not-sent","feedback-unavailable","hold-unverified","hold-mismatch"].includes(receipt.reason))return finish(receipt.reason)
         if(receipt?.key!==key||receipt.applied!==true)return finish("input-uncertain")
         previous.applied=true;applied++
         if(receipt.feedback?.conflict)return finish("feedback-conflict")

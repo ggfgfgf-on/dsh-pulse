@@ -6,7 +6,7 @@ import {now} from "./native.js"
 const safeInterval=work=>Math.min(160,Math.max(80,Math.ceil(2*(Number.isFinite(work)?work:0))))
 const reason={scene:"场景变化，重新寻找",searching:"未找到稳定反馈，按固定间隔采样",checking:"等待再次确认",
   discovered:"发现相近节奏，试跟随",cooldown:"近期反馈不足，暂停跟随",
-  tracked:"检测到相近节奏，正在试跟随",lost:"失去关联，重新校准",matched:"提示相关，仅记录",restore:"固定节拍",
+  load:"处理耗时偏高，退回固定节拍",tracked:"检测到相近节奏，正在试跟随",lost:"失去关联，重新校准",matched:"提示相关，仅记录",restore:"固定节拍",
   unlinked:"未发现稳定关联，已用固定节拍，可检查关注格",unrelated:"提示缺少局部变化",ambiguous:"有多个周期候选",
   acquiring:"正在校准",layout:"画面不匹配",phase:"失去周期",timing:"读数超时",
   locked:"已跟上周期",event:"已提前更新",regular:"常规更新",late:"读数迟到",

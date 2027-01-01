@@ -61,7 +61,7 @@ export async function deliverGesture(page,valid,active,{key,x,y,gesture,hold,exp
       await command("executor",Math.min(finishBy,start+hold+800),async()=>{
         feedback?.commit()
         receipt=await adapter.execute({key,x,y,hold,startBy:latest,finishBy,signal})
-        return receipt?.key===key&&(receipt.sent===false||receipt.released===true)
+        return receipt?.key===key&&(receipt.sent===false?receipt.released!==true&&receipt.pressedAtMs==null&&receipt.releasedAtMs==null:receipt.released===true)
       },signal)
       if(receipt.sent===false){
         delivery.press="not-sent";delivery.release="not-needed";throw Error("not-sent")
@@ -125,6 +125,7 @@ export async function deliverGesture(page,valid,active,{key,x,y,gesture,hold,exp
     delivery.phase="up";delivery.release="unconfirmed"
     const releasedAt=now()
     if(timing)timing.dispatchMs=Math.round(elapsed()*100)/100
+    observer?.releasing()
     const release=command("up",Math.min(finishBy,releasedAt+800),()=>page.mouse.up())
       .then(()=>{delivery.release="confirmed";return null},e=>e)
     // Observe the two replies in parallel, with no late mutation of the

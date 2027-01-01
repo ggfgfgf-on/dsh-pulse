@@ -251,7 +251,12 @@ export class ModelClock {
             if(this.#route==="pair"&&v.basis==="diverged")this.#counts.diverged++
           }
           if(v.reason!=="ok")resolve(fallback("weak"))
-          else resolve(answer(Math.min(160,Math.max(v.interval,Math.ceil(work*2),Math.ceil(ageNow+1))),"ok",true))
+          else{
+            // Auto proposals may move a sample earlier, not postpone it past
+            // one regular tick. The measured work and age still set a floor.
+            const interval=isAuto(this.#route)?Math.min(v.interval,80):v.interval
+            resolve(answer(Math.min(160,Math.max(interval,Math.ceil(work*2),Math.ceil(ageNow+1))),"ok",true))
+          }
           if(generation===this.#version)this.#adapt(duration,v,v.reason==="ok")
         }
       }
