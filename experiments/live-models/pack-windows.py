@@ -13,9 +13,13 @@ dev=args.out.resolve()
 dev.mkdir(exist_ok=True,parents=True)
 catalog=json.loads((root/"authoring/runtime/catalog.json").read_bytes())
 pack=args.component.resolve();assert pack.is_file() and pack.name==catalog["name"]
-version=json.loads((root/"package.json").read_bytes())["version"]
+manifest=json.loads((root/"package.json").read_bytes())
+version=manifest["version"];build=manifest.get("pulseBuild",1)
+assert type(build) is int and 1<=build<=9999
+suffix="" if build==1 else f"-r{build}"
+index=dev/f"package-info{suffix}.json"
 assert re.fullmatch(r"0[.]3[.]0(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
-out=dev/f"dsh-pulse-{version}-windows-x64.zip"
+out=dev/f"dsh-pulse-{version}-windows-x64{suffix}.zip"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def safe(n):
     p=PurePosixPath(n)
@@ -114,15 +118,15 @@ def collect():
 
 if __name__=="__main__":
     files,sources=collect();assert len({n.casefold() for n in files})==len(files)
-    assert not out.exists() and not (dev/"package-info.json").exists()
+    assert not out.exists() and not index.exists()
     for obj in (dev/pack.name,out):assert not obj.with_suffix(".zip.sha256").exists()
     with zipfile.ZipFile(out,"x") as z:
         for name,data in sorted(files.items()):
             i=zipfile.ZipInfo("dsh-pulse/"+name,(2026,12,25,0,0,0));i.create_system=3;i.external_attr=0o100644<<16
             z.writestr(i,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=8)
-    info=dict(name=out.name,size=out.stat().st_size,sha256=sha(out.read_bytes()),files=len(files),sources=sources,
+    info=dict(name=out.name,build=build,size=out.stat().st_size,sha256=sha(out.read_bytes()),files=len(files),sources=sources,
               modelSHA=catalog["sha256"],hashes={k:sha(b) for k,b in sorted(files.items())})
-    with (dev/"package-info.json").open("x",encoding="utf8",newline="\n") as f:json.dump(info,f,indent=1);f.write("\n")
+    with index.open("x",encoding="utf8",newline="\n") as f:json.dump(info,f,indent=1);f.write("\n")
     with (dev/pack.name).open("xb") as f:f.write(files[".pulse-models/"+pack.name])
     for obj in (dev/pack.name,out):
         with obj.with_suffix(".zip.sha256").open("x",encoding="ascii",newline="\n") as f:f.write(sha(obj.read_bytes())+"  "+obj.name+"\n")

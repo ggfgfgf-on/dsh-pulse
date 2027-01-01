@@ -1,12 +1,14 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.3.0 · Windows x64 正式版
+## Pulse 0.3.0 · Windows x64 正式版（构建 2）
 
-[下载离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0)
+[下载修正版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64-r2.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64-r2.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/package-info-r2.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0)
+
+**修复分镜命令。** 构建 2 修复了预览窗口后调用 `/pulse story` 或 `/pulse story wide` 可能出现的 `s is not defined`。若已安装首包，请按下方升级步骤切到新目录。使用配套的 `-r2` 包、清单及本版预检工具。历史首包仍可识别，切勿混用清单。
 
 本版内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。 可用 `/pulse story wide continuous` 连续记录所选窗口，分页回看，`/pulse story finish` 收尾。
 
-安装后用 `/pulse version` 核对 `0.3.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+安装后用 `/pulse version` 核对 `0.3.0 · 构建 2`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
 
 ## 0.3.0 实测与边界
 
@@ -43,12 +45,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64-r2.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.3.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.3.0 · 构建 2`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-windows-x64-r2.zip'
 ```
 
 ## 升级与回退
@@ -59,11 +61,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-windows-x64.zip'
 
 ## 可选的部署预检
 
-批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录，拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
+批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info-r2.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.3.0-r2`，不覆盖首包的 `0.3.0`），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.3.0-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.3.0-windows-x64-r2.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录

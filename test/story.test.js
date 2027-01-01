@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import {installPulse} from "../index.js"
 import {PanelBus} from "../authoring/sense/live.js"
 import {StorySession,storyTool} from "../authoring/story.js"
 import {summarize,overlay} from "../authoring/story-track.js"
@@ -29,6 +30,37 @@ function lab(t){
   t.after(()=>story.drop())
   return {owner,agent,life,bus,panel,call,push,begin,ready,reply,out,story,attachments,tool}
 }
+
+test("registered /pulse story commands arm the preview of their own session",async t=>{
+  const commands=[],effects=[],starts=[],finishes=[],life=Promise.withResolvers(),agent={id:"owner"}
+  let emit
+  const ctx={on(){},inject(){},effect(f){effects.push(f())},tools:{register(){return ()=>{}}},
+    commands:{register(c){commands.push(c);return ()=>{}}},
+    get(key){if(key==="workspaceFiles")return {scopeOf:async sessionId=>({sessionId,workspaceRoot:"demo"})}
+      if(key==="attachments")return {saveImage(){throw Error("Unexpected image request")}}}}
+  installPulse(ctx,async(mode,receive)=>{
+    assert.equal(mode,"--dsh-clock");emit=receive
+    return {finished:life.promise,close:()=>life.resolve(0),send(m){
+      if(m.kind==="story-finish")finishes.push(m)
+      if(m.kind!=="story-start")return
+      starts.push(m);queueMicrotask(()=>receive({kind:"story-started",id:m.id,source:m.source,origin:now()}))
+    }}
+  })
+  t.after(async()=>{life.resolve(0);while(effects.length)await effects.pop()?.()})
+  const command=(rawInput,owner=agent)=>commands.find(c=>c.name==="pulse").handler({rawInput,agent:owner,signal:AbortSignal.timeout(3000)})
+  const open=await command("servo");assert.equal(open.kind,"success",open.text)
+  assert.equal((await command("story")).kind,"error")
+  for(const [i,input] of ["story","story wide continuous"].entries()){
+    emit({kind:"cut",id:i+3});emit({kind:"state",mode:"window",stage:"preview",binding:{pid:49,birth:"71"}})
+    assert.equal((await command(input,{id:"another"})).kind,"error")
+    const reply=await command(input);assert.equal(reply.kind,"success",reply.text)
+    assert.equal(starts.length,i+1);assert.equal(starts[i].id,i+3)
+  }
+  assert.equal(starts[1].untilFinish,true)
+  assert.equal((await command("story finish",{id:"another"})).kind,"error")
+  for(let i=0;i<2;i++)assert.equal((await command("story finish")).kind,"success")
+  assert.deepEqual(finishes.map(m=>m.source),[starts[1].source])
+})
 
 test("model cannot arm a device, forge a ticket, or access another session",async t=>{
   const {call,out,agent,begin,ready,owner}=lab(t)

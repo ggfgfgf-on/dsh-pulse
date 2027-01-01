@@ -4,7 +4,7 @@
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.3.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.3.0 · 构建 2` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -1018,7 +1018,7 @@ Esc 或“先停一下”“不要继续”“取消填写”中断后续步骤�
 
 ### 离线包和回退目录预检
 
-[预检工具](experiments/live-models/stage-release.py) 需要 Python 3.10+。将 ZIP 与对应的 `package-info.json` 放在同一目录，并另行核对发布方提供的 SHA-256。`--base` 指向预先选定的版本父目录。
+[预检工具](experiments/live-models/stage-release.py) 需要 Python 3.10+。将 ZIP 与配套的 `package-info-r2.json`（首包使用 `package-info.json`） 放在同一目录，并另行核对发布方提供的 SHA-256。`--base` 指向预先选定的版本父目录。
 
 ```powershell
 python -I -B experiments/live-models/stage-release.py --package <ZIP> --sha256 <预期摘要> --base <版本父目录> --stage

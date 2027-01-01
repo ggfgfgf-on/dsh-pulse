@@ -39,18 +39,21 @@ def accept(name):
         need(part not in (".", "..") and not part.endswith((".", " ")) and not any(ord(c) < 32 or c in '<>"|?*' for c in part), "Unsafe component")
         need(not re.fullmatch("(?i)(aux|con|nul|prn|conin[$]|conout[$]|com[1-9¹²³]|lpt[1-9¹²³])", part.split(".")[0].rstrip()), "Reserved name")
 
-def release_rank(version):
+def release_rank(version, build):
     if version == "0.3.0":
-        return (3, 0)
+        return (3, build)
     channel, serial = version.split("-", 1)[1].split(".")
-    return ({"preview": 0, "beta": 1, "rc": 2}[channel], int(serial))
+    return ({"preview": 0, "beta": 1, "rc": 2}[channel], int(serial), build)
 
 def inspect_package(package, expected):
     folder(package.parent)
     raw = read_file(package, 128 * 1024 * 1024)
     need(re.fullmatch("[0-9a-f]{64}", expected) and digest(raw) == expected, "Archive SHA-256 mismatch")
-    index = json.loads(read_file(package.with_name("package-info.json"), 2 * 1024 * 1024))
-    match = re.fullmatch(r"dsh-pulse-(0[.]3[.]0(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?)-windows-x64[.]zip", package.name)
+    suffix = re.search(r"-r([1-9][0-9]{0,3})[.]zip$", package.name)
+    build = int(suffix[1]) if suffix else 1
+    tail = f"-r{build}" if build > 1 else ""
+    index = json.loads(read_file(package.with_name(f"package-info{tail}.json"), 2 * 1024 * 1024))
+    match = re.fullmatch(r"dsh-pulse-(0[.]3[.]0(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?)-windows-x64" + tail + r"[.]zip", package.name)
     need(match and index["name"] == package.name and index["sha256"] == expected and index["size"] == len(raw), "Wrong version or index")
     hashes = index["hashes"]
     need(isinstance(hashes, dict) and 0 < len(hashes) == index["files"] <= 8000, "Invalid index size")
@@ -76,6 +79,7 @@ def inspect_package(package, expected):
             need(stat.S_ISREG(info.external_attr >> 16) and 0 < info.file_size <= 32 * 1024 * 1024, "Unsupported entry")
             need(digest(archive.read(info)) == hashes[name], "Damaged member: " + name)
         manifest = json.loads(archive.read("dsh-pulse/package.json"))
+        need(index.get("build",1) == manifest.get("pulseBuild",1) == build, "Package build mismatch")
         need(manifest["name"] == "dsh-pulse" and manifest["version"] == match[1], "Manifest version mismatch")
         lock = json.loads(archive.read("dsh-pulse/package-lock.json"))
         root = lock["packages"][""]
@@ -98,7 +102,10 @@ def inspect_package(package, expected):
         sources = sum(not k.startswith(("node_modules/", ".pulse-models/")) for k in hashes)
         need(sources == index["sources"] and all(k in hashes for k in
              ("index.js", "bridge.js", "LICENSE", "COMMERCIAL.md", "cordis.patch.yml")), "Missing distribution files")
-    return match[1], hashes, raw
+    return match[1], build, hashes, raw
+
+def install_name(version, build):
+    return version if build == 1 else f"{version}-r{build}"
 
 def tree(path, hashes):
     path = folder(path)
@@ -115,9 +122,9 @@ def tree(path, hashes):
             entries.add(name)
     need(entries == set(hashes), "Incomplete installation")
 
-def stage(base, version, hashes, raw):
+def stage(base, directory, hashes, raw):
     from io import BytesIO
-    target = base / version
+    target = base / directory
     need(not os.path.lexists(target), "A version directory already exists. Use --check instead.")
     # A failed extraction can only remove the temporary directory created here.
     temp = Path(tempfile.mkdtemp(prefix=".pulse-stage-", dir=base))
@@ -154,25 +161,26 @@ def main():
         parser.error("--inspect checks the archive only; omit --base")
     if not args.inspect and args.base is None:
         parser.error("--stage and --check require --base")
-    version, hashes, raw = inspect_package(args.package.absolute(), args.sha256.lower())
+    version, build, hashes, raw = inspect_package(args.package.absolute(), args.sha256.lower())
+    directory = install_name(version, build)
     if args.inspect:
-        print(json.dumps({"mode":"inspect", "version":version, "members":len(hashes), "sha256":args.sha256.lower(),
+        print(json.dumps({"mode":"inspect", "version":version, "build":build, "members":len(hashes), "sha256":args.sha256.lower(),
                           "modelSHA":hashes[".pulse-models/Pulse-models-v1.zip"],
                           "profileChanged":False, "runtimeSwitched":False, "userDataChecked":False}))
         return
     base = folder(args.base.absolute())
     if args.stage:
-        stage(base, version, hashes, raw)
+        stage(base, directory, hashes, raw)
     else:
-        tree(base / version / "dsh-pulse", hashes)
-    report = {"version":version, "members":len(hashes), "mode":"stage" if args.stage else "check",
-              "folder":str(base / version / "dsh-pulse"), "profileChanged":False, "runtimeSwitched":False, "userDataChecked":False}
+        tree(base / directory / "dsh-pulse", hashes)
+    report = {"version":version, "build":build, "members":len(hashes), "mode":"stage" if args.stage else "check",
+              "folder":str(base / directory / "dsh-pulse"), "profileChanged":False, "runtimeSwitched":False, "userDataChecked":False}
     if pair:
-        other, previous, _ = inspect_package(args.fallback_package.absolute(), args.fallback_sha256.lower())
-        need(release_rank(other) < release_rank(version), "Expected a different, older fallback version")
-        tree(base / other / "dsh-pulse", previous)
+        other, old_build, previous, _ = inspect_package(args.fallback_package.absolute(), args.fallback_sha256.lower())
+        need(release_rank(other, old_build) < release_rank(version, build), "Expected a different, older fallback version")
+        tree(base / install_name(other, old_build) / "dsh-pulse", previous)
         component = ".pulse-models/Pulse-models-v1.zip"
-        report["fallback"] = {"version":other, "members":len(previous), "folder":str(base / other / "dsh-pulse"),
+        report["fallback"] = {"version":other, "build":old_build, "members":len(previous), "folder":str(base / install_name(other, old_build) / "dsh-pulse"),
             "componentMatches":previous[component]==hashes[component],
             "changed":sum(hashes[k]!=previous[k] for k in hashes.keys() & previous.keys()),
             "currentOnly":len(hashes.keys() - previous.keys()), "fallbackOnly":len(previous.keys() - hashes.keys()),

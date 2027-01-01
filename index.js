@@ -6,7 +6,7 @@ import {clockWorkspace,processClock} from "./authoring/sense/process-clock.js"
 import {flowSession,flowTool} from "./authoring/workbench.js"
 import {SceneChannel} from "./authoring/task-channel.js"
 import {flowChannel} from "./authoring/flow-channel.js"
-const release=JSON.parse(readFileSync(new URL("./package.json",import.meta.url),"utf8")).version
+const {version:release,pulseBuild=1}=JSON.parse(readFileSync(new URL("./package.json",import.meta.url),"utf8"))
 import {clockLink} from "./servo.js"
 import { makePlanner } from "./planner.js"
 import { launch, bench } from "./bridge.js"
@@ -340,7 +340,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
           return {kind:result.ok?"success":"error",text:[`Pulse ${release} · ${count} 项工具 · ${summary}`,
             ...detail,"仅核对本版参数声明，不访问模型服务。"].join("\n")}
         }
-        if(op==="version")return {kind:"success",text:`Pulse ${release} · 设置 → 屏幕共享：持久模式 · /pulse screen 临时整屏或窗口 · /pulse dependencies 依赖自检 · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
+        if(op==="version")return {kind:"success",text:`Pulse ${release} · 构建 ${pulseBuild} · 设置 → 屏幕共享：持久模式 · /pulse screen 临时整屏或窗口 · /pulse dependencies 依赖自检 · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
         if(op==="inbox"||op.startsWith("inbox "))return {kind:"success",text:await cancelSkill.command(op,find(agent),agent,signal)}
         if(op==="flow"||op==="flow status"||op==="flow stop"){
           if(op==="flow")await open(agent,signal,"rule")
@@ -444,12 +444,13 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
           return {kind:"success",text:await live.arm(op,signal??new AbortController().signal)}
         }
         if (op === "story" || op.startsWith("story ")) {
-          const story=find(agent)?.story
+          const session=find(agent),story=session?.story
           if(op==="story finish"&&story)return {kind:"success",text:story.finish()}
           if(!story&&op.startsWith("story motion"))throw Error("请先用 /pulse servo 选窗并预览，再输入 /pulse "+op+"。切换模式前先 /pulse close。")
-          if(!story&&op==="story inspect")throw Error((find(agent)?"先 /pulse close，再":"请先")+"用 /pulse discover precise 自动找格，选窗并点「仅预览所选窗口」，变化前输入 /pulse story inspect。")
-          if(!story)throw Error((find(agent)?"先 /pulse close，再":"请先")+"用 /pulse servo 选窗并预览，事件发生前回到聊天框输入 /pulse "+op+"。")
-          s.follow?.clearWarm();return {kind:"success",text:await story.arm(signal??new AbortController().signal,op.split(/\s+/).slice(1))}
+          if(!story&&op==="story inspect")throw Error((session?"先 /pulse close，再":"请先")+"用 /pulse discover precise 自动找格，选窗并点「仅预览所选窗口」，变化前输入 /pulse story inspect。")
+          if(!story)throw Error((session?"先 /pulse close，再":"请先")+"用 /pulse servo 选窗并预览，事件发生前回到聊天框输入 /pulse "+op+"。")
+          session.follow?.clearWarm()
+          return {kind:"success",text:await story.arm(signal??new AbortController().signal,op.split(/\s+/).slice(1))}
         }
         if (op === "observe") {
           const session=find(agent)
