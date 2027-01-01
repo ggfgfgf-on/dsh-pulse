@@ -1,5 +1,5 @@
-Pulse 个人与组织内部办公免费使用许可协议 2.0
-Pulse Personal and Internal Business Use License 2.0
+Pulse 个人、组织内部办公与社区复用许可协议 2.1
+Pulse Personal, Internal Business and Community Use License 2.1
 
 Copyright © 2026 ggfgfgf-on（GitHub：@ggfgfgf-on）及其他依法享有相应权利的权利人。保留所有未明确授予的权利。
 项目地址：https://github.com/ggfgfgf-on/dsh-pulse
@@ -9,7 +9,7 @@ Copyright © 2026 ggfgfgf-on（GitHub：@ggfgfgf-on）及其他依法享有相�
 1. 本协议适用于权利人按本协议提供的 Pulse 插件、源代码、文档，以及随插件提供、权利人有权许可的原创组件（合称“本软件”）。以下“许可人”指对相关内容拥有相应授权权利的人。
 2. 单独发布的研究分支、研究档案、数据集及独立模型包按各自随附条款使用。第三方代码、模型、素材、平台和服务适用各自的许可或服务条款。本协议不变更这些条款，也不代替第三方授权。
 
-二、免费使用范围
+二、个人和组织内部办公免费
 
 在遵守本协议的前提下，许可人授予个人、企业、个体经营者、学校、非营利组织及其他组织一项全球范围、免许可费、非独占、不可转让、不可再许可的使用权。无需向许可人登记、申请激活或购买席位。第三方服务和设备费用由使用者自行承担。
 
@@ -18,25 +18,35 @@ Copyright © 2026 ggfgfgf-on（GitHub：@ggfgfgf-on）及其他依法享有相�
 3. 组织可以允许员工和受其管理的受托人员仅为该组织工作而使用本软件，并应要求其遵守本协议。受托人员不得据此另行分发本软件或将其用于其他主体。其他企业可以各自依据本协议免费办公。
 4. 允许有偿交付独立完成的工作成果，例如报表、文档、设计、分析结果，以及不含本软件受保护内容的自编脚本和业务代码。使用本软件不会使许可人取得使用者数据或独立成果的权利。交付成果不等于可以交付 Pulse 本身或其受保护的代码。
 
-三、须事先取得书面授权的行为
+三、非商业社区项目可以免费复用源码
 
-以下行为不属于第二条的免费使用范围。实施前须取得许可人的明确书面授权：
+同时符合以下条件的个人和组织（包括企业），无需另行申请或支付许可费，即获得全球范围、非独占的社区复用许可。可复制、修改、移植、合并本软件中许可人有权许可的受著作权保护的原创源码（含片段和模块，以下称“Pulse 源码”），开发、编译、测试和运行下游项目，发布和再分发该项目的源码、补丁和构建产物，并提供该项目的免费在线服务。
 
-1. 将本软件或其修改版嵌入、捆绑、封装、集成到对外提供的商业插件、扩展、应用、平台或其他商业产品中，或将 Pulse 功能作为商业服务（包括 SaaS、托管平台或付费接口）向第三方提供。无论通过复制、调用接口还是其他方式实现，也无论单独收费、随商品附送或以订阅等方式获利，均适用本项。仅用 Pulse 完成自身工作并交付第二条所述独立成果，不属于本项。
-2. 将本软件受著作权保护的代码、模块或其他表达直接复制、移植、改编或合并到其他项目，或据此制作衍生插件、替代品等。无论该项目免费还是收费，改名、换界面、改写部分代码或注明出处均不能代替授权。第二条明确允许的 Pulse 内部适配不在此限。
+1. 公开的下游项目。项目须面向公众开放，并在 Pulse 基础上增加功能、修复问题、提供适配，或在有自身功能的项目中复用 Pulse 源码。单纯镜像、换名、换标、换皮或重新打包不适用。未公开的内部项目不能以本条为由跨项目复用源码，第二条允许的内部适配不受影响。
+2. 完整公开。对外提供项目或服务时，须同步且在提供期间持续向公众免费提供与实际交付或运行版本对应、可供修改的完整项目源码，包括实现相关功能的客户端、服务端、集成层和对 Pulse 的改动，并提供自行构建和运行所需的脚本与说明。通用的独立第三方依赖可列明版本、来源和获取方式；无需公开密钥、个人数据或无关系统。不得将必要实现藏在私有模块、二进制文件或专用远程服务中。
+3. 允许继续复用。须标明各部分的许可。Pulse 源码及其改编中来自 Pulse 的部分仍受本协议约束，不得改用其他许可放宽限制。对 Pulse 源码所作修改中的自有贡献，修改者须按本协议同等条件直接许可给所有接收者。项目自有、可独立许可的其他代码须采用与实际组合和分发方式相容、经开放源代码促进会（OSI）认可的开源许可。各方保留各自的著作权。每一层下游均可直接依据相应权利人的许可行使权利，无需经由上游转许可。
+4. 明确署名。保留原版权、署名、许可及第三方声明，源码和发行包须随附本协议全文。在项目首页或 README 以及用户可查的“关于”、帮助或随附文档中，清楚标明“基于 Pulse（作者：ggfgfgf-on）”、原项目地址、使用的版本或提交、复用范围和改动情况，注明非官方项目。在线服务须在用户可访问的页面展示同等信息。上述位置均须给出对应完整源码的获取地址。
+5. 免费且非商业。不得向任何人（包括 Pulse 原作者）收取获取、构建、使用或复用该项目的费用，不得借该项目销售产品或服务、投放广告获利或为付费版引流。不得将相关功能与付费权益绑定，包括收费账户、付费密钥、订阅、付费托管或强制购买的部署和支持服务。由关联方收费、拆分仓库或改为远程调用，均按实际提供的整体功能和收费安排判断。维护者领取工资、接受不附带产品或服务权益的自愿捐赠，以及第二条允许的办公和独立成果交付，本身不影响本条适用。
+
+四、须事先取得书面授权的行为
+
+第二、三条未明确允许的下列行为，须事先取得许可人的明确书面授权：
+
+1. 将本软件或其修改版嵌入、捆绑、封装、集成到对外提供的商业插件、扩展、应用、平台或其他商业产品中，或将 Pulse 功能作为商业服务（包括 SaaS、托管平台或付费接口）向第三方提供。无论通过复制、调用接口还是其他方式实现，也无论单独收费、随商品附送或以订阅等方式获利，均适用本项。即使项目曾经或仍然免费公开源码，任何一层下游开展上述商业使用前也须另行取得书面授权。仅用 Pulse 完成自身工作并交付第二条所述独立成果，不属于本项。
+2. 将本软件受著作权保护的代码、模块或其他表达复制、移植、改编或合并到其他项目，或据此制作衍生插件、替代品等。仅免费、公开部分源码、改名、换界面或注明出处均不能代替授权。
 3. 向本组织以外的第三方提供、发布、再分发、出售、出租或转许可本软件、修改版、安装包或受保护的源码，包括免费镜像、换名发布或随客户项目交付。分享官方项目或下载链接不属于再分发。
 
 不得冒充本软件的原创作者，不得擅自删除或篡改版权、署名、许可及第三方声明，不得暗示项目方为其他产品背书。未经许可不得以 Pulse 名义发布非官方版本。
 
-四、保留权利和授权方式
+五、保留权利和授权方式
 
-1. 本协议不限制未复制本软件受保护表达、未将本软件作为对外商业功能提供的独立开发，不垄断通用思路、方法或功能。法律不得排除的权利以及 GitHub 服务条款已授予的查看、平台内 Fork 等权利不受影响。公开可读、可克隆或可 Fork 不表示获得其他项目的代码复用权。
-2. 取得、修改、运行本软件或支付费用均不转移著作权。本项目是源码可查阅的受限许可项目，不是允许自由再分发的开源许可项目。
-3. 申请方式见项目中的 COMMERCIAL.md。授权须由许可人或其授权代表书面确认。申请、未收到回复、下载成功或保留署名均不构成批准。适用主体、项目、版本、用途、期限、费用及再分发范围以另行书面约定为准；约定与本协议不一致时，在明确授权范围内以该约定为准。
+1. 本协议不限制未复制本软件受保护表达、未将本软件作为对外商业功能提供的独立开发，不垄断通用思路、方法或功能。法律不得排除的权利以及 GitHub 服务条款已授予的查看、平台内 Fork 等权利不受影响。
+2. 取得、修改、运行本软件或支付费用均不转移著作权。本软件采用附有商业限制的源码可用许可，不是 OSI 意义上的开源软件。第三条不授权将包含 Pulse 源码的整体按不相容的许可发布。
+3. 第四条所列行为的授权申请方式见 COMMERCIAL.md。授权须由许可人或其授权代表书面确认。申请、未收到回复、下载成功或保留署名均不构成批准。适用主体、项目、版本、用途、期限、费用及再分发范围以另行书面约定为准；约定与本协议不一致时，在明确授权范围内以该约定为准。
 
-五、适用版本、期限和责任
+六、适用版本、期限和责任
 
-1. 本协议适用于随附本协议或由许可人明确指定适用本协议的版本。许可人在上述官方仓库主分支公布本协议后，官方发布的 0.3.0-preview.12 和许可人提供的 0.3.0-beta.3 的使用者，也可选择按本协议使用其中由许可人享有授权权利的 Pulse 原创部分。此项是额外许可，不撤销既有许可，不扩大第三方或独立研究材料的许可范围。其他旧版本以随附许可或另行书面授权为准。
+1. 本协议仅适用于随附本协议或由许可人明确指定适用本协议的版本。旧版本以其随附许可及已获的额外授权为准。2.0 协议第五条对官方 0.3.0-preview.12 和许可人提供的 0.3.0-beta.3 原创部分的额外许可继续有效，不因此自动适用本协议第三条。
 2. 在遵守本协议期间，许可对适用版本持续有效。违反本协议时，许可人可依法终止授权；终止后应停止依赖该授权使用本软件并删除相应副本，法律允许留存的除外。终止不影响已产生的责任或依法继续有效的权利。
 3. 在适用法律允许范围内，本软件按现状提供，不承诺无错误、持续可用或适合特定用途。使用者应核实操作对象及结果。许可人对因使用或无法使用本软件造成的损失，在法律允许的范围内不承担责任。本条不免除依法不得免除的责任。
 
@@ -44,6 +54,6 @@ English summary (the Chinese terms above govern)
 
 Individuals and organizations, including for-profit businesses, may use Pulse free of charge as an internal work tool. Paid employment, client work, internal deployment at scale and private adaptations of Pulse for those purposes are allowed. Users may sell or deliver independently created outputs that do not contain protected Pulse material.
 
-Prior written permission is required to incorporate or expose Pulse as part of a commercial plugin, product or service; to copy, port or adapt protected Pulse code into another project, including a free project; or to redistribute Pulse or modified versions outside the permitted internal scope. Renaming or attribution is not permission. Keep all notices and do not misrepresent authorship. Independent implementations, GitHub platform rights, third-party terms and non-waivable legal rights are unaffected.
+Section III permits royalty-free reuse, modification, distribution and free hosting of original Pulse code in genuine noncommercial community projects without individual approval. Publish the complete matching client, server and integration source with build and run instructions. Preserve notices, include this license and visibly credit Pulse and ggfgfgf-on, link the original and downstream sources, identify the revision and changes, and mark the project as unofficial. Keep Pulse and modifications under the same terms; use compatible OSI-approved licenses for independently licensable project code.
 
-This is a source-available license. Section V specifies when the additional license for preview.12 and beta.3 becomes available. Separately published research and model packages retain their own terms. See COMMERCIAL.md for examples and licensing inquiries.
+Commercial integration and services, monetized wrappers, and reuse or redistribution outside Sections II and III require prior written permission. A public frontend or attribution alone is insufficient. This is a source-available license, not an OSI open source license. Third-party and separate research materials keep their own terms. Previous grants stand; see Section VI for version coverage and COMMERCIAL.md for examples.

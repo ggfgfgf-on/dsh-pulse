@@ -9,7 +9,9 @@
 
 **个人使用、企业及其他组织内部办公免费，可批量部署。** 员工可以用 Pulse 处理公司业务，也可以向客户交付收费的报表、文档等独立工作成果。无需购买席位或申请激活。
 
-**商业插件集成、将受保护的源码复用到其他项目、对外再分发，均须事先取得书面授权。** 改名、改界面或保留署名不等于获准复用。源码可查阅，版权归原权利人。详见 [使用许可 2.0（含适用版本）](LICENSE) 和 [企业办公与授权示例](COMMERCIAL.md)。
+**符合条件的非商业社区项目可以免费复用 Pulse 源码，无需单独申请。** 须有实际功能、修复或适配，完整公开对应版本的源码和构建说明，保留 Pulse 条款并显著署名 **ggfgfgf-on**。只公开外壳、改名重发、销售集成产品或提供付费服务，仍须事先取得书面授权。
+
+**请按代码来源确认许可。** 本源码树适用[源码可用许可 2.1](LICENSE)，保留商业限制。已发布的 [RC3 安装包随附许可 2.0](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.0-rc.3/LICENSE)，不自动获得 2.1 的社区复用权。参见[使用示例与署名模板](COMMERCIAL.md)。
 
 **0.3.0 RC3 是 Windows x64 候选版。** 包含[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)，可通过 `pulse_program` 的 `sdk` 动作查询当前安装实例的入口。程序在调用方的 Node 进程执行，可与原有指令程序共享页面互斥、停止和回执处理。另见[环境规划与内存闭环](MULTIMODAL.zh.md)。
 
@@ -150,4 +152,4 @@ npm test
 
 完整测试会编译临时 Windows 程序，部分测试会显示自有测试窗。无需真实用户文档、麦克风录音或模型账户。卸载前输入 `/pulse close`，在插件管理器中禁用或移除，再处理本地目录。
 
-**English.** Pulse is a Windows plugin for DSH. Personal and internal business use, including company-wide deployment and paid work producing independent deliverables, is free. Commercial integration, reusing protected Pulse code in other projects, and external redistribution require prior written permission. See [LICENSE](LICENSE) for version coverage and [examples](COMMERCIAL.md).
+**English.** Pulse is a Windows plugin for DSH. Personal and internal business use, including company-wide deployment and paid work producing independent deliverables, is free. Qualifying noncommercial community projects may reuse and distribute Pulse code with complete matching sources, retained terms and visible credit to **ggfgfgf-on**. Commercial integration and reuse or redistribution outside those permissions require prior written approval. This source tree uses [source-available license 2.1](LICENSE). The [RC3 release](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.0-rc.3/LICENSE) remains under 2.0. See [examples and attribution](COMMERCIAL.md).

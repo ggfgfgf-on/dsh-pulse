@@ -92,4 +92,4 @@ python -B $script --check --base $base --package $zip --sha256 $sha
 
 真实桌面与跨应用任务、并行归属、用户数据迁移、回退和重启恢复仍需现场证据。麦克风、语音打断和可选 GPU 设备仅按实际验证范围说明。详见[验收口径](VERIFY.zh.md#正式版验收范围)。
 
-许可：[Pulse 使用许可 2.0](LICENSE) · [企业办公及授权示例](COMMERCIAL.md) · [第三方声明](THIRD_PARTY_NOTICES.md)。
+各发布包以随附许可及另行授权为准：[RC3 随附许可 2.0](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.0-rc.3/LICENSE) · [本源码树的使用许可](LICENSE) · [社区复用、署名与商业授权](COMMERCIAL.md) · [第三方声明](THIRD_PARTY_NOTICES.md)。

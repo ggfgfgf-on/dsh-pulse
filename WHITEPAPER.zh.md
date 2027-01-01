@@ -114,4 +114,4 @@ B35 将最大间隔拆成发起前等待与取图部分；页面另记独立取�
 
 ## 使用与研究
 
-个人及组织内部办公的范围、第三方依赖和商业集成条件参见[使用许可 2.0](LICENSE)、[授权示例](COMMERCIAL.md)和[第三方声明](THIRD_PARTY_NOTICES.md)。历史实验资料见[研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及[来源](SOURCES.zh.md)。可选模型与语音的使用边界见[数据说明](SECURITY.md)。
+个人及组织内部办公、社区源码复用、署名、商业集成和第三方依赖的条件参见[使用许可](LICENSE)、[授权示例](COMMERCIAL.md)和[第三方声明](THIRD_PARTY_NOTICES.md)。历史实验资料见[研究分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及[来源](SOURCES.zh.md)。可选模型与语音的使用边界见[数据说明](SECURITY.md)。
