@@ -19,7 +19,9 @@
 
 [首次安装](RELEASES.zh.md#第一次安装) · [从旧版升级](RELEASES.zh.md#升级与回退) · [桌面权限](SECURITY.md)
 
-[下载 0.3.4 正式版 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.4/dsh-pulse-0.3.4-windows-x64.zip) · [发布说明与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.4) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 0.3.4 正式版 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.4/dsh-pulse-0.3.4-windows-x64.zip) · [发布说明与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.4) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书 v1.0](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
+**技术白皮书 v1.0 正式版** · [在线阅读](WHITEPAPER.zh.md) · [PDF 版](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/Pulse-Whitepaper-v1.0.zh.pdf) · [实验报告](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/Pulse-Experiments-v1.0.zh.md) · [研究包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/Pulse-Research-v1.0.zip) · [研究发布与校验](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v1.0)
 
 **检查工具兼容性**：输入 `/pulse compatibility` 查看本版参数声明是否通过本机检查。若模型尚未回复就拒绝请求，可用它定位工具和字段。无需打开窗口或发送模型请求。
 
@@ -135,15 +137,15 @@
 
 输入 `/pulse verify` 查看当前支持的来源。页面同值只说明此刻相符。支持顺序核验的远端适配器可识别不属于当前请求的回复和来源重启；普通命令遇到旧远端适配器会注明缺少顺序检查。指定 `ordered` 会在不支持时停止核验。只有已注册的应用提供独立回执、且前后复读一致时，才报告该笔操作已生效。遇到超时、换人接管或记录被替换，会停下并说明原因。[使用步骤与适配器约定](VERIFY.zh.md)。支持的本地适配器会自动在一次打开期间读取两次，仍使用 `/pulse verify api 来源名`，无需额外打开窗口或文件。
 
-[交接单操作与限制](GUIDE.zh.md) · [多来源只读核验](VERIFY.zh.md) · [第 62 版白皮书与实验资料](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.66)。
+[交接单操作与限制](GUIDE.zh.md) · [多来源只读核验](VERIFY.zh.md) · [第 63–87 版研究与软件提交对照](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/HISTORY.zh.md)。
 
-## 预览版范围
+## 源码、实验与研究资料
 
-仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。完整可分发研究材料和研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；正式版 完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
+仓库包含插件源码、合成训练的[预读参数](sensor-model.json)和[采样参数](servo-model.json)、[预读生成器](test/train-sensor.js)、[采样生成器](test/run-servo.js)、自绘数值夹具和测试。研究资料和历史研究权重已单独收录在[同仓库的 research 分支](https://github.com/ggfgfgf-on/dsh-pulse/tree/research)及配套数据卷，普通安装包不包含这些档案；正式版完整包另附校验锁定的采样组件。详见[内容与适用范围](PROGRESS.zh.md#安装包组成)。
 
 运行 `node experiments/reproduce.mjs` 可在本机用合成数据重建两套参数、核实数值夹具。参见[实验资料清单和复现方式](experiments/README.md)。
 
-**研究入口：** [研究目录、归属与复原方法](RESEARCH.md) · [685 份权重与检查点](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/MODELS.json) · [第55版研究归档](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.59)。
+**研究入口：** [研究目录、归属与复核](RESEARCH.md) · [v1.0 复核指南](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/README.md) · [历史权重与检查点](https://github.com/ggfgfgf-on/dsh-pulse/blob/research/MODELS.json) · [第 62 版研究归档](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v0.66)。
 
 ## 从源码测试
 
