@@ -23,7 +23,10 @@ sealed partial class ProgramMachine {
     internal Func<bool> AudioEdge;
     readonly Stopwatch clock=new Stopwatch();
     int Now {get{return (int)clock.ElapsedMilliseconds;}}
-    bool Current(){return Live()&&Now<Millis;}
+    bool closing;
+    internal int ActiveMillis {get{return Pending||closing?ApprovedMillis:Millis;}}
+    internal bool InTime {get{return Now<ActiveMillis;}}
+    bool Current(){return Live()&&InTime;}
     internal int Frames,Sent,Seen;
     internal int Elapsed {get{return Now;}}
     internal int ReadRemaining {get{return Frames==0?Gap:Math.Max(0,Gap-(Now-lastFrame));}}
@@ -41,9 +44,11 @@ sealed partial class ProgramMachine {
     string marker,stopped;Map memory;CanvasPixels image,before,previous;
     readonly Dictionary<string,double> pre=new Dictionary<string,double>();
     readonly Queue<string> trail=new Queue<string>();
-    void Test(){Need(Live(),"interrupted");Need(Now<Millis,"deadline");}
-    void BoundStep(){
-        Test();instructions++;
+    void Test(){Need(Live(),"interrupted");Need(InTime,"deadline");}
+    void BoundStep(bool bookkeeping=false){
+        Need(Live(),"interrupted");
+        Need(bookkeeping&&Sent>0?Now<ApprovedMillis:InTime,"deadline");
+        instructions++;
         // Only a validated new observation renews this spin guard. A delay,
         // a checkpoint or a failed read does not make a busy loop productive.
         Need(++unobservedSteps<=150000,"no-progress");values["ms"]=Now;
@@ -54,7 +59,8 @@ sealed partial class ProgramMachine {
         bool saved=final&&HasCheckpoint;
         return new{reason=Reason,where=Location,stage,stages,history,frames=priorFrames+Frames,sent=priorSent+Sent,seen=priorSeen+Seen,
             pending=Pending,elapsedMs=priorMs+Now,profile=Profile,eventNo=EventNo,@event=eventName,
-            stageBudget=new{ms=Millis,limit=Limit,remainingMs=Math.Max(0,Millis-Now),remainingInputs=Math.Max(0,Limit-Sent),unobservedSteps,evicted},
+            stageBudget=new{ms=ApprovedMillis,triggerMs=Millis,limit=Limit,remainingMs=Math.Max(0,ActiveMillis-Now),
+                triggerRemainingMs=Math.Max(0,Millis-Now),remainingInputs=Math.Max(0,Limit-Sent),unobservedSteps,evicted},
             maxGapMs=Math.Max(priorGap,gapMax),sampleMs=cost,intervalMs=spacing,steps=instructions,marker,stopped,
             point=saved?new{label=marker,ms=pointAt,seen=pointSeen,memory}:null,
             environment=final?EnvironmentReport():null,outcome=final?Outcome():null,timeline=final?TimeEvidence():null,tail=final?trail.ToArray():null,failure=final?ExplainFailure():null,metrics=final?Metrics():null,
@@ -288,7 +294,9 @@ sealed partial class ProgramMachine {
     void Execute(Node[] code,int depth){
         Need(depth<=20,"call-depth");
         for(int i=0;i<code.Length;i++){
-            var n=code[i];Location=n.At;BoundStep();
+            var n=code[i];Location=n.At;
+            // Local bookkeeping after the final ack must not break a valid handoff.
+            BoundStep(n.Op=="point"||n.Op=="emit"||n.Op=="set"||n.Op=="push"||n.Op=="clear"||n.Op=="yield"||n.Op=="halt");
             switch(n.Op){
                 case "set":Need(!lists.ContainsKey(n.Name),"type");values[n.Name]=n.A();break;
                 case "push":{
@@ -323,7 +331,7 @@ sealed partial class ProgramMachine {
         Need(Reason=="ready","used");NoteLoad();clock.Start();Reason="running";
         try{
             if(entryCheck!=null){Location="entry";failedProbe=entryCheck.Name;Poll(entryCheck,false);failedProbe=null;}
-            VerifyLink();Execute(main,0);Test();Need(!Pending,"pending");
+            VerifyLink();Execute(main,0);closing=Sent>0;Test();Need(!Pending,"pending");
             if(endCheck!=null){Location="finish";Poll(endCheck,false);Test();}
             if(ProofCount>0)ConfirmOutcome();
             if(Outgoing)VerifyHandoff();

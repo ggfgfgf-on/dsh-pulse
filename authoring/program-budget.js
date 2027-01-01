@@ -38,17 +38,37 @@ export function frameCosts(){
   }
 }
 
+// The trigger time is not a release timer. Budget just the longest final
+// action plus its ack, and the finish/proof/handoff reads (ProgramCode.cs).
+function finishReserve(program){
+  let largest=0
+  function scan(block){
+    for(const [i,a] of block.entries()){
+      if(a[0]==="send"){
+        const hold=a.length!==4?0:typeof a[3]==="number"?a[3]:a[3]?.[0]==="pulse"?a[3][3]:0
+        const delivery=a[1]==="drag"?1600:900+hold
+        largest=Math.max(largest,delivery+block[i+1][3])
+      }else if(a[0]==="if"||a[0]==="while"){scan(a[2]);if(a[3])scan(a[3])}
+    }
+  }
+  scan(program.code);for(const body of Object.values(program.fn??{}))scan(body)
+  const finalReads=program.finish?program.finish[2]+((program.proof?.[0]??0)+1)*(program.gap??450):0
+  return largest?largest+finalReads:0
+}
+
 export function programBudget(program){
-  const ms=program.ms??10000,limit=program.limit??0
+  const triggerMs=program.ms??10000,limit=program.limit??0
+  const ms=triggerMs+(limit?finishReserve(program):0)
+  if(!Number.isSafeInteger(ms)||ms>programNumber)throw Error("含动作收尾的总时长过大，请缩短计划。")
   const profile=program.profile??(program.strategy==="react"?"fast":"balanced")
   const tick=program.tick??(profile==="fast"?8:profile==="quiet"?64:16)
-  return {ms,limit,tick,estimatedMaxSamples:Math.ceil(ms/tick),requiresFeedback:limit>0}
+  return {ms,triggerMs,limit,tick,estimatedMaxSamples:Math.ceil(ms/tick),requiresFeedback:limit>0}
 }
 
 // Never silently shorten a task to fit a lease. Setup and stage transitions
 // also need time; cancellation remains authoritative throughout the run.
 export function pageBudget(parts,ports){
-  const duration=parts.reduce((sum,s)=>sum+(s.program.ms??10000),0)
+  const duration=parts.reduce((sum,s)=>sum+programBudget(s.program).ms,0)
   const setup=parts.length*700
   if(ports.some(p=>p.expires!==undefined&&!Number.isFinite(p.expires)))throw Error("page-lease")
   const deadline=Math.min(...ports.map(p=>p.expires??Infinity))

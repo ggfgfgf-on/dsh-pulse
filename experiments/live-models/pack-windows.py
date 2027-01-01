@@ -18,7 +18,7 @@ version=manifest["version"];build=manifest.get("pulseBuild",1)
 assert type(build) is int and 1<=build<=9999
 suffix="" if build==1 else f"-r{build}"
 index=dev/f"package-info{suffix}.json"
-assert re.fullmatch(r"0[.]3[.]0(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
+assert re.fullmatch(r"0[.]3[.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
 out=dev/f"dsh-pulse-{version}-windows-x64{suffix}.zip"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def safe(n):

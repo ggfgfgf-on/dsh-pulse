@@ -23,6 +23,8 @@ sealed partial class ProgramMachine {
     // bounds, never a grant to keep a source open or send an input.
     internal const int ProgramNumber=1000000000;
     internal readonly int Millis,Limit,Tick,Gap;
+    internal readonly int ApprovedMillis;
+    long actionReserve;
     internal readonly string Anchor,Profile,Guard;
     internal readonly string[] Veto=new string[0];
     readonly Dictionary<string,int> goals=new Dictionary<string,int>();
@@ -127,6 +129,11 @@ sealed partial class ProgramMachine {
         Need(routeLabels.Count==0||main.Length==1,"route-spec");
         Need(main.Length>0&&(Rights.Count==0?Limit==0:Limit>0&&Anchor!=null),"scope");
         Need(Rights.Count<=16&&Targets.Count<=12&&!Targets.Contains(Anchor),"scope");
+        // Match programBudget(): allow one last committed input and its proof,
+        // never an extra trigger window. The entire bound is reviewed up front.
+        long closeReads=endCheck==null?0L:endCheck.Time+(ProofCount+1L)*Gap;
+        long approved=Millis+(actionReserve==0?0:actionReserve+closeReads);
+        Need(approved<=ProgramNumber,"budget");ApprovedMillis=(int)approved;
         PlanFocusChecks();GroupColorProbes();
         Location="start";
     }
@@ -229,7 +236,12 @@ sealed partial class ProgramMachine {
             }
         }
         for(int i=0;i<block.Count;i++){
-            if(block[i].Op=="send")Need(i+1<block.Count&&block[i+1].Op=="ack","ack-required");
+            if(block[i].Op=="send"){
+                Need(i+1<block.Count&&block[i+1].Op=="ack","ack-required");
+                // Drag has its own 1400 ms path limit and 200 ms release.
+                long dispatch=block[i].Name=="drag"?1600L:900L+block[i].Hold;
+                actionReserve=Math.Max(actionReserve,dispatch+block[i+1].Time);
+            }
             if(block[i].Op=="ack")Need(i>0&&block[i-1].Op=="send"&&probes[block[i].Name].Kind!="pixel","ack-required");
         }
         return block.ToArray();

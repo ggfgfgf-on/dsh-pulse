@@ -121,6 +121,19 @@ test("late taps use their approved time to finish the hold and verify a fresh fr
   assert.ok(starts[1]-starts[0]>=hold-2);assert.deepEqual(calls,[[18,20],"down","up"])
 })
 
+test("an issued ordinary tap gets its receipt when the trigger window ends during travel",async t=>{
+  const {runner,opts,page,calls,plans}=fixture(t)
+  let now=0;t.mock.method(performance,"now",()=>now)
+  page.mouse.move=async()=>{calls.push("move");now+=35}
+  const r=await runner.runJS({...opts,ms:100,maxAgeMs:200,step:({previous,remaining})=>{
+    if(previous){assert.equal(remaining,0);return {ack:true,done:true}}
+    now=82;return tap
+  }})
+  assert.deepEqual([r.reason,r.seen,r.pending],["complete",1,false])
+  assert.deepEqual(calls,["move","down","up"])
+  assert.equal(plans[0].triggerMs,100);assert.ok(plans[0].ms>100)
+})
+
 test("a final acknowledgement cannot use finishing time to issue another tap",async t=>{
   const {runner,opts,page,calls}=fixture(t)
   let now=0;t.mock.method(performance,"now",()=>now)

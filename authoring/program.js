@@ -127,7 +127,7 @@ const guide={
   motion:"[send,move,区域,[follow,跟踪名,步长3–300像素,连续2–8帧,可选重看毫秒及实时条件表达式]] 只按实见位置移动，每步须 ack。track 可读 .locked .margin .reacquired。窗口双方向加 Space 支持三键；用 [pulse,时长表达式,最小,最大] 代固定按住毫秒，20–420，三键至少预留 240 毫秒 gap。",
   control:"guard 指定持续为 1 的信号；profile:auto/fast/balanced/quiet。track 可用 .vx .vy（千分/秒）.missMs .confidence（0–100）。[emit,标签] 上报进度。[send,tap或Space或方向键,区,20至1500] 限时按住，gap 须大于按住时间加 50 毫秒。循环用 [send,move,区,跟踪名] + ack，连续实见两帧才跟随；交叉歧义不输入。窗口还可 [send,ArrowUp+ArrowLeft,区,毫秒]，上下加左右或单方向加 Space，20–600，gap 大于按住时间 +160。entry:[信号,值,超时,稳定毫秒] 在段首等待至少 40ms，未满足不开始。",
   program:"纯 JSON，code 为指令数组；zones 为区域名→千分框，watch 为信号名→探针。init 数字或数组；fn 函数名→指令数组；on 信号名.rise 或 .fall→事件指令。名字英文字母开头，字母数字下划线，至多24位。",
-  options:"ms 从300起，默认10000，受授权期限约束，tick 8–250 默认16，gap 80–2000 默认450，单位毫秒。fast 以 tick 为最小起始间隔。目标变换时优先比较 .still 和新位置，等待真实稳定信号。默认只读。输入必填明确的正整数 limit 和 anchor 固定细节区名。每帧核对尺寸与参照。",
+  options:"ms 是新动作触发时限，从300起，默认10000；审核总时长另含末次动作及回执的收尾时间，不延长授权，tick 8–250 默认16，gap 80–2000 默认450，单位毫秒。fast 以 tick 为最小起始间隔。目标变换时优先比较 .still 和新位置，等待真实稳定信号。默认只读。输入必填明确的正整数 limit 和 anchor 固定细节区名。每帧核对尺寸与参照。",
   probes:["[color,区,#RRGGBB,占比1–100,可选容差0–96]；pixel,区 读中心；diff,区,千分比 比本次发送前；change 比标定帧；motion 比上一帧。",
     "[find,原图案区,可选参照区] 全图唯一候选，参照区要有细节且与图案不重叠。带输入时所有带参照的图案都必须同时稳定两帧并通过新整图复核，不能作 veto；[track,区,red/orange/yellow/green/cyan/blue/purple/pink,circle/square/rect/any,可选初始x,y] 区最大640×400像素，重现另段，不证明身份。",
     "[text,区,文字] 本机OCR包含；[sound,-50到-8] 另授应用音量边沿。每帧写同名0/1和 .rise .fall .stable(帧) .settled(目标中心及局部稳定) .still(仅 find/color，局部无显著像素变化的连续帧，find 需同一位置且唯一) .age(ms) .ratio(千分) .r .g .b .x .y .dx .dy .count .segment .lost。首帧无边沿，坐标为全图千分，缺失-1。"],
@@ -277,7 +277,7 @@ export function checkPrograms(items,checkpoint){
     }
     if(i<items.length-1&&(!p.finish||p.finish[3]<40))test.issues.push({where:"finish",reason:"非末段需要稳定至少 40 ms 的结束条件"})
     if(test.issues.length)return {ok:false,stage:i+1,issues:test.issues,dispatched:false}
-    totalMs+=p.ms??10000;totalInputs+=p.limit??0
+    totalMs+=test.budget.ms;totalInputs+=p.limit??0
   }
   if(totalMs>programNumber||totalInputs>programNumber)throw Error("合计时长或输入数超过运行器数值范围，请拆分。")
   return {ok:true,totalMs,totalInputs,checks,dispatched:false}

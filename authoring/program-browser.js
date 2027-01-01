@@ -1,5 +1,5 @@
 import {randomUUID} from "node:crypto"
-import {pageBudget,programNumber,seedPixelBudget,timingWindow,slowFrames,frameCosts} from "./program-budget.js"
+import {pageBudget,programBudget,programNumber,seedPixelBudget,timingWindow,slowFrames,frameCosts} from "./program-budget.js"
 import {stageLedger,stageEvidence} from "./program-recovery.js"
 import {captureLane,latestCapture} from "./program-pipeline.js"
 import {latestFrames,demandPixels,changedSpan} from "./program-source.js"
@@ -275,9 +275,10 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
       await confirm();const before=clock()
       const expires=paired?Math.min(latestLive.at+85,priorLive.at+Math.min(150,entry.program.gap??450)):
         Math.min(lastFrame.at,lastEvidenceAt)+Math.min(320,entry.program.gap??450)
-      const boundUntil=perStage[i]===0?Math.min(linkDeadline,until):until
+      // A handoff must be fresh at dispatch. Only the hard lease bounds release.
+      const startBy=perStage[i]===0?Math.min(linkDeadline,expires):expires
       fail(before<linkDeadline||perStage[i]>0,"handoff-expired")
-      fail(before<expires&&before+hold<boundUntil,"stale")
+      fail(before<startBy&&before+hold<until,"stale")
       if(paired)aligned++
       decisionAge.push(before-lastEvidenceAt);reviewAge.push(before-lastFrame.at)
       frameUsed=lastFrame.id;sent++;perStage[i]++;counts[slot]++;lastSerial[slot]=sent;decisions.push(before-lastFrame.received);arm(2200+hold)
@@ -290,7 +291,7 @@ export async function runStream({parts,ports,compiler,signal,verify,progress,val
         firstAgeMs:round(before-first.at),lastAgeMs:round(before-lastFrame.at),
         betweenMs:round(lastFrame.at-first.received),deliveryMs:null}
       inputTail.push(timing)
-      pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(expires,boundUntil-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active))
+      pendingIO=Promise.resolve(p.input({x:c.x+x,y:c.y+y,gesture:msg.gesture,hold,key,expires:Math.min(startBy,until-hold),paired,choiceChecked:lastFrame.choiceReview,focus:msg.signal},active))
       const receipt=await pendingIO;pendingIO=null
       priorLive=latestLive=null;afterInput=clock();inputs.push(afterInput-before);checkpoint()
       fail(receipt?.key===key&&receipt.applied===true,"transport-unknown");timing.deliveryMs=round(afterInput-before);arm(6400);send(ticket,{applied:true})
@@ -389,7 +390,7 @@ export function reviewStreams(parts,ports){
     if(m.capture)throw Error("Window capture selection is not valid for supplied pages")
     if(Object.values(m.watch).some(x=>x[0]==="sound"))throw Error("Browser sources cannot capture audio")
     const row=plan.get(stage.slot)??{slot:stage.slot,label:p.label,clip:p.clip,ms:0,limit:0,stages:[]}
-    row.ms+=m.ms??10000;row.limit+=limit
+    row.ms+=programBudget(m).ms;row.limit+=limit
     if(!Number.isSafeInteger(p.limit)||p.limit<0||p.limit>programNumber||row.limit>p.limit)throw Error("Program exceeds granted inputs")
     const effects=[],choiceZones=new Set()
     function scan(code){

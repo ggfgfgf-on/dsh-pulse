@@ -19,7 +19,7 @@ sealed class ProgramSeries {
     internal ProgramSeries(ProgramMachine[] parts,string[][] imports){
         if(parts.Length<1||imports.Length!=parts.Length)throw new ProgramMachine.Fault("stages");
         Parts=parts;carry=imports;
-        long ms=parts.Sum(p=>(long)p.Millis),inputs=parts.Sum(p=>(long)p.Limit);
+        long ms=parts.Sum(p=>(long)p.ApprovedMillis),inputs=parts.Sum(p=>(long)p.Limit);
         if(ms>ProgramMachine.ProgramNumber||inputs>ProgramMachine.ProgramNumber)throw new ProgramMachine.Fault("budget");
         Millis=(int)ms;Limit=(int)inputs;
         for(int i=0;i<parts.Length;i++){
@@ -85,7 +85,7 @@ sealed partial class FlowDesk {
             if(checkOnly){
                 if(!live()){reject("stale");return;}
                 emit(new{kind="flow-scene-reply",lease,id=request,status="ok",picture=new{ok=true,route=job.Route,maxMs=series.Millis,limit=series.Limit,remainingMs=scope.Until-clock.ElapsedMilliseconds,
-                    stages=machines.Select((m,i)=>new{view=windows[i].Slot,ms=m.Millis,limit=m.Limit,compare=m.LinkLabel,rights=m.Rights.ToArray(),routes=m.RouteInfo,carry=i==0?job.ResumeKeys:series.Imported(i),guard=m.Guard,veto=m.Veto,entry=m.EntryLabel,finish=m.FinishLabel,sensors=m.Sensors.Count,profile=m.Profile,strategy=m.Strategy,capture=m.CaptureMode}).ToArray()}});return;
+                    stages=machines.Select((m,i)=>new{view=windows[i].Slot,ms=m.ApprovedMillis,triggerMs=m.Millis,limit=m.Limit,compare=m.LinkLabel,rights=m.Rights.ToArray(),routes=m.RouteInfo,carry=i==0?job.ResumeKeys:series.Imported(i),guard=m.Guard,veto=m.Veto,entry=m.EntryLabel,finish=m.FinishLabel,sensors=m.Sensors.Count,profile=m.Profile,strategy=m.Strategy,capture=m.CaptureMode}).ToArray()}});return;
             }
             using(FlowStore.Lock()){
                 var last=FlowStore.Previous();job.Prior=FlowStore.Ref(last);

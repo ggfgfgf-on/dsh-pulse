@@ -31,6 +31,7 @@ export async function compile(fixture = false) {
         ...["PresentationCore","PresentationFramework"].map(n=>"/r:"+join(fx,"WPF",n+".dll")))
     } else if (fixture === "--story-check") args.push("/main:StoryCheck",join(root,"../test/StoryCheck.cs"))
     else if (fixture === "--overview-check") args.push("/main:OverviewCheck",join(root,"../test/OverviewCheck.cs"))
+    else if (fixture === "--action-window-check") args.push("/main:ActionWindowCheck",join(root,"../test/ActionWindowCheck.cs"))
     else if (fixture === "--clock-check") args.push("/define:CLOCK_CHECK","/main:ClockCheck",join(root,"../test/ClockCheck.cs"))
     else if (fixture === "--advisor-check") args.push("/define:CLOCK_CHECK","/main:AdvisorCheck",join(root,"../test/AdvisorCheck.cs"))
     else if (fixture === "--delivery-check") args.push("/r:Microsoft.CSharp.dll","/define:DELIVERY_CHECK","/main:DeliveryCheck",join(root,"../test/DeliveryCheck.cs"))

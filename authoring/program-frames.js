@@ -1,5 +1,5 @@
 import {randomUUID} from "node:crypto"
-import {timingWindow,slowFrames,frameCosts} from "./program-budget.js"
+import {timingWindow,slowFrames,frameCosts,programBudget} from "./program-budget.js"
 import {resultContract,resultEvidence} from "./program-recovery.js"
 import {PixelCompiler} from "../bridge.js"
 
@@ -223,7 +223,7 @@ export class FrameRuns {
     if(this.#closed||this.active(agent)||this.#workers.size>=3)throw Error("请先结束前一个画面会话。")
     if(program.capture)throw Error("供图模式不选择窗口采集后端。")
     if(Object.values(program.watch).some(s=>s[0]==="sound"))throw Error("供图模式没有音频或采集权限。")
-    const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:program.ms??10000,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,
+    const r={id:randomUUID(),life:new AbortController(),workspace,program,resultCheck:resultContract(program),feedArea,framing,original,ms:programBudget(program).ms,limit:program.limit??0,phase:"starting",frames:0,seen:0,turn:0,pending:false,
       freshLimit:maxFrameWaitMs===undefined&&!program.limit?Infinity:Math.min(maxFrameWaitMs??180,program.gap??450),
       recentReads:[],freshness:{dropped:0,recovered:0,repeated:0,notAccepted:0,peakWaitMs:0,decodeSkipped:0,shortRetries:0,budgetStops:0},retrying:false,delayEpisodes:{capture:0,read:0,encode:0},costs:frameCosts(),decode:timingWindow(),worker:timingWindow(),verify:timingWindow()}
     this.#runs.set(agent,r)

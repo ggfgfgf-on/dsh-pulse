@@ -29,11 +29,11 @@ export async function runController(source,valid,life,step,raw){
   if(typeof step!=="function"||Boolean(limit)!==Boolean(effects.length)||limit>source.limit||
      effects.some(e=>!source.gestures.includes(e.action))||width>1280||height>900||width*height>1048576)
     throw Error("Invalid JS controller or page scope")
-  // Budget the last hold, pointer travel and a fresh receipt up front. Approval
+  // Reserve the last gesture, pointer travel and a fresh receipt up front. Approval
   // sees the full bound. Finishing time cannot start another action.
   const maxHold=effects.reduce((n,e)=>Math.max(n,e.hold),0)
-  const totalMs=maxHold?Math.min(maxRunMs,ms+maxHold+2*maxAgeMs+tick):ms
-  const plan={kind:"javascript",name,label:source.label,clip,ms:totalMs,...(maxHold?{triggerMs:ms}:{}),tick,maxAgeMs,limit,
+  const totalMs=limit?Math.min(maxRunMs,ms+maxHold+2*maxAgeMs+tick):ms
+  const plan={kind:"javascript",name,label:source.label,clip,ms:totalMs,...(limit?{triggerMs:ms}:{}),tick,maxAgeMs,limit,
     stages:[{stage:1,effects:effects.map(e=>({...e,dynamic:true}))}]}
   const attempt=randomUUID(),start=performance.now(),triggerUntil=start+ms
   const finishBy=Math.min(start+totalMs,source.expires??Infinity)
@@ -51,7 +51,7 @@ export async function runController(source,valid,life,step,raw){
   try{
     if(!await withLease(listening,()=>source.review(plan,execution)))return finish("declined")
     for(;;){
-      const verifying=!!previous?.hold
+      const verifying=!!previous
       const signal=verifying?execution:listening
       const deadline=verifying?finishBy:Math.min(triggerUntil,finishBy)
       const at=performance.now()
@@ -104,14 +104,14 @@ export async function runController(source,valid,life,step,raw){
         tail.push(previous);if(tail.length>32)tail.shift()
         phase="input";ages.push(performance.now()-at)
         // Do not race an in-flight press: pageSource releases the button in finally.
-        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},hold?execution:listening)
+        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},execution)
         if(receipt?.key===key&&receipt.reason==="hold-budget")return finish("hold-budget")
         if(receipt?.key!==key||receipt.applied!==true)return finish("input-uncertain")
         previous.applied=true;applied++
       }
     }
   }catch{
-    if(execution.aborted||performance.now()>=finishBy||(!previous?.hold&&!canStart()))return finish(stopped())
+    if(execution.aborted||performance.now()>=finishBy||(!previous&&!canStart()))return finish(stopped())
     return finish(phase==="input"?"input-uncertain":phase+"-error")
   }
 }

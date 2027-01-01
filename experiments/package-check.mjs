@@ -28,7 +28,7 @@ try{
   run(candidate,"tar",["-xf",join(work,pkg.filename),"--strip-components=1"])
   copyFileSync(join(root,"package-lock.json"),join(candidate,"package-lock.json"))
   const expected=JSON.parse(readFileSync(join(root,"package.json"),"utf8")).version
-  assert.match(expected,/^0[.]3[.]0(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?$/)
+  assert.match(expected,/^0[.]3[.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?$/)
   assert.equal(pkg.version,expected)
   assert.equal(JSON.parse(readFileSync(join(candidate,"package.json"),"utf8")).version,expected)
   assert.ok(pkg.files.every(f=>!/^experiments\/(?:road-replay|table-transfer)\//.test(f.path)))

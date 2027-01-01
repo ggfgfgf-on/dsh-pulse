@@ -110,7 +110,7 @@ sealed partial class FlowDesk {
                 string provenance=inherited.Length==0?"继承数值：无":(i==0?"来自原检查点：":"来自第 "+i+" 段 / 窗口 "+job.Windows[i-1].Slot+"：")+String.Join("、",inherited);
                 summary.Text=slot.Slot+"："+slot.App.RelationLabel()+nl+"模型说明："+job.Title+nl+nl+
                     provenance+nl+(m.RouteInfo.Length==0?"":"按当前画面选择，每个分支最多一次："+m.RouteInfo+nl)+
-                    (job.Cadence==null?"采样间隔至少 "+m.Tick+" 毫秒":job.Cadence)+nl+(m.LinkLabel==null?"":"交接复读："+m.LinkLabel+nl)+m.CaptureLabel+nl+m.StrategyLabel+nl+(m.PairWindow==0?"":"信号对齐："+m.FirstSignal+" / "+m.SecondSignal+" ≤ "+m.PairWindow+" 毫秒"+nl)+"本段 "+(m.Millis/1000.0)+" 秒 · "+(m.Limit==0?"仅观察":"最多 "+m.Limit+" 次")+nl+
+                    (job.Cadence==null?"采样间隔至少 "+m.Tick+" 毫秒":job.Cadence)+nl+(m.LinkLabel==null?"":"交接复读："+m.LinkLabel+nl)+m.CaptureLabel+nl+m.StrategyLabel+nl+(m.PairWindow==0?"":"信号对齐："+m.FirstSignal+" / "+m.SecondSignal+" ≤ "+m.PairWindow+" 毫秒"+nl)+"本段上限 "+(m.ApprovedMillis/1000.0)+" 秒"+(m.Limit>0?"（前 "+(m.Millis/1000.0)+" 秒可新发）":"")+" · "+(m.Limit==0?"仅观察":"最多 "+m.Limit+" 次")+nl+
                     (m.Limit>0?(m.RouteInfo.Length>0?"绿框 ▶ 固定区中心":"绿框 ▶ 输入范围（动态位置可能在框内任一点）")+nl+String.Join(nl,m.Rights)+nl+"黄虚框 ◇ 参照："+m.Anchor:"不发送键鼠操作")+nl+nl+
                     (m.EntryLabel==null?"":"开始前等待："+m.EntryLabel+nl)+(m.Veto.Length==0?"":"出现即停："+String.Join("、",m.Veto)+nl)+(m.Guard==null?"":"持续条件："+m.Guard+nl)+(m.FinishLabel==null?"":"结束条件："+m.FinishLabel+nl)+
                     "观察条件 · 青框或重叠区域"+nl+String.Join(nl,m.Sensors.Select(p=>p.Key+"："+p.Value))+nl+nl+
@@ -193,7 +193,7 @@ sealed partial class FlowDesk {
                                 if(!live())throw new OperationCanceledException();
                                 var now=stream.Review();m.ReviewLive(now,input);
                                 if(!live()||app.SignalTarget(now,input.Box)!=expected)throw new ProgramMachine.Fault("target-changed");
-                                app.ProgramInput(input,expected,()=>live()&&m.Elapsed<m.Millis,()=>{
+                                app.ProgramInput(input,expected,()=>live()&&m.InTime,()=>{
                                     if(sequence!=series.Sent+1||!live()||now.Age>190||WindowTag(app)!=window.Tag)throw new OperationCanceledException();
                                     mark();job.LastInputWindow=window.Slot;
                                 });
@@ -229,7 +229,7 @@ sealed partial class FlowDesk {
                 var m=batch.Parts[i];var w=job.Windows[i];
                 if(!live())return;
                 if(m.Decibels!=0&&(!Confirm("仅本段 · 应用声音","允许检测窗口 "+w.Slot+" 所属进程树的输出音量？",
-                    w.App.RelationLabel()+Environment.NewLine+"最长 "+(m.Millis/1000.0)+" 秒，阈值 "+m.Decibels+" dBFS。同一进程树其他标签页也可能触发。只检测音量边沿，不取麦克风。"+
+                    w.App.RelationLabel()+Environment.NewLine+"最长 "+(m.ApprovedMillis/1000.0)+" 秒，阈值 "+m.Decibels+" dBFS。同一进程树其他标签页也可能触发。只检测音量边沿，不取麦克风。"+
                     (m.Limit>0?"本段最多输入 "+m.Limit+" 次。":"本段只读。")+
                     (i==lastSound?Environment.NewLine+"同意后将启动整组："+job.RouteLabel+"。总上限 "+batch.Limit+" 次。可暂停，Esc 结束共享。":""),i==lastSound?"允许声音并启动整组":"允许本段声音")||!live()))return;
             }
@@ -253,7 +253,7 @@ sealed partial class FlowDesk {
                 if(!live())return;
                 emit(new{kind="flow-scene-program",lease,id=request,status="progress",report});
                 int seen=batch.Seen,sent=batch.Sent,frames=batch.Frames,stage=batch.Index+1;string slot=job.Windows[stage-1].Slot;
-                int left=Math.Max(0,batch.Current.Millis-batch.Current.Elapsed),available=Math.Max(0,batch.Current.Limit-batch.Current.Sent);
+                int left=Math.Max(0,batch.Current.ActiveMillis-batch.Current.Elapsed),available=Math.Max(0,batch.Current.Limit-batch.Current.Sent);
                 try{BeginInvoke(new Action(()=>{
                     if(!live()||!busy)return;programPart=stage;stageTimeLeft=left;stageInputsLeft=available;programCap=batch.Parts[stage-1].Limit;programSlot=slot;programSeen=seen;programSent=sent;programFrames=frames;
                     if(stage>spokenStage&&stage>1&&batch.Parts.All(p=>p.Decibels==0)){spokenStage=stage;SayProgram(scope,"已进入第 "+stage+" 段。");}
@@ -268,7 +268,7 @@ sealed partial class FlowDesk {
             monitor.Stop();monitor.Dispose();
             if(canvasReview==request){
                 if(started){
-                    stageTimeLeft=Math.Max(0,batch.Current.Millis-batch.Current.Elapsed);
+                    stageTimeLeft=Math.Max(0,batch.Current.ActiveMillis-batch.Current.Elapsed);
                     stageInputsLeft=Math.Max(0,batch.Current.Limit-batch.Current.Sent);
                     lastProgramInput=job.LastInputWindow;programReading=batch.Current.ObservationText;
                     programComparison=batch.Current.ComparisonText;programReason=batch.Current.Reason;programPart=batch.Index+1;programSeen=batch.Seen;programSent=batch.Sent;programFrames=batch.Frames;programSlot=job.Windows[batch.Index].Slot;}

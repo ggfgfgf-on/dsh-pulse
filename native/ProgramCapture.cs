@@ -57,7 +57,7 @@ sealed class ProgramCapture : IDisposable {
                 finally{machine.readerStartMs=ProgramMachine.ElapsedMs(FlashCamera.Clock()-begin);}
             }
             double started=FlashCamera.Clock();
-            int paint;var frame=reader.Read(Math.Min(cap,machine.Millis-machine.Elapsed),out paint);
+            int paint;var frame=reader.Read(Math.Min(cap,machine.ActiveMillis-machine.Elapsed),out paint);
             Check();machine.lastSurface="isolated";machine.lastPrintMs=ProgramMachine.ElapsedMs(paint/1000.0);
             lastTaken=FlashCamera.Clock();machine.readerTime.Note(ProgramMachine.ElapsedMs(lastTaken-started));
             machine.readerPaint.Note(paint);return frame;
@@ -84,7 +84,7 @@ sealed class ProgramCapture : IDisposable {
         app=window;machine=m;current=valid;machine.SourceName="print";
     }
     void Check(){
-        if(!current()||machine.Elapsed>=machine.Millis||stop.IsCancellationRequested)throw new OperationCanceledException();
+        if(!current()||!machine.InTime||stop.IsCancellationRequested)throw new OperationCanceledException();
     }
     void Retire(string reason){
         if(camera!=null){machine.Discarded+=camera.Skipped;camera.Dispose();camera=null;}
@@ -143,7 +143,7 @@ sealed class ProgramCapture : IDisposable {
         // Receipts, delayed frames, entry, finish and handoff start after the barrier.
         double earliest=machine.AllowAhead&&afterInput<0&&!machine.Pending&&machine.Purpose!="ack"&&machine.Frames>0
             ?Math.Max(requested-Math.Min(24,machine.Tick*2),lastTaken+machine.Tick):requested;
-        int remaining=Math.Min(machine.Millis-machine.Elapsed,machine.ReadRemaining);
+        int remaining=Math.Min(machine.ActiveMillis-machine.Elapsed,machine.ReadRemaining);
         if(remaining<=0)throw new ProgramMachine.Fault("gap");
         int wait=Math.Min(remaining,Math.Min(machine.Gap/2,compared?Math.Max(12,Math.Min(48,machine.Tick*2)):140));
         // Auto may need a fresh standard read (also mandatory on first use).

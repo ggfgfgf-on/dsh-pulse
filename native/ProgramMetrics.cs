@@ -215,6 +215,6 @@ sealed partial class ProgramMachine {
     object ExplainFailure(){
         if(Reason=="complete"||Reason=="running"||Reason=="ready")return null;
         return new{signal=failedProbe,frame=Frames,where=Location,attempted=Sent,feedback=Seen,
-            unresolved=Pending,lastInputFrame=lastActionFrame,remainingMs=Math.Max(0,Millis-Now)};
+            unresolved=Pending,lastInputFrame=lastActionFrame,remainingMs=Math.Max(0,ActiveMillis-Now)};
     }
 }

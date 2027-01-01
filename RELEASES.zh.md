@@ -1,22 +1,22 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.3.0 · Windows x64 正式版（构建 3）
+## Pulse 0.3.1 · Windows x64 正式版
 
-[下载修正版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64-r3.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64-r3.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/package-info-r3.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0)
+[下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.1/dsh-pulse-0.3.1-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.1/dsh-pulse-0.3.1-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.1/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.1)
 
-**构建 3 修正浏览器 SDK。** 在有效时间内触发的长按可按完整时长执行并回读；停止时同步抛错不再导致未处理的拒绝；丢帧重试遵守采样间隔。参见 [JavaScript 现场程序](GUIDE.zh.md#javascript-现场程序b143) 的时间和审核说明。
+**动作与等待分开计时。** 等待到期后不再触发新的输入。已派发的长按、组合键、拖动及普通点击可在事先核准的收尾时间内完成、释放并回读。按 Esc、撤权或目标失效时仍会停下。
 
-本包包含构建 2 的分镜命令修复。若已安装旧包，请按下方升级步骤切到新目录。请使用配套的 `-r3` 包、清单及预检工具。
+多段程序在上一段反馈与交接核对通过后再继续。升级前请先停止旧任务，保留旧目录，并参阅 [SDK 与程序时限](GUIDE.zh.md#javascript-现场程序b143)。
 
 本版内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。 可用 `/pulse story wide continuous` 连续记录所选窗口，分页回看，`/pulse story finish` 收尾。
 
-安装后用 `/pulse version` 核对 `0.3.0 · 构建 3`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+安装后用 `/pulse version` 核对 `0.3.1`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
 
-## 0.3.0 实测与边界
+## 0.3.1 实测与边界
 
-本版包含窗口连续分镜、本机条件执行、桌面权限设置和 JavaScript SDK。采用 [Pulse 许可 2.1](LICENSE)。从候选版升级请保留旧目录，核对未完成任务后再切换。
+本版延续 0.3.0 的分镜、桌面权限与 JavaScript SDK，采用 [Pulse 许可 2.1](LICENSE)。旧版请按下方步骤切换到新的独立目录。
 
-在 Windows 11 x64、DSH 0.3.0-rc.2 和 Node.js 24.19.0 下，已实测同机隔离安装、升级、重启、回退与恢复。两个工作区的同名技能各自保留，实际结果分别核对。具体范围见[验证说明](#验证范围)。
+Windows 测试覆盖触发末期的按住、组合键、拖动、普通点击、两段交接和撤销。原生测试用隔离的执行器与受控输入回执，不能替代具体应用或外部设备的现场验证。
 
 ## 本地 JavaScript SDK
 
@@ -28,7 +28,7 @@
 
 Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMODAL.zh.md)。RC1 包含这些改动。
 
-上一公开版：[0.3.0 RC2 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0-rc.2)。保留原解压目录和对应校验文件以便回退。
+上一正式版：[0.3.0 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.0)。请保留原解压目录和对应校验文件以便回退。
 
 [公开版本列表](https://github.com/ggfgfgf-on/dsh-pulse/releases) · [使用说明](GUIDE.zh.md) · [功能进度](PROGRESS.zh.md) · [白皮书](WHITEPAPER.zh.md)
 
@@ -47,12 +47,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.0/dsh-pulse-0.3.0-windows-x64-r3.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.1/dsh-pulse-0.3.1-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.3.0 · 构建 3`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.3.1`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-windows-x64-r3.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.1-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -63,11 +63,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.3.0-windows-x64-r3.zi
 
 ## 可选的部署预检
 
-批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info-r3.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.3.0-r3`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
+批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.3.1`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.3.0-windows-x64-r3.zip'
+$zip = '.\downloads\dsh-pulse-0.3.1-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录
