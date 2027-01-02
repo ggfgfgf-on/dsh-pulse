@@ -79,7 +79,11 @@ if __name__=="__main__":
     args=json.loads(sys.stdin.buffer.readline(512));visual=args.get("visual") is True
     duration=args.get("seconds",4)
     recover=visual and args.get("recover") is True
-    if type(duration) is not int or not 4<=duration<=(300 if recover else 60) or (not visual and duration!=4):raise ValueError("duration")
+    span=args.get("segmentSeconds")
+    if span is not None and (not visual or type(span) is not int or not 4<=span<=300):raise ValueError("segment")
+    limit=86400 if span is not None else 300 if recover else 60
+    if type(duration) is not int or not 4<=duration<=limit or (not visual and duration!=4):raise ValueError("duration")
+    if span is not None and span>duration:raise ValueError("segment")
     if visual:
         if args["uia"]:raise ValueError("mode")
         if recover:

@@ -1,6 +1,12 @@
 # Third-party notices
 
-These license texts cover dependencies only. They do not license Pulse itself. The source repository uses the npm lockfile. The Windows ZIP includes these packages and their license files.
+These notices concern dependencies and attributed third-party data. They do not license Pulse itself. The source repository uses the npm lockfile. The Windows ZIP includes these packages and their license files.
+
+## Open Images
+
+The independently trained verifier uses crops from the [Open Images dataset](https://storage.googleapis.com/openimages/web/factsfigures_v7.html). Google LLC provides the bounding-box annotations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the selected photographs are listed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [Per-image attribution](experiments/research/real-objects.json) includes the credited creator, title, original landing page, license and selected box. These terms govern the third-party materials independently of the Pulse software license.
+
+We selected one annotated object per photograph, normalized the crop to 64×48, and used transformed views for training and evaluation. The software package includes numerical parameters and attribution, not the source photographs or the crop cache. Original images and annotations remain the work of their respective authors. No endorsement is implied.
 
 ## Desktop settings schema
 

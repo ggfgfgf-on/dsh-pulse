@@ -177,5 +177,29 @@ class AppearanceRecovery(unittest.TestCase):
         self.assertLess(float(x@y),.95)
 
 
+    def test_renewal_requires_changing_verified_frames_and_never_writes_the_gallery(self):
+        bank=Reidentify(self.card(),(20,50,86,98))
+        for i in range(12):bank.step(self.card(),(20,50,86,98),"candidate",i*80)
+        before=tuple(bank.gallery);primary=bank.seen
+        # Simulate timestamps, not a real-time endurance run.
+        for i in range(12,220):
+            result=bank.step(self.card("same",120+i%8),None,"lost",i*80)
+        self.assertIsNotNone(result);self.assertGreater(bank.evidence.renewals,0)
+        self.assertEqual(bank.seen,primary);self.assertEqual(tuple(bank.gallery),before)
+        self.assertIsNone(bank.step(self.card("same",124),None,"absent",220*80))
+        self.assertIsNone(bank.pending);self.assertFalse(bank.active)
+        for i in range(221,410):result=bank.step(self.card("empty"),None,"lost",i*80)
+        self.assertIsNone(result);self.assertFalse(bank.gallery);self.assertIsNone(bank.evidence.until)
+
+    def test_independent_absence_check_prevents_self_confirming_identity(self):
+        from independent import Evidence
+        patch=self.card()[50:98,20:86];ev=Evidence(patch);ev.until=15000
+        candidate=self.card("insert")[50:98,20:86]
+        for n in range(12):
+            self.assertFalse(ev.check(candidate,(10,10,76,58),ev.pin,14000+n*80,True))
+        self.assertEqual(ev.renewals,0);self.assertEqual(ev.until,15000)
+        self.assertFalse(ev.primary(255-patch,(10,10,76,58)))
+
+
 if __name__=="__main__":
     cv2.setNumThreads(1);unittest.main()

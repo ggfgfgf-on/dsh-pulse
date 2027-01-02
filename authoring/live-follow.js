@@ -1,5 +1,6 @@
 import {InstanceCheck} from "./identity-memory.js"
-import {SceneMemory,maxSceneSeconds,maxSceneFrames} from "./visual-scene.js"
+import {SceneMemory,maxSceneSeconds} from "./visual-scene.js"
+import {followIntervals,maxFollowFrames,nextInterval} from "./follow-intervals.js"
 import {SceneRecords} from "./scene-records.js"
 import {eventText,recentEvent} from "./time-events.js"
 import {randomUUID} from "node:crypto"
@@ -20,7 +21,7 @@ const viewScript=fileURLToPath(new URL("../visual/view_bank.py",import.meta.url)
 const sceneScript=fileURLToPath(new URL("../visual/scene_bank.py",import.meta.url))
 const pos=z.number().int().min(0).max(1000)
 const rect=z.tuple([pos,pos,pos,pos]).refine(([l,t,r,b])=>l<r&&t<b)
-const frame=z.object({ordinal:z.number().int().min(1).max(maxSceneFrames),acquired:z.number().finite(),ready:z.number().finite(),sent:z.number().finite(),
+const frame=z.object({ordinal:z.number().int().min(1).max(maxFollowFrames),acquired:z.number().finite(),ready:z.number().finite(),sent:z.number().finite(),
   width:z.number().int().min(20).max(640),height:z.number().int().min(20).max(400),
   jpeg:z.string().startsWith("/9j/").max(900000),state:z.enum(["same","visual"]),box:rect.nullable()})
 const pacing=z.strictObject({rate:z.union([z.literal(15),z.literal(30),z.literal(60)]),reason:z.enum(["motion","settle","idle","search","load"])})
@@ -29,7 +30,8 @@ const nativeResult=z.strictObject({kind:z.literal("follow-colors"),id:z.number()
   policy:pacing.optional(),
   acquired:z.number().finite(),ready:z.number().finite(),sent:z.number().finite(),result:findDecision})
 const decision=z.strictObject({status:z.enum(["stopped","resumed","suspended","following","searching","candidate"]),reason:z.string().max(36),
-  region:rect.nullable(),segment:z.number().int().min(1).max(maxSceneFrames),switches:z.number().int().min(0).max(720).optional(),scale:z.enum(["small","full"]).nullable()})
+  region:rect.nullable(),segment:z.number().int().min(1).max(maxFollowFrames),switches:z.number().int().min(0).max(maxFollowFrames).optional(),renewals:z.number().int().nonnegative().max(maxFollowFrames).optional(),
+  rejected:z.number().int().nonnegative().max(maxFollowFrames).optional(),scale:z.enum(["small","full"]).nullable()})
 const viewResult=decision.extend({view:z.number().int().min(1).max(3).nullable(),angle:z.number().int().min(-30).max(30).nullable(),
   ratio:z.number().min(.7).max(1.4).nullable(),updates:z.number().int().min(0).max(144)})
 const guidance={trackEdge:"目标触边，请移回画面后再开始",trackMarkers:"窗口没有完整的匹配记录，或标记未能对应首帧。请核对记录协议，未自动改为纯视觉",binding:"控件或业务标记已变",unbound:"首帧选区未对应唯一记录控件",provider:"窗口缺少完整的 UIA 记录或读取失败",
@@ -56,6 +58,7 @@ const guidance={trackEdge:"目标触边，请移回画面后再开始",trackMark
   flat:"纹理不足，继续查找", "weak-search":"与参考外观不够一致，继续重找",
   triple:"连续三帧重新确认中，当前不报位置",candidateOnly:"外观候选，未确认身份",
   reappeared:"发现相似图案，另起候选段",confirming:"发现相似图案，等待第二帧",uncertain:"纹理不确定，暂停位置",
+  unverified:"原对象证据不足，撤框复核",
   protocol:"帧顺序或格式无效",obscured:"画面不清，暂停给出位置",match:"正在跟随",end:"本段结束","new-segment":"已重新对应，开始新段"}
 const text=why=>Object.hasOwn(guidance,why)?guidance[why]:"证据不足"
 const evidenceNames={edge:"目标触边",observed:"可见",reappeared:"重现候选","motion-change":"轨迹变化",recheck:"复核中",
@@ -288,6 +291,7 @@ export class LiveFollow {
       return
     }
     if(t.pending){t.skipped++;return}
+    if(!nextInterval(t,at))return this.finish(t,"gap")
     t.pending={acquired:f.acquired,ready:f.ready,ordinal:f.ordinal,at,box:f.box}
     const seed=t.seed;t.seed=null
     const gap=t.viewCount&&(t.viewBroken||f.ordinal!==(t.viewOrdinal??0)+1)
@@ -378,7 +382,7 @@ export class LiveFollow {
     if(!this.valid(t)||t.done)return
     if(t.hz)return this.finish(t,"protocol")
     if(!t.sent&&line==="ready"){
-      t.sent=true;this.session.app.send({kind:"follow-start",find:!!t.terms,id:t.id,source:t.source,region:t.region,uia:t.uia,birth:t.birth,visual:t.visual,seconds:t.seconds,...(t.recover?{recover:true}:{}),...(t.scene?{scene:true}:{}),...(t.scene&&t.reader?{records:true}:{}),...(t.even?{even:true}:{}),...(t.pickId?{pickId:t.pickId}:{})});return
+      t.sent=true;this.session.app.send({kind:"follow-start",find:!!t.terms,id:t.id,source:t.source,region:t.region,uia:t.uia,birth:t.birth,visual:t.visual,seconds:t.seconds,...(t.intervals?{segmentSeconds:t.intervals.span}:{}),...(t.recover?{recover:true}:{}),...(t.scene?{scene:true}:{}),...(t.scene&&t.reader?{records:true}:{}),...(t.even?{even:true}:{}),...(t.pickId?{pickId:t.pickId}:{})});return
     }
     const pending=t.pending;t.pending=null
     if(t.origin===undefined||now()-t.origin>=t.duration)return this.finish(t,"end")
@@ -400,6 +404,9 @@ export class LiveFollow {
     if(t.visual)t.switches=data.switches??0
     if(t.visual&&!t.viewCount&&!t.terms){
       const meters=t.observation??={visible:0,withheld:0,breaks:0,reacquired:0,lastRecoveryMs:null,reasons:{}}
+      if(t.intervals)t.intervals[data.region?"visible":"withheld"]++
+      if(data.renewals!==undefined)meters.renewals=data.renewals
+      if(data.rejected!==undefined)meters.rejected=data.rejected
       if(data.region){
         meters.visible++
         if(t.lostAt!==undefined&&data.segment>t.lastSegment){
@@ -535,7 +542,8 @@ export class LiveFollow {
       throw Error("没有有效的同窗外观记录。请先用 /pulse follow find 查找色形目标，正常结束后 60 秒内复查。")
     const memory=find?.again?prior.memo:null
     const terms=find?.again?prior.terms:find?.terms
-    const match=/^follow(?: (uia|visual|recover))?(?: ([0-9]{1,4},[0-9]{1,4},[0-9]{1,4},[0-9]{1,4}))?(?: seconds=([1-9][0-9]{0,2}))?$/.exec(raw)
+    const match=/^follow(?: (uia|visual|recover))?(?: ([0-9]{1,4},[0-9]{1,4},[0-9]{1,4},[0-9]{1,4}))?(?: seconds=([1-9][0-9]{0,4}))?(?: segment=([1-9][0-9]{0,2}))?$/.exec(raw)
+    const intervals=followIntervals(match)
     const recover=match?.[1]==="recover",visual=!!find||recover||match?.[1]==="visual",seconds=find?.seconds??Number(match?.[3]??(visual?12:4))
     const picked=this.selection
     const region=find?[0,0,1000,1000]:match?.[2]?.split(",").map(Number)??(visual&&picked?.id===this.session.bus.epoch&&picked.expires>now()?picked.region:null)
@@ -544,13 +552,13 @@ export class LiveFollow {
     if(find&&!this.session.bus.binding)throw Error("请先选窗并点「仅预览所选窗口」，然后再按描述查找。")
     if(visual&&!this.session.bus.binding)throw Error("请先选窗并点「仅预览所选窗口」，再在预览图拖框。")
     if(visual&&!region)throw Error("请在所选窗口的预览图上拖框，20 秒内再输入 /pulse follow visual，或追加左,上,右,下千分坐标。")
-    if((!find&&!match)||!area.success||(!visual&&match?.[3])||!Number.isInteger(seconds)||seconds<4||seconds>(find?.extended?maximumTrackSeconds:recover||views&&pin.objects?maxSceneSeconds:60))throw Error("用法：/pulse follow [uia] 左,上,右,下，或 /pulse follow visual [左,上,右,下] [seconds=4–60]。/pulse follow recover [左,上,右,下] [seconds=4–300] 只报告外观候选。客户区千分坐标，例：/pulse follow visual 130,333,280,555。")
+    if((!find&&!match)||!area.success||(!visual&&(match?.[3]||match?.[4]))||!Number.isInteger(seconds)||seconds<4||!intervals&&seconds>(find?.extended?maximumTrackSeconds:recover||views&&pin.objects?maxSceneSeconds:60))throw Error("用法：/pulse follow [uia] 左,上,右,下，或 /pulse follow visual [左,上,右,下] [seconds=4–86400] [segment=4–300]。/pulse follow recover [左,上,右,下] [seconds=4–86400] [segment=4–300] 只报告外观候选。客户区千分坐标，例：/pulse follow visual 130,333,280,555。")
     const {bus,life,app}=this.session
     if(!app||!bus.binding||life.signal.aborted)throw Error("请先在采样面板选窗并点「仅预览所选窗口」。")
     if(this.current&&!this.current.done)throw Error("正在观察。请待本段结束，或先 /pulse stop。")
     const even=!!(pin?.objects&&pin.even)
     this.drop(even);this.lastSummary=null;signal.throwIfAborted()
-    const t=this.current={recover,...bus.binding,id:bus.epoch,source:randomUUID(),requestAt:now(),hz:find?.hz,flash:find?.flash,area:find?.area,appearances:0,conflicts:0,adaptive:!!find?.adaptive,region:area.data,terms,again:!!memory,phrase:terms?.find(q=>q.text)?.text,pickId:!find&&visual&&!match[2]?picked.pickId:null,uia:match?.[1]==="uia",visual,seconds,duration:1000*seconds,limit:(find?.flash?(["event","direct","rapid"].includes(find.flash)?120:60):find?.hz??12)*seconds,last:-1,newest:-1,
+    const t=this.current={recover,intervals,...bus.binding,id:bus.epoch,source:randomUUID(),requestAt:now(),hz:find?.hz,flash:find?.flash,area:find?.area,appearances:0,conflicts:0,adaptive:!!find?.adaptive,region:area.data,terms,again:!!memory,phrase:terms?.find(q=>q.text)?.text,pickId:!find&&visual&&!match[2]?picked.pickId:null,uia:match?.[1]==="uia",visual,seconds,duration:1000*seconds,limit:(find?.flash?(["event","direct","rapid"].includes(find.flash)?120:60):find?.hz??12)*seconds,last:-1,newest:-1,
       extended:!!find?.extended,marked:!!find?.marked,tracker:find?.extended?new RecoveryTracks(find.count,{marked:!!find.marked,auto:!!find.auto}):find?.count?new VisualTracks(find.count):null,switchCount:0,limited:0,counts:{15:0,30:0,60:0},
       started:Promise.withResolvers(),received:0,skipped:0,processed:0,segments:0,paused:0}
     if(views){
@@ -580,6 +588,7 @@ export class LiveFollow {
         reader.lifetime.addEventListener("abort",t.onReader,{once:true})
       }
       if(!t.root||!this.valid(t))throw Error("窗口或工作区已改变。")
+      t.scopeAt=now()
       if(memory&&(t.root!==prior.root||now()>=prior.recallUntil))throw Error("上次查找已失效，请重新描述目标。")
       if(t.phrase){
         t.ocrLife=new AbortController()
@@ -610,7 +619,7 @@ export class LiveFollow {
         p.on("error",failed);p.stdin.on("error",failed);p.stderr.resume()
         const output=createInterface({input:p.stdout,crlfDelay:Infinity});output.on("line",l=>this.accept(t,l))
         p.once("close",()=>{output.close();failed();this.children.delete(closed.promise);closed.resolve()})
-        const request=t.scene?{views,seconds,groups:pin.objects.map(o=>o.views.length)}:views?{views,seconds}:terms?{queries:terms.map(q=>q.text?{glyph:true}:q),previous:memory}:{region:t.region,uia:t.uia,visual,seconds,...(recover?{recover:true}:{})}
+        const request=t.scene?{views,seconds,groups:pin.objects.map(o=>o.views.length)}:views?{views,seconds}:terms?{queries:terms.map(q=>q.text?{glyph:true}:q),previous:memory}:{region:t.region,uia:t.uia,visual,seconds,...(intervals?{segmentSeconds:intervals.span}:{}),...(recover?{recover:true}:{})}
         p.stdin.write(JSON.stringify(request)+"\n")
       }
       await t.started.promise;signal.throwIfAborted()
@@ -625,15 +634,16 @@ export class LiveFollow {
       if(t.tracker)return `首帧已编号：${terms.length} 个，${seconds} 秒，${t.hz} 档。按首帧从左到右编号。虚线为重现候选，合并或不确定时不报位置。仅看外观，不能证明身份。Esc 或 /pulse stop 停止。`
       if(t.hz)return `快速查找已开始：${terms.length} 个目标，${seconds} 秒，上限 ${t.hz} 帧/秒，仅看外观，不读 UIA。快速模式不能用 again 续查，虚线为未确认候选。面板 Esc 或 /pulse stop 停止，/pulse stats 查实际反馈。`
       if(terms)return `开始 ${seconds} 秒纯视觉${memory?"复查":"查找"}，${terms.length===1?"编号 1":`按描述顺序编号 1–${terms.length}`}，不查 UIA。${t.phrase?"用本机 OCR 定位文字，随后只跟踪字形。":""}失联撤框，金色虚线是未核实身份的外观候选。Esc 或 /pulse stop 停止，pulse_follow 只读。`
-      if(recover)return `已开始 ${seconds} 秒外观重找。三帧确认，失配时撤框，重现另计新段。不能识别身份或点击。Esc 或 /pulse stop 停止。`
-      return `开始 ${seconds} 秒只读跟随，客户区选框 ${t.region.join(",")}。${visual?"只看画面，不查 UIA；失联时可重找相似图案并另起候选段，不能证明身份":t.uia?"按同窗 UIA 记录与外观复核，遮挡后仅在两者一致时另开新段":"仅按外观，失联后停止"}。面板内 Esc 或 /pulse stop 停止。模型可用 pulse_follow 查询候选或结束原因，不发送画面或控件内容。结束后约 60 秒内可查摘要，不能获取旧位置。`
+      const chunk=intervals?.total>1?`每 ${intervals.span} 秒同窗续接，共 ${intervals.total} 段。` : ""
+      if(recover)return `已开始 ${seconds} 秒外观重找。${chunk}多帧确认，失配时撤框，重现另计新段。不能识别身份或点击。Esc 或 /pulse stop 停止。`
+      return `开始 ${seconds} 秒只读跟随。${chunk}客户区选框 ${t.region.join(",")}。${visual?"只看画面，不查 UIA；失联时可重找相似图案并另起候选段，不能证明身份":t.uia?"按同窗 UIA 记录与外观复核，遮挡后仅在两者一致时另开新段":"仅按外观，失联后停止"}。面板内 Esc 或 /pulse stop 停止。模型可用 pulse_follow 查询候选或结束原因，不发送画面或控件内容。结束后约 60 秒内可查摘要，不能获取旧位置。`
     }catch(e){abort();throw e}finally{signal.removeEventListener("abort",abort)}
   }
   async checkScope(t){
     if(!this.valid(t)||!t.root)return false
     const root=await this.scope().catch(()=>null)
     if(this.current!==t)return false
-    if(this.valid(t)&&t.root===root)return true
+    if(this.valid(t)&&t.root===root){t.scopeAt=now();return true}
     this.finish(t,"scope");this.drop();return false
   }
   finalSummary(){
@@ -668,6 +678,7 @@ export class LiveFollow {
     return {status,reason:t.done?t.reason:valid?data.reason:status,uia:t.uia||!!t.marked,ageMs:valid?Math.round(age):null,
       ...(t.visual?{mode:t.recover?"recover":t.scene?"scene":t.viewCount?"views":t.tracker?"tracks":t.hz?"fast":t.terms?"find":"visual",limitSeconds:t.seconds,scale:valid?data.scale??null:null,switches:t.switches??0,elapsedMs:t.elapsedMs??null,endedBy:t.endedBy??null,appearanceOnly:!t.marked}:{}),
       ...(t.observation?{observation:structuredClone(t.observation)}:{}),
+      ...(t.intervals?{intervals:structuredClone(t.intervals)}:{}),
       ...(t.scene?{scene:{...t.scene.describe(valid?data:null),...(t.records?{records:t.records.report(valid?data.recordState:null)}:{})},...(t.even?{scenePace:"even",preheated:!!t.primed}:{})}:{}),
       ...(t.viewCount&&!t.scene?{appearance:{count:t.viewCount,reported:t.reported,ambiguous:t.twins,updates:t.adjusted,
         view:valid?data.view:null,angle:valid?data.angle:null,ratio:valid?data.ratio:null}}:{}),
@@ -718,6 +729,10 @@ export class LiveFollow {
       return [`多对象 · ${visible} · ${t.processed} 帧`,...periods,...(t.records?[`记录相符 ${t.records.counts.matched} 帧 · 证据不足 ${t.records.counts.missing} · 歧义 ${t.records.counts.ambiguous} · 过期 ${t.records.counts.stale} · 变更 ${t.records.counts.changed}`]:[]),...info.history.map((q,i)=>`${q.name}：有框 ${t.tracks?.[i]?.visible??0}，局部 ${q.partial}，竞争 ${q.conflicts}，换外观 ${q.changes}`),...info.advice,`事件提醒 ${info.time.history.alerts} 次 · 近期 ${recent||"暂无"}`].join("\n")
     }
     if(t.viewCount)return `外观视图 ${t.viewCount} 个 · ${t.done?endReason(t):why?text(why):t.latest?.acquired!==t.newest?"等待新帧":t.latest?.region?"外观候选，身份未知":"暂不报位置"} · ${t.processed} 帧 · 给框 ${t.reported} 次 · 竞争 ${t.twins} 次 · 临时校准 ${t.adjusted} 次`
+    if(!t.done&&t.intervals?.total>1){
+      const h=t.intervals
+      return `实时跟随 · 第 ${h.index}/${h.total} 个观察时段 · 本段有框 ${h.visible} 帧，撤框 ${h.withheld} 帧 · ${why?text(why):!t.latest||t.latest.acquired<t.newest?"等待新画面":text(t.latest.reason)}`
+    }
     if(!why&&t.visual&&t.latest&&t.latest.acquired<t.newest)return "实时跟随 · 正在核对新画面，暂无位置"
     if(t.terms)return `视觉查找 · ${why?text(why):t.caption??(t.phrase?"正在读文字":"等待首帧")} · ${t.processed} 帧${t.done&&t.memo&&t.recallUntil>now()?` · ${Math.ceil((t.recallUntil-now())/1000)} 秒内可用 /pulse follow again 复查`:""}`
     if(!why&&t.visual&&t.latest?.status==="searching")return `实时跟随 · ${text(t.latest.reason)}，暂无位置`
@@ -728,7 +743,7 @@ export class LiveFollow {
 }
 
 export function followTool(find){
-  return {name:"pulse_follow",description:"Read a user-started observation. /pulse flash 红色圆形 reports historical appearances only; /pulse react reports counts only. source=direct or rapid supports an optional area in client thousandths. No capture, app writes or click permission. /pulse follow find 蓝色方块、红色圆形 [seconds=N] shows up to 8 numbered targets; only active targets have positions. Same hue: /pulse follow tracks 红色方块 count=2 (2..8); recover [uia|auto] before fps/seconds extends to 1800 s; auto may reseed lost slots as a new generation after 5 disjoint frames and 100 ms; uia requires native record markers, no fallback. User follow regroup [1,2] relabels all or only withheld slots. Labels are generation:slot. follow review [slot=N] reports history. relativeMotion is same-frame only; tracking.relations/events/windows are historical; motion is measured on accepted consecutive observations only, no forecast boxes, identity or actions. Optional /pulse follow fast with distinct colors, fps=auto for 15/30/60 target rates: stats report actual feedbackHz, no identity or actions. User /pulse follow scene A=key,alternate B=key [records=NAME] [pace=even] [seconds=4..300] associates 2 to 8 objects; targets and scene.relations need fresh same-frame evidence. scene.time.current needs fresh evidence. scene.time.history includes at most 64 historical changes and alerts. scene.history, scene.windows (30s frame counts for durations over 60s) and advice are historical. Optional scene.records reports per-frame corroboration, never authorization. Saved views: /pulse follow views key[,key] after preview; only appearance candidates. Visual (no UIA): drag on preview, /pulse follow visual [seconds=4..60]. A reappearance is a new candidate. Optional /pulse follow recover [seconds=4..300] requires three matches. Strict: /pulse follow [uia] left,top,right,bottom (0..1000).",
+  return {name:"pulse_follow",description:"Read a user-started observation. /pulse flash 红色圆形 reports historical appearances only; /pulse react reports counts only. source=direct or rapid supports an optional area in client thousandths. No capture, app writes or click permission. /pulse follow find 蓝色方块、红色圆形 [seconds=N] shows up to 8 numbered targets; only active targets have positions. Same hue: /pulse follow tracks 红色方块 count=2 (2..8); recover [uia|auto] before fps/seconds extends to 1800 s; auto may reseed lost slots as a new generation after 5 disjoint frames and 100 ms; uia requires native record markers, no fallback. User follow regroup [1,2] relabels all or only withheld slots. Labels are generation:slot. follow review [slot=N] reports history. relativeMotion is same-frame only; tracking.relations/events/windows are historical; motion is measured on accepted consecutive observations only, no forecast boxes, identity or actions. Optional /pulse follow fast with distinct colors, fps=auto for 15/30/60 target rates: stats report actual feedbackHz, no identity or actions. User /pulse follow scene A=key,alternate B=key [records=NAME] [pace=even] [seconds=4..300] associates 2 to 8 objects; targets and scene.relations need fresh same-frame evidence. scene.time.current needs fresh evidence. scene.time.history includes at most 64 historical changes and alerts. scene.history, scene.windows (30s frame counts for durations over 60s) and advice are historical. Optional scene.records reports per-frame corroboration, never authorization. Saved views: /pulse follow views key[,key] after preview; only appearance candidates. Visual (no UIA): drag on preview, /pulse follow visual [seconds=4..86400] [segment=4..300]. A reappearance is a new candidate. Optional /pulse follow recover [seconds=4..86400] [segment=4..300] requires multiple frames. Interval counters are historical and never extend total time. Strict: /pulse follow [uia] left,top,right,bottom (0..1000).",
     parameters:{type:"object",additionalProperties:false,properties:{}},output:{schema:{type:"object"},render:(_,v)=>[{type:"text",text:JSON.stringify(v)}]},
     async execute(input,{agent,signal}){
       if(!input||Array.isArray(input)||typeof input!=="object"||Object.keys(input).length)throw Error("只能读取现有跟随，不能从模型发起或更改选窗。")

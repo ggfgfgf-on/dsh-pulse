@@ -33,6 +33,7 @@ def observe(folder,mode,hz):
     tracker=(PixelFollow if mode=="visual" else Recovery)([round(x*1000/d) for x,d in zip(SEED,DIMS)])
     n=COUNT if hz==FPS else hz*(60 if mode=="visual" else 300)
     records=[];stopped=False
+    diagnostics={"renewals":0,"rejected":0,"renewedAt":[]}
     with verified(folder/"color.zip",FRAMES) as archive:
         for sample in range(n):
             index=1+sample*FPS//hz
@@ -41,10 +42,12 @@ def observe(folder,mode,hz):
             frame=cv2.imdecode(np.frombuffer(raw,np.uint8),cv2.IMREAD_COLOR)
             if frame is None or frame.shape!=(HEIGHT,WIDTH,3):raise ValueError("geometry")
             result=tracker.step(frame,(index-1)*1000/FPS)
+            if result.get("renewals",0)>diagnostics["renewals"]:diagnostics["renewedAt"].append(index)
+            for key in ("renewals","rejected"):diagnostics[key]=result.get(key,diagnostics[key])
             box=result["region"];stopped=result["status"]=="stopped"
             region=None if box is None else tuple(round(k*d/1000) for k,d in zip(box,DIMS))
             records.append((index,result["status"]+":"+result["reason"],region))
-    return records
+    return records,diagnostics
 
 def iou(a,b):
     x,y,r,t=a;l,u,v,w=b
@@ -83,5 +86,5 @@ if __name__=="__main__":
     args=parser.parse_args()
     paths=["visual","recover"] if args.mode=="both" else [args.mode]
     observations={m:observe(args.folder,m,args.hz) for m in paths}
-    for name,records in observations.items():
-        print(json.dumps(dict(mode=name,hz=args.hz,**score(args.folder,records))),flush=True)
+    for name,(records,diagnostics) in observations.items():
+        print(json.dumps(dict(mode=name,hz=args.hz,**score(args.folder,records),**diagnostics)),flush=True)

@@ -294,7 +294,11 @@ sealed partial class Studio {
             if(sustained&&(!visual||scene||recover||!packet.ContainsKey("tracks")||!true.Equals(packet["tracks"])||!packet.ContainsKey("hz")||paired)){
                 Send(new{kind="follow-error",id,source,reason="protocol"});return;
             }
-            if(seconds<4||seconds>(sustained?1800:(scene||recover)?300:60)||visual&&paired||
+            bool single=visual&&!paired&&!sustained&&!scene&&(!packet.ContainsKey("find")||!true.Equals(packet["find"]))&&!packet.ContainsKey("hz");
+            bool sliced=packet.ContainsKey("segmentSeconds");
+            int segment=sliced?Convert.ToInt32(packet["segmentSeconds"]):0;
+            if(sliced&&(!single||segment<4||segment>300||segment>seconds)||
+            seconds<4||seconds>(sliced?86400:sustained?1800:(scene||recover)?300:60)||visual&&paired||
                 recover&&(!visual||scene||true.Equals(packet["find"])||packet.ContainsKey("hz"))||
                 scene&&(!visual||alarm==null||!packet.ContainsKey("find")||!true.Equals(packet["find"])||packet.ContainsKey("pickId")||packet.ContainsKey("hz"))){
                 Send(new{kind="follow-error",id,source,reason="protocol"});return;

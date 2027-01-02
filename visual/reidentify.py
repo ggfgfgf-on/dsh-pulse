@@ -3,6 +3,7 @@ from collections import deque
 import cv2
 import numpy as np
 from appearance import encoder
+from independent import Evidence, verifier
 
 
 def gray(image):
@@ -82,6 +83,7 @@ class View:
     def __init__(self,crop,feature):
         self.feature=feature
         self.palette=Palette(crop)
+        self.independent=verifier().encode([crop])[0]
         self.luma=gray(crop).copy()
         self.swatch=cv2.resize(crop,(6,5),interpolation=cv2.INTER_AREA)
         self.templates=[]
@@ -93,11 +95,12 @@ class View:
 
 
 class Reidentify:
-    """Read only trusted primary tracks. A retrieved view never seeds its own successor."""
+    """Only primary observations teach the gallery; independent checks can extend its life."""
     def __init__(self,frame,seed):
         initial=sample(frame,seed)
         self.net=encoder()
         self.pin=View(initial,self.net.encode([initial])[0])
+        self.evidence=Evidence(initial)
         self.gallery=deque(maxlen=2)
         self.observed=0;self.missing=0
         self.seen=None
@@ -170,20 +173,28 @@ class Reidentify:
 
     def step(self,frame,primary,reason,stamp):
         self.contested=False
+        ev=self.evidence
         if primary is not None:
+            ev.reset_run();ev.until=stamp+15000
             self.missing=0;self.pending=None;self.active=False
             self.observed+=1
             self.seen=stamp
             if self.observed>=6 and self.observed%6==0:self.remember(frame,primary)
             return None
         self.observed=0;self.missing+=1
-        if self.seen is not None and stamp-self.seen>15000:
-            self.gallery.clear();self.seen=None
-        if self.seen is None or stamp-self.seen<2000 or reason=="confirming":
-            self.pending=None;self.active=False;return None
+        if ev.until is not None and stamp>ev.until:
+            ev.until=None;ev.reset_run();self.gallery.clear();self.seen=None
+        if self.seen is None or stamp-self.seen<2000 or reason in ("confirming","absent"):
+            ev.reset_run();self.pending=None;self.active=False;return None
         image=gray(frame)
         if self.pending is not None:
             found=self.follow(frame,image)
+            if found is None:ev.reset_run()
+            else:
+                box,ref,_,_=self.pending
+                if not ev.check(sample(frame,box),box,ref.independent,stamp,stamp-self.seen>15000):
+                    # Weak evidence may be observed again but cannot vote for renewal.
+                    found=None
             self.active=found is not None
             return found
         if self.missing<6 or self.missing%4!=2:return None

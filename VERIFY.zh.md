@@ -190,9 +190,26 @@ Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序�
 
 ## 正式版验收范围
 
-[0.5.0 发布说明](RELEASES.zh.md#050-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
+[0.6.0 发布说明](RELEASES.zh.md#060-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
 
 在 Windows 包目录运行 `node --test test/sdk.test.js test/action-window.test.js test/page-lifecycle.test.js test/story-overview.test.js test/story.test.js`。SDK 测试包含永不返回的驱动、迟到回包、跨绑定核对、暂停与撤权、独立读回超时及矛盾反馈。分镜测试使用固定指纹序列，分别检查 1、2、3 帧提示、缓慢渐变、端点、分页和编码副本清理。
+
+### 0.6.0 跟随复跑
+
+实拍验证器的独立检查需要 PyTorch、NumPy、OpenCV。首次主动用 `--download` 访问 Open Images 的公开 S3 桶，按[署名清单](experiments/research/real-objects.json)校验并缓存对象裁片。使用本地已有缓存时省略 `--download`。运行正常跟随不会下载照片。
+
+```powershell
+python -I -B experiments/research/verify-real.py ./crops.npy --download
+python -I -B experiments/research/train-verifier.py ./crops.npy ./retrained.json
+python -I -B test/follow-loss.py
+node --test test/live-follow.test.js
+python -I -B test/follow-transfer.py ./vot-data cat1
+python -I -B test/follow-transfer.py ./vot-data nissan
+```
+
+`follow-transfer.py` 使用 [VOT-LT 官方目录](https://data.votchallenge.net/vot2018/longterm/description.json)对应的本地归档。按 `<序列名>-frames.zip`、`<序列名>-labels.zip` 命名，两份都检查 SHA-256。只取首帧标注初始化，其余标签在观测结束后读取。cat1 输入缩至 480×270，nissan 首框高度较小，居中补到 22 像素；计分仍用原标注。下方 carchase 程序新增 `renewedAt`（成功续期原帧号），`renewals`、`rejected` 为历史计数。
+
+时段测试使用模拟时间跨越第 3,600 帧，检查失效绑定、停止和历史上限；另以真实 Python 子进程启动全天参数后立即停止。没有执行 24 小时实跑。
 
 ### 0.5.0 跟随复跑
 

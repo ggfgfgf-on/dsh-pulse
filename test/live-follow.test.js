@@ -134,7 +134,7 @@ test("a dragged selection expires or is cleared by a cut, even for the same PID"
   await assert.rejects(live.arm("follow visual",signal),/仅预览所选窗口/)
   inject({kind:"state",mode:"window",stage:"preview",binding:{pid:9,birth:"101"}})
   await assert.rejects(live.arm("follow visual",signal),/拖框/)
-  for(const raw of ["follow visual 130,333,300,500 seconds=61","follow uia 130,333,300,500 seconds=5","follow visual uia","follow visual 1,0,1002,30"])
+  for(const raw of ["follow visual 130,333,300,500 seconds=86401","follow recover 130,333,300,500 seconds=301 segment=301","follow recover 130,333,300,500 seconds=12 segment=15","follow uia 130,333,300,500 segment=4","follow uia 130,333,300,500 seconds=5","follow visual uia","follow visual 1,0,1002,30"])
     await assert.rejects(live.arm(raw,signal))
 })
 
@@ -279,4 +279,48 @@ test("single-track loss reasons and elapsed recheck are historical, not authoriz
   assert.deepEqual([stats.breaks,stats.reacquired,stats.visible,stats.withheld,stats.lastRecoveryMs],[1,1,2,2,40])
   assert.deepEqual(stats.reasons,{motion:1,ambiguous:1})
   live.finish(e,"end");assert.equal((await call()).region,null)
+})
+
+test("single-object follow rolls over after the old 3600-frame ceiling within one lease",async t=>{
+  const {live,seed,inject,call,out}=lab(t),e=seed(),clock=now()
+  Object.assign(e,{uia:false,visual:true,recover:true,seconds:900,duration:900000,limit:10800,
+    received:3600,processed:3600,origin:clock-300020,last:299920,newest:clock-4,scopeAt:clock-90,
+    intervals:{seconds:900,span:300,total:3,index:1,recent:[],visible:3590,withheld:10}})
+  e.latest.acquired=clock-100
+  const frame={kind:"follow-frame",id:e.id,source:e.source,ordinal:3601,acquired:clock-4,ready:clock-3,sent:clock-2,
+    width:240,height:120,state:"visual",box:null,jpeg:"/9j/"}
+  inject(frame)
+  assert.equal(e.pending.ordinal,3601)
+  live.accept(e,JSON.stringify({status:"candidate",reason:"candidateOnly",segment:2,renewals:4,rejected:2,region:e.region,scale:"full"}))
+  const view=await call()
+  assert.deepEqual([view.observation.renewals,view.observation.rejected],[4,2])
+  assert.equal(view.intervals.index,2);assert.equal(view.intervals.visible,1)
+  assert.deepEqual(view.intervals.recent,[{index:1,visible:3590,withheld:10}])
+  assert.equal(view.identityVerified,false);assert.equal(view.actionable,false)
+  assert.equal(out.filter(m=>m.kind==="follow-start").length,0)
+  inject({kind:"cut",id:8});inject({...frame,ordinal:3602})
+  assert.equal((await call()).status,"inactive")
+})
+
+test("stale scope blocks a time slice and user stop always wins",async t=>{
+  const {live,seed,inject,call}=lab(t),e=seed(),clock=now()
+  Object.assign(e,{uia:false,visual:true,seconds:120,duration:120000,limit:1440,origin:clock-60020,
+    last:59920,newest:clock-4,scopeAt:clock-650,intervals:{seconds:120,span:60,total:2,index:1,recent:[],visible:5,withheld:0}})
+  const frame={kind:"follow-frame",id:e.id,source:e.source,ordinal:1,acquired:clock-4,ready:clock-3,sent:clock-2,
+    width:240,height:120,state:"visual",box:null,jpeg:"/9j/"}
+  inject(frame);assert.equal(e.done,true);assert.equal(e.reason,"gap")
+  assert.equal((await call()).region,null)
+  live.drop();inject(frame);assert.equal((await call()).status,"inactive")
+})
+
+test("single visual follow keeps bounded history, and fails if an entire slice is skipped",async()=>{
+  const {followIntervals,nextInterval}=await import("../authoring/follow-intervals.js")
+  const h=followIntervals([null,"recover",null,"86400","30"])
+  const e={intervals:h,origin:0,latest:{}}
+  for(let n=1;n<=20;n++){
+    const at=30000*n;e.scopeAt=at-100;e.latest.acquired=at-80
+    assert.ok(nextInterval(e,at))
+  }
+  assert.equal(h.recent.length,12);assert.equal(h.index,21)
+  assert.equal(nextInterval(e,660000),false)
 })

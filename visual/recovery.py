@@ -306,7 +306,11 @@ class Recovery:
 
     def result(self,status,reason,region=None):
         if status=="stopped":self.failed=reason
-        return dict(status=status,reason=reason,region=region,segment=self.segment,scale=self.scale,switches=0)
+        result=dict(status=status,reason=reason,region=region,segment=self.segment,scale=self.scale,switches=0)
+        if self.motion is not None:
+            ev=self.recognizer.evidence
+            result.update(renewals=ev.renewals,rejected=ev.rejected)
+        return result
 
     def initialize(self,frame,previous=None,box=None,at=0,history=()):
         self.shape=frame.shape
@@ -337,10 +341,18 @@ class Recovery:
         self.last=stamp;img=self.scaled(frame);height,width=img.shape[:2]
         mode,number,box=self.motion.step(img,stamp)
         if mode in ("stop:source","ended"):return self.result("stopped","gap")
-        # Keep the primary tracker independent: retrieved regions cannot teach
-        # the gallery or reset optical flow and never renew the recall window.
+        # A rejected primary cannot refresh either branch or enter memory.
+        evidence=self.recognizer.evidence
+        if box is None:
+            evidence.sizes.clear();evidence.distractor=False;evidence.settle=0
+        else:
+            x,y,r,b=box
+            if not evidence.primary(img[y:b,x:r],box,self.motion.pose):
+                mode="absent";box=None
         previous=self.recognizer.active
+        count=evidence.rejected
         found=self.recognizer.step(img,box,mode,stamp)
+        if evidence.rejected>count:mode="absent"
         if found is not None:
             if not previous:self.assisted+=1
             box=found
@@ -349,7 +361,7 @@ class Recovery:
         reappeared=number>self.segment
         self.segment=max(1,number)
         if box is None:
-            reason={"competing":"ambiguous","confirming":"triple","weak":"uncertain","colour":"appearance","no-match":"lost"}.get(mode,"obscured")
+            reason={"absent":"unverified","competing":"ambiguous","confirming":"triple","weak":"uncertain","colour":"appearance","no-match":"lost"}.get(mode,"obscured")
             return self.result("searching",reason)
         region=[round(v*1000/e) for v,e in zip(box,(width,height,width,height))]
         return self.result("candidate","reappeared" if reappeared else "candidateOnly",region)
