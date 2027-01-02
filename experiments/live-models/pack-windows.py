@@ -54,6 +54,8 @@ def collect():
     for n in ("authoring/workbench.js","visual/recovery.py","visual/trajectory.py","native/FlowPlan.cs","native/FlowDesk.cs","native/FlowStore.cs","native/FlowLocal.cs","native/FlowLesson.cs","native/FlowSkills.cs","native/FlowControls.cs","native/FlowRemainder.cs","native/FlowPages.cs",
               "authoring/stage-skill.js","authoring/continuous/SKILL.md","authoring/task-session.js",
               "authoring/frame-delta.js","authoring/stage-journal.js","test/task-session.test.js","experiments/task-session.mjs",
+              "authoring/window-driver.js","authoring/verified-tap.js","native/SessionWindow.cs",
+              "test/WindowSessionCheck.cs","test/verified-tap.test.js","experiments/window-session.mjs",
               "native/FlowWindows.cs","native/FlowRecovery.cs","native/FlowSaveAs.cs","native/FlowReceipts.cs","native/FlowList.cs","native/FlowBinding.cs","native/FlowFind.cs","native/FlowColumns.cs","native/FlowColumnPicker.cs","authoring/sense/web-steps.js",
               "native/FlowActions.cs","native/FlowDrift.cs","native/FlowMigration.cs","authoring/visual-tracks.js","authoring/live-follow.js",
               "native/TrackEvidence.cs","authoring/track-motion.js",

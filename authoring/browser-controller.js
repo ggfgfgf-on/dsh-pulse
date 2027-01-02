@@ -16,6 +16,7 @@ const maxRunMs=1800000
 const options=z.strictObject({
   name:z.string().trim().min(1).max(100),ms:z.int().min(100).max(maxRunMs).default(10000),
   tick:z.int().min(8).max(2000).default(16),maxAgeMs:z.int().min(10).max(250).default(120),
+  reserveMs:z.int().min(0).max(249).default(0),
   appAck:z.enum(["finish","continue"]).optional(),
   requireHoldTiming:z.boolean().default(false),
   limit:z.int().min(0).max(1000000).default(0),effects:z.array(effect).max(32).default([])
@@ -27,7 +28,8 @@ const decision=z.union([z.strictObject({ack,done:z.boolean().optional()}),
 // This is a trusted Node callback, never a source string or a Host tool payload.
 // Own the serial, clock and grant here. The caller only sees local frame coordinates.
 export async function runController(source,valid,life,step,raw,gate){
-  const {name,ms,tick,maxAgeMs,limit,effects,appAck,requireHoldTiming}=options.parse(raw)
+  const {name,ms,tick,maxAgeMs,reserveMs,limit,effects,appAck,requireHoldTiming}=options.parse(raw)
+  if(reserveMs>=maxAgeMs)throw Error("Input reserve must be shorter than maxAgeMs")
   if(appAck&&(!source.appSignal||!limit||appAck==="finish"&&limit!==1))throw Error("invalid-feedback")
   const {clip}=source,{width,height}=clip
   if(typeof step!=="function"||Boolean(limit)!==Boolean(effects.length)||limit>source.limit||
@@ -51,7 +53,7 @@ export async function runController(source,valid,life,step,raw,gate){
   const listening=totalMs===ms?execution:AbortSignal.any([execution,AbortSignal.timeout(ms)])
   const capture=timingWindow(),compute=timingWindow(),ages=timingWindow(),tail=[]
   const receipts=timingWindow(),resumes=timingWindow()
-  let sentAt=null,confirmedAt=null,reviewMs=null,firstDispatchMs=null
+  let sentAt=null,confirmedAt=null,reviewMs=null,firstDispatchMs=null,firstPressMs=null,refreshed=0
   const received=()=>{
     confirmedAt=performance.now()
     if(sentAt!==null)receipts.push(confirmedAt-sentAt)
@@ -63,7 +65,7 @@ export async function runController(source,valid,life,step,raw,gate){
     holdTiming:{requested:holds,verified:verifiedHolds,unverified:holds-verifiedHolds},
     programComplete:reason==="complete",observedComplete:reason==="complete"&&!previous,
     appReceipts,feedback:appReceipts?"application-readback":"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
-    timing:{reviewMs,firstDispatchMs,captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages),
+    timing:{reviewMs,firstDispatchMs,firstPressMs,refreshed,captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages),
       dispatchToAckMs:stat(receipts),ackToNextInputMs:stat(resumes)}})
   const canStart=()=>!listening.aborted&&performance.now()<triggerUntil
   const stopped=()=>life.aborted?"stopped":source.signal.aborted?"source-ended":"timeout"
@@ -97,6 +99,9 @@ export async function runController(source,valid,life,step,raw,gate){
       capture.push(performance.now()-at);valid(signal)
       if(performance.now()>=deadline)return finish(stopped())
       if(performance.now()-at>=maxAgeMs){dropped++;continue}
+      // A stale proposal is replaceable only before dispatch. Pending inputs
+      // must still receive fresh evidence; never retry a submitted action.
+      if(reserveMs&&!verifying&&!confirmed&&performance.now()-at>=maxAgeMs-reserveMs){refreshed++;continue}
       phase="step"
       const ready=performance.now()
       if(!verifying&&(gate.paused||gate.epoch!==epoch))continue
@@ -127,18 +132,22 @@ export async function runController(source,valid,life,step,raw,gate){
           return e.action===gesture&&e.hold===hold&&x>=Math.floor(l*width/1000)&&x<Math.ceil(r*width/1000)&&
             y>=Math.floor(t*height/1000)&&y<Math.ceil(b*height/1000)
         }))return finish("out-of-zone")
+        if(reserveMs&&expires-performance.now()<=reserveMs){refreshed++;continue}
         if(hold&&performance.now()+hold>=finishBy)return finish("hold-budget")
         const key=attempt+":"+(++attempted)
         if(hold)holds++
-        previous={serial:attempted,frame:frames,action:gesture,x,y,hold,applied:false}
+        previous={serial:attempted,frame:frames,action:gesture,x,y,hold,applied:false,locatedMs:Math.round(performance.now()-start)}
         tail.push(previous);if(tail.length>32)tail.shift()
         phase="input";gate.enter("executing");ages.push(performance.now()-at)
         sentAt=performance.now()
-        firstDispatchMs??=Math.round(sentAt-start)
+        previous.dispatchedMs=Math.round(sentAt-start);firstDispatchMs??=previous.dispatchedMs
         if(confirmedAt!==null)resumes.push(sentAt-confirmedAt)
         confirmedAt=null
-        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},execution)
+        const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy,frameAt:at},execution)
         if(receipt?.delivery)previous.delivery=receipt.delivery
+        if(Number.isFinite(receipt?.delivery?.pressAt))firstPressMs??=Math.round(receipt.delivery.pressAt-start)
+        if(Number.isFinite(receipt?.delivery?.pressAgeMs))firstPressMs??=Math.round(at-start+receipt.delivery.pressAgeMs)
+        previous.returnedMs=Math.round(performance.now()-start)
         if(hold&&receipt?.delivery?.timing?.status==="verified")verifiedHolds++
         if(execution.aborted)return finish(stopped())
         if(receipt?.key===key&&["hold-budget","driver-timeout","not-sent","feedback-unavailable","hold-unverified","hold-mismatch"].includes(receipt.reason))return finish(receipt.reason)

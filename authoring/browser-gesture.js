@@ -108,7 +108,7 @@ export async function deliverGesture(page,valid,active,{key,x,y,gesture,hold,exp
     // that nothing was submitted. An exception can occur after dispatch.
     let reply,refused=false
     feedback?.commit()
-    try{reply=page.mouse.down()}catch{reply=Promise.reject(Error("driver-error"))}
+    try{delivery.pressAt=now();reply=page.mouse.down()}catch{reply=Promise.reject(Error("driver-error"))}
     delivery.press="unconfirmed";channel.pending++
     const acknowledgement=Promise.resolve(reply).then(value=>{
       if(value!==false)return elapsed()
@@ -126,7 +126,7 @@ export async function deliverGesture(page,valid,active,{key,x,y,gesture,hold,exp
     const releasedAt=now()
     if(timing)timing.dispatchMs=Math.round(elapsed()*100)/100
     observer?.releasing()
-    const release=command("up",Math.min(finishBy,releasedAt+800),()=>page.mouse.up())
+    const release=command("up",Math.min(finishBy,releasedAt+800),()=>{delivery.releaseAt=now();return page.mouse.up()})
       .then(()=>{delivery.release="confirmed";return null},e=>e)
     // Observe the two replies in parallel, with no late mutation of the
     // returned record. Only the channel fence survives a missing reply.

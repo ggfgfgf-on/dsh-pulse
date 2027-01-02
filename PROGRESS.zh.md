@@ -1,8 +1,10 @@
 # Pulse 白皮书实施进度
 
-**当前正式版 · 0.9.0（Windows x64）。** [安装、升级与核对](RELEASES.zh.md) · [技术白皮书 v1.0 正式版](WHITEPAPER.zh.md) · [验证口径](VERIFY.zh.md)。以下按开发批次倒序记录，不代表每个批次都发布过安装包。
+**当前正式版 · 0.9.1（Windows x64）。** [安装、升级与核对](RELEASES.zh.md) · [技术白皮书 v1.0 正式版](WHITEPAPER.zh.md) · [验证口径](VERIFY.zh.md)。以下按开发批次倒序记录，不代表每个批次都发布过安装包。
 
 研究与软件分开编号。[研究发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v1.0) 收录[第 63–87 版对照](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/HISTORY.zh.md)、受控实验、反例及离线复算脚本。旧正文保留在[第 87 版公开整理](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/WHITEPAPER.zh.md)。
+
+- **0.9.1**：独立调用方可复用内置 Windows 采集和输入，增加按需复核与终态判据。
 
 - **0.9.0**：按决策点分段，常驻 SDK 会话支持局部回读、候选预备、分支和会话诊断。见[持续执行](GUIDE.zh.md#按决策点连续执行090)。
 - **0.8.0 正式版**：复用已有实时程序入口。连续步骤收到新证据即推进，停滞时保留原号；手动视图组可由新选区自动匹配。见[网站、游戏和历史实测](RELEASES.zh.md#080-实测与边界)。

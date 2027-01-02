@@ -1,5 +1,9 @@
 # 核对上一次操作
 
+## 0.9.1 窗口与效果回读
+
+`node --test test/verified-tap.test.js` 使用虚拟接收器比较仅悬停、未生效、已生效、目标移动、弹窗及图龄不足。`npm run verify:window` 使用单独创建的 Windows 接收窗，需该夹具取得前台，验证直点与独立移动两条路径、接收端 down/up 和累计授权。该项会使用真实鼠标，仅在本机明确启动。测试不依赖游戏、外部脚本或远程模型。
+
 ## 0.9.0 持续执行验收
 
 - `node --test test/task-session.test.js test/page-lifecycle.test.js`：会话隔离、未决锁、撤销、确认、异步候选、原生页面、增量重建、审批与过期。

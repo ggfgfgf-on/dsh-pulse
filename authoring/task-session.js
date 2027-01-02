@@ -1,5 +1,5 @@
-import {browserRunner} from "./browser.js"
-import {sourcePages} from "./action-window.js"
+import {browserRunner,windowSource} from "./browser.js"
+import {sourcePages,readOnce} from "./action-window.js"
 import {stageJournal,stageAdvice} from "./stage-journal.js"
 import {frameDelta} from "./frame-delta.js"
 
@@ -62,11 +62,12 @@ export function taskSession({source,signal,visual=false}){
     if(!draft?.ready||!draft.committed||source.expires!==undefined&&performance.now()>=source.expires||closing||owner.aborted||active)return null
     return {id:draft.id,authorized:false,dispatched:false,requiresFreshCheck:true}
   }
-  async function runStage({name,steps,effects,signal:cancel,anticipate,ms,tick,maxAgeMs,requireHoldTiming,appAck}){
+  async function runStage({name,steps,effects,signal:cancel,anticipate,ms,tick,maxAgeMs,requireHoldTiming,appAck,reserveMs,verifyOutcome}){
     if(closing||active||runner.status().reviewIds?.length)throw Error("Session busy, closed or awaiting original review")
     owner.throwIfAborted()
     if(!Array.isArray(steps)||!steps.length||steps.length>256||steps.some(s=>
        typeof s?.locate!=="function"||typeof s.confirm!=="function"))throw Error("Expected 1–256 verified steps")
+    if(verifyOutcome!==undefined&&typeof verifyOutcome!=="function")throw Error("Invalid stage outcome check")
     const run=cancel===undefined?owner:AbortSignal.any([owner,cancel]);run.throwIfAborted()
     let plan
     if(anticipate!==undefined){
@@ -78,20 +79,25 @@ export function taskSession({source,signal,visual=false}){
     }
     active=true;cancelDraft()
     const version=epoch,start=performance.now()
-    let last,started=false
+    let last,started=false,outcomeMatched=false
     try{
       const wrapped=Array.from(steps,({locate,confirm,idleMs,progress},i)=>({idleMs,progress,
         locate,
         async confirm(frame,input){
           // Launch only once the backend actually dispatched and delivered a fresh readback.
           if(!started){started=true;prepare(plan,run,version)}
-          const ok=await confirm(frame,input)
-          if(ok===true&&encoder&&i===steps.length-1)last={pixels:Buffer.from(frame.pixels),width:frame.width,height:frame.height}
-          return ok
+          const final=i===steps.length-1
+          if(await confirm(frame,input)!==true)return false
+          if(final){
+            if(verifyOutcome&&await verifyOutcome(frame,input)!==true)return false
+            outcomeMatched=!!verifyOutcome
+            if(encoder)last={pixels:Buffer.from(frame.pixels),width:frame.width,height:frame.height}
+          }
+          return true
         }
       }))
       const result=await runner.runJS({source,signal:run,name,effects,steps:wrapped,limit:wrapped.length,
-        ms,tick,maxAgeMs,requireHoldTiming,appAck})
+        ms,tick,maxAgeMs,requireHoldTiming,appAck,reserveMs})
       const efficiency=journal.finish(source,start,result)
       const verified=result.observedComplete&&result.sequence?.confirmed===wrapped.length&&
         result.applied===wrapped.length&&!result.pending&&!run.aborted&&!closing&&version===epoch
@@ -99,7 +105,9 @@ export function taskSession({source,signal,visual=false}){
       else if(draft)draft.committed=true
       let delta
       if(verified&&last){delta=encoder.encode(last,{keyframe:forceFull});forceFull=false}
-      return {...result,efficiency,advice:stageAdvice(efficiency),...(delta?{delta}:{})}
+      const effectConfirmed=verified&&outcomeMatched
+      const level=effectConfirmed?"effect-confirmed":verified?"steps-confirmed":result.pending?"unresolved":result.applied?"delivered":"unconfirmed"
+      return {...result,level,effectConfirmed,efficiency,advice:stageAdvice(efficiency),...(delta?{delta}:{})}
     }catch(error){invalidate();throw error}
     finally{active=false}
   }
@@ -115,4 +123,21 @@ export function taskSession({source,signal,visual=false}){
     pause(){invalidate();return runner.pause()},resume:()=>runner.resume(),
     reviewed:id=>runner.reviewed(id),resetVisual(){encoder?.clear();forceFull=true},
     records:()=>journal.rows(),clearHistory(){journal.clear();runner.clearHistory()}}
+}
+
+
+// A caller-owned SDK session, not an implicit grant from a Host tool.
+export async function windowSession({visual=false,...options}){
+  const {signal}=options
+  const source=await windowSource(options)
+  try{
+    const session=taskSession({source,signal,visual})
+    const close=async()=>{const done=session.close();await Promise.all([done,source.close()])}
+    const capture=()=>{
+      const {phase}=session.status()
+      if(phase!=="idle"&&phase!=="review-required")throw Error("Wait for the active stage")
+      return readOnce(source,()=>source.capture(source.signal))
+    }
+    return {...session,capture,close}
+  }catch(e){await source.close();throw e}
 }

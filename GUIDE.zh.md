@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.9.0 正式版
+# Pulse 使用说明 · 0.9.1 正式版
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.9.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.9.1` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -1167,6 +1167,32 @@ try {
 **先做本地自检。** Windows x64 需 Node 22+ 和本机 Edge。在安装目录运行 `npm run verify:sdk`。示例使用新的隔离页和本地复选框：一个本地程序触发三次变色，每步由下一张图确认，最后由原指令程序独立核对。也可以把 [示例](experiments/sdk-smoke.mjs) 复制到空目录，用 `node sdk-smoke.mjs "<上一步返回的 moduleUrl>"` 运行。离线 ZIP 已带 Playwright Core，无需另装浏览器驱动或 pngjs；用自有页面时无需启动新的 Edge。
 
 **运行位置。** 回调只在调用方自己的 Node 进程中运行，拥有该进程的权限；它不是脚本沙箱。不要把网页或外部来源的脚本交给它。`pulse_program` 不接受 JS 源码。`pulse_skill` 继续只处理隔离的只读转换。`runJS` 不接管 Host 已登记的窗口或会话；独立进程由调用方用 `runner.stop()` 或 `AbortSignal` 终止，不受面板的停止按钮管理。
+
+### 直接使用 Windows 窗口
+
+外部受信 Node 调用方已有明确选定的窗口时，可以直接 `await sdk.windowSession(...)`。输入使用原始客户区像素；`width`、`height` 是此窗口的物理客户区尺寸，沿用 JS 执行器的 1280×900 和 1,048,576 像素上限。无需另装或启动 Python 适配器。页面继续用原有 `pageSource` 和 `taskSession`。
+
+```js
+const session = await sdk.windowSession({
+  hwnd, pid, width, height, signal, check, approve, limit: 2
+})
+try {
+  const steps = sdk.verifiedTap({
+    locate: findCurrentPoint, ready: sameTarget, confirm: resultVisible, idleMs: 2000
+  })
+  const result = await session.runStage({
+    name: "选择并确认", steps, effects: [{action:"move", region}, {action:"tap", region}],
+    verifyOutcome: expectedState, ms: 6500, maxAgeMs: 200, reserveMs: 15
+  })
+  if (result.pending) console.log(result.reviewId, result.level)
+} finally { await session.close() }
+```
+
+示例里的定位和判据由调用方定义。`check()` 每次检查原范围，`approve(plan,signal)` 核对本段输入。`region` 为千分区域，定位返回当前帧 `{x,y}`。`verifiedTap` 是选项：先移动，再用新图检查目标；`ready(frame,point)` 要求目标未偏移或被遮挡，`confirm(frame,input,phase)` 在 `before` 必须返回 false、在 `after` 必须返回 true。一个移动和一个点击分别计入原批准上限。稳定按钮可直接给普通 `tap` 步骤，无需独立移动。
+
+`level` 区分未确认、未决、已投递、步骤确认和效果确认。指定 `verifyOutcome` 时，末步新图还须通过此判据，才有 `effectConfirmed:true`。它仍是调用方提供的证据，不能替代独立业务回执。`capture()` 在段间可取当前窗口的新 PNG，不派发操作。先核实原结果再用 `reviewed(id)` 关闭未决；不可自动重发。
+
+`reserveMs` 默认 0；当一次读取或定位后剩余时间不足时，可在尚未派发前重新取图。`firstDispatchMs` 是进入输入通道的时刻，`firstPressMs` 是首次向驱动发出按下调用的时间（原生为按下时图龄折算）；不代表应用收到消息。检查 `tail` 的 `delivery`、`ackFrame` 与真实应用状态。
 
 ### 按决策点连续执行（0.9.0）
 

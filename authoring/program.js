@@ -111,7 +111,7 @@ const req=z.discriminatedUnion("action",[
 const guide={
   continuous:"用 pulse-continuous 按决策点分段。efficiency 返回当前 Agent 的窗口及受信页面最近批次统计。短任务合并仅为历史提示，不会跳过授权。外部 SDK 请用 taskSession.status().efficiency。",
   followReview:"仅响应当前会话请求：review:{event,skill,box?,slot?,plan?,template?,repeatMs?,resumeFrames?}。track/scan 用千分框，pick 用候选 slot；reference 回查初框，absent/unclear/wait 不给框。plan 可选 frames:3–6、ms:600–8000、onLoss:wait|reference。repeatMs 只限重复事件；absent 可选 resumeFrames 2–6。推荐模板须以新图和 base 走 reuse preview，不能据此输入。",
-  sdk:"sdk 查询当前安装版的 Node SDK 入口。优先复用 taskSession；多步操作交给一个本地程序，先定位、再用新帧确认效果，条件成立立即推进；遇到未决结果才交回，勿拆成逐次重启。可用 runJS 的 steps 或 step。仅供独立集成，JS 在调用方进程执行，不能把源码交给宿主运行。",
+  sdk:"sdk 查询当前安装版的 Node SDK 入口。独立 Windows 集成用 windowSession，无需自建输入桥；页面用 taskSession；多步操作交给一个本地程序，先定位、再用新帧确认效果，条件成立立即推进；遇到未决结果才交回，勿拆成逐次重启。可用 runJS 的 steps 或 step。仅供独立集成，JS 在调用方进程执行，不能把源码交给宿主运行。",
   inspectLayout:"陌生界面先看 frame + outlines 的邻区和相似项。inspectLayout 的 scene:{target,landmark,anchor,searchMs?,observations?,capture?} 是同帧千分框：目标、一起移动的行标、独立固定窗口参照。只生成零输入 locate 草稿。送审后查 point.memory.found 和坐标；0 或 -1 表示没有可用位置。区域是观察证据，不能用旧坐标派发。",
   compose:"compose 仅生成单段草稿。scene 包含 zones、watch、anchor、limit、finish、decisionMs、stableMs、branches，另可指定 entry、guard、veto、also、proof、ms、tick、gap、profile、strategy。每个分支 {when:颜色信号,zone:固定区域,ack:[反馈信号,0或1,超时,稳定毫秒]}。先检查终态，唯一稳定才选分支；每个分支最多点一次。状态分支不自动截取余项。成功返回 program；仍须用当前实际画面核对并另行送审。",
   delivery:"只对已接入的单页交互程序（tick≤32，react、track 或 auto 搭配 fast/auto），sources.pages 中 latest 为真时可用 pageRun + delivery:latest，固定区可同传 framing:auto。新帧按采集时间筛选，不跨输入复用。订阅、多段、移动取景及严格模式请省略 delivery。",

@@ -1,3 +1,4 @@
+import {bindWindow} from "./window-driver.js"
 import {observedSteps} from "./observed-steps.js"
 export {observedSteps}
 import {runController} from "./browser-controller.js"
@@ -22,7 +23,18 @@ const timingSources=new WeakMap()
 
 // Bind a caller-owned page to a fixed viewport region. A browser integration
 // supplies its own approval and lifetime. Only screen pixels enter the machine.
-export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,feedback,holdTiming,subscribe,lookahead=true,pairedReview=false,choiceReview=false,streamReview=false,leaseMs,calibrationImages=8,allowStreamTiming=false,fastPng=false,sharedRead=false}={}){
+export function pageSource(page,options){return bindSource(page,options,false)}
+
+export async function windowSource({hwnd,pid,width,height,signal,check,approve,limit=0,leaseMs=180000,gestures=["move","tap"],label="Window"}){
+  if(limit&&typeof approve!=="function")throw Error("Missing approval")
+  const window=await bindWindow({hwnd,pid,width,height,signal,check,limit,leaseMs})
+  try{
+    return bindSource(window,{clip:{x:0,y:0,width,height},signal:AbortSignal.any([signal,window.signal]),
+      check,approve,limit,leaseMs,gestures,label,lookahead:false},true)
+  }catch(e){await window.close();throw e}
+}
+
+function bindSource(page,{clip,signal,gestures=[],limit=0,label="Browser",check,approve,feedback,holdTiming,subscribe,lookahead=true,pairedReview=false,choiceReview=false,streamReview=false,leaseMs,calibrationImages=8,allowStreamTiming=false,fastPng=false,sharedRead=false}={},native){
   const rect=clipOf(clip),viewport=page.viewportSize()
   const timing=bindTiming(holdTiming),journal=bindFeedback(feedback)
   if(!limit&&(timing||journal))throw Error("invalid-input-channel")
@@ -42,8 +54,13 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     rect.x||rect.y||rect.width!==viewport.width||rect.height!==viewport.height||!leaseMs))throw Error("stream-timing-scope")
   const stop=new AbortController(),life=AbortSignal.any([signal,stop.signal]);life.throwIfAborted()
   const timer=leaseMs===undefined?null:setTimeout(()=>detach(),leaseMs);timer?.unref?.()
-  const detach=()=>{clearTimeout(timer);stop.abort();page.off("close",detach);page.off("crash",detach);signal.removeEventListener("abort",detach)}
-  page.on("close",detach);page.on("crash",detach);signal.addEventListener("abort",detach,{once:true})
+  function detach(){
+    clearTimeout(timer);stop.abort();signal.removeEventListener("abort",detach)
+    if(native)return page.close()
+    page.off("close",detach);page.off("crash",detach)
+  }
+  if(!native){page.on("close",detach);page.on("crash",detach)}
+  signal.addEventListener("abort",detach,{once:true})
   // Runtime keys are monotonic within one attempt, including across pages.
   // Retain one high-water mark per attempt, never a growing per-frame log.
   let attempt,highest=0,reviewing=false,grant
@@ -87,7 +104,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       if(budget!==undefined)return null
     }
     try{
-      const start=performance.now(),data=await page.screenshot({clip,type:"png",scale:"css",timeout:budget??3000})
+      const start=performance.now(),data=native?await page.capture(active,clip):await page.screenshot({clip,type:"png",scale:"css",timeout:budget??3000})
       valid(active)
       if(clip===rect&&budget===undefined)measured(performance.now()-start,false)
       if(!packet)return data
@@ -103,7 +120,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
     }
   }
   const buttons=Object.freeze([...new Set(gestures)])
-  const source=Object.freeze({clip:rect,appSignal:journal?.value,appWaitMs:journal?.waitMs,requireFeedback:journal?.required,holdTiming:timing?.plan,latest:lookahead&&!subscribe&&!sharedRead,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,choiceReview,streamReview,lookahead:lookahead&&!subscribe&&!sharedRead,
+  const source=Object.freeze({clip:rect,appSignal:journal?.value,appWaitMs:journal?.waitMs,requireFeedback:journal?.required,holdTiming:native?Object.freeze({level:"executor",toleranceMs:24}):timing?.plan,latest:lookahead&&!subscribe&&!sharedRead,expires:deadline,calibrationImages,signal:life,gestures:buttons,limit,label,close:detach,pairedReview,choiceReview,streamReview,lookahead:lookahead&&!subscribe&&!sharedRead,
     sharedRead,pngStats:()=>adaptive?{...fast.stats(),mode,baselineMs:baseline,trialMs,reason}:fast?.stats()??null,
     subscribe:subscribe?(push,active)=>{
       valid(active)
@@ -134,7 +151,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
         valid(active);grant=active;attempt=undefined;highest=0;approved=request.limit;rights=grants;return true
       }finally{reviewing=false}
     },
-    async input({key,x,y,gesture,hold,expires,finishBy=Infinity,paired=false,choiceChecked=false,focus},active){
+    async input({key,x,y,gesture,hold,frameAt,expires,finishBy=Infinity,paired=false,choiceChecked=false,focus},active){
       valid(active)
       const held=Number.isInteger(hold)&&hold>=0&&hold<=1500
       if(paired&&(!pairedReview||!focus||gesture!=="tap"||hold!==0))throw Error("pair-scope")
@@ -154,6 +171,7 @@ export function pageSource(page,{clip,signal,gestures=[],limit=0,label="Browser"
       try{
         if(required&&!watch?.available)return {key,applied:false,reason:"feedback-unavailable",
           delivery:{phase:"review",press:"not-sent",release:"not-needed"}}
+        if(native)return await page.deliver({key,x,y,gesture,hold,frameAt,expires,finishBy:Math.min(finishBy,deadline)},live)
         const result=await deliverGesture(page,()=>valid(live),live,{key,x,y,gesture,hold,expires,
           finishBy:Math.min(finishBy,deadline??Infinity),feedback:watch,adapter:timing})
         if(watch&&result.applied){

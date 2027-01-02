@@ -729,6 +729,7 @@ sealed partial class Studio : Form {
         if(flag=="--window-reader"){Surface.SetProcessDPIAware();WindowReader.Serve();return;}
         if(flag=="--program-stream"){ProgramStream.Run();return;}
         if(flag=="--program-frames"){ProgramFrames.Run();return;}
+        if(flag=="--window-session"){Surface.SetProcessDPIAware();Surface.SessionWindow.Serve();return;}
         Surface.SetProcessDPIAware();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
         if(flag=="--dsh-handoff"){DeliveryForm.Run();return;}
         if(flag=="--dsh-inbox"){InboxForm.Run();return;}
