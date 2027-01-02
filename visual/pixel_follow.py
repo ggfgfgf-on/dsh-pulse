@@ -64,7 +64,7 @@ class PixelFollow:
         result=self.rescue.step(image,stamp)
         if result["status"]=="stopped":return self.result("stopped",result["reason"])
         prior=self.segment
-        self.segment=max(self.segment,self.rescue.motion.gate.segment+1)
+        self.segment=max(self.segment,self.rescue.motion.gate.segment+self.rescue.assisted+1)
         if result["region"] is not None and self.segment>prior:result["reason"]="reappeared"
         elif result["reason"]=="triple" and self.rescue.motion.gate.required==2:result["reason"]="confirming"
         elif result["reason"]=="uncertain" and stamp-self.hold>1300:result["reason"]="weak-search"

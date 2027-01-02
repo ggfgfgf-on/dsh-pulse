@@ -190,9 +190,22 @@ Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序�
 
 ## 正式版验收范围
 
-[0.4.0 发布说明](RELEASES.zh.md#040-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
+[0.5.0 发布说明](RELEASES.zh.md#050-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
 
 在 Windows 包目录运行 `node --test test/sdk.test.js test/action-window.test.js test/page-lifecycle.test.js test/story-overview.test.js test/story.test.js`。SDK 测试包含永不返回的驱动、迟到回包、跨绑定核对、暂停与撤权、独立读回超时及矛盾反馈。分镜测试使用固定指纹序列，分别检查 1、2、3 帧提示、缓慢渐变、端点、分页和编码副本清理。
+
+### 0.5.0 跟随复跑
+
+运行 `python -I -B test/follow-substitutions.py` 检查程序生成的替换片段。可将旧版解压后的 `dsh-pulse` 目录作为唯一附加参数，使用同一批片段重放旧版。`accepted` 指重现后至少出现一次候选的组数，`visible` 为给框总帧数；每组 18 次后续观测。
+
+先运行下方跟踪复跑程序。若要单独复核训练与量化推理，还需本地 PyTorch；检查脚本使用 CPU，不需要用户图像。新训练产物须写入不存在的文件，不能覆盖随包模型。训练设备和库版本可能影响最终参数。
+
+```powershell
+python -I -B experiments/research/check-appearance.py
+python -I -B experiments/research/train-appearance.py ./appearance-retrained.json
+```
+
+本次检查比较同一份量化权重在 CPU 推理与 PyTorch 参考运算的 64 维输出，最大绝对误差须小于 0.00002。留出测试与缺席误接收见[模型说明](MODELS.zh.md#050-实例外观编码器)。
 
 ### 0.4.0 跟随复跑
 

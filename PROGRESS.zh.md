@@ -1,9 +1,10 @@
 # Pulse 白皮书实施进度
 
-**当前正式版 · 0.4.0（Windows x64）。** [安装、升级与核对](RELEASES.zh.md) · [技术白皮书 v1.0 正式版](WHITEPAPER.zh.md) · [验证口径](VERIFY.zh.md)。以下按开发批次倒序记录，不代表每个批次都发布过安装包。
+**当前正式版 · 0.5.0（Windows x64）。** [安装、升级与核对](RELEASES.zh.md) · [技术白皮书 v1.0 正式版](WHITEPAPER.zh.md) · [验证口径](VERIFY.zh.md)。以下按开发批次倒序记录，不代表每个批次都发布过安装包。
 
 研究与软件分开编号。[研究发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v1.0) 收录[第 63–87 版对照](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/HISTORY.zh.md)、受控实验、反例及离线复算脚本。旧正文保留在[第 87 版公开整理](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/WHITEPAPER.zh.md)。
 
+- **0.5.0 正式版**：内置程序化成对训练的实例外观编码器，辅助复核真实新帧、有限期可信视图、换色与局部替换。见[实测与限制](RELEASES.zh.md#050-实测与边界)。
 - **0.4.0 正式版**：跟随补充邻近纠偏、运动双帧核对、轮廓候选、局部几何重获和旋转交接。见[对照与边界](RELEASES.zh.md#040-实测与边界)。
 - **0.3.5 正式版**：连续跟随与重找、新段诊断、局部弱对比度提示、自动节拍约束、来源和回执复核、迁移预演和短期预测。见[复测与限制](RELEASES.zh.md#035-实测与边界)。
 - **0.3.4 正式版**：接收端时长核对、应用回执否决、按页面隔离未决、暂停收尾和小区域选帧。见[实测说明](RELEASES.zh.md#034-实测与边界)。

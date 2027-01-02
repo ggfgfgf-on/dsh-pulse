@@ -1,16 +1,33 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.4.0 · Windows x64 正式版
+## Pulse 0.5.0 · Windows x64 正式版
 
-[下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.4.0/dsh-pulse-0.4.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.4.0/dsh-pulse-0.4.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.4.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.4.0)
+[下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.5.0/dsh-pulse-0.5.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.5.0/dsh-pulse-0.5.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.5.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.5.0)
 
-**短时间看不见目标时**，普通模式用已观测的位移检验新出现的两个位置。预测仅用于排除不合理的候选，界面不会显示预测框。
+**重找目标时核对实例外观。** 首次选区与最多两份近期主跟踪观测用于辅助搜索。模型不能单独决定位置，也不能依据自己的检索结果更新外观。
 
-**长时间失踪或外观变化时**，在原选区之外另查可变形状的轮廓与局部特征，按实际帧持续核对，重现另起候选段。遇到同貌竞争先撤框。
+**换件和同貌竞争。** 普通与长时入口都核对颜色排列、局部结构和竞争位置。新出现的相似目标只算新候选，不继承业务身份或输入授权。
 
 本版内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。 可用 `/pulse story wide continuous` 连续记录所选窗口，分页回看，`/pulse story finish` 收尾。
 
-安装后用 `/pulse version` 核对 `0.4.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+安装后用 `/pulse version` 核对 `0.5.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+
+## 0.5.0 实测与边界
+
+使用 VOT-LT 2018 carchase 的首帧选区，全部观测完成后才打开标注。每个有标注时刻按 IoU ≥ 0.5 判命中；每次无标注段之后，下一次空档前至少命中一次计找回。该序列参与模型方案选择与规则调试，不是独立留出视频。
+
+| 输入与路径 | 有框机会 | 命中 0.4.0 → 0.5.0 | 重现找回 0.4.0 → 0.5.0 |
+| --- | ---: | ---: | ---: |
+| 全片普通跟随 | 8,659 | 1,259 → 1,596 | 9/26 → 13/26 |
+| 全片长时重找 | 8,659 | 1,467 → 1,727 | 9/26 → 13/26 |
+| 12 Hz 抽样，普通 60 秒 | 603 | 131 → 141 | 4/8 → 5/8 |
+| 12 Hz 抽样，长时 300 秒 | 3,178 | 457 → 528 | 8/23 → 12/23 |
+
+四组新版回放中错框、无标注出框均为 0。全片最后一次命中由第 5,149 帧推进到普通第 5,419 帧、长时第 5,599 帧。两条路径各有 13 次重现没找回。长时路径命中 19.94% 的有框机会。离线帧序和 12 Hz 的原图抽样不含采集、传输及现场调度时间。
+
+32 段已有自绘窗口录像的普通和长时命中分别为 1,126 和 1,050 / 1,138，与上版相同；179 个禁报时刻均无出框。另在 32 组开发用贴片中，换色后仍出现候选的组数由 32 降至 0，局部换件由 5 降至 0。追加 16 组未见纹理，16 组都找回原对象，空场、双目标、反色、换色、局部换件五类干扰均未出框。单个完全相同的替身不能只靠像素确认身份。
+
+详见[编码器和候选排序对照](MODELS.zh.md#050-实例外观编码器)及[复跑命令](VERIFY.zh.md#050-跟随复跑)。
 
 ## 0.4.0 实测与边界
 
@@ -97,12 +114,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.4.0/dsh-pulse-0.4.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.5.0/dsh-pulse-0.5.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.4.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.5.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.4.0-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.5.0-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -113,11 +130,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.4.0-windows-x64.zip'
 
 ## 可选的部署预检
 
-批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.4.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
+批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.5.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.4.0-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.5.0-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录

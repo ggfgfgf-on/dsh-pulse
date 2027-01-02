@@ -8,7 +8,7 @@
 
 解压研究 ZIP 后，在 `Pulse-Research-v1.0` 目录运行 `python -I -B verify.py`，无需下载历史数据卷。可选 `--source` 指向0.3.4 正式版原始解压目录，逐项核对 552 个公开源码条目。详见[复核说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/README.md)及[来源说明](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/PROVENANCE.zh.md)。
 
-**后续软件对照。** [0.3.5 跟踪与分镜复测](RELEASES.zh.md#035-实测与边界)与 [0.4.0 多路重获](RELEASES.zh.md#040-实测与边界)单列，白皮书仍以 0.3.4 为软件基线。参见[冻结视觉编码器候选排序](MODELS.zh.md#040-跟踪与现有模型)和[当前算法复跑说明](VERIFY.zh.md#040-跟随复跑)。
+**后续软件对照。** [0.3.5 跟踪与分镜复测](RELEASES.zh.md#035-实测与边界)与 [0.4.0 多路重获](RELEASES.zh.md#040-实测与边界)单列，白皮书仍以 0.3.4 为软件基线。参见[冻结视觉编码器候选排序](MODELS.zh.md#040-跟踪与现有模型)、[0.5.0 实例度量和独立检查](MODELS.zh.md#050-实例外观编码器)及[当前算法复跑说明](VERIFY.zh.md#050-跟随复跑)。
 
 ## 旧版资料与数据卷
 

@@ -4,6 +4,7 @@ import math
 import numpy as np
 from pixel_follow import crop_at
 from trajectory import Paths
+from reidentify import Palette, Reidentify
 
 PARAMS = dict(scales=[0.55,0.68,0.83,1.0,1.21,1.47,1.78,2.15],coarse=0.57,
               match=0.71,margin=0.075,maxColour=38,confirm=3,shift=0.55,ratio=1.40,maxGapMs=240)
@@ -54,6 +55,7 @@ class Recheck:
         anchor=cv2.cvtColor(patch,cv2.COLOR_BGR2GRAY)
         if anchor.std()<12:raise ValueError("not enough texture")
         self.colour=cv2.resize(patch,(6,5),interpolation=cv2.INTER_AREA)
+        self.palette=Palette(patch)
         self.small=cv2.resize(anchor,(32,24),interpolation=cv2.INTER_AREA)
         self.recent=[]
         self.confidence=0.;self.alternative=0.
@@ -100,6 +102,7 @@ class Recheck:
         self.alternative=max((v for v,other,_ in options if distance(other,box)>.65),default=0.)
         if self.alternative>=best-PARAMS["margin"]:return None,"competing"
         if offset>PARAMS["maxColour"] or (offset>24 and best<.87):return None,"colour"
+        if not self.palette.accepts(frame[y:b,x:r]):return None,"colour"
         if self.recent and best<.80 and max(likeness(small,prior) for prior in self.recent)<.57:return None,"weak"
         return box,"seen"
 
@@ -228,7 +231,16 @@ class MotionSegment:
             path=None
             if box is None and (not self.origin or stamp-self.origin[0]>900):
                 path=self.paths.observe(frame,current,self.search.proposals)
-                if path is not None:response=self.gate.accept_path(path)
+                if path is not None:
+                    x,y,r,b=path;patch=frame[y:b,x:r];coverage=None
+                    if self.paths.pose is not None:
+                        transform,_,_=self.paths.pose
+                        flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP
+                        dimensions=(self.width,self.height)
+                        coverage=cv2.warpAffine(np.ones(patch.shape[:2],np.float32),transform,dimensions,flags=flags)
+                        patch=cv2.warpAffine(patch,transform,dimensions,flags=flags)
+                    if self.search.palette.accepts(patch,coverage):response=self.gate.accept_path(path)
+                    else:response=("colour",self.gate.segment,None)
                 elif self.paths.contested:response=("competing",self.gate.segment,None)
             else:self.paths.reset()
             if response[2] is not None:
@@ -290,6 +302,7 @@ class Recovery:
     """Forward-backward motion between full, unique matches; a gap always starts a new segment."""
     def __init__(self,region):
         self.region=region;self.motion=None;self.failed=None;self.last=None;self.segment=1;self.scale="full"
+        self.assisted=0
 
     def result(self,status,reason,region=None):
         if status=="stopped":self.failed=reason
@@ -303,6 +316,7 @@ class Recovery:
         img=self.scaled(frame);height,width=img.shape[:2]
         seed=[round(v*e/1000) for v,e in zip(self.region,(width,height,width,height))]
         self.motion=MotionSegment(img,seed)
+        self.recognizer=Reidentify(img,seed)
         if box is not None:
             x,y,w,h=box
             last=tuple(round(v*self.factor) for v in (x,y,x+w,y+h))
@@ -322,10 +336,19 @@ class Recovery:
         if self.shape!=frame.shape:return self.result("stopped","geometry")
         self.last=stamp;img=self.scaled(frame);height,width=img.shape[:2]
         mode,number,box=self.motion.step(img,stamp)
+        if mode in ("stop:source","ended"):return self.result("stopped","gap")
+        # Keep the primary tracker independent: retrieved regions cannot teach
+        # the gallery or reset optical flow and never renew the recall window.
+        previous=self.recognizer.active
+        found=self.recognizer.step(img,box,mode,stamp)
+        if found is not None:
+            if not previous:self.assisted+=1
+            box=found
+        elif self.recognizer.contested:mode="competing"
+        number+=self.assisted
         reappeared=number>self.segment
         self.segment=max(1,number)
         if box is None:
-            if mode in ("stop:source","ended"):return self.result("stopped","gap")
             reason={"competing":"ambiguous","confirming":"triple","weak":"uncertain","colour":"appearance","no-match":"lost"}.get(mode,"obscured")
             return self.result("searching",reason)
         region=[round(v*1000/e) for v,e in zip(box,(width,height,width,height))]

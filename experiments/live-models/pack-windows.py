@@ -18,7 +18,7 @@ version=manifest["version"];build=manifest.get("pulseBuild",1)
 assert type(build) is int and 1<=build<=9999
 suffix="" if build==1 else f"-r{build}"
 index=dev/f"package-info{suffix}.json"
-assert re.fullmatch(r"0[.][34][.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
+assert re.fullmatch(r"0[.][345][.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
 out=dev/f"dsh-pulse-{version}-windows-x64{suffix}.zip"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def safe(n):
@@ -46,6 +46,8 @@ def collect():
     for name in ("authoring/screen/host.js","authoring/screen/desktop.ps1","authoring/screen/client.js","authoring/runtime/engine.py","authoring/runtime/catalog.json","MODELS.zh.md","LICENSE","COMMERCIAL.md","RELEASES.zh.md","WHITEPAPER.zh.md",
                  "native/Studio.cs","native/TurnGate.cs","native/ReceiptHistory.cs","authoring/field.js","authoring/business.js","native/SheetReview.cs","native/Delivery.cs","native/DeliveryForm.cs","authoring/delivery-session.js","test/DeliveryCheck.cs","test/AdvisorCheck.cs","experiments/research/models.lock.json","experiments/live-models/panel.mjs","authoring/runtime/automatic.py","authoring/runtime/modes.js","experiments/auto-sampler/windows.mjs","THIRD_PARTY_NOTICES.md","authoring/sense/clock-probe.js","authoring/sense/plan-live.js","visual/scene_bank.py","authoring/runtime/worker.py","experiments/field/host-clock.mjs","experiments/field/scene-duration.mjs","experiments/field/audit-63.py","experiments/field/worker-cost.py","experiments/field/host-soak.mjs","test/clock-probe.test.js"):assert name in files,name
     assert sha(files["experiments/research/models.lock.json"])==catalog["lock"]
+    visual_hash=sha(files["visual/appearance-v1.json"].replace(b"\r\n",b"\n"))
+    assert f'MODEL_HASH = "{visual_hash}"'.encode() in files["visual/appearance.py"],"Unexpected appearance weights"
     for n in ("authoring/workbench.js","visual/recovery.py","visual/trajectory.py","native/FlowPlan.cs","native/FlowDesk.cs","native/FlowStore.cs","native/FlowLocal.cs","native/FlowLesson.cs","native/FlowSkills.cs","native/FlowControls.cs","native/FlowRemainder.cs","native/FlowPages.cs",
               "native/FlowWindows.cs","native/FlowRecovery.cs","native/FlowSaveAs.cs","native/FlowReceipts.cs","native/FlowList.cs","native/FlowBinding.cs","native/FlowFind.cs","native/FlowColumns.cs","native/FlowColumnPicker.cs","authoring/sense/web-steps.js",
               "native/FlowActions.cs","native/FlowDrift.cs","native/FlowMigration.cs","authoring/visual-tracks.js","authoring/live-follow.js",
@@ -70,7 +72,9 @@ def collect():
               "native/ProgramCode.cs","native/ProgramMachine.cs","native/ProgramSensors.cs","native/FlowProgram.cs","authoring/program.js",
         "authoring/browser-gesture.js","authoring/action-window.js","authoring/app-feedback.js",
         "authoring/hold-timing.js","test/page-lifecycle.test.js",
-        "test/follow-loss.py","test/follow-replay.py","test/observation-binding.test.js",
+        "test/follow-substitutions.py","test/follow-loss.py","test/follow-replay.py","test/observation-binding.test.js",
+        "visual/appearance.py","visual/appearance-v1.json","visual/reidentify.py",
+        "experiments/research/train-appearance.py","experiments/research/check-appearance.py",
               "authoring/sdk.js","authoring/sdk-info.js","authoring/browser-controller.js","test/sdk.test.js","experiments/sdk-smoke.mjs",
               "native/CanvasTimeline.cs","native/CanvasRegions.cs","native/OfficeTextEvidence.cs","authoring/task-routes.js",
               "authoring/task-survey.js","authoring/task-conductor.js","authoring/task-assurance.js","authoring/task-transfer.js",

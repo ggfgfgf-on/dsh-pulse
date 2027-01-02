@@ -7,6 +7,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"visual"))
 from pixel_follow import PixelFollow
 from recovery import Recovery
+from appearance import encoder
+from reidentify import Reidentify
 
 REGION=[100,200,300,500]
 
@@ -130,6 +132,50 @@ class FollowRecovery(unittest.TestCase):
                 self.assertEqual(sum(row["reason"]=="reappeared" for row in frames),1)
                 self.assertIsNone(tracker.step(sample(23,"pair",12),18*80)["region"])
             else:self.assertFalse(any(row["region"] for row in frames))
+
+class AppearanceRecovery(unittest.TestCase):
+    @staticmethod
+    def card(kind="original",x=20):
+        rng=np.random.default_rng(98107)
+        img=np.full((190,320,3),52,np.uint8)
+        if kind=="empty":return img
+        z=cv2.resize(rng.integers(40,201,(9,13,3),dtype=np.uint8),(66,48))
+        if kind=="palette":z=z[:,:,::-1]
+        if kind=="insert":z[12:40,18:55]=cv2.resize(rng.integers(28,211,(4,6,3),dtype=np.uint8),(37,28))
+        if kind!="original":z=cv2.convertScaleAbs(z,alpha=.93,beta=17)
+        img[50:98,x:x+66]=z
+        if kind=="twin":img[120:168,215:281]=z
+        return img
+
+    def test_replacement_after_gap_cannot_bypass_checks_via_another_search(self):
+        for kind in ("palette","insert","twin","same"):
+            tracker=Recovery([62,263,269,516])
+            for n in range(9):out=tracker.step(self.card(),n*80)
+            self.assertIsNotNone(out["region"])
+            for n in range(9,37):self.assertIsNone(tracker.step(self.card("empty"),n*80)["region"])
+            seen=[tracker.step(self.card(kind,90+j),j*80)["region"] for j in range(37,55)]
+            self.assertEqual(any(seen),kind=="same")
+
+    def test_neural_hypothesis_cannot_renew_its_own_clock_or_train_its_gallery(self):
+        bank=Reidentify(self.card(),(20,50,86,98))
+        for i in range(12):bank.step(self.card(),(20,50,86,98),"candidate",i*80)
+        memory=tuple(bank.gallery)
+        for i in range(12,40):self.assertIsNone(bank.step(self.card("empty"),None,"lost",i*80))
+        observed=[bank.step(self.card("same",100+i),None,"lost",i*80) for i in range(40,58)]
+        self.assertFalse(any(observed[:6]));self.assertTrue(all(observed[-5:]))
+        self.assertEqual(tuple(bank.gallery),memory)
+        self.assertIsNone(bank.step(self.card("twin",158),None,"lost",58*80))
+        self.assertFalse(bank.active)
+        for i in range(59,202):last=bank.step(self.card("same",158),None,"lost",i*80)
+        self.assertIsNone(last);self.assertFalse(bank.gallery);self.assertIsNone(bank.pending)
+
+    def test_feature_batch_is_per_candidate_and_stable_across_order(self):
+        net=encoder();a=self.card()[50:98,20:86];b=self.card("palette")[50:98,20:86]
+        x,y=net.encode([a,b]);v,w=net.encode([b,a])
+        np.testing.assert_allclose(x,w,atol=2e-5);np.testing.assert_allclose(y,v,atol=2e-5)
+        self.assertAlmostEqual(float(x@x),1.,places=4)
+        self.assertLess(float(x@y),.95)
+
 
 if __name__=="__main__":
     cv2.setNumThreads(1);unittest.main()
