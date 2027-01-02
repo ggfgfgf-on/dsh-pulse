@@ -287,11 +287,12 @@ sealed partial class FlowPlan {
                 var scroll=(ScrollPattern)row.Node.GetCurrentPattern(ScrollPattern.Pattern);
                 if(FlowField.Read(row)!=step.Before||!live())throw new OperationCanceledException();
                 Dispatched=true;scroll.Scroll(ScrollAmount.NoAmount,step.Value=="up"?ScrollAmount.LargeDecrement:ScrollAmount.LargeIncrement);
-                System.Threading.Thread.Sleep(110);
-                var after=FlowField.Read(field.Resolve());
-                var ci=System.Globalization.CultureInfo.InvariantCulture;
-                double delta=Double.Parse(after,ci)-Double.Parse(step.Before,ci);
-                if((step.Value=="up"?-delta:delta)<0.001)throw new InvalidOperationException("未读到预期方向的滚动。");
+                string after=null;var ci=System.Globalization.CultureInfo.InvariantCulture;
+                var prior=Double.Parse(step.Before,ci);
+                if(!PulseReady.Until(live,()=>{
+                    after=FlowField.Read(field.Resolve());var position=Double.Parse(after,ci);
+                    return prior>=0&&position>=0&&(step.Value=="up"?prior-position:position-prior)>=.001;
+                },110))throw new InvalidOperationException("未读到预期方向的滚动。");
                 Expected[field]=after;step.After=after;PageChanged=true;
             }else{
                 if(NeedsFileComparison){
@@ -318,21 +319,16 @@ sealed partial class FlowPlan {
                 return "按钮已派发，未确认应用结果";
             }
             if(step.Op=="branch"){
-                var elapsed=Stopwatch.StartNew();int consecutive=0;
-                while(live()&&elapsed.ElapsedMilliseconds<1200&&consecutive<2){
-                    System.Threading.Thread.Sleep(75);
+                int consecutive=0;
+                if(!PulseReady.Until(live,()=>{
                     consecutive=FlowField.Read(field.Resolve())==step.After?consecutive+1:0;
-                }
-                if(consecutive<2||!live())throw new InvalidOperationException("未能连续确认展开状态，已暂停。请检查原应用。");
+                    return consecutive>=2;
+                },1200))throw new InvalidOperationException("未能连续确认展开状态，已暂停。请检查原应用。");
             }
             if(step.Op=="tab"){
                 PageChanged=true;
-                var elapsed=Stopwatch.StartNew();bool matched=false;
-                while(live()&&elapsed.ElapsedMilliseconds<900){
-                    if(FlowField.Read(field.Resolve())==step.After){matched=true;break;}
-                    System.Threading.Thread.Sleep(55);
-                }
-                if(!matched||!live()||elapsed.ElapsedMilliseconds>=900)throw new InvalidOperationException("应用未及时确认标签切换，请核对上次操作。");
+                if(!PulseReady.Until(live,()=>FlowField.Read(field.Resolve())==step.After,900))
+                    throw new InvalidOperationException("应用未及时确认标签切换，请核对上次操作。");
             }else if(step.Op=="scroll"){
                 if(!live()||FlowField.Read(field.Resolve())!=step.After||!live())throw new InvalidOperationException("列表仍在滚动，请核对原窗口。");
             }else Check(valid);

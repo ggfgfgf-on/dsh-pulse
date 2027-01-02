@@ -523,8 +523,18 @@ sealed partial class Studio : Form {
             }
             receipt+=row+" "+result+"; "; Status(result,"applied");items.Items.Clear();rows.Clear();
             if(cloud.Checked && goal.Length>0 && turns<3){
-                await Task.Delay(250);
-                if(stamp!=id || closing)return;
+                // Fill and scroll already have positive in-app readback. Only a bare
+                // invocation needs to wait for a visible transition before reading.
+                if(row.Op=="press"){
+                    var age=Stopwatch.StartNew();int poll=8;
+                    while(stamp==id && !closing && w==win && age.ElapsedMilliseconds<250){
+                        var changed=await Task.Run(()=>{using(var next=w.Grab())return Pixels.Delta(expected,Pixels.Fingerprint(next))>.01;});
+                        if(changed||stamp!=id||closing||w!=win)break;
+                        int left=250-(int)age.ElapsedMilliseconds;if(left<=0)break;
+                        await Task.Delay(Math.Min(poll,left));poll=Math.Min(48,poll*2);
+                    }
+                }
+                if(stamp!=id || closing || w!=win)return;
                 applying=false;Read(true);
             }
         }catch(Exception e){

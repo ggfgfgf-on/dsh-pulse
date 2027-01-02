@@ -1,3 +1,5 @@
+import {observedSteps} from "./observed-steps.js"
+export {observedSteps}
 import {runController} from "./browser-controller.js"
 import {driverBusy,deliverGesture} from "./browser-gesture.js"
 import {actionWindow,sourcePages,lockReview,unlockReview,pendingReview,sendingInput,readBusy,canReview} from "./action-window.js"
@@ -300,6 +302,7 @@ export function browserRunner(){
   const owners=new WeakMap();let ownerNumber=0
   const compiler=new PixelCompiler(),coach=cadenceCoach(),reviews=new Map()
   let active,closing=false,settled,preparing,gate
+  let singleRuns=new WeakMap()
   function remember(result,ports){
     if(result.pending){
       const id=result.reviewId=crypto.randomUUID()
@@ -330,8 +333,13 @@ export function browserRunner(){
       if(!preparing)preparing=compiler.prepare(signal).finally(()=>{preparing=null})
       const value=await preparing;signal.throwIfAborted();return value
     },
-    clearHistory(){coach.clear()},
-    async runJS({source,signal,step,...options}){
+    clearHistory(){coach.clear();singleRuns=new WeakMap()},
+    async runJS({source,signal,step,steps,...options}){
+      if(steps!==undefined){
+        if(step!==undefined||!Array.isArray(steps)||options.limit!==steps.length||options.appAck==="finish")
+          throw Error("Use steps with one approved input per step and a fresh receipt")
+        step=observedSteps(steps)
+      }
       const page=sourcePages.get(source)
       checkOwners([source])
       if(pendingReview(source))throw Error("Busy: original review required")
@@ -339,7 +347,20 @@ export function browserRunner(){
       const {cancel,life}=begin(signal)
       runningPages.add(page)
       try{
+        const began=performance.now()
         const result=await runController(source,sourceChecks.get(source),life,step,options,gate)
+        if(steps!==undefined){
+          const state=step.status()
+          result.sequence={total:state.total,confirmed:Math.min(state.confirmed,result.seen),stalled:state.stalled}
+          if(state.stalled&&result.reason==="step-error")result.reason="sequence-stalled"
+        }
+        // Only compare completed single-input calls on this page and runner.
+        // Expose the gap to the caller without touching action or approval policy.
+        if(result.observedComplete&&result.applied===1&&options.limit===1){
+          const last=singleRuns.get(page),count=(last?.count??0)+1
+          if(last)result.scheduling={singleRuns:count,betweenRunsMs:Math.round(began-last.end),next:"runJS.steps"}
+          singleRuns.set(page,{count,end:performance.now()})
+        }else singleRuns.delete(page)
         return remember(result,[source])
       }finally{cancel.abort();runningPages.delete(page);active=null;settled.resolve()}
     },

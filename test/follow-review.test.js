@@ -188,6 +188,35 @@ test("an explicit sound cue is used once and a new scene invalidates the pending
   assert.ok(!r.messages[1][1].content[0].text.includes("transient"))
 })
 
+test("a returning picture is verified locally before another request can interrupt that check",async()=>{
+  const x=await rig();const event=x.trigger();await x.review.work
+  await x.review.reply({event,skill:"reference"})
+  x.advance();const answer=x.review.before({acquired:570})
+  assert.equal(answer.answer.skill,"reference")
+  x.review.after({region:null,reason:"lost"},{state:"checking",newlyVisible:true},{review:answer})
+  assert.equal(x.review.before({acquired:650}),undefined)
+  x.review.after({region:[101,122,282,298],reason:"reviewed"},{state:"verified"},{})
+  assert.equal(x.review.summary().counts.verified,1);assert.equal(x.messages.length,1)
+  x.review.stop()
+})
+
+test("the model may pace duplicate reviews, but a scene change wakes the next frame",async()=>{
+  const x=await rig();const event=x.trigger();await x.review.work
+  x.advance(1000);await x.review.reply({event,skill:"wait",repeatMs:9000});x.step()
+  x.review.trigger("scene-change")
+  const next=x.step();assert.ok(next.event);await x.review.work
+  assert.equal(x.messages.length,2);x.review.stop()
+})
+
+test("recovered capture does not send an obsolete picture and the event cannot be answered",async()=>{
+  const x=await rig("review=hybrid share=images",["image"])
+  for(let i=0;i<3;i++)x.step()
+  const request=x.review.before({acquired:340})
+  x.review.after({region:[50,50,160,160],status:"candidate"},{state:"idle",event:request.event,superseded:true},{review:request})
+  await assert.rejects(x.review.reply({event:request.event,skill:"reference"}))
+  assert.equal(x.review.summary().counts.superseded,1);assert.equal(x.images.length+x.messages.length,0)
+})
+
 test("static loss cannot keep restarting a review that fails before delivery",async()=>{
   const x=await rig("review=model share=events")
   x.revoke()

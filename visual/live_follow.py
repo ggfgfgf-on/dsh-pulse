@@ -76,7 +76,7 @@ class LiveTracker:
         return self.result("following","match",region)
 
 if __name__=="__main__":
-    args=json.loads(sys.stdin.buffer.readline(512));visual=args.get("visual") is True
+    args=json.loads(sys.stdin.buffer.readline(65536));visual=args.get("visual") is True
     duration=args.get("seconds",4)
     recover=visual and args.get("recover") is True
     span=args.get("segmentSeconds")
@@ -91,7 +91,11 @@ if __name__=="__main__":
         review=SemanticReview(args["region"],mode)
     if visual:
         if args["uia"]:raise ValueError("mode")
-        if mode=="model":tracker=None
+        if "groups" in args:
+            if recover or mode=="model":raise ValueError("mode")
+            from auto_follow import AutoFollow
+            tracker=AutoFollow(args["region"],args["groups"])
+        elif mode=="model":tracker=None
         elif recover:
             from recovery import Recovery
             tracker=Recovery(args["region"])
@@ -107,6 +111,7 @@ if __name__=="__main__":
             row=json.loads(line);frame=decode(row);stamp=row["at"]
             if tracker is None:
                 output=dict(status="searching",reason="review-wait",region=None,segment=1,scale="full",switches=0)
+            elif "groups" in args:output=tracker.step(frame,stamp,row.get("box"),row.get("gap",False))
             else:output=tracker.step(frame,stamp,row.get("box"))
             if review is not None:output=review.step(frame,stamp,output,row.get("review"))
         except (ValueError,cv2.error) as e:

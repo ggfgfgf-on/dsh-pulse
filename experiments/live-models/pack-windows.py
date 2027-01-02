@@ -18,7 +18,7 @@ version=manifest["version"];build=manifest.get("pulseBuild",1)
 assert type(build) is int and 1<=build<=9999
 suffix="" if build==1 else f"-r{build}"
 index=dev/f"package-info{suffix}.json"
-assert re.fullmatch(r"0[.][34567][.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
+assert re.fullmatch(r"0[.][345678][.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
 out=dev/f"dsh-pulse-{version}-windows-x64{suffix}.zip"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def safe(n):
@@ -81,6 +81,7 @@ def collect():
         "visual/independent.py","visual/verifier-v1.json","authoring/follow-intervals.js",
         "authoring/follow-review.js","visual/semantic_review.py","test/follow-review.test.js","test/follow-semantic.py",
         "experiments/research/compare-review.py","experiments/research/review-fixture.json",
+        "visual/auto_follow.py","authoring/observed-steps.js","test/program-experience.test.js",
         "experiments/research/verify-real.py","experiments/research/train-verifier.py","test/follow-transfer.py",
               "authoring/sdk.js","authoring/sdk-info.js","authoring/browser-controller.js","test/sdk.test.js","experiments/sdk-smoke.mjs",
               "native/CanvasTimeline.cs","native/CanvasRegions.cs","native/OfficeTextEvidence.cs","authoring/task-routes.js",

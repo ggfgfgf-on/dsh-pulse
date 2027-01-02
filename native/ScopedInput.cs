@@ -122,7 +122,8 @@ sealed partial class Surface {
                 Guard(OwnerAt(path[i],this,other));
             }
             Guard(live()&&ActiveCanvas&&!PhysicalInput()&&!ForeignButton()&&GetSystemMetrics(23)==0&&OwnerAt(source,this,null));
-            start();Guard(SendStrokes(MoveTo(source)));Thread.Sleep(45);
+            start();Guard(SendStrokes(MoveTo(source)));
+            Guard(PulseReady.Until(live,()=>CursorNear(source)&&OwnerAt(source,this,null),45));
             var current=CanvasRead();Rectangle actual;
             Guard(current.SameSize(seed)&&mark.Find(current,live,out actual)=="candidate"&&actual==box&&
                 ScreenTarget(current,box,out hit)==source&&hit==owner&&current.Age<=220);

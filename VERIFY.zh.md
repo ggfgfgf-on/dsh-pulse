@@ -190,9 +190,23 @@ Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序�
 
 ## 正式版验收范围
 
-[0.7.0 发布说明](RELEASES.zh.md#070-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
+[0.8.0 发布说明](RELEASES.zh.md#080-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
 
 在 Windows 包目录运行 `node --test test/sdk.test.js test/action-window.test.js test/page-lifecycle.test.js test/story-overview.test.js test/story.test.js`。SDK 测试包含永不返回的驱动、迟到回包、跨绑定核对、暂停与撤权、独立读回超时及矛盾反馈。分镜测试使用固定指纹序列，分别检查 1、2、3 帧提示、缓慢渐变、端点、分页和编码副本清理。
+
+### 0.8.0 反馈与连续执行复验
+
+在离线包根目录执行：
+
+```powershell
+npm run verify:sdk
+node --test test/sdk.test.js test/view-bank.test.js test/visual-tracks.test.js test/program-experience.test.js test/follow-review.test.js
+python -I -B test/follow-semantic.py -v
+```
+
+SDK 示例在本机隔离页执行一次程序、三次输入、三次新图确认，最后用另一种程序检查终态。用于确认运行方式和回执计数，不用一次页面耗时推算其他应用体验。测试另含：进展停止不重发、原有单步统计、丢帧与多候选、跨工作区不复用、本地已恢复时取消复核。
+
+[现场记录与局限](RELEASES.zh.md#080-实测与边界)将独立关卡、真实网站、游戏首战、历史回放和稳定运行分开列出。游戏和线上服务的原始画面未包含在发行包中。
 
 ### 0.7.0 协作复跑
 

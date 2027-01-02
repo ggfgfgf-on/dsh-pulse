@@ -108,8 +108,8 @@ const req=z.discriminatedUnion("action",[
     sensors:z.record(key,z.array(z.unknown()).min(2).max(6)).optional(),preview:z.literal(true).optional()})
 ])
 const guide={
-  followReview:"仅响应当前会话请求：review:{event,skill,box?,slot?,plan?,template?}。track/scan 用千分框，pick 用候选 slot；reference 回查初框，absent/unclear/wait 不给框。plan 可选 frames:3–6、ms:600–8000、onLoss:wait|reference。推荐模板须以新图和 base 走 reuse preview，不能据此输入。",
-  sdk:"sdk 查询当前安装版的 Node SDK 入口。仅供独立集成，JS 在调用方进程执行，不能把源码交给宿主运行。",
+  followReview:"仅响应当前会话请求：review:{event,skill,box?,slot?,plan?,template?,repeatMs?,resumeFrames?}。track/scan 用千分框，pick 用候选 slot；reference 回查初框，absent/unclear/wait 不给框。plan 可选 frames:3–6、ms:600–8000、onLoss:wait|reference。repeatMs 只限重复事件；absent 可选 resumeFrames 2–6。推荐模板须以新图和 base 走 reuse preview，不能据此输入。",
+  sdk:"sdk 查询当前安装版的 Node SDK 入口。多步操作优先交给一个本地程序，先定位、再用新帧确认效果，条件成立立即推进；遇到未决结果才交回，勿拆成逐次重启。可用 runJS 的 steps 或 step。仅供独立集成，JS 在调用方进程执行，不能把源码交给宿主运行。",
   inspectLayout:"陌生界面先看 frame + outlines 的邻区和相似项。inspectLayout 的 scene:{target,landmark,anchor,searchMs?,observations?,capture?} 是同帧千分框：目标、一起移动的行标、独立固定窗口参照。只生成零输入 locate 草稿。送审后查 point.memory.found 和坐标；0 或 -1 表示没有可用位置。区域是观察证据，不能用旧坐标派发。",
   compose:"compose 仅生成单段草稿。scene 包含 zones、watch、anchor、limit、finish、decisionMs、stableMs、branches，另可指定 entry、guard、veto、also、proof、ms、tick、gap、profile、strategy。每个分支 {when:颜色信号,zone:固定区域,ack:[反馈信号,0或1,超时,稳定毫秒]}。先检查终态，唯一稳定才选分支；每个分支最多点一次。状态分支不自动截取余项。成功返回 program；仍须用当前实际画面核对并另行送审。",
   delivery:"只对已接入的单页交互程序（tick≤32，react、track 或 auto 搭配 fast/auto），sources.pages 中 latest 为真时可用 pageRun + delivery:latest，固定区可同传 framing:auto。新帧按采集时间筛选，不跨输入复用。订阅、多段、移动取景及严格模式请省略 delivery。",
@@ -149,7 +149,7 @@ const guide={
   replan:"handoff + attempt + preview:true 只对明确顶层 yield 的直线程序尝试生成当前段余项；不会续跑。核对入口及终态后用原窗口新帧 repair。diagnose + attempt + picture:true 获取新图及失败位置。repair + attempt/title/frame/program 仅预检剩余项。已派发后仅接受可证明的直线余项顺序，带输入修订保留目标和参照区域；分支与循环不能按计数推断已执行路径。submitRepair + attempt/repairId 一次送审。veto 为最多 6 个否决信号名，also 为 finish 附加最多 5 组 [信号名,0或1]，同一窗口连续满足才推进。",
   routes:"learn 可提取已核对的多段路线；saveRoute 传 attempt、id、base（初次 new）。routes 查工作区，readRoute 取 tag。bindRoute 带 id/base/title/bindings，每段按角色重绑 view/frame/zones，可补 init/sensors；submitRoute 按 routeId 限时送审。removeRoute/rollbackRoute 传 id/base。",
   coaching:"最近执行停止后可查 diagnose.recentStop，原调速样本清空。learn 的 cadence 为当前窗口近期的实测节奏。显式 reuse + tune:true 才可对合格的只读 monitor 放慢采样，最多为原间隔两倍，仍需重新绑定与核对。context clear 清除本会话经验。",
-  templates:"match + query + 可选 signals（信号种类）检索当前工作区已保存模板。reuse 需完整 zones，sensors 仅可替换原区颜色或跟踪定义，有起点的 track 必须重新选点，preview:true 只预检。",
+  templates:"match + query + 可选 signals（信号种类）检索当前工作区已保存模板。同分时优先相同程序结构的成功历史；experience 只给复核提示，不能用于授权。reuse 需完整 zones，sensors 仅可替换原区颜色或跟踪定义，有起点的 track 必须重新选点，preview:true 只预检。",
   repair:"learn 用 attempt 查看独立完成程序的模板候选，read previous:true 查上一版，rollback 用 id 和当前 base 恢复一次；status brief:true 查简报。status 查 where、reason、point。只在实际结果核对后 resume，需原 attempt、新 frame 和独立剩余程序，载入数值，不沿用权限/位置/旧输入。save 从已完成的独立程序保存模板；reuse 需 base、完整新 zones，可覆盖 init。",
   example:{zones:{sample:[200,200,260,260]},watch:{lit:["color","sample","#EEEEEE",70]},init:{times:[]},on:{"lit.rise":[["push","times","ms",20]]},code:[["await",[">=",["len","times"],2],5000],["yield","inspect"]]}
 }
@@ -317,6 +317,8 @@ function summary(r,scene){
     notice:phase==="stopping"?"正在停止，请核对已发操作。":active(r)&&pending?"等待反馈，满足条件后自动继续。":
       r.auditing?stopAdvice["audit-in-progress"]:r.auditConflict?stopAdvice["audit-conflict"]:recorded?"已记录人工核对；原程序仍缺反馈，不可重发或自动续接。":pending||verify?"按原号核对上次，不能重发。信号变化不等于业务成功。":active(r)?"可随时暂停。面板收到提议不等于已执行。":stopAdvice[blocked]??(canResume?"先在原窗口取新图，再从已核对的检查点只续余项。":"程序数值和事件是历史观察。")}
 }
+const lessonKey=(workspace,program)=>createHash("sha256").update(JSON.stringify([workspace,taskShape(program)])).digest("hex")
+
 function diagnosis(r,scene){
   const info=summary(r,scene),why=r.report?.reason??r.phase
   const details=explainRun(r)
@@ -372,7 +374,7 @@ export class Programs {
     if(r.multi){this.#routines.observe(agent,r);return}
     if(r.lesson||!diagnosis(r,r.scene).canSave)return
     const p=JSON.parse(r.source),digest=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex")
-    const shape=digest([r.workspace,taskShape(p)])
+    const shape=lessonKey(r.workspace,p)
     const rows=this.#lessons.get(agent)??new Map(),{summary,row}=analyzeExperience(p,r.report,rows.get(shape),digest)
     const coach=this.#cadence.get(agent)??cadenceCoach()
     if(!r.tuned){coach.note(p,[r.workspace,r.window],r.report);this.#cadence.set(agent,coach)}
@@ -405,7 +407,11 @@ export class Programs {
       const entries=()=>Array.from(table.entries()).filter(([k])=>k.startsWith(prefix)).map(([,v])=>v)
       const backup=id=>"prior_"+prefix+id
       const meta=({id,tag,title})=>({id,tag,title,hasPrevious:!!table.get(backup(id))})
-      if(a.action==="match")return {matches:rankTemplates(entries(),a),next:"read",authorized:false,dispatched:false}
+      if(a.action==="match"){
+        const history=this.#lessons.get(agent)
+        const prior=p=>history?.get(lessonKey(workspace,p))
+        return {matches:rankTemplates(entries(),a,prior),next:"read",authorized:false,dispatched:false}
+      }
       if(a.action==="list")return {templates:entries().map(meta)}
       const k=prefix+a.id,old=table.get(k)
       if(a.action!=="read"&&(old?.tag??"new")!==a.base)throw Error("模板版本已变化，请先 read 取最新 tag。")
@@ -797,7 +803,7 @@ export class Programs {
 export function programTool(invoke){
   const text={type:"string"},object={type:"object"}
   return {name:"pulse_program",host:"independent",timeoutMs:20000,
-    description:"主模型编写实时程序。sdk 查询本机 Node SDK 入口，不执行源码。inspectLayout 按目标和相邻标识生成只读定位草稿。单页 delivery:latest 持续取新图，framing:auto 预检单段取景、固定区减图、单目标只读失锁回全幅。compose 按 scene 生成状态分支草稿，不授权或执行。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查来源，connect 请求本机选窗或全部屏幕。整屏只读，用 frame 取 A，不能操作；窗口按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算，preview:true 可为直线 yield 生成余项草稿；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
+    description:"主模型编写实时程序。连续操作优先同一程序按回执推进，避免逐次重启、固定等待；未决不重发。sdk 查询本机 Node SDK 入口，不执行源码。inspectLayout 按目标和相邻标识生成只读定位草稿。单页 delivery:latest 持续取新图，framing:auto 预检单段取景、固定区减图、单目标只读失锁回全幅。compose 按 scene 生成状态分支草稿，不授权或执行。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查来源，connect 请求本机选窗或全部屏幕。整屏只读，用 frame 取 A，不能操作；窗口按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算，preview:true 可为直线 yield 生成余项草稿；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
     parameters:{type:"object",additionalProperties:false,required:["action"],properties:{
       action:{type:"string",enum:["followReview","inspectLayout","compose","pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","sdk","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
       review:{type:"object",description:"followReview：省略 review 查本会话能力，填写时仅回应当前观察事件，传 event、skill，按建议带 box 或 slot；plan 控制本机观察，template 仅选模板供预演。"},

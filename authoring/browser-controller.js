@@ -50,13 +50,21 @@ export async function runController(source,valid,life,step,raw,gate){
   const execution=AbortSignal.any([life,source.signal,AbortSignal.timeout(totalMs)])
   const listening=totalMs===ms?execution:AbortSignal.any([execution,AbortSignal.timeout(ms)])
   const capture=timingWindow(),compute=timingWindow(),ages=timingWindow(),tail=[]
+  const receipts=timingWindow(),resumes=timingWindow()
+  let sentAt=null,confirmedAt=null
+  const received=()=>{
+    confirmedAt=performance.now()
+    if(sentAt!==null)receipts.push(confirmedAt-sentAt)
+    sentAt=null
+  }
   let frames=0,dropped=0,attempted=0,applied=0,seen=0,previous=null,phase="review"
   let holds=0,verifiedHolds=0,appReceipts=0,confirmed=null
   const finish=reason=>({attempt,reason,frames,dropped,attempted,applied,seen,pending:!!previous,
     holdTiming:{requested:holds,verified:verifiedHolds,unverified:holds-verifiedHolds},
     programComplete:reason==="complete",observedComplete:reason==="complete"&&!previous,
     appReceipts,feedback:appReceipts?"application-readback":"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
-    timing:{captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages)}})
+    timing:{captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages),
+      dispatchToAckMs:stat(receipts),ackToNextInputMs:stat(resumes)}})
   const canStart=()=>!listening.aborted&&performance.now()<triggerUntil
   const stopped=()=>life.aborted?"stopped":source.signal.aborted?"source-ended":"timeout"
   let nextCapture=start
@@ -102,7 +110,7 @@ export async function runController(source,valid,life,step,raw,gate){
       if((d.ack||d.action)&&performance.now()>=expires)return finish("stale")
       if(d.ack){
         if(!previous)return finish("unexpected-ack")
-        previous.ackFrame=frames;seen++;previous=null
+        received();previous.ackFrame=frames;seen++;previous=null
       }
       if(previous&&(d.done||d.action))return finish("missing-ack")
       if(d.done)return finish("complete")
@@ -123,6 +131,9 @@ export async function runController(source,valid,life,step,raw,gate){
         previous={serial:attempted,frame:frames,action:gesture,x,y,hold,applied:false}
         tail.push(previous);if(tail.length>32)tail.shift()
         phase="input";gate.enter("executing");ages.push(performance.now()-at)
+        sentAt=performance.now()
+        if(confirmedAt!==null)resumes.push(sentAt-confirmedAt)
+        confirmedAt=null
         const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},execution)
         if(receipt?.delivery)previous.delivery=receipt.delivery
         if(hold&&receipt?.delivery?.timing?.status==="verified")verifiedHolds++
@@ -134,7 +145,7 @@ export async function runController(source,valid,life,step,raw,gate){
         if(receipt.feedback?.missing)return finish("feedback-missing")
         if(appAck&&receipt.feedback?.revision){
           valid(execution);if(performance.now()>=finishBy)return finish(stopped())
-          previous.readback={...receipt.feedback};appReceipts++;seen++
+          received();previous.readback={...receipt.feedback};appReceipts++;seen++
           confirmed={serial:previous.serial,...previous.readback};previous=null
           if(appAck==="finish")return finish("complete")
           // The confirmed operation needs no second ack. The next decision

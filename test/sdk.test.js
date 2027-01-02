@@ -45,6 +45,49 @@ function fixture(t,overrides={}){
   t.after(async()=>{owner.abort();await runner.close()})
   return {calls,plans,runner,page,owner,opts,source,binding,run:step=>runner.runJS({...opts,step})}
 }
+
+test("one lease handles several effects, verifies fresh frames, and never dispatches during animation",async t=>{
+  const {runner,opts,calls,plans}=fixture(t)
+  let frames=0,reads=0
+  const result=await runner.runJS({...opts,limit:2,steps:[
+    {locate:()=>tap,confirm:({frame,previous})=>{reads++;return previous.serial===1&&frame>=4}},
+    {locate:({frame})=>{frames=frame;return {...tap,x:7}},confirm:({frame,previous})=>frame>frames&&previous.serial===2}
+  ]})
+  assert.equal(plans.length,1);assert.equal(result.applied,2);assert.equal(result.seen,2)
+  assert.equal(reads,3);assert.equal(frames,4);assert.equal(calls.filter(x=>x==="down").length,2)
+  assert.equal(result.reason,"complete");assert.deepEqual(result.sequence,{total:2,confirmed:2,stalled:false})
+  assert.equal(result.timing.dispatchToAckMs.n,2);assert.equal(result.timing.ackToNextInputMs.n,1)
+})
+
+test("successive single-action runs expose the handoff gap, clearHistory removes the advisory",async t=>{
+  const {runner,opts}=fixture(t)
+  const act=()=>runner.runJS({...opts,step:({previous})=>previous?{ack:true,done:true}:tap})
+  assert.equal((await act()).scheduling,undefined)
+  const diagnostic=(await act()).scheduling
+  assert.equal(diagnostic.singleRuns,2);assert.ok(diagnostic.betweenRunsMs>=0)
+  assert.equal(diagnostic.next,"runJS.steps");runner.clearHistory()
+  assert.equal((await act()).scheduling,undefined)
+})
+
+test("a stalled step holds the original receipt, never replays or advances it",async t=>{
+  const {runner,opts,calls}=fixture(t)
+  const r=await runner.runJS({...opts,limit:2,steps:[
+    {locate:()=>tap,confirm:()=>false,progress:()=>1,idleMs:50},
+    {locate:()=>tap,confirm:()=>true}
+  ]})
+  assert.equal(r.reason,"sequence-stalled");assert.equal(r.seen,0);assert.equal(r.pending,true)
+  assert.equal(calls.filter(c=>c==="down").length,1);assert.ok(r.reviewId)
+})
+
+test("progress extends observation only on a new milestone, not on repeated images",async()=>{
+  const signal=new AbortController().signal
+  const step=sdk.observedSteps([{idleMs:100,locate:()=>tap,confirm:()=>false,progress:f=>f.mark}])
+  await step({frame:1,atMs:0,signal})
+  const seen=(frame,atMs,mark)=>step({frame,atMs,signal,previous:{serial:1},mark})
+  await seen(2,60,1);await seen(3,140,2);await seen(4,220,2)
+  await assert.rejects(seen(5,250,1),/evidence/)
+  assert.deepEqual(step.status(),{total:1,confirmed:0,stalled:true})
+})
 const tap={action:"tap",x:6,y:5}
 
 test("JS gets fresh BGRX, clip-local coordinates and a copy of the previous receipt",async t=>{

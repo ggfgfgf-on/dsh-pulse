@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.7.0 正式版
+# Pulse 使用说明 · 0.8.0 正式版
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.7.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.8.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -841,6 +841,20 @@ C5!save
 
 用户完成 `resync=watch` 校时后 60 秒内，若所有来源有共同的连续末段，可用 `pulse_sense` 的 `align` 和 `input.events` 对照 2–16 个已有的 `{source,stampMs,uncertaintyMs?}` 记录。时间戳必须使用对应来源的单调毫秒时钟并落在 `usableRemoteMs` 内。相交区间不判断先后；不改变系统时钟、不证明因果。
 
+### 自动选择本地跟随方式
+
+`/pulse uniform precise` 选择窗口并点「仅预览所选窗口」。拖框后 20 秒内启动，或直接给千分选区。以下命令按场景选一条：
+
+```text
+/pulse follow auto seconds=60
+/pulse follow auto views=编号甲,编号乙 seconds=60
+/pulse follow auto seconds=120 review=hybrid share=events goal=找回刚才框选的物品
+```
+
+第一次有多个视角时，用 `/pulse patterns` 查同一个对象的完整视图编号，逗号分隔，最多三个。普通 `follow views` 也能建立组合。连续三次收到实际外观匹配后，当前插件实例在该工作区记住这组编号。后续 `auto` 比较新选区与最多四组最近记录，只有唯一可靠匹配才启用多视图，并保留本地核验的否决权；否则用单框跟随与失锁重找。删改引用视图会终止其绑定。没有自动保存新的图片，重载后可重新指定已有编号。
+
+`/pulse stats` 与 `pulse_follow.automatic` 可查看实际使用的路线和各自帧数。组合表示相似外观，不证明身份。`review=hybrid` 另行启用当前会话复核，`share=images` 会发送本轮新画面。
+
 ### 让当前会话帮忙找回目标
 
 若已有两张不同姿态的样本，先试 `/pulse patterns` 查完整视图编号，再用 `/pulse follow views 编号甲,编号乙 seconds=12`。普通单框不会自动取用这两张样本。同貌物体互换时，外观仍可能认错。
@@ -869,6 +883,8 @@ C5!save
 保存视图支持 4–12 秒的 `hybrid`，先在本轮画面中成功匹配才可请求。旧样本留在本机；新画面仍按 `share` 处理。删改视图会使绑定失效。
 
 通过 `pulse_program` 的 `{"action":"followReview"}` 可只查当前会话、独立请求、图像和声音摘要支持情况，不触发采集。只有待答事件可用同一动作附 `review` 提交判断。可选择固定尺寸跟踪 `track`、变尺度 `scan`、候选序号 `pick`、初始外观 `reference`，或 `wait`、`absent`、`unclear`。可在定位建议中附 `plan` 指定连续帧数 `frames`（3–6）、观察时限 `ms`（600–8000）、失配后 `onLoss`（`wait` 或 `reference`）。
+
+主模型可指定 `repeatMs`（0–12000 毫秒）限制相同触发的重复请求；切场、重新出现和新的丢失可提前触发。`absent` 可用 `resumeFrames`（2–6，默认 3）要求新图连续确认。失配、冲突或切场会打断连续证据。
 
 `/pulse stats` 看当前进展；`pulse_follow` 的 `review` 返回实际共享方式、最近响应时延、已收建议和新帧通过段数。事件最多有效 24 秒，迟到、切场、换窗和已停止的结果不能沿用。模型圈出的历史位置只用于提取外观，需在回复后新采的至少三帧里重新定位；竞争候选和独立核验仍可否决。结果不确认身份，也不派发输入。`/pulse stop` 结束观察。
 
@@ -1148,9 +1164,35 @@ try {
 
 **先定位安装件。** 让模型调用 `pulse_program`，参数 `{"action":"sdk"}`。它只返回当前实例的 `version`、`moduleUrl`、`guideUrl` 等说明，不搜索工作区、不执行代码，也不授予页面。由同机、能读取安装目录的 Node 进程 `await import(moduleUrl)`；更新后重新查询，不要拼接目录或依赖缓存路径。普通 npm 项目已声明本包时也可用 `import * as sdk from "dsh-pulse/sdk"`。原来的 `dsh-pulse/browser` 与 JSON 程序继续可用。
 
-**先做本地自检。** Windows x64 需 Node 22+ 和本机 Edge。在安装目录运行 `npm run verify:sdk`。示例使用新的隔离页和本地复选框：JavaScript 按红色画面点一次，取新图看到绿色才报告反馈；再由原指令程序独立核对。也可以把 [示例](experiments/sdk-smoke.mjs) 复制到空目录，用 `node sdk-smoke.mjs "<上一步返回的 moduleUrl>"` 运行。离线 ZIP 已带 Playwright Core，无需另装浏览器驱动或 pngjs；用自有页面时无需启动新的 Edge。
+**先做本地自检。** Windows x64 需 Node 22+ 和本机 Edge。在安装目录运行 `npm run verify:sdk`。示例使用新的隔离页和本地复选框：一个本地程序触发三次变色，每步由下一张图确认，最后由原指令程序独立核对。也可以把 [示例](experiments/sdk-smoke.mjs) 复制到空目录，用 `node sdk-smoke.mjs "<上一步返回的 moduleUrl>"` 运行。离线 ZIP 已带 Playwright Core，无需另装浏览器驱动或 pngjs；用自有页面时无需启动新的 Edge。
 
 **运行位置。** 回调只在调用方自己的 Node 进程中运行，拥有该进程的权限；它不是脚本沙箱。不要把网页或外部来源的脚本交给它。`pulse_program` 不接受 JS 源码。`pulse_skill` 继续只处理隔离的只读转换。`runJS` 不接管 Host 已登记的窗口或会话；独立进程由调用方用 `runner.stop()` 或 `AbortSignal` 终止，不受面板的停止按钮管理。
+
+### 让本机连续完成一组动作
+
+先决定要验证什么，再为一个完整阶段写一份程序。固定步骤用 `runJS({steps})`；需要随画面临时选下一步时用原来的 `step`。不要把一轮里每次移动和点击拆成独立脚本。模型根据任务决定定位条件、采样节拍、允许的按住时长、阶段总时限和停滞策略。窗口绑定、批准的输入范围、图像时效和取消仍由执行器检查。
+
+例如在一个已绑定的页面中，先选项目，再提交选择。`source` 应当已经批准两个区域和两个动作。下例里的 `locateItem`、`itemSelected`、`locateApply`、`isApplied` 都由调用方按页面定义；定位函数只使用当前 `frame`，没有可靠目标就返回 `null`。
+
+```js
+const steps = [
+  { locate: locateItem, confirm: itemSelected },
+  { locate: locateApply, confirm: isApplied, idleMs: 2000, progress: readStage }
+]
+const result = await runner.runJS({
+  name: "选择并应用", source, signal, ms: 12000, tick: 16,
+  limit: steps.length, effects: [{action: "tap", region: list}, {action: "tap", region: button}], steps
+})
+```
+
+- 每个 `locate(frame)` 返回 `{action:"tap",x,y}`、`{action:"move",x,y}`、带已批准 `hold` 的点击，或在还没就绪时返回空值。位置是当前取景内像素。一次运行只用一套绑定和总时限。
+- `confirm(frame,input)` 只能在派发后的新图上确认原步骤；返回 `true` 才能进入下一步。能够确认且下一目标已就绪时，同一张新图可用于下一步定位。不能仅凭投递成功或任意像素变化确认任务完成。
+- 可选 `progress(frame,input)` 返回非负整数，表示已看见的进展阶段。定位前 `input` 为 `null`。例如尚未响应为 0、回合已结束为 1、新手牌开始发放为 2。只有升到新阶段才刷新 `idleMs`；重复画面和来回闪动不续时。总时限独立有效。
+- 使用 `steps` 时，`limit` 等于步骤数，不与 `step` 或 `appAck:"finish"` 并用。`sequence.confirmed` 是本轮已核对的步骤数；`sequence-stalled` 表示没有新进展。先看 `pending` 和 `reviewId`，未决时只核对原动作，不能重放。
+- `timing.dispatchToAckMs` 从发出输入到回执；`ackToNextInputMs` 是本地确认到发出下一动作的间隔。它们均不包含进程启动前和退出后的空档。同一个运行器、同一页面连续两次完成单输入程序时，`scheduling.betweenRunsMs` 显示调用间隔。跨进程没有共享历史。
+- 录制截图可在运行期留在内存，结束后再写文件。若要等动画结束，请用目标和结算条件检查下一帧。不要靠延时认定上一步成功。
+
+SDK 中的 `new VisualTracks(1,"candidate")` 专供当前只剩一个可见候选的情况。至少需要两个不同时间的相符观测；出现第二个候选或视图中断时撤框。重新组成多目标组需重新建立测量，不继承身份。`/pulse follow tracks` 仍是 2–8 个目标。
 
 下面是一个只读程序。`page` 是调用方持有的受控页面；`check` 同步检查授权、身份和固定布局；生命周期由 `signal` 绑定。每帧只把像素、计时和前次动作摘要交给模型编写的函数：
 
@@ -1354,6 +1396,8 @@ try {
 - `pageSource` 本身支持局部复看。自有提供方可实现 `captureRegion({x,y,width,height},signal)`，坐标相对授权的局部图，须对应同一有效页面和固定几何，返回当次新截的非交错 PNG。没有该能力、内部缩放或范围不合适时读取整幅授权图。保留身份、有效期、次数与输入边界检查。
 
 ### 程序与复用
+
+`match` 先按目标文字及所需信号匹配。若同分，在本会话、同工作区内优先参考相同程序结构的已完成历史。`experience` 只提示次数、变动过的配置名和建议重新检查的传感器。旧图、旧位置、旧授权不会用于新输入。`context` 的 `clear:true` 可清除此类运行经验。
 
 - 段首可加 `entry:[信号,0或1,超时毫秒,稳定毫秒]`，至少稳定 40 毫秒才执行正文；上段 `finish` 仍须单独满足。
 - 跟随可在循环中用 `["send","move","area","target"]`，其中 `target` 为 `track`。连续两帧实见、置信分至少 35 且位置在框内才移动，下一条必须 `ack`。同色交叉、近似并列或待复核时不发动作，重现另起段，不能据此声称身份连续。

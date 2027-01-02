@@ -1,6 +1,6 @@
 import test from "node:test"
 import {strict as assert} from "node:assert"
-import {parseTracks,VisualTracks,trackFrame} from "../authoring/visual-tracks.js"
+import {parseTracks,VisualTracks,RecoveryTracks,trackFrame} from "../authoring/visual-tracks.js"
 import {parseFast} from "../authoring/find.js"
 import {LiveFollow,followTool} from "../authoring/live-follow.js"
 import {now} from "../authoring/sense/native.js"
@@ -8,6 +8,21 @@ import {now} from "../authoring/sense/native.js"
 const blob=(x,s="4",y=260)=>({box:[x-30,y-30,x+30,y+30],shade:s.repeat(64)})
 const run=(t,ms,...items)=>t.step(ms,items).targets
 const a=x=>blob(x,"3"),b=x=>blob(x,"a")
+
+test("a new singleton waits for another measurement, rejects competition and cannot inherit a group identity",()=>{
+  assert.throws(()=>new VisualTracks(1));assert.throws(()=>new RecoveryTracks(1))
+  const t=new VisualTracks(1,"candidate")
+  assert.equal(run(t,0,a(260))[0].region,null)
+  assert.equal(run(t,5,a(261))[0].region,null)
+  const sample=run(t,42,a(262))[0]
+  assert.equal(sample.state,"candidate");assert.deepEqual(sample.region,a(262).box)
+  assert.equal(run(t,90,a(262),a(510))[0].region,null)
+  assert.equal(run(t,130,a(262))[0].region,null)
+  assert.equal(run(t,180,a(262))[0].segment,2)
+  assert.equal(t.step(500,[a(260)]).reason,"gap")
+  t.reset();assert.equal(run(t,600,a(260))[0].region,null)
+  assert.equal(run(t,650,b(260))[0].region,null)
+})
 
 test("tracking requires an explicit short, same-hue opt-in; fast remains distinct",()=>{
   assert.equal(parseTracks("follow tracks 红色方块 count=3").terms.length,3)

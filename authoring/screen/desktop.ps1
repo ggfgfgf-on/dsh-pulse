@@ -34,7 +34,13 @@ public static class DTA {
   public struct POINT {public int X,Y;}
   public static void Activate(IntPtr h){
     if(h==IntPtr.Zero||IsIconic(h)||!IsWindowVisible(h))throw new InvalidOperationException("Window unavailable");
-    if(GetForegroundWindow()!=h){ SetForegroundWindow(h); System.Threading.Thread.Sleep(100); }
+    if(GetForegroundWindow()!=h){
+      SetForegroundWindow(h);var elapsed=System.Diagnostics.Stopwatch.StartNew();
+      while(GetForegroundWindow()!=h && elapsed.ElapsedMilliseconds<100){
+        if(!IsWindowVisible(h)||IsIconic(h)||GetAsyncKeyState(27)<0)throw new InvalidOperationException("Focus changed");
+        System.Threading.Thread.Sleep(4);
+      }
+    }
     Focus(h);
   }
   static void Focus(IntPtr h){

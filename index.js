@@ -302,7 +302,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
       if(cadence==="predict")s.status="局部变化预测：点击「仅预览所选窗口」。同一格至少四次规律变亮后预测下次采样；不稳定则按固定间隔。只调整预览时间，不能据此点击。"
       if(cadence){
         const high=cadence==="fixed80"&&precise?"拖框记复杂外观：/pulse learn badge view，/pulse patterns 查视图和跟随命令。多对象：/pulse follow scene 甲=完整编号 乙=完整编号，可选 records=来源名、pace=even，可追加 when=甲与乙持续靠近。同色多目标：/pulse follow tracks 红色方块 count=3 recover seconds=60。分离后自动新编号可用 recover auto。重叠后可 /pulse follow regroup 1,2 只重编撤框项；/pulse follow review 查历史。拖框后可用 /pulse learn badge 保存明暗轮廓，追加 detail 保存色差与边缘计数，/pulse patterns 查看。/pulse rules 查看版本命令。短闪：/pulse flash 红色圆形（默认帧事件）；局部直接读回示例：/pulse flash 红色圆形 source=direct area=0,0,700,1000（左侧 70%，省略 area 看整个客户区）。自动调速：/pulse follow fast 红色圆形 fps=auto（默认 4 秒）。固定 30 档用 fps=30。":"快速查找需先 /pulse close，再 /pulse uniform precise。"
-        const follow="先准备命令，在仅预览的窗口拖框后 20 秒内发送。/pulse follow visual 默认 12 秒，仅本地。协作示例：/pulse follow recover seconds=120 review=hybrid share=images goal=找回原来的蓝色箱子。hybrid 失锁等事件才请求，model 启动即请求；默认复用当前会话。images 会发所选窗口关键图，events 仅发摘要。目标写在最后。/pulse stats 查看进展，/pulse stop 停止。follow review 仅复盘同貌轨迹。也可用 /pulse follow find 蓝色方块、红色圆形。"+high+"严格跟随 4 秒：/pulse follow 130,333,280,555。四边为客户区千分值，处理后长宽须为 20–250 像素。"
+        const follow="先准备命令，在仅预览的窗口拖框后 20 秒内发送。/pulse follow visual 默认 12 秒，仅本地。/pulse follow auto 依新选区匹配同工作区用过的视图组，首次可加 views=完整编号,完整编号。协作示例：/pulse follow recover seconds=120 review=hybrid share=images goal=找回原来的蓝色箱子。hybrid 失锁等事件才请求，model 启动即请求；默认复用当前会话。images 会发所选窗口关键图，events 仅发摘要。目标写在最后。/pulse stats 查看进展，/pulse stop 停止。follow review 仅复盘同貌轨迹。也可用 /pulse follow find 蓝色方块、红色圆形。"+high+"严格跟随 4 秒：/pulse follow 130,333,280,555。四边为客户区千分值，处理后长宽须为 20–250 像素。"
         s.status=cadence==="fixed80"?follow+" 支持记录的窗口可加 uia；/pulse stats 查采样，/pulse story motion 查历史。":s.status+" "+follow
       }
       return s.status
@@ -426,7 +426,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
           finally{if(s.pendingRule===controller)s.pendingRule=null}
         }
         if(op==="recommend"||op.startsWith("recommend ")||op==="rules"||op==="patterns"||op.startsWith("forget "))return {kind:"success",text:await rules(op,agent,signal)}
-        if(op==="react"||op.startsWith("react ")||op==="follow views"||op.startsWith("follow views ")||op==="follow scene"||op.startsWith("follow scene ")){
+        if(op==="react"||op.startsWith("react ")||op==="follow auto"||op.startsWith("follow auto ")||op==="follow views"||op.startsWith("follow views ")||op==="follow scene"||op.startsWith("follow scene ")){
           const session=find(agent),follow=session?.follow
           if(!follow||!session.bus.binding)throw Error("请先 /pulse uniform precise，选窗并点「仅预览所选窗口」。")
           if(session.pendingRule)throw Error("规则正在准备，请稍候或先 /pulse stop。")
@@ -434,7 +434,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
           const stop=AbortSignal.any([signal,session.life.signal,controller.signal].filter(Boolean))
           let pin
           try{
-            const raw=op.startsWith("follow views ")?parseReview(op).raw:op
+            const raw=/^follow (views|auto) /.test(op)?parseReview(op).raw:op
             pin=await rules(raw,agent,stop);stop.throwIfAborted()
             if(session!==find(agent)||session.bus.epoch!==epoch||pin.signal.aborted)throw Error("窗口或规则已改变，请重新选择。")
             return {kind:"success",text:await follow.arm(op,stop,pin)}

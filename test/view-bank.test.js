@@ -15,6 +15,20 @@ function setup(){
   return {old,detail,views,book,learn,drop}
 }
 
+test("auto reuses only a proven group in its own workspace, with revocation and a fresh run of observations",async()=>{
+  const {book,learn,drop}=setup(),a=await learn("face"),b=await learn("lean",{...grid,shade:"fedc".repeat(256)})
+  const group=await book.pin("A",`follow views ${b},${a}`)
+  group.matched();group.matched();group.matched(false);group.matched();group.matched()
+  assert.equal((await book.pin("A","follow auto")).groups.length,0)
+  group.matched();group.release()
+  const pin=await book.pin("A","follow auto seconds=30")
+  assert.equal(pin.groups.length,1);assert.equal(pin.groups[0].length,2)
+  assert.equal((await book.pin("B","follow auto")).groups.length,0)
+  await drop(a);assert.ok(pin.signal.aborted);pin.release()
+  assert.equal((await book.pin("A","follow auto")).groups.length,0)
+  await assert.rejects(book.pin("A",`follow auto views=${a}`));await book.close()
+})
+
 test("appearance history is separate from old samples and only opaque keys are listed",async()=>{
   const {book,old,detail,views,learn}=setup(),key=await learn("badge")
   const list=await book.call("A",{action:"list"});assert.deepEqual(list.views,[key]);assert.deepEqual(list.patterns,[])

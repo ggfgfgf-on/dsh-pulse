@@ -105,10 +105,20 @@ sealed partial class FlowDesk {
                 FinishSeekReference(q,sent);FinishSeekReference(columnQueue,sent);
                 throw new OperationCanceledException();
             }
-            await Task.Delay(170);if(!live())throw new OperationCanceledException();
-            var first=await Task.Run(()=>app.ObserveColumnPage(scope));
-            await Task.Delay(130);if(!live())throw new OperationCanceledException();
-            var second=await Task.Run(()=>app.ObserveColumnPage(scope));
+            Surface.ColumnPage first=null,second=null;var settling=System.Diagnostics.Stopwatch.StartNew();
+            // Wait for a move, then compare two separate reads of the same new page.
+            do{
+                if(!live())throw new OperationCanceledException();
+                var current=await Task.Run(()=>app.ObserveColumnPage(scope));
+                if(!live())throw new OperationCanceledException();
+                if(current.Owner!=page.Owner||current.Table!=page.Table||current.Width!=page.Width||current.Height!=page.Height||current.Horizontal!=page.Horizontal)
+                    throw new InvalidOperationException("原窗口、表格或编号列已变化，停止查找。");
+                if(first!=null&&current.Mark==first.Mark&&current.At==first.At){second=current;break;}
+                first=current.At>page.At?current:null;
+                var left=300-(int)settling.ElapsedMilliseconds;if(left<=0)break;
+                await Task.Delay(Math.Min(left,first==null?16:32));
+            }while(live());
+            if(!live()||second==null)throw new InvalidOperationException("滚动位置未稳定，请按原号核对。");
             second.Compare(first,false);second.Compare(page,true);second.Include(history);
             using(FlowStore.Lock()){
                 var actual=FlowStore.Previous();

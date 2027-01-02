@@ -151,6 +151,27 @@ const prefix=root=>createHash("sha256").update(root).digest("hex")+"_"
 export class RuleBook {
   #queue=Promise.resolve();#open=new Map();#closed=false
   constructor(table,patterns){this.table=table;this.patterns=patterns}
+  #families=new Map()
+  #remember(pre,keys){
+    // A family is an explicit set of alternate poses. Never infer membership
+    // from names, proximity, a model response or two independent observations.
+    const id=keys.toSorted().join(","),previous=this.#families.get(pre)??[]
+    this.#families.delete(pre)
+    this.#families.set(pre,[id,...previous.filter(r=>r!==id)].slice(0,4))
+    if(this.#families.size>32)this.#families.delete(this.#families.keys().next().value)
+  }
+  #auto(root,raw){
+    if(!root||this.#closed||!this.patterns)throw Error("当前工作区示范库不可用。")
+    const supplied=/^follow auto views=([^ ]+)(?: |$)/.exec(raw)?.[1]
+    const ids=supplied?[supplied]:this.#families.get(prefix(root))??[]
+    const pins=[]
+    try{
+      for(const id of ids)pins.push(this.#views(root,"follow views "+id))
+      const signal=AbortSignal.any(pins.map(p=>p.signal))
+      return {root,signal,groups:pins.map(p=>p.views),fromHistory:!supplied,
+        matched:(index,visible)=>pins[index-1]?.matched(visible),release:()=>{for(const p of pins)p.release()}}
+    }catch(error){for(const p of pins)p.release();throw error}
+  }
   patternCommand(root,raw,read,check){
     const p=this.#queue.then(async()=>{
       if(!root||this.#closed||!this.patterns)throw Error("当前工作区示范库不可用。")
@@ -159,6 +180,8 @@ export class RuleBook {
       if(!raw.startsWith("forget "))throw Error("请检查示范命令。")
       const key=raw.slice(7);this.patterns.resolve(pre,key)
       this.#cancel(pre+"view:"+key)
+      const families=this.#families.get(pre)
+      if(families)this.#families.set(pre,families.filter(s=>!s.split(",").includes(key)))
       for(const [k,row] of this.table.entries()){
         if(!k.startsWith(pre))continue
         const spec=row.versions.find(v=>v.rev===row.active)?.rule.pattern
@@ -172,7 +195,7 @@ export class RuleBook {
     const active=this.#open.get(key);if(!active)return
     this.#open.delete(key);for(const stop of active)stop.abort()
   }
-  close(){this.#closed=true;for(const k of this.#open.keys())this.#cancel(k);return this.#queue}
+  close(){this.#closed=true;this.#families.clear();for(const k of this.#open.keys())this.#cancel(k);return this.#queue}
   call(root,input,check=()=>{}){
     const p=this.#queue.then(async()=>{
       if(this.#closed||!root)throw Error("工作区规则不可用。")
@@ -259,11 +282,18 @@ export class RuleBook {
       const id=pre+"view:"+k,set=this.#open.get(id)??new Set()
       set.add(controller);this.#open.set(id,set);return [id,set]
     })
-    return {views:structuredClone(views),root,...(scene?{objects:scene.objects,condition:scene.condition,even:!!scene.even,...(scene.readerName?{readerName:scene.readerName}:{})}:{}),seconds:scene?.seconds??Number(m?.[2]??6),signal:controller.signal,release:()=>{
+    let accepted=0,released=false
+    const matched=(visible=true)=>{
+      if(!visible){accepted=0;return}
+      if(!released&&!scene&&!this.#closed&&!controller.signal.aborted&&++accepted===3)this.#remember(pre,keys)
+    }
+    return {views:structuredClone(views),matched,root,...(scene?{objects:scene.objects,condition:scene.condition,even:!!scene.even,...(scene.readerName?{readerName:scene.readerName}:{})}:{}),seconds:scene?.seconds??Number(m?.[2]??6),signal:controller.signal,release:()=>{
+      released=true
       for(const [id,set] of entries){set.delete(controller);if(!set.size&&this.#open.get(id)===set)this.#open.delete(id)}
     }}
   }
   #pin(root,raw){
+    if(raw==="follow auto"||raw.startsWith("follow auto "))return this.#auto(root,raw)
     const scene=sceneRequest(raw);if(scene)return this.#views(root,raw,scene)
     if(raw==="follow views"||raw.startsWith("follow views "))return this.#views(root,raw)
     const match=/^react ([a-z][a-z0-9_-]{0,31})@([1-9][0-9]?)\.([a-f0-9]{8})(?: api ([a-z][a-z0-9-]{0,31}))?(?: seconds=([4-9]|[1-5][0-9]|60))?$/.exec(raw)

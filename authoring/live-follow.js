@@ -34,6 +34,7 @@ const decision=z.strictObject({status:z.enum(["stopped","resumed","suspended","f
   region:rect.nullable(),segment:z.number().int().min(1).max(maxFollowFrames),switches:z.number().int().min(0).max(maxFollowFrames).optional(),renewals:z.number().int().nonnegative().max(maxFollowFrames).optional(),
   rejected:z.number().int().nonnegative().max(maxFollowFrames).optional(),scale:z.enum(["small","full"]).nullable()})
 const assistedResult=decision.extend({review:workerReview.optional()})
+const autoResult=assistedResult.extend({route:z.enum(["pixel","recovery","views"]),family:z.number().int().min(0).max(4)})
 const viewResult=decision.extend({view:z.number().int().min(1).max(3).nullable(),angle:z.number().int().min(-30).max(30).nullable(),
   ratio:z.number().min(.7).max(1.4).nullable(),updates:z.number().int().min(0).max(144)})
 const reviewedView=viewResult.extend({review:workerReview.optional()})
@@ -302,8 +303,8 @@ export class LiveFollow {
       if(!t.viewCount||t.readyView)t.pending.review=t.review.before(f)
     }
     const seed=t.seed;t.seed=null
-    const gap=t.viewCount&&(t.viewBroken||f.ordinal!==(t.viewOrdinal??0)+1)
-    if(t.viewCount){t.viewOrdinal=f.ordinal;t.viewBroken=false}
+    const gap=(t.viewCount||t.auto)&&(t.viewBroken||f.ordinal!==(t.viewOrdinal??0)+1)
+    if(t.viewCount||t.auto){t.viewOrdinal=f.ordinal;t.viewBroken=false}
     if(t.scene)t.pending.gap=!!gap
     t.child.stdin.write(JSON.stringify({at,review:t.pending.review,jpeg:f.jpeg,width:f.width,height:f.height,box:f.box,seed:seed??undefined,...(gap?{gap:true}:{})})+"\n")
   }
@@ -396,7 +397,7 @@ export class LiveFollow {
     if(t.origin===undefined||now()-t.origin>=t.duration)return this.finish(t,"end")
     if(!pending||line.length>(t.terms?4096:t.review&&pending.review?.event?385024:640))return this.finish(t,"protocol")
     if(t.terms)return this.acceptTargets(t,line,pending)
-    let data;try{data=(t.viewCount?(t.review?reviewedView:viewResult):t.review?assistedResult:decision).parse(JSON.parse(line))}catch{return this.finish(t,"protocol")}
+    let data;try{data=(t.auto?autoResult:t.viewCount?(t.review?reviewedView:viewResult):t.review?assistedResult:decision).parse(JSON.parse(line))}catch{return this.finish(t,"protocol")}
     const age=now()-pending.acquired
     if(age<0||age>=(t.visual?120:190))return this.finish(t,"stale")
     if(!Object.hasOwn(guidance,data.reason)||Boolean(data.region)!==["following","resumed","candidate"].includes(data.status)||
@@ -407,7 +408,13 @@ export class LiveFollow {
         [data.view,data.angle,data.ratio].some(v=>(v!==null)!==(!!data.region&&!(t.review&&data.reason==="reviewed"))))return this.finish(t,"protocol")
     }
     if(data.status==="stopped")return this.finish(t,data.reason)
-    if(t.visual&&pending.acquired!==t.newest){t.review?.skipped(pending.review);t.skipped++;if(t.viewCount)t.viewBroken=true;return}
+    if(t.visual&&pending.acquired!==t.newest){t.review?.skipped(pending.review);t.skipped++;if(t.viewCount||t.auto)t.viewBroken=true;return}
+    if(t.auto){
+      const {family,route}=data
+      if(family>t.auto.groups||!!family!==(route==="views")||(!t.review&&data.review))return this.finish(t,"protocol")
+      t.auto.route=route;t.auto.family=family;t.auto[route]++
+      delete data.family;delete data.route
+    }
     if(t.review){
       if(!t.review.valid())return this.finish(t,"scope")
       const extra=data.review;delete data.review
@@ -415,6 +422,7 @@ export class LiveFollow {
       if(t.viewCount&&data.region&&data.view&&extra.state!=="unseeded")t.readyView=true
       if(!t.viewCount||t.readyView)t.review.after(data,extra,pending)
     }
+    if(t.auto?.family)t.viewPin.matched(t.auto.family,!!data.region&&data.reason!=="reviewed")
     t.processed++;t.latest={...data,acquired:pending.acquired};t.segments=data.segment
     if(t.visual)t.switches=data.switches??0
     if(t.visual&&!t.viewCount&&!t.terms){
@@ -435,6 +443,7 @@ export class LiveFollow {
       }
     }
     if(t.viewCount){
+      t.viewPin.matched?.(!!(data.region&&data.view))
       t.reported+=Number(!!data.region);t.twins+=Number(data.reason==="ambiguous");t.adjusted=data.updates
       if(t.processed===1)t.started.resolve()
     }
@@ -566,8 +575,13 @@ export class LiveFollow {
       return (slots?`仅重编 ${slots.join("、")} 号，其他轨迹继续独立核对。`:"已撤销整组旧位置。")+"5 秒内等分离且连续三帧相符，按从左到右分配新代次，不继承身份或延长观察。"
     }
     const reviewRequest=parseReview(raw);raw=reviewRequest.raw
+    const auto=!!pin?.groups
+    if(auto){
+      if(!/^follow auto(?: |$)/.test(raw))throw Error("自动跟随参数无效。")
+      raw=raw.replace(/^follow auto(?: views=[a-z0-9_@,-]+)?(?= |$)/,"follow visual")
+    }
     const views=pin?.views
-    const find=views?{seconds:pin.seconds,terms:pin.objects}:pin?ruleInput(pin):parseFlash(raw)??parseTracks(raw)??parseFast(raw)??parseFind(raw),prior=this.current
+    const find=views?{seconds:pin.seconds,terms:pin.objects}:pin&&!auto?ruleInput(pin):parseFlash(raw)??parseTracks(raw)??parseFast(raw)??parseFind(raw),prior=this.current
     if(find?.again&&(!this.valid(prior)||!prior?.done||!prior.memo||now()>=prior.recallUntil))
       throw Error("没有有效的同窗外观记录。请先用 /pulse follow find 查找色形目标，正常结束后 60 秒内复查。")
     const memory=find?.again?prior.memo:null
@@ -578,7 +592,7 @@ export class LiveFollow {
     const picked=this.selection
     const region=find?[0,0,1000,1000]:match?.[2]?.split(",").map(Number)??(visual&&picked?.id===this.session.bus.epoch&&picked.expires>now()?picked.region:null)
     const area=rect.safeParse(region)
-    if((views||find?.flash||find?.hz)&&(this.session.cadence!=="fixed80"||!this.session.precise))throw Error(text("clock"))
+    if((auto||views||find?.flash||find?.hz)&&(this.session.cadence!=="fixed80"||!this.session.precise))throw Error(text("clock"))
     if(find&&!this.session.bus.binding)throw Error("请先选窗并点「仅预览所选窗口」，然后再按描述查找。")
     if(visual&&!this.session.bus.binding)throw Error("请先选窗并点「仅预览所选窗口」，再在预览图拖框。")
     if(visual&&!region&&reviewRequest.config)throw Error("请先准备好原协作命令，在预览图重新拖框后 20 秒内发送，或补上千分选区。")
@@ -592,8 +606,10 @@ export class LiveFollow {
     const t=this.current={recover,intervals,...bus.binding,id:bus.epoch,source:randomUUID(),requestAt:now(),hz:find?.hz,flash:find?.flash,area:find?.area,appearances:0,conflicts:0,adaptive:!!find?.adaptive,region:area.data,terms,again:!!memory,phrase:terms?.find(q=>q.text)?.text,pickId:!find&&visual&&!match[2]?picked.pickId:null,uia:match?.[1]==="uia",visual,seconds,duration:1000*seconds,limit:(find?.flash?(["event","direct","rapid"].includes(find.flash)?120:60):find?.hz??12)*seconds,last:-1,newest:-1,
       extended:!!find?.extended,marked:!!find?.marked,tracker:find?.extended?new RecoveryTracks(find.count,{marked:!!find.marked,auto:!!find.auto}):find?.count?new VisualTracks(find.count):null,switchCount:0,limited:0,counts:{15:0,30:0,60:0},
       started:Promise.withResolvers(),received:0,skipped:0,processed:0,segments:0,paused:0}
-    if(views){
-      t.viewPin=pin;t.viewCount=views.length;t.reported=t.twins=t.adjusted=0
+    if(views||auto){
+      t.viewPin=pin
+      if(auto)t.auto={groups:pin.groups.length,fromHistory:pin.fromHistory,route:null,family:0,pixel:0,recovery:0,views:0}
+      else{t.viewCount=views.length;t.reported=t.twins=t.adjusted=0}
       if(pin.objects){t.scene=new SceneMemory(pin.objects,pin.condition,seconds);t.even=even}
       t.onChange=()=>{if(this.current===t){this.finish(t,"ruleChanged");this.drop()}}
       pin.signal.addEventListener("abort",t.onChange,{once:true})
@@ -621,7 +637,7 @@ export class LiveFollow {
       if(!t.root||!this.valid(t))throw Error("窗口或工作区已改变。")
       if(reviewRequest.config){
         const saved=views&&!pin.objects&&reviewRequest.config.mode==="hybrid"
-        if((!saved&&(!intervals||pin))||!visual||terms||!t.root)throw Error("协作仅适用于单目标跟随。")
+        if((!saved&&(!intervals||pin&&!auto))||!visual||terms||!t.root)throw Error("协作仅适用于单目标跟随。")
         t.review=new FollowReview({ctx:this.ctx,agent:this.session.agent,config:reviewRequest.config,
           match:this.match?(query,stop)=>this.match(this.session.agent,query,stop):null,
           alive:()=>this.valid(t)&&!t.done&&(t.origin===undefined||now()-t.origin<t.duration),
@@ -661,6 +677,7 @@ export class LiveFollow {
         const output=createInterface({input:p.stdout,crlfDelay:Infinity});output.on("line",l=>this.accept(t,l))
         p.once("close",()=>{output.close();failed();this.children.delete(closed.promise);closed.resolve()})
         const request=t.scene?{views,seconds,groups:pin.objects.map(o=>o.views.length)}:views?{views,seconds,...(t.review?{review:"hybrid"}:{})}:terms?{queries:terms.map(q=>q.text?{glyph:true}:q),previous:memory}:{region:t.region,uia:t.uia,visual,seconds,review:t.review?.config.mode,...(intervals?{segmentSeconds:intervals.span}:{}),...(recover?{recover:true}:{})}
+        if(auto)request.groups=pin.groups
         p.stdin.write(JSON.stringify(request)+"\n")
       }
       await t.started.promise;signal.throwIfAborted()
@@ -677,6 +694,7 @@ export class LiveFollow {
       if(t.hz)return `快速查找已开始：${terms.length} 个目标，${seconds} 秒，上限 ${t.hz} 帧/秒，仅看外观，不读 UIA。快速模式不能用 again 续查，虚线为未确认候选。面板 Esc 或 /pulse stop 停止，/pulse stats 查实际反馈。`
       if(terms)return `开始 ${seconds} 秒纯视觉${memory?"复查":"查找"}，${terms.length===1?"编号 1":`按描述顺序编号 1–${terms.length}`}，不查 UIA。${t.phrase?"用本机 OCR 定位文字，随后只跟踪字形。":""}失联撤框，金色虚线是未核实身份的外观候选。Esc 或 /pulse stop 停止，pulse_follow 只读。`
       const chunk=intervals?.total>1?`每 ${intervals.span} 秒同窗续接，共 ${intervals.total} 段。` : ""
+      if(auto)return `自动跟随 ${seconds} 秒，首帧核对 ${t.auto.groups} 组本地视图，无唯一匹配就用单框跟随和失锁重找。${chunk}${t.review?.notice()??"仅本机观察。"}/pulse stats 查看实际路线。`
       if(t.review)return `已开始 ${seconds} 秒只读观察${t.review.notice()}。${chunk}模型建议需在新画面复核，不能点击。`
       if(recover)return `已开始 ${seconds} 秒外观重找。${chunk}多帧确认，失配时撤框，重现另计新段。不能识别身份或点击。Esc 或 /pulse stop 停止。`
       return `开始 ${seconds} 秒只读跟随。${chunk}客户区选框 ${t.region.join(",")}。${visual?"只看画面，不查 UIA；失联时可重找相似图案并另起候选段，不能证明身份":t.uia?"按同窗 UIA 记录与外观复核，遮挡后仅在两者一致时另开新段":"仅按外观，失联后停止"}。面板内 Esc 或 /pulse stop 停止。模型可用 pulse_follow 查询候选或结束原因，不发送画面或控件内容。结束后约 60 秒内可查摘要，不能获取旧位置。`
@@ -719,8 +737,9 @@ export class LiveFollow {
     const valid=age>=0&&age<(t.visual?120:190)&&!superseded&&!t.done
     const status=t.done?(t.reason==="end"?"ended":"stopped"):freshness(t)??(!data||superseded?"waiting":valid?data.status:"stale")
     return {status,reason:t.done?t.reason:valid?data.reason:status,uia:t.uia||!!t.marked,ageMs:valid?Math.round(age):null,
-      ...(t.visual?{mode:t.recover?"recover":t.scene?"scene":t.viewCount?"views":t.tracker?"tracks":t.hz?"fast":t.terms?"find":"visual",limitSeconds:t.seconds,scale:valid?data.scale??null:null,switches:t.switches??0,elapsedMs:t.elapsedMs??null,endedBy:t.endedBy??null,appearanceOnly:!t.marked}:{}),
+      ...(t.visual?{mode:t.auto?"auto":t.recover?"recover":t.scene?"scene":t.viewCount?"views":t.tracker?"tracks":t.hz?"fast":t.terms?"find":"visual",limitSeconds:t.seconds,scale:valid?data.scale??null:null,switches:t.switches??0,elapsedMs:t.elapsedMs??null,endedBy:t.endedBy??null,appearanceOnly:!t.marked}:{}),
       ...(t.observation?{observation:structuredClone(t.observation)}:{}),
+      ...(t.auto?{automatic:{...t.auto}}:{}),
       ...(t.intervals?{intervals:structuredClone(t.intervals)}:{}),
       ...(t.review?{review:t.review.summary()}:{}),
       ...(t.scene?{scene:{...t.scene.describe(valid?data:null),...(t.records?{records:t.records.report(valid?data.recordState:null)}:{})},...(t.even?{scenePace:"even",preheated:!!t.primed}:{})}:{}),
@@ -772,6 +791,10 @@ export class LiveFollow {
       const periods=segmentCounts(t)
       return [`多对象 · ${visible} · ${t.processed} 帧`,...periods,...(t.records?[`记录相符 ${t.records.counts.matched} 帧 · 证据不足 ${t.records.counts.missing} · 歧义 ${t.records.counts.ambiguous} · 过期 ${t.records.counts.stale} · 变更 ${t.records.counts.changed}`]:[]),...info.history.map((q,i)=>`${q.name}：有框 ${t.tracks?.[i]?.visible??0}，局部 ${q.partial}，竞争 ${q.conflicts}，换外观 ${q.changes}`),...info.advice,`事件提醒 ${info.time.history.alerts} 次 · 近期 ${recent||"暂无"}`].join("\n")
     }
+    if(t.auto){
+      const a=t.auto,label={pixel:"单框跟随",recovery:"失锁重找",views:"已匹配视图组"}[a.route]??"核对新画面"
+      return `${t.done?text(t.reason):label} · 单框 ${a.pixel} 帧 / 重找 ${a.recovery} 帧 / 视图 ${a.views} 帧${t.review?.describe(t.done)??""}`
+    }
     if(t.viewCount&&!t.review)return `外观视图 ${t.viewCount} 个 · ${t.done?endReason(t):why?text(why):t.latest?.acquired!==t.newest?"等待新帧":t.latest?.region?"外观候选，身份未知":"暂不报位置"} · ${t.processed} 帧 · 给框 ${t.reported} 次 · 竞争 ${t.twins} 次 · 临时校准 ${t.adjusted} 次`
     if(t.review){
       if(t.done)return `协作观察 · ${text(t.reason)} · ${t.review.describe(true)}`
@@ -792,7 +815,7 @@ export class LiveFollow {
 }
 
 export function followTool(find){
-  return {name:"pulse_follow",description:"Read a user-started observation. /pulse flash 红色圆形 reports historical appearances only; /pulse react reports counts only. source=direct or rapid supports an optional area in client thousandths. No capture, app writes or click permission. /pulse follow find 蓝色方块、红色圆形 [seconds=N] shows up to 8 numbered targets; only active targets have positions. Same hue: /pulse follow tracks 红色方块 count=2 (2..8); recover [uia|auto] before fps/seconds extends to 1800 s; auto may reseed lost slots as a new generation after 5 disjoint frames and 100 ms; uia requires native record markers, no fallback. User follow regroup [1,2] relabels all or only withheld slots. Labels are generation:slot. follow review [slot=N] reports history. relativeMotion is same-frame only; tracking.relations/events/windows are historical; motion is measured on accepted consecutive observations only, no forecast boxes, identity or actions. Optional /pulse follow fast with distinct colors, fps=auto for 15/30/60 target rates: stats report actual feedbackHz, no identity or actions. User /pulse follow scene A=key,alternate B=key [records=NAME] [pace=even] [seconds=4..300] associates 2 to 8 objects; targets and scene.relations need fresh same-frame evidence. scene.time.current needs fresh evidence. scene.time.history includes at most 64 historical changes and alerts. scene.history, scene.windows (30s frame counts for durations over 60s) and advice are historical. Optional scene.records reports per-frame corroboration, never authorization. Saved views: /pulse follow views key[,key] after preview; only appearance candidates. Visual (no UIA): drag on preview, /pulse follow visual [seconds=4..86400] [segment=4..300]. A reappearance is a new candidate. Optional /pulse follow recover [seconds=4..86400] [segment=4..300] requires multiple frames. Interval counters are historical and never extend total time. Strict: /pulse follow [uia] left,top,right,bottom (0..1000).",
+  return {name:"pulse_follow",description:"Read a user-started observation. /pulse flash 红色圆形 reports historical appearances only; /pulse react reports counts only. source=direct or rapid supports an optional area in client thousandths. No capture, app writes or click permission. /pulse follow find 蓝色方块、红色圆形 [seconds=N] shows up to 8 numbered targets; only active targets have positions. Same hue: /pulse follow tracks 红色方块 count=2 (2..8); recover [uia|auto] before fps/seconds extends to 1800 s; auto may reseed lost slots as a new generation after 5 disjoint frames and 100 ms; uia requires native record markers, no fallback. User follow regroup [1,2] relabels all or only withheld slots. Labels are generation:slot. follow review [slot=N] reports history. relativeMotion is same-frame only; tracking.relations/events/windows are historical; motion is measured on accepted consecutive observations only, no forecast boxes, identity or actions. Optional /pulse follow fast with distinct colors, fps=auto for 15/30/60 target rates: stats report actual feedbackHz, no identity or actions. User /pulse follow scene A=key,alternate B=key [records=NAME] [pace=even] [seconds=4..300] associates 2 to 8 objects; targets and scene.relations need fresh same-frame evidence. scene.time.current needs fresh evidence. scene.time.history includes at most 64 historical changes and alerts. scene.history, scene.windows (30s frame counts for durations over 60s) and advice are historical. Optional scene.records reports per-frame corroboration, never authorization. Single-target /pulse follow auto [views=key,key] [seconds=N] after a fresh selection chooses previously matched views or pixel tracking locally. Optional review=hybrid share=events|images goal=... . Saved views: /pulse follow views key[,key] after preview; only appearance candidates. Visual (no UIA): drag on preview, /pulse follow visual [seconds=4..86400] [segment=4..300]. A reappearance is a new candidate. Optional /pulse follow recover [seconds=4..86400] [segment=4..300] requires multiple frames. Interval counters are historical and never extend total time. Strict: /pulse follow [uia] left,top,right,bottom (0..1000).",
     parameters:{type:"object",additionalProperties:false,properties:{}},output:{schema:{type:"object"},render:(_,v)=>[{type:"text",text:JSON.stringify(v)}]},
     async execute(input,{agent,signal}){
       if(!input||Array.isArray(input)||typeof input!=="object"||Object.keys(input).length)throw Error("只能读取现有跟随，不能从模型发起或更改选窗。")

@@ -30,16 +30,19 @@ function terms(text){
   }
   return out
 }
-export function rankTemplates(rows,request){
+export function rankTemplates(rows,request,prior=()=>null){
   const query=terms(request.query),want=new Set(request.signals??[])
   return rows.flatMap(({id,title,tag,source})=>{
     const p=JSON.parse(source),signals=new Set(family(p).map(s=>s[1]))
     const names=terms([title,id,...Object.keys(p.zones),...Object.keys(p.watch)].join(" "))
     const matches=[...query].filter(t=>names.has(t)).length,common=[...want].filter(k=>signals.has(k))
     if(!matches&&!common.length)return []
-    return [{id,tag,title,matches,common,signalTypes:[...signals],zones:Object.keys(p.zones),actions:explainEffects(p),
+    // Reuse only the shape of a completed task, never its previous bindings.
+    const lesson=prior(p)
+    const experience=lesson?{runs:lesson.runs,recheck:[...lesson.recheck],vary:[...lesson.vary],needsFreshFrame:true}:null
+    return [{id,tag,title,...(experience?{experience}:{}),matches,common,signalTypes:[...signals],zones:Object.keys(p.zones),actions:explainEffects(p),
       score:Math.round(100*(matches+common.length*2)/Math.max(1,query.size+want.size*2))}]
-  }).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,5)
+  }).sort((a,b)=>b.score-a.score||(b.experience?.runs??0)-(a.experience?.runs??0)||a.id.localeCompare(b.id)).slice(0,5)
 }
 
 export function rebind(program,request){

@@ -587,7 +587,7 @@ sealed partial class FlowDesk {
             if(!live())return;
             State("reading","正在定位原窗口与标记，尚未派发。Esc 停止并关闭共享。");
             if(!app.FrontCanvas()){message="无法切到原窗口。请保持窗口可见，再重新观察。";return;}
-            await Task.Delay(130);if(!live())return;
+                if(!await PulseReady.UntilAsync(live,()=>app.ActiveCanvas&&app.EnabledNow,130))return;
             var checkedScene=await canvas.Stable(scope,activeRequest);Rectangle current=Rectangle.Empty;
             bool targetOk=follow!=null?checkedScene.Items.Length==1&&checkedScene.Tracked(patch.Id,out current)&&follow.Bounds.Contains(current):
                 checkedScene.Stamp==read.Stamp&&checkedScene.Boxes.TryGetValue(patch.Id,out current)&&current==box;

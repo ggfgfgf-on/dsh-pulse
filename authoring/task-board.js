@@ -238,6 +238,30 @@ function decide(node,scene,read){
 // This ledger records observations separately from execution. A completed node
 // is historical. Conditions that must still hold belong in `when` and are read anew.
 class Board {
+  // Event handlers clear the channel on feedback, withdrawal and failure.
+  #channel=null;#closed=null
+  get channel(){return this.#channel}
+  set channel(value){
+    if(value===this.#channel)return
+    const previous=this.#closed
+    this.#channel=value;this.#closed=value?new AbortController():null
+    previous?.abort()
+  }
+  async waitForChannel(deadline,signal){
+    while(this.#channel){
+      signal.throwIfAborted()
+      const left=deadline-now()
+      if(left<=0)return
+      const closed=this.#closed.signal
+      await new Promise(resolve=>{
+        const done=()=>{
+          clearTimeout(timer);signal.removeEventListener("abort",done);closed.removeEventListener("abort",done);resolve()
+        }
+        const timer=setTimeout(done,Math.ceil(left))
+        closed.addEventListener("abort",done,{once:true});signal.addEventListener("abort",done,{once:true})
+      })
+    }
+  }
   constructor(workspace){
     this.metrics=newMetrics()
     this.workspace=workspace;this.nodes=new Map();this.previous=new Map();this.until=now()+taskCap.idleMs;this.readLimit=96;this.offerLimit=32
@@ -1235,7 +1259,7 @@ export class Tasks {
           return {...board.status(),waitingFor:"panel",ready:[],hint:"面板正在等待确认或处理上一步。请先处理原提议，或按原版本撤回。"}
         }
         if(action==="wait"&&board.channel){
-          while(board.channel&&now()<deadline){await sleep(110,undefined,{signal:loopSignal});current()}
+          await board.waitForChannel(deadline,loopSignal);current()
           if(board.channel)return {...board.status(),waitingFor:board.waiting()?.status==="waiting-signal"?"signal":"panel"}
         }
         if(board.reads>=board.readLimit)throw Error("观察次数已用完，请核对已有结果。")

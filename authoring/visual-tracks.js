@@ -97,18 +97,26 @@ function sweep(a,b,p,q){
 
 export class VisualTracks {
   constructor(count,policy="guarded"){
-    if(!Number.isInteger(count)||count<2||count>8||!["nearest","predict","guarded"].includes(policy))throw Error("轨迹参数不符合约定。")
+    this.single=count===1&&policy==="candidate"
+    if(!this.single&&(!Number.isInteger(count)||count<2||count>8||!["nearest","predict","guarded"].includes(policy)))throw Error("轨迹参数不符合约定。")
     this.count=count;this.policy=policy;this.slots=[];this.last=null;this.stats={resolved:0,unknown:0,recovered:0,ambiguous:0,expired:0,overflows:0}
   }
   reset(){this.slots=[];this.last=null}
   step(ms,blobs,overflow=false){
     if(!Number.isFinite(ms)||ms<0||this.last!==null&&(ms<=this.last||ms-this.last>240))return {status:"stopped",reason:"gap",targets:[]}
-    this.last=ms;const careful=this.policy==="guarded"
+    this.last=ms;const careful=this.single||this.policy==="guarded"
     const observations=blobs.map(b=>({...b,xy:center(b.box)})).sort((a,b)=>a.xy[0]-b.xy[0]||a.xy[1]-b.xy[1])
     if(!this.slots.length){
       if(overflow||observations.length!==this.count)return {status:"stopped",reason:observations.length<this.count&&!overflow?"missing":"ambiguous",targets:[]}
       this.slots=observations.map(({box,shade,xy})=>({box,shade,points:[{ms,xy}],seen:ms,segment:1,uncertain:false,pending:null,blocked:false}))
+      // A single observation is a seed only. It has no inherited identity.
+      if(this.single){
+        const slot=this.slots[0];slot.uncertain=true;slot.segment=0
+        slot.pending={ms,xy:observations[0].xy}
+        return {status:"searching",reason:"confirming",targets:[{slot:1,state:"confirming",segment:1,region:null}]}
+      }
     }
+    if(this.single&&observations.length>1)overflow=true
     if(overflow)this.stats.overflows++
     const forecast=this.slots.map(t=>{
       const dt=ms-t.seen,last=t.points.at(-1).xy,v=this.policy==="nearest"?[0,0]:velocity(t.points)
@@ -151,7 +159,7 @@ export class VisualTracks {
       const hidden=state=>{
         t.uncertain=true;this.stats.unknown++;if(state!=="confirming")t.pending=null
         if(state==="ambiguous")this.stats.ambiguous++;if(state==="expired")this.stats.expired++
-        return {slot:i+1,state,segment:t.segment,region:null}
+        return {slot:i+1,state,segment:Math.max(1,t.segment),region:null}
       }
       if(p.dt>460)return hidden("expired")
       if(t.blocked||j===-2||overflow)return hidden("ambiguous")
@@ -163,7 +171,7 @@ export class VisualTracks {
         t.segment++;this.stats.recovered++;t.points=[t.pending];t.pending=null;t.uncertain=false
       }
       if(t.seen!==ms)t.points.push({ms,xy:o.xy});t.points=t.points.filter(v=>ms-v.ms<=150).slice(-12);t.seen=ms;this.stats.resolved++
-      return {slot:i+1,state:t.segment===1?"following":"candidate",segment:t.segment,region:o.box.slice()}
+      return {slot:i+1,state:!this.single&&t.segment===1?"following":"candidate",segment:t.segment,region:o.box.slice()}
     })
     const visible=targets.some(v=>v.region)
     return {status:visible?"following":"searching",reason:visible?"match":"uncertain",targets}

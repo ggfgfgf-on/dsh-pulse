@@ -148,10 +148,10 @@ sealed partial class FlowDesk {
                     }
                     if(!app.ActiveCanvas){
                         if(i==0||!app.FrontCanvas())throw new ProgramMachine.Fault("focus");
-                        int stable=0;for(int j=0;j<60&&active()&&stable<3;j++){
-                            stable=app.ActiveCanvas&&app.EnabledNow?stable+1:0;System.Threading.Thread.Sleep(12);
-                        }
-                        if(stable!=3||!active())throw new ProgramMachine.Fault("focus");
+                        int stable=0;
+                        if(!PulseReady.Until(active,()=>{
+                            stable=app.ActiveCanvas&&app.EnabledNow?stable+1:0;return stable==3;
+                        },60*12))throw new ProgramMachine.Fault("focus");
                     }
                     Func<bool> live=()=>active()&&app.ActiveCanvas&&!Surface.SignalStop();
                     if(!live())throw new OperationCanceledException();
@@ -240,7 +240,7 @@ sealed partial class FlowDesk {
             var token=await Exchange(rev,new{action="scene-check",id=request,lease,preflight=true},"无法核对本次程序。");object allowed;
             var firstWindow=job.Windows[0].App;
             if(!live()||!token.TryGetValue("active",out allowed)||!true.Equals(allowed)||!firstWindow.FrontCanvas())return;
-            await Task.Delay(130);if(!live()||!firstWindow.ActiveCanvas)return;
+                if(!await PulseReady.UntilAsync(live,()=>firstWindow.ActiveCanvas&&firstWindow.EnabledNow,130))return;
             var grant=await Exchange(rev,new{action="scene-check",id=request,lease},"原程序已撤回。");
             if(!live()||!grant.TryGetValue("active",out allowed)||!true.Equals(allowed))return;
             if(ExpiredPart(batch)>=0){batch.Current.Reason="stale";return;}

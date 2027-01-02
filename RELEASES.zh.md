@@ -1,16 +1,60 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.7.0 · Windows x64 正式版
+## Pulse 0.8.0 · Windows x64 正式版
 
-[下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/dsh-pulse-0.7.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/dsh-pulse-0.7.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.7.0)
+[下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/dsh-pulse-0.8.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/dsh-pulse-0.8.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.8.0)
 
-**沿用本地识别，按需请当前会话复核。** 单框、多视图和长时观察默认本地运行；可选事件摘要或当前选窗关键图。主模型提出建议后，至少用三张新帧核对。见[协作命令](GUIDE.zh.md#让当前会话帮忙找回目标)。
+**连续执行。** `runner.runJS({steps})` 复用现有控制器。每步分别定位和确认，上一动作得到新证据即可继续；未就绪时观察，停滞时保留原动作的回执状态。已有 `step` 控制器仍可直接使用。
 
-**缩短重找延迟。** 同帧多尺度搜索并行，原有判定顺序、竞争否决和独立核验继续生效。[实测](#070-实测与边界)分别列出单框、双视图和模型协同结果。
+**自动识别。** `/pulse follow auto` 依据新选区在已使用过的视图组和单框跟随之间选择。模型建议按新证据唤醒，`/pulse stats` 查看路线。见[同窗观察](GUIDE.zh.md#自动选择本地跟随方式)和[实测对照](#080-实测与边界)。
 
 本版内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。 可用 `/pulse story wide continuous` 连续记录所选窗口，分页回看，`/pulse story finish` 收尾。
 
-安装后用 `/pulse version` 核对 `0.7.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+安装后用 `/pulse version` 核对 `0.8.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+
+## 0.8.0 实测与边界
+
+### 连续执行和单步调用
+
+0.3.4 已经支持主模型编写程序、本机连续采样和回执核验。本轮修复的是逐次启动脚本、额外等截图、插件内部未按证据唤醒的问题。查看 [SDK 连续步骤](GUIDE.zh.md#让本机连续完成一组动作)和[复验入口](VERIFY.zh.md#080-反馈与连续执行复验)。
+
+- 本机《杀戮尖塔》独立档首战：原分步脚本从起手截图到奖励截图为 269.88 秒。18 次调用中固定等截图合计 12.96 秒，绝大多数时间在调用间隙。重用同一战前自动备份，以已知打法和之前的本地参考图核对手牌、敌人和终屏，单次程序从继续按钮到奖励页 38.13 秒，从首次选牌算约 33.13 秒。三回合七张牌、17 次输入均取得反馈。一次早期尝试未正确区分悬停与出牌，另一次在换回合时过早停下，均单独核实。两轮计时边界和策略不同，不能据此推算通用速度或推理成功率。
+- 原演示的独立九张接龙：保留演示节拍 10.96 秒，就绪推进 4.84 秒；独立扫雷：10.50 秒与 6.08 秒。两组均按画面核验通关。前者保留演示的指针移动，开局随机。另测网页扫雷五局均出现完成画面，其中一局有一次猜测；真实网页纸牌连续翻牌 24 次、牌库归零，仅测翻牌。
+- 同窗持续观察：开发版真实时钟 15 分钟，9,376 份送帧与 9,376 次反馈；更新后另测 5 分钟，3,126 份送帧与 3,126 次反馈。输入为重复交替的实录画面与遮挡，使用真实 Python 进程和模拟主模型，删除示范后停止。不是全天实机或在线模型耐久结论。
+
+### 四站旧程序对照
+
+| 真实页面 | 0.7.0 | 本轮工作树 |
+| --- | ---: | ---: |
+| Human Benchmark 反应 | 99 ms | 102 ms |
+| Human Benchmark 30 靶 | 270 ms/靶 | 264 ms/靶 |
+| Human Benchmark 序列 | 显示第 8 关 | 显示第 8 关 |
+| MeasureHuman 反应 | 169 ms | 171 ms |
+| MeasureHuman 双选 | 20/20，平均 177 ms | 20/20，平均 190 ms |
+| MeasureHuman 五秒连点 | 16.6 次/秒 | 反馈超时，未计分 |
+| ReactionBench 经典 | 中位 168 ms | 中位 171 ms |
+| Aiming.Pro 两段只读跟踪 | 189 帧、98 帧 | 191 帧、100 帧 |
+
+各站复用历史取景和程序，在 1280×800 的独立 Edge 页面上只以可见像素进行定位和计分。选用的是工作树开发期的程序，与发布包的回归验收分开。每项一次，浏览器负载和随机题面会波动；不把几毫秒的变化解释为普遍提速。动态训练遇到加载画面时另开访客局，表中是两段完整观察的采样数，未给运动目标派发输入。
+
+五秒连点的旧程序先要求按住 65 毫秒。本轮首次没有看到计数反馈，另起页面重新定位后一次仍未取得反馈、一次无法核实按住时长。保留未完成结果。另将启动改为普通单击，保留计数回读与相同五秒程序，两版在新页面均为 16.4 次/秒、83 次输入及反馈（含启动）。没有重发原局的未决操作。
+
+### 单人训练的停顿
+
+另用原演示的 Aiming.Pro Switch Frenzy 访客控制程序。它依据连续像素选择目标，项目自动连发。分数、准确率、摧毁目标数按可见页面读取；下表间隔来自程序发出两次按住指令的时间，包含取图、判断、按住与重新发现时间。
+
+| 跑次 | 分数 | 准确率 | 摧毁目标 | 最长指令间隔 |
+| --- | ---: | ---: | ---: | ---: |
+| 旧演示第二局 | 615 | 100% | 123 | 0.868 s |
+| 原选靶程序复测 | 560 | 结束前约 98% | 未独立读到 | 4.803 s |
+| 新单候选分支第一局 | 622 | 98.73% | 124 | 0.681 s |
+| 同一分支复验 | 620 | 97.33% | 124 | 0.907 s |
+
+560 分那局最长单次采集 87.35 ms，最长动作间隔内没有足够目标成组。程序仅在检测到候选时记录目标明细，不能把间隔内所有时间都算作同一种原因。新分支通过 `VisualTracks(1,"candidate")` 从一个新候选开始确认，多候选出现时重新组队。此前录制的第一局也曾出现 5.542 s 动作间隔。局数少、目标随机，不能断言这一处改动造成全部分差。游戏场景和参考图没有写进插件。
+
+### 识别与经验复用
+
+21 段历史回放中，普通单框命中 712/902，手选两视图 872/902，自动选择在已注册该组时命中 869/902。自动模式在 59 个空白和 65 个竞争样本上没有误报，但 204 个替换样本中仍有 115 次误认。仅描述外观候选。模板只用相同工作区内已验证完成的同结构历史打破同分，实际操作仍需新绑定和回读。
 
 ## 0.7.0 实测与边界
 
@@ -162,12 +206,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/dsh-pulse-0.7.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/dsh-pulse-0.8.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.7.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.8.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.7.0-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.8.0-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -178,11 +222,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.7.0-windows-x64.zip'
 
 ## 可选的部署预检
 
-批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.7.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
+批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.8.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.7.0-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.8.0-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录

@@ -13,20 +13,31 @@ try{
   ].join(""))
   page.once("framenavigated",()=>life.abort())
   const clip={x:0,y:0,width:400,height:240},region=[0,0,250,330]
+  const tap={action:"tap",region}
+  const colour=({pixels,width})=>{
+    const i=4*(40*width+50),[b,g,r]=pixels.subarray(i,i+3)
+    if(g>130&&r<60&&b<130)return "green"
+    if(r>170&&g<65&&b<90)return "red"
+    return null
+  }
+  const steps=["green","red","green"].map(want=>({
+    locate(frame){
+      if(colour(frame)===(want==="green"?"red":"green"))return {action:"tap",x:50,y:40}
+    },
+    confirm:frame=>colour(frame)===want
+  }))
+  let reviews=0
   source=sdk.pageSource(page,{clip,signal,fastPng:true,check:()=>page.url()==="about:blank",
-    limit:1,gestures:["tap"],approve:plan=>{
-      assert.equal(plan.kind,"javascript");assert.equal(plan.limit,1)
-      assert.deepEqual(plan.stages,[{stage:1,effects:[{action:"tap",region,hold:0,dynamic:true}]}])
+    limit:steps.length,gestures:["tap"],approve:plan=>{
+      reviews++;assert.equal(plan.kind,"javascript");assert.equal(plan.limit,steps.length)
+      assert.deepEqual(plan.stages,[{stage:1,effects:[{...tap,hold:0,dynamic:true}]}])
       return true
     }})
-  const result=await runner.runJS({name:"local checkbox",source,signal,ms:5000,limit:1,maxAgeMs:220,
-    effects:[{action:"tap",region}],step({pixels,width,previous}){
-      const i=4*(40*width+50),[b,g,r]=pixels.subarray(i,i+3)
-      if(previous)return g>130&&r<60&&b<130?{ack:true,done:true}:null
-      if(r>170&&g<65&&b<90)return {action:"tap",x:50,y:40}
-    }})
+  const result=await runner.runJS({name:"local checkbox",source,signal,ms:5000,limit:steps.length,
+    maxAgeMs:220,effects:[tap],steps})
   assert.equal(result.reason,"complete",JSON.stringify(result))
-  assert.deepEqual([result.applied,result.seen,result.pending],[1,1,false])
+  assert.deepEqual([reviews,result.applied,result.seen,result.pending],[1,3,3,false])
+  assert.equal(result.timing.ackToNextInputMs.n,2)
   const program={strategy:"monitor",ms:2500,limit:0,zones:{light:[5,5,180,200]},
     watch:{green:["color","light","#179C66",80,5]},code:[["frame"]],finish:["green",1,1000,0]}
   const stages=[{slot:0,program}]
@@ -34,7 +45,7 @@ try{
   const check=await runner.run({sources:[source],stages,signal})
   assert.ok(check.observedComplete,check.reason)
   console.log(JSON.stringify({version:sdk.sdkInfo().version,js:result.reason,applied:result.applied,seen:result.seen,
-    frames:result.frames,dropped:result.dropped,age:result.timing.inputAgeMs,standard:check.reason,verified:check.observedComplete}))
+    frames:result.frames,dropped:result.dropped,reviews,timing:result.timing,standard:check.reason,verified:check.observedComplete}))
 }finally{
   source?.close();life.abort();await Promise.all([runner.close(),close()])
 }

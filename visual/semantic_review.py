@@ -30,10 +30,11 @@ class SemanticReview:
     def __init__(self,region,mode):
         if mode not in ("hybrid","model"):raise ValueError("review mode")
         self.region=region;self.mode=mode;self.shape=None;self.last=None
-        self.event=None;self.recent=None;self.track=None;self.pause=0
+        self.event=None;self.recent=None;self.track=None;self.pause=0;self.returned=None
         self.reported=False;self.segment=1;self.visible=False;self.native_id=None
         self.pin=None;self.state="idle";self.fallback=None
         self.thumb=None;self.textured=False
+        self.last_request=None;self.drift=0
 
     def shortlist(self,frame):
         # Only coarse, anonymous descriptors leave this worker in events mode.
@@ -81,7 +82,8 @@ class SemanticReview:
         skill=answer["skill"]
         if skill in ("wait","unclear","absent"):
             self.state=skill
-            if skill=="absent":self.pause=at+750
+            if skill=="absent":
+                self.pause=answer.get("resumeFrames",3);self.returned=None
             return
         plan=answer.get("plan",{});frames=plan.get("frames",3);span=plan.get("ms",5000)
         if not (type(frames) is int and 3<=frames<=6 and type(span) is int and 600<=span<=8000):
@@ -163,9 +165,12 @@ class SemanticReview:
         appeared=texture and not self.textured and at>0
         self.textured=texture
         if self.event and at-self.event[1]>24000:self.event=None
+        recovered=bool(local and request and request.get("unlessRecovered"))
         if changed or (request and request.get("cancel")):
-            self.invalidate()
+            self.invalidate();self.last_request=None;self.drift=0
             if changed:self.recent=None
+        elif recovered:
+            self.event=None;self.state="idle";self.pause=0;self.fallback=None;self.track=None
         elif request and "answer" in request:
             self.accept(at,request["answer"])
         fresh=self.relocate(frame,at)
@@ -175,9 +180,18 @@ class SemanticReview:
         if fresh and ((local and distance(pixels(local,frame),fresh)>.55) or
                       observation["reason"] in ("ambiguous","unverified")):
             fresh=None;self.track=None;self.fallback=None;self.state="conflict"
+        if self.pause:
+            if self.mode=="model" or not local or observation["reason"] in ("ambiguous","unverified"):
+                self.returned=None
+            else:
+                box=pixels(local,frame);old=self.returned
+                count=old[1]+1 if old and distance(box,old[0])<=.5 and observation["segment"]==old[2] else 1
+                self.returned=(box,count,observation["segment"])
+                if count>=self.pause:
+                    self.pause=0;self.returned=None;self.state="idle"
         if fresh:
             data.update(status="candidate",reason="reviewed",region=normalized(fresh,frame))
-        elif self.mode=="model" or self.state=="conflict" or at<self.pause:
+        elif self.mode=="model" or self.state=="conflict" or self.pause:
             data.update(status="searching",reason="ambiguous" if self.state=="conflict" else "review-wait",region=None)
         if data["region"]:
             if self.reported and (not self.visible or (local and self.native_id!=observation["segment"])):self.segment+=1
@@ -187,9 +201,32 @@ class SemanticReview:
         else:self.visible=False
         data["segment"]=self.segment
         extra={"state":self.state,"changed":bool(changed),"newlyVisible":appeared}
+        if recovered:extra["superseded"]=True
+        # A fresh local measurement wins the race against a pending loss review.
+        # Compare a small in-memory image, not the compressed bytes or time alone.
         if request and request.get("event"):
-            images,shortlist=self.evidence(frame,at,request)
-            extra.update(event=request["event"],images=images,candidates=shortlist)
+            extra["event"]=request["event"]
+            duplicate=False
+            if request.get("checkRepeat") and self.last_request is not None:
+                previous,then=self.last_request
+                duplicate=at-then<24000 and not self.different(frame,previous)
+            if recovered or duplicate:
+                self.event=None;extra["superseded"]=True
+            else:
+                self.last_request=(cv2.resize(frame,(40,24),interpolation=cv2.INTER_AREA),at)
+                self.drift=0
+                images,shortlist=self.evidence(frame,at,request)
+                extra.update(images=images,candidates=shortlist)
+        elif not data["region"] and self.last_request is not None and self.state in ("wait","unclear","blocked","rejected","absent"):
+            previous,then=self.last_request
+            self.drift=self.drift+1 if self.different(frame,previous) else 0
+            if self.drift==2:extra["newlyVisible"]=True
+            if at-then>=24000:self.last_request=None
         data["review"]=extra
         if self.state=="conflict":self.state="blocked"
         return data
+
+    @staticmethod
+    def different(frame,previous):
+        current=cv2.resize(frame,(40,24),interpolation=cv2.INTER_AREA)
+        return int((cv2.absdiff(current,previous).max(axis=2)>38).sum())>=4

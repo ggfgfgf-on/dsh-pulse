@@ -64,8 +64,16 @@ class WindowCheck {
                 }
                 var scroll=w.Read().First(x=>x.Op=="scroll");
                 var clock=Stopwatch.StartNew();
-                int checks=0;var burst=w.ScrollSeries(scroll,true,()=>++checks<=12);
+                // Reading the scroll position may take more than one poll. Cancel
+                // by confirmed moves rather than by calls to the liveness check.
+                var burst=w.ScrollSeries(scroll,true,completed=>completed<4);
                 if(!burst.Contains(" 4 步") || clock.ElapsedMilliseconds>2500)throw new Exception("burst did not stop: "+burst);
+                if(!w.ScrollSeries(scroll,true,completed=>false).Contains(" 0 步"))throw new Exception("cancelled scroll moved");
+                var pattern=(System.Windows.Automation.ScrollPattern)scroll.Node.GetCurrentPattern(System.Windows.Automation.ScrollPattern.Pattern);
+                var scrollStart=pattern.Current.VerticalScrollPercent;bool interrupted=false;
+                try{w.ScrollSeries(scroll,true,completed=>pattern.Current.VerticalScrollPercent==scrollStart);}
+                catch(OperationCanceledException){interrupted=true;}
+                if(!interrupted || pattern.Current.VerticalScrollPercent<=scrollStart)throw new Exception("failed to stop at first movement");
                 var movements=new List<Surface.ScrollReceipt>();
                 foreach(int position in new[]{65,15,80,35,35}){
                     var report=w.ScrollTo(scroll,position,()=>true);movements.Add(report);

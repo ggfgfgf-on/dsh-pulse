@@ -7,6 +7,31 @@ using System.Text;
 using System.Linq;
 using System.Windows.Automation;
 
+// The first probe always runs immediately. Only a negative observation backs off.
+// Callers pass read-only probes; this must never replay an input.
+internal static class PulseReady {
+    internal static bool Until(Func<bool> live, Func<bool> probe, int timeout){
+        var age=Stopwatch.StartNew();int poll=4;
+        for(;;){
+            if(!live())throw new OperationCanceledException();
+            if(probe())return live()&&age.ElapsedMilliseconds<=timeout;
+            int left=timeout-(int)age.ElapsedMilliseconds;
+            if(left<=0)return false;
+            System.Threading.Thread.Sleep(Math.Min(left,poll));poll=Math.Min(32,poll*2);
+        }
+    }
+    internal static async System.Threading.Tasks.Task<bool> UntilAsync(Func<bool> live, Func<bool> probe, int timeout){
+        var age=Stopwatch.StartNew();int poll=4;
+        for(;;){
+            if(!live())return false;
+            if(probe())return live()&&age.ElapsedMilliseconds<=timeout;
+            int left=timeout-(int)age.ElapsedMilliseconds;
+            if(left<=0)return false;
+            await System.Threading.Tasks.Task.Delay(Math.Min(left,poll));poll=Math.Min(32,poll*2);
+        }
+    }
+}
+
 // Bound by HWND + process id + initial title. A change requires explicit reselection.
 sealed partial class Surface {
     static long Birth(Surface source){
@@ -137,9 +162,12 @@ sealed partial class Surface {
         Check();return result;
     }
     public string ScrollSeries(Target target,bool down,Func<bool> valid){
+        return ScrollSeries(target,down,completed=>valid());
+    }
+    internal string ScrollSeries(Target target,bool down,Func<int,bool> valid){
         if(target.Op!="scroll")throw new Exception("仅限滚动区");
         var watch=Stopwatch.StartNew(); int count=0;
-        Func<bool> live=()=>valid() && watch.ElapsedMilliseconds<3000;
+        Func<bool> live=()=>valid(count) && watch.ElapsedMilliseconds<3000;
         while(count<12 && live()){
             Commit(target,down?"down":"up",live,true); count++;
         }
@@ -163,8 +191,10 @@ sealed partial class Surface {
         var amount=small ? (arg=="down"?ScrollAmount.SmallIncrement:ScrollAmount.SmallDecrement) :
             (arg=="down"?ScrollAmount.LargeIncrement:ScrollAmount.LargeDecrement);
         scroll.Scroll(ScrollAmount.NoAmount,amount);
-        System.Threading.Thread.Sleep(100);
-        if(Math.Abs(scroll.Current.VerticalScrollPercent-before)<.001)throw new Exception("滚动没有变化，请检查边界");
+        if(!PulseReady.Until(valid,()=>{
+            Check();double after=scroll.Current.VerticalScrollPercent;
+            return before>=0&&after>=0&&(arg=="down"?after-before:before-after)>=.001;
+        },100))throw new Exception("滚动没有出现预期方向的变化，请检查边界");
         return "已核对滚动位置变化";
     }
 }
