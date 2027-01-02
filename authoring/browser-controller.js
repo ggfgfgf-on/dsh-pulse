@@ -51,7 +51,7 @@ export async function runController(source,valid,life,step,raw,gate){
   const listening=totalMs===ms?execution:AbortSignal.any([execution,AbortSignal.timeout(ms)])
   const capture=timingWindow(),compute=timingWindow(),ages=timingWindow(),tail=[]
   const receipts=timingWindow(),resumes=timingWindow()
-  let sentAt=null,confirmedAt=null
+  let sentAt=null,confirmedAt=null,reviewMs=null,firstDispatchMs=null
   const received=()=>{
     confirmedAt=performance.now()
     if(sentAt!==null)receipts.push(confirmedAt-sentAt)
@@ -63,13 +63,15 @@ export async function runController(source,valid,life,step,raw,gate){
     holdTiming:{requested:holds,verified:verifiedHolds,unverified:holds-verifiedHolds},
     programComplete:reason==="complete",observedComplete:reason==="complete"&&!previous,
     appReceipts,feedback:appReceipts?"application-readback":"controller-reported",businessConfirmed:false,tail,elapsedMs:Math.round(performance.now()-start),
-    timing:{captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages),
+    timing:{reviewMs,firstDispatchMs,captureMs:stat(capture),stepMs:stat(compute),inputAgeMs:stat(ages),
       dispatchToAckMs:stat(receipts),ackToNextInputMs:stat(resumes)}})
   const canStart=()=>!listening.aborted&&performance.now()<triggerUntil
   const stopped=()=>life.aborted?"stopped":source.signal.aborted?"source-ended":"timeout"
   let nextCapture=start
   try{
-    if(!await withLease(listening,()=>source.review(plan,execution)))return finish("declined")
+    const approved=await withLease(listening,()=>source.review(plan,execution))
+    reviewMs=Math.round(performance.now()-start)
+    if(!approved)return finish("declined")
     for(;;){
       const verifying=!!previous
       const signal=verifying?execution:listening
@@ -132,6 +134,7 @@ export async function runController(source,valid,life,step,raw,gate){
         tail.push(previous);if(tail.length>32)tail.shift()
         phase="input";gate.enter("executing");ages.push(performance.now()-at)
         sentAt=performance.now()
+        firstDispatchMs??=Math.round(sentAt-start)
         if(confirmedAt!==null)resumes.push(sentAt-confirmedAt)
         confirmedAt=null
         const receipt=await source.input({key,gesture,x:x+clip.x,y:y+clip.y,hold,expires,finishBy},execution)

@@ -12,6 +12,7 @@ import { makePlanner } from "./planner.js"
 import { launch, bench } from "./bridge.js"
 import { launchSight, makeSightPlanner } from "./visual/host.js"
 import { mountAuthoring } from "./authoring/tool.js"
+import { mountStageSkill } from "./authoring/stage-skill.js"
 import { PanelFeed } from "./authoring/panel-feed.js"
 import { PanelBus } from "./authoring/sense/live.js"
 import {previewAdvisor} from "./authoring/sense/advisors.js"
@@ -47,6 +48,7 @@ export function measurements(policy){
 }
 
 export function apply(ctx,config={}) {
+  mountStageSkill(ctx)
   const screenProvider=mountScreen(ctx,config)
   return installPulse(ctx,launch,undefined,screenProvider)
 }
@@ -316,10 +318,11 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
     if (owner) { control(owner.agent,"close"); return owner.finished }
   })
   ctx.effect(()=>ctx.commands.register({
-    name:"pulse", description:"Pulse · 连续任务、窗口预览、待办和工作簿交接（Windows）", input:{hint:"open | screen | dependencies | flow [status|stop] | inbox [status|close] | handoff | version | compatibility | models | model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..300] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [recover [uia|auto]] [fps=30|60] [seconds=4..1800] | follow regroup [1,2] | follow review [slot=2] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow recover [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow visual [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow [uia] 左,上,右,下 | follow recover seconds=120 review=hybrid share=images goal=目标 | observe | story [track] [detail] [app] | story wide [seconds=N|continuous] [cells=N] | story finish | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen clock 来源名 [最多四个] [seconds=3..30 [resync=each]] 或 seconds=3..180 resync=watch | listen clock-report | listen web [open|next|prev 编号] | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
+    name:"pulse", description:"Pulse · 连续任务、窗口预览、待办和工作簿交接（Windows）", input:{hint:"open | screen | dependencies | flow [status|stop] | inbox [status|close] | handoff | efficiency | version | compatibility | models | model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..300] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [recover [uia|auto]] [fps=30|60] [seconds=4..1800] | follow regroup [1,2] | follow review [slot=2] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow recover [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow visual [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow [uia] 左,上,右,下 | follow recover seconds=120 review=hybrid share=images goal=目标 | observe | story [track] [detail] [app] | story wide [seconds=N|continuous] [cells=N] | story finish | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen clock 来源名 [最多四个] [seconds=3..30 [resync=each]] 或 seconds=3..180 resync=watch | listen clock-report | listen web [open|next|prev 编号] | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
     async handler({agent,rawInput,signal}) {
       try {
         const op = rawInput.trim() || "open"
+        if(op==="efficiency")return {kind:"success",text:await cancelSkill.efficiency(agent,signal)}
         if(op==="dependencies")return {kind:"success",text:await dependencies(ctx,agent,signal,modelOptions?.pack,screenProvider)}
         if(op==="screen"){
           const workspace=await clockWorkspace(ctx,agent,signal)
@@ -341,7 +344,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
           return {kind:result.ok?"success":"error",text:[`Pulse ${release} · ${count} 项工具 · ${summary}`,
             ...detail,"仅核对本版参数声明，不访问模型服务。"].join("\n")}
         }
-        if(op==="version")return {kind:"success",text:`Pulse ${release} · 设置 → 屏幕共享：持久模式 · /pulse screen 临时整屏或窗口 · /pulse dependencies 依赖自检 · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
+        if(op==="version")return {kind:"success",text:`Pulse ${release} · 设置 → 屏幕共享：持久模式 · /pulse screen 临时整屏或窗口 · /pulse dependencies 依赖自检 · /pulse efficiency 执行统计 · /pulse flow 连续任务 · /pulse inbox 本机待办 · /pulse handoff 比较工作簿 · /pulse models 查看采样组件。`}
         if(op==="inbox"||op.startsWith("inbox "))return {kind:"success",text:await cancelSkill.command(op,find(agent),agent,signal)}
         if(op==="flow"||op==="flow status"||op==="flow stop"){
           if(op==="flow")await open(agent,signal,"rule")

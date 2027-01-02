@@ -1,6 +1,6 @@
 {
  "name": "dsh-pulse",
- "version": "0.8.0",
+ "version": "0.9.0",
  "private": true,
  "description": "Pulse for DSH on Windows — free personal and internal business use. Qualifying noncommercial community reuse requires full source and attribution. Commercial integration requires written permission.",
  "type": "module",
@@ -73,6 +73,7 @@
   "verify:experiments": "node experiments/reproduce.mjs",
   "verify:package": "node experiments/package-check.mjs",
   "verify:sdk": "node experiments/sdk-smoke.mjs",
+  "verify:session": "node experiments/task-session.mjs",
   "inspect:tools": "node experiments/inspect-tools.mjs",
   "test:windows-fields": "node bridge.js --fields",
   "test:batch-clocks": "node experiments/batch-clocks.mjs",

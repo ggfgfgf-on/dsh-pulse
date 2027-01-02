@@ -1,5 +1,12 @@
 # 核对上一次操作
 
+## 0.9.0 持续执行验收
+
+- `node --test test/task-session.test.js test/page-lifecycle.test.js`：会话隔离、未决锁、撤销、确认、异步候选、原生页面、增量重建、审批与过期。
+- `npm run verify:session`：隔离 Edge 复用一个来源，两次审批共四次动作，验证局部图与实际控件最终状态。无外部模型调用。
+- 在 DSH 输入 `/pulse version` 和 `/pulse efficiency`，查询 `pulse_program sdk`；新会话确认 `pulse-continuous` 可发现。统计无样本时不应报收益。
+- 另用同一任务比较批间空档、错误和端到端耗时。示例采用本地候选，不代表已验证在线模型的异步提速。
+
 本地程序：按 `attempt` 查 `pulse_program status`。`pending` 表示存在未决输入或丢失回报。`seen` 只是指定的反馈出现，`complete` 只表示程序走完，`review:confirmed` 是用户判断，三者均不等于独立业务回执。停止或失联后先核对上次，不能重发。
 
 核验只读。它不会点击、写入、补发请求，也不会把人工选择当作执行许可。输入 `/pulse verify` 查看当前环境已注册的来源。有受控浏览器接口时，不注册应用适配器也能核对带标识的网页。

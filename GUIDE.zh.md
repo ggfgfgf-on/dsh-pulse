@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.8.0 正式版
+# Pulse 使用说明 · 0.9.0 正式版
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.8.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.9.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -1167,6 +1167,44 @@ try {
 **先做本地自检。** Windows x64 需 Node 22+ 和本机 Edge。在安装目录运行 `npm run verify:sdk`。示例使用新的隔离页和本地复选框：一个本地程序触发三次变色，每步由下一张图确认，最后由原指令程序独立核对。也可以把 [示例](experiments/sdk-smoke.mjs) 复制到空目录，用 `node sdk-smoke.mjs "<上一步返回的 moduleUrl>"` 运行。离线 ZIP 已带 Playwright Core，无需另装浏览器驱动或 pngjs；用自有页面时无需启动新的 Edge。
 
 **运行位置。** 回调只在调用方自己的 Node 进程中运行，拥有该进程的权限；它不是脚本沙箱。不要把网页或外部来源的脚本交给它。`pulse_program` 不接受 JS 源码。`pulse_skill` 继续只处理隔离的只读转换。`runJS` 不接管 Host 已登记的窗口或会话；独立进程由调用方用 `runner.stop()` 或 `AbortSignal` 终止，不受面板的停止按钮管理。
+
+### 按决策点连续执行（0.9.0）
+
+**主模型决定方向，本机等待可以观察到的条件。** 例如要打开标准模式：先确认主菜单，再点开始；模式页稳定后点标准；看到角色页就结束。角色选择不确定时才问用户或主模型。未知弹窗、视图身份变化、未决输入均不能靠增加延时或重试解决。
+
+**在 DSH 中。** 工具型 Agent 可加载运行时技能 `pulse-continuous`。它是可发现的操作指引，不强制更改提示词或预设。在同一窗口用 `pulse_program` 的 `check`、`offer`；已审查的跨阶段用 `series`。普通控件任务继续使用 `pulse_task`。还没有画面授权时先请求接入。可直接说：“用 Pulse 从主菜单进入标准模式，到角色选择页就停；同一阶段不要逐屏重启，操作后核对新画面，进错画面不要继续。”
+
+**统计。** `/pulse efficiency` 或 `pulse_program({action:"efficiency"})` 返回当前 Agent、工作区的窗口与页面两类程序摘要。每类保留同一绑定最近 30 分钟内最多 64 批的数字；更换对象重置，无法确定同源的多窗任务不合并。`context` 带 `clear:true` 清除；任务结束后的迟到记录不恢复已经清除的统计。`status` 的 `stageAdvice` 可能提示相邻短批次值得合并，优先核对未决结果。`betweenMs` 包含批次之间的所有空档，不是模型耗时；`withinMs` 包含审查、采集与执行。输入有反馈不代表业务结果正确。此面板不读取其他进程的日志。
+
+**本机 SDK。** 运行 `npm run verify:session` 实际打开隔离 Edge 页面验证。完整可运行代码见 [两阶段样例](experiments/task-session.mjs)。从本机 `pulse_program` 的 `sdk` 返回值导入 SDK。在同一受信 Node 进程中保留一份原始 `pageSource` 和 `taskSession`；不要每步重新创建一个进程。
+
+```js
+// 调用方提供已绑定的 source、取消信号和适配器。每个阶段仍会审批，动作累计消耗原授权。
+const session = sdk.taskSession({source, signal})
+try {
+  const first = await session.runStage({
+    name: "进入标准模式", effects: approvedRegions, ms: 12000,
+    steps: [
+      { locate: findStart, confirm: modeListVisible, idleMs: 3000 },
+      { locate: findStandard, confirm: characterListVisible, progress: pageMilestone, idleMs: 4000 }
+    ],
+    // 可选：只准备候选 ID；不把代码、图像或授权传给建议。
+    anticipate: {ids: ["choose", "ask"], ttlMs: 5000, prepare: prepareCandidate}
+  })
+  if (first.pending) await inspectOriginal(first.reviewId)
+  if (first.observedComplete) {
+    const candidate = session.hint() // 未就绪、失效、停止或超时为 null
+    // 主程序在此判断下一步；下一次 runStage 必须新定位、独立审批。
+  }
+  console.log(session.status().efficiency)
+} finally { await session.close(); source.close() }
+```
+
+- `runStage` 接受 1–256 个 `steps` 和最多 32 个效果范围；输入上限等于本段步骤数，不能重置 source 的累计动作数和过期时间。低层 `runJS({step})` 保留。`reviewed(id)` 只能在调用方确实核对了原结果后使用，不会自动重发。`pause`、`resume`、`stop` 和 `close` 由同一所有者控制。
+- `localChoice([{when,locate,confirm},…],{stableFrames:2,idleMs:3000})` 作为一个 step，2–6 个本地分支，只有一个谓词连续 2–8 帧明确为真才定位，其余必须明确为假；无匹配或冲突不输入。用新步骤对象开始新阶段，禁止把旧坐标缓存为下一次定位。
+- `anticipate` 只在通过审批、首次实际派发并收到新观察帧后，异步调用受信 `prepare({signal})` 一次，最多一个在途。它可以调用你已授权的规划器，只能返回 1–16 个预先列出的短 ID 之一。默认不调用模型、不发送数据。切勿在回调执行长同步计算或输入。候选只有在本阶段完整回读后才可见；有效期 50–30000 ms，遇到暂停、停止、改目标、换段或取消就作废。修改计划先停原会话。旧承诺不响应取消时不启动并行的第二个规划器。
+- `visual:true` 明确启用末步确认画面的增量交接，只返回 `result.delta`，不联网。`sdk.applyFrameDelta(previous,delta)` 得到 `{stream,serial,width,height,pixels}`，要按序传入同一流的上次返回值。首次完整图、局部变化矩形、无变化时仅发头；大范围变化自动回退完整帧。丢包、换对象、接收方丢失基线时先 `session.resetVisual()`。也可单独用 `sdk.frameDelta()` 的 `encode({pixels,width,height},{keyframe:true})` 和 `clear()`。范围限 1280×900、总像素不超过 1048576。仅用于相同授权范围的信息交接，不会减少每一步原生取图或自动改变 DSH 附件；任何新动作仍需当前画面。
+- SDK 自有的 `records()` 仅返回相对同一进程的标量历史；`clearHistory()` 清除记录。跨进程由调用方把同一任务的有效记录换算到共同时间轴，显式调用 `sdk.summarizeStages(rows)`，不可拼接两套相对时钟。每行仅需 `startMs,endMs,actions,seen,complete,pending`。`timing.reviewMs`、`firstDispatchMs` 从阶段开始计时，后者包含前者，不相加；另有 `dispatchToAckMs`、`ackToNextInputMs`。看到 `consider-stage` 时先确认前后两批是否同目标、无待决且能事先给出验收条件；不自动拼接。
 
 ### 让本机连续完成一组动作
 

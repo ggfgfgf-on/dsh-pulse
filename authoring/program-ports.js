@@ -9,8 +9,8 @@ import {imageGrid} from "./frame-encoder.js"
 // the model has no meaning outside the original Agent and workspace.
 export class BrowserPorts {
   #ports=new Map();#runs=new WeakMap();#epoch=new WeakMap();#scope;#compiler;#closed=false;#all=new Set()
-  #reviews=new WeakMap()
-  constructor(scope,compiler){this.#scope=scope;this.#compiler=compiler}
+  #reviews=new WeakMap();#journals
+  constructor(scope,compiler,journals){this.#journals=journals;this.#scope=scope;this.#compiler=compiler}
   async attach(agent,provider){
     if(this.#closed||!agent?.id||this.#scope.get("agents")?.get(agent.id)!==agent||!(provider.signal instanceof AbortSignal)||
       !Number.isInteger(provider.limit)||provider.limit<0||provider.limit>programNumber||!Array.isArray(provider.gestures)||
@@ -129,6 +129,7 @@ export class BrowserPorts {
     signal.throwIfAborted();this.#runs.set(agent,r)
     for(const p of ports){p.used=true;p.capturedAt=p.last.time;p.last=null}
     const live=AbortSignal.any([life.signal,...ports.map(p=>p.signal),AbortSignal.timeout(Math.max(1,Math.ceil(deadline-performance.now())))])
+    const measured=this.#journals?.begin(agent,workspace,"page",ports.length===1?sourcePages.get(ports[0].provider):null)
     const verify=async s=>{
       const address=await withLease(s,()=>this.#scope.workspaceFiles.scopeOf(agent.id,s));s.throwIfAborted()
       if(address?.sessionId!==agent.id||address.workspaceRoot!==workspace||this.#runs.get(agent)!==r||this.#scope.get("agents")?.get(agent.id)!==agent)throw Error("workspace-changed")
@@ -157,6 +158,7 @@ export class BrowserPorts {
         r.reviewSources=!r.result?.pending?[]:slots?.length?slots.map(i=>r.sources[i]):r.sources
         for(const p of ports)if(r.reviewSources.includes(p.id))lockReview(p,id)
         if(r.reviewSources.length)records.set(id,r)
+        measured?.(r.result??{reason:r.phase,sent:0,seen:0})
         r.pending=false;for(const p of ports)p.close();life.abort()
       }
     }

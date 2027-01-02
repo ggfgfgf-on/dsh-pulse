@@ -5,6 +5,7 @@ import { Senses, senseTool } from "./sense/hub.js"
 import { Chains, chainDomain } from "./chains.js"
 import {Tasks,taskTool} from "./task-board.js"
 import {Programs,programTool} from "./program.js"
+import {efficiencyText} from "./stage-journal.js"
 import {pageSource} from "./browser.js"
 import {featureFeed} from "./sense/features.js"
 import {bindAdvisors} from "./sense/ensemble.js"
@@ -285,6 +286,10 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
   }
   cancel.reviewScene=(agent,msg)=>reviewScene?.(agent,msg)
   cancel.describe=agent=>status?.(agent)??""
+  cancel.efficiency=async(agent,signal)=>{
+    if(!command)throw Error("Pulse 未就绪")
+    return efficiencyText(await command({action:"efficiency"},agent,signal,"program"))
+  }
   cancel.continueReview=(agent,request,signal)=>command?.(request,agent,signal,"continue-review")
   cancel.askScene=(agent,request,signal)=>command?.(request,agent,signal,"voice-advice")
   cancel.followTemplates=(agent,query,signal)=>command?.(query,agent,signal,"follow-templates")

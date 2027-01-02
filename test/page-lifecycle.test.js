@@ -1,5 +1,6 @@
 import test from "node:test"
 import {BrowserPorts} from "../authoring/program-ports.js"
+import {SessionJournals} from "../authoring/stage-journal.js"
 import {PixelCompiler} from "../bridge.js"
 import assert from "node:assert/strict"
 import {EventEmitter} from "node:events"
@@ -29,7 +30,7 @@ const prog={ms:1600,limit:1,anchor:"fixed",zones:{fixed:[5,5,200,200],button:[30
 test("pause drains the original proof; an unanswered page blocks aliases, not another page",
   {skip:process.platform!=="win32",timeout:35000},async()=>{
   const owner=new AbortController(),signal=owner.signal,runner=sdk.browserRunner()
-  const agent={id:"test"},scope={workspaceFiles:{scopeOf:async()=>({sessionId:agent.id,workspaceRoot:"test"})},get:()=>new Map([[agent.id,agent]])},compiler=new PixelCompiler(),host=new BrowserPorts(scope,compiler)
+  const agent={id:"test"},scope={workspaceFiles:{scopeOf:async()=>({sessionId:agent.id,workspaceRoot:"test"})},get:()=>new Map([[agent.id,agent]])},compiler=new PixelCompiler(),journals=new SessionJournals(),host=new BrowserPorts(scope,compiler,journals)
   const ctx={agent,workspace:"test",verify:async()=>{},attachments:{saveImage:async()=>({attachmentId:"test"})}}
   function bind(page){return sdk.pageSource(page,{clip:{x:0,y:0,width:160,height:100},signal,gestures:["tap"],limit:1,check:()=>true,approve:()=>true})}
   function fixture(pause=false,fail=false){
@@ -52,10 +53,13 @@ test("pause drains the original proof; an unanswered page blocks aliases, not an
     assert.equal(pause.visualVerified,true,JSON.stringify({reason:pause.reason,issues:pause.issues,report:pause.report?.failure}))
     const page=fixture(false,true),a=await offer(page),first=await settle(a.start)
     assert.equal(first.result.reason,"feedback-timeout");assert.equal(first.requiresReview,true)
+    assert.equal(journals.read(agent,"test").page.pending,1)
     const alias=await offer(page);await assert.rejects(alias.start)
     const b=await offer(fixture()),second=await settle(b.start)
     const prior=await host.request({action:"pageStatus",attempt:first.attempt},ctx,signal,sdk.checkPrograms)
     assert.equal(prior.requiresReview,true);assert.equal(second.result.visualVerified,true);assert.equal(prior.attempt,first.attempt)
+    assert.equal(journals.read(agent,"test").page.actions,1)
+    assert.equal(journals.read(agent,"other").page.stages,0)
     assert.equal(a.handle.reviewed(second.attempt),false);assert.equal(a.handle.reviewed(first.attempt),true);assert.equal(host.unreviewed(agent),false)
   }finally{owner.abort();await runner.close();await host.close();await compiler.close()}
   })

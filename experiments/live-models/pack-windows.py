@@ -18,7 +18,7 @@ version=manifest["version"];build=manifest.get("pulseBuild",1)
 assert type(build) is int and 1<=build<=9999
 suffix="" if build==1 else f"-r{build}"
 index=dev/f"package-info{suffix}.json"
-assert re.fullmatch(r"0[.][345678][.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
+assert re.fullmatch(r"0[.][3456789][.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?",version),"Unsupported release version"
 out=dev/f"dsh-pulse-{version}-windows-x64{suffix}.zip"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def safe(n):
@@ -52,6 +52,8 @@ def collect():
     assert f'VERIFIER_HASH = "{sha(trained)}"'.encode() in files["visual/independent.py"],"Unexpected verifier weights"
     assert json.loads(trained)["manifest"]==sha(files["experiments/research/real-objects.json"].replace(b"\r\n",b"\n"))
     for n in ("authoring/workbench.js","visual/recovery.py","visual/trajectory.py","native/FlowPlan.cs","native/FlowDesk.cs","native/FlowStore.cs","native/FlowLocal.cs","native/FlowLesson.cs","native/FlowSkills.cs","native/FlowControls.cs","native/FlowRemainder.cs","native/FlowPages.cs",
+              "authoring/stage-skill.js","authoring/continuous/SKILL.md","authoring/task-session.js",
+              "authoring/frame-delta.js","authoring/stage-journal.js","test/task-session.test.js","experiments/task-session.mjs",
               "native/FlowWindows.cs","native/FlowRecovery.cs","native/FlowSaveAs.cs","native/FlowReceipts.cs","native/FlowList.cs","native/FlowBinding.cs","native/FlowFind.cs","native/FlowColumns.cs","native/FlowColumnPicker.cs","authoring/sense/web-steps.js",
               "native/FlowActions.cs","native/FlowDrift.cs","native/FlowMigration.cs","authoring/visual-tracks.js","authoring/live-follow.js",
               "native/TrackEvidence.cs","authoring/track-motion.js",

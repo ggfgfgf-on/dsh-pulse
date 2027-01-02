@@ -6,6 +6,9 @@ export {opaquePixels} from "./frame-encoder.js"
 export {pngInfo} from "./program-frames.js"
 export {VisualTracks,RecoveryTracks} from "./visual-tracks.js"
 export {sdkInfo} from "./sdk-info.js"
+export {taskSession,localChoice} from "./task-session.js"
+export {frameDelta,applyFrameDelta} from "./frame-delta.js"
+export {summarizeStages} from "./stage-journal.js"
 
 // Isolated, non-persistent context only. No navigation or page grant on launch.
 export async function launchEdge({signal,viewport={width:1280,height:800},headless=true}={}){

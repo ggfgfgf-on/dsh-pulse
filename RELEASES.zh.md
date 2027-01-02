@@ -1,6 +1,15 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.8.0 · Windows x64 正式版
+## Pulse 0.9.0 · Windows x64 持续执行
+
+本仓库的当前源码与本地完整包使用 0.9.0。离线包文件名为 `dsh-pulse-0.9.0-windows-x64.zip`；公开下载请以 [Releases 实际附件](https://github.com/ggfgfgf-on/dsh-pulse/releases) 为准，不要把旧版附件、源码快照或模型组件当作新安装包。
+
+- 新增 `pulse-continuous` 运行时技能、`/pulse efficiency` 和 `pulse_program` 的 `efficiency`。诊断只给合并建议，不自行派发或改变原有权限。
+- `taskSession` 复用执行器、按显式阶段验证；`localChoice` 处理互斥分支，`anticipate` 允许调用方并行准备有限候选。没有隐式模型调用。
+- `visual:true` 可按需交接末步差异；跨阶段统计与 `summarizeStages` 支持复核等待。用 `npm run verify:session` 运行隔离示例。[接口与边界](GUIDE.zh.md#按决策点连续执行090) · [验证方法](VERIFY.zh.md)。
+- 上版的尖塔录像、旧测试数据不是本版提速结论。尚未证明不同模型、新局或不同硬件上的端到端收益。
+
+## 历史版本：Pulse 0.8.0 · Windows x64 正式版
 
 [下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/dsh-pulse-0.8.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/dsh-pulse-0.8.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.8.0)
 
@@ -206,12 +215,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.8.0/dsh-pulse-0.8.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 对应版本的 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases)（当前版本 `dsh-pulse-0.9.0-windows-x64.zip`）。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.8.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.9.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.8.0-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.9.0-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -222,11 +231,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.8.0-windows-x64.zip'
 
 ## 可选的部署预检
 
-批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.8.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
+批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.9.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.8.0-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.9.0-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录

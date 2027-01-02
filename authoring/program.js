@@ -1,5 +1,6 @@
 import {reviewCapabilities,suggestion} from "./follow-review.js"
 import {sdkInfo} from "./sdk-info.js"
+import {SessionJournals,stageAdvice} from "./stage-journal.js"
 import {createHash,randomUUID} from "node:crypto"
 import {planBytes,programBudget,programNumber} from "./program-budget.js"
 import {z} from "zod"
@@ -90,7 +91,7 @@ const req=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("replan"),attempt:uuid,title,stages:sequence}),
   z.strictObject({action:z.literal("repair"),attempt:uuid,title,...single}),
   z.strictObject({action:z.literal("submitRepair"),attempt:uuid,repairId:uuid}),
-  z.strictObject({action:z.enum(["guide","list","sdk"])}),
+  z.strictObject({action:z.enum(["guide","list","sdk","efficiency"])}),
   z.strictObject({action:z.literal("frame"),view:view.optional(),query:title.optional(),outlines:z.literal(true).optional(),priorFrame:frame.optional(),region:box.optional()}),
   z.strictObject({action:z.literal("offer"),title,...single}),
   z.strictObject({action:z.literal("resume"),title,...single,attempt:uuid}),
@@ -108,8 +109,9 @@ const req=z.discriminatedUnion("action",[
     sensors:z.record(key,z.array(z.unknown()).min(2).max(6)).optional(),preview:z.literal(true).optional()})
 ])
 const guide={
+  continuous:"用 pulse-continuous 按决策点分段。efficiency 返回当前 Agent 的窗口及受信页面最近批次统计。短任务合并仅为历史提示，不会跳过授权。外部 SDK 请用 taskSession.status().efficiency。",
   followReview:"仅响应当前会话请求：review:{event,skill,box?,slot?,plan?,template?,repeatMs?,resumeFrames?}。track/scan 用千分框，pick 用候选 slot；reference 回查初框，absent/unclear/wait 不给框。plan 可选 frames:3–6、ms:600–8000、onLoss:wait|reference。repeatMs 只限重复事件；absent 可选 resumeFrames 2–6。推荐模板须以新图和 base 走 reuse preview，不能据此输入。",
-  sdk:"sdk 查询当前安装版的 Node SDK 入口。多步操作优先交给一个本地程序，先定位、再用新帧确认效果，条件成立立即推进；遇到未决结果才交回，勿拆成逐次重启。可用 runJS 的 steps 或 step。仅供独立集成，JS 在调用方进程执行，不能把源码交给宿主运行。",
+  sdk:"sdk 查询当前安装版的 Node SDK 入口。优先复用 taskSession；多步操作交给一个本地程序，先定位、再用新帧确认效果，条件成立立即推进；遇到未决结果才交回，勿拆成逐次重启。可用 runJS 的 steps 或 step。仅供独立集成，JS 在调用方进程执行，不能把源码交给宿主运行。",
   inspectLayout:"陌生界面先看 frame + outlines 的邻区和相似项。inspectLayout 的 scene:{target,landmark,anchor,searchMs?,observations?,capture?} 是同帧千分框：目标、一起移动的行标、独立固定窗口参照。只生成零输入 locate 草稿。送审后查 point.memory.found 和坐标；0 或 -1 表示没有可用位置。区域是观察证据，不能用旧坐标派发。",
   compose:"compose 仅生成单段草稿。scene 包含 zones、watch、anchor、limit、finish、decisionMs、stableMs、branches，另可指定 entry、guard、veto、also、proof、ms、tick、gap、profile、strategy。每个分支 {when:颜色信号,zone:固定区域,ack:[反馈信号,0或1,超时,稳定毫秒]}。先检查终态，唯一稳定才选分支；每个分支最多点一次。状态分支不自动截取余项。成功返回 program；仍须用当前实际画面核对并另行送审。",
   delivery:"只对已接入的单页交互程序（tick≤32，react、track 或 auto 搭配 fast/auto），sources.pages 中 latest 为真时可用 pageRun + delivery:latest，固定区可同传 framing:auto。新帧按采集时间筛选，不跨输入复用。订阅、多段、移动取景及严格模式请省略 delivery。",
@@ -334,9 +336,10 @@ function diagnosis(r,scene){
 export class Programs {
   #runs=new Map();#opening;#scope;#tasks;#queue=Promise.resolve()
   #cadence=new WeakMap()
+  #journals=new SessionJournals()
   #connect;#lessons=new Map();#frames=new FrameRuns()
   #pages;#routines;#routes=new WeakMap();#epochs=new WeakMap();#recent=new WeakMap()
-  constructor(scope,tasks,connect){this.#scope=scope;this.#tasks=tasks;this.#connect=connect;this.#pages=new BrowserPorts(scope,this.#frames.compiler);this.#routines=new Routines(scope)}
+  constructor(scope,tasks,connect){this.#scope=scope;this.#tasks=tasks;this.#connect=connect;this.#pages=new BrowserPorts(scope,this.#frames.compiler,this.#journals);this.#routines=new Routines(scope)}
   attach(agent,source){return this.#pages.attach(agent,source)}
   observing(agent){return this.#frames.active(agent)||this.#pages.active(agent)||this.#pages.unreviewed(agent)}
   interrupt(agent){
@@ -387,6 +390,7 @@ export class Programs {
     if(r&&msg.kind==="flow-scene-reviewed"&&msg.id===r.attempt&&["confirmed","retired"].includes(msg.outcome)){r.review=msg.outcome;r.preparing=null;r.repair=null;if(r.historyRow)r.historyRow.review=msg.outcome;this.#learn(agent,r);changed(r)}
   }
   clear(agent){
+    this.#journals.clear(agent)
     this.#epochs.set(agent,Symbol());this.#recent.delete(agent);this.#routines.forget(agent);this.#routes.delete(agent);this.#lessons.delete(agent);this.#cadence.delete(agent)
     const stopped=this.#pages.cancel(agent,true),external=this.#frames.cancel(agent,true)||stopped
     const r=this.#runs.get(agent);if(!r)return external
@@ -460,6 +464,11 @@ export class Programs {
     if(["save","list","read","remove","rollback","match"].includes(a.action))return this.#skills(a,context,signal)
     let r=this.#runs.get(agent)
     if(r&&r.workspace!==workspace){this.clear(agent);r=null}
+    if(a.action==="efficiency"){
+      const stats=this.#journals.read(agent,workspace)
+      return {...stats,windowAdvice:stageAdvice(stats.window),pageAdvice:stageAdvice(stats.page),
+        scope:"host-window-and-page",historical:true,dispatched:false,authorized:false}
+    }
     if(["saveRoute","readRoute","removeRoute","rollbackRoute","routes"].includes(a.action)){
       if(["saveRoute","removeRoute","rollbackRoute"].includes(a.action))this.#routes.delete(agent)
       return this.#routines.request(a,context,signal,()=>this.#runs.get(agent),checkPrograms)
@@ -521,6 +530,7 @@ export class Programs {
     }
     if(a.action==="diagnose"&&!a.picture)return diagnosis(r,scene)
     if(a.action==="context"){
+      if(a.clear)this.#journals.clear(agent)
       if(a.clear){this.#recent.delete(agent);this.#routines.forget(agent);this.#lessons.delete(agent);this.#cadence.delete(agent);if(r){r.routeLearned=null;r.lesson=null;r.historyRow=null;r.lessonStop=null}}
       const rows=(this.#recent.get(agent)??[]).filter(x=>x.workspace===workspace&&performance.now()-x.time<1800000)
       return {history:rows.map(({workspace,time,...item})=>({...item,ageMs:Math.round(performance.now()-time)})),historical:true,authorized:false,dispatched:false}
@@ -622,6 +632,12 @@ export class Programs {
     }
     if(a.action==="status"){
       const status=summary(r,scene),external=this.#frames.status(agent,workspace),page=this.#pages.status(agent,workspace)
+      const stats=this.#journals.read(agent,workspace)
+      if(!a.brief&&(stats.window.stages||stats.page.stages))status.efficiency=stats
+      if(!active(r)&&!this.observing(agent)&&!status.pending&&!r?.auditConflict){
+        const advice=stageAdvice(stats.window)??stageAdvice(stats.page)
+        if(advice)status.stageAdvice=advice
+      }
       if(page){
         if(page.requiresReview||this.#pages.active(agent))status.next=page.requiresReview?"check-original-page":"pageStatus"
         status.pageSession=a.brief?{attempt:page.attempt,phase:page.phase,requiresReview:page.requiresReview,
@@ -741,6 +757,7 @@ export class Programs {
     if(scene.remaining<requiredMs)throw Error("整组含预留需要 "+Math.ceil(requiredMs/1000)+" 秒，共享剩 "+Math.max(0,Math.floor(scene.remaining/1000))+" 秒。请缩短计划或续时。")
     const run={scene,workspace,title:a.title,source,tuning,requested:tuning?.eligible?{...program,tick:tuning.tick}:null,tuned:tuning?.eligible===true,parts:parts.map(({program,view,frame,tag,carry})=>({program,view,frame,tag,carry:carry??[]})),phase:"review",listeners:new Set(),continuation:!!checkpoint||!!approvedDraft,multi:parts.length>1,
       window:parts[0].tag,view:parts[0].view,lease}
+    const measured=this.#journals.begin(agent,workspace,"window",run.multi?null:run.window)
     const notify=(phase,id,report)=>{
       if(this.#runs.get(agent)!==run||run.badReceipt)return
       if(phase==="bound"){run.attempt=id;return}
@@ -762,6 +779,7 @@ export class Programs {
       if(phase==="unknown"&&run.report)run.report.point=null
       if(phase!=="running"||run.phase!=="stopping")run.phase=phase
       if(phase==="finished"&&report){
+        measured({...report,pending:report.pending||run.discard})
         if(!run.multi&&!run.discard&&(report.reason!=="complete"||report.pending)){
           const coach=this.#cadence.get(agent)??cadenceCoach(),p=run.requested??parts[0].program
           const binding=[workspace,run.window]
@@ -803,9 +821,9 @@ export class Programs {
 export function programTool(invoke){
   const text={type:"string"},object={type:"object"}
   return {name:"pulse_program",host:"independent",timeoutMs:20000,
-    description:"主模型编写实时程序。连续操作优先同一程序按回执推进，避免逐次重启、固定等待；未决不重发。sdk 查询本机 Node SDK 入口，不执行源码。inspectLayout 按目标和相邻标识生成只读定位草稿。单页 delivery:latest 持续取新图，framing:auto 预检单段取景、固定区减图、单目标只读失锁回全幅。compose 按 scene 生成状态分支草稿，不授权或执行。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查来源，connect 请求本机选窗或全部屏幕。整屏只读，用 frame 取 A，不能操作；窗口按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算，preview:true 可为直线 yield 生成余项草稿；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
+    description:"主模型编写实时程序。连续任务先用 pulse-continuous 技能；按决策点分段，命中反馈就推进，未决不重发。efficiency 查会话空档和合并提示。sdk 查询本机 Node SDK 入口，不执行源码。inspectLayout 按目标和相邻标识生成只读定位草稿。单页 delivery:latest 持续取新图，framing:auto 预检单段取景、固定区减图、单目标只读失锁回全幅。compose 按 scene 生成状态分支草稿，不授权或执行。sources.pages 有授权页面才可 pageFrame、pageRun，pageStatus/pageStop 带 attempt。prepare 按标题请求接入或取图；beginFrames/feed/endFrames 使用调用方图像仅给建议、不采集或操作。sources 查来源，connect 请求本机选窗或全部屏幕。整屏只读，用 frame 取 A，不能操作；窗口按 view/query 取图，sample 读独立授权。guide 查语法，check 预检，series 多窗分段，events 增量通知，diagnose 可带 picture 复查，handoff 查剩余预算，preview:true 可为直线 yield 生成余项草稿；audit 复读实际结果，repair/replan 预检单段或多段余项，submitRepair 带 repairId 和 attempt 送审。offer 用 title、frame、program 送审。wait/pause/stop 带 attempt；status 查反馈。resume 用原号、最新画面和只含余项的新程序。voiceReply 回应本机已确认问题，只有用户勾选才可自动朗读，带 attempt、question、answer。learn 提取建议，match 按 query 检索，save/list/read/reuse/rollback/remove 管理模板。routes 检索多段经验，saveRoute/readRoute/bindRoute/submitRoute/rollbackRoute/removeRoute 管理；context 查历史，status brief:true 查简报。信号不是业务回执。",
     parameters:{type:"object",additionalProperties:false,required:["action"],properties:{
-      action:{type:"string",enum:["followReview","inspectLayout","compose","pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","sdk","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
+      action:{type:"string",enum:["followReview","inspectLayout","compose","pageFrame","pageRun","pageStatus","pageStop","prepare","beginFrames","feed","endFrames","connect","sources","sample","events","check","series","diagnose","context","efficiency","handoff","audit","replan","repair","submitRepair","voiceReply","routes","saveRoute","readRoute","bindRoute","submitRoute","removeRoute","rollbackRoute","match","learn","rollback","sdk","guide","frame","offer","status","wait","pause","stop","resume","save","list","read","reuse","remove"]},
       review:{type:"object",description:"followReview：省略 review 查本会话能力，填写时仅回应当前观察事件，传 event、skill，按建议带 box 或 slot；plan 控制本机观察，template 仅选模板供预演。"},
       scene:{type:"object",description:"inspectLayout：目标、邻区和固定参照；compose：固定区、颜色条件、分支反馈、明确终态和总额度。详见 guide。"},
       clear:{type:"boolean"},routeId:text,bindings:{type:"array",items:object,minItems:2},stage:{type:"integer",minimum:1},question:text,answer:text,signals:{type:"array",items:text},sensors:object,preview:{type:"boolean"},
