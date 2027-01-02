@@ -1,10 +1,10 @@
-# Pulse 使用说明 · 0.6.0 正式版
+# Pulse 使用说明 · 0.7.0 正式版
 
 [文字、视觉、声音组合与非屏幕接入](MULTIMODAL.zh.md) · `pulse_sense list` 查看当前授权和可用能力。对应功能默认不启用设备。
 
 非屏幕任务可先用 `environmentPlan` 核对目标、依赖和读数预算。`environmentRoute` 以新数据预测，`environmentCompare` 只比较真实设备状态。内存仿真支持逐步复核与误差修正，详见[接入示例与经验边界](MULTIMODAL.zh.md)。
 
-`/pulse version` 应显示 `0.6.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
+`/pulse version` 应显示 `0.7.0` · [安装与回退](RELEASES.zh.md) · [JavaScript 现场程序](#javascript-现场程序b143) · [中断后核对](#任务停下后怎么处理)
 
 ## 范围与依赖
 
@@ -840,6 +840,37 @@ C5!save
 `pulse_sense` 在已授权的 `sample` 音频窗口中可传 `cues:[{label:"双音",tones:[{hz:700,minMs:80,maxMs:230},{hz:900,minMs:80,maxMs:230}],gapMs:400}]`。只比较用户给出的稳定音调和节奏，重叠候选标歧义。`events.bursts[].acousticGroup` 是同一段内音高和可用方向相似的临时分组，无法识别真实说话人或具体标签页。混音、进程树与麦克风须区分。
 
 用户完成 `resync=watch` 校时后 60 秒内，若所有来源有共同的连续末段，可用 `pulse_sense` 的 `align` 和 `input.events` 对照 2–16 个已有的 `{source,stampMs,uncertaintyMs?}` 记录。时间戳必须使用对应来源的单调毫秒时钟并落在 `usableRemoteMs` 内。相交区间不判断先后；不改变系统时钟、不证明因果。
+
+### 让当前会话帮忙找回目标
+
+若已有两张不同姿态的样本，先试 `/pulse patterns` 查完整视图编号，再用 `/pulse follow views 编号甲,编号乙 seconds=12`。普通单框不会自动取用这两张样本。同貌物体互换时，外观仍可能认错。
+
+需要按语义判断时，先用 `/pulse uniform precise` 选窗并点「仅预览所选窗口」。把命令准备好，在预览图拖框后 20 秒内发出。使用保存视图时改填自己的完整编号，无需另交旧图。下面三条任选一条：
+
+```text
+/pulse follow recover seconds=120 review=hybrid share=images goal=找回原来的蓝色箱子，旁边的蓝色杯子不要选
+/pulse follow visual seconds=45 review=hybrid share=events goal=只在有唯一相似候选时跟随
+/pulse follow views 编号甲,编号乙 seconds=12 review=hybrid share=images goal=找回转向后的原目标
+```
+
+把 `seconds` 和可选的 `segment` 放在 `review=` 前面。`review` 和 `share` 必填，`goal=` 写在最后，目标为 1–180 个字符。省略整段协作参数，依旧只在本机处理。
+
+| 选择 | 实际行为 |
+| --- | --- |
+| `review=hybrid` | 本地持续跟随。连续丢失、候选冲突、场景变化、目标再现或已授权的声音线索触发判断。只保留一个待答事件，本地找回可取消失锁请求。 |
+| `review=model` | 启动即请主模型判断，等待时不给本地候选；仍需新帧核验。仅支持 `visual` 和 `recover`。需要模型选区时用 `share=images`。 |
+| `share=events` | 发送目标、触发原因、最近三次判断摘要等；协同模式可给最多三个匿名候选的九宫格位置、相对大小和相似度。没有图像，不能指定像素框。 |
+| `share=images` | 另附当前选窗缩图（长边不超过 480 像素）、本轮参考图和可用的最近外观。没有看图声明、附件接口或可用当前图时改发摘要。 |
+| `via=session`（默认） | 沿用当前会话和上下文，忙时送到下一次处理，空闲时可唤醒会话。 |
+| `via=direct` | 向本会话当前模型单独请求，只给本轮证据与短历史，不带整段对话。等待上限 20 秒。 |
+| `audio=summary`（可选） | 仅复用同会话、同工作区另行授权的短时声音采样。可用时给出近 15 秒内的声音类型与区间，不发原声音或转写，不判断因果。 |
+| `skills=match`（可选） | 附带同工作区匹配的技能标题。返回序号后重新核对技能和版本，提供 `reuse` 预览建议；使用前仍要重新绑定。 |
+
+保存视图支持 4–12 秒的 `hybrid`，先在本轮画面中成功匹配才可请求。旧样本留在本机；新画面仍按 `share` 处理。删改视图会使绑定失效。
+
+通过 `pulse_program` 的 `{"action":"followReview"}` 可只查当前会话、独立请求、图像和声音摘要支持情况，不触发采集。只有待答事件可用同一动作附 `review` 提交判断。可选择固定尺寸跟踪 `track`、变尺度 `scan`、候选序号 `pick`、初始外观 `reference`，或 `wait`、`absent`、`unclear`。可在定位建议中附 `plan` 指定连续帧数 `frames`（3–6）、观察时限 `ms`（600–8000）、失配后 `onLoss`（`wait` 或 `reference`）。
+
+`/pulse stats` 看当前进展；`pulse_follow` 的 `review` 返回实际共享方式、最近响应时延、已收建议和新帧通过段数。事件最多有效 24 秒，迟到、切场、换窗和已停止的结果不能沿用。模型圈出的历史位置只用于提取外观，需在回复后新采的至少三帧里重新定位；竞争候选和独立核验仍可否决。结果不确认身份，也不派发输入。`/pulse stop` 结束观察。
 
 ### 多源校时：一路断开，其他来源继续
 

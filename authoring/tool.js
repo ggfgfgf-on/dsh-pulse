@@ -177,7 +177,7 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
           return {data:tasks.local(agent,address.workspaceRoot,panel.scene,request)}
         }
         if(kind==="flow-link")return await senses.link(request,agent,address.workspaceRoot,stop)
-        if(kind==="program"||kind==="task"||kind==="voice-advice"||kind==="continue-review"){
+        if(kind==="follow-templates"||kind==="program"||kind==="task"||kind==="voice-advice"||kind==="continue-review"){
           const verify=async()=>{
             const fresh=await scope.workspaceFiles.scopeOf(agent.id,stop)
             stop.throwIfAborted()
@@ -191,6 +191,10 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
           }
           const owned={agent,workspace:address.workspaceRoot,feeds,session:panel,verify,currentPanel:()=>panelFor(agent),
             sample:(spec,signal)=>senses.invoke(spec,agent,address.workspaceRoot,signal),llm:scope.get("llm"),attachments:scope.get("attachments")}
+          if(kind==="follow-templates"){
+            if(panel?.follow?.current?.root!==address.workspaceRoot||panel.follow.current.done)throw Error("观察已结束。")
+            return (await programs.invoke({action:"match",query:request.slice(0,100)},owned,stop)).matches
+          }
           if(kind==="program")return await programs.invoke(request,owned,stop)
           if(programs.observing(agent)&&request.action!=="status")throw Error("画面程序已占用当前通道。请先核对运行结果。")
           if(kind==="continue-review"){
@@ -229,8 +233,12 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
             evaluating.set(agent,controller)
           }
           try{
+            const follow=panelFor(agent)?.follow,observation=follow?.current
             const response=await senses.invoke(request,agent,address.workspaceRoot,stop)
-            stop.throwIfAborted();return response
+            stop.throwIfAborted()
+            if(request.action==="sample"&&request.mode==="window"&&(!request.channels||request.channels.includes("audio"))&&response?.episode)
+              follow?.audioSummary?.(response.episode,address.workspaceRoot,observation)
+            return response
           }finally{if(evaluating.get(agent)===controller)evaluating.delete(agent)}
         }
         // Register synchronously; one lazy open serves all callers in this plugin lifetime.
@@ -279,6 +287,7 @@ export function mountAuthoring(ctx,inbox,panelClock,panelFor=()=>null,requestScr
   cancel.describe=agent=>status?.(agent)??""
   cancel.continueReview=(agent,request,signal)=>command?.(request,agent,signal,"continue-review")
   cancel.askScene=(agent,request,signal)=>command?.(request,agent,signal,"voice-advice")
+  cancel.followTemplates=(agent,query,signal)=>command?.(query,agent,signal,"follow-templates")
   cancel.flowLink=(agent,request,signal)=>{
     if(!command)throw Error("Pulse observation service is not available")
     return command(request,agent,signal,"flow-link")

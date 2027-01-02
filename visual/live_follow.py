@@ -84,9 +84,15 @@ if __name__=="__main__":
     limit=86400 if span is not None else 300 if recover else 60
     if type(duration) is not int or not 4<=duration<=limit or (not visual and duration!=4):raise ValueError("duration")
     if span is not None and span>duration:raise ValueError("segment")
+    mode=args.get("review");review=None
+    if mode is not None:
+        if not visual or args["uia"]:raise ValueError("review")
+        from semantic_review import SemanticReview
+        review=SemanticReview(args["region"],mode)
     if visual:
         if args["uia"]:raise ValueError("mode")
-        if recover:
+        if mode=="model":tracker=None
+        elif recover:
             from recovery import Recovery
             tracker=Recovery(args["region"])
         else:
@@ -98,8 +104,13 @@ if __name__=="__main__":
         line=sys.stdin.buffer.readline(1000000)
         if not line:break
         try:
-            row=json.loads(line);output=tracker.step(decode(row),row["at"],row.get("box"))
+            row=json.loads(line);frame=decode(row);stamp=row["at"]
+            if tracker is None:
+                output=dict(status="searching",reason="review-wait",region=None,segment=1,scale="full",switches=0)
+            else:output=tracker.step(frame,stamp,row.get("box"))
+            if review is not None:output=review.step(frame,stamp,output,row.get("review"))
         except (ValueError,cv2.error) as e:
-            output=tracker.result("stopped","size" if str(e)=="size" else "invalid")
+            why="size" if str(e)=="size" else "invalid"
+            output=dict(status="stopped",reason=why,region=None,segment=1,scale="full")
         print(json.dumps(output,separators=(",",":"),allow_nan=False),flush=True)
         if output["status"]=="stopped":break

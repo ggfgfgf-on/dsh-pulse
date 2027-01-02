@@ -133,7 +133,7 @@ class ViewBank:
         if self.shape is None:
             self.origin=stamp;self.prepare(w,h);self.scene=cv2.resize(img,(12,8),interpolation=cv2.INTER_AREA)
         if self.shape!=(h,w):return self.result("stopped","geometry")
-        if stamp-(self.origin if self.last_hit is None else self.last_hit)>LIMIT:return self.result("stopped","timeout")
+        if not getattr(self,"cooperative",False) and stamp-(self.origin if self.last_hit is None else self.last_hit)>LIMIT:return self.result("stopped","timeout")
         scene=cv2.resize(img,(12,8),interpolation=cv2.INTER_AREA)
         if int((cv2.absdiff(scene,self.scene).max(axis=2)>55).sum())>42:return self.result("stopped","scene")
         if gap:self.pause("gap")
@@ -171,13 +171,29 @@ class ViewBank:
 
 if __name__=="__main__":
     cv2.ocl.setUseOpenCL(False);args=json.loads(sys.stdin.buffer.readline(16384))
-    if set(args)!={"seconds","views"} or not 4<=args["seconds"]<=12:raise ValueError("request")
-    tracker=ViewBank(args["views"]);print("ready",flush=True)
+    cooperative=args.get("review")=="hybrid"
+    if set(args)!=({"seconds","views","review"} if cooperative else {"seconds","views"}) or not 4<=args["seconds"]<=12:raise ValueError("request")
+    tracker=ViewBank(args["views"]);tracker.cooperative=cooperative;review=None
+    if cooperative:from semantic_review import SemanticReview
+    print("ready",flush=True)
     for _ in range(12*args["seconds"]):
         line=sys.stdin.buffer.readline(1000000)
         if not line:break
         try:
-            frame=json.loads(line);result=tracker.step(decode(frame),frame["at"],frame.get("box"),frame.get("gap",False))
+            frame=json.loads(line);image=decode(frame);stamp=frame["at"]
+            result=tracker.step(image,stamp,frame.get("box"),frame.get("gap",False))
+            if cooperative and result["status"]!="stopped":
+                # The saved descriptor stays local. Initialize review only from
+                # an actual live match in this preview, never the stored sample.
+                if review is None and result["region"]:
+                    w,h=image.shape[1],image.shape[0];x,y,r,b=result["region"]
+                    if min((r-x)*w,(b-y)*h)>=21000 and max((r-x)*w,(b-y)*h)<=249000:
+                        review=SemanticReview(result["region"],"hybrid")
+                if review is None:result["review"]={"state":"unseeded"}
+                else:
+                    result=review.step(image,stamp,result,frame.get("review"))
+                    if result["region"] is None or result["reason"]=="reviewed":
+                        result.update(view=None,angle=None,ratio=None)
         except (cv2.error,ValueError,KeyError,TypeError) as e:
             result=tracker.result("stopped","size" if str(e)=="size" else "invalid")
         print(json.dumps(result,separators=(",",":"),allow_nan=False),flush=True)

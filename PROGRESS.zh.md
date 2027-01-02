@@ -1,8 +1,10 @@
 # Pulse 白皮书实施进度
 
-**当前正式版 · 0.6.0（Windows x64）。** [安装、升级与核对](RELEASES.zh.md) · [技术白皮书 v1.0 正式版](WHITEPAPER.zh.md) · [验证口径](VERIFY.zh.md)。以下按开发批次倒序记录，不代表每个批次都发布过安装包。
+**当前正式版 · 0.7.0（Windows x64）。** [安装、升级与核对](RELEASES.zh.md) · [技术白皮书 v1.0 正式版](WHITEPAPER.zh.md) · [验证口径](VERIFY.zh.md)。以下按开发批次倒序记录，不代表每个批次都发布过安装包。
 
 研究与软件分开编号。[研究发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v1.0) 收录[第 63–87 版对照](https://github.com/ggfgfgf-on/dsh-pulse/blob/research-v1.0/v1.0/HISTORY.zh.md)、受控实验、反例及离线复算脚本。旧正文保留在[第 87 版公开整理](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.4/WHITEPAPER.zh.md)。
+
+- **0.7.0 正式版**：单目标、保存视图可选当前会话复核。已有本地跟随继续运行，模型建议用新帧重新定位；同帧并行搜索缩短重找时延。见[历史命中和回复延迟对照](RELEASES.zh.md#070-实测与边界)。
 
 - **0.6.0 正式版**：同窗分段观察、独立实拍核验、目标缺席拒绝与基于连续证据的动态续期。见[成品复测](RELEASES.zh.md#060-实测与边界)。
 - **0.5.0 正式版**：内置程序化成对训练的实例外观编码器，辅助复核真实新帧、有限期可信视图、换色与局部替换。见[实测与限制](RELEASES.zh.md#050-实测与边界)。

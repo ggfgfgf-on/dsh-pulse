@@ -20,6 +20,7 @@ import {policies} from "./authoring/runtime/modes.js"
 const usesPixels=route=>policies[route]?.input==="rgb"
 import { StorySession, storyTool } from "./authoring/story.js"
 import { LiveFollow, followTool } from "./authoring/live-follow.js"
+import {parseReview} from "./authoring/follow-review.js"
 import {inspectTools} from "./authoring/tool-catalog.js"
 import {controlTool} from "./authoring/panel-tools.js"
 import {dependencies} from "./authoring/dependencies.js"
@@ -193,7 +194,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
       if(cadence){
         s.feed=new PanelFeed()
         s.story=new StorySession(ctx,s,cancelSkill.motionReader)
-        s.follow=new LiveFollow(ctx,s,cancelSkill.motionReader)
+        s.follow=new LiveFollow(ctx,s,cancelSkill.motionReader,cancelSkill.followTemplates)
         const dispatch=msg=>s.app?.send(msg)
         if(cadence==="model"){
           s.clock=s.model=new ModelClock(dispatch,modelOptions)
@@ -301,7 +302,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
       if(cadence==="predict")s.status="局部变化预测：点击「仅预览所选窗口」。同一格至少四次规律变亮后预测下次采样；不稳定则按固定间隔。只调整预览时间，不能据此点击。"
       if(cadence){
         const high=cadence==="fixed80"&&precise?"拖框记复杂外观：/pulse learn badge view，/pulse patterns 查视图和跟随命令。多对象：/pulse follow scene 甲=完整编号 乙=完整编号，可选 records=来源名、pace=even，可追加 when=甲与乙持续靠近。同色多目标：/pulse follow tracks 红色方块 count=3 recover seconds=60。分离后自动新编号可用 recover auto。重叠后可 /pulse follow regroup 1,2 只重编撤框项；/pulse follow review 查历史。拖框后可用 /pulse learn badge 保存明暗轮廓，追加 detail 保存色差与边缘计数，/pulse patterns 查看。/pulse rules 查看版本命令。短闪：/pulse flash 红色圆形（默认帧事件）；局部直接读回示例：/pulse flash 红色圆形 source=direct area=0,0,700,1000（左侧 70%，省略 area 看整个客户区）。自动调速：/pulse follow fast 红色圆形 fps=auto（默认 4 秒）。固定 30 档用 fps=30。":"快速查找需先 /pulse close，再 /pulse uniform precise。"
-        const follow="选窗并点「仅预览所选窗口」，在预览图拖框，回 DSH 聊天框输入 /pulse follow visual。默认 12 秒，只看图，不需要 UIA。单目标可用 /pulse follow recover seconds=3600 segment=120，在同一窗口内分段观察。也可不拖框，直接输入 /pulse follow find 蓝色方块、红色圆形，或 /pulse follow find 文字“保存”。"+high+"严格跟随 4 秒：/pulse follow 130,333,280,555。四边为客户区千分值，处理后长宽须为 20–250 像素。"
+        const follow="先准备命令，在仅预览的窗口拖框后 20 秒内发送。/pulse follow visual 默认 12 秒，仅本地。协作示例：/pulse follow recover seconds=120 review=hybrid share=images goal=找回原来的蓝色箱子。hybrid 失锁等事件才请求，model 启动即请求；默认复用当前会话。images 会发所选窗口关键图，events 仅发摘要。目标写在最后。/pulse stats 查看进展，/pulse stop 停止。follow review 仅复盘同貌轨迹。也可用 /pulse follow find 蓝色方块、红色圆形。"+high+"严格跟随 4 秒：/pulse follow 130,333,280,555。四边为客户区千分值，处理后长宽须为 20–250 像素。"
         s.status=cadence==="fixed80"?follow+" 支持记录的窗口可加 uia；/pulse stats 查采样，/pulse story motion 查历史。":s.status+" "+follow
       }
       return s.status
@@ -315,7 +316,7 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
     if (owner) { control(owner.agent,"close"); return owner.finished }
   })
   ctx.effect(()=>ctx.commands.register({
-    name:"pulse", description:"Pulse · 连续任务、窗口预览、待办和工作簿交接（Windows）", input:{hint:"open | screen | dependencies | flow [status|stop] | inbox [status|close] | handoff | version | compatibility | models | model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..300] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [recover [uia|auto]] [fps=30|60] [seconds=4..1800] | follow regroup [1,2] | follow review [slot=2] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow recover [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow visual [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow [uia] 左,上,右,下 | observe | story [track] [detail] [app] | story wide [seconds=N|continuous] [cells=N] | story finish | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen clock 来源名 [最多四个] [seconds=3..30 [resync=each]] 或 seconds=3..180 resync=watch | listen clock-report | listen web [open|next|prev 编号] | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
+    name:"pulse", description:"Pulse · 连续任务、窗口预览、待办和工作簿交接（Windows）", input:{hint:"open | screen | dependencies | flow [status|stop] | inbox [status|close] | handoff | version | compatibility | models | model <auto|auto-rgb|pair|名称> [cpu|cuda|adaptive] | model off | vision | net | rule | serial | servo | liquid | uniform [precise] | discover [precise] | auto [cell=1..16] [precise] | recommend [speed|balanced|quiet] [context] | patterns | learn 名称 [detail|view] | forget 样本编号 | rules | react 规则版本 [api 来源名] [seconds=N] | flash 色形 [source=event|direct|rapid|auto|60] [area=左,上,右,下] [seconds=N] | prepare scene | follow scene 名称=视图编号[,备选] 名称=视图编号 [records=来源名] [pace=even] [seconds=4..300] [when=中文条件] | follow views 视图编号[,备选编号] [seconds=4..12] | follow tracks 红色方块 count=2 [recover [uia|auto]] [fps=30|60] [seconds=4..1800] | follow regroup [1,2] | follow review [slot=2] | follow fast 色形 [fps=12|30|60|auto] [seconds=N] | follow find 描述 [seconds=N] | follow again [seconds=N] | follow recover [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow visual [左,上,右,下] [seconds=4..86400] [segment=4..300] | follow [uia] 左,上,右,下 | follow recover seconds=120 review=hybrid share=images goal=目标 | observe | story [track] [detail] [app] | story wide [seconds=N|continuous] [cells=N] | story finish | story inspect | story motion [api 名称] | verify [dom 记录键 实例 角色 目标状态 | api 名称 [dom] [ordered]] | listen sources | listen clock 来源名 [最多四个] [seconds=3..30 [resync=each]] 或 seconds=3..180 resync=watch | listen clock-report | listen web [open|next|prev 编号] | listen dom [text] | listen api 名称 [text] [history] | listen app|mic|mix|view|text | listen mic pair=100 front=20 | voice | speak | stats | status | stop | close | bench"},
     async handler({agent,rawInput,signal}) {
       try {
         const op = rawInput.trim() || "open"
@@ -433,7 +434,8 @@ export function installPulse(ctx,openPanel,modelOptions,screenProvider="external
           const stop=AbortSignal.any([signal,session.life.signal,controller.signal].filter(Boolean))
           let pin
           try{
-            pin=await rules(op,agent,stop);stop.throwIfAborted()
+            const raw=op.startsWith("follow views ")?parseReview(op).raw:op
+            pin=await rules(raw,agent,stop);stop.throwIfAborted()
             if(session!==find(agent)||session.bus.epoch!==epoch||pin.signal.aborted)throw Error("窗口或规则已改变，请重新选择。")
             return {kind:"success",text:await follow.arm(op,stop,pin)}
           }catch(e){pin?.release();throw e}finally{if(session.pendingRule===controller)session.pendingRule=null}

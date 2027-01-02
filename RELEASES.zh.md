@@ -1,16 +1,42 @@
 # Pulse for Windows x64 · 版本与安装
 
-## Pulse 0.6.0 · Windows x64 正式版
+## Pulse 0.7.0 · Windows x64 正式版
 
-[下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.6.0/dsh-pulse-0.6.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.6.0/dsh-pulse-0.6.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.6.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.6.0)
+[下载正式版离线安装包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/dsh-pulse-0.7.0-windows-x64.zip) · [SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/dsh-pulse-0.7.0-windows-x64.zip.sha256) · [部署清单](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/package-info.json) · [GitHub 发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.7.0)
 
-**独立核验与动态续期。** 新验证器用 12 类真实物体训练。辅助路径基于连续的新观测决定能否续期，出现冲突或目标缺席时撤框。重现仍仅代表外观候选。
+**沿用本地识别，按需请当前会话复核。** 单框、多视图和长时观察默认本地运行；可选事件摘要或当前选窗关键图。主模型提出建议后，至少用三张新帧核对。见[协作命令](GUIDE.zh.md#让当前会话帮忙找回目标)。
 
-**单目标长观察。** `/pulse follow recover seconds=3600 segment=120` 在同一选窗内连续观察，每两分钟分段，累计一小时停止。换窗、终止或失效不能自动恢复。
+**缩短重找延迟。** 同帧多尺度搜索并行，原有判定顺序、竞争否决和独立核验继续生效。[实测](#070-实测与边界)分别列出单框、双视图和模型协同结果。
 
 本版内置桌面工具和 Web「设置 → 屏幕共享」页。默认关闭；选择仅共享、共享 + 操控或完整接管后，在当前配置下重启保留。`/dsh-screen` 查看，`/dsh-screen off` 关闭。临时窗口组和只读整屏仍用 `/pulse screen`。已有独立屏幕插件的环境优先使用它。见[范围与依赖](GUIDE.zh.md#范围与依赖)。 可用 `/pulse story wide continuous` 连续记录所选窗口，分页回看，`/pulse story finish` 收尾。
 
-安装后用 `/pulse version` 核对 `0.6.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+安装后用 `/pulse version` 核对 `0.7.0`；`/pulse dependencies` 查系统、宿主和可选软件；`/pulse compatibility` 检查工具声明。升级请先看[升级与回退](#升级与回退)。
+
+## 0.7.0 实测与边界
+
+**为什么同一版有两种命中率？** 把 21 段旧视图回放交给 0.6.0：在同一批 902 个应定位位置，普通单框命中 712（78.94%），两张已保存视图命中 872（96.67%）。两视图在 59 个空白和 65 个双候选位置均未给错框，但 204 个替换位置中仍有 115 个误认。这个指标只测外观定位，不能证明原对象身份。
+
+**本地延迟。** 另取 32 段桌面实录，每条路线每版处理 1,495 帧，含 1,138 个可评分稳定位置。下表为同机各一次的 JPEG 解码与跟踪耗时，不含截屏、界面和模型往返。主机负载会影响时延。
+
+| 版本 | 普通命中 | 普通 P95 | 长时命中 | 长时 P95 |
+| --- | ---: | ---: | ---: | ---: |
+| 0.3.4 | 1,126 | 7.28 ms | 993 | 11.69 ms |
+| 0.6.0 | 1,126 | 10.98 ms | 1,050 | 12.61 ms |
+| 0.7.0 | 1,126 | 8.79 ms | 1,050 | 8.29 ms |
+
+0.7.0 在较大画面上并行搜索同一帧的不同尺度，最多四个工作线程，按原顺序比较候选。两条路线在 179 个禁报位置都未给框。原有视图库、外观编码器、独立核验器和主模型规划仍可使用。
+
+**主模型会帮多少忙？** 从公开照片裁片合成 12 个普通短场景和 12 个变化短场景，包含移位、转向、镜像或亮度变化。先看参考图和当前图取得选择，再把固定选择按不同延迟放回同一批画面；每帧 80 ms，答复后至少三帧复核。分子为正确定位帧，分母为应定位帧。
+
+| 模拟回复延迟 | 普通：本地 / 模型主导 / 协同（共 138） | 变化：本地 / 模型主导 / 协同（共 155） |
+| --- | ---: | ---: |
+| 240 ms | 120 / 96 / 120 | 86 / 108 / 122 |
+| 800 ms | 120 / 40 / 120 | 86 / 45 / 101 |
+| 1,600 ms | 120 / 0 / 120 | 86 / 0 / 86 |
+
+这里固定了请求时点和模型选择，不是盲测，也没有测在线模型的准确率或实际往返。模型主导仍用本地新帧核验；延迟达到 1.6 秒时，短片在结果可用前就结束了。协同能保留这段时间的本地输出。完整任务理解、操作成功率和长期稳定性不能从这组回放推算。
+
+[使用与共享选项](GUIDE.zh.md#让当前会话帮忙找回目标) · [协作复跑](VERIFY.zh.md#070-协作复跑) · [模型与本机核验](MODELS.zh.md#070-主模型复核)
 
 ## 0.6.0 实测与边界
 
@@ -136,12 +162,12 @@ Beta 142 合入 Beta 141 后续本地修订，增加[通用环境闭环](MULTIMO
 ## 第一次安装
 
 1. 准备 Windows x64 交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或更高，以及兼容的 DSH（本轮环境 0.3.0-rc.2）。普通预览不需要 Python。
-2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.6.0/dsh-pulse-0.6.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
+2. 下载 [Windows x64 离线包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.7.0/dsh-pulse-0.7.0-windows-x64.zip)。用下面的 PowerShell 命令算摘要，和**配套校验文件**的 64 位 SHA-256 逐位比较。摘要不一致时停止，检查版本和下载是否完整。`Source code` 压缩包不带离线运行依赖。
 3. 把完整包解压到新的短路径，保留整个目录。在 DSH「插件 → 添加插件」中选择其中包含 `package.json` 的 `dsh-pulse` 文件夹。
-4. 输入 `/pulse version` 核对 `0.6.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
+4. 输入 `/pulse version` 核对 `0.7.0`，再输入 `/pulse`，选自己的测试窗口并点击「仅预览所选窗口」。不需要麦克风。另需本地采样或图案跟踪时看[可选组件](MODELS.zh.md)。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.6.0-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.7.0-windows-x64.zip'
 ```
 
 ## 升级与回退
@@ -152,11 +178,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\dsh-pulse-0.6.0-windows-x64.zip'
 
 ## 可选的部署预检
 
-批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.6.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
+批量部署时可用 Python 3.10+ 和本版本的[部署脚本](experiments/live-models/stage-release.py)。将配套附件 `package-info.json` 放在对应 ZIP 旁，每个版本单独放一处。下面从源码根目录执行，示例假定 ZIP 和清单位于 `downloads`。`--inspect` 不解压、不写安装目录；`--stage` 只在已有父目录中新建版本目录（本包为 `0.7.0`，不覆盖旧构建），拒绝覆盖；`--check` 逐文件复核已解压目录。三者都不改 DSH 配置。
 
 ```powershell
 $script = '.\experiments\live-models\stage-release.py'
-$zip = '.\downloads\dsh-pulse-0.6.0-windows-x64.zip'
+$zip = '.\downloads\dsh-pulse-0.7.0-windows-x64.zip'
 $sha = '替换为对应包校验文件中的 SHA-256'
 python -B $script --inspect --package $zip --sha256 $sha
 $base = '.\Pulse-installed'  # 先建立此空目录，或指定已有的版本父目录

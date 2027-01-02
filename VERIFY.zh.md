@@ -190,9 +190,26 @@ Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序�
 
 ## 正式版验收范围
 
-[0.6.0 发布说明](RELEASES.zh.md#060-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
+[0.7.0 发布说明](RELEASES.zh.md#070-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
 
 在 Windows 包目录运行 `node --test test/sdk.test.js test/action-window.test.js test/page-lifecycle.test.js test/story-overview.test.js test/story.test.js`。SDK 测试包含永不返回的驱动、迟到回包、跨绑定核对、暂停与撤权、独立读回超时及矛盾反馈。分镜测试使用固定指纹序列，分别检查 1、2、3 帧提示、缓慢渐变、端点、分页和编码副本清理。
+
+### 0.7.0 协作复跑
+
+在安装包根目录用 Node、Python、NumPy 和 OpenCV 运行。最后三条命令复用[下节](#060-跟随复跑)按清单生成的 `crops.npy`；不读取桌面或发模型请求。
+
+```powershell
+node --test test/follow-review.test.js
+python -I -B test/follow-semantic.py -v
+python -I -B test/follow-loss.py -v
+python -I -B experiments/research/compare-review.py ./crops.npy --delay-frames 3
+python -I -B experiments/research/compare-review.py ./crops.npy --delay-frames 10
+python -I -B experiments/research/compare-review.py ./crops.npy --delay-frames 20
+```
+
+[对照程序](experiments/research/compare-review.py)按固定顺序生成画面，读取[已记录的模型选择](experiments/research/review-fixture.json)。用同一组选择改变返回帧，比较真实本地算法、等待选择后再核验、边跟随边核验三种方式。只考察选择给定后能否及时找回，不能代替实时模型或端到端验收。依赖版本不一致造成像素校验失败时，请先检查裁片和环境，不要把此结果当成原回放。
+
+会话测试使用模拟宿主，覆盖无传图能力、主模型切换、旧结果、同窗授权失效、重试与技能版本变更。Python 测试覆盖答复后目标移动、重复对象、切场、过期和初始外观回退。历史桌面实录没有打进发行包；[历史数字](RELEASES.zh.md#070-实测与边界)与公开裁片回放分别计分。
 
 ### 0.6.0 跟随复跑
 

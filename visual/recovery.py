@@ -1,4 +1,7 @@
 """Opt-in appearance recovery. No desktop, reference or identity lookup."""
+import os
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import cv2
 import math
 import numpy as np
@@ -46,6 +49,26 @@ class Confirmation:
         return "candidate",self.segment,box
 
 
+@lru_cache(maxsize=1)
+def search_pool():
+    # One pool per capture process. No frames are queued across observations.
+    workers=min(4,os.cpu_count() or 1)
+    return ThreadPoolExecutor(max_workers=workers) if workers>1 else None
+
+
+def template_fields(image,templates):
+    def locate(model):return cv2.matchTemplate(image,model,cv2.TM_CCOEFF_NORMED)
+    pool=search_pool() if image.size>=48000 and len(templates)>=4 else None
+    if pool is not None:
+        try:
+            # Consume results in scale order, not finish order. Tie-breaking and
+            # competing-site vetoes must be identical to the sequential path.
+            return list(pool.map(locate,templates))
+        except RuntimeError:
+            pass
+    return map(locate,templates)
+
+
 class Recheck:
     def __init__(self,frame,box):
         self.shape=frame.shape
@@ -77,9 +100,8 @@ class Recheck:
 
     def locate(self,frame):
         image=gray(frame);options=[]
-        for model in self.templates:
+        for model,field in zip(self.templates,template_fields(image,self.templates)):
             h,w=model.shape
-            field=cv2.matchTemplate(image,model,cv2.TM_CCOEFF_NORMED)
             for _ in range(3):
                 _,val,_,(x,y)=cv2.minMaxLoc(field)
                 if not math.isfinite(val) or val<PARAMS["coarse"]:break
