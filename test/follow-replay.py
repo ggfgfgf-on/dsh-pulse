@@ -57,6 +57,7 @@ def score(folder,rows):
         lines=archive.read("groundtruth.txt").decode("ascii").splitlines()
     if len(lines)!=COUNT:raise ValueError("annotation count")
     visible=hit=wrong=ghost=gaps=returned=0;hidden=waiting=False
+    first_hits=[];last_hit=None
     for index,_,region in rows[1:]:
         x,y,w,h=map(float,lines[index-1].split(","))
         if math.isnan(x):
@@ -65,11 +66,14 @@ def score(folder,rows):
         visible+=1
         if region is None:continue
         if iou((x,y,x+w,y+h),region)<.5:wrong+=1;continue
-        hit+=1
-        if waiting:returned+=1;waiting=False
+        hit+=1;last_hit=index
+        if waiting:
+            returned+=1;waiting=False
+            first_hits.append([gaps,index])
     return dict(samples=len(rows),annotated=visible,hits=hit,withheld=visible-hit-wrong,
                 misplaced=wrong,unlabelled=len(rows)-1-visible,unlabelledBox=ghost,
-                returns=gaps,foundAgain=returned,reasons=Counter(r[1] for r in rows[1:]))
+                returns=gaps,foundAgain=returned,lastHit=last_hit,firstReturnHits=first_hits,
+                reasons=Counter(r[1] for r in rows[1:]))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

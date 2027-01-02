@@ -17,7 +17,7 @@ class PixelFollow:
     def __init__(self,region,policy="adaptive"):
         self.region=region;self.policy=policy;self.segment=1;self.last=None;self.good=None
         self.shape=None;self.failed=None;self.motion=None;self.hold=None;self.rescue=None;self.previous=None
-        self.factor=1.;self.slow=0;self.swaps=0;self.velocity=np.zeros(2);self.score=1.
+        self.factor=1.;self.slow=0;self.swaps=0;self.history=[];self.score=1.
 
     def result(self,status,reason,box=None):
         if status=="stopped":self.failed=reason
@@ -58,7 +58,7 @@ class PixelFollow:
         if self.rescue is None:
             from recovery import Recovery
             self.rescue=Recovery(self.region)
-            self.rescue.initialize(self.initial,self.previous,self.box if self.previous is not None else None,self.good)
+            self.rescue.initialize(self.initial,self.previous,self.box if self.previous is not None else None,self.good,self.history)
             # Do not retain full frames after handing off to the bounded templates.
             self.previous=None;self.initial=None;self.anchor=None
         result=self.rescue.step(image,stamp)
@@ -91,7 +91,7 @@ class PixelFollow:
         x,y,bw,bh=[round(v/self.factor) for v in current];h,w=img.shape[:2]
         box=(x,y,min(w-x,bw),min(h-y,bh))
         if self.good is not None:
-            speed=(midpoint(box)-midpoint(self.box))/(stamp-self.good)
-            self.speed=float(np.linalg.norm(speed));self.velocity=.35*self.velocity+.65*speed
+            self.speed=float(np.linalg.norm(midpoint(box)-midpoint(self.box))/(stamp-self.good))
+        self.history=(self.history+[(stamp,midpoint(box))])[-4:]
         self.good=stamp;self.previous=img.copy();self.box=box;self.score=self.motion.quality
         return self.result("following","match",box)

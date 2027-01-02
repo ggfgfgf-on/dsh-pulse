@@ -190,9 +190,13 @@ Beta 45：`transport.inputTail` 保留最近 12 次输入的阶段和本段序�
 
 ## 正式版验收范围
 
-[0.3.5 发布说明](RELEASES.zh.md#035-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
+[0.4.0 发布说明](RELEASES.zh.md#040-实测与边界)记录本次验证范围。以下为独立诊断工具的严格检查口径。未测项不计为通过。
 
 在 Windows 包目录运行 `node --test test/sdk.test.js test/action-window.test.js test/page-lifecycle.test.js test/story-overview.test.js test/story.test.js`。SDK 测试包含永不返回的驱动、迟到回包、跨绑定核对、暂停与撤权、独立读回超时及矛盾反馈。分镜测试使用固定指纹序列，分别检查 1、2、3 帧提示、缓慢渐变、端点、分页和编码副本清理。
+
+### 0.4.0 跟随复跑
+
+复测使用 OpenCV 4.10.0，支持 SIFT。几何分支不可用时其旋转用例会跳过，复测应报告该差异。`lastHit` 是本次取样最后命中的原帧编号，`firstReturnHits` 每项为从 1 开始的重现段序号和该段首次命中的原帧编号。12 Hz 与全帧模式的空档不同，段号不能互相替代。
 
 ### 0.3.5 跟随复跑
 

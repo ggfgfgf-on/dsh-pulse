@@ -41,11 +41,11 @@ def accept(name):
 
 def release_rank(version, build):
     core, _, prerelease = version.partition("-")
-    patch = int(core.rsplit(".", 1)[1])
+    number = tuple(map(int, core.split(".")))
     if not prerelease:
-        return (patch, 3, 0, build)
+        return (number, 3, 0, build)
     channel, serial = prerelease.split(".")
-    return (patch, {"preview": 0, "beta": 1, "rc": 2}[channel], int(serial), build)
+    return (number, {"preview": 0, "beta": 1, "rc": 2}[channel], int(serial), build)
 
 def inspect_package(package, expected):
     folder(package.parent)
@@ -55,7 +55,7 @@ def inspect_package(package, expected):
     build = int(suffix[1]) if suffix else 1
     tail = f"-r{build}" if build > 1 else ""
     index = json.loads(read_file(package.with_name(f"package-info{tail}.json"), 2 * 1024 * 1024))
-    match = re.fullmatch(r"dsh-pulse-(0[.]3[.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?)-windows-x64" + tail + r"[.]zip", package.name)
+    match = re.fullmatch(r"dsh-pulse-(0[.][34][.](?:0|[1-9][0-9]{0,6})(?:-(?:preview|beta|rc)[.][1-9][0-9]{0,6})?)-windows-x64" + tail + r"[.]zip", package.name)
     need(match and index["name"] == package.name and index["sha256"] == expected and index["size"] == len(raw), "Wrong version or index")
     hashes = index["hashes"]
     need(isinstance(hashes, dict) and 0 < len(hashes) == index["files"] <= 8000, "Invalid index size")

@@ -1,6 +1,6 @@
 # Pulse for Windows
 
-**0.3.5 正式版 · Windows x64。安装一次 Pulse，打开 DSH 网页的「设置 → 屏幕共享」即可选权限。** 无需另装桌面插件。新装默认为关闭。
+**0.4.0 正式版 · Windows x64。安装一次 Pulse，打开 DSH 网页的「设置 → 屏幕共享」即可选权限。** 无需另装桌面插件。新装默认为关闭。
 
 - **常用桌面工具**：关闭、仅共享、共享 + 操控、完整接管四档对当前配置的所有会话生效。选好后重启保留，模型按需截图和操作，不逐次弹窗。`/dsh-screen` 查当前档位，`/dsh-screen off` 关闭。
 - **临时共享**：只想让本次会话看到几个窗口时，先关闭常用桌面工具，再用 `/pulse screen` 勾选 1–6 个窗口。此处的「全部屏幕」仍是临时只读，独立于四档设置。
@@ -13,19 +13,19 @@
 
 **请按代码来源确认许可。** 本源码树适用[源码可用许可 2.1](LICENSE)，保留商业限制。已发布的 [RC3 安装包随附许可 2.0](https://github.com/ggfgfgf-on/dsh-pulse/blob/v0.3.0-rc.3/LICENSE)，不自动获得 2.1 的社区复用权。参见[使用示例与署名模板](COMMERCIAL.md)。
 
-**0.3.5 正式版支持 Windows x64。** 包含[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)，可通过 `pulse_program` 的 `sdk` 动作查询当前安装实例的入口。程序在调用方的 Node 进程执行，可与原有指令程序共享页面互斥、停止和回执处理。另见[环境规划与内存闭环](MULTIMODAL.zh.md)。
+**0.4.0 正式版支持 Windows x64。** 包含[本地 JavaScript SDK](GUIDE.zh.md#javascript-现场程序b143)，可通过 `pulse_program` 的 `sdk` 动作查询当前安装实例的入口。程序在调用方的 Node 进程执行，可与原有指令程序共享页面互斥、停止和回执处理。另见[环境规划与内存闭环](MULTIMODAL.zh.md)。
 
-**0.3.5 更新**：跟随暂时失锁后在原授权期内重找，重新发现的只算外观候选。分镜补查弱对比度提示，已绑定的必需回执在派发前检查监听。见[实测、代价与剩余缺口](RELEASES.zh.md#035-实测与边界)。
+**0.4.0 更新**：跟随在原窗口内核对运动、外观、局部几何和相似目标，支持宽高比和视角变化后的重新定位。重新发现只算新外观候选。见[实测与剩余缺口](RELEASES.zh.md#040-实测与边界)。
 
 [首次安装](RELEASES.zh.md#第一次安装) · [从旧版升级](RELEASES.zh.md#升级与回退) · [桌面权限](SECURITY.md)
 
-[下载 0.3.5 正式版 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.3.5/dsh-pulse-0.3.5-windows-x64.zip) · [发布说明与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.5) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书 v1.0](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载 0.4.0 正式版 · Windows x64](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/v0.4.0/dsh-pulse-0.4.0-windows-x64.zip) · [发布说明与 SHA-256](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.4.0) · [安装与回退](RELEASES.zh.md) · [使用指南](GUIDE.zh.md) · [白皮书 v1.0](WHITEPAPER.zh.md) · [开发进度](PROGRESS.zh.md) · [隐私与反馈](SECURITY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 **技术白皮书 v1.0 正式版（软件基线 0.3.4）** · [在线阅读](WHITEPAPER.zh.md) · [PDF 版](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/Pulse-Whitepaper-v1.0.zh.pdf) · [实验报告](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/Pulse-Experiments-v1.0.zh.md) · [研究包](https://github.com/ggfgfgf-on/dsh-pulse/releases/download/research-v1.0/Pulse-Research-v1.0.zip) · [研究发布与校验](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/research-v1.0)
 
 **检查工具兼容性**：输入 `/pulse compatibility` 查看本版参数声明是否通过本机检查。若模型尚未回复就拒绝请求，可用它定位工具和字段。无需打开窗口或发送模型请求。
 
-**安装或更新：** 将完整包解压到独立目录，在 DSH「插件 → 添加插件」选择里面的 `dsh-pulse`，用 `/pulse version` 核对 `0.3.5`。输入 `/pulse`，在自己的测试窗口先点「仅预览所选窗口」。已有旧版请先看[切换步骤](RELEASES.zh.md#升级与回退)。
+**安装或更新：** 将完整包解压到独立目录，在 DSH「插件 → 添加插件」选择里面的 `dsh-pulse`，用 `/pulse version` 核对 `0.4.0`。输入 `/pulse`，在自己的测试窗口先点「仅预览所选窗口」。已有旧版请先看[切换步骤](RELEASES.zh.md#升级与回退)。
 
 想先看计划再执行？可以说：“先判断是否已完成，把每个状态下要做的动作和反馈列成草稿，先不要操作。”参见[从画面生成受限程序](GUIDE.zh.md#从画面生成受限程序)。
 
@@ -97,7 +97,7 @@
 
 需要 Windows x64、交互式桌面、.NET Framework 4.8（含 C# 编译器）、Node.js 22 或以上以及兼容 DSH。验证环境为 DSH 0.3.0-rc.2、Node 24。中文语音另需系统 zh-CN 桌面语音引擎；跟踪外部窗口里的复杂图案需要能通过 `python -I` 导入 NumPy 和 OpenCV。
 
-1. 从 [0.3.5 正式发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.3.5) 下载 `dsh-pulse-0.3.5-windows-x64.zip`，对照随包的 SHA-256 后完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎。GitHub 自动生成的 Source code 包需要自行安装依赖。
+1. 从 [0.4.0 正式发布页](https://github.com/ggfgfgf-on/dsh-pulse/releases/tag/v0.4.0) 下载 `dsh-pulse-0.4.0-windows-x64.zip`，对照随包的 SHA-256 后完整解压。附件带 JavaScript 运行依赖、QuickJS 和可选采样权重，不含 DSH、Node.js、Python 或系统语音引擎。GitHub 自动生成的 Source code 包需要自行安装依赖。
 2. 在 DSH 的“插件 → 添加插件”中选择包含 `package.json` 的解压目录。使用本地链接期间保留该目录。
 3. 输入 `/pulse`。先选一个自己的测试窗口，点“仅预览所选窗口”。预览不需要 Python。安装视觉依赖后再尝试复杂图案跟踪。
 

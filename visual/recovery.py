@@ -3,6 +3,7 @@ import cv2
 import math
 import numpy as np
 from pixel_follow import crop_at
+from trajectory import Paths
 
 PARAMS = dict(scales=[0.55,0.68,0.83,1.0,1.21,1.47,1.78,2.15],coarse=0.57,
               match=0.71,margin=0.075,maxColour=38,confirm=3,shift=0.55,ratio=1.40,maxGapMs=240)
@@ -24,6 +25,10 @@ class Confirmation:
 
     def clear(self):
         self.last=None;self.count=0
+
+    def accept_path(self,box):
+        self.last=box;self.count=self.required;self.segment+=1
+        return "candidate",self.segment,box
 
     def observe(self, box, reason):
         if box is None:
@@ -81,8 +86,9 @@ class Recheck:
                 pin=float(cv2.matchTemplate(small,self.small,cv2.TM_CCOEFF_NORMED)[0,0])
                 options.append(((val+pin)/2,(x,y,x+w,y+h),small))
         self.confidence=0.;self.alternative=0.
-        if not options:return None,"no-match"
         options.sort(key=lambda row:row[0],reverse=True)
+        self.proposals=[b for _,b,_ in options[:8]]
+        if not options:return None,"no-match"
         best,box,small=options[0]
         self.confidence=best
         if best<PARAMS["match"]:return None,"weak"
@@ -109,10 +115,45 @@ def likeness(a,b):
     return float(cv2.matchTemplate(a,b,cv2.TM_CCOEFF_NORMED)[0,0])
 
 
+class ShortBridge:
+    """Use motion only to corroborate two real, unique measurements after a brief loss."""
+    def __init__(self,history):
+        self.history=list(history[-4:]);self.pending=None;self.veto=False
+
+    def update(self,stamp,box,reason):
+        if box is None:
+            if reason in ("competing","colour"):self.veto=True
+            return
+        if self.history and stamp-self.history[-1][0]>240:self.history.clear()
+        self.history=(self.history+[(stamp,np.array(centre(box)))])[-4:]
+        self.pending=None;self.veto=False
+
+    def linked(self,search,image,stamp,box):
+        prior=self.pending;self.pending=None
+        if self.veto or box is None or len(self.history)<4:return False
+        end,p=self.history[-1];start,p0=self.history[0]
+        if not 0<stamp-end<=900 or end-start<80:return False
+        if search.confidence<.90 or search.confidence-search.alternative<.15:return False
+        velocity=(p-p0)/(end-start)
+        expect=p+(stamp-end)*velocity
+        if np.linalg.norm(p-p0)<.12*size(box) or np.linalg.norm(expect-centre(box))>.8*size(box):return False
+        x,y,r,b=box
+        patch=cv2.resize(image[y:b,x:r],(32,24),interpolation=cv2.INTER_AREA)
+        self.pending=(stamp,box,patch)
+        if prior is None:return False
+        at,old,appearance=prior
+        if not 0<stamp-at<=240 or distance(box,old)>.35 or abs(size(box)/size(old)-1)>.15:return False
+        delta=np.subtract(centre(box),centre(old))
+        return (likeness(patch,appearance)>=.8 and delta@velocity>0 and
+                np.linalg.norm(delta-(stamp-at)*velocity)<=.25*size(box))
+
+
 class MotionSegment:
     def __init__(self,frame,seed):
         self.search=Recheck(frame,seed);self.shape=frame.shape;self.gate=Confirmation();self.checked=0
         self.last=None;self.image=None;self.failure=False;self.timestamp=None;self.origin=None
+        self.bridge=None
+        self.paths=Paths(frame,seed)
         x,y,r,b=seed;self.source=gray(frame)[y:b,x:r].copy()
         self.width=r-x;self.height=b-y
 
@@ -134,44 +175,69 @@ class MotionSegment:
         if cv2.contourArea(cv2.convexHull(inside))<w*h*RULES["minimumCoverage"]:return None
         scale=math.hypot(affine[0,0],affine[1,0])
         if not 1/RULES["stepScale"]<scale<RULES["stepScale"]:return None
-        mx,my=(x+r)*.5,(y+b)*.5
+        # Preserve the fractional centre when rasterising each successive crop.
+        mx,my=self.centre
         cx,cy=affine@np.float64([mx,my,1])
         if math.hypot(cx-mx,cy-my)>.5*min(w,h):return None
         next_scale=self.scale*scale
         if not RULES["minScale"]<=next_scale<=RULES["maxScale"]:return None
-        ww,hh=round(self.width*next_scale),round(self.height*next_scale)
+        ww,hh=round(self.width*next_scale),round(self.flowHeight*next_scale)
         l,t=round(cx-ww*.5),round(cy-hh*.5)
         if min(l,t)<0 or l+ww>now.shape[1] or t+hh>now.shape[0]:return None
         tile=now[t:t+hh,l:l+ww]
         same=cv2.resize(tile,(w,h),interpolation=cv2.INTER_LINEAR)
         self.agreement=likeness(same,prev)
         if self.agreement<RULES["localScore"]:return None
-        anchor=cv2.resize(tile,(self.width,self.height),interpolation=cv2.INTER_AREA)
+        if self.pose is None:
+            anchor=cv2.resize(tile,(self.width,self.height),interpolation=cv2.INTER_AREA)
+        else:
+            # Keep the verified in-plane rotation when handing off to flow.
+            # Verify each fresh crop in the original pin coordinates.
+            transform,aw,ah=self.pose
+            local=transform*np.float64([[ww/aw],[hh/ah]])
+            anchor=cv2.warpAffine(tile,local,(self.width,self.height),
+                                 flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP)
         if likeness(anchor,self.source)<RULES["seedScore"] or cv2.absdiff(anchor,self.source).mean()>RULES["seedDelta"]:return None
         self.scale=next_scale
+        self.centre=(cx,cy)
         return (l,t,l+ww,t+hh)
 
     def step(self,frame,stamp):
         if self.failure:return "ended",self.gate.segment,None
         if frame.shape!=self.shape or not math.isfinite(stamp) or stamp<0 or self.timestamp is not None and not 0<stamp-self.timestamp<=RULES["gapMs"]:
             self.failure=True;self.gate.clear();self.last=self.image=None
+            self.paths.reset()
             return "stop:source",self.gate.segment,None
         self.timestamp=stamp;current=gray(frame)
+        correction=None
         if self.last is None:
             self.checked=0
             box,reason=self.search.locate(frame)
-            # The short mode can restore a nearby, uniquely matching template
-            # after two independent frames. Broad searches always require three.
-            # Once a plausible NEW segment has begun, compare the next sample
-            # to that location rather than the one before the interruption.
+            # A clear near match or a corroborated short trajectory may use two frames.
             near=box and self.origin and stamp-self.origin[0]<=900 and (
                 distance(box,self.origin[1])<=1.2 or (self.gate.last and distance(box,self.gate.last)<=.35))
             strong=near and self.search.confidence>=.89
-            if self.gate.count==0 or not strong:
+            linked=self.bridge and self.bridge.linked(self.search,current,stamp,box)
+            if linked and self.gate.count==1:
+                self.gate.required=2
+            elif self.gate.count==0 or not strong:
                 self.gate.required=2 if strong else PARAMS["confirm"]
             response=self.gate.observe(box,reason)
+            # A second search earns its own consecutive observations. Never use
+            # a single lower-ranked site after a rejected primary result.
+            path=None
+            if box is None and (not self.origin or stamp-self.origin[0]>900):
+                path=self.paths.observe(frame,current,self.search.proposals)
+                if path is not None:response=self.gate.accept_path(path)
+                elif self.paths.contested:response=("competing",self.gate.segment,None)
+            else:self.paths.reset()
             if response[2] is not None:
                 self.scale=(response[2][2]-response[2][0])/self.width
+                # Re-detection can change aspect. Keep its measured geometry for
+                # flow, but always verify appearance against the unmodified pin.
+                self.flowHeight=self.height if path is None else (path[3]-path[1])/self.scale
+                self.pose=self.paths.pose if path is not None else None
+                self.centre=centre(response[2])
                 if self.origin:self.origin=(stamp,response[2])
         else:
             box=self.align(current);self.checked+=1
@@ -183,6 +249,9 @@ class MotionSegment:
                 if local and self.search.confidence>=.89 and distance(local,self.last)<=.4 and .85<=size(local)/size(self.last)<=1.18:
                     box=local;self.agreement=self.search.confidence
                     self.scale=(box[2]-box[0])/self.width
+                    self.flowHeight=self.height
+                    self.pose=None
+                    self.centre=centre(box)
                 elif reason in ("competing","colour","weak"):why=reason
             if box is not None:
                 x,y,r,b=box;tile=current[y:b,x:r]
@@ -199,10 +268,21 @@ class MotionSegment:
                 # enough to withdraw a well-supported continuous motion segment.
                 if other is not None and distance(other,box)>.55:box=None;why="competing"
                 elif reason=="competing" and (self.agreement<.80 or self.search.alternative>.86):box=None;why=reason
-                elif other is not None and self.agreement>.82:self.search.remember(frame,box)
+                elif other is not None and self.agreement>.82:
+                    self.search.remember(frame,box)
+                    # Reset accumulated rounding drift for the NEXT flow measurement.
+                    if (self.bridge and self.checked%6==0 and self.search.confidence>=.90 and
+                        distance(other,box)<=.15 and other[2]-other[0]==box[2]-box[0] and
+                        other[3]-other[1]==box[3]-box[1]):correction=other
             response=self.gate.observe(box,"seen" if box is not None else why)
             if self.origin and response[2] is not None:self.origin=(stamp,response[2])
         self.last=response[2];self.image=current if self.last is not None else None
+        if self.bridge:
+            self.bridge.update(stamp,self.last,response[0])
+            if self.last is not None and correction is not None:
+                self.last=self.gate.last=correction
+                self.centre=centre(correction)
+                self.origin=(stamp,correction)
         return response
 
 
@@ -215,7 +295,7 @@ class Recovery:
         if status=="stopped":self.failed=reason
         return dict(status=status,reason=reason,region=region,segment=self.segment,scale=self.scale,switches=0)
 
-    def initialize(self,frame,previous=None,box=None,at=0):
+    def initialize(self,frame,previous=None,box=None,at=0,history=()):
         self.shape=frame.shape
         x,y,w,h=crop_at(frame,self.region)
         self.factor=min(1.,max(16/min(w,h),400/max(frame.shape[:2])))
@@ -227,6 +307,7 @@ class Recovery:
             x,y,w,h=box
             last=tuple(round(v*self.factor) for v in (x,y,x+w,y+h))
             self.motion.origin=(at,last)
+            self.motion.bridge=ShortBridge([(t,p*self.factor) for t,p in history])
             self.motion.search.remember(self.scaled(previous),last)
 
     def scaled(self,frame):
